@@ -35,7 +35,7 @@
     "test:unit:watch": "vitest",
     "test:integration": "node scripts/stub.mjs \"test:integration — implemented in Phase 4\"",
     "test:rls": "node scripts/stub.mjs \"test:rls — implemented in Phase 4\"",
-    "test:contracts": "node scripts/stub.mjs \"test:contracts — implemented in Phase 2\"",
+    "test:contracts": "vitest run packages/shared/src/contracts",
     "test:e2e": "playwright test",
     "test:a11y": "node scripts/stub.mjs \"test:a11y — implemented in Phase 3\"",
     "test:visual": "node scripts/stub.mjs \"test:visual — implemented in Phase 3\"",

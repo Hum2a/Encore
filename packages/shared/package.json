@@ -16,6 +16,9 @@
     "clean": "node -e \"const fs=require('fs');if(fs.existsSync('dist'))fs.rmSync('dist',{recursive:true,force:true});if(fs.existsSync('tsconfig.tsbuildinfo'))fs.unlinkSync('tsconfig.tsbuildinfo')\"",
     "typecheck": "tsc -b --pretty"
   },
+  "dependencies": {
+    "zod": "^3.25.42"
+  },
   "devDependencies": {
     "typescript": "^5.8.3",
     "vitest": "^3.1.4"

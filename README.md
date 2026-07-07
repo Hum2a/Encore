@@ -54,4 +54,4 @@ encore/
 
 ## Phase
 
-**P1** complete — DX, governance, release plumbing. Next: **P2** (`engine-core` + `shared` contracts).
+**P2** complete — `shared` contracts + `engine-core` (RNG, grid, GameModule, uniqueness harness). Next: **P3** (`ui-kit` + app shells).

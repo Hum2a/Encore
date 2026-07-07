@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { ENGINE_CORE_READY } from './index';
+import { ENGINE_CORE_EXPORTS } from './smoke.js';
 
 describe('@encore/engine-core', () => {
-  it('is a stub until Phase 2', () => {
-    expect(ENGINE_CORE_READY).toBe(false);
+  it('exports the public engine surface', () => {
+    expect(ENGINE_CORE_EXPORTS).toContain('makeRng');
+    expect(ENGINE_CORE_EXPORTS).toContain('makeUnique');
+    expect(ENGINE_CORE_EXPORTS).toContain('GameModule');
   });
 });
