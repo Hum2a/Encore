@@ -6,6 +6,7 @@ export default defineConfig({
       'packages/shared',
       'packages/db',
       'packages/engine-core',
+      'packages/game-zip',
       'packages/ui-kit',
       'tooling/pool-generator',
       'apps/web',
