@@ -1,5 +1,11 @@
-import { dailySeed, practiceSeed, stubGameModule } from '@encore/engine-core';
-import type { StubPlayState, StubPuzzle } from '@encore/engine-core';
+import { dailySeed, practiceSeed } from '@encore/engine-core';
+import { zipGameModule } from '@encore/game-zip';
+import { stubGameModule } from '@encore/engine-core';
+
+const modules = {
+  stub: stubGameModule,
+  zip: zipGameModule,
+} as const;
 
 self.onmessage = (event: MessageEvent) => {
   const data = event.data as {
@@ -14,6 +20,17 @@ self.onmessage = (event: MessageEvent) => {
 
   if (data.type !== 'generate') return;
 
+  const gameId = data.gameId ?? 'stub';
+  const mod = modules[gameId as keyof typeof modules];
+  if (!mod) {
+    self.postMessage({
+      type: 'error',
+      id: data.id,
+      message: `Unknown game: ${gameId}`,
+    });
+    return;
+  }
+
   try {
     const seed =
       (data.mode === 'daily' || data.mode === 'archive') && data.date && data.gameId
@@ -22,7 +39,7 @@ self.onmessage = (event: MessageEvent) => {
           ? practiceSeed(data.gameId, data.seed)
           : data.seed;
 
-    const { puzzle, solution } = stubGameModule.generate({
+    const { puzzle, solution } = mod.generate({
       seed,
       difficulty: data.difficulty as 'easy' | 'medium' | 'hard',
       ...(data.date ? { date: data.date } : {}),
@@ -43,5 +60,5 @@ self.onmessage = (event: MessageEvent) => {
   }
 };
 
-export type WorkerPuzzle = StubPuzzle;
-export type WorkerPlayState = StubPlayState;
+export type WorkerPuzzle = unknown;
+export type WorkerPlayState = unknown;

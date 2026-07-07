@@ -1,5 +1,7 @@
 import type { StatsResponse } from '@encore/shared';
-import { stubGameModule, type StubPlayState, type StubPuzzle } from '@encore/engine-core';
+import type { AnyGameModule } from '@encore/engine-core';
+import type { StubPlayState } from '@encore/engine-core';
+import type { ZipPlayState } from '@encore/game-zip';
 import {
   AppShell,
   BottomBar,
@@ -24,7 +26,12 @@ import {
   type ComponentType,
 } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
-import { loadGameBoard, loadGameModule, type StubBoardProps } from '../games/registry.js';
+import {
+  isKnownGame,
+  loadGameBoard,
+  loadGameModule,
+  type GameBoardProps,
+} from '../games/registry.js';
 import {
   clearPlayState,
   loadPlayState,
@@ -39,8 +46,8 @@ import GenerateWorker from '../workers/generate.worker?worker';
 export type GameMode = 'daily' | 'practice' | 'archive';
 
 interface PersistedState {
-  puzzle: StubPuzzle;
-  playState: StubPlayState;
+  puzzle: unknown;
+  playState: unknown;
   difficulty: string;
   elapsedMs: number;
 }
@@ -49,12 +56,23 @@ function todayIso(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
+function canUndoGame(gameId: string, playState: unknown): boolean {
+  if (gameId === 'stub') {
+    return ((playState as StubPlayState).guesses?.length ?? 0) > 0;
+  }
+  if (gameId === 'zip') {
+    return ((playState as ZipPlayState).path?.length ?? 0) > 1;
+  }
+  return false;
+}
+
 export function GameHost({ mode }: { mode: GameMode }) {
   const { game = 'stub', date: routeDate } = useParams();
   const [searchParams] = useSearchParams();
   const [difficulty, setDifficulty] = useState(searchParams.get('difficulty') ?? 'medium');
-  const [puzzle, setPuzzle] = useState<StubPuzzle | null>(null);
-  const [playState, setPlayState] = useState<StubPlayState | null>(null);
+  const [puzzle, setPuzzle] = useState<unknown>(null);
+  const [playState, setPlayState] = useState<unknown>(null);
+  const [gameModule, setGameModule] = useState<AnyGameModule | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [sessionReady, setSessionReady] = useState(false);
@@ -62,7 +80,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const [elapsedMs, setElapsedMs] = useState(0);
   const [shareOpen, setShareOpen] = useState(false);
   const [stats, setStats] = useState<StatsResponse | null>(null);
-  const [BoardComponent, setBoardComponent] = useState<ComponentType<StubBoardProps> | null>(null);
+  const [BoardComponent, setBoardComponent] = useState<ComponentType<GameBoardProps> | null>(
+    null,
+  );
   const [generationEpoch, setGenerationEpoch] = useState(0);
   const workerRef = useRef<WebWorkerClient | null>(null);
   const playIdRef = useRef<string | null>(null);
@@ -88,9 +108,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       .then((data) => {
         if (!cancelled) setStats(data);
       })
-      .catch(() => {
-        // Stats are optional until persistence lands in Phase 4
-      });
+      .catch(() => undefined);
     return () => {
       cancelled = true;
     };
@@ -99,7 +117,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
   useEffect(() => {
     let cancelled = false;
     loadGameModule(game)
-      .then(() => loadGameBoard(game))
+      .then((mod) => {
+        if (!cancelled) setGameModule(mod);
+        return loadGameBoard(game);
+      })
       .then((Board) => {
         if (!cancelled) setBoardComponent(() => Board);
       })
@@ -112,8 +133,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
   }, [game]);
 
   useEffect(() => {
-    if (!sessionReady || !BoardComponent || game !== 'stub') return;
+    if (!sessionReady || !BoardComponent || !gameModule || !isKnownGame(game)) return;
 
+    const mod = gameModule;
     let cancelled = false;
     const client = new WebWorkerClient(new GenerateWorker());
     workerRef.current = client;
@@ -127,7 +149,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
         setPlayState(saved.playState);
         setDifficulty(saved.difficulty);
         setElapsedMs(saved.elapsedMs);
-        setRunning(!saved.playState.solved);
+        setRunning(!mod.isSolved(saved.playState));
         setLoading(false);
         return;
       }
@@ -142,8 +164,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
           ...(date ? { date } : {}),
         });
         if (cancelled) return;
-        const p = result.puzzle as StubPuzzle;
-        const state = stubGameModule.init(p);
+        const p = result.puzzle;
+        const state = mod.init(p);
         setPuzzle(p);
         setPlayState(state);
         setRunning(true);
@@ -171,7 +193,17 @@ export function GameHost({ mode }: { mode: GameMode }) {
       cancelled = true;
       client.terminate();
     };
-  }, [sessionReady, BoardComponent, game, mode, date, difficulty, storageKey, generationEpoch]);
+  }, [
+    sessionReady,
+    BoardComponent,
+    gameModule,
+    game,
+    mode,
+    date,
+    difficulty,
+    storageKey,
+    generationEpoch,
+  ]);
 
   useEffect(() => {
     if (!puzzle || !playState) return;
@@ -180,9 +212,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
   }, [puzzle, playState, difficulty, elapsedMs, storageKey]);
 
   const applyMove = useCallback(
-    (move: { guess: number }) => {
-      if (!playState) return;
-      const result = stubGameModule.applyMove(playState, move);
+    (move: unknown) => {
+      if (!playState || !gameModule) return;
+      const result = gameModule.applyMove(playState, move);
       setPlayState(result.state);
       if (result.solved) {
         setRunning(false);
@@ -201,28 +233,44 @@ export function GameHost({ mode }: { mode: GameMode }) {
         vibrate([20, 40, 20]);
       }
     },
-    [playState, game],
+    [playState, gameModule, game],
   );
 
   const onUndo = useCallback(() => {
-    if (!playState || playState.guesses.length === 0) return;
-    const guesses = playState.guesses.slice(0, -1);
-    setPlayState({ ...playState, guesses, solved: false });
-    setRunning(true);
-  }, [playState]);
+    if (!playState || !gameModule) return;
+    if (game === 'stub') {
+      const stub = playState as StubPlayState;
+      if (stub.guesses.length === 0) return;
+      setPlayState({ ...stub, guesses: stub.guesses.slice(0, -1), solved: false });
+      setRunning(true);
+      return;
+    }
+    if (game === 'zip') {
+      const result = gameModule.applyMove(playState, { type: 'backtrack' });
+      if (result.valid) {
+        setPlayState(result.state);
+        setRunning(true);
+      }
+    }
+  }, [playState, gameModule, game]);
 
   const onReset = useCallback(() => {
-    if (!puzzle) return;
-    setPlayState(stubGameModule.init(puzzle));
+    if (!puzzle || !gameModule) return;
+    if (game === 'zip') {
+      const result = gameModule.applyMove(gameModule.init(puzzle), { type: 'reset' });
+      setPlayState(result.state);
+    } else {
+      setPlayState(gameModule.init(puzzle));
+    }
     setRunning(true);
     setElapsedMs(0);
-  }, [puzzle]);
+  }, [puzzle, gameModule, game]);
 
   const onHint = useCallback(() => {
-    if (!playState) return;
-    const hint = stubGameModule.hint(playState);
+    if (!playState || !gameModule) return;
+    const hint = gameModule.hint(playState);
     if (hint) applyMove(hint.move);
-  }, [applyMove, playState]);
+  }, [applyMove, playState, gameModule]);
 
   const onDifficultyChange = useCallback(
     async (next: string) => {
@@ -237,14 +285,15 @@ export function GameHost({ mode }: { mode: GameMode }) {
   );
 
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
+  const solved = playState && gameModule ? gameModule.isSolved(playState) : false;
 
   const chrome = (
     <>
-      <HintButton onClick={onHint} disabled={!playState || playState.solved} />
+      <HintButton onClick={onHint} disabled={!playState || solved} />
       <UndoResetButtons
         onUndo={onUndo}
         onReset={onReset}
-        canUndo={(playState?.guesses.length ?? 0) > 0}
+        canUndo={playState ? canUndoGame(game, playState) : false}
       />
       <button
         type="button"
@@ -257,11 +306,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
     </>
   );
 
-  if (game !== 'stub') {
+  if (!isKnownGame(game)) {
     return <p className="p-8">Unknown game: {game}</p>;
   }
 
-  if (loading || !BoardComponent) {
+  if (loading || !BoardComponent || !gameModule) {
     return (
       <p className="p-8" role="status">
         Loading puzzle…
@@ -278,7 +327,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       <AppShell
         header={
           <div className="flex items-center justify-between gap-4 flex-wrap">
-            <h1 className="text-xl font-bold capitalize">{game}</h1>
+            <h1 className="text-xl font-bold capitalize">{gameModule.displayName}</h1>
             <div className="flex items-center gap-3">
               <Timer
                 running={running}
@@ -299,7 +348,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
               playState={playState}
               onMove={applyMove}
               onUndo={onUndo}
-              solved={playState.solved}
+              solved={solved}
             />
           </Suspense>
         }
@@ -307,7 +356,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
           <SidePanel>
             <DifficultyPicker
               value={difficulty}
-              options={stubGameModule.difficulties}
+              options={[...gameModule.difficulties]}
               onChange={onDifficultyChange}
             />
             <StatPanel

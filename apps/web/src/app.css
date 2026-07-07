@@ -19,7 +19,28 @@ body {
     sans-serif;
 }
 
-.sr-only {
+@keyframes encore-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.encore-shake {
+  animation: encore-shake 0.25s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .encore-shake {
+    animation: none;
+  }
+}
   position: absolute;
   width: 1px;
   height: 1px;
