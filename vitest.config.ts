@@ -1,0 +1,19 @@
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  test: {
+    projects: [
+      'packages/shared',
+      'packages/engine-core',
+      'packages/ui-kit',
+      'tooling/pool-generator',
+      'apps/web',
+      'apps/api',
+    ],
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'html'],
+      reportsDirectory: './coverage',
+    },
+  },
+});

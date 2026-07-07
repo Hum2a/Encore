@@ -1,0 +1,10 @@
+encore-build-prompts (1).md
+encore-specification (1).md
+
+dist
+.turbo
+coverage
+reports
+.wrangler
+.output
+*.log

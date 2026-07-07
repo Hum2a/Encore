@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.turbo/
+.wrangler/
+.output/
+coverage/
+reports/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+!.dev.vars.example
+*.pem
+*.key
+
+# Logs & caches
+*.log
+npm-debug.log*
+.eslintcache
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/

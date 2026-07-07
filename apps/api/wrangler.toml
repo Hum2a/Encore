@@ -1,0 +1,14 @@
+name = "encore-api"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[vars]
+VERSION = "0.0.0"
+
+[env.staging]
+name = "encore-api-staging"
+vars = { ENVIRONMENT = "staging" }
+
+[env.production]
+name = "encore-api-production"
+vars = { ENVIRONMENT = "production" }
