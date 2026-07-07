@@ -1,61 +1,53 @@
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
-import { getCookie, setCookie } from 'hono/cookie';
+import { getCookie, setCookie, deleteCookie } from 'hono/cookie';
 import {
   archiveResponseSchema,
+  authSessionSchema,
+  claimResponseSchema,
   healthResponseSchema,
+  playRequestSchema,
+  playResponseSchema,
   sessionResponseSchema,
+  shareResponseSchema,
+  signInEmailSchema,
   statsResponseSchema,
-  type ArchiveResponse,
+  verifyEmailSchema,
   type HealthResponse,
   type SessionResponse,
-  type StatsResponse,
 } from '@encore/shared';
+import type { ApiEnv, SessionVariables } from './env.js';
+import { accountsEnabled, webOrigin } from './env.js';
+import { signValue, verifySignedValue } from './lib/crypto.js';
+import { createDbPool, insertSession } from './db/client.js';
+import type { Pool } from '@neondatabase/serverless';
+import { requireDb, requireSession } from './middleware/session.js';
+import { rateLimitPlays } from './middleware/rate-limit.js';
+import { startPlay, completePlay, failPlay, getPlayById } from './services/plays.js';
+import { getStats, getArchive } from './services/stats.js';
+import { claimSession, requestMagicLink, verifyMagicLink } from './services/auth.js';
 
-type Env = {
-  SESSION_SECRET?: string;
-  VERSION?: string;
+type AppEnv = {
+  Bindings: ApiEnv;
+  Variables: SessionVariables & { db: Pool };
 };
 
-const app = new Hono<{ Bindings: Env }>();
+const app = new Hono<AppEnv>();
 
-app.use(
-  '*',
-  cors({
-    origin: (origin) => origin ?? '*',
+app.use('*', async (c, next) => {
+  const origin = webOrigin(c.env);
+  return cors({
+    origin: [origin, 'http://localhost:5173'],
     credentials: true,
-  }),
-);
+  })(c, next);
+});
 
-function sessionSecret(env: Env): string {
+function sessionSecret(env: ApiEnv): string {
   return env.SESSION_SECRET ?? 'dev-insecure-session-secret';
 }
 
-function toBase64Url(bytes: Uint8Array): string {
-  let binary = '';
-  for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-
-async function sign(value: string, secret: string): Promise<string> {
-  const enc = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    'raw',
-    enc.encode(secret),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign'],
-  );
-  const sig = await crypto.subtle.sign('HMAC', key, enc.encode(value));
-  return toBase64Url(new Uint8Array(sig));
-}
-
-async function verifySignedCookie(raw: string | undefined, secret: string): Promise<string | null> {
-  if (!raw) return null;
-  const [sessionId, sig] = raw.split('.');
-  if (!sessionId || !sig) return null;
-  const expected = await sign(sessionId, secret);
-  return sig === expected ? sessionId : null;
+function authSecret(env: ApiEnv): string {
+  return env.BETTER_AUTH_SECRET ?? env.SESSION_SECRET ?? 'dev-insecure-auth-secret';
 }
 
 app.get('/v1/healthz', (c) => {
@@ -63,10 +55,13 @@ app.get('/v1/healthz', (c) => {
   return c.json(body);
 });
 
-app.post('/v1/session', async (c) => {
+app.post('/v1/session', requireDb, async (c) => {
   const secret = sessionSecret(c.env);
-  const existingId = await verifySignedCookie(getCookie(c, 'encore_session'), secret);
+  const db = c.get('db');
+  const existingId = await verifySignedValue(getCookie(c, 'encore_session'), secret);
+
   if (existingId) {
+    await insertSession(db, existingId);
     const body: SessionResponse = sessionResponseSchema.parse({
       sessionId: existingId,
       createdAt: new Date().toISOString(),
@@ -76,7 +71,9 @@ app.post('/v1/session', async (c) => {
 
   const sessionId = crypto.randomUUID();
   const createdAt = new Date().toISOString();
-  const signature = await sign(sessionId, secret);
+  await insertSession(db, sessionId);
+  const signature = await signValue(sessionId, secret);
+
   setCookie(c, 'encore_session', `${sessionId}.${signature}`, {
     httpOnly: true,
     sameSite: 'Lax',
@@ -84,36 +81,125 @@ app.post('/v1/session', async (c) => {
     secure: c.req.url.startsWith('https'),
     maxAge: 60 * 60 * 24 * 365,
   });
+
   const body: SessionResponse = sessionResponseSchema.parse({ sessionId, createdAt });
   return c.json(body);
 });
 
-app.get('/v1/stats/:game', async (c) => {
-  const secret = sessionSecret(c.env);
-  const sessionId = await verifySignedCookie(getCookie(c, 'encore_session'), secret);
-  if (!sessionId) return c.json({ error: 'Unauthorized' }, 401);
+app.use('/v1/plays', requireDb, requireSession, rateLimitPlays);
+app.post('/v1/plays', async (c) => {
+  const parsed = playRequestSchema.safeParse(await c.req.json());
+  if (!parsed.success) return c.json({ error: 'Invalid request', details: parsed.error.flatten() }, 400);
 
-  const body: StatsResponse = statsResponseSchema.parse({
-    gameId: c.req.param('game'),
-    plays: 0,
-    wins: 0,
-    winRate: 0,
-    bestTimeMs: null,
-    currentStreak: 0,
-    maxStreak: 0,
+  const db = c.get('db');
+  const sessionId = c.get('sessionId');
+  const userId = c.get('userId');
+
+  try {
+    let play;
+    if (parsed.data.action === 'start') {
+      play = await startPlay(db, sessionId, userId, parsed.data);
+    } else if (parsed.data.action === 'complete') {
+      play = await completePlay(db, sessionId, userId, parsed.data);
+    } else {
+      play = await failPlay(db, sessionId, userId, parsed.data);
+    }
+    const body = playResponseSchema.parse({ play });
+    return c.json(body);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Play failed';
+    return c.json({ error: message }, 404);
+  }
+});
+
+app.use('/v1/stats/*', requireDb, requireSession);
+app.get('/v1/stats/:game', async (c) => {
+  const db = c.get('db');
+  const stats = await getStats(db, c.get('sessionId'), c.get('userId'), c.req.param('game'));
+  const body = statsResponseSchema.parse(stats);
+  return c.json(body);
+});
+
+app.use('/v1/archive/*', requireDb, requireSession);
+app.get('/v1/archive/:game', async (c) => {
+  const db = c.get('db');
+  const archive = await getArchive(db, c.get('sessionId'), c.get('userId'), c.req.param('game'));
+  const body = archiveResponseSchema.parse(archive);
+  return c.json(body);
+});
+
+app.use('/v1/share/*', requireDb, requireSession);
+app.get('/v1/share/:playId', async (c) => {
+  const db = c.get('db');
+  const play = await getPlayById(db, c.get('sessionId'), c.get('userId'), c.req.param('playId'));
+  if (!play) return c.json({ error: 'Not found' }, 404);
+
+  const origin = webOrigin(c.env);
+  const body = shareResponseSchema.parse({
+    playId: play.id,
+    gameId: play.gameId,
+    mode: play.mode,
+    difficulty: play.difficulty,
+    ...(play.date ? { date: play.date } : {}),
+    seed: play.seed,
+    elapsedMs: play.elapsedMs,
+    shareUrl: `${origin}/${play.gameId}`,
   });
   return c.json(body);
 });
 
-app.get('/v1/archive/:game', async (c) => {
-  const secret = sessionSecret(c.env);
-  const sessionId = await verifySignedCookie(getCookie(c, 'encore_session'), secret);
-  if (!sessionId) return c.json({ error: 'Unauthorized' }, 401);
+app.post('/v1/auth/sign-in/email', requireDb, async (c) => {
+  if (!accountsEnabled(c.env)) return c.json({ error: 'Accounts disabled' }, 403);
+  const parsed = signInEmailSchema.safeParse(await c.req.json());
+  if (!parsed.success) return c.json({ error: 'Invalid email' }, 400);
 
-  const body: ArchiveResponse = archiveResponseSchema.parse({
-    gameId: c.req.param('game'),
-    entries: [],
-  });
+  const db = c.get('db');
+  const { token } = await requestMagicLink(db, parsed.data.email, authSecret(c.env));
+  console.log(`[auth] magic link for ${parsed.data.email}: ${token}`);
+  return c.json({ ok: true });
+});
+
+app.post('/v1/auth/verify-email', requireDb, async (c) => {
+  if (!accountsEnabled(c.env)) return c.json({ error: 'Accounts disabled' }, 403);
+  const parsed = verifyEmailSchema.safeParse(await c.req.json());
+  if (!parsed.success) return c.json({ error: 'Invalid request' }, 400);
+
+  const db = c.get('db');
+  try {
+    const { userId } = await verifyMagicLink(
+      db,
+      parsed.data.email,
+      parsed.data.token,
+      authSecret(c.env),
+    );
+    const signature = await signValue(userId, sessionSecret(c.env));
+    setCookie(c, 'encore_user', `${userId}.${signature}`, {
+      httpOnly: true,
+      sameSite: 'Lax',
+      path: '/',
+      secure: c.req.url.startsWith('https'),
+      maxAge: 60 * 60 * 24 * 365,
+    });
+    const body = authSessionSchema.parse({ userId, email: parsed.data.email });
+    return c.json(body);
+  } catch {
+    return c.json({ error: 'Invalid or expired token' }, 401);
+  }
+});
+
+app.post('/v1/auth/sign-out', (c) => {
+  deleteCookie(c, 'encore_user', { path: '/' });
+  return c.json({ ok: true });
+});
+
+app.post('/v1/auth/claim', requireDb, requireSession, async (c) => {
+  if (!accountsEnabled(c.env)) return c.json({ error: 'Accounts disabled' }, 403);
+  const userId = c.get('userId');
+  if (!userId) return c.json({ error: 'Sign in required' }, 401);
+
+  const db = c.get('db');
+  const result = await claimSession(db, c.get('sessionId'), userId);
+  const body = claimResponseSchema.parse({ userId, ...result });
   return c.json(body);
 });
 

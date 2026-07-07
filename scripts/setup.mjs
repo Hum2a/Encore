@@ -27,7 +27,7 @@ execSync('node scripts/setup-dev-vars-merge.mjs', { stdio: 'inherit', cwd: fromR
 console.log('\n→ Generating signing keys (if missing)…');
 execSync('node scripts/keys-generate.mjs', { stdio: 'inherit', cwd: fromRoot() });
 
-console.log('\n→ Preparing database (stub until Phase 4)…');
+console.log('\n→ Preparing database…');
 execSync('npm run db:prepare', { stdio: 'inherit', cwd: fromRoot() });
 
 console.log('\n→ Syncing agent rules and ignore files…');

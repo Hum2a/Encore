@@ -1,0 +1,30 @@
+{
+  "name": "@encore/db",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "node -e \"const fs=require('fs');for(const d of['dist','tsconfig.tsbuildinfo']){if(fs.existsSync(d))fs.rmSync(d,{recursive:true,force:true})}\"",
+    "typecheck": "tsc -b --pretty",
+    "test:unit": "vitest run"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.44.2"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.5",
+    "@types/node": "^22.15.21",
+    "drizzle-kit": "^0.31.1",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  }
+}

@@ -3,6 +3,7 @@ import {
   archiveResponseSchema,
   completePlayRequestSchema,
   healthResponseSchema,
+  playRequestSchema,
   sessionResponseSchema,
   shareResponseSchema,
   startPlayRequestSchema,
@@ -76,6 +77,18 @@ describe('API contracts', () => {
       shareUrl: 'https://encore.example/share/abc',
     };
     expect(shareResponseSchema.parse(payload)).toEqual(payload);
+  });
+
+  it('parses play request union', () => {
+    expect(
+      playRequestSchema.parse({
+        action: 'start',
+        gameId: 'stub',
+        mode: 'daily',
+        difficulty: 'medium',
+        date: '2026-07-07',
+      }),
+    ).toMatchObject({ action: 'start', gameId: 'stub' });
   });
 
   it('rejects invalid payloads', () => {

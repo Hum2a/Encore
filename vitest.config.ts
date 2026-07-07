@@ -4,6 +4,7 @@ export default defineConfig({
   test: {
     projects: [
       'packages/shared',
+      'packages/db',
       'packages/engine-core',
       'packages/ui-kit',
       'tooling/pool-generator',

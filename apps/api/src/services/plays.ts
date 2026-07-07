@@ -1,0 +1,153 @@
+import { dailySeed, practiceSeed } from '@encore/engine-core';
+import { nextStreakState } from '@encore/db';
+import type { Pool } from '@neondatabase/serverless';
+import type { PlayRecord } from '@encore/shared';
+import type { CompletePlayBody, FailPlayBody, StartPlayBody } from '@encore/shared';
+import { type QueryFn, withRls } from '../db/client.js';
+
+function resolveSeed(body: StartPlayBody): string {
+  if (body.mode === 'daily' && body.date) {
+    return dailySeed(body.gameId, body.date, body.difficulty);
+  }
+  if (body.mode === 'archive' && body.date) {
+    return dailySeed(body.gameId, body.date, body.difficulty);
+  }
+  if (body.mode === 'practice' && body.seed) {
+    return practiceSeed(body.gameId, body.seed);
+  }
+  return body.seed ?? crypto.randomUUID();
+}
+
+function rowToPlay(row: Record<string, unknown>): PlayRecord {
+  return {
+    id: String(row.id),
+    sessionId: String(row.session_id),
+    gameId: String(row.game_id),
+    mode: row.mode as PlayRecord['mode'],
+    difficulty: row.difficulty as PlayRecord['difficulty'],
+    status: row.status as PlayRecord['status'],
+    ...(row.date ? { date: String(row.date) } : {}),
+    seed: String(row.seed),
+    elapsedMs: row.elapsed_ms === null ? null : Number(row.elapsed_ms),
+    createdAt: new Date(String(row.created_at)).toISOString(),
+    completedAt: row.completed_at ? new Date(String(row.completed_at)).toISOString() : null,
+  };
+}
+
+export async function startPlay(
+  pool: Pool,
+  sessionId: string,
+  userId: string | null,
+  body: StartPlayBody,
+): Promise<PlayRecord> {
+  const seed = resolveSeed(body);
+  const playId = crypto.randomUUID();
+
+  return withRls(pool, sessionId, userId, async (q) => {
+    const { rows } = await q(
+      `INSERT INTO plays (id, session_id, user_id, game_id, mode, difficulty, status, date, seed)
+       VALUES ($1, $2, $3, $4, $5, $6, 'started', $7, $8)
+       RETURNING *`,
+      [playId, sessionId, userId, body.gameId, body.mode, body.difficulty, body.date ?? null, seed],
+    );
+    return rowToPlay(rows[0]!);
+  });
+}
+
+export async function completePlay(
+  pool: Pool,
+  sessionId: string,
+  userId: string | null,
+  body: CompletePlayBody,
+): Promise<PlayRecord> {
+  return withRls(pool, sessionId, userId, async (q) => {
+    const { rows } = await q(
+      `UPDATE plays
+       SET status = $2, elapsed_ms = $3, moves = $4, completed_at = now()
+       WHERE id = $1 AND session_id = $5
+       RETURNING *`,
+      [body.playId, body.status, body.elapsedMs, body.moves ?? null, sessionId],
+    );
+    if (!rows[0]) throw new Error('Play not found');
+
+    const play = rows[0];
+    if (body.status === 'completed' && play.mode === 'daily' && play.date) {
+      await updateStreak(q, sessionId, userId, String(play.game_id), String(play.date));
+    }
+
+    return rowToPlay(play);
+  });
+}
+
+export async function failPlay(
+  pool: Pool,
+  sessionId: string,
+  userId: string | null,
+  body: FailPlayBody,
+): Promise<PlayRecord> {
+  return withRls(pool, sessionId, userId, async (q) => {
+    const { rows } = await q(
+      `UPDATE plays
+       SET status = 'failed', elapsed_ms = $2, completed_at = now()
+       WHERE id = $1 AND session_id = $3
+       RETURNING *`,
+      [body.playId, body.elapsedMs ?? null, sessionId],
+    );
+    if (!rows[0]) throw new Error('Play not found');
+    return rowToPlay(rows[0]);
+  });
+}
+
+async function updateStreak(
+  q: QueryFn,
+  sessionId: string,
+  userId: string | null,
+  gameId: string,
+  completedDate: string,
+): Promise<void> {
+  const { rows: existing } = await q(
+    `SELECT current_streak, max_streak, last_completed_date FROM streaks
+     WHERE session_id = $1 AND game_id = $2 LIMIT 1`,
+    [sessionId, gameId],
+  );
+
+  const prev =
+    existing[0] !== undefined
+      ? {
+          currentStreak: Number(existing[0].current_streak),
+          maxStreak: Number(existing[0].max_streak),
+          lastCompletedDate: existing[0].last_completed_date
+            ? String(existing[0].last_completed_date)
+            : null,
+        }
+      : { currentStreak: 0, maxStreak: 0, lastCompletedDate: null };
+
+  const next = nextStreakState(prev, completedDate);
+
+  if (existing[0]) {
+    await q(
+      `UPDATE streaks SET current_streak = $3, max_streak = $4, last_completed_date = $5, user_id = COALESCE($6, user_id)
+       WHERE session_id = $1 AND game_id = $2`,
+      [sessionId, gameId, next.currentStreak, next.maxStreak, next.lastCompletedDate, userId],
+    );
+  } else {
+    await q(
+      `INSERT INTO streaks (session_id, user_id, game_id, current_streak, max_streak, last_completed_date)
+       VALUES ($1, $2, $3, $4, $5, $6)`,
+      [sessionId, userId, gameId, next.currentStreak, next.maxStreak, next.lastCompletedDate],
+    );
+  }
+}
+
+export async function getPlayById(
+  pool: Pool,
+  sessionId: string,
+  userId: string | null,
+  playId: string,
+): Promise<PlayRecord | null> {
+  return withRls(pool, sessionId, userId, async (q) => {
+    const { rows } = await q(`SELECT * FROM plays WHERE id = $1 LIMIT 1`, [playId]);
+    if (!rows[0]) return null;
+    return rowToPlay(rows[0]);
+  });
+}

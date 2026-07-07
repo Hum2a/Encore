@@ -37,6 +37,30 @@ export const completePlayRequestSchema = z.object({
 });
 export type CompletePlayRequest = z.infer<typeof completePlayRequestSchema>;
 
+export const startPlayBodySchema = startPlayRequestSchema.extend({
+  action: z.literal('start'),
+});
+export type StartPlayBody = z.infer<typeof startPlayBodySchema>;
+
+export const completePlayBodySchema = completePlayRequestSchema.extend({
+  action: z.literal('complete'),
+});
+export type CompletePlayBody = z.infer<typeof completePlayBodySchema>;
+
+export const failPlayBodySchema = z.object({
+  action: z.literal('fail'),
+  playId: z.string().uuid(),
+  elapsedMs: z.number().int().nonnegative().optional(),
+});
+export type FailPlayBody = z.infer<typeof failPlayBodySchema>;
+
+export const playRequestSchema = z.discriminatedUnion('action', [
+  startPlayBodySchema,
+  completePlayBodySchema,
+  failPlayBodySchema,
+]);
+export type PlayRequest = z.infer<typeof playRequestSchema>;
+
 export const playRecordSchema = z.object({
   id: z.string().uuid(),
   sessionId: z.string().uuid(),
@@ -51,6 +75,11 @@ export const playRecordSchema = z.object({
   completedAt: z.string().datetime().nullable(),
 });
 export type PlayRecord = z.infer<typeof playRecordSchema>;
+
+export const playResponseSchema = z.object({
+  play: playRecordSchema,
+});
+export type PlayResponse = z.infer<typeof playResponseSchema>;
 
 export const statsResponseSchema = z.object({
   gameId: z.string().min(1),
@@ -96,3 +125,27 @@ export const apiErrorSchema = z.object({
   details: z.unknown().optional(),
 });
 export type ApiError = z.infer<typeof apiErrorSchema>;
+
+export const signInEmailSchema = z.object({
+  email: z.string().email(),
+});
+export type SignInEmail = z.infer<typeof signInEmailSchema>;
+
+export const verifyEmailSchema = z.object({
+  email: z.string().email(),
+  token: z.string().min(1),
+});
+export type VerifyEmail = z.infer<typeof verifyEmailSchema>;
+
+export const authSessionSchema = z.object({
+  userId: z.string().uuid(),
+  email: z.string().email(),
+});
+export type AuthSession = z.infer<typeof authSessionSchema>;
+
+export const claimResponseSchema = z.object({
+  userId: z.string().uuid(),
+  migratedPlays: z.number().int().nonnegative(),
+  migratedStreaks: z.number().int().nonnegative(),
+});
+export type ClaimResponse = z.infer<typeof claimResponseSchema>;

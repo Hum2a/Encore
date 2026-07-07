@@ -18,6 +18,7 @@ import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type Compo
 import { useParams, useSearchParams } from 'react-router-dom';
 import { loadGameBoard, loadGameModule, type StubBoardProps } from '../games/registry.js';
 import { clearPlayState, loadPlayState, playStateKey, savePlayState } from '../lib/play-state-db.js';
+import { completePlay, startPlay } from '../lib/plays.js';
 import { fetchStats } from '../lib/stats.js';
 import { ensureSession } from '../lib/session.js';
 import GenerateWorker from '../workers/generate.worker?worker';
@@ -51,6 +52,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const [BoardComponent, setBoardComponent] = useState<ComponentType<StubBoardProps> | null>(null);
   const [generationEpoch, setGenerationEpoch] = useState(0);
   const workerRef = useRef<WebWorkerClient | null>(null);
+  const playIdRef = useRef<string | null>(null);
+  const elapsedRef = useRef(0);
 
   const date = mode === 'daily' ? todayIso() : routeDate;
 
@@ -131,6 +134,18 @@ export function GameHost({ mode }: { mode: GameMode }) {
         setPuzzle(p);
         setPlayState(state);
         setRunning(true);
+        try {
+          const play = await startPlay({
+            gameId: game,
+            mode,
+            difficulty: difficulty as 'easy' | 'medium' | 'hard',
+            ...(date ? { date } : {}),
+            seed: token,
+          });
+          playIdRef.current = play.id;
+        } catch {
+          // Play recording requires DATABASE_URL — local puzzle still works
+        }
       } catch (err) {
         if (!cancelled) setError(err instanceof Error ? err.message : 'Load failed');
       } finally {
@@ -159,11 +174,21 @@ export function GameHost({ mode }: { mode: GameMode }) {
       if (result.solved) {
         setRunning(false);
         vibrate(50);
+        if (playIdRef.current) {
+          void completePlay({
+            playId: playIdRef.current,
+            status: 'completed',
+            elapsedMs: elapsedRef.current,
+          })
+            .then(() => fetchStats(game))
+            .then(setStats)
+            .catch(() => undefined);
+        }
       } else if (!result.valid) {
         vibrate([20, 40, 20]);
       }
     },
-    [playState],
+    [playState, game],
   );
 
   const onUndo = useCallback(() => {
@@ -242,7 +267,14 @@ export function GameHost({ mode }: { mode: GameMode }) {
           <div className="flex items-center justify-between gap-4 flex-wrap">
             <h1 className="text-xl font-bold capitalize">{game}</h1>
             <div className="flex items-center gap-3">
-              <Timer running={running} initialMs={elapsedMs} onTick={setElapsedMs} />
+              <Timer
+                running={running}
+                initialMs={elapsedMs}
+                onTick={(ms) => {
+                  elapsedRef.current = ms;
+                  setElapsedMs(ms);
+                }}
+              />
               <StreakBadge count={stats?.currentStreak ?? 0} />
             </div>
           </div>
