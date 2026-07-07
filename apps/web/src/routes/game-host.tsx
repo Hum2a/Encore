@@ -14,10 +14,23 @@ import {
   vibrate,
   WebWorkerClient,
 } from '@encore/ui-kit';
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentType,
+} from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { loadGameBoard, loadGameModule, type StubBoardProps } from '../games/registry.js';
-import { clearPlayState, loadPlayState, playStateKey, savePlayState } from '../lib/play-state-db.js';
+import {
+  clearPlayState,
+  loadPlayState,
+  playStateKey,
+  savePlayState,
+} from '../lib/play-state-db.js';
 import { completePlay, startPlay } from '../lib/plays.js';
 import { fetchStats } from '../lib/stats.js';
 import { ensureSession } from '../lib/session.js';

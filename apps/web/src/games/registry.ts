@@ -29,9 +29,7 @@ export interface StubBoardProps {
   solved: boolean;
 }
 
-export async function loadGameBoard(
-  gameId: string,
-): Promise<ComponentType<StubBoardProps>> {
+export async function loadGameBoard(gameId: string): Promise<ComponentType<StubBoardProps>> {
   ensureGamesRegistered();
   if (gameId !== 'stub') throw new Error(`Unknown game: ${gameId}`);
   const mod = await import('./stub-board.js');

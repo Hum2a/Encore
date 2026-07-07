@@ -34,7 +34,6 @@ export type {
 export { registerGame, getGame, listGames, clearGames } from './game/registry.js';
 export { makeUnique, type MakeUniqueOptions } from './uniqueness/make-unique.js';
 export { gradeFromSolveTrace } from './difficulty/grade.js';
-export { assertUnique, assertDeterministic, goldenSnapshot } from './testing/test-kit.js';
 export {
   stubGameModule,
   stubStrategy,

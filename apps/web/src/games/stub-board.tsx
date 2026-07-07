@@ -55,12 +55,16 @@ export function StubBoard({ puzzle, playState, onMove, onUndo, solved }: StubBoa
     if (e.key === 'ArrowLeft' && col > 0) {
       e.preventDefault();
       const grid = (e.currentTarget as HTMLElement).closest('[role="grid"]');
-      (grid?.querySelector(`[data-col="${col - 1}"] button:not([disabled])`) as HTMLElement)?.focus();
+      (
+        grid?.querySelector(`[data-col="${col - 1}"] button:not([disabled])`) as HTMLElement
+      )?.focus();
     }
     if (e.key === 'ArrowRight' && col < cols - 1) {
       e.preventDefault();
       const grid = (e.currentTarget as HTMLElement).closest('[role="grid"]');
-      (grid?.querySelector(`[data-col="${col + 1}"] button:not([disabled])`) as HTMLElement)?.focus();
+      (
+        grid?.querySelector(`[data-col="${col + 1}"] button:not([disabled])`) as HTMLElement
+      )?.focus();
     }
   };
 

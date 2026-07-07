@@ -2,7 +2,6 @@
 /**
  * Seed reference data (stub daily index). Skips when DATABASE_URL unset.
  */
-import { fromRoot } from './lib/paths.mjs';
 
 const url = process.env.DATABASE_URL?.trim();
 if (!url) {

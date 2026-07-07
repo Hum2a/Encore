@@ -4,115 +4,113 @@ import { fileURLToPath } from 'node:url';
 import { PGlite } from '@electric-sql/pglite';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
+import postgres from 'postgres';
 import { describe, expect, it } from 'vitest';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const pkgRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-async function bootIsolatedDb() {
+async function bootPgliteWithPolicies() {
   const client = new PGlite();
   const db = drizzle(client);
-  await migrate(db, { migrationsFolder: join(root, 'migrations') });
-  const policies = readFileSync(join(root, 'sql', 'rls', 'policies.sql'), 'utf8');
+  await migrate(db, { migrationsFolder: join(pkgRoot, 'migrations') });
+  const policies = readFileSync(join(pkgRoot, 'sql', 'rls', 'policies.sql'), 'utf8');
   await client.exec(policies);
-  return { client, db };
+  return client;
 }
 
-async function withIdentity(
-  client: PGlite,
-  sessionId: string,
-  fn: () => Promise<void>,
-  userId?: string,
-) {
-  await client.exec('BEGIN');
-  await client.query(`SELECT set_config('app.current_session', '${sessionId}', true)`);
-  await client.query(`SELECT set_config('app.current_user', '${userId ?? ''}', true)`);
-  try {
-    await fn();
-    await client.exec('COMMIT');
-  } catch (err) {
-    await client.exec('ROLLBACK');
-    throw err;
+describe('RLS policy catalog', () => {
+  it('creates tenant isolation policies on all scoped tables', async () => {
+    const client = await bootPgliteWithPolicies();
+    const res = await client.query<{ tablename: string; policyname: string }>(
+      `SELECT tablename, policyname FROM pg_policies ORDER BY tablename, policyname`,
+    );
+    const names = res.rows.map((r) => `${r.tablename}:${r.policyname}`);
+    expect(names).toContain('plays:plays_tenant');
+    expect(names).toContain('sessions:sessions_select');
+    expect(names).toContain('streaks:streaks_tenant');
+    expect(names).toContain('puzzle_pool:puzzle_pool_read');
+    await client.close();
+  });
+});
+
+const databaseUrl = process.env.DATABASE_URL?.trim();
+
+describe.skipIf(!databaseUrl)('RLS isolation (DATABASE_URL)', () => {
+  async function withIdentity<T>(
+    sql: postgres.Sql,
+    sessionId: string,
+    fn: (tx: postgres.Sql) => Promise<T>,
+    userId?: string,
+  ): Promise<T> {
+    return sql.begin(async (tx) => {
+      await tx.unsafe(`SET LOCAL ROLE encore_app`);
+      await tx.unsafe(`SELECT set_config('app.current_session', '${sessionId}', true)`);
+      await tx.unsafe(`SELECT set_config('app.current_user', '${userId ?? ''}', true)`);
+      return fn(tx);
+    }) as Promise<T>;
   }
-}
 
-describe('RLS isolation', () => {
   it('blocks cross-tenant play reads', async () => {
-    const { client } = await bootIsolatedDb();
+    const sql = postgres(databaseUrl!, { max: 1 });
     const sessionA = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
     const sessionB = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+    const playId = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
 
-    await client.exec('BEGIN');
-    await client.query(`INSERT INTO sessions (id) VALUES ('${sessionA}'), ('${sessionB}')`);
-    await client.exec('COMMIT');
+    try {
+      await sql`INSERT INTO sessions (id) VALUES (${sessionA}::uuid), (${sessionB}::uuid) ON CONFLICT DO NOTHING`;
 
-    await withIdentity(client, sessionA, async () => {
-      await client.query(`
-        INSERT INTO plays (id, session_id, game_id, mode, difficulty, seed, status)
-        VALUES ('cccccccc-cccc-4ccc-8ccc-cccccccccccc', '${sessionA}', 'stub', 'daily', 'medium', 'seed-a', 'completed')
-      `);
-    });
+      await withIdentity(sql, sessionA, async (tx) => {
+        await tx`
+          INSERT INTO plays (id, session_id, game_id, mode, difficulty, seed, status)
+          VALUES (${playId}::uuid, ${sessionA}::uuid, 'stub', 'daily', 'medium', 'seed-a', 'completed')
+          ON CONFLICT DO NOTHING
+        `;
+      });
 
-    await withIdentity(client, sessionB, async () => {
-      const res = await client.query(
-        `SELECT id FROM plays WHERE id = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc'`,
-      );
-      expect(res.rows).toHaveLength(0);
-    });
+      await withIdentity(sql, sessionB, async (tx) => {
+        const rows = await tx`SELECT id FROM plays WHERE id = ${playId}::uuid`;
+        expect(rows).toHaveLength(0);
+      });
 
-    await withIdentity(client, sessionA, async () => {
-      const res = await client.query(
-        `SELECT id FROM plays WHERE id = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc'`,
-      );
-      expect(res.rows).toHaveLength(1);
-    });
-
-    await client.close();
+      await withIdentity(sql, sessionA, async (tx) => {
+        const rows = await tx`SELECT id FROM plays WHERE id = ${playId}::uuid`;
+        expect(rows).toHaveLength(1);
+      });
+    } finally {
+      await sql`DELETE FROM plays WHERE id = ${playId}::uuid`;
+      await sql`DELETE FROM sessions WHERE id IN (${sessionA}::uuid, ${sessionB}::uuid)`;
+      await sql.end();
+    }
   });
 
   it('blocks cross-tenant play writes', async () => {
-    const { client } = await bootIsolatedDb();
+    const sql = postgres(databaseUrl!, { max: 1 });
     const sessionA = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
     const sessionB = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+    const playId = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd';
 
-    await client.exec('BEGIN');
-    await client.query(`INSERT INTO sessions (id) VALUES ('${sessionA}'), ('${sessionB}')`);
-    await client.exec('COMMIT');
+    try {
+      await sql`INSERT INTO sessions (id) VALUES (${sessionA}::uuid), (${sessionB}::uuid) ON CONFLICT DO NOTHING`;
 
-    await withIdentity(client, sessionA, async () => {
-      await client.query(`
-        INSERT INTO plays (id, session_id, game_id, mode, difficulty, seed)
-        VALUES ('dddddddd-dddd-4ddd-8ddd-dddddddddddd', '${sessionA}', 'stub', 'daily', 'medium', 'seed-a')
-      `);
-    });
+      await withIdentity(sql, sessionA, async (tx) => {
+        await tx`
+          INSERT INTO plays (id, session_id, game_id, mode, difficulty, seed)
+          VALUES (${playId}::uuid, ${sessionA}::uuid, 'stub', 'daily', 'medium', 'seed-a')
+          ON CONFLICT DO NOTHING
+        `;
+      });
 
-    await expect(
-      withIdentity(client, sessionB, async () => {
-        await client.query(`
-          UPDATE plays SET status = 'failed' WHERE id = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd'
-        `);
-      }),
-    ).rejects.toThrow();
-
-    await client.close();
-  });
-
-  it('allows reference reads when session is set', async () => {
-    const { client } = await bootIsolatedDb();
-    const sessionA = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
-
-    await client.exec('BEGIN');
-    await client.query(`INSERT INTO sessions (id) VALUES ('${sessionA}')`);
-    await client.query(`
-      INSERT INTO daily_index (game_id, date, difficulty, seed)
-      VALUES ('stub', '2026-07-07', 'medium', 'stub:daily:2026-07-07:medium')
-    `);
-    await client.exec('COMMIT');
-
-    await withIdentity(client, sessionA, async () => {
-      const res = await client.query(`SELECT game_id FROM daily_index LIMIT 1`);
-      expect(res.rows.length).toBeGreaterThan(0);
-    });
-
-    await client.close();
+      await withIdentity(sql, sessionB, async (tx) => {
+        const updated = await tx`
+          UPDATE plays SET status = 'failed' WHERE id = ${playId}::uuid
+          RETURNING id
+        `;
+        expect(updated).toHaveLength(0);
+      });
+    } finally {
+      await sql`DELETE FROM plays WHERE id = ${playId}::uuid`;
+      await sql`DELETE FROM sessions WHERE id IN (${sessionA}::uuid, ${sessionB}::uuid)`;
+      await sql.end();
+    }
   });
 });

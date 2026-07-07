@@ -19,7 +19,7 @@ import {
 import type { ApiEnv, SessionVariables } from './env.js';
 import { accountsEnabled, webOrigin } from './env.js';
 import { signValue, verifySignedValue } from './lib/crypto.js';
-import { createDbPool, insertSession } from './db/client.js';
+import { insertSession } from './db/client.js';
 import type { Pool } from '@neondatabase/serverless';
 import { requireDb, requireSession } from './middleware/session.js';
 import { rateLimitPlays } from './middleware/rate-limit.js';
@@ -89,7 +89,8 @@ app.post('/v1/session', requireDb, async (c) => {
 app.use('/v1/plays', requireDb, requireSession, rateLimitPlays);
 app.post('/v1/plays', async (c) => {
   const parsed = playRequestSchema.safeParse(await c.req.json());
-  if (!parsed.success) return c.json({ error: 'Invalid request', details: parsed.error.flatten() }, 400);
+  if (!parsed.success)
+    return c.json({ error: 'Invalid request', details: parsed.error.flatten() }, 400);
 
   const db = c.get('db');
   const sessionId = c.get('sessionId');

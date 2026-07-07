@@ -1,6 +1,17 @@
 -- Row Level Security policies for Encore (Phase 4).
 -- Applied by `npm run db:force-rls` after migrations.
 
+-- Application role (non-superuser) — RLS applies when API uses SET LOCAL ROLE encore_app.
+DO $$ BEGIN
+  CREATE ROLE encore_app NOLOGIN NOINHERIT;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+GRANT USAGE ON SCHEMA public TO encore_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO encore_app;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO encore_app;
+GRANT encore_app TO CURRENT_USER;
+
 -- Sessions: anyone can insert (bootstrap); reads/updates scoped to caller.
 ALTER TABLE sessions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE sessions FORCE ROW LEVEL SECURITY;

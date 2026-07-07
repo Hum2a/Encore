@@ -80,7 +80,8 @@ export function ArchiveList() {
               >
                 <span className="font-medium">{entry.date}</span>
                 <span className="text-sm text-[var(--encore-muted)]">
-                  {entry.completed ? `✓ ${formatMs(entry.elapsedMs)}` : 'Unplayed'} · {entry.difficulty}
+                  {entry.completed ? `✓ ${formatMs(entry.elapsedMs)}` : 'Unplayed'} ·{' '}
+                  {entry.difficulty}
                 </span>
               </Link>
             </li>

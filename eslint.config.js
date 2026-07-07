@@ -60,6 +60,7 @@ export default tseslint.config(
       'tooling/*/src/**/*.{ts,tsx}',
       'apps/*/src/**/*.{ts,tsx}',
     ],
+    ignores: ['**/*.test.ts'],
     languageOptions: {
       parserOptions: {
         projectService: true,
@@ -69,6 +70,14 @@ export default tseslint.config(
   },
   {
     files: ['e2e/**/*.ts', '**/*.config.ts', 'vitest.config.ts', 'playwright.config.ts'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      globals: globals.node,
+    },
+  },
+  {
+    files: ['**/*.test.ts'],
+    ...tseslint.configs.disableTypeChecked,
     languageOptions: {
       ecmaVersion: 2022,
       globals: globals.node,

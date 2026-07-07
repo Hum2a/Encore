@@ -1,7 +1,35 @@
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 5173;
 const API_PORT = 8787;
+
+function loadDotEnv(filePath: string): Record<string, string> {
+  if (!existsSync(filePath)) return {};
+  const out: Record<string, string> = {};
+  for (const line of readFileSync(filePath, 'utf8').split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eq = trimmed.indexOf('=');
+    if (eq === -1) continue;
+    out[trimmed.slice(0, eq).trim()] = trimmed.slice(eq + 1);
+  }
+  return out;
+}
+
+const root = resolve(import.meta.dirname);
+const envFromFile = {
+  ...loadDotEnv(resolve(root, '.env')),
+  ...loadDotEnv(resolve(root, 'apps/api/.dev.vars')),
+};
+
+const apiEnv = {
+  ...process.env,
+  ...envFromFile,
+  SESSION_SECRET:
+    envFromFile.SESSION_SECRET || process.env.SESSION_SECRET || 'dev-insecure-session-secret',
+};
 
 export default defineConfig({
   testDir: './e2e',
@@ -40,6 +68,7 @@ export default defineConfig({
       url: `http://localhost:${API_PORT}/v1/healthz`,
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
+      env: apiEnv,
     },
     {
       command: `npm run dev -w @encore/web -- --port ${PORT}`,
@@ -47,6 +76,7 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
       env: {
+        ...process.env,
         VITE_API_URL: `http://localhost:${API_PORT}`,
       },
     },

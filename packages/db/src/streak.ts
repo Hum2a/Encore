@@ -19,10 +19,7 @@ function dayDiff(from: string, to: string): number {
  * Compute the next streak after completing a daily on `completedDate` (YYYY-MM-DD).
  * Consecutive calendar days increment; a gap resets to 1; same-day replays are idempotent.
  */
-export function nextStreakState(
-  prev: StreakState,
-  completedDate: string,
-): StreakState {
+export function nextStreakState(prev: StreakState, completedDate: string): StreakState {
   const { lastCompletedDate } = prev;
 
   if (lastCompletedDate === completedDate) {

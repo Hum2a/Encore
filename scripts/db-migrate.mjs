@@ -2,7 +2,7 @@
 /**
  * Apply Drizzle migrations + RLS policies to DATABASE_URL (or in-memory PGlite when unset).
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { fromRoot } from './lib/paths.mjs';
 
 async function migrateNeon(url) {

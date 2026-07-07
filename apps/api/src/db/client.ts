@@ -2,7 +2,10 @@ import { Pool, neonConfig } from '@neondatabase/serverless';
 
 neonConfig.poolQueryViaFetch = true;
 
-export type QueryFn = (text: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }>;
+export type QueryFn = (
+  text: string,
+  params?: unknown[],
+) => Promise<{ rows: Record<string, unknown>[] }>;
 
 export function createDbPool(databaseUrl: string): Pool {
   return new Pool({ connectionString: databaseUrl });
@@ -17,6 +20,7 @@ export async function withRls<T>(
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
+    await client.query('SET LOCAL ROLE encore_app');
     await client.query(`SELECT set_config('app.current_session', $1, true)`, [sessionId]);
     await client.query(`SELECT set_config('app.current_user', $1, true)`, [userId ?? '']);
     const query: QueryFn = async (text, params) => {
@@ -34,18 +38,33 @@ export async function withRls<T>(
   }
 }
 
-export async function query(pool: Pool, text: string, params?: unknown[]): Promise<Record<string, unknown>[]> {
+export async function query(
+  pool: Pool,
+  text: string,
+  params?: unknown[],
+): Promise<Record<string, unknown>[]> {
   const result = await pool.query(text, params);
   return result.rows as Record<string, unknown>[];
 }
 
 /** Bootstrap insert for new sessions (RLS insert policy allows all). */
 export async function insertSession(pool: Pool, sessionId: string): Promise<void> {
-  await pool.query(
-    `INSERT INTO sessions (id, last_seen_at) VALUES ($1, now())
-     ON CONFLICT (id) DO UPDATE SET last_seen_at = now()`,
-    [sessionId],
-  );
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query('SET LOCAL ROLE encore_app');
+    await client.query(
+      `INSERT INTO sessions (id, last_seen_at) VALUES ($1, now())
+       ON CONFLICT (id) DO UPDATE SET last_seen_at = now()`,
+      [sessionId],
+    );
+    await client.query('COMMIT');
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
 }
 
 export async function touchSession(pool: Pool, sessionId: string): Promise<void> {

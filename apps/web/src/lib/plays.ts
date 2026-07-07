@@ -1,8 +1,4 @@
-import {
-  playResponseSchema,
-  type PlayRecord,
-  type PlayRequest,
-} from '@encore/shared';
+import { playResponseSchema, type PlayRecord, type PlayRequest } from '@encore/shared';
 import { apiUrl } from './session.js';
 
 export async function submitPlay(body: PlayRequest): Promise<PlayRecord> {
