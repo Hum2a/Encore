@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { UI_KIT_READY } from './index';
+import { appendOrBacktrack } from './input/pointer-path.js';
 
 describe('@encore/ui-kit', () => {
-  it('is a stub until Phase 3', () => {
-    expect(UI_KIT_READY).toBe(false);
+  it('exports pointer path utilities', () => {
+    expect(appendOrBacktrack([], { row: 0, col: 0 })).toEqual([{ row: 0, col: 0 }]);
   });
 });

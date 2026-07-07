@@ -10,5 +10,9 @@
     "types": ["vite/client"]
   },
   "include": ["src"],
-  "references": [{ "path": "../../packages/shared" }]
+  "references": [
+    { "path": "../../packages/shared" },
+    { "path": "../../packages/engine-core" },
+    { "path": "../../packages/ui-kit" }
+  ]
 }

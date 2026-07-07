@@ -22,6 +22,7 @@ export default tseslint.config(
       '**/dist/**',
       '**/.wrangler/**',
       'docs/generated/**',
+      'apps/web/public/sw.js',
       'node_modules',
       '.turbo',
       'coverage',
@@ -35,7 +36,7 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   deterministicNoRandom,
   {
-    files: ['apps/web/src/**/*.{ts,tsx}'],
+    files: ['apps/web/src/**/*.{ts,tsx}', 'packages/ui-kit/src/**/*.{ts,tsx}'],
     plugins: { 'react-hooks': reactHooks, 'react-refresh': reactRefresh },
     languageOptions: {
       ecmaVersion: 2022,

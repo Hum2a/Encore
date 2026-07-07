@@ -1,0 +1,71 @@
+:root {
+  --encore-bg: #f4f6fb;
+  --encore-surface: #ffffff;
+  --encore-text: #1a1d2e;
+  --encore-muted: #5c6578;
+  --encore-accent: #2563eb;
+  --encore-accent-hover: #1d4ed8;
+  --encore-success: #047857;
+  --encore-danger: #b91c1c;
+  --encore-border: #d8dee9;
+  --encore-focus: #f59e0b;
+  --encore-cell-open: #eef2ff;
+  --encore-cell-wall: #94a3b8;
+  --encore-cell-trace: #2563eb;
+  --encore-cell-trace-pattern: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 3px,
+    rgba(37, 99, 235, 0.15) 3px,
+    rgba(37, 99, 235, 0.15) 6px
+  );
+  --encore-cell-selected: #7c3aed;
+  --encore-cell-selected-pattern: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 2px,
+    rgba(124, 58, 237, 0.2) 2px,
+    rgba(124, 58, 237, 0.2) 4px
+  );
+  --encore-radius: 0.75rem;
+  --encore-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --encore-safe-top: env(safe-area-inset-top, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.encore-board {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.encore-focus-ring:focus-visible {
+  outline: 2px solid var(--encore-focus);
+  outline-offset: 2px;
+}
+
+.encore-cell-wall {
+  background-color: var(--encore-cell-wall);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.12) 2px,
+    rgba(0, 0, 0, 0.12) 4px
+  );
+}
+
+.encore-cell-trace {
+  background-color: var(--encore-cell-trace);
+  background-image: var(--encore-cell-trace-pattern);
+}

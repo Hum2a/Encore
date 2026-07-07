@@ -1,9 +1,11 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Encore shell', () => {
-  test('renders title and API health', async ({ page }) => {
+test.describe('Encore', () => {
+  test('redirects home to stub daily game', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'Encore' })).toBeVisible();
-    await expect(page.getByText('API healthy')).toBeVisible({ timeout: 30_000 });
+    await expect(page).toHaveURL(/\/stub$/, { timeout: 15_000 });
+    await expect(page.getByRole('grid', { name: 'Stub puzzle board' })).toBeVisible({
+      timeout: 30_000,
+    });
   });
 });

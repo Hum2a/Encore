@@ -54,4 +54,4 @@ encore/
 
 ## Phase
 
-**P2** complete — `shared` contracts + `engine-core` (RNG, grid, GameModule, uniqueness harness). Next: **P3** (`ui-kit` + app shells).
+**P3** complete — touch-first shell, stub game, PWA, session bootstrap. Next: **P4** (persistence, auth, RLS).

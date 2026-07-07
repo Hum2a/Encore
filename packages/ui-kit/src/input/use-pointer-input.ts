@@ -1,0 +1,182 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  appendOrBacktrack,
+  nearestCell,
+  tapExtend,
+  type CellCoord,
+  type CellRect,
+} from './pointer-path.js';
+
+export interface PointerInputHandlers {
+  onCellPress?: (cell: CellCoord, event: PointerEvent) => void;
+  onDragEnterCell?: (cell: CellCoord, path: readonly CellCoord[]) => void;
+  onCellRelease?: (cell: CellCoord, path: readonly CellCoord[], event: PointerEvent) => void;
+  onLongPress?: (cell: CellCoord, event: PointerEvent) => void;
+}
+
+export interface UsePointerInputOptions extends PointerInputHandlers {
+  /** Cell hit targets in board-local coordinates */
+  getCellRects: () => readonly CellRect[];
+  /** Snap tolerance in px. Default 12 */
+  snapTolerance?: number;
+  /** Long-press threshold ms. Default 500 */
+  longPressMs?: number;
+  /** Orthogonal adjacency check for tap-to-extend */
+  isAdjacent?: (from: CellCoord, to: CellCoord) => boolean;
+  disabled?: boolean;
+}
+
+export interface UsePointerInputResult {
+  path: readonly CellCoord[];
+  clearPath: () => void;
+  pointerHandlers: {
+    onPointerDown: (e: React.PointerEvent) => void;
+    onPointerMove: (e: React.PointerEvent) => void;
+    onPointerUp: (e: React.PointerEvent) => void;
+    onPointerCancel: (e: React.PointerEvent) => void;
+  };
+}
+
+export function usePointerInput(options: UsePointerInputOptions): UsePointerInputResult {
+  const {
+    getCellRects,
+    snapTolerance = 12,
+    longPressMs = 500,
+    isAdjacent = (a, b) => Math.abs(a.row - b.row) + Math.abs(a.col - b.col) === 1,
+    disabled = false,
+    onCellPress,
+    onDragEnterCell,
+    onCellRelease,
+    onLongPress,
+  } = options;
+
+  const [path, setPath] = useState<readonly CellCoord[]>([]);
+  const pathRef = useRef(path);
+  pathRef.current = path;
+  const activePointerId = useRef<number | null>(null);
+  const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dragging = useRef(false);
+  const lastCell = useRef<CellCoord | null>(null);
+
+  const clearLongPress = useCallback(() => {
+    if (longPressTimer.current) {
+      clearTimeout(longPressTimer.current);
+      longPressTimer.current = null;
+    }
+  }, []);
+
+  const clearPath = useCallback(() => {
+    setPath([]);
+    lastCell.current = null;
+  }, []);
+
+  const cellAt = useCallback(
+    (clientX: number, clientY: number, board: HTMLElement): CellCoord | null => {
+      const rect = board.getBoundingClientRect();
+      return nearestCell(clientX - rect.left, clientY - rect.top, getCellRects(), snapTolerance);
+    },
+    [getCellRects, snapTolerance],
+  );
+
+  const applyCell = useCallback(
+    (cell: CellCoord, board: HTMLElement, drag: boolean) => {
+      if (
+        lastCell.current &&
+        cell.row === lastCell.current.row &&
+        cell.col === lastCell.current.col
+      ) {
+        return;
+      }
+
+      lastCell.current = cell;
+      setPath((prev) => {
+        const next = drag ? appendOrBacktrack(prev, cell) : tapExtend(prev, cell, isAdjacent);
+        onDragEnterCell?.(cell, next);
+        return next;
+      });
+    },
+    [isAdjacent, onDragEnterCell],
+  );
+
+  const onPointerDown = useCallback(
+    (e: React.PointerEvent) => {
+      if (disabled || e.isPrimary === false) return;
+      if (activePointerId.current !== null) return;
+
+      const board = e.currentTarget as HTMLElement;
+      const cell = cellAt(e.clientX, e.clientY, board);
+      if (!cell) return;
+
+      activePointerId.current = e.pointerId;
+      dragging.current = false;
+      lastCell.current = cell;
+      board.setPointerCapture(e.pointerId);
+
+      setPath((prev) => tapExtend(prev, cell, isAdjacent));
+      onCellPress?.(cell, e.nativeEvent);
+
+      clearLongPress();
+      longPressTimer.current = setTimeout(() => {
+        if (activePointerId.current === e.pointerId) {
+          onLongPress?.(cell, e.nativeEvent);
+        }
+      }, longPressMs);
+    },
+    [cellAt, clearLongPress, disabled, isAdjacent, longPressMs, onCellPress, onLongPress],
+  );
+
+  const onPointerMove = useCallback(
+    (e: React.PointerEvent) => {
+      if (disabled || e.pointerId !== activePointerId.current) return;
+
+      const board = e.currentTarget as HTMLElement;
+      dragging.current = true;
+      clearLongPress();
+
+      const events =
+        typeof e.nativeEvent.getCoalescedEvents === 'function'
+          ? e.nativeEvent.getCoalescedEvents()
+          : [e.nativeEvent];
+
+      for (const pe of events) {
+        const cell = cellAt(pe.clientX, pe.clientY, board);
+        if (cell) applyCell(cell, board, true);
+      }
+    },
+    [applyCell, cellAt, clearLongPress, disabled],
+  );
+
+  const finish = useCallback(
+    (e: React.PointerEvent) => {
+      if (e.pointerId !== activePointerId.current) return;
+      clearLongPress();
+
+      const board = e.currentTarget as HTMLElement;
+      try {
+        board.releasePointerCapture(e.pointerId);
+      } catch {
+        // ignore
+      }
+
+      const cell = cellAt(e.clientX, e.clientY, board) ?? lastCell.current;
+      if (cell) onCellRelease?.(cell, pathRef.current, e.nativeEvent);
+
+      activePointerId.current = null;
+      dragging.current = false;
+    },
+    [cellAt, clearLongPress, onCellRelease],
+  );
+
+  useEffect(() => () => clearLongPress(), [clearLongPress]);
+
+  return {
+    path,
+    clearPath,
+    pointerHandlers: {
+      onPointerDown,
+      onPointerMove,
+      onPointerUp: finish,
+      onPointerCancel: finish,
+    },
+  };
+}

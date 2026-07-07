@@ -1,12 +1,19 @@
 import { resolve } from 'node:path';
-import { defineConfig } from 'vite';
+import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
       '@encore/shared': resolve(__dirname, '../../packages/shared/src/index.ts'),
+      '@encore/engine-core': resolve(__dirname, '../../packages/engine-core/src/index.ts'),
+      '@encore/ui-kit': resolve(__dirname, '../../packages/ui-kit/src/index.ts'),
+      '@encore/ui-kit/tokens.css': resolve(
+        __dirname,
+        '../../packages/ui-kit/src/tokens/tokens.css',
+      ),
     },
   },
   server: {

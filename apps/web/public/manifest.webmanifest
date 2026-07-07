@@ -1,0 +1,17 @@
+{
+  "name": "Encore",
+  "short_name": "Encore",
+  "description": "Daily grid logic puzzles with infinite practice",
+  "start_url": "/stub",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

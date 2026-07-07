@@ -103,10 +103,12 @@ export const stubGameModule: GameModule<StubPuzzle, StubSolution, StubMove, Stub
 
   applyMove(state, move): MoveResult<StubPlayState> {
     const guesses = [...state.guesses, move.guess];
-    const solved = move.guess === candidates(state.puzzle)[0];
+    const valid = candidates(state.puzzle).includes(move.guess);
+    const solution = solvePuzzle(state.puzzle, 1)[0]?.value;
+    const solved = valid && move.guess === solution;
     return {
       state: { ...state, guesses, solved },
-      valid: candidates(state.puzzle).includes(move.guess),
+      valid,
       solved,
     };
   },
@@ -116,9 +118,9 @@ export const stubGameModule: GameModule<StubPuzzle, StubSolution, StubMove, Stub
   },
 
   hint(state): Hint<StubMove> | null {
-    const answer = candidates(state.puzzle)[0];
+    const answer = solvePuzzle(state.puzzle, 1)[0]?.value;
     if (answer === undefined) return null;
-    return { move: { guess: answer }, reason: 'Only remaining candidate' };
+    return { move: { guess: answer }, reason: 'Unique solution' };
   },
 
   encode(puzzle) {
