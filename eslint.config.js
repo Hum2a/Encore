@@ -20,6 +20,8 @@ export default tseslint.config(
   {
     ignores: [
       '**/dist/**',
+      '**/.wrangler/**',
+      'docs/generated/**',
       'node_modules',
       '.turbo',
       'coverage',

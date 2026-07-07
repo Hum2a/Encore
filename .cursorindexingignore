@@ -1,3 +1,5 @@
+# do not edit — generated from scripts/ignore-base.mjs
+
 node_modules/
 dist/
 .turbo/
@@ -7,3 +9,5 @@ reports/
 playwright-report/
 test-results/
 package-lock.json
+**/*.tsbuildinfo
+docs/generated/

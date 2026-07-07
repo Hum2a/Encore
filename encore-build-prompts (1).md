@@ -26,6 +26,7 @@ Whole-task DoD = `npm run check && npm run test:ci && npm run build` green, drif
 ## Phase 0 — Workspaces, tooling & quality foundation
 
 **Prompt:**
+
 ```
 Scaffold an npm-workspaces monorepo "encore" per spec §7.2, plus the quality tooling. Create:
 
@@ -48,7 +49,9 @@ Scaffold an npm-workspaces monorepo "encore" per spec §7.2, plus the quality to
 
 Do NOT implement game logic, UI input, DB, or release automation yet.
 ```
+
 **Acceptance criteria**
+
 - `npm install && npm run check && npm run build && npm run test:e2e` pass locally.
 - web pings api /v1/healthz in dev; `typecheck` is incremental (tsc -b). No Math.random/Date.now lint violations.
 - `ship-it`, `doctor`, `clean`, `reset` exist and behave; ADRs present.
@@ -58,6 +61,7 @@ Do NOT implement game logic, UI input, DB, or release automation yet.
 ## Phase 1 — DX, governance & release plumbing
 
 **Prompt:**
+
 ```
 Add the developer-experience, governance, and release automation per spec §12, §15, §16. All scripts
 IDEMPOTENT and printing a clear summary.
@@ -101,7 +105,9 @@ CI/CD:
   deploy:preview (throwaway); deploy:staging; deploy:prod guarded (protected branch / release tag). Prints URL + version.
 - release.yml: Changesets release; tag push triggers prod deploy + release:board.
 ```
+
 **Acceptance criteria**
+
 - Fresh clone → `npm run setup` → `npm run dev` works following the README only.
 - Editing AGENTS.md then `rules:sync` regenerates all agent files; `rules:check` fails if stale. Same for `ignore:sync`/`ignore:check`.
 - `setup:env:merge` adds only missing keys and never clobbers existing values (tested).
@@ -114,6 +120,7 @@ CI/CD:
 ## Phase 2 — `packages/shared` + `engine-core`
 
 **Prompt:**
+
 ```
 Implement packages/shared and packages/engine-core per spec §6–§7.
 
@@ -133,7 +140,9 @@ packages/engine-core (framework-free, zero runtime deps):
 
 (Global deliverables apply — scripts, tests, docs/ADR, drift.)
 ```
+
 **Acceptance criteria**
+
 - RNG deterministic (same seed ⇒ same sequence). `makeUnique` only returns unique boards (tested via stub).
 - engine-core has no React/Hono/DB deps; lint confirms no Math.random/Date.now. `docs:api` generates reference for shared + engine-core.
 
@@ -142,6 +151,7 @@ packages/engine-core (framework-free, zero runtime deps):
 ## Phase 3 — `ui-kit` + app shells (responsive + touch-first)
 
 **Prompt:**
+
 ```
 Build packages/ui-kit and wire apps/web into a game-agnostic, touch-first responsive shell per spec §9.
 Styling: Tailwind for chrome/layout + CSS custom-property design tokens (colourblind-safe); board overlay in SVG/canvas.
@@ -171,7 +181,9 @@ apps/api: POST /v1/session (signed httpOnly anon cookie); stub stats/archive.
 Tests: unit (gesture logic); E2E mobile+desktop (emulated touch): drag-trace solves a stub; tap-to-extend
 solves; bottom-bar reachable small-viewport; refresh resumes; test:a11y (axe) passes; test:visual baseline.
 ```
+
 **Acceptance criteria**
+
 - /:game renders the responsive shell with a stub board generated in a Web Worker; session requested.
 - Drag traces + back-track undoes; same board solvable by tap-to-extend; mobile E2E passes with touch; no scroll/zoom on drag; bottom bar thumb-reachable.
 - Keyboard-only play works; `test:a11y` green; refresh restores from IndexedDB.
@@ -181,6 +193,7 @@ solves; bottom-bar reachable small-viewport; refresh resumes; test:a11y (axe) pa
 ## Phase 4 — Persistence, Auth & RLS
 
 **Prompt:**
+
 ```
 Add Neon + Drizzle persistence, the auth system, and RLS per spec §8, §10, §14.
 
@@ -209,7 +222,9 @@ Tests: streak math (increment on consecutive days; reset on gap), play recording
 session issue/verify, claim/merge, and test:rls (cross-tenant blocked). E2E: complete a daily → streak
 increments; with ENABLE_ACCOUNTS on, sign up + claim migrates stats. test:contracts green (shared DTOs).
 ```
+
 **Acceptance criteria**
+
 - Migrations run + reverse clean on a fresh Neon branch (CI). RLS forced on all tables; `db:rls:check`/`test:rls` prove cross-tenant is blocked.
 - Anonymous play works with no account; protected routes reject missing/invalid sessions.
 - Consecutive-day completion increments the streak; a gap resets it. With ENABLE_ACCOUNTS=true, sign-up + claim migrates the anon session's stats.

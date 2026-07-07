@@ -1,0 +1,18 @@
+# Cloudflare Workers local dev vars (apps/api)
+# Copy/sync via setup:dev-vars:merge — never commit real values
+
+# ── App ──────────────────────────────────────────────────────────────────────
+ENVIRONMENT=development
+VERSION=0.0.0
+
+# ── Auth ─────────────────────────────────────────────────────────────────────
+SESSION_SECRET=
+BETTER_AUTH_SECRET=
+ENABLE_ACCOUNTS=false
+
+# ── Database (Phase 4) ─────────────────────────────────────────────────────
+DATABASE_URL=
+
+# ── Internal ─────────────────────────────────────────────────────────────────
+# CRON_SECRET=
+# ANTHROPIC_API_KEY=

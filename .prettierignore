@@ -1,6 +1,4 @@
-encore-build-prompts (1).md
-encore-specification (1).md
-
+node_modules
 dist
 .turbo
 coverage
@@ -8,3 +6,11 @@ reports
 .wrangler
 .output
 *.log
+.aider.conf.yml
+CLAUDE.md
+.windsurfrules
+.cursor/
+
+encore-build-prompts (1).md
+encore-specification (1).md
+docs/generated/

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": ["packages/shared/src/index.ts", "packages/engine-core/src/index.ts"],
+  "out": "docs/generated/api",
+  "name": "Encore API",
+  "readme": "none",
+  "excludePrivate": true,
+  "excludeInternal": true,
+  "skipErrorChecking": true
+}

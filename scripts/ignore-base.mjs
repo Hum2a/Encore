@@ -1,0 +1,101 @@
+/** Shared ignore patterns for ignore:sync */
+
+export const BANNER = '# do not edit — generated from scripts/ignore-base.mjs';
+
+/** Patterns for .gitignore */
+export const GITIGNORE = [
+  '# Dependencies',
+  'node_modules/',
+  '',
+  '# Build output',
+  'dist/',
+  '.turbo/',
+  '.wrangler/',
+  '.output/',
+  'coverage/',
+  'reports/',
+  '',
+  '# Environment & secrets',
+  '.env',
+  '.env.*',
+  '!.env.example',
+  '.dev.vars',
+  '!.dev.vars.example',
+  '*.pem',
+  '*.key',
+  '',
+  '# Logs & caches',
+  '*.log',
+  'npm-debug.log*',
+  '.eslintcache',
+  '',
+  '# OS & editor',
+  '.DS_Store',
+  'Thumbs.db',
+  '.idea/',
+  '.vscode/*',
+  '!.vscode/extensions.json',
+  '',
+  '# Playwright',
+  'test-results/',
+  'playwright-report/',
+  'blob-report/',
+  'playwright/.cache/',
+  '',
+  '# Release drafts',
+  'docs/herald-draft.md',
+];
+
+/** Extra hard-excludes for Cursor (secrets, build, large media) */
+export const CURSORIGNORE_EXTRA = [
+  '# Secrets & environment',
+  '.env',
+  '.env.*',
+  '!.env.example',
+  '.dev.vars',
+  '!.dev.vars.example',
+  '*.pem',
+  '*.key',
+  '',
+  '# Large media',
+  '*.mp4',
+  '*.mov',
+  '*.zip',
+  '*.tar.gz',
+  '*.wasm',
+];
+
+/** Index-exclude but keep readable in Cursor */
+export const CURSORINDEXINGIGNORE = [
+  'node_modules/',
+  'dist/',
+  '.turbo/',
+  '.wrangler/',
+  'coverage/',
+  'reports/',
+  'playwright-report/',
+  'test-results/',
+  'package-lock.json',
+  '**/*.tsbuildinfo',
+  'docs/generated/',
+];
+
+/** Aider ignore — same as gitignore core + cursor hard excludes */
+export const AIDERIGNORE = [
+  'node_modules/',
+  'dist/',
+  '.turbo/',
+  '.wrangler/',
+  'coverage/',
+  'reports/',
+  '.env',
+  '.env.*',
+  '!.env.example',
+  '.dev.vars',
+  '!.dev.vars.example',
+  '*.pem',
+  '*.key',
+  'package-lock.json',
+  'test-results/',
+  'playwright-report/',
+];
