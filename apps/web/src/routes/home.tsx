@@ -1,0 +1,78 @@
+import { Link } from 'react-router-dom';
+import { listPlayerGames, type PlayerCatalogEntry } from '../games/registry.js';
+
+function ModeRail({ gameId }: { gameId: string }) {
+  return (
+    <div className="home-mode-rail" role="group" aria-label={`${gameId} play modes`}>
+      <Link className="home-mode-link home-mode-link--primary" to={`/${gameId}`}>
+        Today
+      </Link>
+      <Link className="home-mode-link" to={`/${gameId}/practice`}>
+        Practice
+      </Link>
+      <Link className="home-mode-link" to={`/${gameId}/archive`}>
+        Archive
+      </Link>
+    </div>
+  );
+}
+
+function GameRow({ entry, index }: { entry: PlayerCatalogEntry; index: number }) {
+  const live = entry.status === 'live';
+
+  return (
+    <li
+      className={`home-game-row${live ? '' : ' home-game-row--soon'}`}
+      style={{ animationDelay: `${0.12 + index * 0.08}s` }}
+      aria-disabled={live ? undefined : true}
+    >
+      <div className="home-game-row__copy">
+        <div className="home-game-row__titles">
+          <h3 className="home-game-row__name">{entry.displayName}</h3>
+          <span className="home-game-row__genre">{entry.genre}</span>
+        </div>
+        <p className="home-game-row__blurb">{entry.blurb}</p>
+      </div>
+      {live ? (
+        <ModeRail gameId={entry.id} />
+      ) : (
+        <span className="home-game-row__status">Coming soon</span>
+      )}
+    </li>
+  );
+}
+
+export function Home() {
+  const games = listPlayerGames();
+
+  return (
+    <div className="home">
+      <div className="home-atmosphere" aria-hidden="true" />
+
+      <header className="home-hero">
+        <p className="home-hero__eyebrow">Daily grid logic</p>
+        <h1 className="home-hero__brand">Encore</h1>
+        <p className="home-hero__tagline">Infinite practice. Replay any day.</p>
+        <div className="home-hero__ctas">
+          <a className="home-cta home-cta--primary" href="#games">
+            Choose a game
+          </a>
+          <Link className="home-cta home-cta--secondary" to="/zip">
+            Play Zip today
+          </Link>
+        </div>
+      </header>
+
+      <section id="games" className="home-games" aria-labelledby="games-heading">
+        <h2 id="games-heading" className="home-games__heading">
+          Select game
+        </h2>
+        <ul className="home-games__list">
+          {games.map((entry, index) => (
+            <GameRow key={entry.id} entry={entry} index={index} />
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}

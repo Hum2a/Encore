@@ -25,7 +25,7 @@ import {
   useState,
   type ComponentType,
 } from 'react';
-import { useParams, useSearchParams } from 'react-router-dom';
+import { useParams, useSearchParams, Link } from 'react-router-dom';
 import {
   isKnownGame,
   loadGameBoard,
@@ -87,6 +87,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const workerRef = useRef<WebWorkerClient | null>(null);
   const playIdRef = useRef<string | null>(null);
   const elapsedRef = useRef(0);
+  const sessionReadyRef = useRef(false);
 
   const date = mode === 'daily' ? todayIso() : routeDate;
 
@@ -96,9 +97,24 @@ export function GameHost({ mode }: { mode: GameMode }) {
   );
 
   useEffect(() => {
+    let cancelled = false;
     ensureSession()
-      .then(() => setSessionReady(true))
-      .catch((err: unknown) => setError(err instanceof Error ? err.message : 'Session failed'));
+      .then(() => {
+        if (!cancelled) {
+          sessionReadyRef.current = true;
+          setSessionReady(true);
+        }
+      })
+      .catch(() => {
+        // Session/DB optional for local play — puzzle still loads
+        if (!cancelled) {
+          sessionReadyRef.current = false;
+          setSessionReady(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
@@ -125,7 +141,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
         if (!cancelled) setBoardComponent(() => Board);
       })
       .catch((err: unknown) => {
-        if (!cancelled) setError(err instanceof Error ? err.message : 'Unknown game');
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : 'Unknown game');
+          setLoading(false);
+        }
       });
     return () => {
       cancelled = true;
@@ -133,7 +152,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   }, [game]);
 
   useEffect(() => {
-    if (!sessionReady || !BoardComponent || !gameModule || !isKnownGame(game)) return;
+    if (!BoardComponent || !gameModule || !isKnownGame(game)) return;
 
     const mod = gameModule;
     let cancelled = false;
@@ -169,17 +188,19 @@ export function GameHost({ mode }: { mode: GameMode }) {
         setPuzzle(p);
         setPlayState(state);
         setRunning(true);
-        try {
-          const play = await startPlay({
-            gameId: game,
-            mode,
-            difficulty: difficulty as 'easy' | 'medium' | 'hard',
-            ...(date ? { date } : {}),
-            seed: token,
-          });
-          playIdRef.current = play.id;
-        } catch {
-          // Play recording requires DATABASE_URL — local puzzle still works
+        if (sessionReadyRef.current) {
+          try {
+            const play = await startPlay({
+              gameId: game,
+              mode,
+              difficulty: difficulty as 'easy' | 'medium' | 'hard',
+              ...(date ? { date } : {}),
+              seed: token,
+            });
+            playIdRef.current = play.id;
+          } catch {
+            // Play recording requires DATABASE_URL — local puzzle still works
+          }
         }
       } catch (err) {
         if (!cancelled) setError(err instanceof Error ? err.message : 'Load failed');
@@ -194,7 +215,6 @@ export function GameHost({ mode }: { mode: GameMode }) {
       client.terminate();
     };
   }, [
-    sessionReady,
     BoardComponent,
     gameModule,
     game,
@@ -310,15 +330,15 @@ export function GameHost({ mode }: { mode: GameMode }) {
     return <p className="p-8">Unknown game: {game}</p>;
   }
 
-  if (loading || !BoardComponent || !gameModule) {
+  if (error) return <p className="p-8 text-[var(--encore-danger)]">{error}</p>;
+
+  if (loading || !BoardComponent || !gameModule || !puzzle || !playState) {
     return (
       <p className="p-8" role="status">
         Loading puzzle…
       </p>
     );
   }
-  if (error) return <p className="p-8 text-[var(--encore-danger)]">{error}</p>;
-  if (!puzzle || !playState) return null;
 
   const Board = BoardComponent;
 
@@ -327,7 +347,35 @@ export function GameHost({ mode }: { mode: GameMode }) {
       <AppShell
         header={
           <div className="flex items-center justify-between gap-4 flex-wrap">
-            <h1 className="text-xl font-bold capitalize">{gameModule.displayName}</h1>
+            <div className="play-nav">
+              <Link to="/" className="play-nav__home encore-focus-ring">
+                Encore
+              </Link>
+              <h1 className="play-nav__title">{gameModule.displayName}</h1>
+              <div className="play-nav__modes" role="navigation" aria-label="Game modes">
+                <Link
+                  to={`/${game}`}
+                  className={`play-nav__mode encore-focus-ring${mode === 'daily' ? ' play-nav__mode--active' : ''}`}
+                  aria-current={mode === 'daily' ? 'page' : undefined}
+                >
+                  Today
+                </Link>
+                <Link
+                  to={`/${game}/practice`}
+                  className={`play-nav__mode encore-focus-ring${mode === 'practice' ? ' play-nav__mode--active' : ''}`}
+                  aria-current={mode === 'practice' ? 'page' : undefined}
+                >
+                  Practice
+                </Link>
+                <Link
+                  to={`/${game}/archive`}
+                  className={`play-nav__mode encore-focus-ring${mode === 'archive' ? ' play-nav__mode--active' : ''}`}
+                  aria-current={mode === 'archive' ? 'page' : undefined}
+                >
+                  Archive
+                </Link>
+              </div>
+            </div>
             <div className="flex items-center gap-3">
               <Timer
                 running={running}

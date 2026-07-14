@@ -1,14 +1,19 @@
 :root {
   --encore-bg: #f4f6fb;
   --encore-surface: #ffffff;
+  --encore-surface-elevated: #eef2f8;
   --encore-text: #1a1d2e;
+  --encore-ink: #0f1219;
   --encore-muted: #5c6578;
   --encore-accent: #2563eb;
   --encore-accent-hover: #1d4ed8;
+  --encore-highlight: #3b82f6;
   --encore-success: #047857;
   --encore-danger: #b91c1c;
   --encore-border: #d8dee9;
   --encore-focus: #f59e0b;
+  --encore-font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --encore-font-ui: 'Source Sans 3', system-ui, -apple-system, Segoe UI, sans-serif;
   --encore-cell-open: #eef2ff;
   --encore-cell-wall: #94a3b8;
   --encore-cell-trace: #2563eb;

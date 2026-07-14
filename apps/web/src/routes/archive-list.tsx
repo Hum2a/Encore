@@ -54,6 +54,11 @@ export function ArchiveList() {
   return (
     <main className="mx-auto max-w-lg p-6 space-y-6">
       <header className="space-y-2">
+        <p>
+          <Link to="/" className="play-nav__home encore-focus-ring text-sm">
+            Encore
+          </Link>
+        </p>
         <h1 className="text-2xl font-bold capitalize">{game} archive</h1>
         <p className="text-sm text-[var(--encore-muted)]">
           Replay any past daily puzzle. Stats sync in a later phase.

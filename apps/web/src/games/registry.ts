@@ -9,6 +9,45 @@ const modules: Record<string, AnyGameModule> = {
   zip: zipGameModule as AnyGameModule,
 };
 
+export type CatalogStatus = 'live' | 'coming_soon';
+
+export interface PlayerCatalogEntry {
+  readonly id: string;
+  readonly displayName: string;
+  readonly genre: string;
+  readonly blurb: string;
+  readonly status: CatalogStatus;
+}
+
+/** Player-facing catalog — Stub stays off this list for marketing/home UI. */
+export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
+  {
+    id: 'zip',
+    displayName: 'Zip',
+    genre: 'Path fill',
+    blurb: 'One continuous line through numbered waypoints — fill every cell.',
+    status: 'live',
+  },
+  {
+    id: 'patches',
+    displayName: 'Patches',
+    genre: 'Rectangle tiling',
+    blurb: 'Carve the grid into rectangles that fit the clues.',
+    status: 'coming_soon',
+  },
+  {
+    id: 'wend',
+    displayName: 'Wend',
+    genre: 'Word path',
+    blurb: 'Trace a path that spells the answers in order.',
+    status: 'coming_soon',
+  },
+];
+
+export function listPlayerGames(): readonly PlayerCatalogEntry[] {
+  return PLAYER_CATALOG;
+}
+
 export interface GameBoardProps {
   puzzle: unknown;
   playState: unknown;
