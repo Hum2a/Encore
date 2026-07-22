@@ -8,6 +8,8 @@ export type ApiEnv = {
   ENVIRONMENT?: string;
   RESEND_API_KEY?: string;
   EMAIL_FROM?: string;
+  /** Workers Static Assets binding (SPA). Present when deployed with [assets]. */
+  ASSETS?: Fetcher;
 };
 
 export type SessionVariables = {

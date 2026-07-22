@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { execSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fromRoot } from './lib/paths.mjs';
 
 const env = process.argv[2] ?? 'staging';
@@ -12,50 +12,60 @@ if (!valid.includes(env)) {
 
 const version = JSON.parse(readFileSync(fromRoot('package.json'), 'utf8')).version;
 
-if (env === 'preview') {
-  console.log('deploy:preview — building web…');
-  execSync('npm run build -w @encore/web', { stdio: 'inherit', cwd: fromRoot() });
-  console.log('deploy:preview — deploying throwaway Pages preview…');
-  execSync('npx wrangler pages deploy apps/web/dist --project-name encore-web-preview', {
-    stdio: 'inherit',
-    cwd: fromRoot(),
-  });
-  console.log(`\ndeploy:preview — done (v${version}).\n`);
-  process.exit(0);
-}
-
-const wranglerEnv = env === 'production' ? 'production' : 'staging';
-
-console.log(`deploy:${env} — migrate (stub until Phase 4)…`);
-execSync(`npm run db:migrate:${wranglerEnv === 'production' ? 'prod' : 'staging'}`, {
-  stdio: 'inherit',
-  cwd: fromRoot(),
-});
-
-console.log(`deploy:${env} — deploying API…`);
-execSync(`npm run deploy -w @encore/api -- --env ${wranglerEnv}`, {
-  stdio: 'inherit',
-  cwd: fromRoot(),
-});
-
-console.log(`deploy:${env} — deploying web…`);
-execSync(`npm run deploy:web:${wranglerEnv === 'production' ? 'prod' : 'staging'}`, {
-  stdio: 'inherit',
-  cwd: fromRoot(),
-});
-
 const urls = {
+  preview: {
+    web: '(workers.dev URL for encore-preview)',
+    note: 'unified Worker preview — no custom domain',
+  },
   staging: {
-    web: 'https://encore-web-staging.pages.dev',
-    api: 'https://encore-api-staging.workers.dev',
+    web: 'https://staging.encore.casa',
+    note: 'unified Worker (SPA + /v1 API)',
   },
   production: {
-    web: 'https://encore-web.pages.dev',
-    api: 'https://encore-api-production.workers.dev',
+    web: 'https://encore.casa',
+    note: 'unified Worker (SPA + /v1 API)',
   },
 };
 
-const u = urls[env] ?? urls.staging;
+function buildWebSameOrigin() {
+  console.log('deploy — building web (same-origin /v1)…');
+  execSync('npm run build -w @encore/web', {
+    stdio: 'inherit',
+    cwd: fromRoot(),
+    env: { ...process.env, VITE_API_URL: '' },
+  });
+  if (!existsSync(fromRoot('apps/web/dist/index.html'))) {
+    throw new Error('apps/web/dist missing after build — aborting deploy');
+  }
+}
+
+function deployWorker(wranglerEnv) {
+  console.log(`deploy — deploying unified Worker (--env ${wranglerEnv})…`);
+  execSync(`npm run deploy -w @encore/api -- --env ${wranglerEnv}`, {
+    stdio: 'inherit',
+    cwd: fromRoot(),
+  });
+}
+
+const wranglerEnv = env === 'production' ? 'production' : env === 'preview' ? 'preview' : 'staging';
+
+if (env !== 'preview') {
+  console.log(`deploy:${env} — migrate…`);
+  try {
+    execSync(`npm run db:migrate:${wranglerEnv === 'production' ? 'prod' : 'staging'}`, {
+      stdio: 'inherit',
+      cwd: fromRoot(),
+    });
+  } catch {
+    console.warn('deploy — migrate step failed or skipped (continue if DB not configured)');
+  }
+}
+
+buildWebSameOrigin();
+deployWorker(wranglerEnv);
+
+const u = urls[env];
 console.log(`\ndeploy:${env} — done (v${version})`);
-console.log(`  web: ${u.web}`);
-console.log(`  api: ${u.api}\n`);
+console.log(`  site: ${u.web}`);
+console.log(`  api:  ${env === 'preview' ? 'https://encore-preview.<account>.workers.dev/v1/healthz' : `${u.web}/v1/healthz`}`);
+console.log(`  (${u.note})\n`);

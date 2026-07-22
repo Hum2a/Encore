@@ -39,11 +39,22 @@ See `package.json` for the full `<domain>:<action>` script surface.
 
 ```
 encore/
-├── apps/web      React + Vite (Cloudflare Pages)
-├── apps/api      Hono (Cloudflare Workers)
+├── apps/web      React + Vite (SPA assets on the Worker)
+├── apps/api      Hono + Static Assets (unified Cloudflare Worker)
 ├── packages/     shared, engine-core, ui-kit
 └── tooling/      pool-generator (Wend)
 ```
+
+## Deploy
+
+Staging / production are a **single Worker** each (`encore-staging` / `encore-production`) on `staging.encore.casa` and `encore.casa` — SPA + `/v1` API, no Pages.
+
+```bash
+npm run deploy:staging
+npm run deploy:prod
+```
+
+See [ENV.md](ENV.md) for secrets and hostnames.
 
 ## Docs
 

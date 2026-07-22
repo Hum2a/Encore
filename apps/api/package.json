@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev src/index.ts",
+    "dev": "node ../../scripts/ensure-web-dist.mjs && wrangler dev src/index.ts",
     "build": "tsc -b",
     "clean": "node -e \"const fs=require('fs');for(const d of['dist','.wrangler','tsconfig.tsbuildinfo']){if(fs.existsSync(d))fs.rmSync(d,{recursive:true,force:true})}\"",
     "deploy": "wrangler deploy",
+    "deploy:staging": "wrangler deploy --env staging",
+    "deploy:production": "wrangler deploy --env production",
     "typecheck": "tsc -b --pretty"
   },
   "dependencies": {
@@ -21,6 +23,6 @@
     "@cloudflare/workers-types": "^4.20250520.0",
     "typescript": "^5.8.3",
     "vitest": "^3.1.4",
-    "wrangler": "^4.18.0"
+    "wrangler": "^4.20.0"
   }
 }

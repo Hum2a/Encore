@@ -1,7 +1,8 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  readonly VITE_API_URL: string;
+  /** Dev API origin; production builds leave unset/empty for same-origin `/v1`. */
+  readonly VITE_API_URL?: string;
 }
 
 interface ImportMeta {

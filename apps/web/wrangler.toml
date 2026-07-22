@@ -1,5 +1,3 @@
-{
-  "name": "encore-web",
-  "compatibility_date": "2025-01-01",
-  "pages_build_output_dir": "apps/web/dist"
-}
+# Web is deployed as Static Assets on the unified Worker in apps/api.
+# See apps/api/wrangler.toml ([assets] → ../web/dist).
+# Do not deploy this package with Pages.
