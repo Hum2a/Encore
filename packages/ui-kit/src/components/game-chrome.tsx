@@ -226,7 +226,7 @@ export function VictorySheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 p-4"
+      className="encore-sheet-backdrop"
       role="dialog"
       aria-modal="true"
       aria-label="Puzzle solved"
@@ -234,46 +234,39 @@ export function VictorySheet({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-md rounded-[var(--encore-radius)] bg-[var(--encore-surface)] p-5 space-y-4 shadow-lg">
-        <div className="space-y-1">
-          <p className="text-sm font-semibold uppercase tracking-wide text-[var(--encore-accent)]">
-            Solved
-          </p>
-          <h2 className="font-semibold text-2xl">Nice work</h2>
-          <p className="text-[var(--encore-muted)] text-sm">Time {formatMs(elapsedMs)}</p>
-        </div>
+      <div className="encore-sheet">
+        <header className="encore-sheet__header">
+          <p className="encore-sheet__eyebrow">Solved</p>
+          <h2 className="encore-sheet__title">Nice work</h2>
+          <p className="encore-sheet__lede">Time {formatMs(elapsedMs)}</p>
+        </header>
 
-        <dl className="grid grid-cols-2 gap-3 text-sm">
-          <div>
-            <dt className="text-[var(--encore-muted)]">Streak</dt>
-            <dd className="text-lg font-semibold tabular-nums">{currentStreak}</dd>
+        <dl className="encore-sheet__stats">
+          <div className="encore-sheet__stat">
+            <dt className="encore-sheet__stat-label">Streak</dt>
+            <dd className="encore-sheet__stat-value">{currentStreak}</dd>
           </div>
-          <div>
-            <dt className="text-[var(--encore-muted)]">Best streak</dt>
-            <dd className="text-lg font-semibold tabular-nums">{maxStreak}</dd>
+          <div className="encore-sheet__stat">
+            <dt className="encore-sheet__stat-label">Best streak</dt>
+            <dd className="encore-sheet__stat-value">{maxStreak}</dd>
           </div>
-          <div>
-            <dt className="text-[var(--encore-muted)]">Wins</dt>
-            <dd className="text-lg font-semibold tabular-nums">{wins}</dd>
+          <div className="encore-sheet__stat">
+            <dt className="encore-sheet__stat-label">Wins</dt>
+            <dd className="encore-sheet__stat-value">{wins}</dd>
           </div>
-          <div>
-            <dt className="text-[var(--encore-muted)]">Best time</dt>
-            <dd className="text-lg font-semibold tabular-nums">
+          <div className="encore-sheet__stat">
+            <dt className="encore-sheet__stat-label">Best time</dt>
+            <dd className="encore-sheet__stat-value">
               {bestTimeMs === null ? '—' : formatMs(bestTimeMs)}
             </dd>
           </div>
         </dl>
 
         {showSaveProgress && onSaveProgress && (
-          <form
-            className="space-y-2 border-t border-[var(--encore-border)] pt-3"
-            onSubmit={(e) => void submitSave(e)}
-          >
-            <label className="block text-sm font-medium" htmlFor="victory-email">
-              Save progress with email
-            </label>
+          <form className="encore-sheet__form" onSubmit={(e) => void submitSave(e)}>
+            <label htmlFor="victory-email">Save progress with email</label>
             {saveState === 'sent' ? (
-              <p className="text-sm text-[var(--encore-muted)]" role="status">
+              <p className="encore-sheet__lede" role="status">
                 Check your inbox for a sign-in link.
               </p>
             ) : (
@@ -286,17 +279,17 @@ export function VictorySheet({
                   placeholder="you@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded border border-[var(--encore-border)] px-3 py-2 text-sm"
+                  className="encore-sheet__input encore-focus-ring"
                   disabled={saveState === 'sending'}
                 />
                 {saveError && (
-                  <p className="text-sm text-[var(--encore-danger)]" role="alert">
+                  <p className="encore-sheet__error" role="alert">
                     {saveError}
                   </p>
                 )}
                 <button
                   type="submit"
-                  className="encore-focus-ring w-full rounded-[var(--encore-radius)] border border-[var(--encore-border)] px-4 py-2 min-h-[44px] text-sm font-semibold"
+                  className="encore-sheet__btn encore-sheet__btn--block encore-focus-ring"
                   disabled={saveState === 'sending'}
                 >
                   {saveState === 'sending' ? 'Sending…' : 'Email me a link'}
@@ -306,11 +299,11 @@ export function VictorySheet({
           </form>
         )}
 
-        <div className="flex flex-wrap justify-end gap-2">
+        <div className="encore-sheet__actions">
           {(shareUrl || onShare) && (
             <button
               type="button"
-              className="encore-focus-ring rounded-[var(--encore-radius)] border border-[var(--encore-border)] px-4 py-2 min-h-[44px]"
+              className="encore-sheet__btn encore-focus-ring"
               onClick={() => onShare?.()}
             >
               Share
@@ -319,7 +312,7 @@ export function VictorySheet({
           {onPlayAgain && (
             <button
               type="button"
-              className="encore-focus-ring rounded-[var(--encore-radius)] border border-[var(--encore-border)] px-4 py-2 min-h-[44px]"
+              className="encore-sheet__btn encore-focus-ring"
               onClick={onPlayAgain}
             >
               Play again
@@ -328,7 +321,7 @@ export function VictorySheet({
           <button
             ref={closeRef}
             type="button"
-            className="encore-focus-ring rounded-[var(--encore-radius)] bg-[var(--encore-accent)] text-white px-4 py-2 min-h-[44px]"
+            className="encore-sheet__btn encore-sheet__btn--primary encore-focus-ring"
             onClick={onClose}
           >
             Close
@@ -377,7 +370,7 @@ export function ShareSheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 p-4"
+      className="encore-sheet-backdrop"
       role="dialog"
       aria-modal="true"
       aria-label="Share"
@@ -386,19 +379,22 @@ export function ShareSheet({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-md rounded-[var(--encore-radius)] bg-[var(--encore-surface)] p-4 space-y-3">
-        <h2 className="font-semibold text-lg">Share</h2>
+      <div className="encore-sheet">
+        <header className="encore-sheet__header">
+          <h2 className="encore-sheet__title">Share</h2>
+          <p className="encore-sheet__lede">Copy a link to this puzzle.</p>
+        </header>
         <input
-          className="w-full rounded border border-[var(--encore-border)] px-3 py-2 text-sm"
+          className="encore-sheet__input encore-focus-ring"
           readOnly
           value={url}
           aria-label="Share link"
           onFocus={(e) => e.currentTarget.select()}
         />
-        <div className="flex justify-end gap-2">
+        <div className="encore-sheet__actions">
           <button
             type="button"
-            className="encore-focus-ring rounded-[var(--encore-radius)] border border-[var(--encore-border)] px-4 py-2 min-h-[44px]"
+            className="encore-sheet__btn encore-focus-ring"
             onClick={() => void copyUrl()}
           >
             {copied ? 'Copied!' : 'Copy link'}
@@ -406,7 +402,7 @@ export function ShareSheet({
           <button
             ref={closeRef}
             type="button"
-            className="encore-focus-ring rounded-[var(--encore-radius)] bg-[var(--encore-accent)] text-white px-4 py-2 min-h-[44px]"
+            className="encore-sheet__btn encore-sheet__btn--primary encore-focus-ring"
             onClick={onClose}
           >
             Close

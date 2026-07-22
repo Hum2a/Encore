@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@source '../../../packages/ui-kit/src/**/*.{ts,tsx}';
 @import '../../../packages/ui-kit/src/tokens/tokens.css';
 
 html,
