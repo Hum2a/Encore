@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 
 export interface TimerProps {
   running: boolean;
@@ -156,6 +156,200 @@ export function DifficultyPicker({
   );
 }
 
+export interface VictorySheetProps {
+  open: boolean;
+  elapsedMs: number;
+  currentStreak: number;
+  maxStreak: number;
+  wins: number;
+  bestTimeMs: number | null;
+  shareUrl?: string;
+  showSaveProgress?: boolean;
+  onSaveProgress?: (email: string) => Promise<void>;
+  onClose: () => void;
+  onPlayAgain?: () => void;
+  onNext?: () => void;
+  nextLabel?: string;
+  nextDisabled?: boolean;
+  onShare?: () => void;
+}
+
+export function VictorySheet({
+  open,
+  elapsedMs,
+  currentStreak,
+  maxStreak,
+  wins,
+  bestTimeMs,
+  shareUrl,
+  showSaveProgress = false,
+  onSaveProgress,
+  onClose,
+  onPlayAgain,
+  onNext,
+  nextLabel = 'Next',
+  nextDisabled = false,
+  onShare,
+}: VictorySheetProps) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const [email, setEmail] = useState('');
+  const [saveState, setSaveState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [saveError, setSaveError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open) {
+      setSaveState('idle');
+      setSaveError(null);
+      setEmail('');
+      return;
+    }
+    (onNext ? nextRef.current : closeRef.current)?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose, onNext]);
+
+  const submitSave = useCallback(
+    async (e: FormEvent) => {
+      e.preventDefault();
+      if (!onSaveProgress || !email.trim()) return;
+      setSaveState('sending');
+      setSaveError(null);
+      try {
+        await onSaveProgress(email.trim());
+        setSaveState('sent');
+      } catch (err) {
+        setSaveState('error');
+        setSaveError(err instanceof Error ? err.message : 'Could not send link');
+      }
+    },
+    [email, onSaveProgress],
+  );
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="encore-sheet-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Puzzle solved"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="encore-sheet encore-sheet--victory">
+        <header className="encore-sheet__header">
+          <p className="encore-sheet__eyebrow">Solved</p>
+          <h2 className="encore-sheet__title">Nice work</h2>
+          <p className="encore-sheet__lede">Time {formatMs(elapsedMs)}</p>
+        </header>
+
+        <dl className="encore-sheet__stats">
+          <div className="encore-sheet__stat">
+            <dt className="encore-sheet__stat-label">Streak</dt>
+            <dd className="encore-sheet__stat-value">{currentStreak}</dd>
+          </div>
+          <div className="encore-sheet__stat">
+            <dt className="encore-sheet__stat-label">Best streak</dt>
+            <dd className="encore-sheet__stat-value">{maxStreak}</dd>
+          </div>
+          <div className="encore-sheet__stat">
+            <dt className="encore-sheet__stat-label">Wins</dt>
+            <dd className="encore-sheet__stat-value">{wins}</dd>
+          </div>
+          <div className="encore-sheet__stat">
+            <dt className="encore-sheet__stat-label">Best time</dt>
+            <dd className="encore-sheet__stat-value">
+              {bestTimeMs === null ? '—' : formatMs(bestTimeMs)}
+            </dd>
+          </div>
+        </dl>
+
+        {showSaveProgress && onSaveProgress && (
+          <form className="encore-sheet__form" onSubmit={(e) => void submitSave(e)}>
+            <label htmlFor="victory-email">Save progress with email</label>
+            {saveState === 'sent' ? (
+              <p className="encore-sheet__lede" role="status">
+                Check your inbox for a sign-in link.
+              </p>
+            ) : (
+              <>
+                <input
+                  id="victory-email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="encore-sheet__input encore-focus-ring"
+                  disabled={saveState === 'sending'}
+                />
+                {saveError && (
+                  <p className="encore-sheet__error" role="alert">
+                    {saveError}
+                  </p>
+                )}
+                <button
+                  type="submit"
+                  className="encore-sheet__btn encore-sheet__btn--block encore-focus-ring"
+                  disabled={saveState === 'sending'}
+                >
+                  {saveState === 'sending' ? 'Sending…' : 'Email me a link'}
+                </button>
+              </>
+            )}
+          </form>
+        )}
+
+        <div className="encore-sheet__actions">
+          {(shareUrl || onShare) && (
+            <button
+              type="button"
+              className="encore-sheet__btn encore-focus-ring"
+              onClick={() => onShare?.()}
+            >
+              Share
+            </button>
+          )}
+          {onPlayAgain && (
+            <button
+              type="button"
+              className="encore-sheet__btn encore-focus-ring"
+              onClick={onPlayAgain}
+            >
+              Play again
+            </button>
+          )}
+          <button
+            ref={closeRef}
+            type="button"
+            className={`encore-sheet__btn encore-focus-ring${onNext ? '' : ' encore-sheet__btn--primary'}`}
+            onClick={onClose}
+          >
+            Close
+          </button>
+          {onNext && (
+            <button
+              ref={nextRef}
+              type="button"
+              className="encore-sheet__btn encore-sheet__btn--primary encore-focus-ring"
+              onClick={onNext}
+              disabled={nextDisabled}
+            >
+              {nextLabel}
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ShareSheet({
   open,
   url,
@@ -194,7 +388,7 @@ export function ShareSheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 p-4"
+      className="encore-sheet-backdrop"
       role="dialog"
       aria-modal="true"
       aria-label="Share"
@@ -203,19 +397,22 @@ export function ShareSheet({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-md rounded-[var(--encore-radius)] bg-[var(--encore-surface)] p-4 space-y-3">
-        <h2 className="font-semibold text-lg">Share</h2>
+      <div className="encore-sheet">
+        <header className="encore-sheet__header">
+          <h2 className="encore-sheet__title">Share</h2>
+          <p className="encore-sheet__lede">Copy a link to this puzzle.</p>
+        </header>
         <input
-          className="w-full rounded border border-[var(--encore-border)] px-3 py-2 text-sm"
+          className="encore-sheet__input encore-focus-ring"
           readOnly
           value={url}
           aria-label="Share link"
           onFocus={(e) => e.currentTarget.select()}
         />
-        <div className="flex justify-end gap-2">
+        <div className="encore-sheet__actions">
           <button
             type="button"
-            className="encore-focus-ring rounded-[var(--encore-radius)] border border-[var(--encore-border)] px-4 py-2 min-h-[44px]"
+            className="encore-sheet__btn encore-focus-ring"
             onClick={() => void copyUrl()}
           >
             {copied ? 'Copied!' : 'Copy link'}
@@ -223,7 +420,7 @@ export function ShareSheet({
           <button
             ref={closeRef}
             type="button"
-            className="encore-focus-ring rounded-[var(--encore-radius)] bg-[var(--encore-accent)] text-white px-4 py-2 min-h-[44px]"
+            className="encore-sheet__btn encore-sheet__btn--primary encore-focus-ring"
             onClick={onClose}
           >
             Close

@@ -1,0 +1,339 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import {
+  fetchZipCatalogue,
+  type CatalogueDifficulty,
+  type CatalogueFile,
+  type CataloguePuzzle,
+} from '../lib/catalogue.js';
+import {
+  addBonusPuzzle,
+  curatedClearedCount,
+  endlessUnlocked,
+  getCatalogueProgress,
+  ZIP_CATALOGUE_VERSION,
+  type CatalogueBonusEntry,
+  type CatalogueProgress,
+} from '../lib/catalogue-progress.js';
+import { enterDelay } from '../lib/enter-delay.js';
+import { hasPlayState, playStateKey } from '../lib/play-state-db.js';
+
+type Difficulty = CatalogueDifficulty;
+type Filter = 'all' | Difficulty | 'uncleared';
+
+const PAGE_SIZE = 50;
+
+function formatMs(ms: number): string {
+  const total = Math.floor(ms / 1000);
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  return `${m}:${s.toString().padStart(2, '0')}`;
+}
+
+export function CataloguePage() {
+  const { game = 'zip' } = useParams();
+  const navigate = useNavigate();
+  const [catalog, setCatalog] = useState<CatalogueFile | null>(null);
+  const [progress, setProgress] = useState<CatalogueProgress | null>(null);
+  const [inProgress, setInProgress] = useState<Record<string, boolean>>({});
+  const [filter, setFilter] = useState<Filter>('all');
+  const [page, setPage] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [generating, setGenerating] = useState(false);
+
+  const reloadProgress = useCallback(
+    async (puzzles: CataloguePuzzle[], bonus: CatalogueBonusEntry[]) => {
+      const next = await getCatalogueProgress(game, ZIP_CATALOGUE_VERSION);
+      setProgress(next);
+      const tokens = [
+        ...puzzles.map((p) => p.token),
+        ...bonus.map((b) => b.token),
+        ...next.bonus.map((b) => b.token),
+      ];
+      const unique = [...new Set(tokens)];
+      const flags: Record<string, boolean> = {};
+      await Promise.all(
+        unique.map(async (token) => {
+          flags[token] = await hasPlayState(playStateKey(game, `practice:${token}`));
+        }),
+      );
+      setInProgress(flags);
+    },
+    [game],
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      setLoading(true);
+      setError(null);
+      try {
+        const data = await fetchZipCatalogue();
+        if (cancelled) return;
+        setCatalog(data);
+        await reloadProgress(data.puzzles, []);
+      } catch (err) {
+        if (!cancelled) setError(err instanceof Error ? err.message : 'Failed to load catalogue');
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+    void load();
+    return () => {
+      cancelled = true;
+    };
+  }, [reloadProgress]);
+
+  const curatedTokens = useMemo(() => catalog?.puzzles.map((p) => p.token) ?? [], [catalog]);
+  const cleared = progress ? curatedClearedCount(progress, curatedTokens) : 0;
+  const total = catalog?.counts.total ?? curatedTokens.length;
+  const unlocked = endlessUnlocked(cleared, total);
+
+  const filtered = useMemo(() => {
+    if (!catalog || !progress) return [];
+    return catalog.puzzles.filter((p) => {
+      if (filter === 'uncleared') return !progress.completed[p.token];
+      if (filter === 'all') return true;
+      return p.difficulty === filter;
+    });
+  }, [catalog, filter, progress]);
+
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const pageItems = filtered.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+
+  useEffect(() => {
+    setPage(0);
+  }, [filter]);
+
+  const playHref = (token: string, difficulty: Difficulty) =>
+    `/${game}/practice?token=${encodeURIComponent(token)}&difficulty=${difficulty}`;
+
+  async function onGenerateMore() {
+    if (!unlocked || !progress) return;
+    setGenerating(true);
+    try {
+      const difficulty: Difficulty =
+        filter === 'easy' || filter === 'medium' || filter === 'hard' ? filter : 'medium';
+      const token = crypto.randomUUID();
+      await addBonusPuzzle(game, ZIP_CATALOGUE_VERSION, token, difficulty);
+      navigate(playHref(token, difficulty));
+    } finally {
+      setGenerating(false);
+    }
+  }
+
+  if (loading) {
+    return (
+      <p className="p-8 encore-enter--soft" role="status">
+        Loading catalogue…
+      </p>
+    );
+  }
+
+  if (error || !catalog || !progress) {
+    return (
+      <main className="catalogue">
+        <p className="catalogue__error encore-enter" role="alert">
+          {error ?? 'Catalogue unavailable'}
+        </p>
+        <Link to="/" className="catalogue__back encore-enter encore-enter-delay-1">
+          ← Encore
+        </Link>
+      </main>
+    );
+  }
+
+  return (
+    <main className="catalogue">
+      <header className="catalogue__header">
+        <p className="encore-enter--soft">
+          <Link to="/" className="catalogue__back encore-focus-ring">
+            ← Encore
+          </Link>
+        </p>
+        <div className="catalogue__title-row">
+          <h1 className="catalogue__title encore-enter--brand">Zip catalogue</h1>
+          <p
+            className={`catalogue__progress encore-enter encore-enter-delay-1${cleared > 0 ? ' catalogue__progress--lit' : ''}${unlocked ? ' catalogue__progress--complete' : ''}`}
+            aria-live="polite"
+          >
+            {cleared} / {total} cleared
+          </p>
+        </div>
+        <p className="catalogue__lede encore-enter encore-enter-delay-1">
+          A curated set of practice puzzles. Progress is saved on this device
+          {unlocked ? ' — endless mode unlocked.' : '.'}
+        </p>
+        <nav className="catalogue__modes encore-enter encore-enter-delay-2" aria-label="Game modes">
+          <Link to={`/${game}`} className="catalogue__mode encore-focus-ring">
+            Today
+          </Link>
+          <Link to={`/${game}/practice`} className="catalogue__mode encore-focus-ring">
+            Practice
+          </Link>
+          <span className="catalogue__mode catalogue__mode--active" aria-current="page">
+            Catalogue
+          </span>
+          <Link to={`/${game}/archive`} className="catalogue__mode encore-focus-ring">
+            Archive
+          </Link>
+        </nav>
+      </header>
+
+      <section
+        className={`catalogue__endless encore-enter encore-enter-delay-3${unlocked ? ' catalogue__endless--unlocked' : ''}`}
+        aria-label="Endless generation"
+      >
+        {unlocked ? (
+          <>
+            <p className="catalogue__banner">All 1000 cleared. Generate endless random puzzles.</p>
+            <button
+              type="button"
+              className="catalogue__generate encore-focus-ring"
+              onClick={() => void onGenerateMore()}
+              disabled={generating}
+            >
+              {generating ? 'Opening…' : 'Generate more'}
+            </button>
+          </>
+        ) : (
+          <>
+            <p className="catalogue__banner catalogue__banner--muted">
+              Clear all {total} curated puzzles to unlock endless generation.
+            </p>
+            <button type="button" className="catalogue__generate" disabled>
+              Generate more
+            </button>
+          </>
+        )}
+      </section>
+
+      <div
+        className="catalogue__filters encore-enter encore-enter-delay-4"
+        role="group"
+        aria-label="Filter puzzles"
+      >
+        {(
+          [
+            ['all', 'All'],
+            ['easy', 'Easy'],
+            ['medium', 'Medium'],
+            ['hard', 'Hard'],
+            ['uncleared', 'Not cleared'],
+          ] as const
+        ).map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            className={`catalogue__chip encore-focus-ring${filter === value ? ' catalogue__chip--active' : ''}`}
+            onClick={() => setFilter(value)}
+            aria-pressed={filter === value}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <ul className="catalogue__list">
+        {pageItems.map((puzzle, index) => {
+          const done = Boolean(progress.completed[puzzle.token]);
+          const mid = inProgress[puzzle.token] && !done;
+          const best = progress.completed[puzzle.token]?.bestTimeMs;
+          return (
+            <li
+              key={puzzle.token}
+              className={`catalogue__row encore-enter--fast${done ? ' catalogue__row--cleared' : ''}${mid ? ' catalogue__row--progress' : ''}`}
+              style={enterDelay(index, 0.44)}
+            >
+              <div className="catalogue__row-main">
+                <span className="catalogue__id">#{puzzle.id}</span>
+                <span className={`catalogue__diff catalogue__diff--${puzzle.difficulty}`}>
+                  {puzzle.difficulty}
+                </span>
+                <span className="catalogue__status">
+                  {done
+                    ? `Cleared${best != null ? ` · ${formatMs(best)}` : ''}`
+                    : mid
+                      ? 'In progress'
+                      : 'New'}
+                </span>
+              </div>
+              <Link
+                className={`catalogue__play encore-focus-ring${done ? ' catalogue__play--cleared' : ''}`}
+                to={playHref(puzzle.token, puzzle.difficulty)}
+              >
+                {mid ? 'Resume' : done ? 'Replay' : 'Play'}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+
+      {pageCount > 1 && (
+        <div className="catalogue__pager">
+          <button
+            type="button"
+            className="catalogue__chip encore-focus-ring"
+            disabled={page === 0}
+            onClick={() => setPage((p) => Math.max(0, p - 1))}
+          >
+            Previous
+          </button>
+          <span className="catalogue__page-label">
+            Page {page + 1} / {pageCount}
+          </span>
+          <button
+            type="button"
+            className="catalogue__chip encore-focus-ring"
+            disabled={page >= pageCount - 1}
+            onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
+          >
+            Next
+          </button>
+        </div>
+      )}
+
+      {progress.bonus.length > 0 && (
+        <section className="catalogue__bonus" aria-labelledby="bonus-heading">
+          <h2 id="bonus-heading" className="catalogue__bonus-title">
+            Bonus puzzles
+          </h2>
+          <ul className="catalogue__list">
+            {progress.bonus.map((b, index) => {
+              const done = Boolean(progress.completed[b.token]);
+              const mid = inProgress[b.token] && !done;
+              const best = progress.completed[b.token]?.bestTimeMs;
+              return (
+                <li
+                  key={b.token}
+                  className={`catalogue__row${done ? ' catalogue__row--cleared' : ''}${mid ? ' catalogue__row--progress' : ''}`}
+                >
+                  <div className="catalogue__row-main">
+                    <span className="catalogue__id">B{index + 1}</span>
+                    <span className={`catalogue__diff catalogue__diff--${b.difficulty}`}>
+                      {b.difficulty}
+                    </span>
+                    <span className="catalogue__status">
+                      {done
+                        ? `Cleared${best != null ? ` · ${formatMs(best)}` : ''}`
+                        : mid
+                          ? 'In progress'
+                          : 'New'}
+                    </span>
+                  </div>
+                  <Link
+                    className={`catalogue__play encore-focus-ring${done ? ' catalogue__play--cleared' : ''}`}
+                    to={playHref(b.token, b.difficulty)}
+                  >
+                    {mid ? 'Resume' : done ? 'Replay' : 'Play'}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+    </main>
+  );
+}

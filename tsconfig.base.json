@@ -27,7 +27,9 @@
       "@encore/ui-kit": ["packages/ui-kit/src/index.ts"],
       "@encore/ui-kit/*": ["packages/ui-kit/src/*"],
       "@encore/db": ["packages/db/src/index.ts"],
-      "@encore/db/*": ["packages/db/src/*"]
+      "@encore/db/*": ["packages/db/src/*"],
+      "@encore/game-zip": ["packages/game-zip/src/index.ts"],
+      "@encore/game-zip/*": ["packages/game-zip/src/*"]
     }
   }
 }

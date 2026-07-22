@@ -1,11 +1,16 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Encore', () => {
-  test('redirects home to stub daily game', async ({ page }) => {
+  test('homepage shows brand and Zip game select', async ({ page }) => {
     await page.goto('/');
-    await expect(page).toHaveURL(/\/stub$/, { timeout: 15_000 });
-    await expect(page.getByRole('grid', { name: 'Stub puzzle board' })).toBeVisible({
-      timeout: 30_000,
-    });
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole('heading', { name: 'Encore', level: 1 })).toBeVisible();
+    await expect(page.getByText('Infinite practice. Replay any day.')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Select game' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Zip' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Play Zip today' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Today' }).first()).toHaveAttribute('href', '/zip');
+    await expect(page.getByText('Coming soon').first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Stub' })).toHaveCount(0);
   });
 });

@@ -1,14 +1,41 @@
-name = "encore-api"
+name = "encore"
 main = "src/index.ts"
 compatibility_date = "2025-01-01"
+account_id = "e6d408ebc85e159e6e22ee963641d342"
 
 [vars]
 VERSION = "0.0.1"
+ENVIRONMENT = "development"
+WEB_ORIGIN = "http://localhost:5173"
+
+# Vite SPA (build apps/web first). /v1/* runs the Worker; everything else is assets/SPA.
+[assets]
+directory = "../web/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/v1/*"]
+
+[env.preview]
+name = "encore-preview"
+workers_dev = true
+preview_urls = false
+vars = { VERSION = "0.0.1", ENVIRONMENT = "preview", WEB_ORIGIN = "http://localhost:5173" }
 
 [env.staging]
-name = "encore-api-staging"
-vars = { ENVIRONMENT = "staging" }
+name = "encore-staging"
+workers_dev = true
+preview_urls = false
+routes = [
+  { pattern = "staging.encore.casa", custom_domain = true },
+]
+vars = { VERSION = "0.0.1", ENVIRONMENT = "staging", WEB_ORIGIN = "https://staging.encore.casa", ENABLE_ACCOUNTS = "true", EMAIL_FROM = "Encore <hello@encore.casa>" }
 
 [env.production]
-name = "encore-api-production"
-vars = { ENVIRONMENT = "production" }
+name = "encore-production"
+workers_dev = true
+preview_urls = false
+routes = [
+  { pattern = "encore.casa", custom_domain = true },
+  { pattern = "www.encore.casa", custom_domain = true },
+]
+vars = { VERSION = "0.0.1", ENVIRONMENT = "production", WEB_ORIGIN = "https://encore.casa", ENABLE_ACCOUNTS = "true", EMAIL_FROM = "Encore <hello@encore.casa>" }

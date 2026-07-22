@@ -1,14 +1,19 @@
 :root {
   --encore-bg: #f4f6fb;
   --encore-surface: #ffffff;
+  --encore-surface-elevated: #eef2f8;
   --encore-text: #1a1d2e;
+  --encore-ink: #0f1219;
   --encore-muted: #5c6578;
   --encore-accent: #2563eb;
   --encore-accent-hover: #1d4ed8;
+  --encore-highlight: #3b82f6;
   --encore-success: #047857;
   --encore-danger: #b91c1c;
   --encore-border: #d8dee9;
   --encore-focus: #f59e0b;
+  --encore-font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --encore-font-ui: 'Source Sans 3', system-ui, -apple-system, Segoe UI, sans-serif;
   --encore-cell-open: #eef2ff;
   --encore-cell-wall: #94a3b8;
   --encore-cell-trace: #2563eb;
@@ -42,11 +47,17 @@
   }
 }
 
+.encore-board-wrap,
 .encore-board {
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
+}
+
+.encore-board-cell {
+  min-width: 0;
+  min-height: 0;
 }
 
 .encore-focus-ring:focus-visible {
@@ -68,4 +79,261 @@
 .encore-cell-trace {
   background-color: var(--encore-cell-trace);
   background-image: var(--encore-cell-trace-pattern);
+}
+
+/* Shared “cleared / success” surface — cool mint→blue wash */
+.encore-cleared-wash {
+  background:
+    linear-gradient(
+      115deg,
+      rgba(4, 120, 87, 0.12) 0%,
+      rgba(37, 99, 235, 0.14) 48%,
+      rgba(59, 130, 246, 0.08) 100%
+    ),
+    var(--encore-surface);
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.16);
+}
+
+.encore-cleared-wash--strong {
+  background:
+    linear-gradient(
+      125deg,
+      rgba(4, 120, 87, 0.18) 0%,
+      rgba(37, 99, 235, 0.22) 45%,
+      rgba(232, 244, 255, 0.9) 100%
+    ),
+    var(--encore-surface);
+  box-shadow:
+    inset 0 0 0 1px rgba(37, 99, 235, 0.22),
+    0 8px 24px rgba(37, 99, 235, 0.1);
+}
+
+/* ── Sheets / modals (framework CSS — do not rely on Tailwind from ui-kit) ── */
+
+.encore-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1rem;
+  padding-bottom: calc(1rem + var(--encore-safe-bottom));
+  background: rgba(15, 18, 25, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+@media (min-width: 640px) {
+  .encore-sheet-backdrop {
+    align-items: center;
+  }
+}
+
+.encore-sheet {
+  width: min(100%, 22rem);
+  max-height: min(90dvh, 40rem);
+  overflow: auto;
+  border-radius: calc(var(--encore-radius) + 0.25rem);
+  border: 1px solid var(--encore-border);
+  background: var(--encore-surface);
+  color: var(--encore-ink);
+  padding: 1.35rem 1.35rem 1.25rem;
+  box-shadow:
+    0 1px 2px rgba(15, 18, 25, 0.06),
+    0 18px 40px rgba(15, 18, 25, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  animation: encore-sheet-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.encore-sheet--victory {
+  background:
+    linear-gradient(
+      160deg,
+      rgba(4, 120, 87, 0.1) 0%,
+      rgba(255, 255, 255, 0.96) 38%,
+      rgba(37, 99, 235, 0.1) 100%
+    ),
+    var(--encore-surface);
+  border-color: rgba(37, 99, 235, 0.28);
+}
+
+@keyframes encore-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.encore-sheet__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.encore-sheet__eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--encore-accent);
+}
+
+.encore-sheet__title {
+  margin: 0;
+  font-family: var(--encore-font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--encore-ink);
+}
+
+.encore-sheet__lede {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--encore-muted);
+}
+
+.encore-sheet__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin: 0;
+}
+
+.encore-sheet__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface-elevated);
+  border: 1px solid transparent;
+}
+
+.encore-sheet--victory .encore-sheet__stat {
+  background:
+    linear-gradient(145deg, rgba(238, 242, 255, 0.95), rgba(236, 253, 245, 0.9)),
+    var(--encore-surface-elevated);
+  border-color: rgba(37, 99, 235, 0.1);
+}
+
+.encore-sheet__stat-label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--encore-muted);
+}
+
+.encore-sheet__stat-value {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--encore-ink);
+  line-height: 1.2;
+}
+
+.encore-sheet__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--encore-border);
+}
+
+.encore-sheet__form label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.encore-sheet__input {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-bg);
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--encore-ink);
+}
+
+.encore-sheet__error {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--encore-danger);
+}
+
+.encore-sheet__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.encore-sheet__btn {
+  min-height: 44px;
+  min-width: 6.5rem;
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--encore-border);
+  background: var(--encore-surface);
+  color: var(--encore-ink);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.encore-sheet__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.encore-sheet__btn:hover:not(:disabled) {
+  background: var(--encore-surface-elevated);
+}
+
+.encore-sheet__btn--primary {
+  border-color: var(--encore-ink);
+  background: var(--encore-ink);
+  color: #fff;
+}
+
+.encore-sheet__btn--primary:hover:not(:disabled) {
+  background: var(--encore-text);
+  border-color: var(--encore-text);
+}
+
+.encore-sheet__btn--accent {
+  border-color: var(--encore-accent);
+  background: var(--encore-accent);
+  color: #fff;
+}
+
+.encore-sheet__btn--accent:hover:not(:disabled) {
+  background: var(--encore-accent-hover);
+  border-color: var(--encore-accent-hover);
+}
+
+.encore-sheet__btn--block {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .encore-sheet {
+    animation: none;
+  }
 }

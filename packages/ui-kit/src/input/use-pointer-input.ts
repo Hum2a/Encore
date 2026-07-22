@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   appendOrBacktrack,
+  coordsEqual,
   nearestCell,
   tapExtend,
   type CellCoord,
@@ -24,11 +25,17 @@ export interface UsePointerInputOptions extends PointerInputHandlers {
   /** Orthogonal adjacency check for tap-to-extend */
   isAdjacent?: (from: CellCoord, to: CellCoord) => boolean;
   disabled?: boolean;
+  /**
+   * When set, each new press seeds the drag path from this sequence
+   * (e.g. current game path) instead of starting empty.
+   */
+  seedPath?: readonly CellCoord[];
 }
 
 export interface UsePointerInputResult {
   path: readonly CellCoord[];
   clearPath: () => void;
+  setPath: (path: readonly CellCoord[]) => void;
   pointerHandlers: {
     onPointerDown: (e: React.PointerEvent) => void;
     onPointerMove: (e: React.PointerEvent) => void;
@@ -48,11 +55,14 @@ export function usePointerInput(options: UsePointerInputOptions): UsePointerInpu
     onDragEnterCell,
     onCellRelease,
     onLongPress,
+    seedPath,
   } = options;
 
   const [path, setPath] = useState<readonly CellCoord[]>([]);
   const pathRef = useRef(path);
   pathRef.current = path;
+  const seedRef = useRef(seedPath);
+  seedRef.current = seedPath;
   const activePointerId = useRef<number | null>(null);
   const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dragging = useRef(false);
@@ -79,19 +89,25 @@ export function usePointerInput(options: UsePointerInputOptions): UsePointerInpu
   );
 
   const applyCell = useCallback(
-    (cell: CellCoord, board: HTMLElement, drag: boolean) => {
-      if (
-        lastCell.current &&
-        cell.row === lastCell.current.row &&
-        cell.col === lastCell.current.col
-      ) {
+    (_cell: CellCoord, _board: HTMLElement, drag: boolean) => {
+      const cell = _cell;
+      if (lastCell.current && coordsEqual(lastCell.current, cell)) {
         return;
       }
 
-      lastCell.current = cell;
       setPath((prev) => {
-        const next = drag ? appendOrBacktrack(prev, cell) : tapExtend(prev, cell, isAdjacent);
-        onDragEnterCell?.(cell, next);
+        const next = drag
+          ? appendOrBacktrack(prev, cell, isAdjacent)
+          : tapExtend(prev, cell, isAdjacent);
+        const head = prev[prev.length - 1];
+        const nextHead = next[next.length - 1];
+        const changed =
+          next.length !== prev.length || (!!head && !!nextHead && !coordsEqual(head, nextHead));
+        const isHead = !!head && coordsEqual(head, cell);
+        if (changed || isHead) {
+          lastCell.current = cell;
+          onDragEnterCell?.(cell, next);
+        }
         return next;
       });
     },
@@ -109,10 +125,30 @@ export function usePointerInput(options: UsePointerInputOptions): UsePointerInpu
 
       activePointerId.current = e.pointerId;
       dragging.current = false;
-      lastCell.current = cell;
       board.setPointerCapture(e.pointerId);
 
-      setPath((prev) => tapExtend(prev, cell, isAdjacent));
+      const seeded = seedRef.current;
+      const base = seeded && seeded.length > 0 ? [...seeded] : ([] as CellCoord[]);
+      const head = base[base.length - 1];
+      lastCell.current = head ?? cell;
+
+      let next: CellCoord[];
+      if (base.length === 0) {
+        next = [cell];
+      } else if (head && head.row === cell.row && head.col === cell.col) {
+        next = base;
+      } else {
+        next = appendOrBacktrack(base, cell, isAdjacent);
+        if (next.length === base.length && !(head && isAdjacent(head, cell))) {
+          // Pressed a non-adjacent cell — keep seeded path; feedback via game layer
+          next = base;
+          lastCell.current = head ?? null;
+        } else {
+          lastCell.current = cell;
+        }
+      }
+      setPath(next);
+      onDragEnterCell?.(cell, next);
       onCellPress?.(cell, e.nativeEvent);
 
       clearLongPress();
@@ -122,7 +158,16 @@ export function usePointerInput(options: UsePointerInputOptions): UsePointerInpu
         }
       }, longPressMs);
     },
-    [cellAt, clearLongPress, disabled, isAdjacent, longPressMs, onCellPress, onLongPress],
+    [
+      cellAt,
+      clearLongPress,
+      disabled,
+      isAdjacent,
+      longPressMs,
+      onCellPress,
+      onDragEnterCell,
+      onLongPress,
+    ],
   );
 
   const onPointerMove = useCallback(
@@ -172,6 +217,7 @@ export function usePointerInput(options: UsePointerInputOptions): UsePointerInpu
   return {
     path,
     clearPath,
+    setPath,
     pointerHandlers: {
       onPointerDown,
       onPointerMove,

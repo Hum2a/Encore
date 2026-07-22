@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@encore/engine-core": "*",
+    "@encore/game-zip": "*",
     "@encore/shared": "*",
     "@encore/ui-kit": "*",
     "react": "^19.1.0",

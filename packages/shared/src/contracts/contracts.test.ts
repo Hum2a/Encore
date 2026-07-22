@@ -19,6 +19,7 @@ describe('API contracts', () => {
     const payload = {
       sessionId: '550e8400-e29b-41d4-a716-446655440000',
       createdAt: '2026-07-07T12:00:00.000Z',
+      accountsEnabled: false,
     };
     expect(sessionResponseSchema.parse(payload)).toEqual(payload);
   });

@@ -16,18 +16,28 @@ describe('pointer-path', () => {
       { row: 0, col: 1 },
       { row: 0, col: 2 },
     ];
-    expect(appendOrBacktrack(path, { row: 0, col: 1 })).toEqual([
+    expect(appendOrBacktrack(path, { row: 0, col: 1 }, adj)).toEqual([
       { row: 0, col: 0 },
       { row: 0, col: 1 },
     ]);
   });
 
-  it('extends path on new cell', () => {
+  it('extends path on adjacent new cell', () => {
     const path = [{ row: 0, col: 0 }];
-    expect(appendOrBacktrack(path, { row: 0, col: 1 })).toEqual([
+    expect(appendOrBacktrack(path, { row: 0, col: 1 }, adj)).toEqual([
       { row: 0, col: 0 },
       { row: 0, col: 1 },
     ]);
+  });
+
+  it('ignores diagonal cells while dragging', () => {
+    const path = [{ row: 0, col: 0 }];
+    expect(appendOrBacktrack(path, { row: 1, col: 1 }, adj)).toEqual([{ row: 0, col: 0 }]);
+  });
+
+  it('ignores cells two steps away while dragging', () => {
+    const path = [{ row: 0, col: 0 }];
+    expect(appendOrBacktrack(path, { row: 0, col: 2 }, adj)).toEqual([{ row: 0, col: 0 }]);
   });
 
   it('tap-extends adjacent cells', () => {

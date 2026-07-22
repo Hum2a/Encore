@@ -1,6 +1,6 @@
 # @encore/web
 
-React + Vite frontend deployed to Cloudflare Pages.
+React + Vite frontend. In production it ships as **Workers Static Assets** on the unified Worker (`apps/api`) — not Cloudflare Pages.
 
 ## Dev
 
@@ -8,4 +8,13 @@ React + Vite frontend deployed to Cloudflare Pages.
 npm run dev -w @encore/web
 ```
 
-Set `VITE_API_URL` (default `http://localhost:8787`) to point at the API.
+Talks to the API at `VITE_API_URL` (default `http://localhost:8787`).
+
+## Production
+
+Deploy builds the SPA with same-origin `/v1` and uploads `dist/` via `apps/api` wrangler `[assets]`:
+
+```bash
+npm run deploy:staging
+npm run deploy:prod
+```

@@ -1,0 +1,113 @@
+import {
+  gradeFromSolveTrace,
+  makeRng,
+  retrySeed,
+  type DifficultyScore,
+  type GameModule,
+  type Generated,
+  type GenerateOptions,
+  type GenerationStrategy,
+  type Hint,
+  type MoveResult,
+} from '@encore/engine-core';
+import {
+  buildFullSolution,
+  deriveClues,
+  addConstraint,
+  generatePuzzle,
+  BAND_CONFIG,
+} from './generate.js';
+import { encode, decode } from './encode.js';
+import { applyMove, hintMove, initPlay, isSolved, legalExtends } from './play.js';
+import { isUnique, solve, solvePuzzle, isValidSolution } from './solver.js';
+import type { ZipMove, ZipPlayState, ZipPuzzle, ZipSolution } from './types.js';
+import { GENERATOR_VERSION } from './types.js';
+
+export const zipStrategy: GenerationStrategy<ZipPuzzle, ZipSolution> = {
+  buildFullSolution(rng, opts) {
+    const size = BAND_CONFIG[opts.difficulty].rowsMin;
+    return buildFullSolution(rng, size, size);
+  },
+  deriveClues(solution, rng) {
+    const n = solution.order.length;
+    const size = Math.round(Math.sqrt(n));
+    return deriveClues(solution, size, size, rng, 'medium');
+  },
+  addConstraint(puzzle, solutions) {
+    const canonical = solutions[0]?.order ?? [];
+    return addConstraint(puzzle, solutions, canonical);
+  },
+};
+
+const GENERATION_BUDGET = 8;
+
+export const zipGameModule: GameModule<ZipPuzzle, ZipSolution, ZipMove, ZipPlayState> = {
+  id: 'zip',
+  displayName: 'Zip',
+  generatorVersion: GENERATOR_VERSION,
+  difficulties: ['easy', 'medium', 'hard'],
+
+  generate(opts: GenerateOptions): Generated<ZipPuzzle, ZipSolution> {
+    // Soft grade gate: ship the first unique board. Difficulty band is a size/clue target,
+    // not a hard re-grade loop (keeps practice/daily snappy).
+    for (let attempt = 0; attempt < GENERATION_BUDGET; attempt++) {
+      const seed = attempt === 0 ? opts.seed : retrySeed(opts.seed, attempt);
+      const rng = makeRng(seed);
+      try {
+        return generatePuzzle({ ...opts, seed }, rng);
+      } catch {
+        // reseed on failed tighten
+      }
+    }
+    throw new Error(`Zip generation exhausted budget for seed ${opts.seed}`);
+  },
+
+  solve(puzzle, cap) {
+    return solve(puzzle, cap);
+  },
+
+  isUnique(puzzle) {
+    return isUnique(puzzle);
+  },
+
+  gradeDifficulty(puzzle): DifficultyScore {
+    const { trace } = solvePuzzle(puzzle, 1, true);
+    return gradeFromSolveTrace(trace);
+  },
+
+  init(puzzle) {
+    return initPlay(puzzle);
+  },
+
+  applyMove(state, move): MoveResult<ZipPlayState> {
+    const result = applyMove(state, move);
+    return { state: result.state, valid: result.valid, solved: result.solved };
+  },
+
+  isSolved(state) {
+    return isSolved(state);
+  },
+
+  hint(state): Hint<ZipMove> | null {
+    const move = hintMove(state);
+    if (!move) return null;
+    const forced = legalExtends(state);
+    if (forced.length === 1 && move.type === 'extend' && move.to === forced[0]) {
+      return { move, reason: 'Forced move' };
+    }
+    if (move.type === 'backtrack') {
+      return { move, reason: 'Undo to last correct step' };
+    }
+    return { move, reason: 'Next cell on solution path' };
+  },
+
+  encode(puzzle) {
+    return encode(puzzle);
+  },
+
+  decode(encoded) {
+    return decode(encoded);
+  },
+};
+
+export { isValidSolution };

@@ -11,6 +11,7 @@ export type HealthResponse = z.infer<typeof healthResponseSchema>;
 export const sessionResponseSchema = z.object({
   sessionId: z.string().uuid(),
   createdAt: z.string().datetime(),
+  accountsEnabled: z.boolean(),
 });
 export type SessionResponse = z.infer<typeof sessionResponseSchema>;
 

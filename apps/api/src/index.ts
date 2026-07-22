@@ -22,10 +22,11 @@ import { signValue, verifySignedValue } from './lib/crypto.js';
 import { insertSession } from './db/client.js';
 import type { Pool } from '@neondatabase/serverless';
 import { requireDb, requireSession } from './middleware/session.js';
-import { rateLimitPlays } from './middleware/rate-limit.js';
+import { rateLimitAuth, rateLimitPlays } from './middleware/rate-limit.js';
 import { startPlay, completePlay, failPlay, getPlayById } from './services/plays.js';
 import { getStats, getArchive } from './services/stats.js';
 import { claimSession, requestMagicLink, verifyMagicLink } from './services/auth.js';
+import { sendMagicLinkEmail } from './services/email.js';
 
 type AppEnv = {
   Bindings: ApiEnv;
@@ -65,6 +66,7 @@ app.post('/v1/session', requireDb, async (c) => {
     const body: SessionResponse = sessionResponseSchema.parse({
       sessionId: existingId,
       createdAt: new Date().toISOString(),
+      accountsEnabled: accountsEnabled(c.env),
     });
     return c.json(body);
   }
@@ -82,7 +84,11 @@ app.post('/v1/session', requireDb, async (c) => {
     maxAge: 60 * 60 * 24 * 365,
   });
 
-  const body: SessionResponse = sessionResponseSchema.parse({ sessionId, createdAt });
+  const body: SessionResponse = sessionResponseSchema.parse({
+    sessionId,
+    createdAt,
+    accountsEnabled: accountsEnabled(c.env),
+  });
   return c.json(body);
 });
 
@@ -149,14 +155,20 @@ app.get('/v1/share/:playId', async (c) => {
   return c.json(body);
 });
 
-app.post('/v1/auth/sign-in/email', requireDb, async (c) => {
+app.post('/v1/auth/sign-in/email', requireDb, rateLimitAuth, async (c) => {
   if (!accountsEnabled(c.env)) return c.json({ error: 'Accounts disabled' }, 403);
   const parsed = signInEmailSchema.safeParse(await c.req.json());
   if (!parsed.success) return c.json({ error: 'Invalid email' }, 400);
 
   const db = c.get('db');
-  const { token } = await requestMagicLink(db, parsed.data.email, authSecret(c.env));
-  console.log(`[auth] magic link for ${parsed.data.email}: ${token}`);
+  const email = parsed.data.email;
+  const { token } = await requestMagicLink(db, email, authSecret(c.env));
+  const origin = webOrigin(c.env);
+  const magicLinkUrl = `${origin}/auth/verify?email=${encodeURIComponent(email)}&token=${encodeURIComponent(token)}`;
+  const result = await sendMagicLinkEmail(c.env, email, magicLinkUrl);
+  if (result === 'failed') {
+    return c.json({ error: 'Could not send email' }, 502);
+  }
   return c.json({ ok: true });
 });
 

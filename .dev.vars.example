@@ -9,6 +9,9 @@ VERSION=0.0.0
 SESSION_SECRET=
 BETTER_AUTH_SECRET=
 ENABLE_ACCOUNTS=false
+WEB_ORIGIN=http://localhost:5173
+# RESEND_API_KEY=
+# EMAIL_FROM=Encore <hello@encore.casa>
 
 # ── Database (Phase 4) ─────────────────────────────────────────────────────
 DATABASE_URL=

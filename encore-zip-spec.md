@@ -2,7 +2,7 @@
 
 > Implements the `GameModule` contract from `encore-specification.md` §7.4. **No `engine-core` changes** should be required — if one is, the contract was incomplete; fix the contract.
 > Zip is the first game and the reference implementation of the contract, the uniqueness harness, and the drag-trace renderer.
-> **generatorVersion:** 1 · **Status:** v0.1
+> **generatorVersion:** 2 · **Status:** v0.1
 
 ---
 
@@ -10,7 +10,7 @@
 
 A single continuous line that **fills every cell** of the grid, passing through the **numbered cells in ascending order**, moving only orthogonally, never crossing a **wall** and never crossing itself.
 
-Formally: the solution is a **Hamiltonian path** over the grid graph (all cells, minus wall edges) whose start endpoint is the cell labelled **1**, along which the numbered waypoints appear in **strictly increasing label order**. Cells may come after the highest number (the fill continues to cover the grid); the line's second endpoint is wherever the fill ends.
+Formally: the solution is a **Hamiltonian path** over the grid graph (all cells, minus wall edges) whose **start** endpoint is the cell labelled **1** and whose **end** endpoint is the cell labelled **K** (the highest waypoint). Numbered waypoints appear along the path in **strictly increasing label order**. There are no cells after K — finishing the grid means finishing on the final number.
 
 Why Zip first: it establishes the **path-search solver** and the **drag-to-trace** interaction that Patches and Wend both reuse.
 
@@ -24,7 +24,7 @@ export type Cell = number; // flattened: r * cols + c
 export interface ZipPuzzle {
   rows: number;
   cols: number;
-  waypoints: Waypoint[]; // label 1..K; label 1 sits on a path endpoint
+  waypoints: Waypoint[]; // label 1..K; 1 and K sit on the two path endpoints
   walls: WallEdge[]; // blocked edges between orthogonally-adjacent cells
   version: number; // === generatorVersion it was made with
 }
@@ -39,7 +39,7 @@ export interface WallEdge {
 
 export interface ZipSolution {
   order: Cell[];
-} // full path; order[0] === waypoint-1 cell; length === rows*cols
+} // full path; order[0] === 1; order[n-1] === K; length === rows*cols
 
 export type ZipMove =
   | { type: 'extend'; to: Cell } // extend the head to an adjacent, legal cell
@@ -53,7 +53,7 @@ export interface ZipPlayState {
 }
 ```
 
-Invariants: `walls` never contains an edge used by the intended solution; `waypoints` labels are contiguous `1..K` with label 1 on an endpoint of the solution path.
+Invariants: `walls` never contains an edge used by the intended solution; `waypoints` labels are contiguous `1..K` with label **1** on the path start and label **K** on the path end.
 
 ---
 
@@ -70,20 +70,20 @@ Result `H` = the intended `ZipSolution` (`order`). Backbite uses the **full** gr
 
 **Step 2 — seed clues (dense, then minimise).**
 
-- Place **label 1** at one endpoint of `H` (this fixes the line's start).
+- Place **label 1** at the start endpoint of `H` and ensure the **end endpoint** is also a clue (becomes label **K** after labelling by path order).
 - Place a dense set of interior waypoints along `H` (e.g. at every few path positions and at "turn" cells), labelled by path order → guaranteed ascending.
 - Optionally seed a few **walls** on non-`H` edges to encourage constrained boards.
 
 **Step 3 — minimise to an elegant board.**
-Greedily remove clues while the board stays unique (`isUnique`), re-labelling remaining waypoints `1..K'` by path order after each removal (label 1's endpoint is fixed and never removed):
+Greedily remove clues while the board stays unique (`isUnique`), re-labelling remaining waypoints `1..K'` by path order after each removal (**start and end endpoints are fixed and never removed**):
 
 ```
-for each candidate waypoint (except label 1), in a seeded order:
+for each candidate waypoint (except start/end cells), in a seeded order:
     tentatively remove + relabel; if isUnique(puzzle) still holds, keep removed; else restore
 repeat for walls
 ```
 
-Stop removing once the per-band **minimum waypoint floor** (§8) is reached, so boards don't degenerate to "just the start". This yields _just-barely-unique_ boards — the elegant Zip aesthetic.
+Stop removing once the per-band **minimum waypoint floor** (§8) is reached, so boards don't degenerate to "just the endpoints". This yields _just-barely-unique_ boards — the elegant Zip aesthetic.
 
 **Step 4 — difficulty gate.**
 `gradeDifficulty(puzzle)` (§5) must land in the requested band; otherwise reseed (bounded retries). Generation targets per-band size / waypoint / wall ranges (§8) up front to hit the band quickly.

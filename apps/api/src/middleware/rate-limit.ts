@@ -3,11 +3,10 @@ import type { SessionVariables } from '../env.js';
 
 const buckets = new Map<string, { count: number; resetAt: number }>();
 const WINDOW_MS = 60_000;
-const MAX_REQUESTS = 30;
+const MAX_PLAYS = 30;
+const MAX_AUTH = 10;
 
-export const rateLimitPlays = createMiddleware<{ Variables: SessionVariables }>(async (c, next) => {
-  const sessionId = c.get('sessionId');
-  const key = sessionId ?? c.req.header('cf-connecting-ip') ?? 'anon';
+function rateLimit(key: string, max: number): boolean {
   const now = Date.now();
   const bucket = buckets.get(key) ?? { count: 0, resetAt: now + WINDOW_MS };
 
@@ -18,10 +17,22 @@ export const rateLimitPlays = createMiddleware<{ Variables: SessionVariables }>(
 
   bucket.count += 1;
   buckets.set(key, bucket);
+  return bucket.count <= max;
+}
 
-  if (bucket.count > MAX_REQUESTS) {
+export const rateLimitPlays = createMiddleware<{ Variables: SessionVariables }>(async (c, next) => {
+  const sessionId = c.get('sessionId');
+  const key = `plays:${sessionId ?? c.req.header('cf-connecting-ip') ?? 'anon'}`;
+  if (!rateLimit(key, MAX_PLAYS)) {
     return c.json({ error: 'Rate limit exceeded' }, 429);
   }
+  await next();
+});
 
+export const rateLimitAuth = createMiddleware(async (c, next) => {
+  const key = `auth:${c.req.header('cf-connecting-ip') ?? 'anon'}`;
+  if (!rateLimit(key, MAX_AUTH)) {
+    return c.json({ error: 'Rate limit exceeded' }, 429);
+  }
   await next();
 });
