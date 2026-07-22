@@ -1,13 +1,20 @@
 const DB_NAME = 'encore';
 const STORE = 'play-state';
-const VERSION = 1;
+const CATALOGUE_STORE = 'catalogue-progress';
+const VERSION = 2;
 
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open(DB_NAME, VERSION);
     req.onerror = () => reject(req.error ?? new Error('IndexedDB open failed'));
     req.onupgradeneeded = () => {
-      req.result.createObjectStore(STORE);
+      const db = req.result;
+      if (!db.objectStoreNames.contains(STORE)) {
+        db.createObjectStore(STORE);
+      }
+      if (!db.objectStoreNames.contains(CATALOGUE_STORE)) {
+        db.createObjectStore(CATALOGUE_STORE);
+      }
     };
     req.onsuccess = () => resolve(req.result);
   });
@@ -50,4 +57,10 @@ export async function clearPlayState(key: string): Promise<void> {
     tx.objectStore(STORE).delete(key);
   });
   db.close();
+}
+
+/** True when a non-empty play-state blob exists for the key (used for catalogue "In progress"). */
+export async function hasPlayState(key: string): Promise<boolean> {
+  const saved = await loadPlayState(key);
+  return saved !== null;
 }

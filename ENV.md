@@ -30,6 +30,18 @@ Disable with `?devtools=0` or `localStorage.removeItem('encore:devtools')`.
 
 When enabled, Zip exposes a **Show solution** toggle (answer path overlay). Not a secret — just a local debug aid.
 
+### Zip catalogue
+
+Curated practice puzzles live at `apps/web/public/catalogues/zip-v2.json` (served as `/catalogues/zip-v2.json`).
+
+Regenerate (default 400 easy / 400 medium / 200 hard):
+
+```bash
+npm run zip:catalogue
+```
+
+Optional flags: `--easy=N --medium=N --hard=N --out=path --concurrency=N`.
+
 ## API (`apps/api` via `.dev.vars`)
 
 | Variable             | Required         | Description                                             |

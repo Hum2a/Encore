@@ -12,6 +12,9 @@ function ModeRail({ gameId }: { gameId: string }) {
       <Link className="home-mode-link" to={`/${gameId}/practice`}>
         Practice
       </Link>
+      <Link className="home-mode-link" to={`/${gameId}/catalogue`}>
+        Catalogue
+      </Link>
       <Link className="home-mode-link" to={`/${gameId}/archive`}>
         Archive
       </Link>

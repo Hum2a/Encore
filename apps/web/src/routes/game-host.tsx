@@ -39,6 +39,7 @@ import {
   playStateKey,
   savePlayState,
 } from '../lib/play-state-db.js';
+import { markCatalogueCompleted, ZIP_CATALOGUE_VERSION } from '../lib/catalogue-progress.js';
 import { signInWithEmail } from '../lib/auth.js';
 import { completePlay, startPlay } from '../lib/plays.js';
 import { fetchStats } from '../lib/stats.js';
@@ -124,11 +125,17 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
   const date = mode === 'daily' ? todayIso() : routeDate;
   const isZip = game === 'zip';
+  const practiceToken = mode === 'practice' ? searchParams.get('token') : null;
+  const practiceTokenRef = useRef<string | null>(practiceToken);
+  practiceTokenRef.current = practiceToken;
 
-  const storageKey = useMemo(
-    () => playStateKey(game, mode === 'archive' ? `archive:${date}` : mode),
-    [game, mode, date],
-  );
+  const storageKey = useMemo(() => {
+    if (mode === 'archive') return playStateKey(game, `archive:${date}`);
+    if (mode === 'practice' && practiceToken) {
+      return playStateKey(game, `practice:${practiceToken}`);
+    }
+    return playStateKey(game, mode);
+  }, [game, mode, date, practiceToken]);
 
   useEffect(() => {
     setDifficulty(defaultDifficulty(game, searchParams.get('difficulty')));
@@ -229,7 +236,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 mode,
                 difficulty: (saved.difficulty || difficulty) as 'easy' | 'medium' | 'hard',
                 ...(date ? { date } : {}),
-                seed: crypto.randomUUID(),
+                seed: practiceToken ?? crypto.randomUUID(),
               });
               if (!cancelled) playIdRef.current = play.id;
             } catch {
@@ -242,7 +249,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
 
       try {
-        const token = crypto.randomUUID();
+        const token = practiceToken ?? crypto.randomUUID();
         const result = await client.generate({
           seed: token,
           difficulty,
@@ -284,7 +291,17 @@ export function GameHost({ mode }: { mode: GameMode }) {
       cancelled = true;
       client.terminate();
     };
-  }, [BoardComponent, gameModule, game, mode, date, difficulty, storageKey, generationEpoch]);
+  }, [
+    BoardComponent,
+    gameModule,
+    game,
+    mode,
+    date,
+    difficulty,
+    storageKey,
+    generationEpoch,
+    practiceToken,
+  ]);
 
   useEffect(() => {
     if (!puzzle || !playState) return;
@@ -310,6 +327,12 @@ export function GameHost({ mode }: { mode: GameMode }) {
         setVictoryOpen(true);
         vibrate(50);
         window.setTimeout(() => setCelebrating(false), 1200);
+        const token = practiceTokenRef.current;
+        if (token && game === 'zip') {
+          void markCatalogueCompleted(game, ZIP_CATALOGUE_VERSION, token, elapsedRef.current).catch(
+            () => undefined,
+          );
+        }
         if (playIdRef.current) {
           void completePlay({
             playId: playIdRef.current,
@@ -416,10 +439,16 @@ export function GameHost({ mode }: { mode: GameMode }) {
       </Link>
       <Link
         to={`/${game}/practice`}
-        className={`play-nav__mode encore-focus-ring${mode === 'practice' ? ' play-nav__mode--active' : ''}`}
-        aria-current={mode === 'practice' ? 'page' : undefined}
+        className={`play-nav__mode encore-focus-ring${mode === 'practice' && !practiceToken ? ' play-nav__mode--active' : ''}`}
+        aria-current={mode === 'practice' && !practiceToken ? 'page' : undefined}
       >
         Practice
+      </Link>
+      <Link
+        to={`/${game}/catalogue`}
+        className={`play-nav__mode encore-focus-ring${practiceToken ? ' play-nav__mode--active' : ''}`}
+      >
+        Catalogue
       </Link>
       <Link
         to={`/${game}/archive`}
