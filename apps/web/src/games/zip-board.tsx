@@ -11,6 +11,9 @@ export interface ZipBoardProps {
   solved: boolean;
   /** When true, hide status footer (shell provides chrome). */
   compact?: boolean;
+  /** Zip solution `{ order }` — used when revealSolution is on. */
+  solution?: unknown;
+  revealSolution?: boolean;
 }
 
 function coordFromCell(cell: number, cols: number): CellCoord {
@@ -28,7 +31,15 @@ function hasWall(puzzle: ZipPuzzle, a: number, b: number): boolean {
   return puzzle.walls.some((w) => w.a === lo && w.b === hi);
 }
 
-export function ZipBoard({ puzzle, playState, onMove, solved, compact = false }: ZipBoardProps) {
+export function ZipBoard({
+  puzzle,
+  playState,
+  onMove,
+  solved,
+  compact = false,
+  solution,
+  revealSolution = false,
+}: ZipBoardProps) {
   const { rows, cols } = puzzle;
   const rectsRef = useRef<CellRect[]>([]);
   const [shake, setShake] = useState(false);
@@ -41,6 +52,13 @@ export function ZipBoard({ puzzle, playState, onMove, solved, compact = false }:
     () => playState.path.map((c) => coordFromCell(c, cols)),
     [playState.path, cols],
   );
+
+  const ghostPath = useMemo(() => {
+    if (!revealSolution || !solution || typeof solution !== 'object') return undefined;
+    const order = (solution as { order?: readonly number[] }).order;
+    if (!order || order.length < 2) return undefined;
+    return order.map((c) => coordFromCell(c, cols));
+  }, [revealSolution, solution, cols]);
 
   const headCell = playState.path[playState.path.length - 1]!;
 
@@ -135,6 +153,7 @@ export function ZipBoard({ puzzle, playState, onMove, solved, compact = false }:
         cols={cols}
         path={overlayPath}
         pathStrokeWidth={6}
+        {...(ghostPath ? { ghostPath } : {})}
         onRectsChange={(rects) => {
           rectsRef.current = [...rects];
         }}

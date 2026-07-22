@@ -507,6 +507,24 @@ body {
   color: #fff;
 }
 
+.zip-devtools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--encore-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.zip-devtools input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--encore-accent);
+}
+
 .zip-howto {
   width: 100%;
   border-top: 1px solid var(--encore-border);

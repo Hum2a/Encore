@@ -56,6 +56,9 @@ export interface GameBoardProps {
   onUndo: () => void;
   solved: boolean;
   compact?: boolean;
+  /** Developer peek — game-specific solution payload. */
+  solution?: unknown;
+  revealSolution?: boolean;
 }
 
 export function ensureGamesRegistered(): void {

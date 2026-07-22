@@ -41,6 +41,7 @@ import {
 import { completePlay, startPlay } from '../lib/plays.js';
 import { fetchStats } from '../lib/stats.js';
 import { ensureSession } from '../lib/session.js';
+import { useDevTools } from '../lib/dev-mode.js';
 import GenerateWorker from '../workers/generate.worker?worker';
 
 export type GameMode = 'daily' | 'practice' | 'archive';
@@ -103,6 +104,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
   );
   const [generationEpoch, setGenerationEpoch] = useState(0);
   const [howtoOpen, setHowtoOpen] = useState(false);
+  const [solution, setSolution] = useState<unknown>(null);
+  const [showSolution, setShowSolution] = useState(false);
+  const { enabled: devTools } = useDevTools();
   const workerRef = useRef<WebWorkerClient | null>(null);
   const playIdRef = useRef<string | null>(null);
   const elapsedRef = useRef(0);
@@ -190,6 +194,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
     async function init() {
       setLoading(true);
       setError(null);
+      setSolution(null);
       const saved = await loadPlayState<PersistedState>(storageKey);
       if (saved && !cancelled) {
         const ok = game === 'zip' ? isValidZipSaved(saved) : Boolean(saved.puzzle && saved.playState);
@@ -200,6 +205,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
           setDifficulty(saved.difficulty);
           setElapsedMs(saved.elapsedMs);
           setRunning(!mod.isSolved(saved.playState));
+          setSolution(mod.solve(saved.puzzle, 1)[0] ?? null);
           setLoading(false);
           return;
         }
@@ -221,6 +227,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
         setPuzzle(p);
         setPlayState(state);
         playStateRef.current = state;
+        setSolution(result.solution ?? mod.solve(p, 1)[0] ?? null);
         setRunning(true);
         if (sessionReadyRef.current) {
           try {
@@ -438,6 +445,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 onUndo={onUndo}
                 solved={solved}
                 compact
+                solution={solution}
+                revealSolution={devTools && showSolution}
               />
             </Suspense>
 
@@ -459,6 +468,18 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 Hint
               </button>
             </div>
+
+            {devTools && (
+              <label className="zip-devtools">
+                <input
+                  type="checkbox"
+                  checked={showSolution}
+                  onChange={(e) => setShowSolution(e.target.checked)}
+                  disabled={!solution}
+                />
+                Show solution
+              </label>
+            )}
 
             <details
               className="zip-howto"

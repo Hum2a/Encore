@@ -18,6 +18,18 @@ export interface GridBoardProps {
   'aria-label'?: string;
   /** Optional thicker path stroke (default 4). */
   pathStrokeWidth?: number;
+  /** Drawn under the main path (e.g. developer solution peek). */
+  ghostPath?: readonly CellCoord[];
+}
+
+function pathCenters(
+  cells: readonly CellCoord[],
+  rects: readonly CellRect[],
+): { x: number; y: number }[] {
+  return cells
+    .map((cell) => rects.find((r) => r.row === cell.row && r.col === cell.col))
+    .filter((r): r is CellRect => r !== undefined && r.size > 1)
+    .map((r) => ({ x: r.x + r.size / 2, y: r.y + r.size / 2 }));
 }
 
 /**
@@ -34,16 +46,19 @@ export function GridBoard({
   className = '',
   'aria-label': ariaLabel = 'Puzzle board',
   pathStrokeWidth = 4,
+  ghostPath,
 }: GridBoardProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pathRef = useRef(path);
+  const ghostRef = useRef(ghostPath);
   const rectsRef = useRef<CellRect[]>([]);
   const rafRef = useRef<number | null>(null);
   const sizeRef = useRef(0);
 
   pathRef.current = path;
+  ghostRef.current = ghostPath;
 
   useLayoutEffect(() => {
     const wrap = wrapRef.current;
@@ -106,14 +121,33 @@ export function GridBoard({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, size, size);
 
+      const ghost = ghostRef.current;
+      if (ghost && ghost.length >= 2) {
+        const ghostCenters = pathCenters(ghost, rectsRef.current);
+        if (ghostCenters.length >= 2) {
+          const muted =
+            getComputedStyle(wrap).getPropertyValue('--encore-muted').trim() || '#5c6578';
+          ctx.strokeStyle = muted;
+          ctx.globalAlpha = 0.55;
+          ctx.lineWidth = Math.max(2, pathStrokeWidth - 2);
+          ctx.setLineDash([6, 5]);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(ghostCenters[0]!.x, ghostCenters[0]!.y);
+          for (let i = 1; i < ghostCenters.length; i++) {
+            ctx.lineTo(ghostCenters[i]!.x, ghostCenters[i]!.y);
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.globalAlpha = 1;
+        }
+      }
+
       const currentPath = pathRef.current;
       if (currentPath.length < 2) return;
 
-      const centers = currentPath
-        .map((cell) => rectsRef.current.find((r) => r.row === cell.row && r.col === cell.col))
-        .filter((r): r is CellRect => r !== undefined && r.size > 1)
-        .map((r) => ({ x: r.x + r.size / 2, y: r.y + r.size / 2 }));
-
+      const centers = pathCenters(currentPath, rectsRef.current);
       if (centers.length < 2) return;
 
       const traceColor =
@@ -142,7 +176,7 @@ export function GridBoard({
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     };
-  }, [path, rows, cols, pathStrokeWidth]);
+  }, [path, ghostPath, rows, cols, pathStrokeWidth]);
 
   const wrapStyle: CSSProperties = {
     position: 'relative',
