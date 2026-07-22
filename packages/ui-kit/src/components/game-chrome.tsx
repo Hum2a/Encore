@@ -234,7 +234,7 @@ export function VictorySheet({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="encore-sheet">
+      <div className="encore-sheet encore-sheet--victory">
         <header className="encore-sheet__header">
           <p className="encore-sheet__eyebrow">Solved</p>
           <h2 className="encore-sheet__title">Nice work</h2>

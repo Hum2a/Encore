@@ -166,7 +166,10 @@ export function CataloguePage() {
         </p>
         <div className="catalogue__title-row">
           <h1 className="catalogue__title">Zip catalogue</h1>
-          <p className="catalogue__progress" aria-live="polite">
+          <p
+            className={`catalogue__progress${cleared > 0 ? ' catalogue__progress--lit' : ''}${unlocked ? ' catalogue__progress--complete' : ''}`}
+            aria-live="polite"
+          >
             {cleared} / {total} cleared
           </p>
         </div>
@@ -190,7 +193,10 @@ export function CataloguePage() {
         </nav>
       </header>
 
-      <section className="catalogue__endless" aria-label="Endless generation">
+      <section
+        className={`catalogue__endless${unlocked ? ' catalogue__endless--unlocked' : ''}`}
+        aria-label="Endless generation"
+      >
         {unlocked ? (
           <>
             <p className="catalogue__banner">All 1000 cleared. Generate endless random puzzles.</p>
@@ -243,7 +249,10 @@ export function CataloguePage() {
           const mid = inProgress[puzzle.token] && !done;
           const best = progress.completed[puzzle.token]?.bestTimeMs;
           return (
-            <li key={puzzle.token} className="catalogue__row">
+            <li
+              key={puzzle.token}
+              className={`catalogue__row${done ? ' catalogue__row--cleared' : ''}${mid ? ' catalogue__row--progress' : ''}`}
+            >
               <div className="catalogue__row-main">
                 <span className="catalogue__id">#{puzzle.id}</span>
                 <span className={`catalogue__diff catalogue__diff--${puzzle.difficulty}`}>
@@ -258,7 +267,7 @@ export function CataloguePage() {
                 </span>
               </div>
               <Link
-                className="catalogue__play encore-focus-ring"
+                className={`catalogue__play encore-focus-ring${done ? ' catalogue__play--cleared' : ''}`}
                 to={playHref(puzzle.token, puzzle.difficulty)}
               >
                 {mid ? 'Resume' : done ? 'Replay' : 'Play'}
@@ -303,7 +312,10 @@ export function CataloguePage() {
               const mid = inProgress[b.token] && !done;
               const best = progress.completed[b.token]?.bestTimeMs;
               return (
-                <li key={b.token} className="catalogue__row">
+                <li
+                  key={b.token}
+                  className={`catalogue__row${done ? ' catalogue__row--cleared' : ''}${mid ? ' catalogue__row--progress' : ''}`}
+                >
                   <div className="catalogue__row-main">
                     <span className="catalogue__id">B{index + 1}</span>
                     <span className={`catalogue__diff catalogue__diff--${b.difficulty}`}>
@@ -318,7 +330,7 @@ export function CataloguePage() {
                     </span>
                   </div>
                   <Link
-                    className="catalogue__play encore-focus-ring"
+                    className={`catalogue__play encore-focus-ring${done ? ' catalogue__play--cleared' : ''}`}
                     to={playHref(b.token, b.difficulty)}
                   >
                     {mid ? 'Resume' : done ? 'Replay' : 'Play'}

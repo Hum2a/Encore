@@ -117,16 +117,16 @@ export function ArchiveList() {
           No archived puzzles yet. Complete a daily to see entries here.
         </p>
       ) : (
-        <ul className="divide-y divide-[var(--encore-border)] rounded-[var(--encore-radius)] border border-[var(--encore-border)] bg-[var(--encore-surface)]">
+        <ul className="archive-list">
           {entries.map((entry) => (
             <li key={entry.date}>
               <Link
                 to={`/${game}/d/${entry.date}`}
-                className="encore-focus-ring flex items-center justify-between gap-4 px-4 py-3 min-h-[44px] hover:bg-[var(--encore-cell-open)]"
+                className={`archive-list__row encore-focus-ring${entry.completed ? ' archive-list__row--cleared' : ''}`}
               >
                 <span className="font-medium">{entry.date}</span>
-                <span className="text-sm text-[var(--encore-muted)]">
-                  {entry.completed ? `✓ ${formatMs(entry.elapsedMs)}` : 'Unplayed'} ·{' '}
+                <span className="archive-list__meta">
+                  {entry.completed ? `Cleared · ${formatMs(entry.elapsedMs)}` : 'Unplayed'} ·{' '}
                   {entry.difficulty}
                 </span>
               </Link>
