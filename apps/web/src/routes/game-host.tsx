@@ -26,7 +26,7 @@ import {
   useState,
   type ComponentType,
 } from 'react';
-import { useParams, useSearchParams, Link } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   isKnownGame,
   loadGameBoard,
@@ -39,6 +39,7 @@ import {
   playStateKey,
   savePlayState,
 } from '../lib/play-state-db.js';
+import { findNextCataloguePlay } from '../lib/catalogue.js';
 import { markCatalogueCompleted, ZIP_CATALOGUE_VERSION } from '../lib/catalogue-progress.js';
 import { signInWithEmail } from '../lib/auth.js';
 import { completePlay, startPlay } from '../lib/plays.js';
@@ -91,6 +92,7 @@ function isValidZipSaved(saved: PersistedState): boolean {
 export function GameHost({ mode }: { mode: GameMode }) {
   const { game = 'stub', date: routeDate } = useParams();
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const [difficulty, setDifficulty] = useState(() =>
     defaultDifficulty(game, searchParams.get('difficulty')),
   );
@@ -112,6 +114,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const [howtoOpen, setHowtoOpen] = useState(false);
   const [solution, setSolution] = useState<unknown>(null);
   const [showSolution, setShowSolution] = useState(false);
+  const [nextBusy, setNextBusy] = useState(false);
   const { enabled: devTools } = useDevTools();
   const workerRef = useRef<WebWorkerClient | null>(null);
   const playIdRef = useRef<string | null>(null);
@@ -400,6 +403,57 @@ export function GameHost({ mode }: { mode: GameMode }) {
     setGenerationEpoch((e) => e + 1);
   }, [storageKey]);
 
+  const goToPractice = useCallback(
+    (token: string, nextDifficulty: string) => {
+      setVictoryOpen(false);
+      setCelebrating(false);
+      navigate(
+        `/${game}/practice?token=${encodeURIComponent(token)}&difficulty=${encodeURIComponent(nextDifficulty)}`,
+      );
+    },
+    [game, navigate],
+  );
+
+  const onNext = useCallback(async () => {
+    if (game !== 'zip' || nextBusy) return;
+    setNextBusy(true);
+    try {
+      const token = practiceTokenRef.current;
+      const diff = (
+        difficulty === 'easy' || difficulty === 'medium' || difficulty === 'hard'
+          ? difficulty
+          : 'medium'
+      ) as 'easy' | 'medium' | 'hard';
+
+      if (token) {
+        const next = await findNextCataloguePlay(game, token, diff);
+        if (next) {
+          goToPractice(next.token, next.difficulty);
+          return;
+        }
+        navigate(`/${game}/catalogue`);
+        return;
+      }
+
+      if (mode === 'practice') {
+        goToPractice(crypto.randomUUID(), diff);
+        return;
+      }
+
+      // Daily / archive → jump into catalogue queue
+      const next = await findNextCataloguePlay(game, '', diff);
+      if (next) {
+        goToPractice(next.token, next.difficulty);
+        return;
+      }
+      navigate(`/${game}/catalogue`);
+    } catch {
+      navigate(`/${game}/catalogue`);
+    } finally {
+      setNextBusy(false);
+    }
+  }, [difficulty, game, goToPractice, mode, navigate, nextBusy]);
+
   const onSaveProgress = useCallback(async (email: string) => {
     await signInWithEmail(email);
   }, []);
@@ -485,6 +539,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
   const Board = BoardComponent;
 
+  const showNext = isZip;
   const victory = (
     <VictorySheet
       open={victoryOpen}
@@ -498,6 +553,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
       {...(accountsEnabled ? { onSaveProgress } : {})}
       onClose={() => setVictoryOpen(false)}
       onPlayAgain={() => void onPlayAgain()}
+      {...(showNext
+        ? {
+            onNext: () => void onNext(),
+            nextLabel: nextBusy ? 'Loading…' : 'Next',
+            nextDisabled: nextBusy,
+          }
+        : {})}
       onShare={() => {
         setVictoryOpen(false);
         setShareOpen(true);

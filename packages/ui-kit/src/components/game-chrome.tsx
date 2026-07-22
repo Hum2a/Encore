@@ -168,6 +168,9 @@ export interface VictorySheetProps {
   onSaveProgress?: (email: string) => Promise<void>;
   onClose: () => void;
   onPlayAgain?: () => void;
+  onNext?: () => void;
+  nextLabel?: string;
+  nextDisabled?: boolean;
   onShare?: () => void;
 }
 
@@ -183,9 +186,13 @@ export function VictorySheet({
   onSaveProgress,
   onClose,
   onPlayAgain,
+  onNext,
+  nextLabel = 'Next',
+  nextDisabled = false,
   onShare,
 }: VictorySheetProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
   const [email, setEmail] = useState('');
   const [saveState, setSaveState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -197,13 +204,13 @@ export function VictorySheet({
       setEmail('');
       return;
     }
-    closeRef.current?.focus();
+    (onNext ? nextRef.current : closeRef.current)?.focus();
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [open, onClose]);
+  }, [open, onClose, onNext]);
 
   const submitSave = useCallback(
     async (e: FormEvent) => {
@@ -321,11 +328,22 @@ export function VictorySheet({
           <button
             ref={closeRef}
             type="button"
-            className="encore-sheet__btn encore-sheet__btn--primary encore-focus-ring"
+            className={`encore-sheet__btn encore-focus-ring${onNext ? '' : ' encore-sheet__btn--primary'}`}
             onClick={onClose}
           >
             Close
           </button>
+          {onNext && (
+            <button
+              ref={nextRef}
+              type="button"
+              className="encore-sheet__btn encore-sheet__btn--primary encore-focus-ring"
+              onClick={onNext}
+              disabled={nextDisabled}
+            >
+              {nextLabel}
+            </button>
+          )}
         </div>
       </div>
     </div>

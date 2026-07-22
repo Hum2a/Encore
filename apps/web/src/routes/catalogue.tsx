@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
+  fetchZipCatalogue,
+  type CatalogueDifficulty,
+  type CatalogueFile,
+  type CataloguePuzzle,
+} from '../lib/catalogue.js';
+import {
   addBonusPuzzle,
   curatedClearedCount,
   endlessUnlocked,
@@ -11,24 +17,8 @@ import {
 } from '../lib/catalogue-progress.js';
 import { hasPlayState, playStateKey } from '../lib/play-state-db.js';
 
-type Difficulty = 'easy' | 'medium' | 'hard';
+type Difficulty = CatalogueDifficulty;
 type Filter = 'all' | Difficulty | 'uncleared';
-
-interface CataloguePuzzle {
-  id: number;
-  token: string;
-  difficulty: Difficulty;
-  seed: string;
-  generatorVersion: number;
-  encoded: string;
-}
-
-interface CatalogueFile {
-  version: string;
-  gameId: string;
-  puzzles: CataloguePuzzle[];
-  counts: { easy: number; medium: number; hard: number; total: number };
-}
 
 const PAGE_SIZE = 50;
 
@@ -78,10 +68,7 @@ export function CataloguePage() {
       setLoading(true);
       setError(null);
       try {
-        const res = await fetch('/catalogues/zip-v2.json');
-        if (!res.ok)
-          throw new Error(`Catalogue missing (${res.status}). Run npm run zip:catalogue.`);
-        const data = (await res.json()) as CatalogueFile;
+        const data = await fetchZipCatalogue();
         if (cancelled) return;
         setCatalog(data);
         await reloadProgress(data.puzzles, []);
