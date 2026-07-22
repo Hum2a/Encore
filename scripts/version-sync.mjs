@@ -42,7 +42,9 @@ if (r) changes.push(r);
 // wrangler.toml VERSION vars (unified Worker lives in apps/api)
 {
   const p = fromRoot('apps/api/wrangler.toml');
-  const u = updateFile(p, (c) => c.replace(/^VERSION = "[^"]*"/m, `VERSION = "${version}"`));
+  const u = updateFile(p, (c) =>
+    c.replace(/VERSION = "[^"]*"/g, `VERSION = "${version}"`),
+  );
   if (u) changes.push(u);
 }
 

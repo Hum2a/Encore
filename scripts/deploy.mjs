@@ -14,15 +14,17 @@ const version = JSON.parse(readFileSync(fromRoot('package.json'), 'utf8')).versi
 
 const urls = {
   preview: {
-    web: '(workers.dev URL for encore-preview)',
+    web: 'https://encore-preview.<subdomain>.workers.dev',
     note: 'unified Worker preview — no custom domain',
   },
   staging: {
     web: 'https://staging.encore.casa',
+    workersDev: 'https://encore-staging.humzab1711.workers.dev',
     note: 'unified Worker (SPA + /v1 API)',
   },
   production: {
     web: 'https://encore.casa',
+    workersDev: 'https://encore-production.humzab1711.workers.dev',
     note: 'unified Worker (SPA + /v1 API)',
   },
 };
@@ -67,5 +69,8 @@ deployWorker(wranglerEnv);
 const u = urls[env];
 console.log(`\ndeploy:${env} — done (v${version})`);
 console.log(`  site: ${u.web}`);
-console.log(`  api:  ${env === 'preview' ? 'https://encore-preview.<account>.workers.dev/v1/healthz' : `${u.web}/v1/healthz`}`);
+if (u.workersDev) console.log(`  workers.dev: ${u.workersDev}`);
+console.log(
+  `  api:  ${env === 'preview' ? `${u.web}/v1/healthz` : `${u.web}/v1/healthz`}`,
+);
 console.log(`  (${u.note})\n`);

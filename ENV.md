@@ -22,6 +22,11 @@ One Cloudflare Worker per environment serves the Vite SPA (Static Assets) and th
 
 API is same-origin: `https://encore.casa/v1/...` (no separate API Worker or Pages project).
 
+Until the `encore.casa` zone is **Active** in Cloudflare (nameservers must be exactly `dara.ns.cloudflare.com` / `stanley.ns.cloudflare.com` at the registrar — no typos), use the `workers.dev` fallbacks:
+
+- Staging: `https://encore-staging.humzab1711.workers.dev`
+- Production: `https://encore-production.humzab1711.workers.dev`
+
 ```bash
 npm run deploy:staging
 npm run deploy:prod

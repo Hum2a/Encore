@@ -54,7 +54,7 @@ npm run deploy:staging
 npm run deploy:prod
 ```
 
-See [ENV.md](ENV.md) for secrets and hostnames.
+See [ENV.md](ENV.md) for secrets, hostnames, and `workers.dev` fallbacks while DNS activates.
 
 ## Docs
 
