@@ -40,7 +40,7 @@
 - **Imports:** path aliases `@encore/...`; barrels via `index.ts`; no deep `../../..` imports.
 - **Naming:** kebab-case files, PascalCase components; tests co-located.
 - **DB:** Drizzle is source of truth; RLS forced on every table (Phase 4+).
-- **Auth:** anon signed-cookie sessions; Better Auth wired but flagged `ENABLE_ACCOUNTS`.
+- **Auth:** anon signed-cookie sessions; passwordless magic link (Resend) + guest claim, flagged `ENABLE_ACCOUNTS`.
 - **Secrets:** never committed, never in client bundle, never in Cursor context.
 - **Docs:** update README/ENV/ADR in the same change as meaningful decisions.
 - **Definition of done:** `npm run check && npm run test:ci && npm run build` green; drift checks (`rules:check`, `ignore:check`, `version:sync --check`) pass.

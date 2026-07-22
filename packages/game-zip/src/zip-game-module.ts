@@ -10,7 +10,13 @@ import {
   type Hint,
   type MoveResult,
 } from '@encore/engine-core';
-import { buildFullSolution, deriveClues, addConstraint, generatePuzzle, BAND_CONFIG } from './generate.js';
+import {
+  buildFullSolution,
+  deriveClues,
+  addConstraint,
+  generatePuzzle,
+  BAND_CONFIG,
+} from './generate.js';
 import { encode, decode } from './encode.js';
 import { applyMove, hintMove, initPlay, isSolved, legalExtends } from './play.js';
 import { isUnique, solve, solvePuzzle, isValidSolution } from './solver.js';

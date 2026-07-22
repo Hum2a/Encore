@@ -1,0 +1,5 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`zip golden encodings > matches fixed seed snapshots 1`] = `"AgUFBgABFwIHAwoEBgUQBgA"`;
+
+exports[`zip golden encodings > matches fixed seed snapshots 2`] = `"AgYGCAABCwIhAw0EFAUcBh0HIggA"`;

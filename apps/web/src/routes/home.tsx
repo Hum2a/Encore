@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { listPlayerGames, type PlayerCatalogEntry } from '../games/registry.js';
+import { clearSignedIn, getSignedInEmail, signOut } from '../lib/auth.js';
 
 function ModeRail({ gameId }: { gameId: string }) {
   return (
@@ -44,10 +46,43 @@ function GameRow({ entry, index }: { entry: PlayerCatalogEntry; index: number })
 
 export function Home() {
   const games = listPlayerGames();
+  const [accountEmail, setAccountEmail] = useState<string | null>(null);
+
+  useEffect(() => {
+    setAccountEmail(getSignedInEmail());
+  }, []);
 
   return (
     <div className="home">
       <div className="home-atmosphere" aria-hidden="true" />
+
+      <div className="home-account">
+        {accountEmail ? (
+          <>
+            <span className="home-account__email" title={accountEmail}>
+              Signed in
+            </span>
+            <button
+              type="button"
+              className="home-account__link encore-focus-ring"
+              onClick={() => {
+                void signOut()
+                  .then(() => {
+                    clearSignedIn();
+                    setAccountEmail(null);
+                  })
+                  .catch(() => undefined);
+              }}
+            >
+              Sign out
+            </button>
+          </>
+        ) : (
+          <Link to="/auth" className="home-account__link encore-focus-ring">
+            Sign in
+          </Link>
+        )}
+      </div>
 
       <header className="home-hero">
         <p className="home-hero__eyebrow">Daily grid logic</p>

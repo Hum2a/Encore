@@ -20,6 +20,8 @@ export {
   UndoResetButtons,
   DifficultyPicker,
   ShareSheet,
+  VictorySheet,
+  type VictorySheetProps,
 } from './components/game-chrome.js';
 export { vibrate } from './utils/haptics.js';
 export { WebWorkerClient } from './worker/web-worker-client.js';

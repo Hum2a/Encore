@@ -5,6 +5,9 @@ export type ApiEnv = {
   ENABLE_ACCOUNTS?: string;
   WEB_ORIGIN?: string;
   VERSION?: string;
+  ENVIRONMENT?: string;
+  RESEND_API_KEY?: string;
+  EMAIL_FROM?: string;
 };
 
 export type SessionVariables = {

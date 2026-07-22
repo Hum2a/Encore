@@ -136,7 +136,9 @@ export function ZipBoard({
       const nc = col + delta[1]!;
       if (nr >= 0 && nc >= 0 && nr < rows && nc < cols) {
         const grid = (e.currentTarget as HTMLElement).closest('[role="grid"]');
-        (grid?.querySelector(`[data-row="${nr}"][data-col="${nc}"] button`) as HTMLElement)?.focus();
+        (
+          grid?.querySelector(`[data-row="${nr}"][data-col="${nc}"] button`) as HTMLElement
+        )?.focus();
       }
       return;
     }

@@ -15,8 +15,13 @@ export function coordKey(cell: CellCoord): string {
 /**
  * Drag-trace path update with back-track-to-undo.
  * Re-entering the previous cell removes the last step.
+ * Appends only when `isAdjacent(head, cell)` — skips/diagonals are ignored.
  */
-export function appendOrBacktrack(path: readonly CellCoord[], cell: CellCoord): CellCoord[] {
+export function appendOrBacktrack(
+  path: readonly CellCoord[],
+  cell: CellCoord,
+  isAdjacent: (from: CellCoord, to: CellCoord) => boolean,
+): CellCoord[] {
   if (path.length === 0) return [cell];
 
   const last = path[path.length - 1]!;
@@ -28,6 +33,7 @@ export function appendOrBacktrack(path: readonly CellCoord[], cell: CellCoord): 
   }
 
   if (path.some((c) => coordsEqual(c, cell))) return [...path];
+  if (!isAdjacent(last, cell)) return [...path];
   return [...path, cell];
 }
 

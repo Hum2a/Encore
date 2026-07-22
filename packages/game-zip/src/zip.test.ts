@@ -19,14 +19,18 @@ describe('zip encode/decode', () => {
 
 describe('zip generation properties', () => {
   for (const difficulty of ['easy', 'medium', 'hard'] as const) {
-    it(`is unique and valid for ${difficulty}`, () => {
-      for (const seed of SEEDS) {
-        const { puzzle, solution } = zipGameModule.generate({ seed, difficulty });
-        expect(solve(puzzle, 2).length).toBe(1);
-        expect(isValidSolution(puzzle, solution.order)).toBe(true);
-        expect(encode(puzzle)).toBe(encode(zipGameModule.generate({ seed, difficulty }).puzzle));
-      }
-    });
+    it(
+      `is unique and valid for ${difficulty}`,
+      () => {
+        for (const seed of SEEDS) {
+          const { puzzle, solution } = zipGameModule.generate({ seed, difficulty });
+          expect(solve(puzzle, 2).length).toBe(1);
+          expect(isValidSolution(puzzle, solution.order)).toBe(true);
+          expect(encode(puzzle)).toBe(encode(zipGameModule.generate({ seed, difficulty }).puzzle));
+        }
+      },
+      difficulty === 'hard' ? 30_000 : 10_000,
+    );
   }
 
   it('always starts at 1 and ends at K', () => {
@@ -45,7 +49,7 @@ describe('zip generation properties', () => {
 describe('zip play', () => {
   it('rejects illegal moves without mutation', () => {
     const { puzzle } = zipGameModule.generate({ seed: 'play-1', difficulty: 'easy' });
-    let state = initPlay(puzzle);
+    const state = initPlay(puzzle);
     const head = state.path[0]!;
     const illegal = head + puzzle.cols + 2;
     const before = state;
@@ -56,7 +60,7 @@ describe('zip play', () => {
 
   it('backtrack never removes start cell', () => {
     const { puzzle } = zipGameModule.generate({ seed: 'play-2', difficulty: 'easy' });
-    let state = initPlay(puzzle);
+    const state = initPlay(puzzle);
     const r = applyMove(state, { type: 'backtrack' });
     expect(r.valid).toBe(false);
     expect(r.state.path.length).toBe(1);

@@ -111,9 +111,7 @@ export function minimisePuzzle(
   const startCell = canonicalOrder[0]!;
   const endCell = canonicalOrder[canonicalOrder.length - 1]!;
 
-  const removableWps = current.waypoints.filter(
-    (w) => w.cell !== startCell && w.cell !== endCell,
-  );
+  const removableWps = current.waypoints.filter((w) => w.cell !== startCell && w.cell !== endCell);
   for (const wp of rng.shuffle(removableWps)) {
     if (current.waypoints.length <= waypointFloor) break;
     const remaining = current.waypoints.filter((w) => w.cell !== wp.cell);
@@ -172,11 +170,7 @@ export function addConstraint(
   return puzzle;
 }
 
-export function buildFullSolution(
-  rng: Rng,
-  rows: number,
-  cols: number,
-): ZipSolution {
+export function buildFullSolution(rng: Rng, rows: number, cols: number): ZipSolution {
   return buildHamiltonianPath(rows, cols, rng);
 }
 

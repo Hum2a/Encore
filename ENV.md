@@ -32,14 +32,19 @@ When enabled, Zip exposes a **Show solution** toggle (answer path overlay). Not 
 
 ## API (`apps/api` via `.dev.vars`)
 
-| Variable             | Required         | Description              |
-| -------------------- | ---------------- | ------------------------ |
-| `ENVIRONMENT`        | No               | `development` locally    |
-| `VERSION`            | No               | Synced by `version:sync` |
-| `SESSION_SECRET`     | Yes (prod)       | Session cookie signing   |
-| `BETTER_AUTH_SECRET` | When accounts on | Better Auth secret       |
-| `ENABLE_ACCOUNTS`    | No               | `false` by default       |
-| `DATABASE_URL`       | Phase 4+         | Neon connection string   |
+| Variable             | Required         | Description                                             |
+| -------------------- | ---------------- | ------------------------------------------------------- |
+| `ENVIRONMENT`        | No               | `development` locally                                   |
+| `VERSION`            | No               | Synced by `version:sync`                                |
+| `SESSION_SECRET`     | Yes (prod)       | Session cookie signing                                  |
+| `BETTER_AUTH_SECRET` | When accounts on | Magic-link token hashing (falls back to session)        |
+| `ENABLE_ACCOUNTS`    | No               | `false` by default                                      |
+| `DATABASE_URL`       | Phase 4+         | Neon connection string                                  |
+| `WEB_ORIGIN`         | No               | Web app origin for CORS + magic-link URLs               |
+| `RESEND_API_KEY`     | When sending     | Resend API key for magic-link email                     |
+| `EMAIL_FROM`         | No               | From address (default `Encore <onboarding@resend.dev>`) |
+
+When `ENABLE_ACCOUNTS=true` and `RESEND_API_KEY` is set, `POST /v1/auth/sign-in/email` sends a magic link to `{WEB_ORIGIN}/auth/verify`. In `ENVIRONMENT=development` without `RESEND_API_KEY`, the link is logged to the Worker console instead.
 
 Wrangler production secrets: `wrangler secret put <NAME> --env <staging|production>`.
 
@@ -47,6 +52,7 @@ Wrangler production secrets: `wrangler secret put <NAME> --env <staging|producti
 
 | Variable            | Used by                                              |
 | ------------------- | ---------------------------------------------------- |
+| `RESEND_API_KEY`    | Magic-link email when accounts are enabled           |
 | `ANTHROPIC_API_KEY` | `release:board` (Claude rewrite; falls back without) |
 | `HERALD_API_URL`    | What's New surface (future)                          |
 

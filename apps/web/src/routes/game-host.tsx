@@ -13,6 +13,7 @@ import {
   StreakBadge,
   Timer,
   UndoResetButtons,
+  VictorySheet,
   vibrate,
   WebWorkerClient,
 } from '@encore/ui-kit';
@@ -38,6 +39,7 @@ import {
   playStateKey,
   savePlayState,
 } from '../lib/play-state-db.js';
+import { signInWithEmail } from '../lib/auth.js';
 import { completePlay, startPlay } from '../lib/plays.js';
 import { fetchStats } from '../lib/stats.js';
 import { ensureSession } from '../lib/session.js';
@@ -100,10 +102,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const [running, setRunning] = useState(true);
   const [elapsedMs, setElapsedMs] = useState(0);
   const [shareOpen, setShareOpen] = useState(false);
+  const [victoryOpen, setVictoryOpen] = useState(false);
+  const [celebrating, setCelebrating] = useState(false);
+  const [accountsEnabled, setAccountsEnabled] = useState(false);
   const [stats, setStats] = useState<StatsResponse | null>(null);
-  const [BoardComponent, setBoardComponent] = useState<ComponentType<GameBoardProps> | null>(
-    null,
-  );
+  const [BoardComponent, setBoardComponent] = useState<ComponentType<GameBoardProps> | null>(null);
   const [generationEpoch, setGenerationEpoch] = useState(0);
   const [howtoOpen, setHowtoOpen] = useState(false);
   const [solution, setSolution] = useState<unknown>(null);
@@ -134,16 +137,18 @@ export function GameHost({ mode }: { mode: GameMode }) {
   useEffect(() => {
     let cancelled = false;
     ensureSession()
-      .then(() => {
+      .then((session) => {
         if (!cancelled) {
           sessionReadyRef.current = true;
           setSessionReady(true);
+          setAccountsEnabled(session.accountsEnabled);
         }
       })
       .catch(() => {
         if (!cancelled) {
           sessionReadyRef.current = false;
           setSessionReady(false);
+          setAccountsEnabled(false);
         }
       });
     return () => {
@@ -197,18 +202,40 @@ export function GameHost({ mode }: { mode: GameMode }) {
       setLoading(true);
       setError(null);
       setSolution(null);
+      playIdRef.current = null;
+      setVictoryOpen(false);
+      setCelebrating(false);
+
       const saved = await loadPlayState<PersistedState>(storageKey);
       if (saved && !cancelled) {
-        const ok = game === 'zip' ? isValidZipSaved(saved) : Boolean(saved.puzzle && saved.playState);
+        const ok =
+          game === 'zip' ? isValidZipSaved(saved) : Boolean(saved.puzzle && saved.playState);
         if (ok) {
           setPuzzle(saved.puzzle);
           setPlayState(saved.playState);
           playStateRef.current = saved.playState;
           setDifficulty(saved.difficulty);
           setElapsedMs(saved.elapsedMs);
-          setRunning(!mod.isSolved(saved.playState));
+          elapsedRef.current = saved.elapsedMs;
+          const alreadySolved = mod.isSolved(saved.playState);
+          setRunning(!alreadySolved);
+          setVictoryOpen(alreadySolved);
           setSolution(mod.solve(saved.puzzle, 1)[0] ?? null);
           setLoading(false);
+          if (!alreadySolved && sessionReadyRef.current) {
+            try {
+              const play = await startPlay({
+                gameId: game,
+                mode,
+                difficulty: (saved.difficulty || difficulty) as 'easy' | 'medium' | 'hard',
+                ...(date ? { date } : {}),
+                seed: crypto.randomUUID(),
+              });
+              if (!cancelled) playIdRef.current = play.id;
+            } catch {
+              // Play recording requires DATABASE_URL — local puzzle still works
+            }
+          }
           return;
         }
         await clearPlayState(storageKey);
@@ -279,7 +306,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
       setPlayState(result.state);
       if (result.solved) {
         setRunning(false);
+        setCelebrating(true);
+        setVictoryOpen(true);
         vibrate(50);
+        window.setTimeout(() => setCelebrating(false), 1200);
         if (playIdRef.current) {
           void completePlay({
             playId: playIdRef.current,
@@ -329,7 +359,27 @@ export function GameHost({ mode }: { mode: GameMode }) {
     setPlayState(next);
     setRunning(true);
     setElapsedMs(0);
+    elapsedRef.current = 0;
+    setVictoryOpen(false);
+    setCelebrating(false);
   }, [puzzle, gameModule, game]);
+
+  const onPlayAgain = useCallback(async () => {
+    setVictoryOpen(false);
+    setCelebrating(false);
+    await clearPlayState(storageKey);
+    setPuzzle(null);
+    setPlayState(null);
+    playStateRef.current = null;
+    playIdRef.current = null;
+    setElapsedMs(0);
+    elapsedRef.current = 0;
+    setGenerationEpoch((e) => e + 1);
+  }, [storageKey]);
+
+  const onSaveProgress = useCallback(async (email: string) => {
+    await signInWithEmail(email);
+  }, []);
 
   const onHint = useCallback(() => {
     const mod = gameModuleRef.current;
@@ -406,9 +456,29 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
   const Board = BoardComponent;
 
+  const victory = (
+    <VictorySheet
+      open={victoryOpen}
+      elapsedMs={elapsedRef.current || elapsedMs}
+      currentStreak={stats?.currentStreak ?? 0}
+      maxStreak={stats?.maxStreak ?? 0}
+      wins={stats?.wins ?? 0}
+      bestTimeMs={stats?.bestTimeMs ?? null}
+      shareUrl={shareUrl}
+      showSaveProgress={accountsEnabled}
+      {...(accountsEnabled ? { onSaveProgress } : {})}
+      onClose={() => setVictoryOpen(false)}
+      onPlayAgain={() => void onPlayAgain()}
+      onShare={() => {
+        setVictoryOpen(false);
+        setShareOpen(true);
+      }}
+    />
+  );
+
   if (isZip) {
     return (
-      <div className="zip-shell">
+      <div className={`zip-shell${celebrating ? ' zip-shell--celebrating' : ''}`}>
         <header className="zip-shell__header">
           <div className="zip-shell__left">
             <Link to="/" className="zip-shell__back encore-focus-ring" aria-label="Back to Encore">
@@ -427,11 +497,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
               }}
             />
             <StreakBadge count={stats?.currentStreak ?? 0} />
-            <button
-              type="button"
-              className="zip-shell__reset encore-focus-ring"
-              onClick={onReset}
-            >
+            <button type="button" className="zip-shell__reset encore-focus-ring" onClick={onReset}>
               Reset
             </button>
           </div>
@@ -498,6 +564,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
           </div>
         </main>
 
+        {victory}
         <ShareSheet open={shareOpen} url={shareUrl} onClose={() => setShareOpen(false)} />
       </div>
     );
@@ -575,6 +642,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
         }
         bottomBar={<BottomBar>{chrome}</BottomBar>}
       />
+      {victory}
       <ShareSheet open={shareOpen} url={shareUrl} onClose={() => setShareOpen(false)} />
     </>
   );

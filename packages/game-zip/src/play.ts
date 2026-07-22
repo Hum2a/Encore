@@ -44,10 +44,7 @@ export function legalExtends(state: ZipPlayState): Cell[] {
   return out;
 }
 
-function rejectReason(
-  state: ZipPlayState,
-  to: Cell,
-): InvalidReason | null {
+function rejectReason(state: ZipPlayState, to: Cell): InvalidReason | null {
   const { puzzle } = state;
   if (!inBounds(to, puzzle.rows, puzzle.cols)) return 'off-grid';
   const h = head(state);

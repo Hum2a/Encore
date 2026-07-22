@@ -10,14 +10,7 @@ export type {
 } from './types.js';
 export { GENERATOR_VERSION, MIN_DECODE_VERSION } from './types.js';
 
-export {
-  toCell,
-  fromCell,
-  neighbors,
-  startCell,
-  waypointAt,
-  relabelByPathOrder,
-} from './grid.js';
+export { toCell, fromCell, neighbors, startCell, waypointAt, relabelByPathOrder } from './grid.js';
 
 export { buildHamiltonianPath, snakePath, backbitePath } from './backbite.js';
 export { solve, isUnique, isValidSolution, solvePuzzle } from './solver.js';
