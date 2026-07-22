@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useEffect, useState, type FormEvent } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import type { ArchiveEntry } from '@encore/shared';
 import { fetchArchive } from '../lib/archive.js';
 import { ensureSession } from '../lib/session.js';
@@ -12,22 +12,33 @@ function formatMs(ms: number | null): string {
   return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
+function todayIso(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
 export function ArchiveList() {
   const { game = 'stub' } = useParams();
+  const navigate = useNavigate();
   const [entries, setEntries] = useState<ArchiveEntry[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [offline, setOffline] = useState(false);
+  const [pickDate, setPickDate] = useState(todayIso());
 
   useEffect(() => {
     let cancelled = false;
 
     async function load() {
+      setLoading(true);
+      setOffline(false);
       try {
-        await ensureSession();
+        await ensureSession().catch(() => undefined);
         const data = await fetchArchive(game);
         if (!cancelled) setEntries(data.entries);
-      } catch (err) {
-        if (!cancelled) setError(err instanceof Error ? err.message : 'Failed to load archive');
+      } catch {
+        if (!cancelled) {
+          setEntries([]);
+          setOffline(true);
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -39,16 +50,18 @@ export function ArchiveList() {
     };
   }, [game]);
 
+  function onPlayDate(e: FormEvent) {
+    e.preventDefault();
+    if (!pickDate) return;
+    navigate(`/${game}/d/${pickDate}`);
+  }
+
   if (loading) {
     return (
       <p className="p-8" role="status">
         Loading archive…
       </p>
     );
-  }
-
-  if (error) {
-    return <p className="p-8 text-[var(--encore-danger)]">{error}</p>;
   }
 
   return (
@@ -61,7 +74,7 @@ export function ArchiveList() {
         </p>
         <h1 className="text-2xl font-bold capitalize">{game} archive</h1>
         <p className="text-sm text-[var(--encore-muted)]">
-          Replay any past daily puzzle. Stats sync in a later phase.
+          Replay any past daily puzzle. Completed days sync when the API is connected.
         </p>
         <Link
           to={`/${game}`}
@@ -71,7 +84,35 @@ export function ArchiveList() {
         </Link>
       </header>
 
-      {entries.length === 0 ? (
+      <form className="space-y-2" onSubmit={onPlayDate}>
+        <label className="block text-sm font-semibold" htmlFor="archive-date">
+          Play a specific day
+        </label>
+        <div className="flex flex-wrap gap-2">
+          <input
+            id="archive-date"
+            type="date"
+            max={todayIso()}
+            value={pickDate}
+            onChange={(e) => setPickDate(e.target.value)}
+            className="encore-focus-ring min-h-[44px] rounded-[var(--encore-radius)] border border-[var(--encore-border)] px-3 py-2"
+            required
+          />
+          <button
+            type="submit"
+            className="encore-focus-ring min-h-[44px] rounded-[var(--encore-radius)] border border-[var(--encore-ink)] bg-[var(--encore-ink)] px-4 py-2 text-sm font-semibold text-white"
+          >
+            Play
+          </button>
+        </div>
+      </form>
+
+      {offline ? (
+        <p className="text-sm text-[var(--encore-muted)]" role="status">
+          History is unavailable without a database session. Use the date picker above to replay any
+          day locally.
+        </p>
+      ) : entries.length === 0 ? (
         <p className="text-[var(--encore-muted)]" role="status">
           No archived puzzles yet. Complete a daily to see entries here.
         </p>
