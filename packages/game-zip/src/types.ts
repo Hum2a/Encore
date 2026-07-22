@@ -35,4 +35,7 @@ export interface ZipPlayState {
 
 export type InvalidReason = 'diagonal' | 'walled' | 'revisit' | 'out-of-order' | 'off-grid';
 
-export const GENERATOR_VERSION = 1;
+/** Current generator — path starts at 1 and ends at K. */
+export const GENERATOR_VERSION = 2;
+/** Oldest decodable encoding version. */
+export const MIN_DECODE_VERSION = 1;

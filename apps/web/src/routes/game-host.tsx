@@ -80,6 +80,8 @@ function isValidZipSaved(saved: PersistedState): boolean {
   if (!Array.isArray(p.waypoints) || p.waypoints.length < 1) return false;
   if (!Array.isArray(s.path) || s.path.length < 1) return false;
   if (p.rows * p.cols < 9) return false;
+  // Regenerate pre–end-on-K boards (generatorVersion < 2).
+  if (typeof p.version === 'number' && p.version < 2) return false;
   return true;
 }
 

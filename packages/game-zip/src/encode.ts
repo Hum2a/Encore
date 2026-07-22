@@ -42,7 +42,7 @@ function fromBase64Url(encoded: string): Uint8Array {
 
 import { canonicalEdge, sortWaypoints } from './grid.js';
 import type { ZipPuzzle } from './types.js';
-import { GENERATOR_VERSION } from './types.js';
+import { GENERATOR_VERSION, MIN_DECODE_VERSION } from './types.js';
 
 export function encode(puzzle: ZipPuzzle): string {
   const parts: number[] = [GENERATOR_VERSION];
@@ -79,7 +79,7 @@ export function decode(encoded: string): ZipPuzzle {
   };
 
   const version = read();
-  if (version !== GENERATOR_VERSION) {
+  if (version < MIN_DECODE_VERSION || version > GENERATOR_VERSION) {
     throw new Error(`Unsupported Zip puzzle version: ${version}`);
   }
 

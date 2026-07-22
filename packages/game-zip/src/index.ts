@@ -8,7 +8,7 @@ export type {
   ZipPlayState,
   InvalidReason,
 } from './types.js';
-export { GENERATOR_VERSION } from './types.js';
+export { GENERATOR_VERSION, MIN_DECODE_VERSION } from './types.js';
 
 export {
   toCell,

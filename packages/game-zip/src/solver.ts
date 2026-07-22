@@ -198,6 +198,11 @@ export function isValidSolution(puzzle: ZipPuzzle, order: readonly Cell[]): bool
     }
   }
   if (order[0] !== startCell(puzzle)) return false;
+
+  const maxLabel = puzzle.waypoints.reduce((m, w) => Math.max(m, w.label), 0);
+  const endWp = puzzle.waypoints.find((w) => w.label === maxLabel);
+  if (!endWp || order[order.length - 1] !== endWp.cell) return false;
+
   let nextLabel = 2;
   for (const cell of order) {
     const label = waypointAt(puzzle, cell);
@@ -207,5 +212,5 @@ export function isValidSolution(puzzle: ZipPuzzle, order: readonly Cell[]): bool
       nextLabel++;
     }
   }
-  return true;
+  return nextLabel === maxLabel + 1;
 }

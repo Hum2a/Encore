@@ -28,6 +28,18 @@ describe('zip generation properties', () => {
       }
     });
   }
+
+  it('always starts at 1 and ends at K', () => {
+    for (const seed of [...SEEDS, 'end-a', 'end-b', 'end-c']) {
+      const { puzzle, solution } = zipGameModule.generate({ seed, difficulty: 'easy' });
+      const maxLabel = Math.max(...puzzle.waypoints.map((w) => w.label));
+      const start = puzzle.waypoints.find((w) => w.label === 1)!;
+      const end = puzzle.waypoints.find((w) => w.label === maxLabel)!;
+      expect(solution.order[0]).toBe(start.cell);
+      expect(solution.order[solution.order.length - 1]).toBe(end.cell);
+      expect(puzzle.version).toBe(2);
+    }
+  });
 });
 
 describe('zip play', () => {
@@ -119,10 +131,11 @@ describe('zip solver hand-built', () => {
 });
 
 describe('zip minimality sample', () => {
-  it('removing a non-1 waypoint breaks uniqueness when at floor', () => {
+  it('removing an interior waypoint breaks uniqueness when near floor', () => {
     const { puzzle, solution } = zipGameModule.generate({ seed: 'min-1', difficulty: 'easy' });
-    const removable = puzzle.waypoints.filter((w) => w.label !== 1);
-    if (removable.length <= 1) return;
+    const maxLabel = Math.max(...puzzle.waypoints.map((w) => w.label));
+    const removable = puzzle.waypoints.filter((w) => w.label !== 1 && w.label !== maxLabel);
+    if (removable.length === 0) return;
     const target = removable[removable.length - 1]!;
     const remaining = puzzle.waypoints.filter((w) => w.cell !== target.cell);
     const trial = {
@@ -132,5 +145,30 @@ describe('zip minimality sample', () => {
     if (trial.waypoints.length >= 4) {
       expect(isUnique(trial)).toBe(false);
     }
+  });
+});
+
+describe('zip isValidSolution endpoint', () => {
+  it('rejects solutions that do not end on max waypoint', () => {
+    const { puzzle, solution } = zipGameModule.generate({ seed: 'valid-end', difficulty: 'easy' });
+    const broken = [...solution.order];
+    const last = broken[broken.length - 1]!;
+    const prev = broken[broken.length - 2]!;
+    broken[broken.length - 1] = prev;
+    broken[broken.length - 2] = last;
+    // May also break adjacency — construct by dropping end invariant only via wrong end cell claim
+    const maxLabel = Math.max(...puzzle.waypoints.map((w) => w.label));
+    const fakeEnd = puzzle.waypoints.find((w) => w.label === maxLabel)!;
+    const shifted = {
+      ...puzzle,
+      waypoints: puzzle.waypoints.map((w) =>
+        w.label === maxLabel ? { ...w, cell: solution.order[solution.order.length - 2]! } : w,
+      ),
+    };
+    expect(shifted.waypoints.find((w) => w.label === maxLabel)!.cell).not.toBe(
+      solution.order[solution.order.length - 1],
+    );
+    expect(isValidSolution(shifted, solution.order)).toBe(false);
+    expect(fakeEnd.cell).toBe(solution.order[solution.order.length - 1]);
   });
 });

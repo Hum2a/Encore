@@ -42,7 +42,9 @@ function pickSize(_rng: Rng, band: BandConfig): { rows: number; cols: number } {
 
 function denseWaypoints(order: readonly Cell[], rng: Rng, cols: number): Set<Cell> {
   const cells = new Set<Cell>();
+  // Both Hamiltonian endpoints are always clues: start = 1, end = K after relabel.
   cells.add(order[0]!);
+  cells.add(order[order.length - 1]!);
   const step = rng.int(2, 4);
   for (let i = step; i < order.length - 1; i += step) {
     cells.add(order[i]!);
@@ -106,13 +108,20 @@ export function minimisePuzzle(
   waypointFloor: number,
 ): ZipPuzzle {
   let current: ZipPuzzle = puzzle;
+  const startCell = canonicalOrder[0]!;
+  const endCell = canonicalOrder[canonicalOrder.length - 1]!;
 
-  const removableWps = current.waypoints.filter((w) => w.label !== 1);
+  const removableWps = current.waypoints.filter(
+    (w) => w.cell !== startCell && w.cell !== endCell,
+  );
   for (const wp of rng.shuffle(removableWps)) {
     if (current.waypoints.length <= waypointFloor) break;
     const remaining = current.waypoints.filter((w) => w.cell !== wp.cell);
     const relabeled = relabelByPathOrder(canonicalOrder, remaining);
     if (relabeled.length < waypointFloor) continue;
+    // Endpoints must survive relabel as 1 and K.
+    if (relabeled[0]?.cell !== startCell) continue;
+    if (relabeled[relabeled.length - 1]?.cell !== endCell) continue;
     const trial: ZipPuzzle = { ...current, waypoints: sortWaypoints(relabeled) };
     if (isUnique(trial)) current = trial;
   }
