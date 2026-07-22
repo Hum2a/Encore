@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import type { ArchiveEntry } from '@encore/shared';
 import { fetchArchive } from '../lib/archive.js';
+import { enterDelay } from '../lib/enter-delay.js';
 import { ensureSession } from '../lib/session.js';
 
 function formatMs(ms: number | null): string {
@@ -67,24 +68,24 @@ export function ArchiveList() {
   return (
     <main className="mx-auto max-w-lg p-6 space-y-6">
       <header className="space-y-2">
-        <p>
+        <p className="encore-enter--soft">
           <Link to="/" className="play-nav__home encore-focus-ring text-sm">
             Encore
           </Link>
         </p>
-        <h1 className="text-2xl font-bold capitalize">{game} archive</h1>
-        <p className="text-sm text-[var(--encore-muted)]">
+        <h1 className="text-2xl font-bold capitalize encore-enter--brand">{game} archive</h1>
+        <p className="text-sm text-[var(--encore-muted)] encore-enter encore-enter-delay-1">
           Replay any past daily puzzle. Completed days sync when the API is connected.
         </p>
         <Link
           to={`/${game}`}
-          className="encore-focus-ring inline-block text-sm text-[var(--encore-accent)] underline"
+          className="encore-focus-ring inline-block text-sm text-[var(--encore-accent)] underline encore-enter encore-enter-delay-2"
         >
           Back to today&apos;s puzzle
         </Link>
       </header>
 
-      <form className="space-y-2" onSubmit={onPlayDate}>
+      <form className="space-y-2 encore-enter encore-enter-delay-3" onSubmit={onPlayDate}>
         <label className="block text-sm font-semibold" htmlFor="archive-date">
           Play a specific day
         </label>
@@ -108,18 +109,18 @@ export function ArchiveList() {
       </form>
 
       {offline ? (
-        <p className="text-sm text-[var(--encore-muted)]" role="status">
+        <p className="text-sm text-[var(--encore-muted)] encore-enter encore-enter-delay-4" role="status">
           History is unavailable without a database session. Use the date picker above to replay any
           day locally.
         </p>
       ) : entries.length === 0 ? (
-        <p className="text-[var(--encore-muted)]" role="status">
+        <p className="text-[var(--encore-muted)] encore-enter encore-enter-delay-4" role="status">
           No archived puzzles yet. Complete a daily to see entries here.
         </p>
       ) : (
         <ul className="archive-list">
-          {entries.map((entry) => (
-            <li key={entry.date}>
+          {entries.map((entry, index) => (
+            <li key={entry.date} className="encore-enter--fast" style={enterDelay(index, 0.36)}>
               <Link
                 to={`/${game}/d/${entry.date}`}
                 className={`archive-list__row encore-focus-ring${entry.completed ? ' archive-list__row--cleared' : ''}`}

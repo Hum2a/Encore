@@ -62,7 +62,8 @@ body {
 
 /* ── Homepage (title screen) ─────────────────────────────────────────────── */
 
-@keyframes home-brand-in {
+/* Shared page-enter motion (homepage gold standard) */
+@keyframes encore-brand-in {
   from {
     opacity: 0;
     letter-spacing: 0.35em;
@@ -75,7 +76,7 @@ body {
   }
 }
 
-@keyframes home-fade-up {
+@keyframes encore-fade-up {
   from {
     opacity: 0;
     transform: translateY(0.75rem);
@@ -84,6 +85,50 @@ body {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.encore-enter {
+  animation: encore-fade-up 0.7s ease-out both;
+  animation-delay: var(--encore-enter-delay, 0s);
+}
+
+.encore-enter--brand {
+  animation: encore-brand-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--encore-enter-delay, 0s);
+}
+
+.encore-enter--fast {
+  animation: encore-fade-up 0.55s ease-out both;
+  animation-delay: var(--encore-enter-delay, 0s);
+}
+
+.encore-enter--soft {
+  animation: encore-fade-up 0.6s ease-out both;
+  animation-delay: var(--encore-enter-delay, 0s);
+}
+
+.encore-enter-delay-1 {
+  --encore-enter-delay: 0.15s;
+}
+
+.encore-enter-delay-2 {
+  --encore-enter-delay: 0.28s;
+}
+
+.encore-enter-delay-3 {
+  --encore-enter-delay: 0.36s;
+}
+
+.encore-enter-delay-4 {
+  --encore-enter-delay: 0.44s;
+}
+
+.encore-enter-delay-5 {
+  --encore-enter-delay: 0.52s;
+}
+
+.encore-enter-delay-6 {
+  --encore-enter-delay: 0.6s;
 }
 
 .home-account {
@@ -242,7 +287,6 @@ body {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--encore-muted);
-  animation: home-fade-up 0.6s ease-out both;
 }
 
 .home-hero__brand {
@@ -253,7 +297,6 @@ body {
   line-height: 0.95;
   letter-spacing: 0.04em;
   color: var(--encore-ink);
-  animation: home-brand-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .home-hero__tagline {
@@ -263,7 +306,6 @@ body {
   font-weight: 400;
   line-height: 1.45;
   color: var(--encore-muted);
-  animation: home-fade-up 0.7s ease-out 0.15s both;
 }
 
 .home-hero__ctas {
@@ -272,7 +314,6 @@ body {
   justify-content: center;
   gap: 0.75rem;
   margin-top: 1.75rem;
-  animation: home-fade-up 0.7s ease-out 0.28s both;
 }
 
 .home-cta {
@@ -351,7 +392,6 @@ body {
   gap: 1rem;
   padding: 1.15rem 0;
   border-top: 1px solid var(--encore-border);
-  animation: home-fade-up 0.55s ease-out both;
 }
 
 .home-game-row:last-child {
@@ -503,11 +543,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-hero__eyebrow,
-  .home-hero__brand,
-  .home-hero__tagline,
-  .home-hero__ctas,
-  .home-game-row {
+  .encore-enter,
+  .encore-enter--brand,
+  .encore-enter--fast,
+  .encore-enter--soft {
     animation: none;
   }
 

@@ -38,21 +38,21 @@ export function AuthVerify() {
 
   return (
     <div className="auth-page">
-      <Link to="/" className="auth-page__back encore-focus-ring">
+      <Link to="/" className="auth-page__back encore-focus-ring encore-enter--soft">
         ← Encore
       </Link>
-      <h1 className="auth-page__title">Signing in…</h1>
+      <h1 className="auth-page__title encore-enter--brand">Signing in…</h1>
       {error ? (
         <>
-          <p className="auth-page__error" role="alert">
+          <p className="auth-page__error encore-enter encore-enter-delay-1" role="alert">
             {error}
           </p>
-          <Link to="/auth" className="auth-page__link">
+          <Link to="/auth" className="auth-page__link encore-enter encore-enter-delay-2">
             Request a new link
           </Link>
         </>
       ) : (
-        <p className="auth-page__status" role="status">
+        <p className="auth-page__status encore-enter encore-enter-delay-1" role="status">
           Verifying your magic link and saving guest progress…
         </p>
       )}

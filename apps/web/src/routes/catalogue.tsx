@@ -15,6 +15,7 @@ import {
   type CatalogueBonusEntry,
   type CatalogueProgress,
 } from '../lib/catalogue-progress.js';
+import { enterDelay } from '../lib/enter-delay.js';
 import { hasPlayState, playStateKey } from '../lib/play-state-db.js';
 
 type Difficulty = CatalogueDifficulty;
@@ -124,7 +125,7 @@ export function CataloguePage() {
 
   if (loading) {
     return (
-      <p className="p-8" role="status">
+      <p className="p-8 encore-enter--soft" role="status">
         Loading catalogue…
       </p>
     );
@@ -133,10 +134,10 @@ export function CataloguePage() {
   if (error || !catalog || !progress) {
     return (
       <main className="catalogue">
-        <p className="catalogue__error" role="alert">
+        <p className="catalogue__error encore-enter" role="alert">
           {error ?? 'Catalogue unavailable'}
         </p>
-        <Link to="/" className="catalogue__back">
+        <Link to="/" className="catalogue__back encore-enter encore-enter-delay-1">
           ← Encore
         </Link>
       </main>
@@ -146,25 +147,25 @@ export function CataloguePage() {
   return (
     <main className="catalogue">
       <header className="catalogue__header">
-        <p>
+        <p className="encore-enter--soft">
           <Link to="/" className="catalogue__back encore-focus-ring">
             ← Encore
           </Link>
         </p>
         <div className="catalogue__title-row">
-          <h1 className="catalogue__title">Zip catalogue</h1>
+          <h1 className="catalogue__title encore-enter--brand">Zip catalogue</h1>
           <p
-            className={`catalogue__progress${cleared > 0 ? ' catalogue__progress--lit' : ''}${unlocked ? ' catalogue__progress--complete' : ''}`}
+            className={`catalogue__progress encore-enter encore-enter-delay-1${cleared > 0 ? ' catalogue__progress--lit' : ''}${unlocked ? ' catalogue__progress--complete' : ''}`}
             aria-live="polite"
           >
             {cleared} / {total} cleared
           </p>
         </div>
-        <p className="catalogue__lede">
+        <p className="catalogue__lede encore-enter encore-enter-delay-1">
           A curated set of practice puzzles. Progress is saved on this device
           {unlocked ? ' — endless mode unlocked.' : '.'}
         </p>
-        <nav className="catalogue__modes" aria-label="Game modes">
+        <nav className="catalogue__modes encore-enter encore-enter-delay-2" aria-label="Game modes">
           <Link to={`/${game}`} className="catalogue__mode encore-focus-ring">
             Today
           </Link>
@@ -181,7 +182,7 @@ export function CataloguePage() {
       </header>
 
       <section
-        className={`catalogue__endless${unlocked ? ' catalogue__endless--unlocked' : ''}`}
+        className={`catalogue__endless encore-enter encore-enter-delay-3${unlocked ? ' catalogue__endless--unlocked' : ''}`}
         aria-label="Endless generation"
       >
         {unlocked ? (
@@ -208,7 +209,11 @@ export function CataloguePage() {
         )}
       </section>
 
-      <div className="catalogue__filters" role="group" aria-label="Filter puzzles">
+      <div
+        className="catalogue__filters encore-enter encore-enter-delay-4"
+        role="group"
+        aria-label="Filter puzzles"
+      >
         {(
           [
             ['all', 'All'],
@@ -231,14 +236,15 @@ export function CataloguePage() {
       </div>
 
       <ul className="catalogue__list">
-        {pageItems.map((puzzle) => {
+        {pageItems.map((puzzle, index) => {
           const done = Boolean(progress.completed[puzzle.token]);
           const mid = inProgress[puzzle.token] && !done;
           const best = progress.completed[puzzle.token]?.bestTimeMs;
           return (
             <li
               key={puzzle.token}
-              className={`catalogue__row${done ? ' catalogue__row--cleared' : ''}${mid ? ' catalogue__row--progress' : ''}`}
+              className={`catalogue__row encore-enter--fast${done ? ' catalogue__row--cleared' : ''}${mid ? ' catalogue__row--progress' : ''}`}
+              style={enterDelay(index, 0.44)}
             >
               <div className="catalogue__row-main">
                 <span className="catalogue__id">#{puzzle.id}</span>

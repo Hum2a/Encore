@@ -483,7 +483,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const solved = playState && gameModule ? gameModule.isSolved(playState) : false;
 
   const modeNav = (
-    <div className="play-nav__modes" role="navigation" aria-label="Game modes">
+    <div
+      className="play-nav__modes encore-enter encore-enter-delay-1"
+      role="navigation"
+      aria-label="Game modes"
+    >
       <Link
         to={`/${game}`}
         className={`play-nav__mode encore-focus-ring${mode === 'daily' ? ' play-nav__mode--active' : ''}`}
@@ -531,7 +535,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
   if (loading || !BoardComponent || !gameModule || !puzzle || !playState) {
     return (
-      <p className="p-8" role="status">
+      <p className="p-8 encore-enter--soft" role="status">
         {isZip ? 'Generating Zip…' : 'Loading puzzle…'}
       </p>
     );
@@ -572,13 +576,17 @@ export function GameHost({ mode }: { mode: GameMode }) {
       <div className={`zip-shell${celebrating ? ' zip-shell--celebrating' : ''}`}>
         <header className="zip-shell__header">
           <div className="zip-shell__left">
-            <Link to="/" className="zip-shell__back encore-focus-ring" aria-label="Back to Encore">
+            <Link
+              to="/"
+              className="zip-shell__back encore-focus-ring encore-enter--soft"
+              aria-label="Back to Encore"
+            >
               ← Encore
             </Link>
-            <h1 className="zip-shell__title">Zip</h1>
+            <h1 className="zip-shell__title encore-enter--brand">Zip</h1>
             {modeNav}
           </div>
-          <div className="zip-shell__right">
+          <div className="zip-shell__right encore-enter encore-enter-delay-2">
             <Timer
               running={running}
               initialMs={elapsedMs}
@@ -595,7 +603,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
         </header>
 
         <main className="zip-shell__main">
-          <div className="zip-shell__panel">
+          <div className="zip-shell__panel encore-enter encore-enter-delay-3">
             <Suspense fallback={<p role="status">Loading board…</p>}>
               <Board
                 puzzle={puzzle}
@@ -686,13 +694,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
         header={
           <div className="flex items-center justify-between gap-4 flex-wrap">
             <div className="play-nav">
-              <Link to="/" className="play-nav__home encore-focus-ring">
+              <Link to="/" className="play-nav__home encore-focus-ring encore-enter--soft">
                 Encore
               </Link>
-              <h1 className="play-nav__title">{gameModule.displayName}</h1>
+              <h1 className="play-nav__title encore-enter--brand">{gameModule.displayName}</h1>
               {modeNav}
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 encore-enter encore-enter-delay-2">
               <Timer
                 running={running}
                 initialMs={elapsedMs}
@@ -706,32 +714,40 @@ export function GameHost({ mode }: { mode: GameMode }) {
           </div>
         }
         board={
-          <Suspense fallback={<p role="status">Loading board…</p>}>
-            <Board
-              puzzle={puzzle}
-              playState={playState}
-              onMove={applyMove}
-              onUndo={onUndo}
-              solved={solved}
-            />
-          </Suspense>
+          <div className="encore-enter encore-enter-delay-3">
+            <Suspense fallback={<p role="status">Loading board…</p>}>
+              <Board
+                puzzle={puzzle}
+                playState={playState}
+                onMove={applyMove}
+                onUndo={onUndo}
+                solved={solved}
+              />
+            </Suspense>
+          </div>
         }
         sidebar={
           <SidePanel>
-            <DifficultyPicker
-              value={difficulty}
-              options={[...gameModule.difficulties]}
-              onChange={onDifficultyChange}
-            />
-            <StatPanel
-              plays={stats?.plays ?? 0}
-              wins={stats?.wins ?? 0}
-              bestTimeMs={stats?.bestTimeMs ?? null}
-            />
-            <div className="hidden lg:flex gap-2 flex-wrap">{chrome}</div>
+            <div className="encore-enter encore-enter-delay-4 space-y-4">
+              <DifficultyPicker
+                value={difficulty}
+                options={[...gameModule.difficulties]}
+                onChange={onDifficultyChange}
+              />
+              <StatPanel
+                plays={stats?.plays ?? 0}
+                wins={stats?.wins ?? 0}
+                bestTimeMs={stats?.bestTimeMs ?? null}
+              />
+              <div className="hidden lg:flex gap-2 flex-wrap">{chrome}</div>
+            </div>
           </SidePanel>
         }
-        bottomBar={<BottomBar>{chrome}</BottomBar>}
+        bottomBar={
+          <BottomBar>
+            <div className="encore-enter encore-enter-delay-4">{chrome}</div>
+          </BottomBar>
+        }
       />
       {victory}
       <ShareSheet open={shareOpen} url={shareUrl} onClose={() => setShareOpen(false)} />

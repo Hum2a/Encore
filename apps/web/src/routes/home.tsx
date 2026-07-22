@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { listPlayerGames, type PlayerCatalogEntry } from '../games/registry.js';
 import { clearSignedIn, getSignedInEmail, signOut } from '../lib/auth.js';
+import { enterDelay } from '../lib/enter-delay.js';
 
 function ModeRail({ gameId }: { gameId: string }) {
   return (
@@ -27,8 +28,8 @@ function GameRow({ entry, index }: { entry: PlayerCatalogEntry; index: number })
 
   return (
     <li
-      className={`home-game-row${live ? '' : ' home-game-row--soon'}`}
-      style={{ animationDelay: `${0.12 + index * 0.08}s` }}
+      className={`home-game-row encore-enter--fast${live ? '' : ' home-game-row--soon'}`}
+      style={enterDelay(index)}
       aria-disabled={live ? undefined : true}
     >
       <div className="home-game-row__copy">
@@ -88,10 +89,12 @@ export function Home() {
       </div>
 
       <header className="home-hero">
-        <p className="home-hero__eyebrow">Daily grid logic</p>
-        <h1 className="home-hero__brand">Encore</h1>
-        <p className="home-hero__tagline">Infinite practice. Replay any day.</p>
-        <div className="home-hero__ctas">
+        <p className="home-hero__eyebrow encore-enter--soft">Daily grid logic</p>
+        <h1 className="home-hero__brand encore-enter--brand">Encore</h1>
+        <p className="home-hero__tagline encore-enter encore-enter-delay-1">
+          Infinite practice. Replay any day.
+        </p>
+        <div className="home-hero__ctas encore-enter encore-enter-delay-2">
           <a
             className="home-cta home-cta--primary"
             href="#games"
