@@ -89,7 +89,19 @@ export function Home() {
         <h1 className="home-hero__brand">Encore</h1>
         <p className="home-hero__tagline">Infinite practice. Replay any day.</p>
         <div className="home-hero__ctas">
-          <a className="home-cta home-cta--primary" href="#games">
+          <a
+            className="home-cta home-cta--primary"
+            href="#games"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById('games')?.scrollIntoView({
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                  ? 'auto'
+                  : 'smooth',
+                block: 'start',
+              });
+            }}
+          >
             Choose a game
           </a>
           <Link className="home-cta home-cta--secondary" to="/zip">
