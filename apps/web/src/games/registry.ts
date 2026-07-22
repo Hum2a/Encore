@@ -51,9 +51,11 @@ export function listPlayerGames(): readonly PlayerCatalogEntry[] {
 export interface GameBoardProps {
   puzzle: unknown;
   playState: unknown;
-  onMove: (move: unknown) => void;
+  /** Returns false when the move was rejected. */
+  onMove: (move: unknown) => boolean | void;
   onUndo: () => void;
   solved: boolean;
+  compact?: boolean;
 }
 
 export function ensureGamesRegistered(): void {

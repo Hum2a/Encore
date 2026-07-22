@@ -390,3 +390,226 @@ body {
     transform: none;
   }
 }
+
+/* ── Zip play shell ──────────────────────────────────────────────────────── */
+
+.zip-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--encore-bg);
+  color: var(--encore-text);
+  font-family: var(--encore-font-ui);
+  padding-top: var(--encore-safe-top);
+  padding-bottom: var(--encore-safe-bottom);
+}
+
+.zip-shell__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--encore-border);
+  background: var(--encore-surface);
+}
+
+.zip-shell__left,
+.zip-shell__right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.zip-shell__back {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--encore-muted);
+  text-decoration: none;
+}
+
+.zip-shell__back:hover {
+  color: var(--encore-accent);
+}
+
+.zip-shell__title {
+  margin: 0;
+  font-family: var(--encore-font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--encore-ink);
+}
+
+.zip-shell__reset {
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--encore-border);
+  background: var(--encore-surface-elevated);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zip-shell__main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 1rem;
+}
+
+.zip-shell__panel {
+  width: min(100%, 28rem);
+  background: var(--encore-surface);
+  border: 1px solid var(--encore-border);
+  border-radius: calc(var(--encore-radius) + 0.25rem);
+  padding: 1rem 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 18, 25, 0.04);
+}
+
+.zip-shell__actions {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.zip-action {
+  min-height: 44px;
+  min-width: 7rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--encore-border);
+  background: var(--encore-surface);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zip-action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.zip-action--primary {
+  border-color: var(--encore-ink);
+  color: var(--encore-ink);
+}
+
+.zip-action--primary:hover:not(:disabled) {
+  background: var(--encore-ink);
+  color: #fff;
+}
+
+.zip-howto {
+  width: 100%;
+  border-top: 1px solid var(--encore-border);
+  padding-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--encore-muted);
+}
+
+.zip-howto summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--encore-ink);
+  list-style: none;
+}
+
+.zip-howto summary::-webkit-details-marker {
+  display: none;
+}
+
+.zip-howto p {
+  margin: 0.5rem 0 0;
+  line-height: 1.45;
+}
+
+.zip-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 0.75rem;
+}
+
+.zip-board__grid {
+  --encore-cell-trace: var(--encore-ink);
+  border-radius: 0.5rem;
+  border: 1px solid var(--encore-border);
+  box-shadow: inset 0 0 0 1px rgba(15, 18, 25, 0.04);
+}
+
+.zip-cell {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: var(--encore-surface);
+  padding: 0;
+  position: relative;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.zip-cell--visited {
+  background: #e8eef8;
+}
+
+.zip-cell--head {
+  background: #dbe7fb;
+  box-shadow: inset 0 0 0 2px var(--encore-focus);
+}
+
+.zip-cell--wall-t {
+  box-shadow: inset 0 3px 0 0 var(--encore-ink);
+}
+
+.zip-cell--wall-b {
+  box-shadow: inset 0 -3px 0 0 var(--encore-ink);
+}
+
+.zip-cell--wall-l {
+  box-shadow: inset 3px 0 0 0 var(--encore-ink);
+}
+
+.zip-cell--wall-r {
+  box-shadow: inset -3px 0 0 0 var(--encore-ink);
+}
+
+.zip-cell--head.zip-cell--wall-t {
+  box-shadow:
+    inset 0 3px 0 0 var(--encore-ink),
+    inset 0 0 0 2px var(--encore-focus);
+}
+
+.zip-waypoint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(72%, 2rem);
+  height: min(72%, 2rem);
+  border-radius: 999px;
+  background: var(--encore-ink);
+  color: #fff;
+  font-size: clamp(0.7rem, 2.8vw, 0.95rem);
+  font-weight: 700;
+  line-height: 1;
+  z-index: 2;
+  position: relative;
+}
+
+.zip-board__status {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--encore-muted);
+}

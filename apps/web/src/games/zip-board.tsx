@@ -6,9 +6,11 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 export interface ZipBoardProps {
   puzzle: ZipPuzzle;
   playState: ZipPlayState;
-  onMove: (move: ZipMove) => void;
+  onMove: (move: ZipMove) => boolean | void;
   onUndo: () => void;
   solved: boolean;
+  /** When true, hide status footer (shell provides chrome). */
+  compact?: boolean;
 }
 
 function coordFromCell(cell: number, cols: number): CellCoord {
@@ -26,63 +28,72 @@ function hasWall(puzzle: ZipPuzzle, a: number, b: number): boolean {
   return puzzle.walls.some((w) => w.a === lo && w.b === hi);
 }
 
-export function ZipBoard({ puzzle, playState, onMove, solved }: ZipBoardProps) {
+export function ZipBoard({ puzzle, playState, onMove, solved, compact = false }: ZipBoardProps) {
   const { rows, cols } = puzzle;
   const rectsRef = useRef<CellRect[]>([]);
   const [shake, setShake] = useState(false);
+  const playStateRef = useRef(playState);
+  playStateRef.current = playState;
+  const localPathRef = useRef(playState.path);
+  localPathRef.current = playState.path;
 
-  const tracePath = useMemo(
+  const seedPath = useMemo(
     () => playState.path.map((c) => coordFromCell(c, cols)),
     [playState.path, cols],
   );
 
-  const startCoord = useMemo(() => {
-    const start = puzzle.waypoints.find((w) => w.label === 1);
-    return start ? coordFromCell(start.cell, cols) : { row: 0, col: 0 };
-  }, [puzzle.waypoints, cols]);
+  const headCell = playState.path[playState.path.length - 1]!;
 
   const syncDragToState = useCallback(
     (dragPath: readonly CellCoord[]) => {
       if (dragPath.length === 0) return;
-
       const targetLen = dragPath.length;
-      const currentLen = playState.path.length;
+      const currentLen = localPathRef.current.length;
 
-      if (targetLen > currentLen) {
+      if (targetLen === currentLen + 1) {
         const coord = dragPath[targetLen - 1]!;
-        onMove({ type: 'extend', to: cellFromCoord(coord, cols) });
+        const to = cellFromCoord(coord, cols);
+        const accepted = onMove({ type: 'extend', to });
+        if (accepted !== false) {
+          localPathRef.current = [...localPathRef.current, to];
+        }
         return;
       }
-
-      if (targetLen < currentLen) {
-        onMove({ type: 'backtrack' });
+      if (targetLen === currentLen - 1) {
+        const accepted = onMove({ type: 'backtrack' });
+        if (accepted !== false) {
+          localPathRef.current = localPathRef.current.slice(0, -1);
+        }
       }
     },
-    [cols, onMove, playState.path.length],
+    [cols, onMove],
   );
 
   const { path, clearPath, pointerHandlers } = usePointerInput({
     getCellRects: () => rectsRef.current,
+    seedPath,
+    disabled: solved,
     onDragEnterCell: (_cell, dragPath) => {
       syncDragToState(dragPath);
     },
     onCellRelease: (cell, dragPath) => {
-      if (dragPath.length <= 1) {
-        const startCell = cellFromCoord(startCoord, cols);
+      const current = playStateRef.current;
+      if (dragPath.length <= current.path.length && dragPath.length <= 1) {
+        const start = puzzle.waypoints.find((w) => w.label === 1);
         const tapped = cellFromCoord(cell, cols);
-        if (tapped !== startCell && playState.path.length === 1) {
+        if (start && tapped !== start.cell && current.path.length === 1) {
           setShake(true);
           vibrate([20, 40, 20]);
-          setTimeout(() => setShake(false), 300);
-        } else if (dragPath.length === 2) {
-          syncDragToState(dragPath);
+          window.setTimeout(() => setShake(false), 300);
         }
+      } else {
+        syncDragToState(dragPath);
       }
       clearPath();
     },
   });
 
-  const overlayPath = path.length > 1 ? path : tracePath;
+  const overlayPath = path.length > 0 ? path : seedPath;
 
   const nextLabel = useMemo(() => {
     let max = 1;
@@ -118,69 +129,76 @@ export function ZipBoard({ puzzle, playState, onMove, solved }: ZipBoardProps) {
   };
 
   return (
-    <div className={`flex flex-col items-center gap-4 w-full ${shake ? 'encore-shake' : ''}`}>
+    <div className={`zip-board ${shake ? 'encore-shake' : ''}`}>
       <GridBoard
         rows={rows}
         cols={cols}
         path={overlayPath}
+        pathStrokeWidth={6}
         onRectsChange={(rects) => {
           rectsRef.current = [...rects];
         }}
         pointerHandlers={pointerHandlers}
         aria-label="Zip puzzle board"
-        className="touch-none select-none"
+        className="zip-board__grid touch-none select-none"
         renderCell={(row, col) => {
           const cell = cellFromCoord({ row, col }, cols);
           const label = waypointAt(puzzle, cell);
           const onPath = playState.path.includes(cell);
+          const isHead = cell === headCell;
           const isStart = label === 1;
 
-          const borders: string[] = ['border border-[var(--encore-border)]'];
-          const cellIndex = cell;
-          for (const n of [
-            toCell(row - 1, col, cols),
-            toCell(row + 1, col, cols),
-            toCell(row, col - 1, cols),
-            toCell(row, col + 1, cols),
-          ]) {
-            if (n >= 0 && n < rows * cols && hasWall(puzzle, cellIndex, n)) {
-              if (n === toCell(row - 1, col, cols)) borders.push('border-t-4 border-t-[var(--encore-wall)]');
-              if (n === toCell(row + 1, col, cols)) borders.push('border-b-4 border-b-[var(--encore-wall)]');
-              if (n === toCell(row, col - 1, cols)) borders.push('border-l-4 border-l-[var(--encore-wall)]');
-              if (n === toCell(row, col + 1, cols)) borders.push('border-r-4 border-r-[var(--encore-wall)]');
+          const wallClass: string[] = [];
+          for (const [n, edge] of [
+            [toCell(row - 1, col, cols), 'zip-cell--wall-t'],
+            [toCell(row + 1, col, cols), 'zip-cell--wall-b'],
+            [toCell(row, col - 1, cols), 'zip-cell--wall-l'],
+            [toCell(row, col + 1, cols), 'zip-cell--wall-r'],
+          ] as const) {
+            if (n >= 0 && n < rows * cols && hasWall(puzzle, cell, n)) {
+              wallClass.push(edge);
             }
           }
 
           return (
             <button
               type="button"
-              tabIndex={row === 0 && col === 0 ? 0 : -1}
+              tabIndex={isStart ? 0 : -1}
               data-testid={`zip-cell-${row}-${col}`}
               data-waypoint={label ?? undefined}
               aria-label={
                 label !== undefined
                   ? `Waypoint ${label}${onPath ? ', on path' : ''}`
-                  : `Cell ${row + 1}, ${col + 1}${onPath ? ', on path' : ''}`
+                  : `Cell row ${row + 1}, column ${col + 1}${onPath ? ', on path' : ''}`
               }
               disabled={solved}
               onKeyDown={(e) => handleKeyDown(row, col, e)}
               className={[
-                'encore-focus-ring w-full h-full rounded-sm flex items-center justify-center text-base font-bold',
-                ...borders,
-                onPath ? 'bg-[var(--encore-cell-trace)]/20' : 'bg-[var(--encore-cell-open)]',
-                isStart ? 'ring-2 ring-[var(--encore-focus)]' : '',
-              ].join(' ')}
+                'zip-cell encore-focus-ring',
+                onPath ? 'zip-cell--visited' : '',
+                isHead ? 'zip-cell--head' : '',
+                ...wallClass,
+              ]
+                .filter(Boolean)
+                .join(' ')}
             >
-              {label !== undefined ? label : ''}
+              {label !== undefined ? <span className="zip-waypoint">{label}</span> : null}
             </button>
           );
         }}
       />
-      <p className="text-sm text-[var(--encore-muted)]" aria-live="polite">
+      {!compact && (
+        <p className="zip-board__status" aria-live="polite">
+          {solved
+            ? 'Solved!'
+            : `Path ${playState.path.length} / ${rows * cols} · next ${nextLabel}`}
+        </p>
+      )}
+      <span className="sr-only" aria-live="polite">
         {solved
           ? 'Solved!'
-          : `Path length ${playState.path.length} of ${rows * cols}. Next waypoint: ${nextLabel}. Drag from 1 to trace.`}
-      </p>
+          : `Path length ${playState.path.length} of ${rows * cols}. Next waypoint: ${nextLabel}.`}
+      </span>
     </div>
   );
 }

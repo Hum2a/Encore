@@ -1,7 +1,7 @@
 import type { StatsResponse } from '@encore/shared';
 import type { AnyGameModule } from '@encore/engine-core';
 import type { StubPlayState } from '@encore/engine-core';
-import type { ZipPlayState } from '@encore/game-zip';
+import type { ZipPlayState, ZipPuzzle } from '@encore/game-zip';
 import {
   AppShell,
   BottomBar,
@@ -56,6 +56,11 @@ function todayIso(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
+function defaultDifficulty(gameId: string, fromQuery: string | null): string {
+  if (fromQuery) return fromQuery;
+  return gameId === 'zip' ? 'easy' : 'medium';
+}
+
 function canUndoGame(gameId: string, playState: unknown): boolean {
   if (gameId === 'stub') {
     return ((playState as StubPlayState).guesses?.length ?? 0) > 0;
@@ -66,10 +71,23 @@ function canUndoGame(gameId: string, playState: unknown): boolean {
   return false;
 }
 
+function isValidZipSaved(saved: PersistedState): boolean {
+  const p = saved.puzzle as ZipPuzzle | null;
+  const s = saved.playState as ZipPlayState | null;
+  if (!p || !s) return false;
+  if (typeof p.rows !== 'number' || typeof p.cols !== 'number') return false;
+  if (!Array.isArray(p.waypoints) || p.waypoints.length < 1) return false;
+  if (!Array.isArray(s.path) || s.path.length < 1) return false;
+  if (p.rows * p.cols < 9) return false;
+  return true;
+}
+
 export function GameHost({ mode }: { mode: GameMode }) {
   const { game = 'stub', date: routeDate } = useParams();
   const [searchParams] = useSearchParams();
-  const [difficulty, setDifficulty] = useState(searchParams.get('difficulty') ?? 'medium');
+  const [difficulty, setDifficulty] = useState(() =>
+    defaultDifficulty(game, searchParams.get('difficulty')),
+  );
   const [puzzle, setPuzzle] = useState<unknown>(null);
   const [playState, setPlayState] = useState<unknown>(null);
   const [gameModule, setGameModule] = useState<AnyGameModule | null>(null);
@@ -84,17 +102,28 @@ export function GameHost({ mode }: { mode: GameMode }) {
     null,
   );
   const [generationEpoch, setGenerationEpoch] = useState(0);
+  const [howtoOpen, setHowtoOpen] = useState(false);
   const workerRef = useRef<WebWorkerClient | null>(null);
   const playIdRef = useRef<string | null>(null);
   const elapsedRef = useRef(0);
   const sessionReadyRef = useRef(false);
+  const playStateRef = useRef<unknown>(null);
+  const gameModuleRef = useRef<AnyGameModule | null>(null);
+
+  playStateRef.current = playState;
+  gameModuleRef.current = gameModule;
 
   const date = mode === 'daily' ? todayIso() : routeDate;
+  const isZip = game === 'zip';
 
   const storageKey = useMemo(
     () => playStateKey(game, mode === 'archive' ? `archive:${date}` : mode),
     [game, mode, date],
   );
+
+  useEffect(() => {
+    setDifficulty(defaultDifficulty(game, searchParams.get('difficulty')));
+  }, [game, searchParams]);
 
   useEffect(() => {
     let cancelled = false;
@@ -106,7 +135,6 @@ export function GameHost({ mode }: { mode: GameMode }) {
         }
       })
       .catch(() => {
-        // Session/DB optional for local play — puzzle still loads
         if (!cancelled) {
           sessionReadyRef.current = false;
           setSessionReady(false);
@@ -164,13 +192,18 @@ export function GameHost({ mode }: { mode: GameMode }) {
       setError(null);
       const saved = await loadPlayState<PersistedState>(storageKey);
       if (saved && !cancelled) {
-        setPuzzle(saved.puzzle);
-        setPlayState(saved.playState);
-        setDifficulty(saved.difficulty);
-        setElapsedMs(saved.elapsedMs);
-        setRunning(!mod.isSolved(saved.playState));
-        setLoading(false);
-        return;
+        const ok = game === 'zip' ? isValidZipSaved(saved) : Boolean(saved.puzzle && saved.playState);
+        if (ok) {
+          setPuzzle(saved.puzzle);
+          setPlayState(saved.playState);
+          playStateRef.current = saved.playState;
+          setDifficulty(saved.difficulty);
+          setElapsedMs(saved.elapsedMs);
+          setRunning(!mod.isSolved(saved.playState));
+          setLoading(false);
+          return;
+        }
+        await clearPlayState(storageKey);
       }
 
       try {
@@ -187,6 +220,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
         const state = mod.init(p);
         setPuzzle(p);
         setPlayState(state);
+        playStateRef.current = state;
         setRunning(true);
         if (sessionReadyRef.current) {
           try {
@@ -214,16 +248,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       cancelled = true;
       client.terminate();
     };
-  }, [
-    BoardComponent,
-    gameModule,
-    game,
-    mode,
-    date,
-    difficulty,
-    storageKey,
-    generationEpoch,
-  ]);
+  }, [BoardComponent, gameModule, game, mode, date, difficulty, storageKey, generationEpoch]);
 
   useEffect(() => {
     if (!puzzle || !playState) return;
@@ -232,9 +257,16 @@ export function GameHost({ mode }: { mode: GameMode }) {
   }, [puzzle, playState, difficulty, elapsedMs, storageKey]);
 
   const applyMove = useCallback(
-    (move: unknown) => {
-      if (!playState || !gameModule) return;
-      const result = gameModule.applyMove(playState, move);
+    (move: unknown): boolean => {
+      const mod = gameModuleRef.current;
+      const current = playStateRef.current;
+      if (!current || !mod) return false;
+      const result = mod.applyMove(current, move);
+      if (!result.valid) {
+        vibrate([20, 40, 20]);
+        return false;
+      }
+      playStateRef.current = result.state;
       setPlayState(result.state);
       if (result.solved) {
         setRunning(false);
@@ -249,48 +281,54 @@ export function GameHost({ mode }: { mode: GameMode }) {
             .then(setStats)
             .catch(() => undefined);
         }
-      } else if (!result.valid) {
-        vibrate([20, 40, 20]);
       }
+      return true;
     },
-    [playState, gameModule, game],
+    [game],
   );
 
   const onUndo = useCallback(() => {
-    if (!playState || !gameModule) return;
+    const mod = gameModuleRef.current;
+    const current = playStateRef.current;
+    if (!current || !mod) return;
     if (game === 'stub') {
-      const stub = playState as StubPlayState;
+      const stub = current as StubPlayState;
       if (stub.guesses.length === 0) return;
-      setPlayState({ ...stub, guesses: stub.guesses.slice(0, -1), solved: false });
+      const next = { ...stub, guesses: stub.guesses.slice(0, -1), solved: false };
+      playStateRef.current = next;
+      setPlayState(next);
       setRunning(true);
       return;
     }
     if (game === 'zip') {
-      const result = gameModule.applyMove(playState, { type: 'backtrack' });
+      const result = mod.applyMove(current, { type: 'backtrack' });
       if (result.valid) {
+        playStateRef.current = result.state;
         setPlayState(result.state);
         setRunning(true);
       }
     }
-  }, [playState, gameModule, game]);
+  }, [game]);
 
   const onReset = useCallback(() => {
     if (!puzzle || !gameModule) return;
-    if (game === 'zip') {
-      const result = gameModule.applyMove(gameModule.init(puzzle), { type: 'reset' });
-      setPlayState(result.state);
-    } else {
-      setPlayState(gameModule.init(puzzle));
-    }
+    const next =
+      game === 'zip'
+        ? gameModule.applyMove(gameModule.init(puzzle), { type: 'reset' }).state
+        : gameModule.init(puzzle);
+    playStateRef.current = next;
+    setPlayState(next);
     setRunning(true);
     setElapsedMs(0);
   }, [puzzle, gameModule, game]);
 
   const onHint = useCallback(() => {
-    if (!playState || !gameModule) return;
-    const hint = gameModule.hint(playState);
+    const mod = gameModuleRef.current;
+    const current = playStateRef.current;
+    if (!current || !mod) return;
+    const hint = mod.hint(current);
     if (hint) applyMove(hint.move);
-  }, [applyMove, playState, gameModule]);
+  }, [applyMove]);
 
   const onDifficultyChange = useCallback(
     async (next: string) => {
@@ -299,6 +337,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       await clearPlayState(storageKey);
       setPuzzle(null);
       setPlayState(null);
+      playStateRef.current = null;
       setGenerationEpoch((e) => e + 1);
     },
     [difficulty, storageKey],
@@ -306,6 +345,140 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
   const solved = playState && gameModule ? gameModule.isSolved(playState) : false;
+
+  const modeNav = (
+    <div className="play-nav__modes" role="navigation" aria-label="Game modes">
+      <Link
+        to={`/${game}`}
+        className={`play-nav__mode encore-focus-ring${mode === 'daily' ? ' play-nav__mode--active' : ''}`}
+        aria-current={mode === 'daily' ? 'page' : undefined}
+      >
+        Today
+      </Link>
+      <Link
+        to={`/${game}/practice`}
+        className={`play-nav__mode encore-focus-ring${mode === 'practice' ? ' play-nav__mode--active' : ''}`}
+        aria-current={mode === 'practice' ? 'page' : undefined}
+      >
+        Practice
+      </Link>
+      <Link
+        to={`/${game}/archive`}
+        className={`play-nav__mode encore-focus-ring${mode === 'archive' ? ' play-nav__mode--active' : ''}`}
+        aria-current={mode === 'archive' ? 'page' : undefined}
+      >
+        Archive
+      </Link>
+    </div>
+  );
+
+  if (!isKnownGame(game)) {
+    return <p className="p-8">Unknown game: {game}</p>;
+  }
+
+  if (error) {
+    return (
+      <div className="p-8 space-y-3">
+        <p className="text-[var(--encore-danger)]">{error}</p>
+        <Link to="/" className="text-[var(--encore-accent)] underline">
+          Back to Encore
+        </Link>
+      </div>
+    );
+  }
+
+  if (loading || !BoardComponent || !gameModule || !puzzle || !playState) {
+    return (
+      <p className="p-8" role="status">
+        {isZip ? 'Generating Zip…' : 'Loading puzzle…'}
+      </p>
+    );
+  }
+
+  const Board = BoardComponent;
+
+  if (isZip) {
+    return (
+      <div className="zip-shell">
+        <header className="zip-shell__header">
+          <div className="zip-shell__left">
+            <Link to="/" className="zip-shell__back encore-focus-ring" aria-label="Back to Encore">
+              ← Encore
+            </Link>
+            <h1 className="zip-shell__title">Zip</h1>
+            {modeNav}
+          </div>
+          <div className="zip-shell__right">
+            <Timer
+              running={running}
+              initialMs={elapsedMs}
+              onTick={(ms) => {
+                elapsedRef.current = ms;
+                setElapsedMs(ms);
+              }}
+            />
+            <StreakBadge count={stats?.currentStreak ?? 0} />
+            <button
+              type="button"
+              className="zip-shell__reset encore-focus-ring"
+              onClick={onReset}
+            >
+              Reset
+            </button>
+          </div>
+        </header>
+
+        <main className="zip-shell__main">
+          <div className="zip-shell__panel">
+            <Suspense fallback={<p role="status">Loading board…</p>}>
+              <Board
+                puzzle={puzzle}
+                playState={playState}
+                onMove={applyMove}
+                onUndo={onUndo}
+                solved={solved}
+                compact
+              />
+            </Suspense>
+
+            <div className="zip-shell__actions">
+              <button
+                type="button"
+                className="zip-action encore-focus-ring"
+                onClick={onUndo}
+                disabled={!canUndoGame(game, playState)}
+              >
+                Undo
+              </button>
+              <button
+                type="button"
+                className="zip-action zip-action--primary encore-focus-ring"
+                onClick={onHint}
+                disabled={solved}
+              >
+                Hint
+              </button>
+            </div>
+
+            <details
+              className="zip-howto"
+              open={howtoOpen}
+              onToggle={(e) => setHowtoOpen((e.target as HTMLDetailsElement).open)}
+            >
+              <summary>How to play</summary>
+              <p>
+                Drag a continuous line from <strong>1</strong> through every cell. Hit numbered
+                waypoints in order. You cannot cross walls or revisit cells. Fill the whole grid to
+                win.
+              </p>
+            </details>
+          </div>
+        </main>
+
+        <ShareSheet open={shareOpen} url={shareUrl} onClose={() => setShareOpen(false)} />
+      </div>
+    );
+  }
 
   const chrome = (
     <>
@@ -326,22 +499,6 @@ export function GameHost({ mode }: { mode: GameMode }) {
     </>
   );
 
-  if (!isKnownGame(game)) {
-    return <p className="p-8">Unknown game: {game}</p>;
-  }
-
-  if (error) return <p className="p-8 text-[var(--encore-danger)]">{error}</p>;
-
-  if (loading || !BoardComponent || !gameModule || !puzzle || !playState) {
-    return (
-      <p className="p-8" role="status">
-        Loading puzzle…
-      </p>
-    );
-  }
-
-  const Board = BoardComponent;
-
   return (
     <>
       <AppShell
@@ -352,29 +509,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 Encore
               </Link>
               <h1 className="play-nav__title">{gameModule.displayName}</h1>
-              <div className="play-nav__modes" role="navigation" aria-label="Game modes">
-                <Link
-                  to={`/${game}`}
-                  className={`play-nav__mode encore-focus-ring${mode === 'daily' ? ' play-nav__mode--active' : ''}`}
-                  aria-current={mode === 'daily' ? 'page' : undefined}
-                >
-                  Today
-                </Link>
-                <Link
-                  to={`/${game}/practice`}
-                  className={`play-nav__mode encore-focus-ring${mode === 'practice' ? ' play-nav__mode--active' : ''}`}
-                  aria-current={mode === 'practice' ? 'page' : undefined}
-                >
-                  Practice
-                </Link>
-                <Link
-                  to={`/${game}/archive`}
-                  className={`play-nav__mode encore-focus-ring${mode === 'archive' ? ' play-nav__mode--active' : ''}`}
-                  aria-current={mode === 'archive' ? 'page' : undefined}
-                >
-                  Archive
-                </Link>
-              </div>
+              {modeNav}
             </div>
             <div className="flex items-center gap-3">
               <Timer

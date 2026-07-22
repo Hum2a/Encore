@@ -21,23 +21,23 @@ export interface BandConfig {
   readonly wallsMax: number;
 }
 
+/** Fixed square sizes per band for fast, predictable generation. */
 export const BAND_CONFIG: Record<Difficulty, BandConfig> = {
-  easy: { rowsMin: 5, rowsMax: 6, waypointFloor: 5, waypointCeil: 7, wallsMin: 0, wallsMax: 2 },
+  easy: { rowsMin: 5, rowsMax: 5, waypointFloor: 5, waypointCeil: 7, wallsMin: 0, wallsMax: 2 },
   medium: {
     rowsMin: 6,
-    rowsMax: 7,
+    rowsMax: 6,
     waypointFloor: 5,
     waypointCeil: 6,
-    wallsMin: 2,
-    wallsMax: 5,
+    wallsMin: 1,
+    wallsMax: 3,
   },
-  hard: { rowsMin: 7, rowsMax: 8, waypointFloor: 4, waypointCeil: 6, wallsMin: 4, wallsMax: 8 },
+  hard: { rowsMin: 7, rowsMax: 7, waypointFloor: 4, waypointCeil: 6, wallsMin: 2, wallsMax: 5 },
 };
 
-function pickSize(rng: Rng, band: BandConfig): { rows: number; cols: number } {
-  const rows = rng.int(band.rowsMin, band.rowsMax);
-  const cols = rng.int(band.rowsMin, band.rowsMax);
-  return { rows, cols };
+function pickSize(_rng: Rng, band: BandConfig): { rows: number; cols: number } {
+  const size = band.rowsMin;
+  return { rows: size, cols: size };
 }
 
 function denseWaypoints(order: readonly Cell[], rng: Rng, cols: number): Set<Cell> {

@@ -2,7 +2,6 @@ import {
   gradeFromSolveTrace,
   makeRng,
   retrySeed,
-  type Difficulty,
   type DifficultyScore,
   type GameModule,
   type Generated,
@@ -20,17 +19,13 @@ import { GENERATOR_VERSION } from './types.js';
 
 export const zipStrategy: GenerationStrategy<ZipPuzzle, ZipSolution> = {
   buildFullSolution(rng, opts) {
-    const band = BAND_CONFIG[opts.difficulty];
-    const rows = rng.int(band.rowsMin, band.rowsMax);
-    const cols = rng.int(band.rowsMin, band.rowsMax);
-    return buildFullSolution(rng, rows, cols);
+    const size = BAND_CONFIG[opts.difficulty].rowsMin;
+    return buildFullSolution(rng, size, size);
   },
   deriveClues(solution, rng) {
     const n = solution.order.length;
-    let rows = Math.floor(Math.sqrt(n));
-    while (rows > 1 && n % rows !== 0) rows--;
-    const cols = n / rows;
-    return deriveClues(solution, rows, cols, rng, 'medium');
+    const size = Math.round(Math.sqrt(n));
+    return deriveClues(solution, size, size, rng, 'medium');
   },
   addConstraint(puzzle, solutions) {
     const canonical = solutions[0]?.order ?? [];
@@ -38,11 +33,7 @@ export const zipStrategy: GenerationStrategy<ZipPuzzle, ZipSolution> = {
   },
 };
 
-const GENERATION_BUDGET = 16;
-
-function bandMatches(requested: Difficulty, actual: Difficulty): boolean {
-  return requested === actual;
-}
+const GENERATION_BUDGET = 8;
 
 export const zipGameModule: GameModule<ZipPuzzle, ZipSolution, ZipMove, ZipPlayState> = {
   id: 'zip',
@@ -51,22 +42,17 @@ export const zipGameModule: GameModule<ZipPuzzle, ZipSolution, ZipMove, ZipPlayS
   difficulties: ['easy', 'medium', 'hard'],
 
   generate(opts: GenerateOptions): Generated<ZipPuzzle, ZipSolution> {
-    let last: Generated<ZipPuzzle, ZipSolution> | null = null;
+    // Soft grade gate: ship the first unique board. Difficulty band is a size/clue target,
+    // not a hard re-grade loop (keeps practice/daily snappy).
     for (let attempt = 0; attempt < GENERATION_BUDGET; attempt++) {
       const seed = attempt === 0 ? opts.seed : retrySeed(opts.seed, attempt);
       const rng = makeRng(seed);
       try {
-        const generated = generatePuzzle({ ...opts, seed }, rng);
-        last = generated;
-        const grade = zipGameModule.gradeDifficulty(generated.puzzle);
-        if (bandMatches(opts.difficulty, grade.band)) {
-          return generated;
-        }
+        return generatePuzzle({ ...opts, seed }, rng);
       } catch {
         // reseed on failed tighten
       }
     }
-    if (last) return last;
     throw new Error(`Zip generation exhausted budget for seed ${opts.seed}`);
   },
 
