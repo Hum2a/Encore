@@ -38,9 +38,12 @@ Secrets (API / unified Worker):
 cd apps/api
 npx wrangler secret put SESSION_SECRET --env staging
 npx wrangler secret put DATABASE_URL --env staging
-# optional: BETTER_AUTH_SECRET, RESEND_API_KEY, ENABLE_ACCOUNTS, EMAIL_FROM
+npx wrangler secret put RESEND_API_KEY --env staging
+# optional: BETTER_AUTH_SECRET
 # repeat with --env production
 ```
+
+Staging/production wrangler vars already set `ENABLE_ACCOUNTS=true` and `EMAIL_FROM=Encore <hello@encore.casa>` (domain must be verified in Resend — DKIM/SPF on `encore.casa`).
 
 ## Web (`apps/web`)
 
@@ -81,13 +84,25 @@ Optional flags: `--easy=N --medium=N --hard=N --out=path --concurrency=N`.
 | `VERSION`            | No               | Synced by `version:sync`                                |
 | `SESSION_SECRET`     | Yes (prod)       | Session cookie signing                                  |
 | `BETTER_AUTH_SECRET` | When accounts on | Magic-link token hashing (falls back to session)        |
-| `ENABLE_ACCOUNTS`    | No               | `false` by default                                      |
+| `ENABLE_ACCOUNTS`    | No               | `false` local default; `true` on staging/production     |
 | `DATABASE_URL`       | Phase 4+         | Neon connection string                                  |
 | `WEB_ORIGIN`         | Deployed         | Site origin for CORS + magic-link URLs (set in wrangler envs) |
 | `RESEND_API_KEY`     | When sending     | Resend API key for magic-link email                     |
-| `EMAIL_FROM`         | No               | From address (default `Encore <onboarding@resend.dev>`) |
+| `EMAIL_FROM`         | No               | Default locally `Encore <onboarding@resend.dev>`; deployed `Encore <hello@encore.casa>` |
 
 When `ENABLE_ACCOUNTS=true` and `RESEND_API_KEY` is set, `POST /v1/auth/sign-in/email` sends a magic link to `{WEB_ORIGIN}/auth/verify`. In `ENVIRONMENT=development` without `RESEND_API_KEY`, the link is logged to the Worker console instead.
+
+### Resend domain (`encore.casa`)
+
+DNS (Cloudflare zone, DNS-only / not proxied):
+
+| Type | Name | Value |
+| ---- | ---- | ----- |
+| TXT | `resend._domainkey` | DKIM public key from Resend |
+| MX | `send` | `feedback-smtp.eu-west-1.amazonses.com` (priority 10) |
+| TXT | `send` | `v=spf1 include:amazonses.com ~all` |
+
+Verify in Resend dashboard or `POST /domains/{id}/verify`. Until status is **verified**, sending from `@encore.casa` may fail.
 
 ## Third-party (optional)
 

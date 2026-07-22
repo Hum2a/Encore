@@ -28,7 +28,7 @@ preview_urls = false
 routes = [
   { pattern = "staging.encore.casa", custom_domain = true },
 ]
-vars = { VERSION = "0.0.1", ENVIRONMENT = "staging", WEB_ORIGIN = "https://staging.encore.casa" }
+vars = { VERSION = "0.0.1", ENVIRONMENT = "staging", WEB_ORIGIN = "https://staging.encore.casa", ENABLE_ACCOUNTS = "true", EMAIL_FROM = "Encore <hello@encore.casa>" }
 
 [env.production]
 name = "encore-production"
@@ -38,4 +38,4 @@ routes = [
   { pattern = "encore.casa", custom_domain = true },
   { pattern = "www.encore.casa", custom_domain = true },
 ]
-vars = { VERSION = "0.0.1", ENVIRONMENT = "production", WEB_ORIGIN = "https://encore.casa" }
+vars = { VERSION = "0.0.1", ENVIRONMENT = "production", WEB_ORIGIN = "https://encore.casa", ENABLE_ACCOUNTS = "true", EMAIL_FROM = "Encore <hello@encore.casa>" }
