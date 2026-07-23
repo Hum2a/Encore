@@ -20,6 +20,11 @@ export interface SolveResult {
   readonly trace: SolveTrace;
 }
 
+function endCell(puzzle: ZipPuzzle): Cell | undefined {
+  const maxLabel = puzzle.waypoints.reduce((m, w) => Math.max(m, w.label), 0);
+  return puzzle.waypoints.find((w) => w.label === maxLabel)?.cell;
+}
+
 function floodReachable(
   head: Cell,
   visited: Set<Cell>,
@@ -47,8 +52,9 @@ function floodReachable(
     }
   }
 
-  while (queue.length > 0) {
-    const cur = queue.shift()!;
+  let qi = 0;
+  while (qi < queue.length) {
+    const cur = queue[qi++]!;
     for (const n of neighbors(cur, rows, cols)) {
       if (!unvisited.has(n) || reachable.has(n) || isWalled(walls, cur, n)) continue;
       reachable.add(n);
@@ -91,23 +97,28 @@ function legalNextCells(
 export function solvePuzzle(puzzle: ZipPuzzle, cap = 2, collectTrace = false): SolveResult {
   const walls = wallSet(puzzle.walls);
   const start = startCell(puzzle);
+  const end = endCell(puzzle);
   const maxLabel = puzzle.waypoints.length;
   const solutions: ZipSolution[] = [];
   let forcedSteps = 0;
   let branchSum = 0;
   let branchCount = 0;
   let maxBacktrack = 0;
-  let currentDepth = 0;
 
   const visited = new Set<Cell>([start]);
   const path: Cell[] = [start];
   let nextExpectedLabel = maxLabel > 1 ? 2 : maxLabel + 1;
 
-  function dfs(): void {
+  function dfs(depth: number): void {
     if (solutions.length >= cap) return;
 
     if (path.length === totalCells(puzzle)) {
-      solutions.push({ order: [...path] });
+      // End-on-K: full Hamiltonian path must finish on the highest waypoint.
+      if (end === undefined || path[path.length - 1] === end) {
+        solutions.push({ order: [...path] });
+      } else if (collectTrace) {
+        maxBacktrack = Math.max(maxBacktrack, depth + 1);
+      }
       return;
     }
 
@@ -119,24 +130,19 @@ export function solvePuzzle(puzzle: ZipPuzzle, cap = 2, collectTrace = false): S
 
     const reachable = floodReachable(head, visited, puzzle, walls);
     if (reachable.size !== unvisited.size) {
-      currentDepth++;
-      maxBacktrack = Math.max(maxBacktrack, currentDepth);
-      currentDepth--;
+      maxBacktrack = Math.max(maxBacktrack, depth + 1);
       return;
     }
 
+    // Remaining cells must form a path (≤2 degree-1 endpoints). More than two ⇒ dead end.
     if (countDegreeOne(unvisited, puzzle, walls) > 2) {
-      currentDepth++;
-      maxBacktrack = Math.max(maxBacktrack, currentDepth);
-      currentDepth--;
+      maxBacktrack = Math.max(maxBacktrack, depth + 1);
       return;
     }
 
     const moves = legalNextCells(head, visited, puzzle, walls, nextExpectedLabel);
     if (moves.length === 0) {
-      currentDepth++;
-      maxBacktrack = Math.max(maxBacktrack, currentDepth);
-      currentDepth--;
+      maxBacktrack = Math.max(maxBacktrack, depth + 1);
       return;
     }
 
@@ -152,19 +158,17 @@ export function solvePuzzle(puzzle: ZipPuzzle, cap = 2, collectTrace = false): S
       const label = waypointAt(puzzle, next);
       const saved = nextExpectedLabel;
       if (label === nextExpectedLabel) nextExpectedLabel++;
-      dfs();
+      dfs(depth + 1);
       nextExpectedLabel = saved;
       path.pop();
       visited.delete(next);
       if (solutions.length >= cap) return;
     }
 
-    currentDepth++;
-    maxBacktrack = Math.max(maxBacktrack, currentDepth);
-    currentDepth--;
+    maxBacktrack = Math.max(maxBacktrack, depth + 1);
   }
 
-  dfs();
+  dfs(0);
 
   const trace: SolveTrace = {
     forcedSteps,

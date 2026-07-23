@@ -93,12 +93,24 @@ async function main() {
     return row;
   });
 
+  // Soft band gate: keep puzzles; warn when grader band ≠ requested (size-based bands).
+  let bandMismatch = 0;
+  for (const row of puzzles) {
+    if (row.gradedBand && row.gradedBand !== row.difficulty) bandMismatch += 1;
+  }
+  if (bandMismatch > 0) {
+    console.warn(
+      `[zip:catalogue] ${bandMismatch}/${total} puzzles have grader band ≠ requested (expected with soft size/clue bands)`,
+    );
+  }
+
   const payload = {
     version: 'zip-v2',
     gameId: 'zip',
     generatorVersion: zipGameModule.generatorVersion,
     generatedAt: new Date().toISOString(),
     counts: { easy: opts.easy, medium: opts.medium, hard: opts.hard, total },
+    quality: { bandMismatch, note: 'qualityScore from gradeDifficulty; bands are size/clue targets' },
     puzzles,
   };
 

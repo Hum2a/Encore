@@ -1,7 +1,7 @@
 import type { StatsResponse } from '@encore/shared';
 import type { AnyGameModule } from '@encore/engine-core';
 import type { StubPlayState } from '@encore/engine-core';
-import type { ZipPlayState, ZipPuzzle } from '@encore/game-zip';
+import { legalExtends, type ZipPlayState, type ZipPuzzle } from '@encore/game-zip';
 import {
   AppShell,
   BottomBar,
@@ -47,6 +47,12 @@ import { fetchStats } from '../lib/stats.js';
 import { ensureSession } from '../lib/session.js';
 import { useDevTools } from '../lib/dev-mode.js';
 import { track, trackPlayPath } from '../lib/analytics.js';
+import {
+  useGamePrefs,
+  zipShellCssVars,
+  zipShellDataAttrs,
+} from '../lib/game-prefs.js';
+import { playGameSfx, unlockGameSfx } from '../lib/game-sfx.js';
 import GenerateWorker from '../workers/generate.worker?worker';
 
 export type GameMode = 'daily' | 'practice' | 'archive';
@@ -97,7 +103,16 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const [difficulty, setDifficulty] = useState(() =>
     defaultDifficulty(game, searchParams.get('difficulty')),
   );
+  const practiceSeedParam = searchParams.get('seed');
   const [puzzle, setPuzzle] = useState<unknown>(null);
+  const [hintsUsed, setHintsUsed] = useState(0);
+  const [moveCount, setMoveCount] = useState(0);
+  const [shakeToken, setShakeToken] = useState(0);
+  const [deadEndMsg, setDeadEndMsg] = useState<string | null>(null);
+  const [replayPath, setReplayPath] = useState<number[] | null>(null);
+  const { prefs: zipPrefs, updatePrefs: updateZipPrefs } = useGamePrefs(game);
+  const hintsUsedRef = useRef(0);
+  const moveCountRef = useRef(0);
   const [playState, setPlayState] = useState<unknown>(null);
   const [gameModule, setGameModule] = useState<AnyGameModule | null>(null);
   const [loading, setLoading] = useState(true);
@@ -262,7 +277,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
 
       try {
-        const token = practiceToken ?? crypto.randomUUID();
+        const token = practiceToken ?? practiceSeedParam ?? crypto.randomUUID();
         const result = await client.generate({
           seed: token,
           difficulty,
@@ -278,6 +293,18 @@ export function GameHost({ mode }: { mode: GameMode }) {
         playStateRef.current = state;
         setSolution(result.solution ?? mod.solve(p, 1)[0] ?? null);
         setRunning(true);
+        setHintsUsed(0);
+        setMoveCount(0);
+        hintsUsedRef.current = 0;
+        moveCountRef.current = 0;
+        setDeadEndMsg(null);
+        setReplayPath(null);
+        if (mode === 'practice' && !practiceToken && !practiceSeedParam && typeof window !== 'undefined') {
+          const url = new URL(window.location.href);
+          url.searchParams.set('seed', token);
+          url.searchParams.set('difficulty', difficulty);
+          window.history.replaceState({}, '', url.toString());
+        }
         if (sessionReadyRef.current) {
           try {
             const play = await startPlay({
@@ -320,6 +347,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
     storageKey,
     generationEpoch,
     practiceToken,
+    practiceSeedParam,
   ]);
 
   useEffect(() => {
@@ -328,6 +356,15 @@ export function GameHost({ mode }: { mode: GameMode }) {
     void savePlayState(storageKey, payload);
   }, [puzzle, playState, difficulty, elapsedMs, storageKey]);
 
+  const sfxOptions = useMemo(
+    () => ({
+      enabled: zipPrefs.soundsEnabled,
+      volume: zipPrefs.volume,
+      tone: zipPrefs.tone,
+    }),
+    [zipPrefs.soundsEnabled, zipPrefs.volume, zipPrefs.tone],
+  );
+
   const applyMove = useCallback(
     (move: unknown): boolean => {
       const mod = gameModuleRef.current;
@@ -335,11 +372,22 @@ export function GameHost({ mode }: { mode: GameMode }) {
       if (!current || !mod) return false;
       const result = mod.applyMove(current, move);
       if (!result.valid) {
-        vibrate([20, 40, 20]);
+        vibrate([20, 40, 20], zipPrefs.haptics);
+        if (zipPrefs.illegalShake) setShakeToken((t) => t + 1);
+        playGameSfx('illegal', {
+          enabled: zipPrefs.soundsEnabled,
+          volume: zipPrefs.volume,
+          tone: zipPrefs.tone,
+        });
         return false;
       }
       playStateRef.current = result.state;
       setPlayState(result.state);
+      const m = move as { type?: string };
+      if (m.type === 'extend') {
+        moveCountRef.current += 1;
+        setMoveCount(moveCountRef.current);
+      }
       if (game === 'zip' && playIdRef.current) {
         const zip = result.state as ZipPlayState;
         const cols = zip.puzzle.cols;
@@ -353,9 +401,19 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
       if (result.solved) {
         setRunning(false);
-        setCelebrating(true);
+        if (zipPrefs.celebration) setCelebrating(true);
         setVictoryOpen(true);
-        vibrate(50);
+        setDeadEndMsg(null);
+        if (game === 'zip') {
+          const zip = result.state as ZipPlayState;
+          setReplayPath([...zip.path]);
+        }
+        vibrate(50, zipPrefs.haptics);
+        playGameSfx('solve', {
+          enabled: zipPrefs.soundsEnabled,
+          volume: zipPrefs.volume,
+          tone: zipPrefs.tone,
+        });
         window.setTimeout(() => setCelebrating(false), 1200);
         const token = practiceTokenRef.current;
         if (token && game === 'zip') {
@@ -379,20 +437,35 @@ export function GameHost({ mode }: { mode: GameMode }) {
             gameId: game,
             mode,
             elapsedMs: elapsedRef.current,
+            moves: moveCountRef.current,
+            hintsUsed: hintsUsedRef.current,
           });
           void completePlay({
             playId: pid,
             status: 'completed',
             elapsedMs: elapsedRef.current,
+            moves: moveCountRef.current,
+            hintsUsed: hintsUsedRef.current,
           })
             .then(() => fetchStats(game))
             .then(setStats)
             .catch(() => undefined);
         }
+      } else if (game === 'zip') {
+        const zip = result.state as ZipPlayState;
+        if (
+          zipPrefs.coachHints &&
+          legalExtends(zip).length === 0 &&
+          zip.path.length > 1
+        ) {
+          setDeadEndMsg('No moves left — try Undo.');
+        } else {
+          setDeadEndMsg(null);
+        }
       }
       return true;
     },
-    [game, mode],
+    [game, mode, zipPrefs],
   );
 
   const onUndo = useCallback(() => {
@@ -414,9 +487,14 @@ export function GameHost({ mode }: { mode: GameMode }) {
         playStateRef.current = result.state;
         setPlayState(result.state);
         setRunning(true);
+        playGameSfx('undo', {
+          enabled: zipPrefs.soundsEnabled,
+          volume: zipPrefs.volume,
+          tone: zipPrefs.tone,
+        });
       }
     }
-  }, [game]);
+  }, [game, zipPrefs.soundsEnabled, zipPrefs.tone, zipPrefs.volume]);
 
   const onReset = useCallback(() => {
     if (!puzzle || !gameModule) return;
@@ -505,9 +583,20 @@ export function GameHost({ mode }: { mode: GameMode }) {
     const mod = gameModuleRef.current;
     const current = playStateRef.current;
     if (!current || !mod) return;
+    unlockGameSfx();
     const hint = mod.hint(current);
-    if (hint) applyMove(hint.move);
-  }, [applyMove]);
+    if (hint) {
+      hintsUsedRef.current += 1;
+      setHintsUsed(hintsUsedRef.current);
+      if (zipPrefs.coachHints) setDeadEndMsg(hint.reason);
+      playGameSfx('hint', {
+        enabled: zipPrefs.soundsEnabled,
+        volume: zipPrefs.volume,
+        tone: zipPrefs.tone,
+      });
+      applyMove(hint.move);
+    }
+  }, [applyMove, zipPrefs.coachHints, zipPrefs.soundsEnabled, zipPrefs.tone, zipPrefs.volume]);
 
   const onDifficultyChange = useCallback(
     async (next: string) => {
@@ -524,6 +613,36 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
   const solved = playState && gameModule ? gameModule.isSolved(playState) : false;
+
+  const shareText = useMemo(() => {
+    if (!isZip || !solved) return undefined;
+    const ms = elapsedRef.current || elapsedMs;
+    const total = Math.floor(ms / 1000);
+    const m = Math.floor(total / 60);
+    const s = (total % 60).toString().padStart(2, '0');
+    const streak = stats?.currentStreak ?? 0;
+    const day = date ?? todayIso();
+    const grid =
+      difficulty === 'hard' ? '7×7' : difficulty === 'medium' ? '6×6' : '5×5';
+    return `Encore Zip · ${day}\n${grid} · ${m}:${s}${streak ? ` · streak ${streak}` : ''}${hintsUsed ? ` · ${hintsUsed} hint${hintsUsed === 1 ? '' : 's'}` : ''}`;
+  }, [isZip, solved, elapsedMs, stats?.currentStreak, date, difficulty, hintsUsed]);
+
+  useEffect(() => {
+    if (!isZip || solved) return;
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      if (e.key === 'h' || e.key === 'H') {
+        e.preventDefault();
+        onHint();
+      } else if (e.key === 'u' || e.key === 'U') {
+        e.preventDefault();
+        onUndo();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isZip, solved, onHint, onUndo]);
 
   const modeNav = (
     <div
@@ -557,6 +676,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
         aria-current={mode === 'archive' ? 'page' : undefined}
       >
         Archive
+      </Link>
+      <Link to={`/${game}/settings`} className="play-nav__mode encore-focus-ring">
+        Settings
       </Link>
     </div>
   );
@@ -615,8 +737,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
   );
 
   if (isZip) {
+    const shellData = zipShellDataAttrs(zipPrefs);
     return (
-      <div className={`zip-shell${celebrating ? ' zip-shell--celebrating' : ''}`}>
+      <div
+        className={`zip-shell${celebrating && zipPrefs.celebration ? ' zip-shell--celebrating' : ''}`}
+        style={zipShellCssVars(zipPrefs)}
+        {...shellData}
+      >
         <header className="zip-shell__header">
           <div className="zip-shell__left">
             <Link
@@ -639,6 +766,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
               }}
             />
             <StreakBadge count={stats?.currentStreak ?? 0} />
+            <Link
+              to={`/${game}/settings`}
+              className="zip-shell__settings encore-focus-ring"
+              aria-label="Zip settings"
+            >
+              Settings
+            </Link>
             <button type="button" className="zip-shell__reset encore-focus-ring" onClick={onReset}>
               Reset
             </button>
@@ -647,6 +781,15 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
         <main className="zip-shell__main">
           <div className="zip-shell__panel encore-enter encore-enter-delay-3">
+            {mode !== 'archive' ? (
+              <div className="zip-shell__difficulty">
+                <DifficultyPicker
+                  value={difficulty}
+                  options={[...gameModule.difficulties]}
+                  onChange={(d) => void onDifficultyChange(d)}
+                />
+              </div>
+            ) : null}
             <Suspense fallback={<p role="status">Loading board…</p>}>
               <Board
                 puzzle={puzzle}
@@ -657,14 +800,31 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 compact
                 solution={solution}
                 revealSolution={devTools && showSolution}
+                shakeToken={shakeToken}
+                assistive={zipPrefs.assistive}
+                replayPath={solved ? replayPath : null}
+                haptics={zipPrefs.haptics}
+                illegalShake={zipPrefs.illegalShake}
+                pathWidth={zipPrefs.pathWidth}
+                pathStyle={zipPrefs.pathStyle}
+                sfx={sfxOptions}
               />
             </Suspense>
+
+            {deadEndMsg ? (
+              <p className="zip-shell__coach" role="status">
+                {deadEndMsg}
+              </p>
+            ) : null}
 
             <div className="zip-shell__actions">
               <button
                 type="button"
                 className="zip-action encore-focus-ring"
-                onClick={onUndo}
+                onClick={() => {
+                  unlockGameSfx();
+                  onUndo();
+                }}
                 disabled={!canUndoGame(game, playState)}
               >
                 Undo
@@ -679,17 +839,27 @@ export function GameHost({ mode }: { mode: GameMode }) {
               </button>
             </div>
 
-            {devTools && (
+            <div className="zip-shell__toggles">
               <label className="zip-devtools">
                 <input
                   type="checkbox"
-                  checked={showSolution}
-                  onChange={(e) => setShowSolution(e.target.checked)}
-                  disabled={!solution}
+                  checked={zipPrefs.assistive}
+                  onChange={(e) => updateZipPrefs({ assistive: e.target.checked })}
                 />
-                Show solution
+                Larger targets
               </label>
-            )}
+              {devTools && (
+                <label className="zip-devtools">
+                  <input
+                    type="checkbox"
+                    checked={showSolution}
+                    onChange={(e) => setShowSolution(e.target.checked)}
+                    disabled={!solution}
+                  />
+                  Show solution
+                </label>
+              )}
+            </div>
 
             <details
               className="zip-howto"
@@ -700,14 +870,22 @@ export function GameHost({ mode }: { mode: GameMode }) {
               <p>
                 Drag a continuous line from <strong>1</strong> through every cell. Hit numbered
                 waypoints in order. You cannot cross walls or revisit cells. Fill the whole grid to
-                win.
+                win. Keyboard: arrows + Enter, <kbd>U</kbd> undo, <kbd>H</kbd> hint.
               </p>
             </details>
           </div>
         </main>
 
         {victory}
-        <ShareSheet open={shareOpen} url={shareUrl} onClose={() => setShareOpen(false)} />
+        <ShareSheet
+          open={shareOpen}
+          url={shareUrl}
+          {...(shareText ? { text: shareText } : {})}
+          onClose={() => {
+            setShareOpen(false);
+            track('share.copy', { gameId: game, mode });
+          }}
+        />
       </div>
     );
   }

@@ -85,8 +85,8 @@ repeat for walls
 
 Stop removing once the per-band **minimum waypoint floor** (§8) is reached, so boards don't degenerate to "just the endpoints". This yields _just-barely-unique_ boards — the elegant Zip aesthetic.
 
-**Step 4 — difficulty gate.**
-`gradeDifficulty(puzzle)` (§5) must land in the requested band; otherwise reseed (bounded retries). Generation targets per-band size / waypoint / wall ranges (§8) up front to hit the band quickly.
+**Step 4 — difficulty gate (soft).**
+Generation targets per-band size / waypoint / wall ranges (§8) up front. Product ships a **soft** gate (band ≈ size/clues/walls); `gradeDifficulty` is used for scoring/analytics, not a hard reseed loop (see ADR 0006).
 
 **Uniqueness guarantee** lives in engine-core's harness: this whole flow only returns a board for which `solve(puzzle, 2).length === 1`.
 
@@ -253,9 +253,11 @@ Add an ADR docs/decisions/0006-zip-solution-model.md (Hamiltonian path, start = 
 
 ---
 
-## 14. Open decisions
+## 14. Closed decisions (shipped)
 
-1. **Grid sizes per band** — confirm the §8 ranges (and whether Hard reaches 9×9).
-2. **Walls in v1** — ship with walls enabled (matches the genre) or numbers-only for the first release, adding walls in a later `generatorVersion`?
-3. **Hint tiers** — reveal + backtrack only, or also ship the "forced-move" teaching tier at launch?
-4. **Minimality target** — strictly minimal boards, or keep a small buffer above the floor for a gentler feel?
+1. **Grid sizes per band** — fixed **5×5 / 6×6 / 7×7** (Hard does not reach 8×8/9×9 in v2).
+2. **Walls in v1** — **enabled** (off the intended path).
+3. **Hint tiers** — forced-move + reveal + one-step backtrack **shipped**.
+4. **Minimality target** — waypoint **floor + buffer** (not strict minimal).
+5. **Difficulty gate** — **soft** (size/clue/wall targets); see ADR 0006.
+6. **Daily seed source** — always `dailySeed(...)`; `daily_index` is archive/history metadata, not a generation override.

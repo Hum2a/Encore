@@ -44,8 +44,37 @@ import { canonicalEdge, sortWaypoints } from './grid.js';
 import type { ZipPuzzle } from './types.js';
 import { GENERATOR_VERSION, MIN_DECODE_VERSION } from './types.js';
 
+function assertValidPuzzleShape(puzzle: ZipPuzzle): void {
+  const { rows, cols, waypoints, walls } = puzzle;
+  if (rows < 2 || cols < 2 || rows > 16 || cols > 16) {
+    throw new Error(`Invalid Zip grid size ${rows}x${cols}`);
+  }
+  const n = rows * cols;
+  if (waypoints.length < 2) throw new Error('Zip puzzle needs at least waypoints 1 and K');
+  const labels = waypoints.map((w) => w.label).sort((a, b) => a - b);
+  for (let i = 0; i < labels.length; i++) {
+    if (labels[i] !== i + 1) throw new Error('Zip waypoints must be contiguous labels 1..K');
+  }
+  const cells = new Set<number>();
+  for (const wp of waypoints) {
+    if (wp.cell < 0 || wp.cell >= n) throw new Error(`Waypoint cell out of range: ${wp.cell}`);
+    if (cells.has(wp.cell)) throw new Error(`Duplicate waypoint cell: ${wp.cell}`);
+    cells.add(wp.cell);
+  }
+  for (const w of walls) {
+    if (w.a < 0 || w.b < 0 || w.a >= n || w.b >= n || w.a === w.b) {
+      throw new Error(`Invalid wall edge ${w.a}-${w.b}`);
+    }
+  }
+}
+
 export function encode(puzzle: ZipPuzzle): string {
-  const parts: number[] = [GENERATOR_VERSION];
+  assertValidPuzzleShape(puzzle);
+  const version =
+    puzzle.version >= MIN_DECODE_VERSION && puzzle.version <= GENERATOR_VERSION
+      ? puzzle.version
+      : GENERATOR_VERSION;
+  const parts: number[] = [version];
   parts.push(...encodeVarint(puzzle.rows));
   parts.push(...encodeVarint(puzzle.cols));
 
@@ -97,11 +126,13 @@ export function decode(encoded: string): ZipPuzzle {
     walls.push(canonicalEdge(read(), read()));
   }
 
-  return {
+  const puzzle: ZipPuzzle = {
     rows,
     cols,
     waypoints: sortWaypoints(waypoints),
     walls,
     version,
   };
+  assertValidPuzzleShape(puzzle);
+  return puzzle;
 }

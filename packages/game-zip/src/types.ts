@@ -33,7 +33,13 @@ export interface ZipPlayState {
   readonly path: readonly Cell[];
 }
 
-export type InvalidReason = 'diagonal' | 'walled' | 'revisit' | 'out-of-order' | 'off-grid';
+export type InvalidReason =
+  | 'diagonal'
+  | 'walled'
+  | 'revisit'
+  | 'out-of-order'
+  | 'off-grid'
+  | 'at-start';
 
 /** Current generator — path starts at 1 and ends at K. */
 export const GENERATOR_VERSION = 2;

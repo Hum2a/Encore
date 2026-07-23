@@ -59,6 +59,15 @@ export interface GameBoardProps {
   /** Developer peek — game-specific solution payload. */
   solution?: unknown;
   revealSolution?: boolean;
+  shakeToken?: number;
+  assistive?: boolean;
+  replayPath?: readonly number[] | null;
+  /** Zip cosmetics (ignored by other boards). */
+  haptics?: boolean;
+  illegalShake?: boolean;
+  pathWidth?: number;
+  pathStyle?: 'solid' | 'dashed' | 'glow';
+  sfx?: { enabled: boolean; volume: number; tone: 'soft' | 'bright' | 'arcade' };
 }
 
 export function ensureGamesRegistered(): void {

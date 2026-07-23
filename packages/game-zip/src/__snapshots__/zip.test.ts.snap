@@ -1,5 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`zip golden encodings > matches fixed seed snapshots 1`] = `"AgUFBgABFwIHAwoEBgUQBgA"`;
+exports[`zip golden encodings > matches fixed seed snapshots 1`] = `"AgUFBgABFwIIAxYEFAUQBgEKCw"`;
 
-exports[`zip golden encodings > matches fixed seed snapshots 2`] = `"AgYGCAABCwIhAw0EFAUcBh0HIggA"`;
+exports[`zip golden encodings > matches fixed seed snapshots 2`] = `"AgYGCwABCgIJAwgEBwUGBiAHGggXCR0KIgsJAAYDCQgOCQ8LERUbGR8bHCEi"`;
+
+exports[`zip golden encodings > matches fixed seed snapshots 3`] = `"AgcHEwABAQIEAxsEMAUuBi0HJAglCSYKJwsTDBkNHg4dDxYQFxEJEgwTDQAHAwoOFRESFx4YHxwjHSQeJR8mJSwmLSgv"`;

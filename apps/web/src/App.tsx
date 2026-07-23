@@ -18,6 +18,7 @@ import { AdminDevtools } from './routes/admin/devtools.js';
 import { AdminAudit } from './routes/admin/audit.js';
 import { CataloguePage } from './routes/catalogue.js';
 import { ArchiveByDate, ArchiveGame, DailyGame, PracticeGame } from './routes/game-routes.js';
+import { GameSettingsPage } from './routes/game-settings.js';
 import { Home } from './routes/home.js';
 import { PrivacyPage } from './routes/privacy.js';
 import { AdminProduct } from './routes/admin/product.js';
@@ -51,6 +52,7 @@ export function App() {
         <Route path="audit" element={<AdminAudit />} />
       </Route>
       <Route path="/:game/catalogue" element={<CataloguePage />} />
+      <Route path="/:game/settings" element={<GameSettingsPage />} />
       <Route path="/:game" element={<DailyGame />} />
       <Route path="/:game/practice" element={<PracticeGame />} />
       <Route path="/:game/archive" element={<ArchiveGame />} />

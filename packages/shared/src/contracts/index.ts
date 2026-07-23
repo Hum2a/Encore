@@ -36,6 +36,7 @@ export const completePlayRequestSchema = z.object({
   status: z.enum(['completed', 'failed']),
   elapsedMs: z.number().int().nonnegative(),
   moves: z.number().int().nonnegative().optional(),
+  hintsUsed: z.number().int().nonnegative().optional(),
 });
 export type CompletePlayRequest = z.infer<typeof completePlayRequestSchema>;
 
