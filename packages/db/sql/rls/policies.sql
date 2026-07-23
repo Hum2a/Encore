@@ -91,13 +91,23 @@ CREATE POLICY daily_index_read ON daily_index FOR SELECT USING (
   NULLIF(current_setting('app.current_session', true), '') IS NOT NULL
 );
 
--- Auth tokens: bootstrap insert + service bypass for verify/delete.
-ALTER TABLE auth_tokens ENABLE ROW LEVEL SECURITY;
-ALTER TABLE auth_tokens FORCE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS auth_tokens_insert ON auth_tokens;
-DROP POLICY IF EXISTS auth_tokens_deny ON auth_tokens;
-DROP POLICY IF EXISTS auth_tokens_service ON auth_tokens;
-CREATE POLICY auth_tokens_insert ON auth_tokens FOR INSERT WITH CHECK (true);
-CREATE POLICY auth_tokens_service ON auth_tokens FOR ALL USING (
-  current_setting('app.bypass_rls', true) = 'on'
-) WITH CHECK (current_setting('app.bypass_rls', true) = 'on');
+-- Better Auth tables: Worker (table owner / full access) manages identity.
+-- encore_app role is not used for these tables; allow-all policies under FORCE RLS.
+ALTER TABLE auth_session ENABLE ROW LEVEL SECURITY;
+ALTER TABLE auth_session FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS auth_session_all ON auth_session;
+CREATE POLICY auth_session_all ON auth_session FOR ALL USING (true) WITH CHECK (true);
+
+ALTER TABLE auth_account ENABLE ROW LEVEL SECURITY;
+ALTER TABLE auth_account FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS auth_account_all ON auth_account;
+CREATE POLICY auth_account_all ON auth_account FOR ALL USING (true) WITH CHECK (true);
+
+ALTER TABLE auth_verification ENABLE ROW LEVEL SECURITY;
+ALTER TABLE auth_verification FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS auth_verification_all ON auth_verification;
+CREATE POLICY auth_verification_all ON auth_verification FOR ALL USING (true) WITH CHECK (true);
+
+-- Users: allow Better Auth upserts (insert) + self reads; updates for verify/profile.
+DROP POLICY IF EXISTS users_update ON users;
+CREATE POLICY users_update ON users FOR UPDATE USING (true) WITH CHECK (true);

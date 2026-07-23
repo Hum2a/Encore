@@ -93,14 +93,38 @@ Optional flags: `--easy=N --medium=N --hard=N --out=path --concurrency=N`.
 | `ENVIRONMENT`        | No               | `development` / `staging` / `production`                |
 | `VERSION`            | No               | Synced by `version:sync`                                |
 | `SESSION_SECRET`     | Yes (prod)       | Session cookie signing                                  |
-| `BETTER_AUTH_SECRET` | When accounts on | Magic-link token hashing (falls back to session)        |
+| `BETTER_AUTH_SECRET` | When accounts on | Better Auth signing secret (falls back to `SESSION_SECRET`) |
 | `ENABLE_ACCOUNTS`    | No               | `false` local default; `true` on staging/production     |
 | `DATABASE_URL`       | Phase 4+         | Neon connection string                                  |
-| `WEB_ORIGIN`         | Deployed         | Site origin for CORS + magic-link URLs                  |
-| `RESEND_API_KEY`     | When sending     | Resend API key for magic-link email                     |
-| `EMAIL_FROM`         | No               | Default locally `Encore <onboarding@resend.dev>`; deployed `Encore <hello@encore.casa>` |
+| `WEB_ORIGIN`         | Deployed         | Site origin for CORS + auth redirects                   |
+| `RESEND_API_KEY`     | When sending     | Resend API key for auth emails                          |
+| `EMAIL_FROM`         | No               | Fallback from-address; staging/prod `Encore <hello@encore.casa>` |
+| `EMAIL_FROM_MAGIC`   | No               | Override; default `Encore <magic@encore.casa>`          |
+| `EMAIL_FROM_VERIFY`  | No               | Override; default `Encore <verify@encore.casa>`         |
+| `EMAIL_FROM_RESET`   | No               | Override; default `Encore <reset@encore.casa>`          |
 
-When `ENABLE_ACCOUNTS=true` and `RESEND_API_KEY` is set, `POST /v1/auth/sign-in/email` sends a magic link to `{WEB_ORIGIN}/auth/verify`. In `ENVIRONMENT=development` without `RESEND_API_KEY`, the link is logged to the Worker console instead.
+### Auth flows (`ENABLE_ACCOUNTS=true`)
+
+| Flow | Endpoint surface | From-address |
+| ---- | ---------------- | ------------ |
+| Email + password (sign-up / sign-in) | Better Auth `/api/auth/*` | — |
+| Email verification | BA + Resend | `verify@encore.casa` |
+| Magic link sign-in | BA magicLink plugin | `magic@encore.casa` |
+| Password reset | BA `sendResetPassword` | `reset@encore.casa` |
+| Guest claim after login | `POST /v1/auth/claim` | — |
+| Sign-out | BA + `POST /v1/auth/sign-out` | — |
+
+Password sign-in requires a verified email. Anon play sessions (`encore_session` / `POST /v1/session`) stay separate from Better Auth sessions.
+
+In `ENVIRONMENT=development` without `RESEND_API_KEY`, auth links are logged to the Worker console (dev from may be `onboarding@resend.dev`). Staging/production must send from `@encore.casa` only.
+
+Local web: Vite proxies `/api/auth` and `/v1` → `http://localhost:8787`. Worker `run_worker_first` includes `/api/auth/*` so Static Assets do not swallow auth routes. Worker needs `nodejs_compat` (see `apps/api/wrangler.toml`).
+
+Staging email smoke (three from-addresses):
+
+```bash
+SMOKE_EMAIL=you@example.com npm run smoke:auth:email
+```
 
 ### Resend domain (`encore.casa`)
 
@@ -118,7 +142,7 @@ Verify in Resend dashboard or `POST /domains/{id}/verify`. Until status is **ver
 
 | Variable            | Used by                                              |
 | ------------------- | ---------------------------------------------------- |
-| `RESEND_API_KEY`    | Magic-link email when accounts are enabled           |
+| `RESEND_API_KEY`    | Auth emails (magic / verify / reset) when accounts on |
 | `ANTHROPIC_API_KEY` | `release:board` (Claude rewrite; falls back without) |
 | `HERALD_API_URL`    | What's New surface (future)                          |
 

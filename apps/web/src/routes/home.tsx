@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { listPlayerGames, type PlayerCatalogEntry } from '../games/registry.js';
-import { clearSignedIn, getSignedInEmail, signOut } from '../lib/auth.js';
+import { getAuthUser, signOut } from '../lib/auth.js';
 import { enterDelay } from '../lib/enter-delay.js';
 
 function ModeRail({ gameId }: { gameId: string }) {
@@ -53,7 +53,9 @@ export function Home() {
   const [accountEmail, setAccountEmail] = useState<string | null>(null);
 
   useEffect(() => {
-    setAccountEmail(getSignedInEmail());
+    void getAuthUser()
+      .then((u) => setAccountEmail(u?.email ?? null))
+      .catch(() => setAccountEmail(null));
   }, []);
 
   return (
@@ -71,10 +73,7 @@ export function Home() {
               className="home-account__link encore-focus-ring"
               onClick={() => {
                 void signOut()
-                  .then(() => {
-                    clearSignedIn();
-                    setAccountEmail(null);
-                  })
+                  .then(() => setAccountEmail(null))
                   .catch(() => undefined);
               }}
             >

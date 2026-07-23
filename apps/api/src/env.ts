@@ -7,7 +7,11 @@ export type ApiEnv = {
   VERSION?: string;
   ENVIRONMENT?: string;
   RESEND_API_KEY?: string;
+  /** Fallback from; prefer EMAIL_FROM_* per mail kind in staging/prod */
   EMAIL_FROM?: string;
+  EMAIL_FROM_MAGIC?: string;
+  EMAIL_FROM_VERIFY?: string;
+  EMAIL_FROM_RESET?: string;
   /** Workers Static Assets binding (SPA). Present when deployed with [assets]. */
   ASSETS?: Fetcher;
 };

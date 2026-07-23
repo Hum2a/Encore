@@ -1,25 +1,70 @@
 import { apiUrl } from './session.js';
+import { authClient, type AuthUser } from './auth-client.js';
 
-export async function signInWithEmail(email: string): Promise<void> {
-  const res = await fetch(`${apiUrl}/v1/auth/sign-in/email`, {
-    method: 'POST',
-    credentials: 'include',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email }),
-  });
-  if (res.status === 403) throw new Error('Accounts are not enabled');
-  if (res.status === 429) throw new Error('Too many requests — try again shortly');
-  if (!res.ok) throw new Error(`Sign-in failed: ${res.status}`);
+export type { AuthUser };
+
+function spaOrigin(): string {
+  if (typeof window !== 'undefined') return window.location.origin;
+  return 'http://localhost:5173';
 }
 
-export async function verifyEmail(email: string, token: string): Promise<void> {
-  const res = await fetch(`${apiUrl}/v1/auth/verify-email`, {
-    method: 'POST',
-    credentials: 'include',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, token }),
+export async function getAuthUser(): Promise<AuthUser | null> {
+  const { data, error } = await authClient.getSession();
+  if (error || !data?.user) return null;
+  const u = data.user;
+  return {
+    id: u.id,
+    email: u.email,
+    emailVerified: Boolean(u.emailVerified),
+    name: u.name ?? '',
+  };
+}
+
+export async function signInWithPassword(email: string, password: string): Promise<void> {
+  const { error } = await authClient.signIn.email({
+    email,
+    password,
+    callbackURL: `${spaOrigin()}/`,
   });
-  if (!res.ok) throw new Error(`Verify failed: ${res.status}`);
+  if (error) throw new Error(error.message || 'Sign-in failed');
+}
+
+export async function signUpWithPassword(
+  email: string,
+  password: string,
+  name?: string,
+): Promise<void> {
+  const { error } = await authClient.signUp.email({
+    email,
+    password,
+    name: name?.trim() || email.split('@')[0] || 'Player',
+    callbackURL: `${spaOrigin()}/auth/verify`,
+  });
+  if (error) throw new Error(error.message || 'Sign-up failed');
+}
+
+export async function signInWithMagicLink(email: string): Promise<void> {
+  const { error } = await authClient.signIn.magicLink({
+    email,
+    callbackURL: `${spaOrigin()}/auth/magic`,
+  });
+  if (error) throw new Error(error.message || 'Could not send magic link');
+}
+
+export async function requestPasswordReset(email: string): Promise<void> {
+  const { error } = await authClient.requestPasswordReset({
+    email,
+    redirectTo: `${spaOrigin()}/auth/reset`,
+  });
+  if (error) throw new Error(error.message || 'Could not send reset email');
+}
+
+export async function resetPassword(newPassword: string, token: string): Promise<void> {
+  const { error } = await authClient.resetPassword({
+    newPassword,
+    token,
+  });
+  if (error) throw new Error(error.message || 'Could not reset password');
 }
 
 export async function claimSession(): Promise<{
@@ -40,35 +85,21 @@ export async function claimSession(): Promise<{
 }
 
 export async function signOut(): Promise<void> {
-  const res = await fetch(`${apiUrl}/v1/auth/sign-out`, {
+  await authClient.signOut();
+  await fetch(`${apiUrl}/v1/auth/sign-out`, {
     method: 'POST',
     credentials: 'include',
-  });
-  if (!res.ok) throw new Error(`Sign-out failed: ${res.status}`);
+  }).catch(() => undefined);
 }
 
-const ACCOUNT_FLAG = 'encore:account';
-
-export function markSignedIn(email: string): void {
+/** After auth succeeds, migrate guest plays onto the account. */
+export async function afterAuthSuccess(): Promise<AuthUser | null> {
+  const user = await getAuthUser();
+  if (!user) return null;
   try {
-    localStorage.setItem(ACCOUNT_FLAG, email);
+    await claimSession();
   } catch {
-    // ignore
+    // claim may fail if no guest session — ignore
   }
-}
-
-export function clearSignedIn(): void {
-  try {
-    localStorage.removeItem(ACCOUNT_FLAG);
-  } catch {
-    // ignore
-  }
-}
-
-export function getSignedInEmail(): string | null {
-  try {
-    return localStorage.getItem(ACCOUNT_FLAG);
-  } catch {
-    return null;
-  }
+  return user;
 }

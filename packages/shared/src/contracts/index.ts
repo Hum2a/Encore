@@ -127,22 +127,14 @@ export const apiErrorSchema = z.object({
 });
 export type ApiError = z.infer<typeof apiErrorSchema>;
 
-export const signInEmailSchema = z.object({
+/** Better Auth session user (Encore `/v1/auth/me` and client). */
+export const authUserSchema = z.object({
+  id: z.string().uuid(),
   email: z.string().email(),
+  emailVerified: z.boolean(),
+  name: z.string(),
 });
-export type SignInEmail = z.infer<typeof signInEmailSchema>;
-
-export const verifyEmailSchema = z.object({
-  email: z.string().email(),
-  token: z.string().min(1),
-});
-export type VerifyEmail = z.infer<typeof verifyEmailSchema>;
-
-export const authSessionSchema = z.object({
-  userId: z.string().uuid(),
-  email: z.string().email(),
-});
-export type AuthSession = z.infer<typeof authSessionSchema>;
+export type AuthUser = z.infer<typeof authUserSchema>;
 
 export const claimResponseSchema = z.object({
   userId: z.string().uuid(),

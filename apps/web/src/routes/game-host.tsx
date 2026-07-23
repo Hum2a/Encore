@@ -41,7 +41,7 @@ import {
 } from '../lib/play-state-db.js';
 import { findNextCataloguePlay } from '../lib/catalogue.js';
 import { markCatalogueCompleted, ZIP_CATALOGUE_VERSION } from '../lib/catalogue-progress.js';
-import { signInWithEmail } from '../lib/auth.js';
+import { signInWithMagicLink } from '../lib/auth.js';
 import { completePlay, startPlay } from '../lib/plays.js';
 import { fetchStats } from '../lib/stats.js';
 import { ensureSession } from '../lib/session.js';
@@ -455,7 +455,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   }, [difficulty, game, goToPractice, mode, navigate, nextBusy]);
 
   const onSaveProgress = useCallback(async (email: string) => {
-    await signInWithEmail(email);
+    await signInWithMagicLink(email);
   }, []);
 
   const onHint = useCallback(() => {

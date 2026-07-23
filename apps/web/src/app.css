@@ -245,6 +245,44 @@ body {
   font-size: 0.875rem;
 }
 
+.auth-page__footer {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--encore-muted);
+}
+
+.auth-page__footer a {
+  color: var(--encore-accent);
+  font-weight: 600;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+  border: 1px solid var(--encore-border);
+}
+
+.auth-tabs__tab {
+  flex: 1;
+  min-height: 40px;
+  border: none;
+  border-radius: calc(var(--encore-radius) - 2px);
+  background: transparent;
+  color: var(--encore-muted);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.auth-tabs__tab--active {
+  background: var(--encore-surface-elevated);
+  color: var(--encore-ink);
+}
+
 .home {
   position: relative;
   min-height: 100%;

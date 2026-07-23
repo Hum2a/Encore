@@ -4,7 +4,7 @@ Drizzle schema v1, migrations, RLS SQL, and streak helpers.
 
 ## Tables
 
-`sessions`, `users`, `plays`, `streaks`, `puzzle_pool`, `daily_index`, `auth_tokens`
+`sessions` (play), `users`, `plays`, `streaks`, `puzzle_pool`, `daily_index`, Better Auth `auth_session` / `auth_account` / `auth_verification`
 
 ## Scripts (root)
 

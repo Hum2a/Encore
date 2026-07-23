@@ -1,5 +1,4 @@
 import {
-  boolean,
   date,
   index,
   integer,
@@ -10,19 +9,27 @@ import {
   timestamp,
   uuid,
 } from 'drizzle-orm/pg-core';
+import {
+  authAccount,
+  authSession,
+  authVerification,
+  betterAuthSchema,
+  users,
+} from './auth.js';
+
+export {
+  authAccount,
+  authSession,
+  authVerification,
+  betterAuthSchema,
+  users,
+} from './auth.js';
 
 export const difficultyEnum = pgEnum('difficulty', ['easy', 'medium', 'hard']);
 export const playModeEnum = pgEnum('play_mode', ['daily', 'practice', 'archive']);
 export const playStatusEnum = pgEnum('play_status', ['started', 'completed', 'failed']);
 
-export const users = pgTable('users', {
-  id: uuid('id').primaryKey().defaultRandom(),
-  email: text('email').unique(),
-  name: text('name'),
-  emailVerified: boolean('email_verified').notNull().default(false),
-  createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull().defaultNow(),
-});
-
+/** Encore anon / claimed play session (not Better Auth `auth_session`). */
 export const sessions = pgTable(
   'sessions',
   {
@@ -117,21 +124,6 @@ export const dailyIndex = pgTable(
   ],
 );
 
-/** Better Auth–compatible verification tokens (passwordless). */
-export const authTokens = pgTable(
-  'auth_tokens',
-  {
-    id: uuid('id').primaryKey().defaultRandom(),
-    email: text('email').notNull(),
-    tokenHash: text('token_hash').notNull(),
-    expiresAt: timestamp('expires_at', { withTimezone: true, mode: 'string' }).notNull(),
-    createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' })
-      .notNull()
-      .defaultNow(),
-  },
-  (t) => [index('auth_tokens_email_idx').on(t.email)],
-);
-
 export const schema = {
   users,
   sessions,
@@ -139,7 +131,10 @@ export const schema = {
   streaks,
   puzzlePool,
   dailyIndex,
-  authTokens,
+  authSession,
+  authAccount,
+  authVerification,
+  ...betterAuthSchema,
 };
 
 export type User = typeof users.$inferSelect;

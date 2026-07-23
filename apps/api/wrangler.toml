@@ -1,6 +1,7 @@
 name = "encore"
 main = "src/index.ts"
 compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
 account_id = "e6d408ebc85e159e6e22ee963641d342"
 
 [vars]
@@ -13,7 +14,7 @@ WEB_ORIGIN = "http://localhost:5173"
 directory = "../web/dist"
 binding = "ASSETS"
 not_found_handling = "single-page-application"
-run_worker_first = ["/v1/*"]
+run_worker_first = ["/v1/*", "/api/auth/*"]
 
 [env.preview]
 name = "encore-preview"

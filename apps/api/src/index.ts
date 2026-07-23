@@ -3,30 +3,27 @@ import { cors } from 'hono/cors';
 import { getCookie, setCookie, deleteCookie } from 'hono/cookie';
 import {
   archiveResponseSchema,
-  authSessionSchema,
   claimResponseSchema,
   healthResponseSchema,
   playRequestSchema,
   playResponseSchema,
   sessionResponseSchema,
   shareResponseSchema,
-  signInEmailSchema,
   statsResponseSchema,
-  verifyEmailSchema,
   type HealthResponse,
   type SessionResponse,
 } from '@encore/shared';
 import type { ApiEnv, SessionVariables } from './env.js';
 import { accountsEnabled, webOrigin } from './env.js';
 import { signValue, verifySignedValue } from './lib/crypto.js';
-import { insertSession } from './db/client.js';
+import { createDbPool, insertSession } from './db/client.js';
 import type { Pool } from '@neondatabase/serverless';
 import { requireDb, requireSession } from './middleware/session.js';
-import { rateLimitAuth, rateLimitPlays } from './middleware/rate-limit.js';
+import { rateLimitPlays } from './middleware/rate-limit.js';
 import { startPlay, completePlay, failPlay, getPlayById } from './services/plays.js';
 import { getStats, getArchive } from './services/stats.js';
-import { claimSession, requestMagicLink, verifyMagicLink } from './services/auth.js';
-import { sendMagicLinkEmail } from './services/email.js';
+import { claimSession } from './services/auth.js';
+import { createAuth } from './auth/auth.js';
 
 type AppEnv = {
   Bindings: ApiEnv;
@@ -40,6 +37,8 @@ app.use('*', async (c, next) => {
   return cors({
     origin: [origin, 'http://localhost:5173'],
     credentials: true,
+    allowHeaders: ['Content-Type', 'Authorization'],
+    allowMethods: ['GET', 'POST', 'OPTIONS'],
   })(c, next);
 });
 
@@ -47,13 +46,23 @@ function sessionSecret(env: ApiEnv): string {
   return env.SESSION_SECRET ?? 'dev-insecure-session-secret';
 }
 
-function authSecret(env: ApiEnv): string {
-  return env.BETTER_AUTH_SECRET ?? env.SESSION_SECRET ?? 'dev-insecure-auth-secret';
-}
-
 app.get('/v1/healthz', (c) => {
   const body: HealthResponse = healthResponseSchema.parse({ ok: true });
   return c.json(body);
+});
+
+/** Better Auth handler — password, magic link, verify, reset */
+app.on(['POST', 'GET'], '/api/auth/*', async (c) => {
+  if (!accountsEnabled(c.env)) {
+    return c.json({ error: 'Accounts disabled' }, 403);
+  }
+  const url = c.env.DATABASE_URL?.trim();
+  if (!url) {
+    return c.json({ error: 'Database not configured' }, 503);
+  }
+  const pool = createDbPool(url);
+  const auth = createAuth(c.env, pool);
+  return auth.handler(c.req.raw);
 });
 
 app.post('/v1/session', requireDb, async (c) => {
@@ -155,53 +164,16 @@ app.get('/v1/share/:playId', async (c) => {
   return c.json(body);
 });
 
-app.post('/v1/auth/sign-in/email', requireDb, rateLimitAuth, async (c) => {
-  if (!accountsEnabled(c.env)) return c.json({ error: 'Accounts disabled' }, 403);
-  const parsed = signInEmailSchema.safeParse(await c.req.json());
-  if (!parsed.success) return c.json({ error: 'Invalid email' }, 400);
-
-  const db = c.get('db');
-  const email = parsed.data.email;
-  const { token } = await requestMagicLink(db, email, authSecret(c.env));
-  const origin = webOrigin(c.env);
-  const magicLinkUrl = `${origin}/auth/verify?email=${encodeURIComponent(email)}&token=${encodeURIComponent(token)}`;
-  const result = await sendMagicLinkEmail(c.env, email, magicLinkUrl);
-  if (result === 'failed') {
-    return c.json({ error: 'Could not send email' }, 502);
-  }
-  return c.json({ ok: true });
-});
-
-app.post('/v1/auth/verify-email', requireDb, async (c) => {
-  if (!accountsEnabled(c.env)) return c.json({ error: 'Accounts disabled' }, 403);
-  const parsed = verifyEmailSchema.safeParse(await c.req.json());
-  if (!parsed.success) return c.json({ error: 'Invalid request' }, 400);
-
-  const db = c.get('db');
-  try {
-    const { userId } = await verifyMagicLink(
-      db,
-      parsed.data.email,
-      parsed.data.token,
-      authSecret(c.env),
-    );
-    const signature = await signValue(userId, sessionSecret(c.env));
-    setCookie(c, 'encore_user', `${userId}.${signature}`, {
-      httpOnly: true,
-      sameSite: 'Lax',
-      path: '/',
-      secure: c.req.url.startsWith('https'),
-      maxAge: 60 * 60 * 24 * 365,
-    });
-    const body = authSessionSchema.parse({ userId, email: parsed.data.email });
-    return c.json(body);
-  } catch {
-    return c.json({ error: 'Invalid or expired token' }, 401);
-  }
-});
-
-app.post('/v1/auth/sign-out', (c) => {
+app.post('/v1/auth/sign-out', async (c) => {
   deleteCookie(c, 'encore_user', { path: '/' });
+  if (accountsEnabled(c.env) && c.env.DATABASE_URL) {
+    try {
+      const auth = createAuth(c.env, createDbPool(c.env.DATABASE_URL));
+      await auth.api.signOut({ headers: c.req.raw.headers });
+    } catch {
+      // ignore — cookie clear is enough for client
+    }
+  }
   return c.json({ ok: true });
 });
 
@@ -214,6 +186,27 @@ app.post('/v1/auth/claim', requireDb, requireSession, async (c) => {
   const result = await claimSession(db, c.get('sessionId'), userId);
   const body = claimResponseSchema.parse({ userId, ...result });
   return c.json(body);
+});
+
+/** Current Better Auth session (for web shell). */
+app.get('/v1/auth/me', requireDb, async (c) => {
+  if (!accountsEnabled(c.env)) {
+    return c.json({ user: null, accountsEnabled: false });
+  }
+  const auth = createAuth(c.env, c.get('db'));
+  const session = await auth.api.getSession({ headers: c.req.raw.headers });
+  if (!session) {
+    return c.json({ user: null, accountsEnabled: true });
+  }
+  return c.json({
+    accountsEnabled: true,
+    user: {
+      id: session.user.id,
+      email: session.user.email,
+      emailVerified: session.user.emailVerified,
+      name: session.user.name,
+    },
+  });
 });
 
 export default app;
