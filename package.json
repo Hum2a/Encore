@@ -68,6 +68,7 @@
     "deploy:preview": "node scripts/deploy.mjs preview",
     "deploy:staging": "node scripts/deploy.mjs staging",
     "deploy:prod": "node scripts/deploy.mjs production",
+    "deploy:all": "npm run deploy:staging && npm run deploy:prod",
     "deploy:web:staging": "node scripts/deploy-web.mjs staging",
     "deploy:web:prod": "node scripts/deploy-web.mjs prod",
     "changeset": "changeset",
