@@ -93,6 +93,7 @@ async function sendResend(
       } catch {
         /* ignore */
       }
+      console.log(`[auth:${kind}] sent to=${to} from=${from} id=${providerId ?? '?'}`);
     }
   }
 

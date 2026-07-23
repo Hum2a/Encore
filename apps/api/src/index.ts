@@ -65,7 +65,7 @@ app.on(['POST', 'GET'], '/api/auth/*', async (c) => {
     return c.json({ error: 'Database not configured' }, 503);
   }
   const pool = createDbPool(url);
-  const auth = createAuth(c.env, pool);
+  const auth = createAuth(c.env, pool, (p) => c.executionCtx.waitUntil(p));
   return auth.handler(c.req.raw);
 });
 

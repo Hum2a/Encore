@@ -12,13 +12,30 @@ import {
   sendVerificationEmail,
 } from '../services/email.js';
 
-export function createAuth(env: ApiEnv, pool: Pool) {
+type WaitUntil = (promise: Promise<unknown>) => void;
+
+/**
+ * @param waitUntil — Cloudflare `ExecutionContext.waitUntil`. Required so Resend
+ *   fetches are not cancelled when the auth response returns (BA fires email with `void`).
+ */
+export function createAuth(env: ApiEnv, pool: Pool, waitUntil?: WaitUntil) {
   const origin = webOrigin(env);
   const isDev = (env.ENVIRONMENT ?? 'development') === 'development';
   // Auth handler lives on the API Worker; local Vite is a different origin.
   const baseURL = isDev ? 'http://localhost:8787' : origin;
   const secret = env.BETTER_AUTH_SECRET ?? env.SESSION_SECRET ?? 'dev-insecure-auth-secret';
   const db = drizzle(pool, { schema: betterAuthSchema });
+
+  /** Keep email work alive after the HTTP response (Workers + local wrangler). */
+  const scheduleEmail = (task: Promise<unknown>) => {
+    if (waitUntil) {
+      waitUntil(task);
+      return;
+    }
+    // Non-Worker callers (tests): still await via floating promise is unsafe —
+    // prefer waitUntil in production paths; tests don't send mail.
+    void task;
+  };
 
   return betterAuth({
     database: drizzleAdapter(db, {
@@ -68,7 +85,9 @@ export function createAuth(env: ApiEnv, pool: Pool) {
       revokeSessionsOnPasswordReset: true,
       sendResetPassword: async ({ user, url }) => {
         if (!accountsEnabled(env)) return;
-        void sendPasswordResetEmail(env, user.email, url);
+        const task = sendPasswordResetEmail(env, user.email, url);
+        scheduleEmail(task);
+        await task;
       },
     },
     emailVerification: {
@@ -76,7 +95,11 @@ export function createAuth(env: ApiEnv, pool: Pool) {
       autoSignInAfterVerification: true,
       sendVerificationEmail: async ({ user, url }) => {
         if (!accountsEnabled(env)) return;
-        void sendVerificationEmail(env, user.email, url);
+        // Await so sign-up/resend cannot return 200 before the send attempt finishes.
+        // Also register waitUntil so the isolate does not tear down mid-fetch.
+        const task = sendVerificationEmail(env, user.email, url);
+        scheduleEmail(task);
+        await task;
       },
     },
     plugins: [
@@ -84,7 +107,9 @@ export function createAuth(env: ApiEnv, pool: Pool) {
         expiresIn: 60 * 15,
         sendMagicLink: async ({ email, url }) => {
           if (!accountsEnabled(env)) return;
-          void sendMagicLinkEmail(env, email, url);
+          const task = sendMagicLinkEmail(env, email, url);
+          scheduleEmail(task);
+          await task;
         },
       }),
     ],

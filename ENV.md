@@ -113,7 +113,18 @@ Optional flags: `--easy=N --medium=N --hard=N --out=path --concurrency=N`.
 | `admin` | no | yes | Site ops |
 | `developer` | no | yes | Engineering + admin panel |
 
-Clients cannot set `role`. Elevate via allowlists above (upgrade-only on `/v1/auth/me` / session resolve) or:
+Clients cannot set `role`. Elevate via allowlists above (upgrade-only on `/v1/auth/me` / session resolve) or the promote scripts (uses `.env` / `.env.staging` / `.env.production` `DATABASE_URL`):
+
+```bash
+npm run auth:promote:admin -- you@example.com
+npm run auth:promote:admin:staging -- you@example.com
+npm run auth:promote:admin:prod -- you@example.com
+npm run auth:promote:developer -- you@example.com
+npm run auth:promote:developer:staging -- you@example.com
+npm run auth:promote:developer:prod -- you@example.com
+```
+
+Generic role set (including demote to `user`):
 
 ```bash
 ENCORE_ENV=staging npm run auth:grant-role -- you@example.com developer

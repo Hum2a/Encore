@@ -4,6 +4,10 @@
  *
  * Usage:
  *   ENCORE_ENV=staging npm run auth:grant-role -- you@example.com developer
+ *
+ * Prefer the promote shortcuts for elevation:
+ *   npm run auth:promote:admin:staging -- you@example.com
+ *   npm run auth:promote:developer:prod -- you@example.com
  */
 import { existsSync, readFileSync } from 'node:fs';
 import postgres from 'postgres';
@@ -19,6 +23,7 @@ if (!email || !role || !allowed.has(role)) {
 }
 
 const encoreEnv = normalizeEnvName(process.env.ENCORE_ENV ?? 'local');
+console.log(`[auth:grant-role] env=${encoreEnv} role=${role} email=${email}`);
 const envPath = resolveDotEnvPath(encoreEnv);
 if (envPath && existsSync(envPath)) {
   for (const line of readFileSync(envPath, 'utf8').split(/\r?\n/)) {

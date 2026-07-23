@@ -53,7 +53,7 @@
 - **Privilege order:** `user` < `admin` < `developer`. Bootstrap/env elevation never downgrades.
 - **Clients never set roles.** Better Auth `role` field is `input: false`; signup hooks force `user`.
 - **DB enforces role changes:** trigger `users_guard_role` requires `set_config('app.allow_role_change', 'on', true)` in-transaction. No public role-mutation API in this phase.
-- **Elevation paths only:** (1) `DEVELOPER_EMAILS` / `ADMIN_EMAILS` allowlists on session resolve; (2) ops `npm run auth:grant-role -- <email> <role>` with `ENCORE_ENV`.
+- **Elevation paths only:** (1) `DEVELOPER_EMAILS` / `ADMIN_EMAILS` allowlists on session resolve; (2) ops promote scripts `auth:promote:admin[:staging|:prod]` / `auth:promote:developer[:staging|:prod]` (or `auth:grant-role` with `ENCORE_ENV`).
 - Never put role allowlists in the client bundle. Treat role grants like secrets/ops.
 
 ### RLS (database)

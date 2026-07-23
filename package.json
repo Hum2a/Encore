@@ -82,6 +82,12 @@
     "test:scripts": "node scripts/env-merge.test.mjs",
     "smoke:auth:email": "node scripts/smoke-auth-email.mjs",
     "auth:grant-role": "node scripts/auth-grant-role.mjs",
+    "auth:promote:admin": "node scripts/auth-promote.mjs admin local",
+    "auth:promote:admin:staging": "node scripts/auth-promote.mjs admin staging",
+    "auth:promote:admin:prod": "node scripts/auth-promote.mjs admin production",
+    "auth:promote:developer": "node scripts/auth-promote.mjs developer local",
+    "auth:promote:developer:staging": "node scripts/auth-promote.mjs developer staging",
+    "auth:promote:developer:prod": "node scripts/auth-promote.mjs developer production",
     "zip:catalogue": "npm run build -w @encore/engine-core -w @encore/game-zip && node scripts/zip-catalogue.mjs",
     "pool:generate": "node scripts/stub.mjs \"pool:generate — implemented with Wend (P7)\"",
     "pool:validate": "node scripts/stub.mjs \"pool:validate — implemented with Wend (P7)\""
