@@ -3,8 +3,11 @@ import { cors } from 'hono/cors';
 import { getCookie, setCookie, deleteCookie } from 'hono/cookie';
 import {
   archiveResponseSchema,
+  authUserSchema,
+  canAccessAdminPanel,
   claimResponseSchema,
   healthResponseSchema,
+  parseRole,
   playRequestSchema,
   playResponseSchema,
   sessionResponseSchema,
@@ -19,11 +22,13 @@ import { signValue, verifySignedValue } from './lib/crypto.js';
 import { createDbPool, insertSession } from './db/client.js';
 import type { Pool } from '@neondatabase/serverless';
 import { requireDb, requireSession } from './middleware/session.js';
+import { requireStaff, resolveAuthRole } from './middleware/roles.js';
 import { rateLimitPlays } from './middleware/rate-limit.js';
 import { startPlay, completePlay, failPlay, getPlayById } from './services/plays.js';
 import { getStats, getArchive } from './services/stats.js';
 import { claimSession } from './services/auth.js';
 import { createAuth } from './auth/auth.js';
+import { syncBootstrapRole } from './services/roles.js';
 
 type AppEnv = {
   Bindings: ApiEnv;
@@ -193,19 +198,39 @@ app.get('/v1/auth/me', requireDb, async (c) => {
   if (!accountsEnabled(c.env)) {
     return c.json({ user: null, accountsEnabled: false });
   }
-  const auth = createAuth(c.env, c.get('db'));
+  const pool = c.get('db');
+  const auth = createAuth(c.env, pool);
   const session = await auth.api.getSession({ headers: c.req.raw.headers });
   if (!session) {
     return c.json({ user: null, accountsEnabled: true });
   }
+  const role = await syncBootstrapRole(pool, c.env, session.user.id, session.user.email);
+  const user = authUserSchema.parse({
+    id: session.user.id,
+    email: session.user.email,
+    emailVerified: Boolean(session.user.emailVerified),
+    name: session.user.name ?? '',
+    role,
+  });
   return c.json({
     accountsEnabled: true,
-    user: {
-      id: session.user.id,
-      email: session.user.email,
-      emailVerified: session.user.emailVerified,
-      name: session.user.name,
-    },
+    user,
+    canAccessAdminPanel: canAccessAdminPanel(role),
+  });
+});
+
+/**
+ * Staff gate smoke for the future admin panel (admin | developer).
+ * Full panel UI comes later — this proves authorization only.
+ */
+app.get('/v1/admin/me', requireDb, resolveAuthRole, requireStaff, async (c) => {
+  const role = c.get('role') ?? 'user';
+  const userId = c.get('userId');
+  return c.json({
+    ok: true as const,
+    userId,
+    role: parseRole(role),
+    canAccessAdminPanel: true,
   });
 });
 

@@ -28,6 +28,29 @@ export function createAuth(env: ApiEnv, pool: Pool) {
     secret,
     baseURL,
     trustedOrigins: [origin, baseURL, 'http://localhost:5173', 'http://localhost:8787'],
+    user: {
+      additionalFields: {
+        role: {
+          type: 'string',
+          required: false,
+          defaultValue: 'user',
+          input: false,
+        },
+      },
+    },
+    databaseHooks: {
+      user: {
+        create: {
+          before: async (user) => ({
+            data: {
+              ...user,
+              // Force default — clients cannot request elevated roles.
+              role: 'user',
+            },
+          }),
+        },
+      },
+    },
     advanced: {
       database: {
         generateId: 'uuid',

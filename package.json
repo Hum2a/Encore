@@ -80,6 +80,7 @@
     "docs:api": "typedoc",
     "test:scripts": "node scripts/env-merge.test.mjs",
     "smoke:auth:email": "node scripts/smoke-auth-email.mjs",
+    "auth:grant-role": "node scripts/auth-grant-role.mjs",
     "zip:catalogue": "npm run build -w @encore/engine-core -w @encore/game-zip && node scripts/zip-catalogue.mjs",
     "pool:generate": "node scripts/stub.mjs \"pool:generate — implemented with Wend (P7)\"",
     "pool:validate": "node scripts/stub.mjs \"pool:validate — implemented with Wend (P7)\""

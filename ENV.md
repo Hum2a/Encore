@@ -102,6 +102,22 @@ Optional flags: `--easy=N --medium=N --hard=N --out=path --concurrency=N`.
 | `EMAIL_FROM_MAGIC`   | No               | Override; default `Encore <magic@encore.casa>`          |
 | `EMAIL_FROM_VERIFY`  | No               | Override; default `Encore <verify@encore.casa>`         |
 | `EMAIL_FROM_RESET`   | No               | Override; default `Encore <reset@encore.casa>`          |
+| `ADMIN_EMAILS`       | No               | Comma-separated emails auto-elevated to `admin`         |
+| `DEVELOPER_EMAILS`   | No               | Comma-separated emails auto-elevated to `developer`     |
+
+### Roles
+
+| Role | Default | Admin panel (`/v1/admin/*`) | Notes |
+| ---- | ------- | --------------------------- | ----- |
+| `user` | yes | no | Every new account |
+| `admin` | no | yes | Site ops |
+| `developer` | no | yes | Engineering + admin panel |
+
+Clients cannot set `role`. Elevate via allowlists above (upgrade-only on `/v1/auth/me` / session resolve) or:
+
+```bash
+ENCORE_ENV=staging npm run auth:grant-role -- you@example.com developer
+```
 
 ### Auth flows (`ENABLE_ACCOUNTS=true`)
 

@@ -1,3 +1,5 @@
+import type { Role } from '@encore/shared';
+
 export type ApiEnv = {
   SESSION_SECRET?: string;
   BETTER_AUTH_SECRET?: string;
@@ -12,6 +14,13 @@ export type ApiEnv = {
   EMAIL_FROM_MAGIC?: string;
   EMAIL_FROM_VERIFY?: string;
   EMAIL_FROM_RESET?: string;
+  /**
+   * Comma-separated emails auto-elevated to `admin` on session resolve (never downgrades).
+   * Prefer DEVELOPER_EMAILS for engineering access.
+   */
+  ADMIN_EMAILS?: string;
+  /** Comma-separated emails auto-elevated to `developer` on session resolve. */
+  DEVELOPER_EMAILS?: string;
   /** Workers Static Assets binding (SPA). Present when deployed with [assets]. */
   ASSETS?: Fetcher;
 };
@@ -19,6 +28,7 @@ export type ApiEnv = {
 export type SessionVariables = {
   sessionId: string;
   userId: string | null;
+  role: Role | null;
 };
 
 export function accountsEnabled(env: ApiEnv): boolean {

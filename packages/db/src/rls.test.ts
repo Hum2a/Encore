@@ -29,6 +29,28 @@ describe('RLS policy catalog', () => {
     expect(names).toContain('sessions:sessions_select');
     expect(names).toContain('streaks:streaks_tenant');
     expect(names).toContain('puzzle_pool:puzzle_pool_read');
+
+    await client.exec(`
+      INSERT INTO users (id, email, name, role)
+      VALUES ('11111111-1111-4111-8111-111111111111', 'role-test@example.com', '', 'user')
+    `);
+    await expect(
+      client.exec(`
+        UPDATE users SET role = 'admin'
+        WHERE id = '11111111-1111-4111-8111-111111111111'
+      `),
+    ).rejects.toThrow(/allow_role_change/);
+
+    await client.exec(`SELECT set_config('app.allow_role_change', 'on', false)`);
+    await client.exec(`
+      UPDATE users SET role = 'admin'
+      WHERE id = '11111111-1111-4111-8111-111111111111'
+    `);
+    const elevated = await client.query<{ role: string }>(
+      `SELECT role FROM users WHERE id = '11111111-1111-4111-8111-111111111111'`,
+    );
+    expect(elevated.rows[0]?.role).toBe('admin');
+
     await client.close();
   });
 });

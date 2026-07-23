@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { roleSchema } from '../roles.js';
 
 export const difficultySchema = z.enum(['easy', 'medium', 'hard']);
 export type Difficulty = z.infer<typeof difficultySchema>;
@@ -133,6 +134,7 @@ export const authUserSchema = z.object({
   email: z.string().email(),
   emailVerified: z.boolean(),
   name: z.string(),
+  role: roleSchema,
 });
 export type AuthUser = z.infer<typeof authUserSchema>;
 

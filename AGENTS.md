@@ -44,6 +44,16 @@
 - No third-party OAuth in this phase.
 - Auth UI and transactional emails use Encore branding only (no third-party puzzle IP).
 
+### Roles (RBAC)
+
+- Exactly three application roles on `users.role`: **`user`** (default), **`admin`**, **`developer`**.
+- **Admin panel** (future UI + `/v1/admin/*`): `admin` and `developer` only — use `canAccessAdminPanel` / `requireStaff`. Ordinary `user` is always denied.
+- **Privilege order:** `user` < `admin` < `developer`. Bootstrap/env elevation never downgrades.
+- **Clients never set roles.** Better Auth `role` field is `input: false`; signup hooks force `user`.
+- **DB enforces role changes:** trigger `users_guard_role` requires `set_config('app.allow_role_change', 'on', true)` in-transaction. No public role-mutation API in this phase.
+- **Elevation paths only:** (1) `DEVELOPER_EMAILS` / `ADMIN_EMAILS` allowlists on session resolve; (2) ops `npm run auth:grant-role -- <email> <role>` with `ENCORE_ENV`.
+- Never put role allowlists in the client bundle. Treat role grants like secrets/ops.
+
 ## Conventions
 
 - **Package manager:** npm workspaces. Scripts: `<domain>:<action>` (bare only for aggregates: `dev`, `build`, `check`, `ship-it`, `doctor`, `setup`).
@@ -51,7 +61,7 @@
 - **Imports:** path aliases `@encore/...`; barrels via `index.ts`; no deep `../../..` imports.
 - **Naming:** kebab-case files, PascalCase components; tests co-located.
 - **DB:** Drizzle is source of truth; RLS forced on every table (Phase 4+).
-- **Auth:** Better Auth (password + magic link + verify + reset via Resend) + anon play sessions + claim; flagged `ENABLE_ACCOUNTS`.
+- **Auth:** Better Auth (password + magic link + verify + reset via Resend) + anon play sessions + claim; roles `user`/`admin`/`developer`; flagged `ENABLE_ACCOUNTS`.
 - **Secrets:** never committed, never in client bundle, never in Cursor context.
 - **Docs:** update README/ENV/ADR in the same change as meaningful decisions.
 - **Definition of done:** `npm run check && npm run test:ci && npm run build` green; drift checks (`rules:check`, `ignore:check`, `version:sync --check`) pass.

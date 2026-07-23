@@ -1,5 +1,6 @@
 import { createAuthClient } from 'better-auth/react';
 import { magicLinkClient } from 'better-auth/client/plugins';
+import type { Role } from '@encore/shared';
 import { apiUrl } from './session.js';
 
 /**
@@ -23,4 +24,5 @@ export type AuthUser = {
   email: string;
   emailVerified: boolean;
   name: string;
+  role: Role;
 };

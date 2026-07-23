@@ -109,5 +109,7 @@ DROP POLICY IF EXISTS auth_verification_all ON auth_verification;
 CREATE POLICY auth_verification_all ON auth_verification FOR ALL USING (true) WITH CHECK (true);
 
 -- Users: allow Better Auth upserts (insert) + self reads; updates for verify/profile.
+-- Role privilege changes are blocked by trigger `users_guard_role` unless
+-- `set_config('app.allow_role_change', 'on', true)` in the same transaction.
 DROP POLICY IF EXISTS users_update ON users;
 CREATE POLICY users_update ON users FOR UPDATE USING (true) WITH CHECK (true);

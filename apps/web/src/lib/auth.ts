@@ -9,6 +9,17 @@ function spaOrigin(): string {
 }
 
 export async function getAuthUser(): Promise<AuthUser | null> {
+  // Prefer Encore /me so role + bootstrap elevation are authoritative.
+  try {
+    const res = await fetch(`${apiUrl}/v1/auth/me`, { credentials: 'include' });
+    if (res.ok) {
+      const body = (await res.json()) as { user?: AuthUser | null };
+      if (body.user) return body.user;
+    }
+  } catch {
+    // fall through to BA session
+  }
+
   const { data, error } = await authClient.getSession();
   if (error || !data?.user) return null;
   const u = data.user;
@@ -17,6 +28,7 @@ export async function getAuthUser(): Promise<AuthUser | null> {
     email: u.email,
     emailVerified: Boolean(u.emailVerified),
     name: u.name ?? '',
+    role: (u as { role?: AuthUser['role'] }).role ?? 'user',
   };
 }
 
