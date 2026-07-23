@@ -1,6 +1,11 @@
 import { createMiddleware } from 'hono/factory';
 import type { SessionVariables } from '../env.js';
 
+/**
+ * In-memory counters — durable only within a single Worker isolate.
+ * Fine as a soft brake; for edge-wide auth limits prefer Cloudflare Rate Limiting
+ * (or WAF) in front of `/api/auth/*` and `/v1/auth/*` (see ENV.md).
+ */
 const buckets = new Map<string, { count: number; resetAt: number }>();
 const WINDOW_MS = 60_000;
 const MAX_PLAYS = 30;

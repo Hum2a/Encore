@@ -4,6 +4,7 @@ export default defineConfig({
   test: {
     projects: [
       'packages/shared',
+      'packages/analytics',
       'packages/db',
       'packages/engine-core',
       'packages/game-zip',

@@ -1,45 +1,157 @@
 import type { ApiEnv } from '../env.js';
+import { createDbPool } from '../db/client.js';
+import { recordEmailEvent } from './admin.js';
 
-export type SendMagicLinkResult = 'sent' | 'logged' | 'failed';
+export type SendEmailResult = 'sent' | 'logged' | 'failed';
+
+export type EmailKind = 'magic' | 'verify' | 'reset';
+
+const DEFAULT_FROM: Record<EmailKind, string> = {
+  magic: 'Encore <magic@encore.casa>',
+  verify: 'Encore <verify@encore.casa>',
+  reset: 'Encore <reset@encore.casa>',
+};
+
+/** Resolve Resend `from` for an auth email kind (exported for tests). */
+export function resolveEmailFrom(env: ApiEnv, kind: EmailKind): string {
+  if (kind === 'magic' && env.EMAIL_FROM_MAGIC) return env.EMAIL_FROM_MAGIC;
+  if (kind === 'verify' && env.EMAIL_FROM_VERIFY) return env.EMAIL_FROM_VERIFY;
+  if (kind === 'reset' && env.EMAIL_FROM_RESET) return env.EMAIL_FROM_RESET;
+  const isDev = (env.ENVIRONMENT ?? 'development') === 'development';
+  // Staging/prod always use dedicated @encore.casa kind addresses.
+  // Dev may use EMAIL_FROM or Resend onboarding sandbox.
+  if (isDev) {
+    return env.EMAIL_FROM ?? 'Encore <onboarding@resend.dev>';
+  }
+  return DEFAULT_FROM[kind];
+}
+
+function brandHtml(title: string, bodyHtml: string, ctaUrl: string, ctaLabel: string): string {
+  return `<!doctype html>
+<html lang="en">
+<body style="margin:0;padding:0;background:#f6f1e8;font-family:Georgia,'Times New Roman',serif;color:#1c1917;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f1e8;padding:32px 16px;">
+    <tr><td align="center">
+      <table role="presentation" width="100%" style="max-width:480px;background:#fffdf8;border:1px solid #e7e0d4;border-radius:12px;padding:28px 24px;">
+        <tr><td>
+          <p style="margin:0 0 8px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#78716c;">Encore</p>
+          <h1 style="margin:0 0 16px;font-size:28px;line-height:1.15;font-weight:700;">${title}</h1>
+          ${bodyHtml}
+          <p style="margin:24px 0;">
+            <a href="${ctaUrl}" style="display:inline-block;background:#c45c26;color:#fff;text-decoration:none;font-family:system-ui,sans-serif;font-weight:600;font-size:15px;padding:12px 18px;border-radius:8px;">${ctaLabel}</a>
+          </p>
+          <p style="margin:0;font-size:13px;line-height:1.5;color:#78716c;font-family:system-ui,sans-serif;">If the button does not work, paste this link into your browser:<br/><a href="${ctaUrl}" style="color:#c45c26;word-break:break-all;">${ctaUrl}</a></p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+}
+
+async function sendResend(
+  env: ApiEnv,
+  kind: EmailKind,
+  to: string,
+  subject: string,
+  html: string,
+  text: string,
+): Promise<SendEmailResult> {
+  const apiKey = env.RESEND_API_KEY;
+  const from = resolveEmailFrom(env, kind);
+  const isDev = (env.ENVIRONMENT ?? 'development') === 'development';
+  let status: SendEmailResult = 'failed';
+  let providerId: string | undefined;
+
+  if (!apiKey) {
+    if (isDev) {
+      console.log(`[auth:${kind}] to=${to} from=${from}\n${text}`);
+      status = 'logged';
+    } else {
+      console.error(`[auth:${kind}] RESEND_API_KEY missing; cannot send`);
+      status = 'failed';
+    }
+  } else {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ from, to: [to], subject, html, text }),
+    });
+
+    if (!res.ok) {
+      const body = await res.text().catch(() => '');
+      console.error(`[auth:${kind}] Resend failed: ${res.status} ${body}`);
+      status = 'failed';
+    } else {
+      status = 'sent';
+      try {
+        const json = (await res.json()) as { id?: string };
+        providerId = json.id;
+      } catch {
+        /* ignore */
+      }
+      console.log(`[auth:${kind}] sent to=${to} from=${from} id=${providerId ?? '?'}`);
+    }
+  }
+
+  const url = env.DATABASE_URL?.trim();
+  if (url) {
+    // Await so Workers do not drop the audit write when the email task finishes.
+    await recordEmailEvent(createDbPool(url), kind, to, status, providerId);
+  }
+  return status;
+}
 
 export async function sendMagicLinkEmail(
   env: ApiEnv,
   email: string,
-  magicLinkUrl: string,
-): Promise<SendMagicLinkResult> {
-  const apiKey = env.RESEND_API_KEY;
-  const from = env.EMAIL_FROM ?? 'Encore <onboarding@resend.dev>';
-  const isDev = (env.ENVIRONMENT ?? 'development') === 'development';
-
-  if (!apiKey) {
-    if (isDev) {
-      console.log(`[auth] magic link for ${email}: ${magicLinkUrl}`);
-      return 'logged';
-    }
-    console.error('[auth] RESEND_API_KEY missing; cannot send magic link');
-    return 'failed';
-  }
-
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      from,
-      to: [email],
-      subject: 'Sign in to Encore',
-      html: `<p>Sign in to Encore with this link (expires in 15 minutes):</p><p><a href="${magicLinkUrl}">${magicLinkUrl}</a></p><p>If you did not request this, you can ignore this email.</p>`,
-      text: `Sign in to Encore: ${magicLinkUrl}\n\nThis link expires in 15 minutes.`,
-    }),
-  });
-
-  if (!res.ok) {
-    const body = await res.text().catch(() => '');
-    console.error(`[auth] Resend failed: ${res.status} ${body}`);
-    return 'failed';
-  }
-
-  return 'sent';
+  url: string,
+): Promise<SendEmailResult> {
+  const subject = 'Your Encore sign-in link';
+  const text = `Sign in to Encore with this link (expires soon):\n\n${url}\n\nIf you did not request this, you can ignore this email.`;
+  const html = brandHtml(
+    'Sign in to Encore',
+    `<p style="margin:0 0 12px;font-size:16px;line-height:1.5;font-family:system-ui,sans-serif;">Use this one-time link to continue. It expires shortly.</p>`,
+    url,
+    'Sign in',
+  );
+  return sendResend(env, 'magic', email, subject, html, text);
 }
+
+export async function sendVerificationEmail(
+  env: ApiEnv,
+  email: string,
+  url: string,
+): Promise<SendEmailResult> {
+  const subject = 'Confirm your Encore account';
+  const text = `Confirm your Encore account:\n\n${url}\n\nYou must verify before signing in with a password.`;
+  const html = brandHtml(
+    'Confirm your account',
+    `<p style="margin:0 0 12px;font-size:16px;line-height:1.5;font-family:system-ui,sans-serif;">Thanks for joining Encore. Confirm your email to finish setting up your account — required before password sign-in.</p>`,
+    url,
+    'Confirm email',
+  );
+  return sendResend(env, 'verify', email, subject, html, text);
+}
+
+export async function sendPasswordResetEmail(
+  env: ApiEnv,
+  email: string,
+  url: string,
+): Promise<SendEmailResult> {
+  const subject = 'Reset your Encore password';
+  const text = `Reset your Encore password:\n\n${url}\n\nIf you did not request a reset, you can ignore this email.`;
+  const html = brandHtml(
+    'Reset your password',
+    `<p style="margin:0 0 12px;font-size:16px;line-height:1.5;font-family:system-ui,sans-serif;">We received a request to reset your password. This link expires shortly.</p>`,
+    url,
+    'Choose new password',
+  );
+  return sendResend(env, 'reset', email, subject, html, text);
+}
+
+/** @deprecated use sendMagicLinkEmail */
+export type SendMagicLinkResult = SendEmailResult;

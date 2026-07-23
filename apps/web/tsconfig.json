@@ -12,6 +12,7 @@
   "include": ["src"],
   "references": [
     { "path": "../../packages/shared" },
+    { "path": "../../packages/analytics" },
     { "path": "../../packages/engine-core" },
     { "path": "../../packages/game-zip" },
     { "path": "../../packages/ui-kit" }

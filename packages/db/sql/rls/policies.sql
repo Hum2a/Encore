@@ -1,5 +1,9 @@
--- Row Level Security policies for Encore (Phase 4).
--- Applied by `npm run db:force-rls` after migrations.
+-- Row Level Security policies for Encore.
+-- Applied by `npm run db:migrate` / `db:force-rls` after migrations.
+--
+-- Dual path:
+--   Play APIs  → SET LOCAL ROLE encore_app + app.current_session / app.current_user
+--   Identity   → table owner pool (Better Auth / role ops); never encore_app on auth_*
 
 -- Application role (non-superuser) — RLS applies when API uses SET LOCAL ROLE encore_app.
 DO $$ BEGIN
@@ -8,11 +12,30 @@ EXCEPTION WHEN duplicate_object THEN NULL;
 END $$;
 
 GRANT USAGE ON SCHEMA public TO encore_app;
-GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO encore_app;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO encore_app;
 GRANT encore_app TO CURRENT_USER;
 
--- Sessions: anyone can insert (bootstrap); reads/updates scoped to caller.
+-- Narrow grants: play + identity user row only. Auth secrets are never granted to encore_app.
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
+  sessions, users, plays, streaks, puzzle_pool, daily_index
+TO encore_app;
+
+REVOKE ALL PRIVILEGES ON TABLE auth_session, auth_account, auth_verification FROM encore_app;
+REVOKE ALL PRIVILEGES ON TABLE admin_audit, email_events, auth_login_attempts, two_factor, passkey FROM encore_app;
+REVOKE ALL PRIVILEGES ON TABLE
+  analytics_visitors, analytics_devices, analytics_events, analytics_play_paths,
+  analytics_daily_rollups, analytics_bot_rejects, analytics_alert_state
+FROM encore_app;
+
+-- Analytics ingest uses verified session + owner/service pool (withAdminDb).
+-- encore_app must not read raw IPs or mutate analytics tables directly.
+GRANT INSERT, SELECT, UPDATE ON TABLE analytics_visitors, analytics_devices TO encore_app;
+GRANT INSERT ON TABLE analytics_events, analytics_play_paths TO encore_app;
+-- Column lock: raw IP never readable by encore_app.
+REVOKE SELECT (ip_raw) ON TABLE analytics_events FROM encore_app;
+REVOKE UPDATE (ip_raw) ON TABLE analytics_events FROM encore_app;
+
+-- ── sessions (play identity) ───────────────────────────────────────────────
 ALTER TABLE sessions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE sessions FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS sessions_insert ON sessions;
@@ -30,17 +53,26 @@ CREATE POLICY sessions_update ON sessions FOR UPDATE USING (
   id = NULLIF(current_setting('app.current_session', true), '')::uuid
 );
 
--- Users: insert on sign-up; reads/updates scoped to caller.
+-- ── users (identity; role changes also gated by users_guard_role trigger) ─
+-- encore_app: self-scoped. Owner/service (Better Auth): full row access via users_service.
 ALTER TABLE users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE users FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS users_insert ON users;
 DROP POLICY IF EXISTS users_self ON users;
+DROP POLICY IF EXISTS users_update ON users;
+DROP POLICY IF EXISTS users_service ON users;
 CREATE POLICY users_insert ON users FOR INSERT WITH CHECK (true);
-CREATE POLICY users_self ON users FOR SELECT USING (
+CREATE POLICY users_self ON users FOR SELECT TO encore_app USING (
   id = NULLIF(current_setting('app.current_user', true), '')::uuid
 );
+CREATE POLICY users_update ON users FOR UPDATE TO encore_app
+  USING (id = NULLIF(current_setting('app.current_user', true), '')::uuid)
+  WITH CHECK (id = NULLIF(current_setting('app.current_user', true), '')::uuid);
+CREATE POLICY users_service ON users FOR ALL
+  USING (current_user IS DISTINCT FROM 'encore_app')
+  WITH CHECK (current_user IS DISTINCT FROM 'encore_app');
 
--- Plays: session or linked user.
+-- ── plays ────────────────────────────────────────────────────────────────
 ALTER TABLE plays ENABLE ROW LEVEL SECURITY;
 ALTER TABLE plays FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS plays_tenant ON plays;
@@ -52,13 +84,9 @@ CREATE POLICY plays_tenant ON plays FOR ALL USING (
   )
 ) WITH CHECK (
   session_id = NULLIF(current_setting('app.current_session', true), '')::uuid
-  OR (
-    user_id IS NOT NULL
-    AND user_id = NULLIF(current_setting('app.current_user', true), '')::uuid
-  )
 );
 
--- Streaks: session or linked user.
+-- ── streaks ──────────────────────────────────────────────────────────────
 ALTER TABLE streaks ENABLE ROW LEVEL SECURITY;
 ALTER TABLE streaks FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS streaks_tenant ON streaks;
@@ -70,13 +98,9 @@ CREATE POLICY streaks_tenant ON streaks FOR ALL USING (
   )
 ) WITH CHECK (
   session_id = NULLIF(current_setting('app.current_session', true), '')::uuid
-  OR (
-    user_id IS NOT NULL
-    AND user_id = NULLIF(current_setting('app.current_user', true), '')::uuid
-  )
 );
 
--- Reference data: read-only when a session identity is set.
+-- ── reference (read-only for encore_app) ─────────────────────────────────
 ALTER TABLE puzzle_pool ENABLE ROW LEVEL SECURITY;
 ALTER TABLE puzzle_pool FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS puzzle_pool_read ON puzzle_pool;
@@ -91,13 +115,158 @@ CREATE POLICY daily_index_read ON daily_index FOR SELECT USING (
   NULLIF(current_setting('app.current_session', true), '') IS NOT NULL
 );
 
--- Auth tokens: bootstrap insert + service bypass for verify/delete.
-ALTER TABLE auth_tokens ENABLE ROW LEVEL SECURITY;
-ALTER TABLE auth_tokens FORCE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS auth_tokens_insert ON auth_tokens;
-DROP POLICY IF EXISTS auth_tokens_deny ON auth_tokens;
-DROP POLICY IF EXISTS auth_tokens_service ON auth_tokens;
-CREATE POLICY auth_tokens_insert ON auth_tokens FOR INSERT WITH CHECK (true);
-CREATE POLICY auth_tokens_service ON auth_tokens FOR ALL USING (
-  current_setting('app.bypass_rls', true) = 'on'
-) WITH CHECK (current_setting('app.bypass_rls', true) = 'on');
+-- ── Better Auth secrets: FORCE RLS + service allow; encore_app has NO GRANT ─
+-- Owner/service pool uses these policies under FORCE RLS. encore_app is blocked
+-- by REVOKE (permission denied) before RLS — allow policies do not help it.
+ALTER TABLE auth_session ENABLE ROW LEVEL SECURITY;
+ALTER TABLE auth_session FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS auth_session_all ON auth_session;
+DROP POLICY IF EXISTS auth_session_service ON auth_session;
+DROP POLICY IF EXISTS auth_session_deny_app ON auth_session;
+CREATE POLICY auth_session_service ON auth_session FOR ALL USING (true) WITH CHECK (true);
+-- RESTRICTIVE policies AND with permissive ones — blocks encore_app even if service allows.
+CREATE POLICY auth_session_deny_app ON auth_session AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+ALTER TABLE auth_account ENABLE ROW LEVEL SECURITY;
+ALTER TABLE auth_account FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS auth_account_all ON auth_account;
+DROP POLICY IF EXISTS auth_account_service ON auth_account;
+DROP POLICY IF EXISTS auth_account_deny_app ON auth_account;
+CREATE POLICY auth_account_service ON auth_account FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY auth_account_deny_app ON auth_account AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+ALTER TABLE auth_verification ENABLE ROW LEVEL SECURITY;
+ALTER TABLE auth_verification FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS auth_verification_all ON auth_verification;
+DROP POLICY IF EXISTS auth_verification_service ON auth_verification;
+DROP POLICY IF EXISTS auth_verification_deny_app ON auth_verification;
+CREATE POLICY auth_verification_service ON auth_verification FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY auth_verification_deny_app ON auth_verification AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+-- ── Admin panel tables: owner/service only (encore_app has NO GRANT) ────────
+ALTER TABLE admin_audit ENABLE ROW LEVEL SECURITY;
+ALTER TABLE admin_audit FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS admin_audit_service ON admin_audit;
+DROP POLICY IF EXISTS admin_audit_deny_app ON admin_audit;
+CREATE POLICY admin_audit_service ON admin_audit FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY admin_audit_deny_app ON admin_audit AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+ALTER TABLE email_events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE email_events FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS email_events_service ON email_events;
+DROP POLICY IF EXISTS email_events_deny_app ON email_events;
+CREATE POLICY email_events_service ON email_events FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY email_events_deny_app ON email_events AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+ALTER TABLE auth_login_attempts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE auth_login_attempts FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS auth_login_attempts_service ON auth_login_attempts;
+DROP POLICY IF EXISTS auth_login_attempts_deny_app ON auth_login_attempts;
+CREATE POLICY auth_login_attempts_service ON auth_login_attempts FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY auth_login_attempts_deny_app ON auth_login_attempts AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+ALTER TABLE two_factor ENABLE ROW LEVEL SECURITY;
+ALTER TABLE two_factor FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS two_factor_service ON two_factor;
+DROP POLICY IF EXISTS two_factor_deny_app ON two_factor;
+CREATE POLICY two_factor_service ON two_factor FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY two_factor_deny_app ON two_factor AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+ALTER TABLE passkey ENABLE ROW LEVEL SECURITY;
+ALTER TABLE passkey FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS passkey_service ON passkey;
+DROP POLICY IF EXISTS passkey_deny_app ON passkey;
+CREATE POLICY passkey_service ON passkey FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY passkey_deny_app ON passkey AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+-- ── Analytics (visitor-scoped writes for encore_app; service reads for admin) ─
+ALTER TABLE analytics_visitors ENABLE ROW LEVEL SECURITY;
+ALTER TABLE analytics_visitors FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS analytics_visitors_tenant ON analytics_visitors;
+DROP POLICY IF EXISTS analytics_visitors_insert ON analytics_visitors;
+DROP POLICY IF EXISTS analytics_visitors_service ON analytics_visitors;
+CREATE POLICY analytics_visitors_insert ON analytics_visitors FOR INSERT TO encore_app
+  WITH CHECK (true);
+CREATE POLICY analytics_visitors_tenant ON analytics_visitors FOR ALL TO encore_app
+  USING (
+    id = NULLIF(current_setting('app.current_visitor', true), '')::uuid
+    OR (
+      user_id IS NOT NULL
+      AND user_id = NULLIF(current_setting('app.current_user', true), '')::uuid
+    )
+  )
+  WITH CHECK (
+    id = NULLIF(current_setting('app.current_visitor', true), '')::uuid
+  );
+CREATE POLICY analytics_visitors_service ON analytics_visitors FOR ALL
+  USING (current_user IS DISTINCT FROM 'encore_app')
+  WITH CHECK (current_user IS DISTINCT FROM 'encore_app');
+
+ALTER TABLE analytics_devices ENABLE ROW LEVEL SECURITY;
+ALTER TABLE analytics_devices FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS analytics_devices_tenant ON analytics_devices;
+DROP POLICY IF EXISTS analytics_devices_service ON analytics_devices;
+CREATE POLICY analytics_devices_tenant ON analytics_devices FOR ALL TO encore_app
+  USING (visitor_id = NULLIF(current_setting('app.current_visitor', true), '')::uuid)
+  WITH CHECK (visitor_id = NULLIF(current_setting('app.current_visitor', true), '')::uuid);
+CREATE POLICY analytics_devices_service ON analytics_devices FOR ALL
+  USING (current_user IS DISTINCT FROM 'encore_app')
+  WITH CHECK (current_user IS DISTINCT FROM 'encore_app');
+
+ALTER TABLE analytics_events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE analytics_events FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS analytics_events_insert ON analytics_events;
+DROP POLICY IF EXISTS analytics_events_service ON analytics_events;
+CREATE POLICY analytics_events_insert ON analytics_events FOR INSERT TO encore_app
+  WITH CHECK (
+    visitor_id = NULLIF(current_setting('app.current_visitor', true), '')::uuid
+    AND (
+      session_id IS NULL
+      OR session_id = NULLIF(current_setting('app.current_session', true), '')::uuid
+    )
+  );
+CREATE POLICY analytics_events_service ON analytics_events FOR ALL
+  USING (current_user IS DISTINCT FROM 'encore_app')
+  WITH CHECK (current_user IS DISTINCT FROM 'encore_app');
+
+ALTER TABLE analytics_play_paths ENABLE ROW LEVEL SECURITY;
+ALTER TABLE analytics_play_paths FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS analytics_play_paths_insert ON analytics_play_paths;
+DROP POLICY IF EXISTS analytics_play_paths_service ON analytics_play_paths;
+CREATE POLICY analytics_play_paths_insert ON analytics_play_paths FOR INSERT TO encore_app
+  WITH CHECK (visitor_id = NULLIF(current_setting('app.current_visitor', true), '')::uuid);
+CREATE POLICY analytics_play_paths_service ON analytics_play_paths FOR ALL
+  USING (current_user IS DISTINCT FROM 'encore_app')
+  WITH CHECK (current_user IS DISTINCT FROM 'encore_app');
+
+ALTER TABLE analytics_daily_rollups ENABLE ROW LEVEL SECURITY;
+ALTER TABLE analytics_daily_rollups FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS analytics_daily_rollups_service ON analytics_daily_rollups;
+DROP POLICY IF EXISTS analytics_daily_rollups_deny_app ON analytics_daily_rollups;
+CREATE POLICY analytics_daily_rollups_service ON analytics_daily_rollups FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY analytics_daily_rollups_deny_app ON analytics_daily_rollups AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+ALTER TABLE analytics_bot_rejects ENABLE ROW LEVEL SECURITY;
+ALTER TABLE analytics_bot_rejects FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS analytics_bot_rejects_service ON analytics_bot_rejects;
+DROP POLICY IF EXISTS analytics_bot_rejects_deny_app ON analytics_bot_rejects;
+CREATE POLICY analytics_bot_rejects_service ON analytics_bot_rejects FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY analytics_bot_rejects_deny_app ON analytics_bot_rejects AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+ALTER TABLE analytics_alert_state ENABLE ROW LEVEL SECURITY;
+ALTER TABLE analytics_alert_state FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS analytics_alert_state_service ON analytics_alert_state;
+DROP POLICY IF EXISTS analytics_alert_state_deny_app ON analytics_alert_state;
+CREATE POLICY analytics_alert_state_service ON analytics_alert_state FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY analytics_alert_state_deny_app ON analytics_alert_state AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);

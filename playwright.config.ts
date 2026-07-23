@@ -21,7 +21,7 @@ function loadDotEnv(filePath: string): Record<string, string> {
 const root = resolve(import.meta.dirname);
 const envFromFile = {
   ...loadDotEnv(resolve(root, '.env')),
-  ...loadDotEnv(resolve(root, 'apps/api/.dev.vars')),
+  ...loadDotEnv(resolve(root, '.dev.vars')),
 };
 
 const apiEnv = {
@@ -77,7 +77,7 @@ export default defineConfig({
       timeout: 120_000,
       env: {
         ...process.env,
-        VITE_API_URL: `http://localhost:${API_PORT}`,
+        VITE_API_URL: `http://127.0.0.1:${API_PORT}`,
       },
     },
   ],

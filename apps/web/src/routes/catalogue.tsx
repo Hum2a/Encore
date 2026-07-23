@@ -15,6 +15,7 @@ import {
   type CatalogueBonusEntry,
   type CatalogueProgress,
 } from '../lib/catalogue-progress.js';
+import { track } from '../lib/analytics.js';
 import { enterDelay } from '../lib/enter-delay.js';
 import { hasPlayState, playStateKey } from '../lib/play-state-db.js';
 
@@ -72,6 +73,7 @@ export function CataloguePage() {
         const data = await fetchZipCatalogue();
         if (cancelled) return;
         setCatalog(data);
+        track('catalogue.open', { gameId: game, puzzleCount: data.puzzles.length });
         await reloadProgress(data.puzzles, []);
       } catch (err) {
         if (!cancelled) setError(err instanceof Error ? err.message : 'Failed to load catalogue');

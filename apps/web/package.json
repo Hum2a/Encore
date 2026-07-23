@@ -11,10 +11,13 @@
     "typecheck": "tsc -b --pretty"
   },
   "dependencies": {
+    "@better-auth/passkey": "^1.6.25",
+    "@encore/analytics": "*",
     "@encore/engine-core": "*",
     "@encore/game-zip": "*",
     "@encore/shared": "*",
     "@encore/ui-kit": "*",
+    "better-auth": "^1.6.25",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-router-dom": "^7.6.2"

@@ -35,14 +35,56 @@
 - Games never touch raw DOM events.
 - Board overlay renders via `requestAnimationFrame` — not React re-render per move.
 
+### Auth (accounts)
+
+- Accounts only when `ENABLE_ACCOUNTS=true`. Identity is **Better Auth** (`/api/auth/*`); play identity remains the anon `encore_session` cookie + `sessions` table.
+- Password sign-in requires a **verified** email (`requireEmailVerification`).
+- Magic link, verification, and password-reset tokens are single-use and short-lived (BA defaults / plugin TTL).
+- Never log secrets or full magic/reset/verify URLs outside `ENVIRONMENT=development`.
+- Resend from-addresses in staging/prod must be `@encore.casa` (`magic@` / `verify@` / `reset@`; fallback `hello@`). No `onboarding@resend.dev` outside local development.
+- Guest progress is claimable **once** per anon session after auth (`POST /v1/auth/claim`); already-claimed sessions → **409**.
+- Google OAuth is optional when `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` are set. Optional MFA: TOTP + passkeys (Better Auth plugins).
+- Abuse controls: Turnstile on auth forms, login lockout (10/10m), HIBP password checks, generic public errors.
+- Account settings at `/account` (`/v1/account/*`): profile, password, email change, sessions/revoke-all, export, soft-delete.
+- Soft-delete + grace (`ACCOUNT_DELETE_GRACE_DAYS`); hard purge unlinks plays/streaks (`user_id = null`) and wipes identity/BA/email_events/analytics. Staff DSAR: `/v1/admin/users/:id/gdpr`.
+- BA sessions ~5m with rotation + web keepalive; sign-out rotates `encore_session`. Canonical host apex `encore.casa` (www → apex); staging crons off.
+- Auth UI and transactional emails use Encore branding only (no third-party puzzle IP).
+
+### Roles (RBAC)
+
+- Exactly three application roles on `users.role`: **`user`** (default), **`admin`**, **`developer`**.
+- **Admin panel** (`/v1/admin/*`, `/admin` UI): `admin` and `developer` only — use `canAccessAdminPanel` / `requireStaff`. Ordinary `user` is always denied.
+- **Privilege order:** `user` < `admin` < `developer`. Bootstrap/env elevation never downgrades.
+- **Clients never set roles.** Better Auth `role` field is `input: false`; signup hooks force `user`.
+- **DB enforces role changes:** trigger `users_guard_role` requires `set_config('app.allow_role_change', 'on', true)` in-transaction. Staff role APIs exist under `/v1/admin/*` (audit-logged); no public self-serve role API.
+- **Elevation paths:** (1) `DEVELOPER_EMAILS` / `ADMIN_EMAILS` allowlists on session resolve; (2) ops promote scripts `auth:promote:admin[:staging|:prod]` / `auth:promote:developer[:staging|:prod]` (or `auth:grant-role` with `ENCORE_ENV`); (3) staff admin role mutations.
+- Never put role allowlists in the client bundle. Treat role grants like secrets/ops.
+
+### RLS (database)
+
+- **Every** public table must have `ENABLE` + **`FORCE` ROW LEVEL SECURITY** and policies in [`packages/db/sql/rls/policies.sql`](packages/db/sql/rls/policies.sql) in the **same change** as the migration. Schema PRs without RLS are incomplete.
+- Dual path: play APIs use `withRls` → `SET LOCAL ROLE encore_app` + `app.current_session` / `app.current_user`. Identity (Better Auth / role ops) uses the **owner pool** — never `encore_app` for `auth_*`.
+- **Admin panel** (`/v1/admin/*`, `/admin` UI): staff-only; cross-tenant reads via `withAdminDb` (owner pool). Never return password hashes or raw auth tokens. Mutations must write `admin_audit`.
+- Auth secrets (`auth_session`, `auth_account`, `auth_verification`, passwords, tokens): **no GRANT to `encore_app`** + restrictive deny policies. Never query them from the play path.
+- Play/tenant writes (`plays` / `streaks`): `WITH CHECK` requires `session_id = app.current_session`.
+- `npm run test:rls` must stay green (PGlite proves FORCE catalog, cross-tenant deny, auth deny).
+- Schema map (do not re-index blindly): [`.cursor/rules/encore-db.mdc`](.cursor/rules/encore-db.mdc) and [`packages/db/README.md`](packages/db/README.md).
+
+### Analytics (first-party)
+
+- Product analytics is **first-party only** (`@encore/analytics` + `POST /v1/analytics/ingest` + Neon). No third-party trackers.
+- Every visit creates/touches a visitor (`encore_vid`); events micro-batch from the web shell. Puzzle path capture is observe-only — do not add a second input codepath.
+- Never return `ip_raw` from admin APIs (hash only). Never log passwords. Staff events are tagged `is_staff`.
+- Admin UI: `/admin/product`. Alerts/digests via `ANALYTICS_ALERT_EMAIL` + Resend. See ADR `0010-first-party-analytics`.
+
 ## Conventions
 
 - **Package manager:** npm workspaces. Scripts: `<domain>:<action>` (bare only for aggregates: `dev`, `build`, `check`, `ship-it`, `doctor`, `setup`).
 - **Structure:** feature/domain folders; shared types only in `packages/shared`; framework-agnostic cores separate from adapters.
 - **Imports:** path aliases `@encore/...`; barrels via `index.ts`; no deep `../../..` imports.
 - **Naming:** kebab-case files, PascalCase components; tests co-located.
-- **DB:** Drizzle is source of truth; RLS forced on every table (Phase 4+).
-- **Auth:** anon signed-cookie sessions; passwordless magic link (Resend) + guest claim, flagged `ENABLE_ACCOUNTS`.
+- **DB:** Drizzle is source of truth; RLS forced on every table — see **RLS (database)** invariants + schema map.
+- **Auth:** Better Auth (password + magic + verify + reset + optional Google/TOTP/passkeys via Resend) + anon play sessions + claim-once; roles `user`/`admin`/`developer`; flagged `ENABLE_ACCOUNTS`.
 - **Secrets:** never committed, never in client bundle, never in Cursor context.
 - **Docs:** update README/ENV/ADR in the same change as meaningful decisions.
 - **Definition of done:** `npm run check && npm run test:ci && npm run build` green; drift checks (`rules:check`, `ignore:check`, `version:sync --check`) pass.
@@ -72,6 +114,6 @@ Own genres, own names, own puzzles. No third-party puzzle names, logos, colours,
 
 1. Match surrounding code style and abstractions.
 2. Minimize scope — focused diffs only.
-3. New logic needs Vitest tests; schema changes need migrations + `test:rls` (when DB exists).
+3. New logic needs Vitest tests; schema changes need migrations + `policies.sql` RLS + `test:rls` green.
 4. Run `rules:sync` and `ignore:sync` after changing this file or ignore base.
 5. Never commit `.env`, `.dev.vars`, or generated keys.

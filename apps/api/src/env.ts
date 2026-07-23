@@ -1,3 +1,5 @@
+import type { Role } from '@encore/shared';
+
 export type ApiEnv = {
   SESSION_SECRET?: string;
   BETTER_AUTH_SECRET?: string;
@@ -7,14 +9,38 @@ export type ApiEnv = {
   VERSION?: string;
   ENVIRONMENT?: string;
   RESEND_API_KEY?: string;
+  /** Fallback from; prefer EMAIL_FROM_* per mail kind in staging/prod */
   EMAIL_FROM?: string;
+  EMAIL_FROM_MAGIC?: string;
+  EMAIL_FROM_VERIFY?: string;
+  EMAIL_FROM_RESET?: string;
+  /**
+   * Comma-separated emails auto-elevated to `admin` on session resolve (never downgrades).
+   * Prefer DEVELOPER_EMAILS for engineering access.
+   */
+  ADMIN_EMAILS?: string;
+  /** Comma-separated emails auto-elevated to `developer` on session resolve. */
+  DEVELOPER_EMAILS?: string;
   /** Workers Static Assets binding (SPA). Present when deployed with [assets]. */
   ASSETS?: Fetcher;
+  /** Resend destination for analytics alerts + weekly digests. */
+  ANALYTICS_ALERT_EMAIL?: string;
+  /** Optional HMAC salt for IP hashing (defaults to SESSION_SECRET). */
+  ANALYTICS_IP_SALT?: string;
+  /** Soft-delete grace period in days (default 14). */
+  ACCOUNT_DELETE_GRACE_DAYS?: string;
+  /** Cloudflare Turnstile */
+  TURNSTILE_SITE_KEY?: string;
+  TURNSTILE_SECRET_KEY?: string;
+  /** Google OAuth */
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
 };
 
 export type SessionVariables = {
   sessionId: string;
   userId: string | null;
+  role: Role | null;
 };
 
 export function accountsEnabled(env: ApiEnv): boolean {

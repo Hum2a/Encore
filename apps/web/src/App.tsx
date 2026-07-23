@@ -1,16 +1,55 @@
 import { Route, Routes } from 'react-router-dom';
 import { AuthSignIn } from './routes/auth.js';
+import { AuthForgot } from './routes/auth-forgot.js';
+import { AuthMagic } from './routes/auth-magic.js';
+import { AuthReset } from './routes/auth-reset.js';
+import { AuthSignUp } from './routes/auth-sign-up.js';
 import { AuthVerify } from './routes/auth-verify.js';
+import { AdminShell } from './routes/admin/shell.js';
+import { AdminOverview } from './routes/admin/overview.js';
+import { AdminUsers } from './routes/admin/users.js';
+import { AdminUserDetail } from './routes/admin/user-detail.js';
+import { AdminOnline } from './routes/admin/online.js';
+import { AdminPlays } from './routes/admin/plays.js';
+import { AdminAnalytics } from './routes/admin/analytics.js';
+import { AdminContent } from './routes/admin/content.js';
+import { AdminEmail } from './routes/admin/email.js';
+import { AdminDevtools } from './routes/admin/devtools.js';
+import { AdminAudit } from './routes/admin/audit.js';
 import { CataloguePage } from './routes/catalogue.js';
 import { ArchiveByDate, ArchiveGame, DailyGame, PracticeGame } from './routes/game-routes.js';
 import { Home } from './routes/home.js';
+import { PrivacyPage } from './routes/privacy.js';
+import { AdminProduct } from './routes/admin/product.js';
+import { AdminVisitor } from './routes/admin/visitor.js';
+import { AccountPage } from './routes/account.js';
 
 export function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
+      <Route path="/account" element={<AccountPage />} />
       <Route path="/auth" element={<AuthSignIn />} />
+      <Route path="/auth/sign-up" element={<AuthSignUp />} />
       <Route path="/auth/verify" element={<AuthVerify />} />
+      <Route path="/auth/forgot" element={<AuthForgot />} />
+      <Route path="/auth/reset" element={<AuthReset />} />
+      <Route path="/auth/magic" element={<AuthMagic />} />
+      <Route path="/admin" element={<AdminShell />}>
+        <Route index element={<AdminOverview />} />
+        <Route path="users" element={<AdminUsers />} />
+        <Route path="users/:id" element={<AdminUserDetail />} />
+        <Route path="online" element={<AdminOnline />} />
+        <Route path="plays" element={<AdminPlays />} />
+        <Route path="analytics" element={<AdminAnalytics />} />
+        <Route path="product" element={<AdminProduct />} />
+        <Route path="product/visitors/:id" element={<AdminVisitor />} />
+        <Route path="content" element={<AdminContent />} />
+        <Route path="email" element={<AdminEmail />} />
+        <Route path="devtools" element={<AdminDevtools />} />
+        <Route path="audit" element={<AdminAudit />} />
+      </Route>
       <Route path="/:game/catalogue" element={<CataloguePage />} />
       <Route path="/:game" element={<DailyGame />} />
       <Route path="/:game/practice" element={<PracticeGame />} />

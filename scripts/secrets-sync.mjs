@@ -1,32 +1,34 @@
 #!/usr/bin/env node
 /**
- * Push local Worker secrets from .dev.vars → Cloudflare (wrangler secret put).
+ * Push local Worker secrets from .dev.vars.<env> → Cloudflare.
  *
  * Usage:
  *   npm run secrets:sync -- staging
  *   npm run secrets:sync -- production
  *   npm run secrets:sync -- all
  *   npm run secrets:sync -- staging preview
- *   npm run secrets:sync:staging
- *   npm run secrets:sync:prod
  *
- * Only allowlisted secret keys are synced. Plain wrangler [vars] (WEB_ORIGIN,
- * ENABLE_ACCOUNTS, EMAIL_FROM, …) are never uploaded as secrets.
+ * Each Cloudflare env reads its matching root file:
+ *   staging    → .dev.vars.staging
+ *   production → .dev.vars.production
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { relative } from 'node:path';
 import { fromRoot, root } from './lib/paths.mjs';
 import { hasEnvValue, parseEnvKeys } from './lib/env-merge.mjs';
 import { maskValue } from './lib/keys.mjs';
+import { resolveDevVarsPath } from './lib/env-files.mjs';
 
-/** Keys that belong in Wrangler secrets (not [vars]). */
 const SECRET_KEYS = [
   'SESSION_SECRET',
   'BETTER_AUTH_SECRET',
   'DATABASE_URL',
   'RESEND_API_KEY',
   'CRON_SECRET',
+  'TURNSTILE_SECRET_KEY',
+  'GOOGLE_CLIENT_SECRET',
+  'ANALYTICS_IP_SALT',
 ];
 
 const ENV_ALIASES = {
@@ -37,24 +39,18 @@ const ENV_ALIASES = {
 };
 
 function usage(code = 1) {
-  console.error(`secrets:sync — push .dev.vars secrets to Cloudflare Workers
+  console.error(`secrets:sync — push per-env .dev.vars secrets to Cloudflare Workers
 
 Usage:
   node scripts/secrets-sync.mjs <staging|production|all> [preview]
 
-Reads apps/api/.dev.vars if present, else root .dev.vars.
+Sources:
+  staging    → .dev.vars.staging
+  production → .dev.vars.production
+
 Syncs: ${SECRET_KEYS.join(', ')}
-(Pass "preview" as the second arg to list keys without uploading.)
 `);
   process.exit(code);
-}
-
-function resolveDevVarsPath() {
-  const apiPath = fromRoot('apps/api/.dev.vars');
-  const rootPath = fromRoot('.dev.vars');
-  if (existsSync(apiPath)) return apiPath;
-  if (existsSync(rootPath)) return rootPath;
-  return null;
 }
 
 function unquote(value) {
@@ -113,36 +109,33 @@ if (!envArg) {
 const target = ENV_ALIASES[envArg];
 const envs = target === 'all' ? ['staging', 'production'] : [target];
 
-const varsPath = resolveDevVarsPath();
-if (!varsPath) {
-  console.error('secrets:sync — no .dev.vars found (tried apps/api/.dev.vars and .dev.vars)');
-  process.exit(1);
-}
-
-const keys = parseEnvKeys(readFileSync(varsPath, 'utf8'));
-const toSync = SECRET_KEYS.filter((name) => hasEnvValue(keys, name));
-const skippedEmpty = SECRET_KEYS.filter((name) => !hasEnvValue(keys, name));
-
-console.log(`secrets:sync — source ${relative(root, varsPath)}`);
-console.log(`secrets:sync — targets: ${envs.join(', ')}${dryRun ? ' (dry-run)' : ''}`);
-
-if (toSync.length === 0) {
-  console.error('secrets:sync — no non-empty secret keys to sync.');
-  if (skippedEmpty.length) console.error(`  empty/missing: ${skippedEmpty.join(', ')}`);
-  process.exit(1);
-}
-
-console.log(`secrets:sync — uploading: ${toSync.join(', ')}`);
-if (skippedEmpty.length) {
-  console.log(`secrets:sync — skipping empty: ${skippedEmpty.join(', ')}`);
-}
-
 let failed = 0;
 for (const wranglerEnv of envs) {
-  console.log(`\n→ ${wranglerEnv}`);
+  const varsPath = resolveDevVarsPath(wranglerEnv);
+  if (!varsPath) {
+    console.error(
+      `secrets:sync — missing .dev.vars.${wranglerEnv} (run npm run setup:dev-vars:merge)`,
+    );
+    failed += 1;
+    continue;
+  }
+
+  const keys = parseEnvKeys(readFileSync(varsPath, 'utf8'));
+  const toSync = SECRET_KEYS.filter((name) => hasEnvValue(keys, name));
+  const skippedEmpty = SECRET_KEYS.filter((name) => !hasEnvValue(keys, name));
+
+  console.log(`\n→ ${wranglerEnv}  (source ${relative(root, varsPath)})${dryRun ? ' [preview]' : ''}`);
+  if (toSync.length === 0) {
+    console.error(`  no non-empty secrets to sync`);
+    if (skippedEmpty.length) console.error(`  empty/missing: ${skippedEmpty.join(', ')}`);
+    failed += 1;
+    continue;
+  }
+  console.log(`  uploading: ${toSync.join(', ')}`);
+  if (skippedEmpty.length) console.log(`  skipping empty: ${skippedEmpty.join(', ')}`);
+
   for (const name of toSync) {
-    const value = unquote(keys.get(name));
-    if (!putSecret(name, value, wranglerEnv, dryRun)) failed += 1;
+    if (!putSecret(name, unquote(keys.get(name)), wranglerEnv, dryRun)) failed += 1;
   }
 }
 

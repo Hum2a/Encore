@@ -1,0 +1,71 @@
+import { useEffect, useState, type FormEvent } from 'react';
+import { Link, Navigate } from 'react-router-dom';
+import { TurnstileField } from '../components/turnstile-field.js';
+import { fetchAuthMeta, requestPasswordReset } from '../lib/auth.js';
+
+export function AuthForgot() {
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState<'idle' | 'busy' | 'sent' | 'error'>('idle');
+  const [error, setError] = useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState<string | undefined>();
+  const [meta, setMeta] = useState<{ accountsEnabled: boolean; turnstileSiteKey: string | null } | null>(
+    null,
+  );
+
+  useEffect(() => {
+    void fetchAuthMeta().then(setMeta);
+  }, []);
+
+  if (meta && !meta.accountsEnabled) return <Navigate to="/" replace />;
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    setStatus('busy');
+    setError(null);
+    try {
+      await requestPasswordReset(email.trim(), { turnstileToken });
+      setStatus('sent');
+    } catch (err) {
+      setStatus('error');
+      setError(err instanceof Error ? err.message : 'Request failed');
+    }
+  }
+
+  return (
+    <div className="auth-page">
+      <Link to="/" className="auth-page__back encore-focus-ring">
+        ← Encore
+      </Link>
+      <h1 className="auth-page__title">Reset password</h1>
+      {status === 'sent' ? (
+        <p className="auth-page__status" role="status">
+          If that email can receive mail, a reset link is on its way.
+        </p>
+      ) : (
+        <form className="auth-page__form" onSubmit={(e) => void onSubmit(e)}>
+          <label htmlFor="forgot-email">Email</label>
+          <input
+            id="forgot-email"
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            disabled={status === 'busy'}
+          />
+          <TurnstileField siteKey={meta?.turnstileSiteKey} onToken={setTurnstileToken} />
+          {error && (
+            <p className="auth-page__error" role="alert">
+              {error}
+            </p>
+          )}
+          <button type="submit" className="encore-focus-ring" disabled={status === 'busy'}>
+            {status === 'busy' ? 'Sending…' : 'Email reset link'}
+          </button>
+        </form>
+      )}
+      <p className="auth-page__footer">
+        <Link to="/auth">Back to sign in</Link>
+      </p>
+    </div>
+  );
+}

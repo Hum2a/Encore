@@ -2,31 +2,42 @@ import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { getCookie, setCookie, deleteCookie } from 'hono/cookie';
 import {
+  analyticsIngestRequestSchema,
+  analyticsIngestResponseSchema,
   archiveResponseSchema,
-  authSessionSchema,
+  authUserSchema,
+  canAccessAdminPanel,
   claimResponseSchema,
   healthResponseSchema,
   playRequestSchema,
   playResponseSchema,
   sessionResponseSchema,
   shareResponseSchema,
-  signInEmailSchema,
   statsResponseSchema,
-  verifyEmailSchema,
   type HealthResponse,
   type SessionResponse,
 } from '@encore/shared';
 import type { ApiEnv, SessionVariables } from './env.js';
 import { accountsEnabled, webOrigin } from './env.js';
 import { signValue, verifySignedValue } from './lib/crypto.js';
-import { insertSession } from './db/client.js';
+import { allowedOrigins, requireSigningSecrets, sessionSecret } from './lib/secrets.js';
+import { createDbPool, insertSession } from './db/client.js';
 import type { Pool } from '@neondatabase/serverless';
 import { requireDb, requireSession } from './middleware/session.js';
 import { rateLimitAuth, rateLimitPlays } from './middleware/rate-limit.js';
 import { startPlay, completePlay, failPlay, getPlayById } from './services/plays.js';
 import { getStats, getArchive } from './services/stats.js';
-import { claimSession, requestMagicLink, verifyMagicLink } from './services/auth.js';
-import { sendMagicLinkEmail } from './services/email.js';
+import { ClaimConflictError, claimSession } from './services/auth.js';
+import { createAuth } from './auth/auth.js';
+import { adminRoutes } from './routes/admin.js';
+import { accountRoutes } from './routes/account.js';
+import { syncBootstrapRole } from './services/roles.js';
+import { ingestAnalytics, mergeVisitorToUser } from './services/analytics-ingest.js';
+import { runScheduledJobs } from './services/auth-jobs.js';
+import { verifyTurnstile } from './services/turnstile.js';
+import { assertNotLocked, clearLoginFailures, recordLoginFailure } from './services/lockout.js';
+import { assertPasswordAllowed } from './services/password-policy.js';
+import { isUserSoftDeleted } from './services/account.js';
 
 type AppEnv = {
   Bindings: ApiEnv;
@@ -35,25 +46,107 @@ type AppEnv = {
 
 const app = new Hono<AppEnv>();
 
+/** Apex canonical: www → apex (and staging www if ever used). */
 app.use('*', async (c, next) => {
-  const origin = webOrigin(c.env);
+  const url = new URL(c.req.url);
+  if (url.hostname === 'www.encore.casa') {
+    url.hostname = 'encore.casa';
+    return c.redirect(url.toString(), 301);
+  }
+  await next();
+});
+
+app.use('*', async (c, next) => {
+  const secrets = requireSigningSecrets(c.env);
+  if (!secrets.ok && !c.req.path.startsWith('/v1/healthz')) {
+    return c.json({ error: secrets.error }, 503);
+  }
   return cors({
-    origin: [origin, 'http://localhost:5173'],
+    origin: allowedOrigins(c.env),
     credentials: true,
+    allowHeaders: ['Content-Type', 'Authorization'],
+    allowMethods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
   })(c, next);
 });
 
-function sessionSecret(env: ApiEnv): string {
-  return env.SESSION_SECRET ?? 'dev-insecure-session-secret';
-}
-
-function authSecret(env: ApiEnv): string {
-  return env.BETTER_AUTH_SECRET ?? env.SESSION_SECRET ?? 'dev-insecure-auth-secret';
+async function issuePlaySessionCookie(
+  c: { req: { url: string }; header: (...args: never[]) => unknown },
+  env: ApiEnv,
+  sessionId: string,
+) {
+  const signature = await signValue(sessionId, sessionSecret(env));
+  setCookie(c as never, 'encore_session', `${sessionId}.${signature}`, {
+    httpOnly: true,
+    sameSite: 'Lax',
+    path: '/',
+    secure: c.req.url.startsWith('https'),
+    maxAge: 60 * 60 * 24 * 365,
+  });
 }
 
 app.get('/v1/healthz', (c) => {
   const body: HealthResponse = healthResponseSchema.parse({ ok: true });
   return c.json(body);
+});
+
+/** Better Auth handler — password, magic link, verify, reset, OAuth, 2FA */
+app.on(['POST', 'GET'], '/api/auth/*', rateLimitAuth, async (c) => {
+  if (!accountsEnabled(c.env)) {
+    return c.json({ error: 'Accounts disabled' }, 403);
+  }
+  const url = c.env.DATABASE_URL?.trim();
+  if (!url) {
+    return c.json({ error: 'Database not configured' }, 503);
+  }
+  const pool = createDbPool(url);
+  const auth = createAuth(c.env, pool, (p) => c.executionCtx.waitUntil(p));
+  return auth.handler(c.req.raw);
+});
+
+/**
+ * Preflight before BA client calls: Turnstile + lockout + optional password policy.
+ * Body: { action, email?, password?, turnstileToken? }
+ */
+app.post('/v1/auth/preflight', requireDb, rateLimitAuth, async (c) => {
+  if (!accountsEnabled(c.env)) return c.json({ error: 'Accounts disabled' }, 403);
+  const body = await c.req.json().catch(() => ({}));
+  const action = String(body.action ?? '');
+  const email = String(body.email ?? '').trim().toLowerCase();
+  const password = typeof body.password === 'string' ? body.password : undefined;
+  const turnstileToken =
+    typeof body.turnstileToken === 'string' ? body.turnstileToken : undefined;
+  const ip = c.req.header('cf-connecting-ip') ?? null;
+
+  const ts = await verifyTurnstile(c.env, turnstileToken, ip);
+  if (!ts.ok) return c.json({ error: ts.error, code: 'TURNSTILE' }, 400);
+
+  if (email && (action === 'sign-in' || action === 'magic' || action === 'reset')) {
+    const lock = await assertNotLocked(c.get('db'), email, ip);
+    if (lock.locked) {
+      return c.json(
+        { error: 'Too many attempts. Try again later.', code: 'LOCKED', retryAfterSec: lock.retryAfterSec },
+        429,
+      );
+    }
+  }
+
+  if (password && (action === 'sign-up' || action === 'reset' || action === 'change-password')) {
+    const policy = await assertPasswordAllowed(password);
+    if (!policy.ok) return c.json({ error: policy.error, code: 'PASSWORD' }, 400);
+  }
+
+  return c.json({ ok: true });
+});
+
+app.post('/v1/auth/login-result', requireDb, rateLimitAuth, async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const email = String(body.email ?? '').trim().toLowerCase();
+  const ok = Boolean(body.ok);
+  const ip = c.req.header('cf-connecting-ip') ?? null;
+  if (!email) return c.json({ ok: true });
+  if (ok) await clearLoginFailures(c.get('db'), email, ip);
+  else await recordLoginFailure(c.get('db'), email, ip);
+  return c.json({ ok: true });
 });
 
 app.post('/v1/session', requireDb, async (c) => {
@@ -74,20 +167,59 @@ app.post('/v1/session', requireDb, async (c) => {
   const sessionId = crypto.randomUUID();
   const createdAt = new Date().toISOString();
   await insertSession(db, sessionId);
-  const signature = await signValue(sessionId, secret);
-
-  setCookie(c, 'encore_session', `${sessionId}.${signature}`, {
-    httpOnly: true,
-    sameSite: 'Lax',
-    path: '/',
-    secure: c.req.url.startsWith('https'),
-    maxAge: 60 * 60 * 24 * 365,
-  });
+  await issuePlaySessionCookie(c, c.env, sessionId);
 
   const body: SessionResponse = sessionResponseSchema.parse({
     sessionId,
     createdAt,
     accountsEnabled: accountsEnabled(c.env),
+  });
+  return c.json(body);
+});
+
+app.use('/v1/analytics/*', requireDb, requireSession);
+app.post('/v1/analytics/ingest', async (c) => {
+  const parsed = analyticsIngestRequestSchema.safeParse(await c.req.json().catch(() => null));
+  if (!parsed.success) {
+    return c.json({ error: 'Invalid request', details: parsed.error.flatten() }, 400);
+  }
+
+  const cf = (c.req.raw as Request & { cf?: { country?: string; botManagement?: { score?: number } } })
+    .cf;
+  const result = await ingestAnalytics(
+    c.get('db'),
+    {
+      sessionId: c.get('sessionId'),
+      userId: c.get('userId'),
+      role: c.get('role'),
+      ip: c.req.header('cf-connecting-ip') ?? null,
+      userAgent: c.req.header('user-agent') ?? null,
+      geoCountry: cf?.country ?? c.req.header('cf-ipcountry') ?? null,
+      cfBotScore: cf?.botManagement?.score ?? null,
+    },
+    parsed.data,
+  );
+
+  const secret = sessionSecret(c.env);
+  const existingVid = await verifySignedValue(getCookie(c, 'encore_vid'), secret);
+  if (!existingVid || existingVid !== result.visitorId) {
+    const signature = await signValue(result.visitorId, secret);
+    setCookie(c, 'encore_vid', `${result.visitorId}.${signature}`, {
+      httpOnly: true,
+      sameSite: 'Lax',
+      path: '/',
+      secure: c.req.url.startsWith('https'),
+      maxAge: 60 * 60 * 24 * 400,
+    });
+  }
+
+  const body = analyticsIngestResponseSchema.parse({
+    ok: true as const,
+    visitorId: result.visitorId,
+    accepted: result.accepted,
+    duplicates: result.duplicates,
+    rejected: result.rejected,
+    isNewVisitor: result.isNewVisitor,
   });
   return c.json(body);
 });
@@ -150,70 +282,104 @@ app.get('/v1/share/:playId', async (c) => {
     ...(play.date ? { date: play.date } : {}),
     seed: play.seed,
     elapsedMs: play.elapsedMs,
-    shareUrl: `${origin}/${play.gameId}`,
+    shareUrl: `${origin}/${play.gameId}?via=share`,
   });
   return c.json(body);
 });
 
-app.post('/v1/auth/sign-in/email', requireDb, rateLimitAuth, async (c) => {
-  if (!accountsEnabled(c.env)) return c.json({ error: 'Accounts disabled' }, 403);
-  const parsed = signInEmailSchema.safeParse(await c.req.json());
-  if (!parsed.success) return c.json({ error: 'Invalid email' }, 400);
-
-  const db = c.get('db');
-  const email = parsed.data.email;
-  const { token } = await requestMagicLink(db, email, authSecret(c.env));
-  const origin = webOrigin(c.env);
-  const magicLinkUrl = `${origin}/auth/verify?email=${encodeURIComponent(email)}&token=${encodeURIComponent(token)}`;
-  const result = await sendMagicLinkEmail(c.env, email, magicLinkUrl);
-  if (result === 'failed') {
-    return c.json({ error: 'Could not send email' }, 502);
-  }
-  return c.json({ ok: true });
-});
-
-app.post('/v1/auth/verify-email', requireDb, async (c) => {
-  if (!accountsEnabled(c.env)) return c.json({ error: 'Accounts disabled' }, 403);
-  const parsed = verifyEmailSchema.safeParse(await c.req.json());
-  if (!parsed.success) return c.json({ error: 'Invalid request' }, 400);
-
-  const db = c.get('db');
-  try {
-    const { userId } = await verifyMagicLink(
-      db,
-      parsed.data.email,
-      parsed.data.token,
-      authSecret(c.env),
-    );
-    const signature = await signValue(userId, sessionSecret(c.env));
-    setCookie(c, 'encore_user', `${userId}.${signature}`, {
-      httpOnly: true,
-      sameSite: 'Lax',
-      path: '/',
-      secure: c.req.url.startsWith('https'),
-      maxAge: 60 * 60 * 24 * 365,
-    });
-    const body = authSessionSchema.parse({ userId, email: parsed.data.email });
-    return c.json(body);
-  } catch {
-    return c.json({ error: 'Invalid or expired token' }, 401);
-  }
-});
-
-app.post('/v1/auth/sign-out', (c) => {
+app.post('/v1/auth/sign-out', requireDb, rateLimitAuth, async (c) => {
   deleteCookie(c, 'encore_user', { path: '/' });
-  return c.json({ ok: true });
+  if (accountsEnabled(c.env) && c.env.DATABASE_URL) {
+    try {
+      const auth = createAuth(c.env, createDbPool(c.env.DATABASE_URL));
+      await auth.api.signOut({ headers: c.req.raw.headers });
+    } catch {
+      /* ignore */
+    }
+  }
+  // Rotate play session so the signed-out browser gets a fresh anon identity.
+  const newId = crypto.randomUUID();
+  await insertSession(c.get('db'), newId);
+  await issuePlaySessionCookie(c, c.env, newId);
+  return c.json({ ok: true, sessionId: newId });
 });
 
-app.post('/v1/auth/claim', requireDb, requireSession, async (c) => {
+app.post('/v1/auth/claim', requireDb, requireSession, rateLimitAuth, async (c) => {
   if (!accountsEnabled(c.env)) return c.json({ error: 'Accounts disabled' }, 403);
   const userId = c.get('userId');
   if (!userId) return c.json({ error: 'Sign in required' }, 401);
+  if (await isUserSoftDeleted(c.get('db'), userId)) {
+    return c.json({ error: 'Account pending deletion', code: 'ACCOUNT_DELETED' }, 403);
+  }
 
   const db = c.get('db');
-  const result = await claimSession(db, c.get('sessionId'), userId);
-  const body = claimResponseSchema.parse({ userId, ...result });
-  return c.json(body);
+  try {
+    const result = await claimSession(db, c.get('sessionId'), userId);
+    const secret = sessionSecret(c.env);
+    const visitorId = await verifySignedValue(getCookie(c, 'encore_vid'), secret);
+    if (visitorId) {
+      await mergeVisitorToUser(
+        db,
+        visitorId,
+        userId,
+        canAccessAdminPanel(c.get('role') ?? 'user'),
+      ).catch(() => undefined);
+    }
+    const body = claimResponseSchema.parse({ userId, ...result });
+    return c.json(body);
+  } catch (err) {
+    if (err instanceof ClaimConflictError) {
+      return c.json({ error: err.message, code: 'CLAIM_CONFLICT' }, 409);
+    }
+    throw err;
+  }
 });
 
-export default app;
+app.get('/v1/auth/me', requireDb, rateLimitAuth, async (c) => {
+  const authMeta = {
+    turnstileSiteKey: c.env.TURNSTILE_SITE_KEY ?? null,
+    googleEnabled: Boolean(c.env.GOOGLE_CLIENT_ID?.trim() && c.env.GOOGLE_CLIENT_SECRET?.trim()),
+  };
+  if (!accountsEnabled(c.env)) {
+    return c.json({ user: null, accountsEnabled: false, ...authMeta });
+  }
+  const pool = c.get('db');
+  const auth = createAuth(c.env, pool);
+  const session = await auth.api.getSession({ headers: c.req.raw.headers });
+  if (!session) {
+    return c.json({ user: null, accountsEnabled: true, ...authMeta });
+  }
+  if (await isUserSoftDeleted(pool, session.user.id)) {
+    return c.json({
+      user: null,
+      accountsEnabled: true,
+      accountPendingDeletion: true,
+      ...authMeta,
+    });
+  }
+  const role = await syncBootstrapRole(pool, c.env, session.user.id, session.user.email);
+  const user = authUserSchema.parse({
+    id: session.user.id,
+    email: session.user.email,
+    emailVerified: Boolean(session.user.emailVerified),
+    name: session.user.name ?? '',
+    role,
+  });
+  return c.json({
+    accountsEnabled: true,
+    user,
+    canAccessAdminPanel: canAccessAdminPanel(role),
+    ...authMeta,
+  });
+});
+
+app.route('/v1/account', accountRoutes);
+app.route('/v1/admin', adminRoutes);
+
+const worker = Object.assign(app, {
+  async scheduled(_event: ScheduledEvent, env: ApiEnv, ctx: ExecutionContext) {
+    ctx.waitUntil(runScheduledJobs(env));
+  },
+});
+
+export default worker;

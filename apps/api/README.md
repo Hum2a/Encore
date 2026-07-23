@@ -19,12 +19,11 @@ npm run deploy:staging   # staging.encore.casa
 npm run deploy:prod      # encore.casa
 ```
 
-Secrets (from local `.dev.vars`):
+Secrets (from repo-root `.dev.vars.<env>`, mirrored here for wrangler):
 
 ```bash
 npm run secrets:sync:staging
 npm run secrets:sync:prod
-# or: npm run secrets:sync -- all
 ```
 
 See ENV.md.

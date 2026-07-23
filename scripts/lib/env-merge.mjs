@@ -1,8 +1,9 @@
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
 
 /**
- * Parse KEY=VALUE lines from an env file. Preserves comment-only and blank lines
- * only when reading keys; returns a Map of key → raw value string.
+ * Parse active KEY=VALUE lines from an env file.
+ * Comment-only lines are ignored (use {@link parseEnvKeyNames} for merge presence).
+ * @returns {Map<string, string>}
  */
 export function parseEnvKeys(content) {
   const keys = new Map();
@@ -18,6 +19,45 @@ export function parseEnvKeys(content) {
   return keys;
 }
 
+/**
+ * Match `# KEY=...` template lines (optional keys in *.example files).
+ * Trailing `# comment` after the value is allowed.
+ * @param {string} trimmed
+ * @returns {{ key: string, line: string } | null}
+ */
+export function parseCommentedEnvLine(trimmed) {
+  if (!trimmed.startsWith('#')) return null;
+  const body = trimmed.slice(1).trimStart();
+  if (!body || body.startsWith('#') || body.startsWith('──') || body.startsWith('-')) return null;
+  const eq = body.indexOf('=');
+  if (eq === -1) return null;
+  const key = body.slice(0, eq).trim();
+  if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key)) return null;
+  return { key, line: trimmed };
+}
+
+/**
+ * All env key names present in a file — active `KEY=` and commented `# KEY=` templates.
+ * @param {string} content
+ * @returns {Set<string>}
+ */
+export function parseEnvKeyNames(content) {
+  const names = new Set();
+  for (const line of content.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    if (trimmed.startsWith('#')) {
+      const commented = parseCommentedEnvLine(trimmed);
+      if (commented) names.add(commented.key);
+      continue;
+    }
+    const eq = trimmed.indexOf('=');
+    if (eq === -1) continue;
+    names.add(trimmed.slice(0, eq).trim());
+  }
+  return names;
+}
+
 export function hasEnvValue(keys, name) {
   const value = keys.get(name);
   return value !== undefined && value.trim() !== '';
@@ -25,7 +65,8 @@ export function hasEnvValue(keys, name) {
 
 /**
  * Extract lines from example that are missing in target. Appends comment header + missing lines.
- * Never overwrites existing keys in target.
+ * Never overwrites existing keys in target (active or commented templates).
+ * Includes both active `KEY=` and commented `# KEY=` lines from the example.
  */
 export function mergeEnvFiles({
   examplePath,
@@ -39,26 +80,41 @@ export function mergeEnvFiles({
   const exampleContent = readFileSync(examplePath, 'utf8');
 
   let targetContent = '';
-  let targetKeys = new Map();
+  let targetKeyNames = new Set();
 
   if (existsSync(targetPath)) {
     targetContent = readFileSync(targetPath, 'utf8');
-    targetKeys = parseEnvKeys(targetContent);
+    targetKeyNames = parseEnvKeyNames(targetContent);
   } else {
     writeFileSync(targetPath, '', 'utf8');
   }
 
+  /** @type {string[]} */
   const additions = [];
+  /** @type {string[]} */
+  const addedKeys = [];
 
   for (const line of exampleContent.split(/\r?\n/)) {
     const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith('#')) continue;
+    if (!trimmed) continue;
+
+    if (trimmed.startsWith('#')) {
+      const commented = parseCommentedEnvLine(trimmed);
+      if (!commented) continue;
+      if (targetKeyNames.has(commented.key)) continue;
+      additions.push(trimmed);
+      addedKeys.push(commented.key);
+      targetKeyNames.add(commented.key);
+      continue;
+    }
+
     const eq = trimmed.indexOf('=');
     if (eq === -1) continue;
     const key = trimmed.slice(0, eq).trim();
-    if (!targetKeys.has(key)) {
-      additions.push(line);
-    }
+    if (targetKeyNames.has(key)) continue;
+    additions.push(line);
+    addedKeys.push(key);
+    targetKeyNames.add(key);
   }
 
   if (additions.length === 0) {
@@ -72,7 +128,7 @@ export function mergeEnvFiles({
   appendFileSync(targetPath, block);
 
   return {
-    added: additions.map((l) => l.split('=')[0].trim()),
+    added: addedKeys,
     targetPath,
   };
 }

@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
+import { AnalyticsRoot } from './components/analytics-root.js';
 import { App } from './App.js';
 import './app.css';
 
@@ -13,7 +14,9 @@ if ('serviceWorker' in navigator) {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <AnalyticsRoot>
+        <App />
+      </AnalyticsRoot>
     </BrowserRouter>
   </StrictMode>,
 );

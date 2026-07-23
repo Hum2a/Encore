@@ -1,0 +1,513 @@
+import { decodePlayPath } from '@encore/analytics';
+import type { Pool } from '@neondatabase/serverless';
+import { withAdminDb, type QueryFn } from '../db/client.js';
+
+function num(v: unknown): number {
+  return typeof v === 'number' ? v : Number(v ?? 0);
+}
+
+export async function listAnalyticsEvents(
+  pool: Pool,
+  opts: {
+    limit: number;
+    name?: string;
+    visitorId?: string;
+    userId?: string;
+    includeStaff: boolean;
+  },
+) {
+  return withAdminDb(pool, async (q) => {
+    const clauses = ['TRUE'];
+    const params: unknown[] = [];
+    if (!opts.includeStaff) {
+      clauses.push('e.is_staff = false');
+    }
+    if (opts.name) {
+      params.push(opts.name);
+      clauses.push(`e.name = $${params.length}`);
+    }
+    if (opts.visitorId) {
+      params.push(opts.visitorId);
+      clauses.push(`e.visitor_id = $${params.length}::uuid`);
+    }
+    if (opts.userId) {
+      params.push(opts.userId);
+      clauses.push(`e.user_id = $${params.length}::uuid`);
+    }
+    params.push(opts.limit);
+    const { rows } = await q(
+      `SELECT e.id, e.client_event_id, e.visitor_id, e.session_id, e.user_id, e.name, e.ts,
+              e.path, e.referrer, e.utm_source, e.utm_medium, e.utm_campaign, e.via,
+              e.geo_country, e.device_class, e.is_staff, e.ip_hash, e.props
+       FROM analytics_events e
+       WHERE ${clauses.join(' AND ')}
+       ORDER BY e.ts DESC
+       LIMIT $${params.length}`,
+      params,
+    );
+    return {
+      events: rows.map((r) => ({
+        id: r.id,
+        clientEventId: r.client_event_id,
+        visitorId: r.visitor_id,
+        sessionId: r.session_id,
+        userId: r.user_id,
+        name: r.name,
+        ts: r.ts,
+        path: r.path,
+        referrer: r.referrer,
+        utmSource: r.utm_source,
+        utmMedium: r.utm_medium,
+        utmCampaign: r.utm_campaign,
+        via: r.via,
+        geoCountry: r.geo_country,
+        deviceClass: r.device_class,
+        isStaff: r.is_staff,
+        ipHash: r.ip_hash,
+        props: r.props,
+      })),
+    };
+  });
+}
+
+export async function getAcquisitionBreakdown(pool: Pool, days: number) {
+  return withAdminDb(pool, async (q) => {
+    const { rows: byRef } = await q(
+      `SELECT COALESCE(NULLIF(referrer, ''), '(direct)') AS referrer, COUNT(*)::int AS views,
+              COUNT(DISTINCT visitor_id)::int AS visitors
+       FROM analytics_events
+       WHERE name = 'page.view' AND ts > now() - ($1::text || ' days')::interval AND is_staff = false
+       GROUP BY 1 ORDER BY views DESC LIMIT 25`,
+      [String(days)],
+    );
+    const { rows: byUtm } = await q(
+      `SELECT COALESCE(utm_source, '(none)') AS utm_source,
+              COALESCE(utm_medium, '(none)') AS utm_medium,
+              COALESCE(utm_campaign, '(none)') AS utm_campaign,
+              COUNT(*)::int AS views,
+              COUNT(DISTINCT visitor_id)::int AS visitors
+       FROM analytics_events
+       WHERE name = 'page.view' AND ts > now() - ($1::text || ' days')::interval AND is_staff = false
+       GROUP BY 1,2,3 ORDER BY views DESC LIMIT 25`,
+      [String(days)],
+    );
+    const { rows: byGeo } = await q(
+      `SELECT COALESCE(geo_country, '??') AS geo_country, COUNT(*)::int AS views,
+              COUNT(DISTINCT visitor_id)::int AS visitors
+       FROM analytics_events
+       WHERE name = 'page.view' AND ts > now() - ($1::text || ' days')::interval AND is_staff = false
+       GROUP BY 1 ORDER BY views DESC LIMIT 40`,
+      [String(days)],
+    );
+    const { rows: byDevice } = await q(
+      `SELECT COALESCE(device_class, 'unknown') AS device_class, COUNT(*)::int AS views,
+              COUNT(DISTINCT visitor_id)::int AS visitors
+       FROM analytics_events
+       WHERE name = 'page.view' AND ts > now() - ($1::text || ' days')::interval AND is_staff = false
+       GROUP BY 1 ORDER BY views DESC`,
+      [String(days)],
+    );
+    const { rows: viaRows } = await q(
+      `SELECT COALESCE(via, '(none)') AS via, COUNT(*)::int AS views,
+              COUNT(DISTINCT visitor_id)::int AS visitors
+       FROM analytics_events
+       WHERE name = 'page.view' AND ts > now() - ($1::text || ' days')::interval AND is_staff = false
+       GROUP BY 1 ORDER BY views DESC LIMIT 25`,
+      [String(days)],
+    );
+    return {
+      byReferrer: byRef,
+      byUtm,
+      byGeo,
+      byDevice,
+      byVia: viaRows,
+    };
+  });
+}
+
+export async function getProductFunnels(pool: Pool, days: number) {
+  return withAdminDb(pool, async (q) => {
+    const names = [
+      'page.view',
+      'play.start',
+      'play.complete',
+      'auth.signup',
+      'auth.verify_ok',
+      'auth.signin',
+      'auth.claim',
+    ];
+    const { rows } = await q(
+      `SELECT name, COUNT(*)::int AS events, COUNT(DISTINCT visitor_id)::int AS visitors
+       FROM analytics_events
+       WHERE name = ANY($1::text[])
+         AND ts > now() - ($2::text || ' days')::interval
+         AND is_staff = false
+       GROUP BY name`,
+      [names, String(days)],
+    );
+    const map = Object.fromEntries(rows.map((r) => [String(r.name), r]));
+    return {
+      days,
+      steps: names.map((name) => ({
+        name,
+        events: num(map[name]?.events),
+        visitors: num(map[name]?.visitors),
+      })),
+    };
+  });
+}
+
+export async function getRetentionCohorts(pool: Pool, days: number) {
+  return withAdminDb(pool, async (q) => {
+    const { rows } = await q(
+      `WITH first_seen AS (
+         SELECT visitor_id, MIN(ts::date) AS cohort
+         FROM analytics_events
+         WHERE name = 'page.view' AND is_staff = false
+           AND ts > now() - ($1::text || ' days')::interval
+         GROUP BY visitor_id
+       ),
+       activity AS (
+         SELECT e.visitor_id, e.ts::date AS day
+         FROM analytics_events e
+         JOIN first_seen f ON f.visitor_id = e.visitor_id
+         WHERE e.name = 'page.view' AND e.is_staff = false
+         GROUP BY e.visitor_id, e.ts::date
+       )
+       SELECT f.cohort::text AS cohort,
+              (a.day - f.cohort) AS day_offset,
+              COUNT(DISTINCT a.visitor_id)::int AS visitors
+       FROM first_seen f
+       JOIN activity a ON a.visitor_id = f.visitor_id
+       WHERE (a.day - f.cohort) BETWEEN 0 AND 14
+       GROUP BY f.cohort, day_offset
+       ORDER BY f.cohort DESC, day_offset ASC
+       LIMIT 200`,
+      [String(Math.max(days, 21))],
+    );
+    return { cohorts: rows };
+  });
+}
+
+export async function getGameEngagement(pool: Pool, days: number) {
+  return withAdminDb(pool, async (q) => {
+    const { rows } = await q(
+      `SELECT COALESCE(props->>'gameId', 'unknown') AS game_id,
+              name,
+              COUNT(*)::int AS events,
+              COUNT(DISTINCT visitor_id)::int AS visitors
+       FROM analytics_events
+       WHERE name IN ('play.start','play.complete','play.fail','play.abandon','catalogue.open')
+         AND ts > now() - ($1::text || ' days')::interval
+         AND is_staff = false
+       GROUP BY 1, 2
+       ORDER BY events DESC`,
+      [String(days)],
+    );
+    return { byGame: rows };
+  });
+}
+
+export async function getVisitorTimeline(pool: Pool, visitorId: string, limit: number) {
+  return withAdminDb(pool, async (q) => {
+    const { rows: visitor } = await q(
+      `SELECT id, user_id, first_seen_at, last_seen_at, is_staff
+       FROM analytics_visitors WHERE id = $1`,
+      [visitorId],
+    );
+    if (!visitor.length) return null;
+    const { rows: events } = await q(
+      `SELECT id, name, ts, path, referrer, utm_source, via, geo_country, device_class,
+              is_staff, ip_hash, props, session_id, user_id
+       FROM analytics_events
+       WHERE visitor_id = $1
+       ORDER BY ts DESC
+       LIMIT $2`,
+      [visitorId, limit],
+    );
+    const v = visitor[0]!;
+    return {
+      visitor: {
+        id: v.id,
+        userId: v.user_id,
+        firstSeenAt: v.first_seen_at,
+        lastSeenAt: v.last_seen_at,
+        isStaff: v.is_staff,
+        isReturning: String(v.first_seen_at) !== String(v.last_seen_at),
+      },
+      events: events.map((e) => ({
+        id: e.id,
+        name: e.name,
+        ts: e.ts,
+        path: e.path,
+        referrer: e.referrer,
+        utmSource: e.utm_source,
+        via: e.via,
+        geoCountry: e.geo_country,
+        deviceClass: e.device_class,
+        isStaff: e.is_staff,
+        ipHash: e.ip_hash,
+        props: e.props,
+        sessionId: e.session_id,
+        userId: e.user_id,
+      })),
+    };
+  });
+}
+
+export async function getPlayPath(pool: Pool, playId: string) {
+  return withAdminDb(pool, async (q) => {
+    const { rows } = await q(
+      `SELECT play_id, visitor_id, session_id, codec_version, move_count, path_blob, updated_at
+       FROM analytics_play_paths WHERE play_id = $1`,
+      [playId],
+    );
+    if (!rows.length) return null;
+    const row = rows[0]!;
+    const blob = row.path_blob;
+    let cells: { r: number; c: number }[] = [];
+    if (blob) {
+      const bytes =
+        blob instanceof Uint8Array
+          ? blob
+          : typeof Buffer !== 'undefined' && Buffer.isBuffer(blob)
+            ? new Uint8Array(blob)
+            : new Uint8Array();
+      cells = await decodePlayPath(bytes);
+    }
+    return {
+      playId: row.play_id,
+      visitorId: row.visitor_id,
+      sessionId: row.session_id,
+      codecVersion: row.codec_version,
+      moveCount: row.move_count,
+      updatedAt: row.updated_at,
+      cells,
+    };
+  });
+}
+
+export async function exportVisitorData(pool: Pool, visitorId: string) {
+  const timeline = await getVisitorTimeline(pool, visitorId, 5000);
+  if (!timeline) return null;
+  return withAdminDb(pool, async (q) => {
+    const { rows: paths } = await q(
+      `SELECT play_id, move_count, codec_version, updated_at FROM analytics_play_paths WHERE visitor_id = $1`,
+      [visitorId],
+    );
+    return { ...timeline, paths };
+  });
+}
+
+export async function deleteVisitorData(pool: Pool, visitorId: string) {
+  return withAdminDb(pool, async (q) => {
+    await q(`DELETE FROM analytics_play_paths WHERE visitor_id = $1`, [visitorId]);
+    await q(`DELETE FROM analytics_events WHERE visitor_id = $1`, [visitorId]);
+    await q(`DELETE FROM analytics_devices WHERE visitor_id = $1`, [visitorId]);
+    await q(`DELETE FROM analytics_visitors WHERE id = $1`, [visitorId]);
+    return { ok: true as const };
+  });
+}
+
+export async function exportUserAnalytics(pool: Pool, userId: string) {
+  return withAdminDb(pool, async (q) => {
+    const { rows: visitors } = await q(
+      `SELECT id FROM analytics_visitors WHERE user_id = $1`,
+      [userId],
+    );
+    const bundles = [];
+    for (const v of visitors) {
+      bundles.push(await exportVisitorData(pool, String(v.id)));
+    }
+    const { rows: events } = await q(
+      `SELECT id, name, ts, path, ip_hash, props, visitor_id
+       FROM analytics_events WHERE user_id = $1 ORDER BY ts DESC LIMIT 5000`,
+      [userId],
+    );
+    return { userId, visitors: bundles, events };
+  });
+}
+
+export async function deleteUserAnalytics(pool: Pool, userId: string) {
+  const visitorIds = await withAdminDb(pool, async (q) => {
+    const { rows } = await q(`SELECT id FROM analytics_visitors WHERE user_id = $1`, [userId]);
+    return rows.map((r) => String(r.id));
+  });
+  for (const id of visitorIds) {
+    await deleteVisitorData(pool, id);
+  }
+  await withAdminDb(pool, async (q) => {
+    await q(`DELETE FROM analytics_events WHERE user_id = $1`, [userId]);
+  });
+  return { ok: true as const, visitorsDeleted: visitorIds.length };
+}
+
+export async function recomputeDailyRollups(pool: Pool, day?: string) {
+  const target = day ?? todayUtc();
+  return withAdminDb(pool, async (q) => {
+    await q(`DELETE FROM analytics_daily_rollups WHERE day = $1::date`, [target]);
+    await q(
+      `INSERT INTO analytics_daily_rollups (day, name, geo_country, device_class, is_staff, event_count, visitor_count)
+       SELECT $1::date,
+              name,
+              COALESCE(geo_country, ''),
+              COALESCE(device_class, ''),
+              is_staff,
+              COUNT(*)::int,
+              COUNT(DISTINCT visitor_id)::int
+       FROM analytics_events
+       WHERE ts::date = $1::date
+       GROUP BY name, COALESCE(geo_country, ''), COALESCE(device_class, ''), is_staff`,
+      [target],
+    );
+    return { ok: true as const, day: target };
+  });
+}
+
+function todayUtc(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+export async function markAbandonedPlays(pool: Pool) {
+  return withAdminDb(pool, async (q) => {
+    // Started plays with a page.hide / ui.idle after start and no complete within 30m.
+    const { rows } = await q(
+      `INSERT INTO analytics_events (
+         client_event_id, visitor_id, session_id, user_id, name, ts, path, props, is_staff
+       )
+       SELECT gen_random_uuid(), e.visitor_id, e.session_id, e.user_id, 'play.abandon', now(), e.path,
+              jsonb_build_object('playId', e.props->>'playId', 'reason', 'timeout'),
+              e.is_staff
+       FROM analytics_events e
+       WHERE e.name = 'play.start'
+         AND e.ts < now() - interval '30 minutes'
+         AND e.ts > now() - interval '2 days'
+         AND e.props ? 'playId'
+         AND NOT EXISTS (
+           SELECT 1 FROM analytics_events c
+           WHERE c.visitor_id = e.visitor_id
+             AND c.name IN ('play.complete','play.fail','play.abandon')
+             AND c.props->>'playId' = e.props->>'playId'
+         )
+       RETURNING id`,
+    );
+    return { abandoned: rows.length };
+  });
+}
+
+export async function cleanupAnalytics(pool: Pool, opts: { olderThanDays?: number; dryRun?: boolean }) {
+  const days = opts.olderThanDays ?? 3650;
+  return withAdminDb(pool, async (q) => {
+    const { rows: counts } = await q(
+      `SELECT
+         (SELECT COUNT(*)::int FROM analytics_events WHERE ts < now() - ($1::text || ' days')::interval) AS events,
+         (SELECT COUNT(*)::int FROM analytics_play_paths WHERE updated_at < now() - ($1::text || ' days')::interval) AS paths`,
+      [String(days)],
+    );
+    if (opts.dryRun) {
+      return { dryRun: true, wouldDelete: counts[0] };
+    }
+    await q(`DELETE FROM analytics_play_paths WHERE updated_at < now() - ($1::text || ' days')::interval`, [
+      String(days),
+    ]);
+    await q(`DELETE FROM analytics_events WHERE ts < now() - ($1::text || ' days')::interval`, [
+      String(days),
+    ]);
+    return { dryRun: false, deleted: counts[0] };
+  });
+}
+
+export async function buildAnalyticsDigest(pool: Pool, days: number) {
+  return withAdminDb(pool, async (q) => {
+    const { rows: totals } = await q(
+      `SELECT COUNT(*)::int AS events,
+              COUNT(DISTINCT visitor_id)::int AS visitors,
+              COUNT(*) FILTER (WHERE name = 'play.complete')::int AS completions,
+              COUNT(*) FILTER (WHERE name = 'play.abandon')::int AS abandons,
+              COUNT(*) FILTER (WHERE name = 'error.client' OR name = 'error.api')::int AS errors
+       FROM analytics_events
+       WHERE ts > now() - ($1::text || ' days')::interval AND is_staff = false`,
+      [String(days)],
+    );
+    const t = totals[0] ?? {};
+    return {
+      days,
+      events: num(t.events),
+      visitors: num(t.visitors),
+      completions: num(t.completions),
+      abandons: num(t.abandons),
+      errors: num(t.errors),
+    };
+  });
+}
+
+export async function shouldFireAlert(
+  q: QueryFn,
+  key: string,
+  cooldownHours: number,
+): Promise<boolean> {
+  const { rows } = await q(`SELECT last_fired_at FROM analytics_alert_state WHERE key = $1`, [key]);
+  if (!rows.length) return true;
+  const last = rows[0]?.last_fired_at ? new Date(String(rows[0].last_fired_at)).getTime() : 0;
+  return Date.now() - last > cooldownHours * 3600_000;
+}
+
+export async function markAlertFired(q: QueryFn, key: string, meta: Record<string, unknown>) {
+  await q(
+    `INSERT INTO analytics_alert_state (key, last_fired_at, meta)
+     VALUES ($1, now(), $2::jsonb)
+     ON CONFLICT (key) DO UPDATE SET last_fired_at = now(), meta = EXCLUDED.meta`,
+    [key, JSON.stringify(meta)],
+  );
+}
+
+export async function checkCompletionDropAlert(pool: Pool): Promise<{
+  fire: boolean;
+  today: number;
+  yesterday: number;
+  dropPct: number;
+} | null> {
+  return withAdminDb(pool, async (q) => {
+    const { rows } = await q(
+      `SELECT
+         COUNT(*) FILTER (WHERE ts::date = CURRENT_DATE AND name = 'play.complete' AND is_staff = false)::int AS today,
+         COUNT(*) FILTER (WHERE ts::date = CURRENT_DATE - 1 AND name = 'play.complete' AND is_staff = false)::int AS yesterday
+       FROM analytics_events
+       WHERE ts >= CURRENT_DATE - 1`,
+    );
+    const today = num(rows[0]?.today);
+    const yesterday = num(rows[0]?.yesterday);
+    if (yesterday < 5) return null;
+    const dropPct = ((yesterday - today) / yesterday) * 100;
+    if (dropPct < 40) return null;
+    const ok = await shouldFireAlert(q, 'completions_drop_40', 12);
+    if (!ok) return { fire: false, today, yesterday, dropPct };
+    await markAlertFired(q, 'completions_drop_40', { today, yesterday, dropPct });
+    return { fire: true, today, yesterday, dropPct };
+  });
+}
+
+export async function searchVisitors(pool: Pool, qstr: string, limit: number) {
+  return withAdminDb(pool, async (q) => {
+    const { rows } = await q(
+      `SELECT v.id, v.user_id, v.first_seen_at, v.last_seen_at, v.is_staff,
+              u.email
+       FROM analytics_visitors v
+       LEFT JOIN users u ON u.id = v.user_id
+       WHERE ($1 = '' OR v.id::text ILIKE '%' || $1 || '%' OR u.email ILIKE '%' || $1 || '%')
+       ORDER BY v.last_seen_at DESC
+       LIMIT $2`,
+      [qstr, limit],
+    );
+    return {
+      visitors: rows.map((r) => ({
+        id: r.id,
+        userId: r.user_id,
+        email: r.email,
+        firstSeenAt: r.first_seen_at,
+        lastSeenAt: r.last_seen_at,
+        isStaff: r.is_staff,
+      })),
+    };
+  });
+}

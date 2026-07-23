@@ -52,10 +52,10 @@ Staging / production are a **single Worker** each (`encore-staging` / `encore-pr
 ```bash
 npm run deploy:staging
 npm run deploy:prod
-npm run secrets:sync:staging   # push .dev.vars secrets → Worker
+npm run secrets:sync:staging   # push .dev.vars.staging → Worker
 ```
 
-See [ENV.md](ENV.md) for secrets, hostnames, and `workers.dev` fallbacks while DNS activates.
+See [ENV.md](ENV.md) for per-env `.env` / `.dev.vars` files, secrets, and hostnames.
 
 ## Docs
 
@@ -66,4 +66,4 @@ See [ENV.md](ENV.md) for secrets, hostnames, and `workers.dev` fallbacks while D
 
 ## Phase
 
-**P3** complete — touch-first shell, stub game, PWA, session bootstrap. Next: **P4** (persistence, auth, RLS).
+Platform through **P4+** (persistence, Better Auth, RLS, admin, analytics) is in place. Auth hardening (account settings, abuse controls, short sessions, optional Google / MFA) ships with migrations `0005`–`0006`. Games (Zip live; Patches/Wend TBD) remain guest-playable.

@@ -166,6 +166,10 @@ body {
   white-space: nowrap;
 }
 
+.auth-page--wide {
+  max-width: 36rem;
+}
+
 .auth-page {
   max-width: 24rem;
   margin: 0 auto;
@@ -219,6 +223,54 @@ body {
   font: inherit;
 }
 
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.password-field__input {
+  width: 100%;
+  padding-right: 2.75rem;
+}
+
+.password-field__toggle {
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: calc(var(--encore-radius) - 2px);
+  background: transparent;
+  color: var(--encore-muted);
+  cursor: pointer;
+}
+
+.password-field__toggle:hover:not(:disabled) {
+  color: var(--encore-ink);
+}
+
+.password-field__toggle:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.auth-page__form .password-field__toggle {
+  /* Override solid primary styles from .auth-page__form button */
+  margin-top: 0;
+  min-height: 40px;
+  border: none;
+  background: transparent;
+  color: var(--encore-muted);
+}
+
 .auth-page__form button,
 .auth-page__link {
   min-height: 44px;
@@ -239,10 +291,72 @@ body {
   cursor: not-allowed;
 }
 
+.auth-page__sent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.auth-page__secondary {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--encore-radius);
+  border: 1px solid var(--encore-border);
+  background: var(--encore-surface);
+  color: var(--encore-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+
+.auth-page__secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .auth-page__error {
   margin: 0;
   color: var(--encore-danger);
   font-size: 0.875rem;
+}
+
+.auth-page__footer {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--encore-muted);
+}
+
+.auth-page__footer a {
+  color: var(--encore-accent);
+  font-weight: 600;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+  border: 1px solid var(--encore-border);
+}
+
+.auth-tabs__tab {
+  flex: 1;
+  min-height: 40px;
+  border: none;
+  border-radius: calc(var(--encore-radius) - 2px);
+  background: transparent;
+  color: var(--encore-muted);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.auth-tabs__tab--active {
+  background: var(--encore-surface-elevated);
+  color: var(--encore-ink);
 }
 
 .home {
@@ -1229,4 +1343,272 @@ body {
 .catalogue__error {
   color: var(--encore-danger);
   font-weight: 600;
+}
+
+/* ── Admin panel ─────────────────────────────────────────────────────────── */
+.admin-shell {
+  min-height: 100dvh;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 3rem;
+  color: var(--encore-ink);
+}
+
+.admin-shell__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: baseline;
+  margin-bottom: 1rem;
+}
+
+.admin-shell__brand {
+  font-family: var(--encore-font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--encore-ink);
+  text-decoration: none;
+  margin-right: 0.5rem;
+}
+
+.admin-shell__badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--encore-muted);
+  border: 1px solid var(--encore-border);
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+}
+
+.admin-shell__email,
+.admin-shell__muted {
+  color: var(--encore-muted);
+  font-size: 0.875rem;
+}
+
+.admin-shell__error,
+.admin-page__error {
+  color: var(--encore-danger);
+}
+
+.admin-shell__back {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+.admin-shell__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--encore-border);
+}
+
+.admin-shell__link {
+  text-decoration: none;
+  color: var(--encore-muted);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--encore-radius);
+}
+
+.admin-shell__link--active,
+.admin-shell__link:hover {
+  color: var(--encore-ink);
+  background: var(--encore-surface);
+}
+
+.admin-page__title {
+  font-family: var(--encore-font-display);
+  font-size: 1.75rem;
+  margin: 0 0 1rem;
+}
+
+.admin-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.admin-kpi {
+  background: var(--encore-surface);
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.admin-kpi span {
+  font-size: 0.75rem;
+  color: var(--encore-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.admin-kpi strong {
+  font-size: 1.35rem;
+  font-family: var(--encore-font-display);
+}
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.admin-toolbar input,
+.admin-toolbar select,
+.admin-page input,
+.admin-page select {
+  min-height: 40px;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+  font: inherit;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 0.5rem 0.4rem;
+  border-bottom: 1px solid var(--encore-border);
+}
+
+.admin-table th {
+  color: var(--encore-muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.admin-mono,
+.admin-pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+.admin-pre {
+  background: var(--encore-surface);
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  padding: 1rem;
+  overflow: auto;
+}
+
+.admin-dl {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0.35rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.admin-dl dt {
+  color: var(--encore-muted);
+  font-size: 0.875rem;
+}
+
+.admin-page h2 {
+  font-family: var(--encore-font-display);
+  font-size: 1.15rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.admin-product-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.admin-chip {
+  border: 1px solid var(--encore-border);
+  background: transparent;
+  color: var(--encore-ink);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.admin-chip--active {
+  background: var(--encore-ink);
+  color: var(--encore-bg, #fffdf8);
+  border-color: var(--encore-ink);
+}
+
+.admin-kpi-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.admin-path-viewer {
+  margin: 1rem 0;
+  padding: 0.75rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  max-height: 12rem;
+  overflow: auto;
+}
+
+.analytics-notice {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: color-mix(in srgb, var(--encore-surface, #fffdf8) 92%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+  font-size: 0.9rem;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.analytics-notice p {
+  margin: 0;
+  flex: 1 1 16rem;
+  color: var(--encore-muted);
+}
+
+.analytics-notice button {
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--encore-radius);
+  border: 1px solid var(--encore-border);
+  background: var(--encore-surface);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }

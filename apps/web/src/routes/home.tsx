@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { listPlayerGames, type PlayerCatalogEntry } from '../games/registry.js';
-import { clearSignedIn, getSignedInEmail, signOut } from '../lib/auth.js';
+import { fetchAuthMeta, getAuthUser, signOut } from '../lib/auth.js';
 import { enterDelay } from '../lib/enter-delay.js';
+import { startSessionKeepalive } from '../lib/session-keepalive.js';
+import { canAccessAdminPanel, parseRole } from '@encore/shared';
 
 function ModeRail({ gameId }: { gameId: string }) {
   return (
@@ -51,10 +53,28 @@ function GameRow({ entry, index }: { entry: PlayerCatalogEntry; index: number })
 export function Home() {
   const games = listPlayerGames();
   const [accountEmail, setAccountEmail] = useState<string | null>(null);
+  const [isStaff, setIsStaff] = useState(false);
+  const [accountsEnabled, setAccountsEnabled] = useState(true);
 
   useEffect(() => {
-    setAccountEmail(getSignedInEmail());
+    void fetchAuthMeta()
+      .then((m) => setAccountsEnabled(m.accountsEnabled))
+      .catch(() => setAccountsEnabled(false));
+    void getAuthUser()
+      .then((u) => {
+        setAccountEmail(u?.email ?? null);
+        setIsStaff(u ? canAccessAdminPanel(parseRole(u.role)) : false);
+      })
+      .catch(() => {
+        setAccountEmail(null);
+        setIsStaff(false);
+      });
   }, []);
+
+  useEffect(() => {
+    if (!accountEmail) return;
+    return startSessionKeepalive();
+  }, [accountEmail]);
 
   return (
     <div className="home">
@@ -63,17 +83,22 @@ export function Home() {
       <div className="home-account">
         {accountEmail ? (
           <>
-            <span className="home-account__email" title={accountEmail}>
-              Signed in
-            </span>
+            {isStaff ? (
+              <Link to="/admin" className="home-account__link encore-focus-ring">
+                Admin
+              </Link>
+            ) : null}
+            <Link to="/account" className="home-account__link encore-focus-ring" title={accountEmail}>
+              Account
+            </Link>
             <button
               type="button"
               className="home-account__link encore-focus-ring"
               onClick={() => {
                 void signOut()
                   .then(() => {
-                    clearSignedIn();
                     setAccountEmail(null);
+                    setIsStaff(false);
                   })
                   .catch(() => undefined);
               }}
@@ -81,11 +106,11 @@ export function Home() {
               Sign out
             </button>
           </>
-        ) : (
+        ) : accountsEnabled ? (
           <Link to="/auth" className="home-account__link encore-focus-ring">
             Sign in
           </Link>
-        )}
+        ) : null}
       </div>
 
       <header className="home-hero">

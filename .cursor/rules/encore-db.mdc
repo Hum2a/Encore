@@ -1,0 +1,158 @@
+---
+description: Encore DB schema map + RLS checklist — load when editing schema/API/migrations
+globs: packages/db/**/*,apps/api/**/*,packages/shared/src/roles.ts,**/migrations/**
+alwaysApply: false
+---
+
+# Encore database map
+
+Use this map instead of re-indexing the whole schema. Source of truth: `packages/db/src/schema/` + `packages/db/sql/rls/policies.sql`.
+
+## Paths
+
+| Path | Role | Tables |
+|------|------|--------|
+| Play | `withRls` → `encore_app` + `app.current_session` / `app.current_user` | `sessions`, `plays`, `streaks`, `puzzle_pool`, `daily_index`, self-scoped `users` |
+| Identity | Owner pool (Better Auth / role ops / admin `withAdminDb`) | `users`, `auth_*`, `admin_audit`, `email_events` |
+| Analytics | Ingest via verified session + `withAdminDb`; RLS on `analytics_*` | `analytics_visitors`, `analytics_events`, `analytics_play_paths`, … |
+
+`encore_app` has **no GRANT** on `auth_*` (+ restrictive deny policies). Never query auth secrets from the play path.
+
+## ERD
+
+```mermaid
+erDiagram
+  users ||--o{ auth_session : has
+  users ||--o{ auth_account : has
+  users ||--o{ sessions : "claims"
+  users ||--o{ plays : "owns"
+  users ||--o{ streaks : "owns"
+  sessions ||--o{ plays : "has"
+  sessions ||--o{ streaks : "has"
+  users ||--o{ admin_audit : "acts"
+  users ||--o{ analytics_visitors : "merges"
+  analytics_visitors ||--o{ analytics_events : "emits"
+  analytics_visitors ||--o{ analytics_play_paths : "paths"
+  plays ||--o| analytics_play_paths : "has"
+  puzzle_pool ||--o{ daily_index : "indexes"
+
+  analytics_visitors {
+    uuid id PK
+    uuid user_id FK
+    boolean is_staff
+  }
+
+  analytics_events {
+    uuid id PK
+    uuid visitor_id FK
+    text name
+    text ip_hash
+  }
+
+  admin_audit {
+    uuid id PK
+    uuid actor_user_id FK
+    text action
+    jsonb meta
+  }
+
+  email_events {
+    uuid id PK
+    text kind
+    text to_email
+    text status
+  }
+
+  users {
+    uuid id PK
+    text email UK
+    boolean email_verified
+    text role "user|admin|developer"
+    text name
+    text image
+    timestamptz created_at
+    timestamptz updated_at
+  }
+
+  auth_session {
+    uuid id PK
+    text token UK
+    uuid user_id FK
+    timestamptz expires_at
+  }
+
+  auth_account {
+    uuid id PK
+    uuid user_id FK
+    text provider_id
+    text password "secret"
+  }
+
+  auth_verification {
+    uuid id PK
+    text identifier
+    text value "secret"
+    timestamptz expires_at
+  }
+
+  sessions {
+    uuid id PK
+    uuid user_id FK "nullable claim"
+    timestamptz last_seen_at
+  }
+
+  plays {
+    uuid id PK
+    uuid session_id FK
+    uuid user_id FK
+    text game_id
+    text mode
+    text seed
+    text status
+  }
+
+  streaks {
+    uuid id PK
+    uuid session_id FK
+    uuid user_id FK
+    text game_id
+    int current
+  }
+
+  puzzle_pool {
+    uuid id PK
+    text game_id
+    text difficulty
+    text seed
+  }
+
+  daily_index {
+    uuid id PK
+    text game_id
+    date day
+    text difficulty
+    uuid pool_id FK
+  }
+```
+
+## RLS one-liners
+
+| Table | RLS under `encore_app` |
+|-------|------------------------|
+| `sessions` | INSERT open; SELECT/UPDATE by session (or linked user on SELECT) |
+| `plays` / `streaks` | SELECT session **or** user; **WITH CHECK** session only |
+| `users` | SELECT/UPDATE **self** only (`users_service` for owner) |
+| `puzzle_pool` / `daily_index` | SELECT if session set; no writes |
+| `auth_*` | **Denied** (REVOKE + restrictive deny); owner via service policy |
+| `admin_audit` / `email_events` | **Denied** to `encore_app`; owner/admin path only |
+
+Role column: trigger `users_guard_role` needs `app.allow_role_change=on`.
+
+## When editing schema
+
+1. Drizzle schema + migration in `packages/db`.
+2. Same PR: ENABLE + FORCE RLS + policies in `packages/db/sql/rls/policies.sql`.
+3. Keep dual path: play = `encore_app`; identity secrets = owner only.
+4. Extend `EXPECTED_TABLES` / proofs in `packages/db/src/rls.test.ts`.
+5. `npm run test:rls` green. Re-apply with `db:migrate` (runs policies.sql).
+6. Update this ERD + `packages/db/README.md` if tables/FKs change.

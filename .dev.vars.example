@@ -1,5 +1,6 @@
-# Cloudflare Workers local dev vars (apps/api)
-# Copy/sync via setup:dev-vars:merge — never commit real values
+# Cloudflare Workers — local (`wrangler dev`, no --env)
+# File: .dev.vars  (merged by setup:dev-vars:merge; mirrored to apps/api/)
+# Never commit real values
 
 # ── App ──────────────────────────────────────────────────────────────────────
 ENVIRONMENT=development
@@ -10,12 +11,18 @@ SESSION_SECRET=
 BETTER_AUTH_SECRET=
 ENABLE_ACCOUNTS=false
 WEB_ORIGIN=http://localhost:5173
+# ADMIN_EMAILS=
+# DEVELOPER_EMAILS=
+# ACCOUNT_DELETE_GRACE_DAYS=14
 # RESEND_API_KEY=
 # EMAIL_FROM=Encore <hello@encore.casa>
+# TURNSTILE_SITE_KEY=
+# TURNSTILE_SECRET_KEY=
+# GOOGLE_CLIENT_ID=
+# GOOGLE_CLIENT_SECRET=
 
-# ── Database (Phase 4) ─────────────────────────────────────────────────────
+# ── Database ─────────────────────────────────────────────────────────────────
 DATABASE_URL=
 
 # ── Internal ─────────────────────────────────────────────────────────────────
 # CRON_SECRET=
-# ANTHROPIC_API_KEY=
