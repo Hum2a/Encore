@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { afterAuthSuccess } from '../lib/auth.js';
+import { track } from '../lib/analytics.js';
 
 /** Landing after magic-link callback when BA redirects into the SPA. */
 export function AuthMagic() {
@@ -14,6 +15,7 @@ export function AuthMagic() {
         const user = await afterAuthSuccess();
         if (cancelled) return;
         if (user) {
+          track('auth.magic_ok');
           navigate('/', { replace: true });
           return;
         }

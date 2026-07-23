@@ -6,10 +6,11 @@ import { canAccessAdminPanel, parseRole } from '@encore/shared';
 
 const NAV: { to: string; end?: boolean; label: string }[] = [
   { to: '/admin', end: true, label: 'Overview' },
+  { to: '/admin/product', label: 'Product' },
   { to: '/admin/users', label: 'Users' },
   { to: '/admin/online', label: 'Online' },
   { to: '/admin/plays', label: 'Plays' },
-  { to: '/admin/analytics', label: 'Analytics' },
+  { to: '/admin/analytics', label: 'Ops stats' },
   { to: '/admin/content', label: 'Content' },
   { to: '/admin/email', label: 'Email' },
   { to: '/admin/devtools', label: 'Devtools' },

@@ -2,6 +2,8 @@ import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { getCookie, setCookie, deleteCookie } from 'hono/cookie';
 import {
+  analyticsIngestRequestSchema,
+  analyticsIngestResponseSchema,
   archiveResponseSchema,
   authUserSchema,
   canAccessAdminPanel,
@@ -28,6 +30,8 @@ import { claimSession } from './services/auth.js';
 import { createAuth } from './auth/auth.js';
 import { adminRoutes } from './routes/admin.js';
 import { syncBootstrapRole } from './services/roles.js';
+import { ingestAnalytics, mergeVisitorToUser } from './services/analytics-ingest.js';
+import { runAnalyticsJobs } from './services/analytics-jobs.js';
 
 type AppEnv = {
   Bindings: ApiEnv;
@@ -101,6 +105,53 @@ app.post('/v1/session', requireDb, async (c) => {
     sessionId,
     createdAt,
     accountsEnabled: accountsEnabled(c.env),
+  });
+  return c.json(body);
+});
+
+app.use('/v1/analytics/*', requireDb, requireSession);
+app.post('/v1/analytics/ingest', async (c) => {
+  const parsed = analyticsIngestRequestSchema.safeParse(await c.req.json().catch(() => null));
+  if (!parsed.success) {
+    return c.json({ error: 'Invalid request', details: parsed.error.flatten() }, 400);
+  }
+
+  const cf = (c.req.raw as Request & { cf?: { country?: string; botManagement?: { score?: number } } })
+    .cf;
+  const result = await ingestAnalytics(
+    c.get('db'),
+    {
+      sessionId: c.get('sessionId'),
+      userId: c.get('userId'),
+      role: c.get('role'),
+      ip: c.req.header('cf-connecting-ip') ?? null,
+      userAgent: c.req.header('user-agent') ?? null,
+      geoCountry: cf?.country ?? c.req.header('cf-ipcountry') ?? null,
+      cfBotScore: cf?.botManagement?.score ?? null,
+    },
+    parsed.data,
+  );
+
+  const secret = sessionSecret(c.env);
+  const existingVid = await verifySignedValue(getCookie(c, 'encore_vid'), secret);
+  if (!existingVid || existingVid !== result.visitorId) {
+    const signature = await signValue(result.visitorId, secret);
+    setCookie(c, 'encore_vid', `${result.visitorId}.${signature}`, {
+      httpOnly: true,
+      sameSite: 'Lax',
+      path: '/',
+      secure: c.req.url.startsWith('https'),
+      maxAge: 60 * 60 * 24 * 400,
+    });
+  }
+
+  const body = analyticsIngestResponseSchema.parse({
+    ok: true as const,
+    visitorId: result.visitorId,
+    accepted: result.accepted,
+    duplicates: result.duplicates,
+    rejected: result.rejected,
+    isNewVisitor: result.isNewVisitor,
   });
   return c.json(body);
 });
@@ -188,6 +239,16 @@ app.post('/v1/auth/claim', requireDb, requireSession, async (c) => {
 
   const db = c.get('db');
   const result = await claimSession(db, c.get('sessionId'), userId);
+  const secret = sessionSecret(c.env);
+  const visitorId = await verifySignedValue(getCookie(c, 'encore_vid'), secret);
+  if (visitorId) {
+    await mergeVisitorToUser(
+      db,
+      visitorId,
+      userId,
+      canAccessAdminPanel(c.get('role') ?? 'user'),
+    ).catch(() => undefined);
+  }
   const body = claimResponseSchema.parse({ userId, ...result });
   return c.json(body);
 });
@@ -223,4 +284,10 @@ app.get('/v1/auth/me', requireDb, async (c) => {
  */
 app.route('/v1/admin', adminRoutes);
 
-export default app;
+const worker = Object.assign(app, {
+  async scheduled(_event: ScheduledEvent, env: ApiEnv, ctx: ExecutionContext) {
+    ctx.waitUntil(runAnalyticsJobs(env));
+  },
+});
+
+export default worker;

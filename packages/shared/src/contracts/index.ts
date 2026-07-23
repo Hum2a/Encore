@@ -144,3 +144,43 @@ export const claimResponseSchema = z.object({
   migratedStreaks: z.number().int().nonnegative(),
 });
 export type ClaimResponse = z.infer<typeof claimResponseSchema>;
+
+/** Client → `POST /v1/analytics/ingest` event envelope. */
+export const analyticsClientEventSchema = z.object({
+  clientEventId: z.string().uuid(),
+  name: z.string().min(1).max(64),
+  ts: z.string().datetime(),
+  path: z.string().max(2048).optional(),
+  referrer: z.string().max(2048).optional(),
+  utmSource: z.string().max(256).optional(),
+  utmMedium: z.string().max(256).optional(),
+  utmCampaign: z.string().max(256).optional(),
+  utmContent: z.string().max(256).optional(),
+  utmTerm: z.string().max(256).optional(),
+  via: z.string().max(256).optional(),
+  deviceClass: z.string().max(64).optional(),
+  language: z.string().max(32).optional(),
+  screen: z.string().max(32).optional(),
+  props: z.record(z.unknown()).optional(),
+  /** Base64 gzip play-path blob (optional; playId in props). */
+  pathBlobBase64: z.string().max(500_000).optional(),
+  playId: z.string().uuid().optional(),
+  moveCount: z.number().int().nonnegative().optional(),
+});
+export type AnalyticsClientEvent = z.infer<typeof analyticsClientEventSchema>;
+
+export const analyticsIngestRequestSchema = z.object({
+  visitorId: z.string().uuid().optional(),
+  events: z.array(analyticsClientEventSchema).min(1).max(100),
+});
+export type AnalyticsIngestRequest = z.infer<typeof analyticsIngestRequestSchema>;
+
+export const analyticsIngestResponseSchema = z.object({
+  ok: z.literal(true),
+  visitorId: z.string().uuid(),
+  accepted: z.number().int().nonnegative(),
+  duplicates: z.number().int().nonnegative(),
+  rejected: z.number().int().nonnegative(),
+  isNewVisitor: z.boolean(),
+});
+export type AnalyticsIngestResponse = z.infer<typeof analyticsIngestResponseSchema>;

@@ -46,6 +46,7 @@ import { completePlay, startPlay } from '../lib/plays.js';
 import { fetchStats } from '../lib/stats.js';
 import { ensureSession } from '../lib/session.js';
 import { useDevTools } from '../lib/dev-mode.js';
+import { track, trackPlayPath } from '../lib/analytics.js';
 import GenerateWorker from '../workers/generate.worker?worker';
 
 export type GameMode = 'daily' | 'practice' | 'archive';
@@ -241,7 +242,16 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 ...(date ? { date } : {}),
                 seed: practiceToken ?? crypto.randomUUID(),
               });
-              if (!cancelled) playIdRef.current = play.id;
+              if (!cancelled) {
+                playIdRef.current = play.id;
+                track('play.start', {
+                  playId: play.id,
+                  gameId: game,
+                  mode,
+                  difficulty: saved.difficulty || difficulty,
+                  resumed: true,
+                });
+              }
             } catch {
               // Play recording requires DATABASE_URL — local puzzle still works
             }
@@ -278,6 +288,12 @@ export function GameHost({ mode }: { mode: GameMode }) {
               seed: token,
             });
             playIdRef.current = play.id;
+            track('play.start', {
+              playId: play.id,
+              gameId: game,
+              mode,
+              difficulty,
+            });
           } catch {
             // Play recording requires DATABASE_URL — local puzzle still works
           }
@@ -324,6 +340,17 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
       playStateRef.current = result.state;
       setPlayState(result.state);
+      if (game === 'zip' && playIdRef.current) {
+        const zip = result.state as ZipPlayState;
+        const cols = zip.puzzle.cols;
+        const path = zip.path ?? [];
+        if (path.length > 0 && path.length % 5 === 0) {
+          void trackPlayPath(
+            playIdRef.current,
+            path.map((cell) => ({ r: Math.floor(cell / cols), c: cell % cols })),
+          );
+        }
+      }
       if (result.solved) {
         setRunning(false);
         setCelebrating(true);
@@ -337,8 +364,24 @@ export function GameHost({ mode }: { mode: GameMode }) {
           );
         }
         if (playIdRef.current) {
+          const pid = playIdRef.current;
+          if (game === 'zip') {
+            const zip = result.state as ZipPlayState;
+            const cols = zip.puzzle.cols;
+            const path = zip.path ?? [];
+            void trackPlayPath(
+              pid,
+              path.map((cell) => ({ r: Math.floor(cell / cols), c: cell % cols })),
+            );
+          }
+          track('play.complete', {
+            playId: pid,
+            gameId: game,
+            mode,
+            elapsedMs: elapsedRef.current,
+          });
           void completePlay({
-            playId: playIdRef.current,
+            playId: pid,
             status: 'completed',
             elapsedMs: elapsedRef.current,
           })
@@ -349,7 +392,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
       return true;
     },
-    [game],
+    [game, mode],
   );
 
   const onUndo = useCallback(() => {

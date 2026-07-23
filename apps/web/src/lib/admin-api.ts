@@ -64,4 +64,47 @@ export const adminApi = {
       { method: 'POST' },
     ),
   assignableRoles: () => adminFetch<{ assignable: string[] }>('/roles/assignable'),
+  productEvents: (opts: { limit?: number; name?: string; staff?: boolean; visitorId?: string } = {}) => {
+    const qs = new URLSearchParams();
+    if (opts.limit) qs.set('limit', String(opts.limit));
+    if (opts.name) qs.set('name', opts.name);
+    if (opts.staff) qs.set('staff', '1');
+    if (opts.visitorId) qs.set('visitorId', opts.visitorId);
+    return adminFetch<{ events: Record<string, unknown>[] }>(`/product/events?${qs}`);
+  },
+  productAcquisition: (days = 14) =>
+    adminFetch<Record<string, unknown>>(`/product/acquisition?days=${days}`),
+  productFunnels: (days = 14) =>
+    adminFetch<{ days: number; steps: Record<string, unknown>[] }>(`/product/funnels?days=${days}`),
+  productGames: (days = 14) =>
+    adminFetch<{ byGame: Record<string, unknown>[] }>(`/product/games?days=${days}`),
+  productRetention: (days = 30) =>
+    adminFetch<{ cohorts: Record<string, unknown>[] }>(`/product/retention?days=${days}`),
+  productVisitors: (q = '', limit = 40) =>
+    adminFetch<{ visitors: Record<string, unknown>[] }>(
+      `/product/visitors?q=${encodeURIComponent(q)}&limit=${limit}`,
+    ),
+  productVisitor: (id: string) => adminFetch<Record<string, unknown>>(`/product/visitors/${id}`),
+  productVisitorExport: (id: string) =>
+    adminFetch<Record<string, unknown>>(`/product/visitors/${id}/export`),
+  productVisitorDelete: (id: string) =>
+    adminFetch<{ ok: true }>(`/product/visitors/${id}`, { method: 'DELETE' }),
+  productPlayPath: (playId: string) =>
+    adminFetch<Record<string, unknown>>(`/product/plays/${playId}/path`),
+  productUserExport: (id: string) =>
+    adminFetch<Record<string, unknown>>(`/product/users/${id}/export`),
+  productUserDelete: (id: string) =>
+    adminFetch<{ ok: true }>(`/product/users/${id}`, { method: 'DELETE' }),
+  productRollups: (day?: string) =>
+    adminFetch<{ ok: true; day: string }>('/product/rollups', {
+      method: 'POST',
+      body: JSON.stringify(day ? { day } : {}),
+    }),
+  productCleanup: (body: { olderThanDays?: number; dryRun?: boolean }) =>
+    adminFetch<Record<string, unknown>>('/product/cleanup', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  productDigest: (days = 7) =>
+    adminFetch<Record<string, unknown>>(`/product/digest?days=${days}`),
 };

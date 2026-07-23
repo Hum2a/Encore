@@ -64,6 +64,13 @@
 - `npm run test:rls` must stay green (PGlite proves FORCE catalog, cross-tenant deny, auth deny).
 - Schema map (do not re-index blindly): [`.cursor/rules/encore-db.mdc`](.cursor/rules/encore-db.mdc) and [`packages/db/README.md`](packages/db/README.md).
 
+### Analytics (first-party)
+
+- Product analytics is **first-party only** (`@encore/analytics` + `POST /v1/analytics/ingest` + Neon). No third-party trackers.
+- Every visit creates/touches a visitor (`encore_vid`); events micro-batch from the web shell. Puzzle path capture is observe-only — do not add a second input codepath.
+- Never return `ip_raw` from admin APIs (hash only). Never log passwords. Staff events are tagged `is_staff`.
+- Admin UI: `/admin/product`. Alerts/digests via `ANALYTICS_ALERT_EMAIL` + Resend. See ADR `0010-first-party-analytics`.
+
 ## Conventions
 
 - **Package manager:** npm workspaces. Scripts: `<domain>:<action>` (bare only for aggregates: `dev`, `build`, `check`, `ship-it`, `doctor`, `setup`).
