@@ -166,6 +166,10 @@ body {
   white-space: nowrap;
 }
 
+.auth-page--wide {
+  max-width: 36rem;
+}
+
 .auth-page {
   max-width: 24rem;
   margin: 0 auto;

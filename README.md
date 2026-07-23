@@ -66,4 +66,4 @@ See [ENV.md](ENV.md) for per-env `.env` / `.dev.vars` files, secrets, and hostna
 
 ## Phase
 
-**P3** complete — touch-first shell, stub game, PWA, session bootstrap. Next: **P4** (persistence, auth, RLS).
+Platform through **P4+** (persistence, Better Auth, RLS, admin, analytics) is in place. Auth hardening (account settings, abuse controls, short sessions, optional Google / MFA) ships with migrations `0005`–`0006`. Games (Zip live; Patches/Wend TBD) remain guest-playable.

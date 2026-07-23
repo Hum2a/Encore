@@ -36,6 +36,20 @@
       "when": 4,
       "tag": "0004_analytics",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 5,
+      "tag": "0005_auth_hardening",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 6,
+      "tag": "0006_passkeys",
+      "breakpoints": true
     }
   ]
 }

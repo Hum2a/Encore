@@ -1,41 +1,59 @@
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from '@better-auth/drizzle-adapter';
-import { magicLink } from 'better-auth/plugins';
+import { passkey } from '@better-auth/passkey';
+import { magicLink, twoFactor } from 'better-auth/plugins';
 import { betterAuthSchema } from '@encore/db';
 import { drizzle } from 'drizzle-orm/neon-serverless';
 import type { Pool } from '@neondatabase/serverless';
 import type { ApiEnv } from '../env.js';
 import { accountsEnabled, webOrigin } from '../env.js';
+import { allowedOrigins, authSecret, isDevelopment } from '../lib/secrets.js';
 import {
   sendMagicLinkEmail,
   sendPasswordResetEmail,
   sendVerificationEmail,
 } from '../services/email.js';
+import { assertPasswordAllowed } from '../services/password-policy.js';
+
+function passkeyRp(env: ApiEnv): { rpID: string; rpName: string; origin: string } {
+  const origin = webOrigin(env);
+  try {
+    const host = new URL(origin).hostname;
+    return { rpID: host === '127.0.0.1' ? 'localhost' : host, rpName: 'Encore', origin };
+  } catch {
+    return { rpID: 'localhost', rpName: 'Encore', origin: 'http://localhost:5173' };
+  }
+}
 
 type WaitUntil = (promise: Promise<unknown>) => void;
 
 /**
- * @param waitUntil — Cloudflare `ExecutionContext.waitUntil`. Required so Resend
- *   fetches are not cancelled when the auth response returns (BA fires email with `void`).
+ * @param waitUntil — Cloudflare `ExecutionContext.waitUntil`.
  */
 export function createAuth(env: ApiEnv, pool: Pool, waitUntil?: WaitUntil) {
   const origin = webOrigin(env);
-  const isDev = (env.ENVIRONMENT ?? 'development') === 'development';
-  // Auth handler lives on the API Worker; local Vite is a different origin.
+  const isDev = isDevelopment(env);
   const baseURL = isDev ? 'http://localhost:8787' : origin;
-  const secret = env.BETTER_AUTH_SECRET ?? env.SESSION_SECRET ?? 'dev-insecure-auth-secret';
+  const secret = authSecret(env);
   const db = drizzle(pool, { schema: betterAuthSchema });
 
-  /** Keep email work alive after the HTTP response (Workers + local wrangler). */
   const scheduleEmail = (task: Promise<unknown>) => {
     if (waitUntil) {
       waitUntil(task);
       return;
     }
-    // Non-Worker callers (tests): still await via floating promise is unsafe —
-    // prefer waitUntil in production paths; tests don't send mail.
     void task;
   };
+
+  const socialProviders =
+    env.GOOGLE_CLIENT_ID?.trim() && env.GOOGLE_CLIENT_SECRET?.trim()
+      ? {
+          google: {
+            clientId: env.GOOGLE_CLIENT_ID.trim(),
+            clientSecret: env.GOOGLE_CLIENT_SECRET.trim(),
+          },
+        }
+      : undefined;
 
   return betterAuth({
     database: drizzleAdapter(db, {
@@ -44,7 +62,7 @@ export function createAuth(env: ApiEnv, pool: Pool, waitUntil?: WaitUntil) {
     }),
     secret,
     baseURL,
-    trustedOrigins: [origin, baseURL, 'http://localhost:5173', 'http://localhost:8787'],
+    trustedOrigins: allowedOrigins(env),
     user: {
       additionalFields: {
         role: {
@@ -54,6 +72,29 @@ export function createAuth(env: ApiEnv, pool: Pool, waitUntil?: WaitUntil) {
           input: false,
         },
       },
+      changeEmail: {
+        enabled: true,
+        sendChangeEmailVerification: async ({
+          user,
+          newEmail,
+          url,
+        }: {
+          user: { email: string };
+          newEmail: string;
+          url: string;
+        }) => {
+          if (!accountsEnabled(env)) return;
+          const task = sendVerificationEmail(env, newEmail, url);
+          scheduleEmail(task);
+          await task;
+          void user;
+        },
+      },
+    },
+    session: {
+      expiresIn: 60 * 5,
+      updateAge: 60,
+      freshAge: 60 * 5,
     },
     databaseHooks: {
       user: {
@@ -61,7 +102,6 @@ export function createAuth(env: ApiEnv, pool: Pool, waitUntil?: WaitUntil) {
           before: async (user) => ({
             data: {
               ...user,
-              // Force default — clients cannot request elevated roles.
               role: 'user',
             },
           }),
@@ -76,12 +116,15 @@ export function createAuth(env: ApiEnv, pool: Pool, waitUntil?: WaitUntil) {
         sameSite: 'lax',
         secure: baseURL.startsWith('https'),
         path: '/',
+        httpOnly: true,
       },
     },
+    ...(socialProviders ? { socialProviders } : {}),
     emailAndPassword: {
       enabled: true,
       requireEmailVerification: true,
       minPasswordLength: 8,
+      maxPasswordLength: 128,
       revokeSessionsOnPasswordReset: true,
       sendResetPassword: async ({ user, url }) => {
         if (!accountsEnabled(env)) return;
@@ -95,8 +138,6 @@ export function createAuth(env: ApiEnv, pool: Pool, waitUntil?: WaitUntil) {
       autoSignInAfterVerification: true,
       sendVerificationEmail: async ({ user, url }) => {
         if (!accountsEnabled(env)) return;
-        // Await so sign-up/resend cannot return 200 before the send attempt finishes.
-        // Also register waitUntil so the isolate does not tear down mid-fetch.
         const task = sendVerificationEmail(env, user.email, url);
         scheduleEmail(task);
         await task;
@@ -112,8 +153,17 @@ export function createAuth(env: ApiEnv, pool: Pool, waitUntil?: WaitUntil) {
           await task;
         },
       }),
+      twoFactor({
+        issuer: 'Encore',
+      }),
+      passkey({
+        ...passkeyRp(env),
+      }),
     ],
   });
 }
 
 export type EncoreAuth = ReturnType<typeof createAuth>;
+
+/** Shared password gate for custom account routes. */
+export { assertPasswordAllowed };

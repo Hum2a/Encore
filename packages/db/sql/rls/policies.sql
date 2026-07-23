@@ -21,7 +21,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
 TO encore_app;
 
 REVOKE ALL PRIVILEGES ON TABLE auth_session, auth_account, auth_verification FROM encore_app;
-REVOKE ALL PRIVILEGES ON TABLE admin_audit, email_events FROM encore_app;
+REVOKE ALL PRIVILEGES ON TABLE admin_audit, email_events, auth_login_attempts, two_factor, passkey FROM encore_app;
 REVOKE ALL PRIVILEGES ON TABLE
   analytics_visitors, analytics_devices, analytics_events, analytics_play_paths,
   analytics_daily_rollups, analytics_bot_rejects, analytics_alert_state
@@ -161,6 +161,30 @@ DROP POLICY IF EXISTS email_events_service ON email_events;
 DROP POLICY IF EXISTS email_events_deny_app ON email_events;
 CREATE POLICY email_events_service ON email_events FOR ALL USING (true) WITH CHECK (true);
 CREATE POLICY email_events_deny_app ON email_events AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+ALTER TABLE auth_login_attempts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE auth_login_attempts FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS auth_login_attempts_service ON auth_login_attempts;
+DROP POLICY IF EXISTS auth_login_attempts_deny_app ON auth_login_attempts;
+CREATE POLICY auth_login_attempts_service ON auth_login_attempts FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY auth_login_attempts_deny_app ON auth_login_attempts AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+ALTER TABLE two_factor ENABLE ROW LEVEL SECURITY;
+ALTER TABLE two_factor FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS two_factor_service ON two_factor;
+DROP POLICY IF EXISTS two_factor_deny_app ON two_factor;
+CREATE POLICY two_factor_service ON two_factor FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY two_factor_deny_app ON two_factor AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+ALTER TABLE passkey ENABLE ROW LEVEL SECURITY;
+ALTER TABLE passkey FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS passkey_service ON passkey;
+DROP POLICY IF EXISTS passkey_deny_app ON passkey;
+CREATE POLICY passkey_service ON passkey FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY passkey_deny_app ON passkey AS RESTRICTIVE FOR ALL TO encore_app
   USING (false) WITH CHECK (false);
 
 -- ── Analytics (visitor-scoped writes for encore_app; service reads for admin) ─

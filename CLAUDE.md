@@ -42,18 +42,22 @@
 - Magic link, verification, and password-reset tokens are single-use and short-lived (BA defaults / plugin TTL).
 - Never log secrets or full magic/reset/verify URLs outside `ENVIRONMENT=development`.
 - Resend from-addresses in staging/prod must be `@encore.casa` (`magic@` / `verify@` / `reset@`; fallback `hello@`). No `onboarding@resend.dev` outside local development.
-- Guest progress is claimable **once** per anon session after auth (`POST /v1/auth/claim`).
-- No third-party OAuth in this phase.
+- Guest progress is claimable **once** per anon session after auth (`POST /v1/auth/claim`); already-claimed sessions → **409**.
+- Google OAuth is optional when `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` are set. Optional MFA: TOTP + passkeys (Better Auth plugins).
+- Abuse controls: Turnstile on auth forms, login lockout (10/10m), HIBP password checks, generic public errors.
+- Account settings at `/account` (`/v1/account/*`): profile, password, email change, sessions/revoke-all, export, soft-delete.
+- Soft-delete + grace (`ACCOUNT_DELETE_GRACE_DAYS`); hard purge unlinks plays/streaks (`user_id = null`) and wipes identity/BA/email_events/analytics. Staff DSAR: `/v1/admin/users/:id/gdpr`.
+- BA sessions ~5m with rotation + web keepalive; sign-out rotates `encore_session`. Canonical host apex `encore.casa` (www → apex); staging crons off.
 - Auth UI and transactional emails use Encore branding only (no third-party puzzle IP).
 
 ### Roles (RBAC)
 
 - Exactly three application roles on `users.role`: **`user`** (default), **`admin`**, **`developer`**.
-- **Admin panel** (future UI + `/v1/admin/*`): `admin` and `developer` only — use `canAccessAdminPanel` / `requireStaff`. Ordinary `user` is always denied.
+- **Admin panel** (`/v1/admin/*`, `/admin` UI): `admin` and `developer` only — use `canAccessAdminPanel` / `requireStaff`. Ordinary `user` is always denied.
 - **Privilege order:** `user` < `admin` < `developer`. Bootstrap/env elevation never downgrades.
 - **Clients never set roles.** Better Auth `role` field is `input: false`; signup hooks force `user`.
-- **DB enforces role changes:** trigger `users_guard_role` requires `set_config('app.allow_role_change', 'on', true)` in-transaction. No public role-mutation API in this phase.
-- **Elevation paths only:** (1) `DEVELOPER_EMAILS` / `ADMIN_EMAILS` allowlists on session resolve; (2) ops promote scripts `auth:promote:admin[:staging|:prod]` / `auth:promote:developer[:staging|:prod]` (or `auth:grant-role` with `ENCORE_ENV`).
+- **DB enforces role changes:** trigger `users_guard_role` requires `set_config('app.allow_role_change', 'on', true)` in-transaction. Staff role APIs exist under `/v1/admin/*` (audit-logged); no public self-serve role API.
+- **Elevation paths:** (1) `DEVELOPER_EMAILS` / `ADMIN_EMAILS` allowlists on session resolve; (2) ops promote scripts `auth:promote:admin[:staging|:prod]` / `auth:promote:developer[:staging|:prod]` (or `auth:grant-role` with `ENCORE_ENV`); (3) staff admin role mutations.
 - Never put role allowlists in the client bundle. Treat role grants like secrets/ops.
 
 ### RLS (database)
@@ -80,7 +84,7 @@
 - **Imports:** path aliases `@encore/...`; barrels via `index.ts`; no deep `../../..` imports.
 - **Naming:** kebab-case files, PascalCase components; tests co-located.
 - **DB:** Drizzle is source of truth; RLS forced on every table — see **RLS (database)** invariants + schema map.
-- **Auth:** Better Auth (password + magic link + verify + reset via Resend) + anon play sessions + claim; roles `user`/`admin`/`developer`; flagged `ENABLE_ACCOUNTS`.
+- **Auth:** Better Auth (password + magic + verify + reset + optional Google/TOTP/passkeys via Resend) + anon play sessions + claim-once; roles `user`/`admin`/`developer`; flagged `ENABLE_ACCOUNTS`.
 - **Secrets:** never committed, never in client bundle, never in Cursor context.
 - **Docs:** update README/ENV/ADR in the same change as meaningful decisions.
 - **Definition of done:** `npm run check && npm run test:ci && npm run build` green; drift checks (`rules:check`, `ignore:check`, `version:sync --check`) pass.

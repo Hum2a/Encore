@@ -41,6 +41,7 @@ import {
   recomputeDailyRollups,
   searchVisitors,
 } from '../services/analytics-admin.js';
+import { exportIdentityBundle, hardPurgeUser } from '../services/account.js';
 import { withAdminDb } from '../db/client.js';
 import {
   sendMagicLinkEmail,
@@ -137,19 +138,25 @@ admin.post('/users/:id/resend-verification', async (c) => {
   const detail = await getUserDetail(c.get('db'), c.req.param('id'));
   if (!detail) return c.json({ error: 'Not found' }, 404);
   const email = String(detail.user.email);
-  const origin = webOrigin(c.env);
-  const url = `${origin}/auth/verify`;
-  const status = await sendVerificationEmail(c.env, email, url);
-  await recordEmailEvent(c.get('db'), 'verify', email, status);
+  const { createAuth } = await import('../auth/auth.js');
+  const auth = createAuth(c.env, c.get('db'), (p) => c.executionCtx.waitUntil(p));
+  try {
+    await auth.api.sendVerificationEmail({
+      body: { email, callbackURL: `${webOrigin(c.env)}/auth/verify` },
+    });
+  } catch {
+    return c.json({ error: 'Could not send verification email' }, 400);
+  }
+  await recordEmailEvent(c.get('db'), 'verify', email, 'sent');
   const actorId = c.get('userId');
   if (actorId) {
     await withAdminDb(c.get('db'), async (q) => {
       await writeAudit(q, actorId, 'user.resend_verification', 'user', c.req.param('id'), {
-        status,
+        status: 'sent',
       });
     });
   }
-  return c.json({ ok: true, status });
+  return c.json({ ok: true, status: 'sent' });
 });
 
 admin.get('/online', async (c) => {
@@ -402,6 +409,23 @@ admin.get('/roles/assignable', (c) => {
   const actor = parseRole(c.get('role'));
   const assignable = (['user', 'admin', 'developer'] as const).filter((r) => canAssignRole(actor, r));
   return c.json({ assignable });
+});
+
+admin.get('/users/:id/gdpr', async (c) => {
+  const data = await exportIdentityBundle(c.get('db'), c.req.param('id'));
+  if (!data.user) return c.json({ error: 'Not found' }, 404);
+  return c.json(data);
+});
+
+admin.delete('/users/:id/gdpr', async (c) => {
+  const actorId = c.get('userId');
+  if (!actorId) return c.json({ error: 'Unauthorized' }, 401);
+  const id = c.req.param('id');
+  await hardPurgeUser(c.get('db'), id);
+  await withAdminDb(c.get('db'), async (q) => {
+    await writeAudit(q, actorId, 'user.gdpr.purge', 'user', id, {});
+  });
+  return c.json({ ok: true });
 });
 
 export { admin as adminRoutes };

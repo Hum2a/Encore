@@ -15,7 +15,19 @@ test.describe('Auth UI', () => {
 
   test('forgot-password page renders', async ({ page }) => {
     await page.goto('/auth/forgot');
-    await expect(page.getByRole('heading', { name: 'Forgot password', level: 1 })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Reset password', level: 1 })).toBeVisible();
     await expect(page.getByLabel(/email/i)).toBeVisible();
+  });
+
+  test('sign-up requires confirm password', async ({ page }) => {
+    await page.goto('/auth/sign-up');
+    await expect(page.getByRole('heading', { name: 'Create account', level: 1 })).toBeVisible();
+    await expect(page.getByLabel('Password', { exact: true })).toBeVisible();
+    await expect(page.getByLabel(/confirm password/i)).toBeVisible();
+  });
+
+  test('account page redirects unsigned users to auth', async ({ page }) => {
+    await page.goto('/account');
+    await expect(page).toHaveURL(/\/auth/);
   });
 });

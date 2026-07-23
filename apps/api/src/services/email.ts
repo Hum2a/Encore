@@ -99,7 +99,8 @@ async function sendResend(
 
   const url = env.DATABASE_URL?.trim();
   if (url) {
-    void recordEmailEvent(createDbPool(url), kind, to, status, providerId);
+    // Await so Workers do not drop the audit write when the email task finishes.
+    await recordEmailEvent(createDbPool(url), kind, to, status, providerId);
   }
   return status;
 }

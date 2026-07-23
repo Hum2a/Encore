@@ -27,6 +27,14 @@ export type ApiEnv = {
   ANALYTICS_ALERT_EMAIL?: string;
   /** Optional HMAC salt for IP hashing (defaults to SESSION_SECRET). */
   ANALYTICS_IP_SALT?: string;
+  /** Soft-delete grace period in days (default 14). */
+  ACCOUNT_DELETE_GRACE_DAYS?: string;
+  /** Cloudflare Turnstile */
+  TURNSTILE_SITE_KEY?: string;
+  TURNSTILE_SECRET_KEY?: string;
+  /** Google OAuth */
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
 };
 
 export type SessionVariables = {

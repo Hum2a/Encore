@@ -51,7 +51,7 @@ npm run secrets:sync -- all
 npm run secrets:sync -- staging preview
 ```
 
-Uploads non-empty allowlisted keys only: `SESSION_SECRET`, `BETTER_AUTH_SECRET`, `DATABASE_URL`, `RESEND_API_KEY`, `CRON_SECRET`. Plain wrangler `[vars]` (`ENABLE_ACCOUNTS`, `EMAIL_FROM`, `WEB_ORIGIN`, …) are not secrets.
+Uploads non-empty allowlisted keys only: `SESSION_SECRET`, `BETTER_AUTH_SECRET`, `DATABASE_URL`, `RESEND_API_KEY`, `CRON_SECRET`, `TURNSTILE_SECRET_KEY`, `GOOGLE_CLIENT_SECRET`, `ANALYTICS_IP_SALT`. Plain wrangler `[vars]` (`ENABLE_ACCOUNTS`, `EMAIL_FROM`, `WEB_ORIGIN`, `TURNSTILE_SITE_KEY`, `GOOGLE_CLIENT_ID`, `ADMIN_EMAILS`, …) can be dashboard/vars.
 
 Staging/production wrangler vars already set `ENABLE_ACCOUNTS=true` and `EMAIL_FROM=Encore <hello@encore.casa>` (domain must be verified in Resend — DKIM/SPF on `encore.casa`).
 
@@ -104,6 +104,11 @@ Optional flags: `--easy=N --medium=N --hard=N --out=path --concurrency=N`.
 | `EMAIL_FROM_RESET`   | No               | Override; default `Encore <reset@encore.casa>`          |
 | `ADMIN_EMAILS`       | No               | Comma-separated emails auto-elevated to `admin`         |
 | `DEVELOPER_EMAILS`   | No               | Comma-separated emails auto-elevated to `developer`     |
+| `ACCOUNT_DELETE_GRACE_DAYS` | No        | Soft-delete grace before hard purge (default `14`)      |
+| `TURNSTILE_SITE_KEY` | Prod recommend   | Cloudflare Turnstile site key (exposed via `/v1/auth/me`) |
+| `TURNSTILE_SECRET_KEY` | Prod recommend | Turnstile secret; required outside development when set gate |
+| `GOOGLE_CLIENT_ID`   | No               | Google OAuth client id (enables “Continue with Google”) |
+| `GOOGLE_CLIENT_SECRET` | No             | Google OAuth client secret (sync via `secrets:sync`)    |
 | `ANALYTICS_ALERT_EMAIL` | No            | Resend destination for analytics alerts + weekly digests |
 | `ANALYTICS_IP_SALT`  | No               | Optional salt for IP hashing (defaults unused; SHA-256 of IP) |
 
@@ -151,14 +156,19 @@ ENCORE_ENV=staging npm run auth:grant-role -- you@example.com developer
 | Email verification | BA + Resend | `verify@encore.casa` |
 | Magic link sign-in | BA magicLink plugin | `magic@encore.casa` |
 | Password reset | BA `sendResetPassword` | `reset@encore.casa` |
-| Guest claim after login | `POST /v1/auth/claim` | — |
-| Sign-out | BA + `POST /v1/auth/sign-out` | — |
+| Google OAuth | BA social provider (when `GOOGLE_*` set) | — |
+| Turnstile + lockout + HIBP | `POST /v1/auth/preflight` (+ `login-result`) | — |
+| Account settings | `/v1/account/*` + SPA `/account` | — |
+| Guest claim after login | `POST /v1/auth/claim` (claim-once → 409) | — |
+| Sign-out | BA + `POST /v1/auth/sign-out` (rotates `encore_session`) | — |
 
-Password sign-in requires a verified email. Anon play sessions (`encore_session` / `POST /v1/session`) stay separate from Better Auth sessions.
+Password sign-in requires a verified email. Passwords: min 8 / max 128 + HIBP. Lockout: 10 failures / 10 minutes per email+IP. BA sessions expire in ~5 minutes with `updateAge` rotation; the web keepalive pings `/v1/auth/me` while the tab is visible. Canonical host is apex `encore.casa` (`www` → apex). Staging Worker crons are off. Anon play sessions (`encore_session` / `POST /v1/session`) stay separate from Better Auth sessions.
 
 In `ENVIRONMENT=development` without `RESEND_API_KEY`, auth links are logged to the Worker console (dev from may be `onboarding@resend.dev`). Staging/production must send from `@encore.casa` only.
 
 Local web: Vite proxies `/api/auth` and `/v1` → `http://127.0.0.1:8787` (not `localhost` — Wrangler listens on IPv4 only). Worker `run_worker_first` includes `/api/auth/*` so Static Assets do not swallow auth routes. Worker needs `nodejs_compat` (see `apps/api/wrangler.toml`).
+
+Auth routes also use in-isolate `rateLimitAuth` (soft). For production edge-wide limits, configure Cloudflare Rate Limiting / WAF on `/api/auth/*` and sensitive `/v1/auth/*`.
 
 Staging email smoke (three from-addresses):
 

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { listPlayerGames, type PlayerCatalogEntry } from '../games/registry.js';
-import { getAuthUser, signOut } from '../lib/auth.js';
+import { fetchAuthMeta, getAuthUser, signOut } from '../lib/auth.js';
 import { enterDelay } from '../lib/enter-delay.js';
+import { startSessionKeepalive } from '../lib/session-keepalive.js';
 import { canAccessAdminPanel, parseRole } from '@encore/shared';
 
 function ModeRail({ gameId }: { gameId: string }) {
@@ -53,8 +54,12 @@ export function Home() {
   const games = listPlayerGames();
   const [accountEmail, setAccountEmail] = useState<string | null>(null);
   const [isStaff, setIsStaff] = useState(false);
+  const [accountsEnabled, setAccountsEnabled] = useState(true);
 
   useEffect(() => {
+    void fetchAuthMeta()
+      .then((m) => setAccountsEnabled(m.accountsEnabled))
+      .catch(() => setAccountsEnabled(false));
     void getAuthUser()
       .then((u) => {
         setAccountEmail(u?.email ?? null);
@@ -65,6 +70,11 @@ export function Home() {
         setIsStaff(false);
       });
   }, []);
+
+  useEffect(() => {
+    if (!accountEmail) return;
+    return startSessionKeepalive();
+  }, [accountEmail]);
 
   return (
     <div className="home">
@@ -78,9 +88,9 @@ export function Home() {
                 Admin
               </Link>
             ) : null}
-            <span className="home-account__email" title={accountEmail}>
-              Signed in
-            </span>
+            <Link to="/account" className="home-account__link encore-focus-ring" title={accountEmail}>
+              Account
+            </Link>
             <button
               type="button"
               className="home-account__link encore-focus-ring"
@@ -96,11 +106,11 @@ export function Home() {
               Sign out
             </button>
           </>
-        ) : (
+        ) : accountsEnabled ? (
           <Link to="/auth" className="home-account__link encore-focus-ring">
             Sign in
           </Link>
-        )}
+        ) : null}
       </div>
 
       <header className="home-hero">

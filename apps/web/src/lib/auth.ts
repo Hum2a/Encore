@@ -1,6 +1,15 @@
 import { track } from './analytics.js';
+import {
+  publicAuthError,
+  publicMagicError,
+  publicResetError,
+  publicSignInError,
+  publicSignUpError,
+} from './auth-errors.js';
+import { authPreflight, reportLoginResult } from './auth-preflight.js';
 import { apiUrl } from './session.js';
 import { authClient, type AuthUser } from './auth-client.js';
+import { safeNextPath } from './safe-next.js';
 
 export type { AuthUser };
 
@@ -9,8 +18,14 @@ function spaOrigin(): string {
   return 'http://localhost:5173';
 }
 
+function callbackWithNext(basePath: string, next?: string | null): string {
+  const n = safeNextPath(next, '/');
+  const url = new URL(basePath, spaOrigin());
+  if (n !== '/') url.searchParams.set('next', n);
+  return url.toString();
+}
+
 export async function getAuthUser(): Promise<AuthUser | null> {
-  // Prefer Encore /me so role + bootstrap elevation are authoritative.
   try {
     const res = await fetch(`${apiUrl}/v1/auth/me`, { credentials: 'include' });
     if (res.ok) {
@@ -18,7 +33,7 @@ export async function getAuthUser(): Promise<AuthUser | null> {
       if (body.user) return body.user;
     }
   } catch {
-    // fall through to BA session
+    /* fall through */
   }
 
   const { data, error } = await authClient.getSession();
@@ -33,16 +48,50 @@ export async function getAuthUser(): Promise<AuthUser | null> {
   };
 }
 
-export async function signInWithPassword(email: string, password: string): Promise<void> {
+export async function fetchAuthMeta(): Promise<{
+  accountsEnabled: boolean;
+  turnstileSiteKey: string | null;
+  googleEnabled: boolean;
+}> {
+  try {
+    const res = await fetch(`${apiUrl}/v1/auth/me`, { credentials: 'include' });
+    if (!res.ok) return { accountsEnabled: false, turnstileSiteKey: null, googleEnabled: false };
+    const body = (await res.json()) as {
+      accountsEnabled?: boolean;
+      turnstileSiteKey?: string | null;
+      googleEnabled?: boolean;
+    };
+    return {
+      accountsEnabled: Boolean(body.accountsEnabled),
+      turnstileSiteKey: body.turnstileSiteKey ?? null,
+      googleEnabled: Boolean(body.googleEnabled),
+    };
+  } catch {
+    return { accountsEnabled: false, turnstileSiteKey: null, googleEnabled: false };
+  }
+}
+
+export async function signInWithPassword(
+  email: string,
+  password: string,
+  opts?: { turnstileToken?: string | undefined; next?: string | null },
+): Promise<void> {
+  await authPreflight({
+    action: 'sign-in',
+    email,
+    turnstileToken: opts?.turnstileToken,
+  });
   const { error } = await authClient.signIn.email({
     email,
     password,
-    callbackURL: `${spaOrigin()}/`,
+    callbackURL: callbackWithNext('/', opts?.next),
   });
   if (error) {
-    track('auth.signin_fail', { reason: error.message });
-    throw new Error(error.message || 'Sign-in failed');
+    await reportLoginResult(email, false);
+    track('auth.signin_fail');
+    throw new Error(publicSignInError());
   }
+  await reportLoginResult(email, true);
   track('auth.signin');
 }
 
@@ -50,51 +99,89 @@ export async function signUpWithPassword(
   email: string,
   password: string,
   name?: string,
+  opts?: { turnstileToken?: string | undefined },
 ): Promise<void> {
+  await authPreflight({
+    action: 'sign-up',
+    email,
+    password,
+    turnstileToken: opts?.turnstileToken,
+  });
   const { error } = await authClient.signUp.email({
     email,
     password,
     name: name?.trim() || email.split('@')[0] || 'Player',
     callbackURL: `${spaOrigin()}/auth/verify`,
   });
-  if (error) throw new Error(error.message || 'Sign-up failed');
+  if (error) throw new Error(publicSignUpError());
   track('auth.signup');
 }
 
-/** Resend the email-verification link (self-service). */
 export async function resendVerificationEmail(email: string): Promise<void> {
   const { error } = await authClient.sendVerificationEmail({
     email,
     callbackURL: `${spaOrigin()}/auth/verify`,
   });
-  if (error) throw new Error(error.message || 'Could not resend verification email');
+  if (error) throw new Error(publicAuthError(error, 'Could not resend verification email'));
 }
 
-export async function signInWithMagicLink(email: string): Promise<void> {
+export async function signInWithMagicLink(
+  email: string,
+  opts?: { turnstileToken?: string | undefined; next?: string | null },
+): Promise<void> {
+  await authPreflight({
+    action: 'magic',
+    email,
+    turnstileToken: opts?.turnstileToken,
+  });
   const { error } = await authClient.signIn.magicLink({
     email,
-    callbackURL: `${spaOrigin()}/auth/magic`,
+    callbackURL: callbackWithNext('/auth/magic', opts?.next),
   });
-  if (error) throw new Error(error.message || 'Could not send magic link');
+  if (error) throw new Error(publicMagicError());
   track('auth.magic_request');
 }
 
-export async function requestPasswordReset(email: string): Promise<void> {
+export async function requestPasswordReset(
+  email: string,
+  opts?: { turnstileToken?: string | undefined },
+): Promise<void> {
+  await authPreflight({
+    action: 'reset',
+    email,
+    turnstileToken: opts?.turnstileToken,
+  });
   const { error } = await authClient.requestPasswordReset({
     email,
     redirectTo: `${spaOrigin()}/auth/reset`,
   });
-  if (error) throw new Error(error.message || 'Could not send reset email');
+  if (error) throw new Error(publicResetError());
   track('auth.reset_request');
 }
 
-export async function resetPassword(newPassword: string, token: string): Promise<void> {
+export async function resetPassword(
+  newPassword: string,
+  token: string,
+  opts?: { turnstileToken?: string | undefined },
+): Promise<void> {
+  await authPreflight({
+    action: 'reset',
+    password: newPassword,
+    turnstileToken: opts?.turnstileToken,
+  });
   const { error } = await authClient.resetPassword({
     newPassword,
     token,
   });
-  if (error) throw new Error(error.message || 'Could not reset password');
+  if (error) throw new Error(publicAuthError(error, 'Could not reset password'));
   track('auth.reset_ok');
+}
+
+export async function signInWithGoogle(next?: string | null): Promise<void> {
+  await authClient.signIn.social({
+    provider: 'google',
+    callbackURL: callbackWithNext('/', next),
+  });
 }
 
 export async function claimSession(): Promise<{
@@ -122,7 +209,6 @@ export async function signOut(): Promise<void> {
   }).catch(() => undefined);
 }
 
-/** After auth succeeds, migrate guest plays onto the account. */
 export async function afterAuthSuccess(): Promise<AuthUser | null> {
   const user = await getAuthUser();
   if (!user) return null;
@@ -130,7 +216,23 @@ export async function afterAuthSuccess(): Promise<AuthUser | null> {
     await claimSession();
     track('auth.claim', { userId: user.id });
   } catch {
-    // claim may fail if no guest session — ignore
+    /* ignore */
   }
   return user;
+}
+
+export async function accountFetch<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`${apiUrl}/v1/account${path}`, {
+    ...init,
+    credentials: 'include',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(init?.headers ?? {}),
+    },
+  });
+  if (!res.ok) {
+    const body = (await res.json().catch(() => ({}))) as { error?: string };
+    throw new Error(body.error || `Account API ${res.status}`);
+  }
+  return res.json() as Promise<T>;
 }

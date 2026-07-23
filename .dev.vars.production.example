@@ -11,8 +11,15 @@ SESSION_SECRET=
 BETTER_AUTH_SECRET=
 ENABLE_ACCOUNTS=true
 WEB_ORIGIN=https://encore.casa
+# ADMIN_EMAILS=
+# DEVELOPER_EMAILS=
+# ACCOUNT_DELETE_GRACE_DAYS=14
 # RESEND_API_KEY=
 # EMAIL_FROM=Encore <hello@encore.casa>
+# TURNSTILE_SITE_KEY=
+# TURNSTILE_SECRET_KEY=
+# GOOGLE_CLIENT_ID=
+# GOOGLE_CLIENT_SECRET=
 
 # ── Database ─────────────────────────────────────────────────────────────────
 DATABASE_URL=

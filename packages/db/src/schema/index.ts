@@ -11,6 +11,7 @@ import {
 } from 'drizzle-orm/pg-core';
 import {
   authAccount,
+  authLoginAttempts,
   authSession,
   authVerification,
   betterAuthSchema,
@@ -29,9 +30,12 @@ import {
 
 export {
   authAccount,
+  authLoginAttempts,
   authSession,
   authVerification,
   betterAuthSchema,
+  passkey,
+  twoFactor,
   users,
 } from './auth.js';
 export { adminAudit, emailEvents } from './admin.js';
@@ -154,6 +158,7 @@ export const schema = {
   authSession,
   authAccount,
   authVerification,
+  authLoginAttempts,
   adminAudit,
   emailEvents,
   analyticsVisitors,

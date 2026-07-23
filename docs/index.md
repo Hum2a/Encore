@@ -21,6 +21,12 @@ See [decisions/](decisions/) for ADRs:
 - [0003 — Own-generated vs mirror](decisions/0003-own-generated-vs-mirror.md)
 - [0004 — npm workspaces](decisions/0004-npm-workspaces.md)
 - [0005 — RLS scoping](decisions/0005-rls-scoping.md)
+- [0006 — Zip solution model](decisions/0006-zip-solution-model.md)
+- [0007 — Better Auth identity](decisions/0007-better-auth-identity.md)
+- [0008 — Application roles](decisions/0008-application-roles.md)
+- [0009 — Admin panel](decisions/0009-admin-panel.md)
+- [0010 — First-party analytics](decisions/0010-first-party-analytics.md)
+- [0011 — Auth hardening](decisions/0011-auth-hardening.md)
 
 ## API reference
 

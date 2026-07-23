@@ -22,12 +22,14 @@ import { Home } from './routes/home.js';
 import { PrivacyPage } from './routes/privacy.js';
 import { AdminProduct } from './routes/admin/product.js';
 import { AdminVisitor } from './routes/admin/visitor.js';
+import { AccountPage } from './routes/account.js';
 
 export function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/privacy" element={<PrivacyPage />} />
+      <Route path="/account" element={<AccountPage />} />
       <Route path="/auth" element={<AuthSignIn />} />
       <Route path="/auth/sign-up" element={<AuthSignUp />} />
       <Route path="/auth/verify" element={<AuthVerify />} />

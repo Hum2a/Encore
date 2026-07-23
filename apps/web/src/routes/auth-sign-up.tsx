@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { PasswordField } from '../components/password-field.js';
-import { resendVerificationEmail, signUpWithPassword } from '../lib/auth.js';
+import { TurnstileField } from '../components/turnstile-field.js';
+import { fetchAuthMeta, resendVerificationEmail, signUpWithPassword } from '../lib/auth.js';
 import { ensureSession } from '../lib/session.js';
 
 const RESEND_COOLDOWN_MS = 60_000;
@@ -9,6 +10,7 @@ const RESEND_COOLDOWN_MS = 60_000;
 export function AuthSignUp() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
   const [name, setName] = useState('');
   const [status, setStatus] = useState<'idle' | 'busy' | 'sent' | 'error'>('idle');
   const [error, setError] = useState<string | null>(null);
@@ -16,6 +18,14 @@ export function AuthSignUp() {
   const [resendMsg, setResendMsg] = useState<string | null>(null);
   const [cooldownUntil, setCooldownUntil] = useState(0);
   const [now, setNow] = useState(() => Date.now());
+  const [turnstileToken, setTurnstileToken] = useState<string | undefined>();
+  const [meta, setMeta] = useState<{ accountsEnabled: boolean; turnstileSiteKey: string | null } | null>(
+    null,
+  );
+
+  useEffect(() => {
+    void fetchAuthMeta().then(setMeta);
+  }, []);
 
   useEffect(() => {
     if (status !== 'sent' || cooldownUntil <= Date.now()) return;
@@ -26,15 +36,22 @@ export function AuthSignUp() {
   const cooldownSec = Math.max(0, Math.ceil((cooldownUntil - now) / 1000));
   const canResend = status === 'sent' && cooldownSec === 0 && !resendBusy;
 
+  if (meta && !meta.accountsEnabled) return <Navigate to="/" replace />;
+
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setStatus('busy');
     setError(null);
     setResendMsg(null);
+    if (password !== confirm) {
+      setStatus('error');
+      setError('Passwords do not match');
+      return;
+    }
     try {
       await ensureSession().catch(() => undefined);
       const trimmed = email.trim();
-      await signUpWithPassword(trimmed, password, name.trim() || undefined);
+      await signUpWithPassword(trimmed, password, name.trim() || undefined, { turnstileToken });
       setEmail(trimmed);
       setStatus('sent');
       setCooldownUntil(Date.now() + RESEND_COOLDOWN_MS);
@@ -134,6 +151,17 @@ export function AuthSignUp() {
             onChange={(e) => setPassword(e.target.value)}
             disabled={status === 'busy'}
           />
+          <PasswordField
+            id="signup-confirm"
+            label="Confirm password"
+            required
+            minLength={8}
+            autoComplete="new-password"
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+            disabled={status === 'busy'}
+          />
+          <TurnstileField siteKey={meta?.turnstileSiteKey} onToken={setTurnstileToken} />
           {error && (
             <p className="auth-page__error" role="alert">
               {error}
@@ -146,6 +174,8 @@ export function AuthSignUp() {
       )}
       <p className="auth-page__footer encore-enter encore-enter-delay-3">
         Already have an account? <Link to="/auth">Sign in</Link>
+        {' · '}
+        <Link to="/privacy">Privacy</Link>
       </p>
     </div>
   );
