@@ -134,7 +134,7 @@ Password sign-in requires a verified email. Anon play sessions (`encore_session`
 
 In `ENVIRONMENT=development` without `RESEND_API_KEY`, auth links are logged to the Worker console (dev from may be `onboarding@resend.dev`). Staging/production must send from `@encore.casa` only.
 
-Local web: Vite proxies `/api/auth` and `/v1` → `http://localhost:8787`. Worker `run_worker_first` includes `/api/auth/*` so Static Assets do not swallow auth routes. Worker needs `nodejs_compat` (see `apps/api/wrangler.toml`).
+Local web: Vite proxies `/api/auth` and `/v1` → `http://127.0.0.1:8787` (not `localhost` — Wrangler listens on IPv4 only). Worker `run_worker_first` includes `/api/auth/*` so Static Assets do not swallow auth routes. Worker needs `nodejs_compat` (see `apps/api/wrangler.toml`).
 
 Staging email smoke (three from-addresses):
 

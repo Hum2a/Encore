@@ -287,6 +287,30 @@ body {
   cursor: not-allowed;
 }
 
+.auth-page__sent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.auth-page__secondary {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--encore-radius);
+  border: 1px solid var(--encore-border);
+  background: var(--encore-surface);
+  color: var(--encore-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+
+.auth-page__secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .auth-page__error {
   margin: 0;
   color: var(--encore-danger);

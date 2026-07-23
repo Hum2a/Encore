@@ -1,8 +1,10 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { PasswordField } from '../components/password-field.js';
-import { signUpWithPassword } from '../lib/auth.js';
+import { resendVerificationEmail, signUpWithPassword } from '../lib/auth.js';
 import { ensureSession } from '../lib/session.js';
+
+const RESEND_COOLDOWN_MS = 60_000;
 
 export function AuthSignUp() {
   const [email, setEmail] = useState('');
@@ -10,18 +12,53 @@ export function AuthSignUp() {
   const [name, setName] = useState('');
   const [status, setStatus] = useState<'idle' | 'busy' | 'sent' | 'error'>('idle');
   const [error, setError] = useState<string | null>(null);
+  const [resendBusy, setResendBusy] = useState(false);
+  const [resendMsg, setResendMsg] = useState<string | null>(null);
+  const [cooldownUntil, setCooldownUntil] = useState(0);
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (status !== 'sent' || cooldownUntil <= Date.now()) return;
+    const id = window.setInterval(() => setNow(Date.now()), 250);
+    return () => window.clearInterval(id);
+  }, [status, cooldownUntil]);
+
+  const cooldownSec = Math.max(0, Math.ceil((cooldownUntil - now) / 1000));
+  const canResend = status === 'sent' && cooldownSec === 0 && !resendBusy;
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setStatus('busy');
     setError(null);
+    setResendMsg(null);
     try {
       await ensureSession().catch(() => undefined);
-      await signUpWithPassword(email.trim(), password, name.trim() || undefined);
+      const trimmed = email.trim();
+      await signUpWithPassword(trimmed, password, name.trim() || undefined);
+      setEmail(trimmed);
       setStatus('sent');
+      setCooldownUntil(Date.now() + RESEND_COOLDOWN_MS);
+      setNow(Date.now());
     } catch (err) {
       setStatus('error');
       setError(err instanceof Error ? err.message : 'Sign-up failed');
+    }
+  }
+
+  async function onResend() {
+    if (!canResend) return;
+    setResendBusy(true);
+    setResendMsg(null);
+    setError(null);
+    try {
+      await resendVerificationEmail(email.trim());
+      setResendMsg('Verification email sent again. Check your inbox (and spam).');
+      setCooldownUntil(Date.now() + RESEND_COOLDOWN_MS);
+      setNow(Date.now());
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not resend verification email');
+    } finally {
+      setResendBusy(false);
     }
   }
 
@@ -36,10 +73,33 @@ export function AuthSignUp() {
         also works once the account exists.
       </p>
       {status === 'sent' ? (
-        <p className="auth-page__status encore-enter" role="status">
-          Check your inbox to confirm your account, then{' '}
-          <Link to="/auth">sign in</Link>.
-        </p>
+        <div className="auth-page__sent encore-enter">
+          <p className="auth-page__status" role="status">
+            Check your inbox to confirm your account, then <Link to="/auth">sign in</Link>.
+          </p>
+          {resendMsg && (
+            <p className="auth-page__status" role="status">
+              {resendMsg}
+            </p>
+          )}
+          {error && (
+            <p className="auth-page__error" role="alert">
+              {error}
+            </p>
+          )}
+          <button
+            type="button"
+            className="auth-page__secondary encore-focus-ring"
+            disabled={!canResend}
+            onClick={() => void onResend()}
+          >
+            {resendBusy
+              ? 'Sending…'
+              : cooldownSec > 0
+                ? `Resend available in ${cooldownSec}s`
+                : 'Resend verification email'}
+          </button>
+        </div>
       ) : (
         <form
           className="auth-page__form encore-enter encore-enter-delay-2"

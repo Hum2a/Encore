@@ -55,6 +55,15 @@ export async function signUpWithPassword(
   if (error) throw new Error(error.message || 'Sign-up failed');
 }
 
+/** Resend the email-verification link (self-service). */
+export async function resendVerificationEmail(email: string): Promise<void> {
+  const { error } = await authClient.sendVerificationEmail({
+    email,
+    callbackURL: `${spaOrigin()}/auth/verify`,
+  });
+  if (error) throw new Error(error.message || 'Could not resend verification email');
+}
+
 export async function signInWithMagicLink(email: string): Promise<void> {
   const { error } = await authClient.signIn.magicLink({
     email,

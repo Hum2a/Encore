@@ -53,6 +53,8 @@ export async function insertSession(pool: Pool, sessionId: string): Promise<void
   try {
     await client.query('BEGIN');
     await client.query('SET LOCAL ROLE encore_app');
+    // Required for ON CONFLICT DO UPDATE — sessions_update checks app.current_session.
+    await client.query(`SELECT set_config('app.current_session', $1, true)`, [sessionId]);
     await client.query(
       `INSERT INTO sessions (id, last_seen_at) VALUES ($1, now())
        ON CONFLICT (id) DO UPDATE SET last_seen_at = now()`,

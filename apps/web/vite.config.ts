@@ -19,12 +19,13 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
+      // Wrangler binds 127.0.0.1 only; `localhost` often resolves to ::1 on Windows → ECONNREFUSED.
       '/api/auth': {
-        target: 'http://localhost:8787',
+        target: 'http://127.0.0.1:8787',
         changeOrigin: true,
       },
       '/v1': {
-        target: 'http://localhost:8787',
+        target: 'http://127.0.0.1:8787',
         changeOrigin: true,
       },
     },
