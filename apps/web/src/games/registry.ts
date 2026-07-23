@@ -59,6 +59,9 @@ export interface GameBoardProps {
   /** Developer peek — game-specific solution payload. */
   solution?: unknown;
   revealSolution?: boolean;
+  shakeToken?: number;
+  assistive?: boolean;
+  replayPath?: readonly number[] | null;
 }
 
 export function ensureGamesRegistered(): void {

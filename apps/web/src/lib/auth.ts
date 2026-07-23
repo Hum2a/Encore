@@ -213,8 +213,20 @@ export async function afterAuthSuccess(): Promise<AuthUser | null> {
   const user = await getAuthUser();
   if (!user) return null;
   try {
+    localStorage.setItem('encore:last-user-id', user.id);
+  } catch {
+    /* ignore */
+  }
+  try {
     await claimSession();
     track('auth.claim', { userId: user.id });
+  } catch {
+    /* ignore */
+  }
+  try {
+    const { mergeCatalogueProgressForUser, ZIP_CATALOGUE_VERSION } =
+      await import('./catalogue-progress.js');
+    await mergeCatalogueProgressForUser('zip', ZIP_CATALOGUE_VERSION, user.id);
   } catch {
     /* ignore */
   }

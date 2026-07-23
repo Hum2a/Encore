@@ -1,7 +1,7 @@
 import type { ZipMove, ZipPlayState, ZipPuzzle } from '@encore/game-zip';
 import { fromCell, toCell, waypointAt } from '@encore/game-zip';
 import { GridBoard, usePointerInput, vibrate, type CellCoord, type CellRect } from '@encore/ui-kit';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 export interface ZipBoardProps {
   puzzle: ZipPuzzle;
@@ -14,6 +14,12 @@ export interface ZipBoardProps {
   /** Zip solution `{ order }` — used when revealSolution is on. */
   solution?: unknown;
   revealSolution?: boolean;
+  /** External shake trigger (illegal moves from host). */
+  shakeToken?: number;
+  /** Larger cells / higher snap for assistive play. */
+  assistive?: boolean;
+  /** Optional path overlay for victory replay (cell indices). */
+  replayPath?: readonly number[] | null;
 }
 
 function coordFromCell(cell: number, cols: number): CellCoord {
@@ -35,10 +41,14 @@ export function ZipBoard({
   puzzle,
   playState,
   onMove,
+  onUndo,
   solved,
   compact = false,
   solution,
   revealSolution = false,
+  shakeToken = 0,
+  assistive = false,
+  replayPath = null,
 }: ZipBoardProps) {
   const { rows, cols } = puzzle;
   const rectsRef = useRef<CellRect[]>([]);
@@ -48,17 +58,30 @@ export function ZipBoard({
   const localPathRef = useRef(playState.path);
   localPathRef.current = playState.path;
 
+  const triggerShake = useCallback(() => {
+    setShake(true);
+    vibrate([20, 40, 20]);
+    window.setTimeout(() => setShake(false), 300);
+  }, []);
+
+  useEffect(() => {
+    if (shakeToken > 0) triggerShake();
+  }, [shakeToken, triggerShake]);
+
   const seedPath = useMemo(
     () => playState.path.map((c) => coordFromCell(c, cols)),
     [playState.path, cols],
   );
 
   const ghostPath = useMemo(() => {
+    if (replayPath && replayPath.length >= 2) {
+      return replayPath.map((c) => coordFromCell(c, cols));
+    }
     if (!revealSolution || !solution || typeof solution !== 'object') return undefined;
     const order = (solution as { order?: readonly number[] }).order;
     if (!order || order.length < 2) return undefined;
     return order.map((c) => coordFromCell(c, cols));
-  }, [revealSolution, solution, cols]);
+  }, [revealSolution, solution, cols, replayPath]);
 
   const headCell = playState.path[playState.path.length - 1]!;
 
@@ -74,6 +97,8 @@ export function ZipBoard({
         const accepted = onMove({ type: 'extend', to });
         if (accepted !== false) {
           localPathRef.current = [...localPathRef.current, to];
+        } else {
+          triggerShake();
         }
         return;
       }
@@ -84,13 +109,14 @@ export function ZipBoard({
         }
       }
     },
-    [cols, onMove],
+    [cols, onMove, triggerShake],
   );
 
   const { path, clearPath, pointerHandlers } = usePointerInput({
     getCellRects: () => rectsRef.current,
     seedPath,
     disabled: solved,
+    snapTolerance: assistive ? 20 : 12,
     onDragEnterCell: (_cell, dragPath) => {
       syncDragToState(dragPath);
     },
@@ -100,9 +126,11 @@ export function ZipBoard({
         const start = puzzle.waypoints.find((w) => w.label === 1);
         const tapped = cellFromCoord(cell, cols);
         if (start && tapped !== start.cell && current.path.length === 1) {
-          setShake(true);
-          vibrate([20, 40, 20]);
-          window.setTimeout(() => setShake(false), 300);
+          triggerShake();
+        } else if (current.path.length >= 1) {
+          const accepted = onMove({ type: 'extend', to: tapped });
+          if (accepted === false) triggerShake();
+          else localPathRef.current = [...localPathRef.current, tapped];
         }
       } else {
         syncDragToState(dragPath);
@@ -144,17 +172,25 @@ export function ZipBoard({
     }
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      onMove({ type: 'extend', to: cellFromCoord({ row, col }, cols) });
+      const accepted = onMove({ type: 'extend', to: cellFromCoord({ row, col }, cols) });
+      if (accepted === false) triggerShake();
+      return;
+    }
+    if (e.key === 'z' || e.key === 'Z' || e.key === 'Backspace') {
+      e.preventDefault();
+      onUndo();
     }
   };
 
   return (
-    <div className={`zip-board ${shake ? 'encore-shake' : ''}`}>
+    <div
+      className={`zip-board ${shake ? 'encore-shake' : ''}${assistive ? ' zip-board--assistive' : ''}`}
+    >
       <GridBoard
         rows={rows}
         cols={cols}
         path={overlayPath}
-        pathStrokeWidth={6}
+        pathStrokeWidth={assistive ? 8 : 6}
         {...(ghostPath ? { ghostPath } : {})}
         onRectsChange={(rects) => {
           rectsRef.current = [...rects];
@@ -184,8 +220,10 @@ export function ZipBoard({
           return (
             <button
               type="button"
-              tabIndex={isStart ? 0 : -1}
+              tabIndex={isHead || isStart ? 0 : -1}
               data-testid={`zip-cell-${row}-${col}`}
+              data-row={row}
+              data-col={col}
               data-waypoint={label ?? undefined}
               aria-label={
                 label !== undefined

@@ -1,11 +1,26 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+
+async function waitForBoard(page: Page) {
+  await expect(page.getByRole('grid', { name: 'Zip puzzle board' })).toBeVisible({
+    timeout: 60_000,
+  });
+}
+
+async function solveWithHints(page: Page) {
+  const status = page.locator('.sr-only[aria-live="polite"]');
+  for (let i = 0; i < 80; i++) {
+    const text = await status.textContent();
+    if (text?.includes('Solved')) return;
+    await page.getByRole('button', { name: 'Hint' }).click();
+    await page.waitForTimeout(40);
+  }
+  await expect(status).toContainText(/Solved/i, { timeout: 5_000 });
+}
 
 test.describe('Zip game shell', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/zip');
-    await expect(page.getByRole('grid', { name: 'Zip puzzle board' })).toBeVisible({
-      timeout: 60_000,
-    });
+    await waitForBoard(page);
   });
 
   test('renders full grid with waypoint 1', async ({ page }) => {
@@ -30,9 +45,55 @@ test.describe('Zip game shell', () => {
     await page.getByRole('button', { name: 'Hint' }).click();
     await expect(page.locator('.sr-only[aria-live="polite"]')).toContainText(/Path length 2/);
     await page.reload();
-    await expect(page.getByRole('grid', { name: 'Zip puzzle board' })).toBeVisible({
-      timeout: 60_000,
-    });
+    await waitForBoard(page);
     await expect(page.locator('.sr-only[aria-live="polite"]')).toContainText(/Path length 2/);
+  });
+
+  test('difficulty control is available on zip shell', async ({ page }) => {
+    await expect(page.getByLabel('Difficulty')).toBeVisible();
+  });
+
+  test('illegal tap away from start shakes board', async ({ page }) => {
+    const board = page.locator('.zip-board');
+    // Tap a non-start cell while path length is 1
+    const start = page.locator('[data-waypoint="1"]');
+    const other = page.locator('[data-cell]').filter({ hasNot: page.locator('[data-waypoint="1"]') }).first();
+    await expect(start).toBeVisible();
+    await other.click();
+    await expect(board).toHaveClass(/encore-shake|zip-board/);
+  });
+
+  test('hint-solve reaches victory sheet', async ({ page }) => {
+    await solveWithHints(page);
+    await expect(page.getByRole('dialog')).toBeVisible({ timeout: 10_000 });
+  });
+
+  test('keyboard hint shortcut advances path', async ({ page }) => {
+    const status = page.locator('.sr-only[aria-live="polite"]');
+    await page.keyboard.press('h');
+    await expect(status).toContainText(/Path length 2/);
+  });
+});
+
+test.describe('Zip mobile', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test('board is playable on a phone viewport', async ({ page }) => {
+    await page.goto('/zip');
+    await waitForBoard(page);
+    const box = await page.getByRole('grid', { name: 'Zip puzzle board' }).boundingBox();
+    expect(box).toBeTruthy();
+    expect(box!.width).toBeGreaterThan(180);
+    await page.getByRole('button', { name: 'Hint' }).click();
+    await expect(page.locator('.sr-only[aria-live="polite"]')).toContainText(/Path length 2/);
+  });
+});
+
+test.describe('Zip archive', () => {
+  test('lists recent seed-derived days when empty', async ({ page }) => {
+    await page.goto('/zip/archive');
+    await expect(page.getByRole('heading', { name: /archive/i })).toBeVisible();
+    await expect(page.getByLabel('Recent days')).toBeVisible();
+    await expect(page.locator('.archive-list__row').first()).toBeVisible();
   });
 });

@@ -354,23 +354,27 @@ export function ShareSheet({
   open,
   url,
   onClose,
+  text,
 }: {
   open: boolean;
   url: string;
   onClose: () => void;
+  /** Optional result card text (time / streak / grid) copied with the link. */
+  text?: string;
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const [copied, setCopied] = useState(false);
+  const payload = text ? `${text}\n${url}` : url;
 
   const copyUrl = useCallback(async () => {
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(payload);
       setCopied(true);
     } catch {
       setCopied(false);
     }
-  }, [url]);
+  }, [payload]);
 
   useEffect(() => {
     if (!open) return;
@@ -400,8 +404,15 @@ export function ShareSheet({
       <div className="encore-sheet">
         <header className="encore-sheet__header">
           <h2 className="encore-sheet__title">Share</h2>
-          <p className="encore-sheet__lede">Copy a link to this puzzle.</p>
+          <p className="encore-sheet__lede">
+            {text ? 'Copy your result and a link to this puzzle.' : 'Copy a link to this puzzle.'}
+          </p>
         </header>
+        {text ? (
+          <pre className="encore-sheet__pre" aria-label="Share text">
+            {text}
+          </pre>
+        ) : null}
         <input
           className="encore-sheet__input encore-focus-ring"
           readOnly
@@ -415,7 +426,7 @@ export function ShareSheet({
             className="encore-sheet__btn encore-focus-ring"
             onClick={() => void copyUrl()}
           >
-            {copied ? 'Copied!' : 'Copy link'}
+            {copied ? 'Copied!' : text ? 'Copy result' : 'Copy link'}
           </button>
           <button
             ref={closeRef}

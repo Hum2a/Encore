@@ -31,9 +31,11 @@ export const zipStrategy: GenerationStrategy<ZipPuzzle, ZipSolution> = {
   deriveClues(solution, rng) {
     const n = solution.order.length;
     const size = Math.round(Math.sqrt(n));
-    return deriveClues(solution, size, size, rng, 'medium');
+    const difficulty = size <= 5 ? 'easy' : size <= 6 ? 'medium' : 'hard';
+    return deriveClues(solution, size, size, rng, difficulty);
   },
   addConstraint(puzzle, solutions) {
+    // Prefer the intended (first) solution as canonical when using makeUnique.
     const canonical = solutions[0]?.order ?? [];
     return addConstraint(puzzle, solutions, canonical);
   },
@@ -48,8 +50,8 @@ export const zipGameModule: GameModule<ZipPuzzle, ZipSolution, ZipMove, ZipPlayS
   difficulties: ['easy', 'medium', 'hard'],
 
   generate(opts: GenerateOptions): Generated<ZipPuzzle, ZipSolution> {
-    // Soft grade gate: ship the first unique board. Difficulty band is a size/clue target,
-    // not a hard re-grade loop (keeps practice/daily snappy).
+    // Soft grade gate (product decision): band ≈ grid size + clue/wall targets.
+    // See ADR 0006 / encore-zip-spec §8 — not a hard solver-band reseed loop.
     for (let attempt = 0; attempt < GENERATION_BUDGET; attempt++) {
       const seed = attempt === 0 ? opts.seed : retrySeed(opts.seed, attempt);
       const rng = makeRng(seed);
@@ -81,7 +83,12 @@ export const zipGameModule: GameModule<ZipPuzzle, ZipSolution, ZipMove, ZipPlayS
 
   applyMove(state, move): MoveResult<ZipPlayState> {
     const result = applyMove(state, move);
-    return { state: result.state, valid: result.valid, solved: result.solved };
+    return {
+      state: result.state,
+      valid: result.valid,
+      solved: result.solved,
+      ...(result.reason ? { reason: result.reason } : {}),
+    };
   },
 
   isSolved(state) {

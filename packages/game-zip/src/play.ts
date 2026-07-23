@@ -73,7 +73,7 @@ export function applyMove(
 
   if (move.type === 'backtrack') {
     if (state.path.length <= 1) {
-      return { state, valid: false, solved: false, reason: 'off-grid' };
+      return { state, valid: false, solved: false, reason: 'at-start' };
     }
     const next = { puzzle: state.puzzle, path: state.path.slice(0, -1) };
     return { state: next, valid: true, solved: isSolved(next) };
@@ -87,7 +87,10 @@ export function applyMove(
 }
 
 export function isSolved(state: ZipPlayState): boolean {
-  return state.path.length === totalCells(state.puzzle);
+  if (state.path.length !== totalCells(state.puzzle)) return false;
+  const maxLabel = state.puzzle.waypoints.reduce((m, w) => Math.max(m, w.label), 0);
+  const end = state.puzzle.waypoints.find((w) => w.label === maxLabel);
+  return Boolean(end && state.path[state.path.length - 1] === end.cell);
 }
 
 export function canonicalSolution(puzzle: ZipPuzzle): readonly Cell[] {

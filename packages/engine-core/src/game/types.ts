@@ -17,6 +17,8 @@ export interface MoveResult<PlayState> {
   readonly state: PlayState;
   readonly valid: boolean;
   readonly solved: boolean;
+  /** Optional machine-readable reject reason (e.g. Zip `walled` / `revisit`). */
+  readonly reason?: string;
 }
 
 export interface Hint<Move = unknown> {

@@ -22,9 +22,22 @@ Players expect the line to **finish on the last number**, not wander through unl
 - Uniqueness is verified with `solve(puzzle, 2).length === 1` via DFS with connectivity and degree pruning.
 - `generatorVersion` **2** encodes this end-on-K model; decode still accepts version **1** payloads.
 
+## Difficulty bands (product decision)
+
+Difficulty is a **size / clue / wall target**, not a hard `gradeDifficulty` reseed loop:
+
+| Band | Grid | Waypoint floor–ceil | Walls |
+|------|------|---------------------|-------|
+| easy | 5×5 | 5–7 | 0–2 |
+| medium | 6×6 | 5–6 | 1–3 |
+| hard | 7×7 | 4–6 | 2–5 |
+
+`gradeDifficulty` remains available for analytics/catalogue quality scoring. Dailies always use `dailySeed(gameId, date, difficulty)` — `daily_index.seed` is optional ops metadata and does not override client generation.
+
 ## Consequences
 
 - Zip reuses ui-kit `GridBoard` + `usePointerInput` for drag-trace and tap-to-extend.
 - Future path games share the same solver pruning patterns and renderer overlay model.
 - Filling the grid always means finishing on the final numbered cell.
 - Infinite practice remains available via seeded `practiceSeed` / `dailySeed` + deterministic generation.
+- Soft band gating keeps practice/daily generation snappy; felt difficulty scales primarily with grid size.

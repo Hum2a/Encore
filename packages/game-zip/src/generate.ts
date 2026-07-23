@@ -40,7 +40,12 @@ function pickSize(_rng: Rng, band: BandConfig): { rows: number; cols: number } {
   return { rows: size, cols: size };
 }
 
-function denseWaypoints(order: readonly Cell[], rng: Rng, cols: number): Set<Cell> {
+function denseWaypoints(
+  order: readonly Cell[],
+  rng: Rng,
+  cols: number,
+  ceil: number,
+): Set<Cell> {
   const cells = new Set<Cell>();
   // Both Hamiltonian endpoints are always clues: start = 1, end = K after relabel.
   cells.add(order[0]!);
@@ -51,6 +56,16 @@ function denseWaypoints(order: readonly Cell[], rng: Rng, cols: number): Set<Cel
   }
   for (let i = 1; i < order.length - 1; i++) {
     if (isTurn(order, i, cols)) cells.add(order[i]!);
+  }
+  // Honor band ceiling: keep endpoints, drop excess interior clues deterministically.
+  if (cells.size > ceil) {
+    const start = order[0]!;
+    const end = order[order.length - 1]!;
+    const interior = order.filter((c) => cells.has(c) && c !== start && c !== end);
+    const keep = new Set<Cell>([start, end]);
+    const budget = Math.max(0, ceil - 2);
+    for (const c of rng.shuffle(interior).slice(0, budget)) keep.add(c);
+    return keep;
   }
   return cells;
 }
@@ -89,7 +104,7 @@ export function deriveClues(
 ): ZipPuzzle {
   const band = BAND_CONFIG[difficulty];
   const order = solution.order;
-  const wpCells = denseWaypoints(order, rng, cols);
+  const wpCells = denseWaypoints(order, rng, cols, band.waypointCeil);
   const wallCount = rng.int(band.wallsMin, band.wallsMax);
   const walls = seedWalls(order, rows, cols, rng, wallCount);
   return {
@@ -144,19 +159,21 @@ export function addConstraint(
   const alt = solutions.find((s) => s.order.join(',') !== canonicalOrder.join(','));
   if (!alt) return puzzle;
 
-  const canonicalSet = new Set(canonicalOrder);
-  for (let i = 0; i < alt.order.length; i++) {
-    const cell = alt.order[i]!;
-    if (!canonicalSet.has(cell) && !puzzle.waypoints.some((w) => w.cell === cell)) {
-      const waypoints = sortWaypoints([
-        ...puzzle.waypoints,
-        { cell, label: puzzle.waypoints.length + 1 },
-      ]);
-      const relabeled = relabelByPathOrder(canonicalOrder, waypoints);
-      return { ...puzzle, waypoints: relabeled };
+  // First index where the alternate Hamiltonian order diverges from canonical.
+  let diverge = 0;
+  const n = Math.min(alt.order.length, canonicalOrder.length);
+  while (diverge < n && alt.order[diverge] === canonicalOrder[diverge]) diverge++;
+
+  // Prefer a new waypoint on the canonical cell at the divergence (relabeled by path order).
+  if (diverge < canonicalOrder.length) {
+    const cell = canonicalOrder[diverge]!;
+    if (!puzzle.waypoints.some((w) => w.cell === cell)) {
+      const waypoints = [...puzzle.waypoints, { cell, label: puzzle.waypoints.length + 1 }];
+      return { ...puzzle, waypoints: sortWaypoints(relabelByPathOrder(canonicalOrder, waypoints)) };
     }
   }
 
+  // Wall an alternate edge that is not on the intended path.
   const used = pathEdges(canonicalOrder);
   for (let i = 1; i < alt.order.length; i++) {
     const a = alt.order[i - 1]!;
