@@ -15,6 +15,7 @@
     "@encore/analytics": "*",
     "@encore/engine-core": "*",
     "@encore/game-zip": "*",
+    "@encore/game-wend": "*",
     "@encore/shared": "*",
     "@encore/ui-kit": "*",
     "better-auth": "^1.6.25",

@@ -6,5 +6,9 @@
     "noEmit": false
   },
   "include": ["src"],
-  "references": [{ "path": "../../packages/shared" }, { "path": "../../packages/engine-core" }]
+  "references": [
+    { "path": "../../packages/shared" },
+    { "path": "../../packages/engine-core" },
+    { "path": "../../packages/game-wend" }
+  ]
 }

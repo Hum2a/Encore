@@ -2,7 +2,10 @@ import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { z } from 'zod';
 import { track } from './analytics.js';
 
-export const ZIP_PREFS_EVENT = 'encore:zip-prefs';
+export const ZIP_PREFS_EVENT = 'encore:game-prefs';
+export const GAME_PREFS_EVENT = ZIP_PREFS_EVENT;
+
+const PREFS_GAMES = new Set(['zip', 'wend']);
 
 const hexColor = z.string().regex(/^#[0-9a-fA-F]{6}$/);
 
@@ -132,8 +135,11 @@ export function parseZipPrefs(raw: unknown): ZipPrefs {
   return parsed.success ? parsed.data : { ...ZIP_PREFS_DEFAULTS };
 }
 
+export type WendPrefs = ZipPrefs;
+export const WEND_PREFS_DEFAULTS = ZIP_PREFS_DEFAULTS;
+
 export function loadGamePrefs(gameId: string): ZipPrefs {
-  if (gameId !== 'zip') return { ...ZIP_PREFS_DEFAULTS };
+  if (!PREFS_GAMES.has(gameId)) return { ...ZIP_PREFS_DEFAULTS };
   try {
     const raw = localStorage.getItem(storageKey(gameId));
     if (!raw) return { ...ZIP_PREFS_DEFAULTS };
@@ -144,14 +150,14 @@ export function loadGamePrefs(gameId: string): ZipPrefs {
 }
 
 export function saveGamePrefs(gameId: string, prefs: ZipPrefs): void {
-  if (gameId !== 'zip') return;
+  if (!PREFS_GAMES.has(gameId)) return;
   try {
     localStorage.setItem(storageKey(gameId), JSON.stringify(prefs));
   } catch {
     // ignore quota / private mode
   }
   if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent(ZIP_PREFS_EVENT, { detail: { gameId, prefs } }));
+    window.dispatchEvent(new CustomEvent(GAME_PREFS_EVENT, { detail: { gameId, prefs } }));
   }
 }
 
@@ -191,6 +197,33 @@ export function zipShellDataAttrs(prefs: ZipPrefs): Record<string, string> {
     'data-zip-path-pulse': prefs.pathPulse ? 'on' : 'off',
     'data-zip-shake': prefs.illegalShake ? 'on' : 'off',
     'data-zip-path-style': prefs.pathStyle,
+  };
+}
+
+/** CSS custom properties for the Wend shell (path / letters / word bank). */
+export function wendShellCssVars(prefs: ZipPrefs): CSSProperties {
+  return {
+    ['--wend-path' as string]: prefs.pathColor,
+    ['--wend-visited' as string]: prefs.visitedFill,
+    ['--wend-head-ring' as string]: prefs.headRing,
+    ['--wend-word-bank' as string]: prefs.waypointFill,
+    ['--wend-wall' as string]: prefs.wallColor,
+    ['--wend-panel-bg' as string]: prefs.panelBg,
+    ['--wend-board-bg' as string]: prefs.boardBg,
+    ['--wend-path-width' as string]: `${prefs.pathWidth}px`,
+    ['--encore-cell-trace' as string]: prefs.pathColor,
+    ['--encore-cell-trace-dash' as string]: prefs.pathStyle === 'dashed' ? '8 6' : '0',
+    ['--encore-cell-trace-glow' as string]: prefs.pathStyle === 'glow' ? '10' : '0',
+  };
+}
+
+export function wendShellDataAttrs(prefs: ZipPrefs): Record<string, string> {
+  return {
+    'data-wend-celebrate': prefs.celebration ? 'on' : 'off',
+    'data-wend-confetti': prefs.confetti ? 'on' : 'off',
+    'data-wend-path-pulse': prefs.pathPulse ? 'on' : 'off',
+    'data-wend-shake': prefs.illegalShake ? 'on' : 'off',
+    'data-wend-path-style': prefs.pathStyle,
   };
 }
 

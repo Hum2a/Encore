@@ -32,25 +32,56 @@ export interface NextCataloguePlay {
   createdBonus?: boolean;
 }
 
-let catalogueCache: CatalogueFile | null = null;
-let cataloguePromise: Promise<CatalogueFile> | null = null;
+const catalogueCache = new Map<string, CatalogueFile>();
+const cataloguePromise = new Map<string, Promise<CatalogueFile>>();
+
+const CATALOGUE_PATH: Record<string, string> = {
+  zip: '/catalogues/zip-v2.json',
+  wend: '/catalogues/wend-v1.json',
+};
 
 export async function fetchZipCatalogue(): Promise<CatalogueFile> {
-  if (catalogueCache) return catalogueCache;
-  if (!cataloguePromise) {
-    cataloguePromise = fetch('/catalogues/zip-v2.json')
+  return fetchGameCatalogue('zip');
+}
+
+export async function fetchGameCatalogue(gameId: string): Promise<CatalogueFile> {
+  const cached = catalogueCache.get(gameId);
+  if (cached) return cached;
+  let pending = cataloguePromise.get(gameId);
+  if (!pending) {
+    const path = CATALOGUE_PATH[gameId];
+    if (!path) throw new Error(`No catalogue for ${gameId}`);
+    pending = fetch(path)
       .then(async (res) => {
         if (!res.ok) throw new Error(`Catalogue missing (${res.status})`);
-        const data = (await res.json()) as CatalogueFile;
-        catalogueCache = data;
+        const raw = (await res.json()) as CatalogueFile & { puzzles: CataloguePuzzle[] };
+        const puzzles = raw.puzzles.map((p) => ({
+          ...p,
+          seed: p.seed ?? p.token,
+          id: p.id ?? 0,
+        }));
+        const counts = raw.counts ?? {
+          easy: puzzles.filter((p) => p.difficulty === 'easy').length,
+          medium: puzzles.filter((p) => p.difficulty === 'medium').length,
+          hard: puzzles.filter((p) => p.difficulty === 'hard').length,
+          total: puzzles.length,
+        };
+        const data: CatalogueFile = {
+          version: raw.version,
+          gameId: raw.gameId,
+          puzzles,
+          counts,
+        };
+        catalogueCache.set(gameId, data);
         return data;
       })
       .catch((err) => {
-        cataloguePromise = null;
+        cataloguePromise.delete(gameId);
         throw err;
       });
+    cataloguePromise.set(gameId, pending);
   }
-  return cataloguePromise;
+  return pending;
 }
 
 function playHrefParts(token: string, difficulty: CatalogueDifficulty): NextCataloguePlay {
@@ -66,8 +97,9 @@ export async function findNextCataloguePlay(
   currentToken: string,
   preferredDifficulty?: CatalogueDifficulty | null,
 ): Promise<NextCataloguePlay | null> {
-  const catalog = await fetchZipCatalogue();
-  const progress = await getCatalogueProgress(gameId, ZIP_CATALOGUE_VERSION);
+  const catalog = await fetchGameCatalogue(gameId);
+  const version = gameId === 'wend' ? 'wend-v1' : ZIP_CATALOGUE_VERSION;
+  const progress = await getCatalogueProgress(gameId, version);
   const curated = catalog.puzzles;
   const curatedTokens = curated.map((p) => p.token);
 
@@ -101,7 +133,7 @@ export async function findNextCataloguePlay(
         ? preferredDifficulty
         : 'medium';
     const token = crypto.randomUUID();
-    await addBonusPuzzle(gameId, ZIP_CATALOGUE_VERSION, token, difficulty);
+    await addBonusPuzzle(gameId, version, token, difficulty);
     return { token, difficulty, createdBonus: true };
   }
 
@@ -119,7 +151,7 @@ export async function findNextCataloguePlay(
 }
 
 export function isCuratedCatalogueToken(token: string): boolean {
-  return token.startsWith('zip-cat-v2-');
+  return token.startsWith('zip-cat-v2-') || token.startsWith('wend-cat-v1-');
 }
 
 export type { CatalogueProgress };

@@ -74,6 +74,18 @@ Disable with `?devtools=0` or `localStorage.removeItem('encore:devtools')`.
 
 When enabled, Zip exposes a **Show solution** toggle (answer path overlay). Not a secret — just a local debug aid.
 
+### Wend (pool + catalogue)
+
+Wend uses SCOWL-derived dictionaries in `@encore/game-wend` and an offline pool:
+
+```bash
+npm run pool:generate
+npm run pool:validate
+npm run wend:catalogue
+```
+
+Catalogue artifact: `apps/web/public/catalogues/wend-v1.json`. Daily/practice can also resolve via `GET /v1/puzzles/wend` from `daily_index` / `puzzle_pool` when Neon is populated (`--write-db` / `--pin-days` on pool:generate). Client generation remains available as a seed fallback.
+
 ### Zip catalogue
 
 Curated practice puzzles live at `apps/web/public/catalogues/zip-v2.json` (served as `/catalogues/zip-v2.json`).

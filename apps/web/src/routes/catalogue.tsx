@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
-  fetchZipCatalogue,
+  fetchGameCatalogue,
   type CatalogueDifficulty,
   type CatalogueFile,
   type CataloguePuzzle,
@@ -15,6 +15,10 @@ import {
   type CatalogueBonusEntry,
   type CatalogueProgress,
 } from '../lib/catalogue-progress.js';
+
+function catalogueVersion(gameId: string): string {
+  return gameId === 'wend' ? 'wend-v1' : ZIP_CATALOGUE_VERSION;
+}
 import { track } from '../lib/analytics.js';
 import { enterDelay } from '../lib/enter-delay.js';
 import { hasPlayState, playStateKey } from '../lib/play-state-db.js';
@@ -45,7 +49,7 @@ export function CataloguePage() {
 
   const reloadProgress = useCallback(
     async (puzzles: CataloguePuzzle[], bonus: CatalogueBonusEntry[]) => {
-      const next = await getCatalogueProgress(game, ZIP_CATALOGUE_VERSION);
+      const next = await getCatalogueProgress(game, catalogueVersion(game));
       setProgress(next);
       const tokens = [
         ...puzzles.map((p) => p.token),
@@ -70,7 +74,10 @@ export function CataloguePage() {
       setLoading(true);
       setError(null);
       try {
-        const data = await fetchZipCatalogue();
+        if (game !== 'zip' && game !== 'wend') {
+          throw new Error('Catalogue is not available for this game yet');
+        }
+        const data = await fetchGameCatalogue(game);
         if (cancelled) return;
         setCatalog(data);
         track('catalogue.open', { gameId: game, puzzleCount: data.puzzles.length });
@@ -118,7 +125,7 @@ export function CataloguePage() {
       const difficulty: Difficulty =
         filter === 'easy' || filter === 'medium' || filter === 'hard' ? filter : 'medium';
       const token = crypto.randomUUID();
-      await addBonusPuzzle(game, ZIP_CATALOGUE_VERSION, token, difficulty);
+      await addBonusPuzzle(game, catalogueVersion(game), token, difficulty);
       navigate(playHref(token, difficulty));
     } finally {
       setGenerating(false);

@@ -1,10 +1,12 @@
 import { dailySeed, practiceSeed } from '@encore/engine-core';
 import { zipGameModule } from '@encore/game-zip';
+import { wendGameModule } from '@encore/game-wend';
 import { stubGameModule } from '@encore/engine-core';
 
 const modules = {
   stub: stubGameModule,
   zip: zipGameModule,
+  wend: wendGameModule,
 } as const;
 
 self.onmessage = (event: MessageEvent) => {

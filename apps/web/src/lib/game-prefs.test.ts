@@ -51,9 +51,15 @@ describe('game-prefs', () => {
     expect(loadGamePrefs('zip')).toEqual(next);
   });
 
-  it('ignores non-zip game ids for storage', () => {
+  it('ignores unsupported game ids for storage', () => {
     saveGamePrefs('patches', prefsForPreset('neon'));
     expect(localStorage.getItem('encore:patches:prefs')).toBeNull();
     expect(loadGamePrefs('patches')).toEqual(ZIP_PREFS_DEFAULTS);
+  });
+
+  it('persists wend prefs', () => {
+    const next = prefsForPreset('soft');
+    saveGamePrefs('wend', next);
+    expect(loadGamePrefs('wend')).toEqual(next);
   });
 });

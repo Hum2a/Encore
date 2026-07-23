@@ -1,0 +1,8 @@
+Wend word lists are derived from the Spell Checker Oriented Word Lists (SCOWL)
+by Kevin Atkinson — http://wordlist.aspell.net/
+
+SCOWL / wordlist license (abbreviated): the lists may be used for any purpose,
+including commercial, with attribution. See upstream COPYING for full text.
+
+Encore vendors a curated subset for English v1 (answer vs validity split).
+Do not replace these lists with proprietary or scraped puzzle feeds.

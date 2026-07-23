@@ -1,5 +1,6 @@
 import { registerGame, stubGameModule, type AnyGameModule } from '@encore/engine-core';
 import { zipGameModule } from '@encore/game-zip';
+import { wendGameModule } from '@encore/game-wend';
 import type { ComponentType } from 'react';
 
 let initialized = false;
@@ -7,6 +8,7 @@ let initialized = false;
 const modules: Record<string, AnyGameModule> = {
   stub: stubGameModule as AnyGameModule,
   zip: zipGameModule as AnyGameModule,
+  wend: wendGameModule as AnyGameModule,
 };
 
 export type CatalogStatus = 'live' | 'coming_soon';
@@ -39,8 +41,8 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     id: 'wend',
     displayName: 'Wend',
     genre: 'Word path',
-    blurb: 'Trace a path that spells the answers in order.',
-    status: 'coming_soon',
+    blurb: 'Trace paths that spell every word — cover the grid once.',
+    status: 'live',
   },
 ];
 
@@ -74,6 +76,7 @@ export function ensureGamesRegistered(): void {
   if (initialized) return;
   registerGame(stubGameModule as AnyGameModule);
   registerGame(zipGameModule as AnyGameModule);
+  registerGame(wendGameModule as AnyGameModule);
   initialized = true;
 }
 
@@ -102,6 +105,10 @@ export async function loadGameBoard(gameId: string): Promise<ComponentType<GameB
   if (gameId === 'zip') {
     const mod = await import('./zip-board.js');
     return mod.ZipBoard as ComponentType<GameBoardProps>;
+  }
+  if (gameId === 'wend') {
+    const mod = await import('./wend-board.js');
+    return mod.WendBoard as ComponentType<GameBoardProps>;
   }
   throw new Error(`Unknown game: ${gameId}`);
 }
