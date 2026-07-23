@@ -9,6 +9,18 @@ import { describe, expect, it } from 'vitest';
 
 const pkgRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 
+const EXPECTED_TABLES = [
+  'users',
+  'sessions',
+  'plays',
+  'streaks',
+  'puzzle_pool',
+  'daily_index',
+  'auth_session',
+  'auth_account',
+  'auth_verification',
+] as const;
+
 async function bootPgliteWithPolicies() {
   const client = new PGlite();
   const db = drizzle(client);
@@ -18,9 +30,47 @@ async function bootPgliteWithPolicies() {
   return client;
 }
 
+async function asEncoreApp(
+  client: PGlite,
+  sessionId: string,
+  fn: () => Promise<void>,
+  userId = '',
+) {
+  await client.exec('BEGIN');
+  try {
+    await client.exec(`SET LOCAL ROLE encore_app`);
+    await client.query(`SELECT set_config('app.current_session', $1, true)`, [sessionId]);
+    await client.query(`SELECT set_config('app.current_user', $1, true)`, [userId]);
+    await fn();
+    await client.exec('COMMIT');
+  } catch (err) {
+    await client.exec('ROLLBACK');
+    throw err;
+  }
+}
+
 describe('RLS policy catalog', () => {
-  it('creates tenant isolation policies on all scoped tables', async () => {
+  it('FORCE RLS on every public table and expected policies exist', async () => {
     const client = await bootPgliteWithPolicies();
+
+    const force = await client.query<{ relname: string; rls: boolean; force: boolean }>(`
+      SELECT c.relname,
+             c.relrowsecurity AS rls,
+             c.relforcerowsecurity AS force
+      FROM pg_class c
+      JOIN pg_namespace n ON n.oid = c.relnamespace
+      WHERE n.nspname = 'public'
+        AND c.relkind = 'r'
+      ORDER BY c.relname
+    `);
+    const byName = new Map(force.rows.map((r) => [r.relname, r]));
+    for (const table of EXPECTED_TABLES) {
+      const row = byName.get(table);
+      expect(row, `missing table ${table}`).toBeTruthy();
+      expect(row?.rls, `${table} RLS enabled`).toBe(true);
+      expect(row?.force, `${table} FORCE RLS`).toBe(true);
+    }
+
     const res = await client.query<{ tablename: string; policyname: string }>(
       `SELECT tablename, policyname FROM pg_policies ORDER BY tablename, policyname`,
     );
@@ -29,6 +79,16 @@ describe('RLS policy catalog', () => {
     expect(names).toContain('sessions:sessions_select');
     expect(names).toContain('streaks:streaks_tenant');
     expect(names).toContain('puzzle_pool:puzzle_pool_read');
+    expect(names).toContain('users:users_update');
+    expect(names).toContain('auth_account:auth_account_deny_app');
+    expect(names).toContain('auth_session:auth_session_deny_app');
+    expect(names).toContain('auth_verification:auth_verification_deny_app');
+
+    await client.close();
+  });
+
+  it('role trigger blocks elevation without allow_role_change', async () => {
+    const client = await bootPgliteWithPolicies();
 
     await client.exec(`
       INSERT INTO users (id, email, name, role)
@@ -50,6 +110,122 @@ describe('RLS policy catalog', () => {
       `SELECT role FROM users WHERE id = '11111111-1111-4111-8111-111111111111'`,
     );
     expect(elevated.rows[0]?.role).toBe('admin');
+
+    await client.close();
+  });
+});
+
+describe('RLS isolation (PGlite / encore_app)', () => {
+  it('blocks cross-tenant play reads and writes', async () => {
+    const client = await bootPgliteWithPolicies();
+    const sessionA = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+    const sessionB = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+    const playId = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
+
+    await client.exec(`
+      INSERT INTO sessions (id) VALUES ('${sessionA}'::uuid), ('${sessionB}'::uuid)
+    `);
+
+    await asEncoreApp(client, sessionA, async () => {
+      await client.exec(`
+        INSERT INTO plays (id, session_id, game_id, mode, difficulty, seed, status)
+        VALUES ('${playId}'::uuid, '${sessionA}'::uuid, 'stub', 'daily', 'medium', 'seed-a', 'completed')
+      `);
+    });
+
+    await asEncoreApp(client, sessionB, async () => {
+      const rows = await client.query(`SELECT id FROM plays WHERE id = '${playId}'::uuid`);
+      expect(rows.rows).toHaveLength(0);
+      const updated = await client.query(
+        `UPDATE plays SET status = 'failed' WHERE id = '${playId}'::uuid RETURNING id`,
+      );
+      expect(updated.rows).toHaveLength(0);
+    });
+
+    await asEncoreApp(client, sessionA, async () => {
+      const rows = await client.query(`SELECT id FROM plays WHERE id = '${playId}'::uuid`);
+      expect(rows.rows).toHaveLength(1);
+    });
+
+    await client.close();
+  });
+
+  it('denies encore_app access to auth_* secrets', async () => {
+    const client = await bootPgliteWithPolicies();
+    const sessionA = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+    const userId = '11111111-1111-4111-8111-111111111111';
+
+    await client.exec(`
+      INSERT INTO sessions (id) VALUES ('${sessionA}'::uuid);
+      INSERT INTO users (id, email, name, role)
+      VALUES ('${userId}'::uuid, 'auth-deny@example.com', '', 'user');
+      INSERT INTO auth_account (id, account_id, provider_id, user_id, password)
+      VALUES (
+        '22222222-2222-4222-8222-222222222222',
+        'auth-deny@example.com',
+        'credential',
+        '${userId}'::uuid,
+        'hash-secret'
+      );
+      INSERT INTO auth_session (id, expires_at, token, user_id)
+      VALUES (
+        '33333333-3333-4333-8333-333333333333',
+        now() + interval '1 day',
+        'session-token-secret',
+        '${userId}'::uuid
+      );
+      INSERT INTO auth_verification (id, identifier, value, expires_at)
+      VALUES (
+        '44444444-4444-4444-8444-444444444444',
+        'auth-deny@example.com',
+        'verify-token-secret',
+        now() + interval '1 hour'
+      );
+    `);
+
+    await asEncoreApp(client, sessionA, async () => {
+      await expect(client.query(`SELECT password FROM auth_account`)).rejects.toThrow();
+      await expect(client.query(`SELECT token FROM auth_session`)).rejects.toThrow();
+      await expect(client.query(`SELECT value FROM auth_verification`)).rejects.toThrow();
+    }, userId);
+
+    // Owner path still reads secrets (Better Auth).
+    const owner = await client.query<{ password: string }>(
+      `SELECT password FROM auth_account WHERE user_id = '${userId}'::uuid`,
+    );
+    expect(owner.rows[0]?.password).toBe('hash-secret');
+
+    await client.close();
+  });
+
+  it('prevents encore_app from updating another user', async () => {
+    const client = await bootPgliteWithPolicies();
+    const sessionA = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+    const userA = '11111111-1111-4111-8111-111111111111';
+    const userB = '55555555-5555-4555-8555-555555555555';
+
+    await client.exec(`
+      INSERT INTO sessions (id) VALUES ('${sessionA}'::uuid);
+      INSERT INTO users (id, email, name, role) VALUES
+        ('${userA}'::uuid, 'a@example.com', 'A', 'user'),
+        ('${userB}'::uuid, 'b@example.com', 'B', 'user');
+    `);
+
+    await asEncoreApp(client, sessionA, async () => {
+      const updated = await client.query(
+        `UPDATE users SET name = 'hacked' WHERE id = '${userB}'::uuid RETURNING id`,
+      );
+      expect(updated.rows).toHaveLength(0);
+
+      await expect(
+        client.exec(`UPDATE users SET role = 'admin' WHERE id = '${userA}'::uuid`),
+      ).rejects.toThrow(/allow_role_change/);
+    }, userA);
+
+    const names = await client.query<{ name: string }>(
+      `SELECT name FROM users WHERE id = '${userB}'::uuid`,
+    );
+    expect(names.rows[0]?.name).toBe('B');
 
     await client.close();
   });
@@ -132,6 +308,29 @@ describe.skipIf(!databaseUrl)('RLS isolation (DATABASE_URL)', () => {
     } finally {
       await sql`DELETE FROM plays WHERE id = ${playId}::uuid`;
       await sql`DELETE FROM sessions WHERE id IN (${sessionA}::uuid, ${sessionB}::uuid)`;
+      await sql.end();
+    }
+  });
+
+  it('denies encore_app SELECT on auth_account', async () => {
+    const sql = postgres(databaseUrl!, { max: 1 });
+    const sessionA = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
+    try {
+      await sql`INSERT INTO sessions (id) VALUES (${sessionA}::uuid) ON CONFLICT DO NOTHING`;
+      let denied = false;
+      try {
+        const rows = await withIdentity(sql, sessionA, async (tx) => {
+          return tx`SELECT password FROM auth_account LIMIT 1`;
+        });
+        // RLS restrictive deny → zero rows; REVOKE → throws (caught below).
+        expect(rows).toHaveLength(0);
+        denied = true;
+      } catch {
+        denied = true;
+      }
+      expect(denied).toBe(true);
+    } finally {
+      await sql`DELETE FROM sessions WHERE id = ${sessionA}::uuid`;
       await sql.end();
     }
   });

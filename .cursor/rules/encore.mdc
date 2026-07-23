@@ -62,13 +62,22 @@ alwaysApply: true
 - **Elevation paths only:** (1) `DEVELOPER_EMAILS` / `ADMIN_EMAILS` allowlists on session resolve; (2) ops `npm run auth:grant-role -- <email> <role>` with `ENCORE_ENV`.
 - Never put role allowlists in the client bundle. Treat role grants like secrets/ops.
 
+### RLS (database)
+
+- **Every** public table must have `ENABLE` + **`FORCE` ROW LEVEL SECURITY** and policies in [`packages/db/sql/rls/policies.sql`](packages/db/sql/rls/policies.sql) in the **same change** as the migration. Schema PRs without RLS are incomplete.
+- Dual path: play APIs use `withRls` → `SET LOCAL ROLE encore_app` + `app.current_session` / `app.current_user`. Identity (Better Auth / role ops) uses the **owner pool** — never `encore_app` for `auth_*`.
+- Auth secrets (`auth_session`, `auth_account`, `auth_verification`, passwords, tokens): **no GRANT to `encore_app`** + restrictive deny policies. Never query them from the play path.
+- Play/tenant writes (`plays` / `streaks`): `WITH CHECK` requires `session_id = app.current_session`.
+- `npm run test:rls` must stay green (PGlite proves FORCE catalog, cross-tenant deny, auth deny).
+- Schema map (do not re-index blindly): [`.cursor/rules/encore-db.mdc`](.cursor/rules/encore-db.mdc) and [`packages/db/README.md`](packages/db/README.md).
+
 ## Conventions
 
 - **Package manager:** npm workspaces. Scripts: `<domain>:<action>` (bare only for aggregates: `dev`, `build`, `check`, `ship-it`, `doctor`, `setup`).
 - **Structure:** feature/domain folders; shared types only in `packages/shared`; framework-agnostic cores separate from adapters.
 - **Imports:** path aliases `@encore/...`; barrels via `index.ts`; no deep `../../..` imports.
 - **Naming:** kebab-case files, PascalCase components; tests co-located.
-- **DB:** Drizzle is source of truth; RLS forced on every table (Phase 4+).
+- **DB:** Drizzle is source of truth; RLS forced on every table — see **RLS (database)** invariants + schema map.
 - **Auth:** Better Auth (password + magic link + verify + reset via Resend) + anon play sessions + claim; roles `user`/`admin`/`developer`; flagged `ENABLE_ACCOUNTS`.
 - **Secrets:** never committed, never in client bundle, never in Cursor context.
 - **Docs:** update README/ENV/ADR in the same change as meaningful decisions.
@@ -99,6 +108,6 @@ Own genres, own names, own puzzles. No third-party puzzle names, logos, colours,
 
 1. Match surrounding code style and abstractions.
 2. Minimize scope — focused diffs only.
-3. New logic needs Vitest tests; schema changes need migrations + `test:rls` (when DB exists).
+3. New logic needs Vitest tests; schema changes need migrations + `policies.sql` RLS + `test:rls` green.
 4. Run `rules:sync` and `ignore:sync` after changing this file or ignore base.
 5. Never commit `.env`, `.dev.vars`, or generated keys.
