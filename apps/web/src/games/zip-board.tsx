@@ -2,6 +2,8 @@ import type { ZipMove, ZipPlayState, ZipPuzzle } from '@encore/game-zip';
 import { fromCell, toCell, waypointAt } from '@encore/game-zip';
 import { GridBoard, usePointerInput, vibrate, type CellCoord, type CellRect } from '@encore/ui-kit';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { ZipPathStyle } from '../lib/game-prefs.js';
+import { playGameSfx, unlockGameSfx, type SfxOptions } from '../lib/game-sfx.js';
 
 export interface ZipBoardProps {
   puzzle: ZipPuzzle;
@@ -20,6 +22,11 @@ export interface ZipBoardProps {
   assistive?: boolean;
   /** Optional path overlay for victory replay (cell indices). */
   replayPath?: readonly number[] | null;
+  haptics?: boolean;
+  illegalShake?: boolean;
+  pathWidth?: number;
+  pathStyle?: ZipPathStyle;
+  sfx?: SfxOptions;
 }
 
 function coordFromCell(cell: number, cols: number): CellCoord {
@@ -49,6 +56,11 @@ export function ZipBoard({
   shakeToken = 0,
   assistive = false,
   replayPath = null,
+  haptics = true,
+  illegalShake = true,
+  pathWidth = 6,
+  pathStyle = 'solid',
+  sfx,
 }: ZipBoardProps) {
   const { rows, cols } = puzzle;
   const rectsRef = useRef<CellRect[]>([]);
@@ -57,16 +69,33 @@ export function ZipBoard({
   playStateRef.current = playState;
   const localPathRef = useRef(playState.path);
   localPathRef.current = playState.path;
+  const sfxRef = useRef(sfx);
+  sfxRef.current = sfx;
+  const hapticsRef = useRef(haptics);
+  hapticsRef.current = haptics;
 
-  const triggerShake = useCallback(() => {
-    setShake(true);
-    vibrate([20, 40, 20]);
-    window.setTimeout(() => setShake(false), 300);
+  const playSfx = useCallback((event: Parameters<typeof playGameSfx>[0]) => {
+    const opts = sfxRef.current;
+    if (!opts) return;
+    playGameSfx(event, opts);
   }, []);
 
+  const triggerShake = useCallback(() => {
+    if (illegalShake) {
+      setShake(true);
+      window.setTimeout(() => setShake(false), 300);
+    }
+    vibrate([20, 40, 20], hapticsRef.current);
+    playSfx('illegal');
+  }, [illegalShake, playSfx]);
+
+  // Host-driven illegal moves: visual shake only (host plays haptics + SFX).
   useEffect(() => {
-    if (shakeToken > 0) triggerShake();
-  }, [shakeToken, triggerShake]);
+    if (shakeToken > 0 && illegalShake) {
+      setShake(true);
+      window.setTimeout(() => setShake(false), 300);
+    }
+  }, [shakeToken, illegalShake]);
 
   const seedPath = useMemo(
     () => playState.path.map((c) => coordFromCell(c, cols)),
@@ -85,6 +114,22 @@ export function ZipBoard({
 
   const headCell = playState.path[playState.path.length - 1]!;
 
+  const acceptExtend = useCallback(
+    (to: number) => {
+      const accepted = onMove({ type: 'extend', to });
+      if (accepted === false) {
+        // Host bumps shakeToken + illegal SFX for invalid extends.
+        return false;
+      }
+      localPathRef.current = [...localPathRef.current, to];
+      const label = waypointAt(puzzle, to);
+      if (label !== undefined && label > 1) playSfx('waypoint');
+      else playSfx('move');
+      return true;
+    },
+    [onMove, playSfx, puzzle],
+  );
+
   const syncDragToState = useCallback(
     (dragPath: readonly CellCoord[]) => {
       if (dragPath.length === 0) return;
@@ -94,22 +139,18 @@ export function ZipBoard({
       if (targetLen === currentLen + 1) {
         const coord = dragPath[targetLen - 1]!;
         const to = cellFromCoord(coord, cols);
-        const accepted = onMove({ type: 'extend', to });
-        if (accepted !== false) {
-          localPathRef.current = [...localPathRef.current, to];
-        } else {
-          triggerShake();
-        }
+        acceptExtend(to);
         return;
       }
       if (targetLen === currentLen - 1) {
         const accepted = onMove({ type: 'backtrack' });
         if (accepted !== false) {
           localPathRef.current = localPathRef.current.slice(0, -1);
+          playSfx('undo');
         }
       }
     },
-    [cols, onMove, triggerShake],
+    [acceptExtend, cols, onMove, playSfx],
   );
 
   const { path, clearPath, pointerHandlers } = usePointerInput({
@@ -118,9 +159,11 @@ export function ZipBoard({
     disabled: solved,
     snapTolerance: assistive ? 20 : 12,
     onDragEnterCell: (_cell, dragPath) => {
+      unlockGameSfx();
       syncDragToState(dragPath);
     },
     onCellRelease: (cell, dragPath) => {
+      unlockGameSfx();
       const current = playStateRef.current;
       if (dragPath.length <= current.path.length && dragPath.length <= 1) {
         const start = puzzle.waypoints.find((w) => w.label === 1);
@@ -128,9 +171,7 @@ export function ZipBoard({
         if (start && tapped !== start.cell && current.path.length === 1) {
           triggerShake();
         } else if (current.path.length >= 1) {
-          const accepted = onMove({ type: 'extend', to: tapped });
-          if (accepted === false) triggerShake();
-          else localPathRef.current = [...localPathRef.current, tapped];
+          acceptExtend(tapped);
         }
       } else {
         syncDragToState(dragPath);
@@ -140,6 +181,7 @@ export function ZipBoard({
   });
 
   const overlayPath = path.length > 0 ? path : seedPath;
+  const strokeWidth = assistive ? Math.max(pathWidth, 8) : pathWidth;
 
   const nextLabel = useMemo(() => {
     let max = 1;
@@ -172,8 +214,8 @@ export function ZipBoard({
     }
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      const accepted = onMove({ type: 'extend', to: cellFromCoord({ row, col }, cols) });
-      if (accepted === false) triggerShake();
+      unlockGameSfx();
+      acceptExtend(cellFromCoord({ row, col }, cols));
       return;
     }
     if (e.key === 'z' || e.key === 'Z' || e.key === 'Backspace') {
@@ -190,7 +232,8 @@ export function ZipBoard({
         rows={rows}
         cols={cols}
         path={overlayPath}
-        pathStrokeWidth={assistive ? 8 : 6}
+        pathStrokeWidth={strokeWidth}
+        pathStrokeStyle={pathStyle}
         {...(ghostPath ? { ghostPath } : {})}
         onRectsChange={(rects) => {
           rectsRef.current = [...rects];

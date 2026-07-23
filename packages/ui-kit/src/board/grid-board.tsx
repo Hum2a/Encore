@@ -18,6 +18,8 @@ export interface GridBoardProps {
   'aria-label'?: string;
   /** Optional thicker path stroke (default 4). */
   pathStrokeWidth?: number;
+  /** Path stroke style; also reads --encore-cell-trace-dash / --encore-cell-trace-glow. */
+  pathStrokeStyle?: 'solid' | 'dashed' | 'glow';
   /** Drawn under the main path (e.g. developer solution peek). */
   ghostPath?: readonly CellCoord[];
 }
@@ -46,6 +48,7 @@ export function GridBoard({
   className = '',
   'aria-label': ariaLabel = 'Puzzle board',
   pathStrokeWidth = 4,
+  pathStrokeStyle = 'solid',
   ghostPath,
 }: GridBoardProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -150,18 +153,42 @@ export function GridBoard({
       const centers = pathCenters(currentPath, rectsRef.current);
       if (centers.length < 2) return;
 
-      const traceColor =
-        getComputedStyle(wrap).getPropertyValue('--encore-cell-trace').trim() || '#1a1d2e';
+      const styles = getComputedStyle(wrap);
+      const traceColor = styles.getPropertyValue('--encore-cell-trace').trim() || '#1a1d2e';
+      const dashRaw = styles.getPropertyValue('--encore-cell-trace-dash').trim();
+      const glowRaw = styles.getPropertyValue('--encore-cell-trace-glow').trim();
+      const dashParts =
+        pathStrokeStyle === 'dashed' || (dashRaw && dashRaw !== '0')
+          ? dashRaw
+              .split(/\s+/)
+              .map((n) => Number(n))
+              .filter((n) => Number.isFinite(n) && n > 0)
+          : [];
+      const glow =
+        pathStrokeStyle === 'glow' || Number(glowRaw) > 0
+          ? Math.max(Number(glowRaw) || 10, 6)
+          : 0;
+
       ctx.strokeStyle = traceColor;
       ctx.lineWidth = pathStrokeWidth;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
+      if (dashParts.length >= 2) ctx.setLineDash(dashParts);
+      else ctx.setLineDash([]);
+      if (glow > 0) {
+        ctx.shadowColor = traceColor;
+        ctx.shadowBlur = glow;
+      } else {
+        ctx.shadowBlur = 0;
+      }
       ctx.beginPath();
       ctx.moveTo(centers[0]!.x, centers[0]!.y);
       for (let i = 1; i < centers.length; i++) {
         ctx.lineTo(centers[i]!.x, centers[i]!.y);
       }
       ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.shadowBlur = 0;
     };
 
     const schedule = () => {
@@ -176,7 +203,7 @@ export function GridBoard({
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     };
-  }, [path, ghostPath, rows, cols, pathStrokeWidth]);
+  }, [path, ghostPath, rows, cols, pathStrokeWidth, pathStrokeStyle]);
 
   const wrapStyle: CSSProperties = {
     position: 'relative',

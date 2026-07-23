@@ -47,6 +47,12 @@ import { fetchStats } from '../lib/stats.js';
 import { ensureSession } from '../lib/session.js';
 import { useDevTools } from '../lib/dev-mode.js';
 import { track, trackPlayPath } from '../lib/analytics.js';
+import {
+  useGamePrefs,
+  zipShellCssVars,
+  zipShellDataAttrs,
+} from '../lib/game-prefs.js';
+import { playGameSfx, unlockGameSfx } from '../lib/game-sfx.js';
 import GenerateWorker from '../workers/generate.worker?worker';
 
 export type GameMode = 'daily' | 'practice' | 'archive';
@@ -103,8 +109,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const [moveCount, setMoveCount] = useState(0);
   const [shakeToken, setShakeToken] = useState(0);
   const [deadEndMsg, setDeadEndMsg] = useState<string | null>(null);
-  const [assistive, setAssistive] = useState(false);
   const [replayPath, setReplayPath] = useState<number[] | null>(null);
+  const { prefs: zipPrefs, updatePrefs: updateZipPrefs } = useGamePrefs(game);
   const hintsUsedRef = useRef(0);
   const moveCountRef = useRef(0);
   const [playState, setPlayState] = useState<unknown>(null);
@@ -350,6 +356,15 @@ export function GameHost({ mode }: { mode: GameMode }) {
     void savePlayState(storageKey, payload);
   }, [puzzle, playState, difficulty, elapsedMs, storageKey]);
 
+  const sfxOptions = useMemo(
+    () => ({
+      enabled: zipPrefs.soundsEnabled,
+      volume: zipPrefs.volume,
+      tone: zipPrefs.tone,
+    }),
+    [zipPrefs.soundsEnabled, zipPrefs.volume, zipPrefs.tone],
+  );
+
   const applyMove = useCallback(
     (move: unknown): boolean => {
       const mod = gameModuleRef.current;
@@ -357,8 +372,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
       if (!current || !mod) return false;
       const result = mod.applyMove(current, move);
       if (!result.valid) {
-        vibrate([20, 40, 20]);
-        setShakeToken((t) => t + 1);
+        vibrate([20, 40, 20], zipPrefs.haptics);
+        if (zipPrefs.illegalShake) setShakeToken((t) => t + 1);
+        playGameSfx('illegal', {
+          enabled: zipPrefs.soundsEnabled,
+          volume: zipPrefs.volume,
+          tone: zipPrefs.tone,
+        });
         return false;
       }
       playStateRef.current = result.state;
@@ -381,14 +401,19 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
       if (result.solved) {
         setRunning(false);
-        setCelebrating(true);
+        if (zipPrefs.celebration) setCelebrating(true);
         setVictoryOpen(true);
         setDeadEndMsg(null);
         if (game === 'zip') {
           const zip = result.state as ZipPlayState;
           setReplayPath([...zip.path]);
         }
-        vibrate(50);
+        vibrate(50, zipPrefs.haptics);
+        playGameSfx('solve', {
+          enabled: zipPrefs.soundsEnabled,
+          volume: zipPrefs.volume,
+          tone: zipPrefs.tone,
+        });
         window.setTimeout(() => setCelebrating(false), 1200);
         const token = practiceTokenRef.current;
         if (token && game === 'zip') {
@@ -428,7 +453,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
         }
       } else if (game === 'zip') {
         const zip = result.state as ZipPlayState;
-        if (legalExtends(zip).length === 0 && zip.path.length > 1) {
+        if (
+          zipPrefs.coachHints &&
+          legalExtends(zip).length === 0 &&
+          zip.path.length > 1
+        ) {
           setDeadEndMsg('No moves left — try Undo.');
         } else {
           setDeadEndMsg(null);
@@ -436,7 +465,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
       return true;
     },
-    [game, mode],
+    [game, mode, zipPrefs],
   );
 
   const onUndo = useCallback(() => {
@@ -458,9 +487,14 @@ export function GameHost({ mode }: { mode: GameMode }) {
         playStateRef.current = result.state;
         setPlayState(result.state);
         setRunning(true);
+        playGameSfx('undo', {
+          enabled: zipPrefs.soundsEnabled,
+          volume: zipPrefs.volume,
+          tone: zipPrefs.tone,
+        });
       }
     }
-  }, [game]);
+  }, [game, zipPrefs.soundsEnabled, zipPrefs.tone, zipPrefs.volume]);
 
   const onReset = useCallback(() => {
     if (!puzzle || !gameModule) return;
@@ -549,14 +583,20 @@ export function GameHost({ mode }: { mode: GameMode }) {
     const mod = gameModuleRef.current;
     const current = playStateRef.current;
     if (!current || !mod) return;
+    unlockGameSfx();
     const hint = mod.hint(current);
     if (hint) {
       hintsUsedRef.current += 1;
       setHintsUsed(hintsUsedRef.current);
-      setDeadEndMsg(hint.reason);
+      if (zipPrefs.coachHints) setDeadEndMsg(hint.reason);
+      playGameSfx('hint', {
+        enabled: zipPrefs.soundsEnabled,
+        volume: zipPrefs.volume,
+        tone: zipPrefs.tone,
+      });
       applyMove(hint.move);
     }
-  }, [applyMove]);
+  }, [applyMove, zipPrefs.coachHints, zipPrefs.soundsEnabled, zipPrefs.tone, zipPrefs.volume]);
 
   const onDifficultyChange = useCallback(
     async (next: string) => {
@@ -637,6 +677,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
       >
         Archive
       </Link>
+      <Link to={`/${game}/settings`} className="play-nav__mode encore-focus-ring">
+        Settings
+      </Link>
     </div>
   );
 
@@ -694,8 +737,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
   );
 
   if (isZip) {
+    const shellData = zipShellDataAttrs(zipPrefs);
     return (
-      <div className={`zip-shell${celebrating ? ' zip-shell--celebrating' : ''}`}>
+      <div
+        className={`zip-shell${celebrating && zipPrefs.celebration ? ' zip-shell--celebrating' : ''}`}
+        style={zipShellCssVars(zipPrefs)}
+        {...shellData}
+      >
         <header className="zip-shell__header">
           <div className="zip-shell__left">
             <Link
@@ -718,6 +766,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
               }}
             />
             <StreakBadge count={stats?.currentStreak ?? 0} />
+            <Link
+              to={`/${game}/settings`}
+              className="zip-shell__settings encore-focus-ring"
+              aria-label="Zip settings"
+            >
+              Settings
+            </Link>
             <button type="button" className="zip-shell__reset encore-focus-ring" onClick={onReset}>
               Reset
             </button>
@@ -746,8 +801,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 solution={solution}
                 revealSolution={devTools && showSolution}
                 shakeToken={shakeToken}
-                assistive={assistive}
+                assistive={zipPrefs.assistive}
                 replayPath={solved ? replayPath : null}
+                haptics={zipPrefs.haptics}
+                illegalShake={zipPrefs.illegalShake}
+                pathWidth={zipPrefs.pathWidth}
+                pathStyle={zipPrefs.pathStyle}
+                sfx={sfxOptions}
               />
             </Suspense>
 
@@ -761,7 +821,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
               <button
                 type="button"
                 className="zip-action encore-focus-ring"
-                onClick={onUndo}
+                onClick={() => {
+                  unlockGameSfx();
+                  onUndo();
+                }}
                 disabled={!canUndoGame(game, playState)}
               >
                 Undo
@@ -780,8 +843,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
               <label className="zip-devtools">
                 <input
                   type="checkbox"
-                  checked={assistive}
-                  onChange={(e) => setAssistive(e.target.checked)}
+                  checked={zipPrefs.assistive}
+                  onChange={(e) => updateZipPrefs({ assistive: e.target.checked })}
                 />
                 Larger targets
               </label>

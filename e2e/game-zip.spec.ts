@@ -97,3 +97,46 @@ test.describe('Zip archive', () => {
     await expect(page.locator('.archive-list__row').first()).toBeVisible();
   });
 });
+
+test.describe('Zip settings', () => {
+  test('path color persists from settings to play shell', async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem(
+        'encore:zip:prefs',
+        JSON.stringify({
+          preset: 'custom',
+          pathColor: '#e11d48',
+          visitedFill: '#e8eef8',
+          headRing: '#f59e0b',
+          waypointFill: '#0f1219',
+          wallColor: '#0f1219',
+          panelBg: '#ffffff',
+          boardBg: '#ffffff',
+          pathWidth: 6,
+          pathStyle: 'solid',
+          celebration: true,
+          confetti: true,
+          pathPulse: true,
+          illegalShake: true,
+          haptics: true,
+          soundsEnabled: false,
+          volume: 0.45,
+          tone: 'soft',
+          assistive: false,
+          coachHints: true,
+        }),
+      );
+    });
+
+    await page.goto('/zip/settings');
+    await expect(page.getByRole('heading', { name: 'Zip settings' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Colors' })).toBeVisible();
+
+    await page.goto('/zip');
+    await waitForBoard(page);
+    const shell = page.locator('.zip-shell');
+    await expect(shell).toHaveCSS('--zip-path', '#e11d48');
+    const grid = page.locator('.zip-board__grid');
+    await expect(grid).toHaveCSS('--encore-cell-trace', '#e11d48');
+  });
+});
