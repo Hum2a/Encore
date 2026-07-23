@@ -15,8 +15,8 @@ Committed templates: `.env.example`, `.env.staging.example`, `.env.production.ex
 `setup:dev-vars:merge` also **mirrors** root `.dev.vars*` → `apps/api/.dev.vars*` so Wrangler can read them next to `wrangler.toml`.
 
 ```bash
-npm run setup:env:merge          # create/fill .env, .env.staging, .env.production
-npm run setup:dev-vars:merge     # create/fill .dev.vars, .dev.vars.staging, .dev.vars.production (+ mirror)
+npm run setup:env:merge          # append missing keys from *.example → .env* (incl. commented templates)
+npm run setup:dev-vars:merge     # same for .dev.vars* (+ mirror to apps/api/)
 npm run setup:env:seed           # copy local secrets into staging/production files
 npm run keys:generate            # fill missing SESSION_SECRET / BETTER_AUTH_SECRET in all
 ```
