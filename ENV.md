@@ -32,16 +32,14 @@ npm run deploy:staging
 npm run deploy:prod
 ```
 
-Secrets (API / unified Worker):
+Secrets (API / unified Worker) — sync from local `.dev.vars` / `apps/api/.dev.vars`:
 
 ```bash
-cd apps/api
-npx wrangler secret put SESSION_SECRET --env staging
-npx wrangler secret put DATABASE_URL --env staging
-npx wrangler secret put RESEND_API_KEY --env staging
-# optional: BETTER_AUTH_SECRET
-# repeat with --env production
+npm run secrets:sync:staging   # or secrets:sync:prod / secrets:sync -- all
+npm run secrets:sync -- staging preview   # list keys without uploading
 ```
+
+Uploads non-empty allowlisted keys only: `SESSION_SECRET`, `BETTER_AUTH_SECRET`, `DATABASE_URL`, `RESEND_API_KEY`, `CRON_SECRET`. Plain wrangler `[vars]` (`ENABLE_ACCOUNTS`, `EMAIL_FROM`, `WEB_ORIGIN`, …) are not secrets.
 
 Staging/production wrangler vars already set `ENABLE_ACCOUNTS=true` and `EMAIL_FROM=Encore <hello@encore.casa>` (domain must be verified in Resend — DKIM/SPF on `encore.casa`).
 

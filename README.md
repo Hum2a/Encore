@@ -52,6 +52,7 @@ Staging / production are a **single Worker** each (`encore-staging` / `encore-pr
 ```bash
 npm run deploy:staging
 npm run deploy:prod
+npm run secrets:sync:staging   # push .dev.vars secrets → Worker
 ```
 
 See [ENV.md](ENV.md) for secrets, hostnames, and `workers.dev` fallbacks while DNS activates.
