@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { PasswordField } from '../components/password-field.js';
 import { resetPassword } from '../lib/auth.js';
 
 export function AuthReset() {
@@ -41,10 +42,9 @@ export function AuthReset() {
           className="auth-page__form encore-enter encore-enter-delay-2"
           onSubmit={(e) => void onSubmit(e)}
         >
-          <label htmlFor="reset-password">New password</label>
-          <input
+          <PasswordField
             id="reset-password"
-            type="password"
+            label="New password"
             required
             minLength={8}
             autoComplete="new-password"

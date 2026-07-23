@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { PasswordField } from '../components/password-field.js';
 import { signUpWithPassword } from '../lib/auth.js';
 import { ensureSession } from '../lib/session.js';
 
@@ -63,10 +64,9 @@ export function AuthSignUp() {
             onChange={(e) => setEmail(e.target.value)}
             disabled={status === 'busy'}
           />
-          <label htmlFor="signup-password">Password</label>
-          <input
+          <PasswordField
             id="signup-password"
-            type="password"
+            label="Password"
             required
             minLength={8}
             autoComplete="new-password"

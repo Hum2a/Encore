@@ -219,6 +219,54 @@ body {
   font: inherit;
 }
 
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.password-field__input {
+  width: 100%;
+  padding-right: 2.75rem;
+}
+
+.password-field__toggle {
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: calc(var(--encore-radius) - 2px);
+  background: transparent;
+  color: var(--encore-muted);
+  cursor: pointer;
+}
+
+.password-field__toggle:hover:not(:disabled) {
+  color: var(--encore-ink);
+}
+
+.password-field__toggle:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.auth-page__form .password-field__toggle {
+  /* Override solid primary styles from .auth-page__form button */
+  margin-top: 0;
+  min-height: 40px;
+  border: none;
+  background: transparent;
+  color: var(--encore-muted);
+}
+
 .auth-page__form button,
 .auth-page__link {
   min-height: 44px;

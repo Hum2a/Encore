@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { PasswordField } from '../components/password-field.js';
 import { afterAuthSuccess, signInWithMagicLink, signInWithPassword } from '../lib/auth.js';
 import { ensureSession } from '../lib/session.js';
 
@@ -97,10 +98,9 @@ export function AuthSignIn() {
             onChange={(e) => setEmail(e.target.value)}
             disabled={status === 'busy'}
           />
-          <label htmlFor="auth-password">Password</label>
-          <input
+          <PasswordField
             id="auth-password"
-            type="password"
+            label="Password"
             required
             minLength={8}
             autoComplete="current-password"
