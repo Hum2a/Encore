@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { afterAuthSuccess, getAuthUser } from '../lib/auth.js';
+import { track } from '../lib/analytics.js';
 import { ensureSession } from '../lib/session.js';
 
 /**
@@ -15,8 +16,10 @@ export function AuthVerify() {
   useEffect(() => {
     if (params.get('error')) {
       setError(params.get('error') === 'invalid_token' ? 'Invalid or expired link.' : 'Verification failed.');
+      track('auth.verify_fail', { error: params.get('error') });
       return;
     }
+    track('auth.verify_start');
 
     let cancelled = false;
     (async () => {
@@ -32,10 +35,12 @@ export function AuthVerify() {
             return;
           }
         }
+        track('auth.verify_ok');
         if (!cancelled) navigate('/', { replace: true });
       } catch (err) {
         if (!cancelled) {
           setError(err instanceof Error ? err.message : 'Verification failed');
+          track('auth.verify_fail');
         }
       }
     })();

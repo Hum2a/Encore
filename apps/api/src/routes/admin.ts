@@ -24,6 +24,23 @@ import {
   wipePuzzlePool,
   writeAudit,
 } from '../services/admin.js';
+import {
+  buildAnalyticsDigest,
+  cleanupAnalytics,
+  deleteUserAnalytics,
+  deleteVisitorData,
+  exportUserAnalytics,
+  exportVisitorData,
+  getAcquisitionBreakdown,
+  getGameEngagement,
+  getPlayPath,
+  getProductFunnels,
+  getRetentionCohorts,
+  getVisitorTimeline,
+  listAnalyticsEvents,
+  recomputeDailyRollups,
+  searchVisitors,
+} from '../services/analytics-admin.js';
 import { withAdminDb } from '../db/client.js';
 import {
   sendMagicLinkEmail,
@@ -167,6 +184,117 @@ admin.get('/analytics', async (c) => {
   return c.json(await getAnalytics(c.get('db'), days));
 });
 
+admin.get('/product/events', async (c) => {
+  const limit = Math.min(Math.max(Number(c.req.query('limit') ?? 50), 1), 200);
+  const opts: {
+    limit: number;
+    name?: string;
+    visitorId?: string;
+    userId?: string;
+    includeStaff: boolean;
+  } = {
+    limit,
+    includeStaff: c.req.query('staff') === '1',
+  };
+  const name = c.req.query('name');
+  const visitorId = c.req.query('visitorId');
+  const userId = c.req.query('userId');
+  if (name) opts.name = name;
+  if (visitorId) opts.visitorId = visitorId;
+  if (userId) opts.userId = userId;
+  return c.json(await listAnalyticsEvents(c.get('db'), opts));
+});
+
+admin.get('/product/acquisition', async (c) => {
+  const days = Math.min(Math.max(Number(c.req.query('days') ?? 14), 1), 90);
+  return c.json(await getAcquisitionBreakdown(c.get('db'), days));
+});
+
+admin.get('/product/funnels', async (c) => {
+  const days = Math.min(Math.max(Number(c.req.query('days') ?? 14), 1), 90);
+  return c.json(await getProductFunnels(c.get('db'), days));
+});
+
+admin.get('/product/retention', async (c) => {
+  const days = Math.min(Math.max(Number(c.req.query('days') ?? 30), 7), 120);
+  return c.json(await getRetentionCohorts(c.get('db'), days));
+});
+
+admin.get('/product/games', async (c) => {
+  const days = Math.min(Math.max(Number(c.req.query('days') ?? 14), 1), 90);
+  return c.json(await getGameEngagement(c.get('db'), days));
+});
+
+admin.get('/product/visitors', async (c) => {
+  const q = c.req.query('q') ?? '';
+  const limit = Math.min(Math.max(Number(c.req.query('limit') ?? 40), 1), 100);
+  return c.json(await searchVisitors(c.get('db'), q, limit));
+});
+
+admin.get('/product/visitors/:id', async (c) => {
+  const limit = Math.min(Math.max(Number(c.req.query('limit') ?? 200), 1), 1000);
+  const data = await getVisitorTimeline(c.get('db'), c.req.param('id'), limit);
+  if (!data) return c.json({ error: 'Not found' }, 404);
+  return c.json(data);
+});
+
+admin.get('/product/plays/:playId/path', async (c) => {
+  const data = await getPlayPath(c.get('db'), c.req.param('playId'));
+  if (!data) return c.json({ error: 'Not found' }, 404);
+  return c.json(data);
+});
+
+admin.get('/product/visitors/:id/export', async (c) => {
+  const data = await exportVisitorData(c.get('db'), c.req.param('id'));
+  if (!data) return c.json({ error: 'Not found' }, 404);
+  return c.json(data);
+});
+
+admin.delete('/product/visitors/:id', async (c) => {
+  const actorId = c.get('userId');
+  if (!actorId) return c.json({ error: 'Unauthorized' }, 401);
+  const id = c.req.param('id');
+  await deleteVisitorData(c.get('db'), id);
+  await withAdminDb(c.get('db'), async (q) => {
+    await writeAudit(q, actorId, 'analytics.visitor.delete', 'visitor', id, {});
+  });
+  return c.json({ ok: true });
+});
+
+admin.get('/product/users/:id/export', async (c) => {
+  return c.json(await exportUserAnalytics(c.get('db'), c.req.param('id')));
+});
+
+admin.delete('/product/users/:id', async (c) => {
+  const actorId = c.get('userId');
+  if (!actorId) return c.json({ error: 'Unauthorized' }, 401);
+  const id = c.req.param('id');
+  const result = await deleteUserAnalytics(c.get('db'), id);
+  await withAdminDb(c.get('db'), async (q) => {
+    await writeAudit(q, actorId, 'analytics.user.delete', 'user', id, result);
+  });
+  return c.json(result);
+});
+
+admin.post('/product/rollups', async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const day = typeof body.day === 'string' ? body.day : undefined;
+  return c.json(await recomputeDailyRollups(c.get('db'), day));
+});
+
+admin.post('/product/cleanup', async (c) => {
+  if (!requireDeveloper(c)) return c.json({ error: 'Developer required' }, 403);
+  const body = await c.req.json().catch(() => ({}));
+  const olderThanDays = Number(body.olderThanDays ?? 3650);
+  const dryRun = body.dryRun !== false;
+  return c.json(await cleanupAnalytics(c.get('db'), { olderThanDays, dryRun }));
+});
+
+admin.get('/product/digest', async (c) => {
+  const days = Math.min(Math.max(Number(c.req.query('days') ?? 7), 1), 90);
+  return c.json(await buildAnalyticsDigest(c.get('db'), days));
+});
+
 admin.get('/audit', async (c) => {
   const limit = Math.min(Number(c.req.query('limit') ?? 50), 100);
   const offset = Math.max(Number(c.req.query('offset') ?? 0), 0);
@@ -250,7 +378,7 @@ admin.post('/devtools/tests/rls', async (c) => {
   // Worker cannot spawn vitest; return a live catalog probe instead.
   const diag = await getDiagnostics(c.get('db'), c.env);
   const passed =
-    diag.poolOk && diag.forceRlsTables >= 11 && diag.encoreAppAuthDenied;
+    diag.poolOk && diag.forceRlsTables >= 18 && diag.encoreAppAuthDenied;
   const actorId = c.get('userId');
   if (actorId) {
     await withAdminDb(c.get('db'), async (q) => {

@@ -22,6 +22,18 @@ TO encore_app;
 
 REVOKE ALL PRIVILEGES ON TABLE auth_session, auth_account, auth_verification FROM encore_app;
 REVOKE ALL PRIVILEGES ON TABLE admin_audit, email_events FROM encore_app;
+REVOKE ALL PRIVILEGES ON TABLE
+  analytics_visitors, analytics_devices, analytics_events, analytics_play_paths,
+  analytics_daily_rollups, analytics_bot_rejects, analytics_alert_state
+FROM encore_app;
+
+-- Analytics ingest uses verified session + owner/service pool (withAdminDb).
+-- encore_app must not read raw IPs or mutate analytics tables directly.
+GRANT INSERT, SELECT, UPDATE ON TABLE analytics_visitors, analytics_devices TO encore_app;
+GRANT INSERT ON TABLE analytics_events, analytics_play_paths TO encore_app;
+-- Column lock: raw IP never readable by encore_app.
+REVOKE SELECT (ip_raw) ON TABLE analytics_events FROM encore_app;
+REVOKE UPDATE (ip_raw) ON TABLE analytics_events FROM encore_app;
 
 -- ── sessions (play identity) ───────────────────────────────────────────────
 ALTER TABLE sessions ENABLE ROW LEVEL SECURITY;
@@ -149,4 +161,88 @@ DROP POLICY IF EXISTS email_events_service ON email_events;
 DROP POLICY IF EXISTS email_events_deny_app ON email_events;
 CREATE POLICY email_events_service ON email_events FOR ALL USING (true) WITH CHECK (true);
 CREATE POLICY email_events_deny_app ON email_events AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+-- ── Analytics (visitor-scoped writes for encore_app; service reads for admin) ─
+ALTER TABLE analytics_visitors ENABLE ROW LEVEL SECURITY;
+ALTER TABLE analytics_visitors FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS analytics_visitors_tenant ON analytics_visitors;
+DROP POLICY IF EXISTS analytics_visitors_insert ON analytics_visitors;
+DROP POLICY IF EXISTS analytics_visitors_service ON analytics_visitors;
+CREATE POLICY analytics_visitors_insert ON analytics_visitors FOR INSERT TO encore_app
+  WITH CHECK (true);
+CREATE POLICY analytics_visitors_tenant ON analytics_visitors FOR ALL TO encore_app
+  USING (
+    id = NULLIF(current_setting('app.current_visitor', true), '')::uuid
+    OR (
+      user_id IS NOT NULL
+      AND user_id = NULLIF(current_setting('app.current_user', true), '')::uuid
+    )
+  )
+  WITH CHECK (
+    id = NULLIF(current_setting('app.current_visitor', true), '')::uuid
+  );
+CREATE POLICY analytics_visitors_service ON analytics_visitors FOR ALL
+  USING (current_user IS DISTINCT FROM 'encore_app')
+  WITH CHECK (current_user IS DISTINCT FROM 'encore_app');
+
+ALTER TABLE analytics_devices ENABLE ROW LEVEL SECURITY;
+ALTER TABLE analytics_devices FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS analytics_devices_tenant ON analytics_devices;
+DROP POLICY IF EXISTS analytics_devices_service ON analytics_devices;
+CREATE POLICY analytics_devices_tenant ON analytics_devices FOR ALL TO encore_app
+  USING (visitor_id = NULLIF(current_setting('app.current_visitor', true), '')::uuid)
+  WITH CHECK (visitor_id = NULLIF(current_setting('app.current_visitor', true), '')::uuid);
+CREATE POLICY analytics_devices_service ON analytics_devices FOR ALL
+  USING (current_user IS DISTINCT FROM 'encore_app')
+  WITH CHECK (current_user IS DISTINCT FROM 'encore_app');
+
+ALTER TABLE analytics_events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE analytics_events FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS analytics_events_insert ON analytics_events;
+DROP POLICY IF EXISTS analytics_events_service ON analytics_events;
+CREATE POLICY analytics_events_insert ON analytics_events FOR INSERT TO encore_app
+  WITH CHECK (
+    visitor_id = NULLIF(current_setting('app.current_visitor', true), '')::uuid
+    AND (
+      session_id IS NULL
+      OR session_id = NULLIF(current_setting('app.current_session', true), '')::uuid
+    )
+  );
+CREATE POLICY analytics_events_service ON analytics_events FOR ALL
+  USING (current_user IS DISTINCT FROM 'encore_app')
+  WITH CHECK (current_user IS DISTINCT FROM 'encore_app');
+
+ALTER TABLE analytics_play_paths ENABLE ROW LEVEL SECURITY;
+ALTER TABLE analytics_play_paths FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS analytics_play_paths_insert ON analytics_play_paths;
+DROP POLICY IF EXISTS analytics_play_paths_service ON analytics_play_paths;
+CREATE POLICY analytics_play_paths_insert ON analytics_play_paths FOR INSERT TO encore_app
+  WITH CHECK (visitor_id = NULLIF(current_setting('app.current_visitor', true), '')::uuid);
+CREATE POLICY analytics_play_paths_service ON analytics_play_paths FOR ALL
+  USING (current_user IS DISTINCT FROM 'encore_app')
+  WITH CHECK (current_user IS DISTINCT FROM 'encore_app');
+
+ALTER TABLE analytics_daily_rollups ENABLE ROW LEVEL SECURITY;
+ALTER TABLE analytics_daily_rollups FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS analytics_daily_rollups_service ON analytics_daily_rollups;
+DROP POLICY IF EXISTS analytics_daily_rollups_deny_app ON analytics_daily_rollups;
+CREATE POLICY analytics_daily_rollups_service ON analytics_daily_rollups FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY analytics_daily_rollups_deny_app ON analytics_daily_rollups AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+ALTER TABLE analytics_bot_rejects ENABLE ROW LEVEL SECURITY;
+ALTER TABLE analytics_bot_rejects FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS analytics_bot_rejects_service ON analytics_bot_rejects;
+DROP POLICY IF EXISTS analytics_bot_rejects_deny_app ON analytics_bot_rejects;
+CREATE POLICY analytics_bot_rejects_service ON analytics_bot_rejects FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY analytics_bot_rejects_deny_app ON analytics_bot_rejects AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+ALTER TABLE analytics_alert_state ENABLE ROW LEVEL SECURITY;
+ALTER TABLE analytics_alert_state FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS analytics_alert_state_service ON analytics_alert_state;
+DROP POLICY IF EXISTS analytics_alert_state_deny_app ON analytics_alert_state;
+CREATE POLICY analytics_alert_state_service ON analytics_alert_state FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY analytics_alert_state_deny_app ON analytics_alert_state AS RESTRICTIVE FOR ALL TO encore_app
   USING (false) WITH CHECK (false);

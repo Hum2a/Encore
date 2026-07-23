@@ -21,6 +21,13 @@ const EXPECTED_TABLES = [
   'auth_verification',
   'admin_audit',
   'email_events',
+  'analytics_visitors',
+  'analytics_devices',
+  'analytics_events',
+  'analytics_play_paths',
+  'analytics_daily_rollups',
+  'analytics_bot_rejects',
+  'analytics_alert_state',
 ] as const;
 
 async function bootPgliteWithPolicies() {

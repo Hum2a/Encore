@@ -14,6 +14,7 @@ Use this map instead of re-indexing the whole schema. Source of truth: `packages
 |------|------|--------|
 | Play | `withRls` → `encore_app` + `app.current_session` / `app.current_user` | `sessions`, `plays`, `streaks`, `puzzle_pool`, `daily_index`, self-scoped `users` |
 | Identity | Owner pool (Better Auth / role ops / admin `withAdminDb`) | `users`, `auth_*`, `admin_audit`, `email_events` |
+| Analytics | Ingest via verified session + `withAdminDb`; RLS on `analytics_*` | `analytics_visitors`, `analytics_events`, `analytics_play_paths`, … |
 
 `encore_app` has **no GRANT** on `auth_*` (+ restrictive deny policies). Never query auth secrets from the play path.
 
@@ -29,7 +30,24 @@ erDiagram
   sessions ||--o{ plays : "has"
   sessions ||--o{ streaks : "has"
   users ||--o{ admin_audit : "acts"
+  users ||--o{ analytics_visitors : "merges"
+  analytics_visitors ||--o{ analytics_events : "emits"
+  analytics_visitors ||--o{ analytics_play_paths : "paths"
+  plays ||--o| analytics_play_paths : "has"
   puzzle_pool ||--o{ daily_index : "indexes"
+
+  analytics_visitors {
+    uuid id PK
+    uuid user_id FK
+    boolean is_staff
+  }
+
+  analytics_events {
+    uuid id PK
+    uuid visitor_id FK
+    text name
+    text ip_hash
+  }
 
   admin_audit {
     uuid id PK

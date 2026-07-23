@@ -1,3 +1,4 @@
+import { track } from './analytics.js';
 import { apiUrl } from './session.js';
 import { authClient, type AuthUser } from './auth-client.js';
 
@@ -38,7 +39,11 @@ export async function signInWithPassword(email: string, password: string): Promi
     password,
     callbackURL: `${spaOrigin()}/`,
   });
-  if (error) throw new Error(error.message || 'Sign-in failed');
+  if (error) {
+    track('auth.signin_fail', { reason: error.message });
+    throw new Error(error.message || 'Sign-in failed');
+  }
+  track('auth.signin');
 }
 
 export async function signUpWithPassword(
@@ -53,6 +58,7 @@ export async function signUpWithPassword(
     callbackURL: `${spaOrigin()}/auth/verify`,
   });
   if (error) throw new Error(error.message || 'Sign-up failed');
+  track('auth.signup');
 }
 
 /** Resend the email-verification link (self-service). */
@@ -70,6 +76,7 @@ export async function signInWithMagicLink(email: string): Promise<void> {
     callbackURL: `${spaOrigin()}/auth/magic`,
   });
   if (error) throw new Error(error.message || 'Could not send magic link');
+  track('auth.magic_request');
 }
 
 export async function requestPasswordReset(email: string): Promise<void> {
@@ -78,6 +85,7 @@ export async function requestPasswordReset(email: string): Promise<void> {
     redirectTo: `${spaOrigin()}/auth/reset`,
   });
   if (error) throw new Error(error.message || 'Could not send reset email');
+  track('auth.reset_request');
 }
 
 export async function resetPassword(newPassword: string, token: string): Promise<void> {
@@ -86,6 +94,7 @@ export async function resetPassword(newPassword: string, token: string): Promise
     token,
   });
   if (error) throw new Error(error.message || 'Could not reset password');
+  track('auth.reset_ok');
 }
 
 export async function claimSession(): Promise<{
@@ -119,6 +128,7 @@ export async function afterAuthSuccess(): Promise<AuthUser | null> {
   if (!user) return null;
   try {
     await claimSession();
+    track('auth.claim', { userId: user.id });
   } catch {
     // claim may fail if no guest session — ignore
   }

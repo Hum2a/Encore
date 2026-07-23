@@ -17,6 +17,15 @@ import {
   users,
 } from './auth.js';
 import { adminAudit, emailEvents } from './admin.js';
+import {
+  analyticsAlertState,
+  analyticsBotRejects,
+  analyticsDailyRollups,
+  analyticsDevices,
+  analyticsEvents,
+  analyticsPlayPaths,
+  analyticsVisitors,
+} from './analytics.js';
 
 export {
   authAccount,
@@ -26,6 +35,15 @@ export {
   users,
 } from './auth.js';
 export { adminAudit, emailEvents } from './admin.js';
+export {
+  analyticsAlertState,
+  analyticsBotRejects,
+  analyticsDailyRollups,
+  analyticsDevices,
+  analyticsEvents,
+  analyticsPlayPaths,
+  analyticsVisitors,
+} from './analytics.js';
 
 export const difficultyEnum = pgEnum('difficulty', ['easy', 'medium', 'hard']);
 export const playModeEnum = pgEnum('play_mode', ['daily', 'practice', 'archive']);
@@ -138,6 +156,13 @@ export const schema = {
   authVerification,
   adminAudit,
   emailEvents,
+  analyticsVisitors,
+  analyticsDevices,
+  analyticsEvents,
+  analyticsPlayPaths,
+  analyticsDailyRollups,
+  analyticsBotRejects,
+  analyticsAlertState,
   ...betterAuthSchema,
 };
 

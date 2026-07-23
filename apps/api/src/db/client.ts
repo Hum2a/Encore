@@ -16,6 +16,7 @@ export async function withRls<T>(
   sessionId: string,
   userId: string | null,
   fn: (query: QueryFn) => Promise<T>,
+  visitorId?: string | null,
 ): Promise<T> {
   const client = await pool.connect();
   try {
@@ -23,6 +24,7 @@ export async function withRls<T>(
     await client.query('SET LOCAL ROLE encore_app');
     await client.query(`SELECT set_config('app.current_session', $1, true)`, [sessionId]);
     await client.query(`SELECT set_config('app.current_user', $1, true)`, [userId ?? '']);
+    await client.query(`SELECT set_config('app.current_visitor', $1, true)`, [visitorId ?? '']);
     const query: QueryFn = async (text, params) => {
       const result = await client.query(text, params);
       return { rows: result.rows as Record<string, unknown>[] };

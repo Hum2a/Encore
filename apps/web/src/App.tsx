@@ -19,11 +19,15 @@ import { AdminAudit } from './routes/admin/audit.js';
 import { CataloguePage } from './routes/catalogue.js';
 import { ArchiveByDate, ArchiveGame, DailyGame, PracticeGame } from './routes/game-routes.js';
 import { Home } from './routes/home.js';
+import { PrivacyPage } from './routes/privacy.js';
+import { AdminProduct } from './routes/admin/product.js';
+import { AdminVisitor } from './routes/admin/visitor.js';
 
 export function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="/auth" element={<AuthSignIn />} />
       <Route path="/auth/sign-up" element={<AuthSignUp />} />
       <Route path="/auth/verify" element={<AuthVerify />} />
@@ -37,6 +41,8 @@ export function App() {
         <Route path="online" element={<AdminOnline />} />
         <Route path="plays" element={<AdminPlays />} />
         <Route path="analytics" element={<AdminAnalytics />} />
+        <Route path="product" element={<AdminProduct />} />
+        <Route path="product/visitors/:id" element={<AdminVisitor />} />
         <Route path="content" element={<AdminContent />} />
         <Route path="email" element={<AdminEmail />} />
         <Route path="devtools" element={<AdminDevtools />} />

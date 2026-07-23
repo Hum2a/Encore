@@ -23,6 +23,10 @@ export type ApiEnv = {
   DEVELOPER_EMAILS?: string;
   /** Workers Static Assets binding (SPA). Present when deployed with [assets]. */
   ASSETS?: Fetcher;
+  /** Resend destination for analytics alerts + weekly digests. */
+  ANALYTICS_ALERT_EMAIL?: string;
+  /** Optional HMAC salt for IP hashing (defaults to SESSION_SECRET). */
+  ANALYTICS_IP_SALT?: string;
 };
 
 export type SessionVariables = {

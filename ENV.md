@@ -104,6 +104,19 @@ Optional flags: `--easy=N --medium=N --hard=N --out=path --concurrency=N`.
 | `EMAIL_FROM_RESET`   | No               | Override; default `Encore <reset@encore.casa>`          |
 | `ADMIN_EMAILS`       | No               | Comma-separated emails auto-elevated to `admin`         |
 | `DEVELOPER_EMAILS`   | No               | Comma-separated emails auto-elevated to `developer`     |
+| `ANALYTICS_ALERT_EMAIL` | No            | Resend destination for analytics alerts + weekly digests |
+| `ANALYTICS_IP_SALT`  | No               | Optional salt for IP hashing (defaults unused; SHA-256 of IP) |
+
+### First-party analytics
+
+Always-on essential product analytics (local/staging/prod). Client micro-batches to `POST /v1/analytics/ingest` (requires play session cookie). Admin UI: `/admin/product`. Cleanup:
+
+```bash
+npm run analytics:cleanup -- --days=3650
+ENCORE_ENV=staging npm run analytics:cleanup -- --days=3650 --apply
+```
+
+Hourly Worker cron recomputes rollups, marks abandoned plays, and may email `ANALYTICS_ALERT_EMAIL` (completion drops / Monday digest).
 
 ### Roles
 

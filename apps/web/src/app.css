@@ -1528,3 +1528,83 @@ body {
   font-size: 1.15rem;
   margin: 1.5rem 0 0.75rem;
 }
+
+.admin-product-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.admin-chip {
+  border: 1px solid var(--encore-border);
+  background: transparent;
+  color: var(--encore-ink);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.admin-chip--active {
+  background: var(--encore-ink);
+  color: var(--encore-bg, #fffdf8);
+  border-color: var(--encore-ink);
+}
+
+.admin-kpi-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.admin-path-viewer {
+  margin: 1rem 0;
+  padding: 0.75rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  max-height: 12rem;
+  overflow: auto;
+}
+
+.analytics-notice {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: color-mix(in srgb, var(--encore-surface, #fffdf8) 92%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+  font-size: 0.9rem;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.analytics-notice p {
+  margin: 0;
+  flex: 1 1 16rem;
+  color: var(--encore-muted);
+}
+
+.analytics-notice button {
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--encore-radius);
+  border: 1px solid var(--encore-border);
+  background: var(--encore-surface);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}

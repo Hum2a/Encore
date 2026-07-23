@@ -88,6 +88,9 @@
     "auth:promote:developer": "node scripts/auth-promote.mjs developer local",
     "auth:promote:developer:staging": "node scripts/auth-promote.mjs developer staging",
     "auth:promote:developer:prod": "node scripts/auth-promote.mjs developer production",
+    "analytics:cleanup": "node scripts/analytics-cleanup.mjs",
+    "analytics:cleanup:staging": "node scripts/analytics-cleanup.mjs staging",
+    "analytics:cleanup:prod": "node scripts/analytics-cleanup.mjs production",
     "zip:catalogue": "npm run build -w @encore/engine-core -w @encore/game-zip && node scripts/zip-catalogue.mjs",
     "pool:generate": "node scripts/stub.mjs \"pool:generate — implemented with Wend (P7)\"",
     "pool:validate": "node scripts/stub.mjs \"pool:validate — implemented with Wend (P7)\""

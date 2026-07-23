@@ -16,6 +16,9 @@ binding = "ASSETS"
 not_found_handling = "single-page-application"
 run_worker_first = ["/v1/*", "/api/auth/*"]
 
+[triggers]
+crons = ["0 * * * *"]
+
 [env.preview]
 name = "encore-preview"
 workers_dev = true

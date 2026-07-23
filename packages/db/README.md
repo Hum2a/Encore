@@ -4,7 +4,7 @@ Drizzle schema, migrations, and RLS policies for Encore (Neon Postgres).
 
 ## Tables
 
-`sessions` (play), `users` (`role`), `plays`, `streaks`, `puzzle_pool`, `daily_index`, Better Auth `auth_*`, staff `admin_audit` / `email_events`.
+`sessions` (play), `users` (`role`), `plays`, `streaks`, `puzzle_pool`, `daily_index`, Better Auth `auth_*`, staff `admin_audit` / `email_events`, first-party `analytics_*` (visitors, devices, events, play_paths, rollups, bot_rejects, alert_state).
 
 ## Dual path + RLS
 
