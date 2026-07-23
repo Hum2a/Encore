@@ -16,6 +16,7 @@ import {
   betterAuthSchema,
   users,
 } from './auth.js';
+import { adminAudit, emailEvents } from './admin.js';
 
 export {
   authAccount,
@@ -24,6 +25,7 @@ export {
   betterAuthSchema,
   users,
 } from './auth.js';
+export { adminAudit, emailEvents } from './admin.js';
 
 export const difficultyEnum = pgEnum('difficulty', ['easy', 'medium', 'hard']);
 export const playModeEnum = pgEnum('play_mode', ['daily', 'practice', 'archive']);
@@ -134,6 +136,8 @@ export const schema = {
   authSession,
   authAccount,
   authVerification,
+  adminAudit,
+  emailEvents,
   ...betterAuthSchema,
 };
 

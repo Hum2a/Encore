@@ -21,6 +21,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
 TO encore_app;
 
 REVOKE ALL PRIVILEGES ON TABLE auth_session, auth_account, auth_verification FROM encore_app;
+REVOKE ALL PRIVILEGES ON TABLE admin_audit, email_events FROM encore_app;
 
 -- ── sessions (play identity) ───────────────────────────────────────────────
 ALTER TABLE sessions ENABLE ROW LEVEL SECURITY;
@@ -131,4 +132,21 @@ DROP POLICY IF EXISTS auth_verification_service ON auth_verification;
 DROP POLICY IF EXISTS auth_verification_deny_app ON auth_verification;
 CREATE POLICY auth_verification_service ON auth_verification FOR ALL USING (true) WITH CHECK (true);
 CREATE POLICY auth_verification_deny_app ON auth_verification AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+-- ── Admin panel tables: owner/service only (encore_app has NO GRANT) ────────
+ALTER TABLE admin_audit ENABLE ROW LEVEL SECURITY;
+ALTER TABLE admin_audit FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS admin_audit_service ON admin_audit;
+DROP POLICY IF EXISTS admin_audit_deny_app ON admin_audit;
+CREATE POLICY admin_audit_service ON admin_audit FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY admin_audit_deny_app ON admin_audit AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+ALTER TABLE email_events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE email_events FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS email_events_service ON email_events;
+DROP POLICY IF EXISTS email_events_deny_app ON email_events;
+CREATE POLICY email_events_service ON email_events FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY email_events_deny_app ON email_events AS RESTRICTIVE FOR ALL TO encore_app
   USING (false) WITH CHECK (false);

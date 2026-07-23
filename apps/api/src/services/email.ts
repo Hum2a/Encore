@@ -1,4 +1,6 @@
 import type { ApiEnv } from '../env.js';
+import { createDbPool } from '../db/client.js';
+import { recordEmailEvent } from './admin.js';
 
 export type SendEmailResult = 'sent' | 'logged' | 'failed';
 
@@ -58,31 +60,47 @@ async function sendResend(
   const apiKey = env.RESEND_API_KEY;
   const from = resolveEmailFrom(env, kind);
   const isDev = (env.ENVIRONMENT ?? 'development') === 'development';
+  let status: SendEmailResult = 'failed';
+  let providerId: string | undefined;
 
   if (!apiKey) {
     if (isDev) {
       console.log(`[auth:${kind}] to=${to} from=${from}\n${text}`);
-      return 'logged';
+      status = 'logged';
+    } else {
+      console.error(`[auth:${kind}] RESEND_API_KEY missing; cannot send`);
+      status = 'failed';
     }
-    console.error(`[auth:${kind}] RESEND_API_KEY missing; cannot send`);
-    return 'failed';
+  } else {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ from, to: [to], subject, html, text }),
+    });
+
+    if (!res.ok) {
+      const body = await res.text().catch(() => '');
+      console.error(`[auth:${kind}] Resend failed: ${res.status} ${body}`);
+      status = 'failed';
+    } else {
+      status = 'sent';
+      try {
+        const json = (await res.json()) as { id?: string };
+        providerId = json.id;
+      } catch {
+        /* ignore */
+      }
+    }
   }
 
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ from, to: [to], subject, html, text }),
-  });
-
-  if (!res.ok) {
-    const body = await res.text().catch(() => '');
-    console.error(`[auth:${kind}] Resend failed: ${res.status} ${body}`);
-    return 'failed';
+  const url = env.DATABASE_URL?.trim();
+  if (url) {
+    void recordEmailEvent(createDbPool(url), kind, to, status, providerId);
   }
-  return 'sent';
+  return status;
 }
 
 export async function sendMagicLinkEmail(

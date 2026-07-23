@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   canAccessAdminPanel,
+  canAssignRole,
   isRole,
   isRoleElevation,
   isStaff,
@@ -25,10 +26,13 @@ describe('roles', () => {
     expect(isStaff('user')).toBe(false);
   });
 
-  it('ranks privileges', () => {
+  it('ranks privileges and assignment matrix', () => {
     expect(roleAtLeast('developer', 'admin')).toBe(true);
     expect(roleAtLeast('admin', 'developer')).toBe(false);
     expect(isRoleElevation('user', 'admin')).toBe(true);
     expect(isRoleElevation('developer', 'admin')).toBe(false);
+    expect(canAssignRole('admin', 'admin')).toBe(true);
+    expect(canAssignRole('admin', 'developer')).toBe(false);
+    expect(canAssignRole('developer', 'developer')).toBe(true);
   });
 });

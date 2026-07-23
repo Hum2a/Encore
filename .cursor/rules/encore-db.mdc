@@ -13,7 +13,7 @@ Use this map instead of re-indexing the whole schema. Source of truth: `packages
 | Path | Role | Tables |
 |------|------|--------|
 | Play | `withRls` → `encore_app` + `app.current_session` / `app.current_user` | `sessions`, `plays`, `streaks`, `puzzle_pool`, `daily_index`, self-scoped `users` |
-| Identity | Owner pool (Better Auth / role ops) | `users`, `auth_session`, `auth_account`, `auth_verification` |
+| Identity | Owner pool (Better Auth / role ops / admin `withAdminDb`) | `users`, `auth_*`, `admin_audit`, `email_events` |
 
 `encore_app` has **no GRANT** on `auth_*` (+ restrictive deny policies). Never query auth secrets from the play path.
 
@@ -28,7 +28,22 @@ erDiagram
   users ||--o{ streaks : "owns"
   sessions ||--o{ plays : "has"
   sessions ||--o{ streaks : "has"
+  users ||--o{ admin_audit : "acts"
   puzzle_pool ||--o{ daily_index : "indexes"
+
+  admin_audit {
+    uuid id PK
+    uuid actor_user_id FK
+    text action
+    jsonb meta
+  }
+
+  email_events {
+    uuid id PK
+    text kind
+    text to_email
+    text status
+  }
 
   users {
     uuid id PK
@@ -111,6 +126,7 @@ erDiagram
 | `users` | SELECT/UPDATE **self** only (`users_service` for owner) |
 | `puzzle_pool` / `daily_index` | SELECT if session set; no writes |
 | `auth_*` | **Denied** (REVOKE + restrictive deny); owner via service policy |
+| `admin_audit` / `email_events` | **Denied** to `encore_app`; owner/admin path only |
 
 Role column: trigger `users_guard_role` needs `app.allow_role_change=on`.
 

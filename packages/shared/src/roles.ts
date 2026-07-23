@@ -40,3 +40,9 @@ export function isStaff(role: Role): boolean {
 export function isRoleElevation(current: Role, next: Role): boolean {
   return ROLE_RANK[next] > ROLE_RANK[current];
 }
+
+/** True if actor may assign `next` role (developer-only for developer grants). */
+export function canAssignRole(actor: Role, next: Role): boolean {
+  if (next === 'developer') return actor === 'developer';
+  return canAccessAdminPanel(actor);
+}

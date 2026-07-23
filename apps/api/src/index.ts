@@ -7,7 +7,6 @@ import {
   canAccessAdminPanel,
   claimResponseSchema,
   healthResponseSchema,
-  parseRole,
   playRequestSchema,
   playResponseSchema,
   sessionResponseSchema,
@@ -22,12 +21,12 @@ import { signValue, verifySignedValue } from './lib/crypto.js';
 import { createDbPool, insertSession } from './db/client.js';
 import type { Pool } from '@neondatabase/serverless';
 import { requireDb, requireSession } from './middleware/session.js';
-import { requireStaff, resolveAuthRole } from './middleware/roles.js';
 import { rateLimitPlays } from './middleware/rate-limit.js';
 import { startPlay, completePlay, failPlay, getPlayById } from './services/plays.js';
 import { getStats, getArchive } from './services/stats.js';
 import { claimSession } from './services/auth.js';
 import { createAuth } from './auth/auth.js';
+import { adminRoutes } from './routes/admin.js';
 import { syncBootstrapRole } from './services/roles.js';
 
 type AppEnv = {
@@ -220,18 +219,8 @@ app.get('/v1/auth/me', requireDb, async (c) => {
 });
 
 /**
- * Staff gate smoke for the future admin panel (admin | developer).
- * Full panel UI comes later — this proves authorization only.
+ * Staff admin API — privileged owner-DB path (see routes/admin.ts).
  */
-app.get('/v1/admin/me', requireDb, resolveAuthRole, requireStaff, async (c) => {
-  const role = c.get('role') ?? 'user';
-  const userId = c.get('userId');
-  return c.json({
-    ok: true as const,
-    userId,
-    role: parseRole(role),
-    canAccessAdminPanel: true,
-  });
-});
+app.route('/v1/admin', adminRoutes);
 
 export default app;

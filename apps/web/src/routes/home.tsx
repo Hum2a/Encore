@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { listPlayerGames, type PlayerCatalogEntry } from '../games/registry.js';
 import { getAuthUser, signOut } from '../lib/auth.js';
 import { enterDelay } from '../lib/enter-delay.js';
+import { canAccessAdminPanel, parseRole } from '@encore/shared';
 
 function ModeRail({ gameId }: { gameId: string }) {
   return (
@@ -51,11 +52,18 @@ function GameRow({ entry, index }: { entry: PlayerCatalogEntry; index: number })
 export function Home() {
   const games = listPlayerGames();
   const [accountEmail, setAccountEmail] = useState<string | null>(null);
+  const [isStaff, setIsStaff] = useState(false);
 
   useEffect(() => {
     void getAuthUser()
-      .then((u) => setAccountEmail(u?.email ?? null))
-      .catch(() => setAccountEmail(null));
+      .then((u) => {
+        setAccountEmail(u?.email ?? null);
+        setIsStaff(u ? canAccessAdminPanel(parseRole(u.role)) : false);
+      })
+      .catch(() => {
+        setAccountEmail(null);
+        setIsStaff(false);
+      });
   }, []);
 
   return (
@@ -65,6 +73,11 @@ export function Home() {
       <div className="home-account">
         {accountEmail ? (
           <>
+            {isStaff ? (
+              <Link to="/admin" className="home-account__link encore-focus-ring">
+                Admin
+              </Link>
+            ) : null}
             <span className="home-account__email" title={accountEmail}>
               Signed in
             </span>
@@ -73,7 +86,10 @@ export function Home() {
               className="home-account__link encore-focus-ring"
               onClick={() => {
                 void signOut()
-                  .then(() => setAccountEmail(null))
+                  .then(() => {
+                    setAccountEmail(null);
+                    setIsStaff(false);
+                  })
                   .catch(() => undefined);
               }}
             >

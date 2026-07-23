@@ -1268,3 +1268,191 @@ body {
   color: var(--encore-danger);
   font-weight: 600;
 }
+
+/* ── Admin panel ─────────────────────────────────────────────────────────── */
+.admin-shell {
+  min-height: 100dvh;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 3rem;
+  color: var(--encore-ink);
+}
+
+.admin-shell__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: baseline;
+  margin-bottom: 1rem;
+}
+
+.admin-shell__brand {
+  font-family: var(--encore-font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--encore-ink);
+  text-decoration: none;
+  margin-right: 0.5rem;
+}
+
+.admin-shell__badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--encore-muted);
+  border: 1px solid var(--encore-border);
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+}
+
+.admin-shell__email,
+.admin-shell__muted {
+  color: var(--encore-muted);
+  font-size: 0.875rem;
+}
+
+.admin-shell__error,
+.admin-page__error {
+  color: var(--encore-danger);
+}
+
+.admin-shell__back {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+.admin-shell__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--encore-border);
+}
+
+.admin-shell__link {
+  text-decoration: none;
+  color: var(--encore-muted);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--encore-radius);
+}
+
+.admin-shell__link--active,
+.admin-shell__link:hover {
+  color: var(--encore-ink);
+  background: var(--encore-surface);
+}
+
+.admin-page__title {
+  font-family: var(--encore-font-display);
+  font-size: 1.75rem;
+  margin: 0 0 1rem;
+}
+
+.admin-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.admin-kpi {
+  background: var(--encore-surface);
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.admin-kpi span {
+  font-size: 0.75rem;
+  color: var(--encore-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.admin-kpi strong {
+  font-size: 1.35rem;
+  font-family: var(--encore-font-display);
+}
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.admin-toolbar input,
+.admin-toolbar select,
+.admin-page input,
+.admin-page select {
+  min-height: 40px;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+  font: inherit;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 0.5rem 0.4rem;
+  border-bottom: 1px solid var(--encore-border);
+}
+
+.admin-table th {
+  color: var(--encore-muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.admin-mono,
+.admin-pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+.admin-pre {
+  background: var(--encore-surface);
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  padding: 1rem;
+  overflow: auto;
+}
+
+.admin-dl {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0.35rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.admin-dl dt {
+  color: var(--encore-muted);
+  font-size: 0.875rem;
+}
+
+.admin-page h2 {
+  font-family: var(--encore-font-display);
+  font-size: 1.15rem;
+  margin: 1.5rem 0 0.75rem;
+}

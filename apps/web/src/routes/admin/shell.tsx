@@ -1,0 +1,101 @@
+import { useEffect, useState, type ReactNode } from 'react';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { getAuthUser } from '../../lib/auth.js';
+import type { AuthUser } from '../../lib/auth-client.js';
+import { canAccessAdminPanel, parseRole } from '@encore/shared';
+
+const NAV: { to: string; end?: boolean; label: string }[] = [
+  { to: '/admin', end: true, label: 'Overview' },
+  { to: '/admin/users', label: 'Users' },
+  { to: '/admin/online', label: 'Online' },
+  { to: '/admin/plays', label: 'Plays' },
+  { to: '/admin/analytics', label: 'Analytics' },
+  { to: '/admin/content', label: 'Content' },
+  { to: '/admin/email', label: 'Email' },
+  { to: '/admin/devtools', label: 'Devtools' },
+  { to: '/admin/audit', label: 'Audit' },
+];
+
+export function AdminShell() {
+  const navigate = useNavigate();
+  const [user, setUser] = useState<AuthUser | null | undefined>(undefined);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    void getAuthUser()
+      .then((u: AuthUser | null) => {
+        setUser(u);
+        if (!u || !canAccessAdminPanel(parseRole(u.role))) {
+          setError('Staff access required');
+        }
+      })
+      .catch(() => {
+        setUser(null);
+        setError('Sign in required');
+      });
+  }, []);
+
+  if (user === undefined) {
+    return (
+      <div className="admin-shell">
+        <p className="admin-shell__muted">Checking access…</p>
+      </div>
+    );
+  }
+
+  if (error || !user || !canAccessAdminPanel(parseRole(user.role))) {
+    return (
+      <div className="admin-shell">
+        <p className="admin-shell__error" role="alert">
+          {error ?? 'Forbidden'}
+        </p>
+        <button type="button" className="encore-focus-ring" onClick={() => navigate('/auth')}>
+          Sign in
+        </button>
+        <Link to="/" className="admin-shell__back">
+          ← Home
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="admin-shell">
+      <header className="admin-shell__header encore-enter--soft">
+        <div>
+          <Link to="/" className="admin-shell__brand">
+            Encore
+          </Link>
+          <span className="admin-shell__badge">{user.role}</span>
+        </div>
+        <p className="admin-shell__email">{user.email}</p>
+      </header>
+      <nav className="admin-shell__nav" aria-label="Admin">
+        {NAV.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            end={item.end === true}
+            className={({ isActive }) =>
+              `admin-shell__link${isActive ? ' admin-shell__link--active' : ''}`
+            }
+          >
+            {item.label}
+          </NavLink>
+        ))}
+      </nav>
+      <main className="admin-shell__main encore-enter">
+        <Outlet context={{ user } satisfies { user: AuthUser }} />
+      </main>
+    </div>
+  );
+}
+
+export function AdminPage({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="admin-page">
+      <h1 className="admin-page__title">{title}</h1>
+      {children}
+    </section>
+  );
+}

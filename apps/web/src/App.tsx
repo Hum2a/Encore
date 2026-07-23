@@ -5,6 +5,17 @@ import { AuthMagic } from './routes/auth-magic.js';
 import { AuthReset } from './routes/auth-reset.js';
 import { AuthSignUp } from './routes/auth-sign-up.js';
 import { AuthVerify } from './routes/auth-verify.js';
+import { AdminShell } from './routes/admin/shell.js';
+import { AdminOverview } from './routes/admin/overview.js';
+import { AdminUsers } from './routes/admin/users.js';
+import { AdminUserDetail } from './routes/admin/user-detail.js';
+import { AdminOnline } from './routes/admin/online.js';
+import { AdminPlays } from './routes/admin/plays.js';
+import { AdminAnalytics } from './routes/admin/analytics.js';
+import { AdminContent } from './routes/admin/content.js';
+import { AdminEmail } from './routes/admin/email.js';
+import { AdminDevtools } from './routes/admin/devtools.js';
+import { AdminAudit } from './routes/admin/audit.js';
 import { CataloguePage } from './routes/catalogue.js';
 import { ArchiveByDate, ArchiveGame, DailyGame, PracticeGame } from './routes/game-routes.js';
 import { Home } from './routes/home.js';
@@ -19,6 +30,18 @@ export function App() {
       <Route path="/auth/forgot" element={<AuthForgot />} />
       <Route path="/auth/reset" element={<AuthReset />} />
       <Route path="/auth/magic" element={<AuthMagic />} />
+      <Route path="/admin" element={<AdminShell />}>
+        <Route index element={<AdminOverview />} />
+        <Route path="users" element={<AdminUsers />} />
+        <Route path="users/:id" element={<AdminUserDetail />} />
+        <Route path="online" element={<AdminOnline />} />
+        <Route path="plays" element={<AdminPlays />} />
+        <Route path="analytics" element={<AdminAnalytics />} />
+        <Route path="content" element={<AdminContent />} />
+        <Route path="email" element={<AdminEmail />} />
+        <Route path="devtools" element={<AdminDevtools />} />
+        <Route path="audit" element={<AdminAudit />} />
+      </Route>
       <Route path="/:game/catalogue" element={<CataloguePage />} />
       <Route path="/:game" element={<DailyGame />} />
       <Route path="/:game/practice" element={<PracticeGame />} />

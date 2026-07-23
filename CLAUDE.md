@@ -60,6 +60,7 @@
 
 - **Every** public table must have `ENABLE` + **`FORCE` ROW LEVEL SECURITY** and policies in [`packages/db/sql/rls/policies.sql`](packages/db/sql/rls/policies.sql) in the **same change** as the migration. Schema PRs without RLS are incomplete.
 - Dual path: play APIs use `withRls` → `SET LOCAL ROLE encore_app` + `app.current_session` / `app.current_user`. Identity (Better Auth / role ops) uses the **owner pool** — never `encore_app` for `auth_*`.
+- **Admin panel** (`/v1/admin/*`, `/admin` UI): staff-only; cross-tenant reads via `withAdminDb` (owner pool). Never return password hashes or raw auth tokens. Mutations must write `admin_audit`.
 - Auth secrets (`auth_session`, `auth_account`, `auth_verification`, passwords, tokens): **no GRANT to `encore_app`** + restrictive deny policies. Never query them from the play path.
 - Play/tenant writes (`plays` / `streaks`): `WITH CHECK` requires `session_id = app.current_session`.
 - `npm run test:rls` must stay green (PGlite proves FORCE catalog, cross-tenant deny, auth deny).

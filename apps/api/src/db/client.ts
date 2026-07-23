@@ -67,6 +67,29 @@ export async function insertSession(pool: Pool, sessionId: string): Promise<void
   }
 }
 
+export async function withAdminDb<T>(
+  pool: Pool,
+  fn: (query: QueryFn) => Promise<T>,
+): Promise<T> {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    // Owner/service path — no SET ROLE encore_app (cross-tenant staff reads).
+    const query: QueryFn = async (text, params) => {
+      const result = await client.query(text, params);
+      return { rows: result.rows as Record<string, unknown>[] };
+    };
+    const value = await fn(query);
+    await client.query('COMMIT');
+    return value;
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
 export async function touchSession(pool: Pool, sessionId: string): Promise<void> {
   await withRls(pool, sessionId, null, async (q) => {
     await q(`UPDATE sessions SET last_seen_at = now() WHERE id = $1`, [sessionId]);

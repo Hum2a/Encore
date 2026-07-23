@@ -19,6 +19,8 @@ const EXPECTED_TABLES = [
   'auth_session',
   'auth_account',
   'auth_verification',
+  'admin_audit',
+  'email_events',
 ] as const;
 
 async function bootPgliteWithPolicies() {
