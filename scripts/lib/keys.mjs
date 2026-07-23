@@ -16,12 +16,13 @@ export function generateSecret(bytes = 32) {
 }
 
 /**
- * Append missing signing keys to .env and .dev.vars. Never overwrites existing values.
+ * Append missing signing keys to the given files. Never overwrites existing values.
+ * @param {...string} filePaths
  */
-export function generateMissingKeys(envPath, devVarsPath) {
+export function generateMissingKeys(...filePaths) {
   const added = [];
 
-  for (const filePath of [envPath, devVarsPath]) {
+  for (const filePath of filePaths) {
     let content = existsSync(filePath) ? readFileSync(filePath, 'utf8') : '';
     if (!existsSync(filePath)) {
       writeFileSync(filePath, '', 'utf8');

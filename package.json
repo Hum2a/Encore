@@ -57,6 +57,7 @@
     "secrets:sync:staging": "node scripts/secrets-sync.mjs staging",
     "secrets:sync:prod": "node scripts/secrets-sync.mjs production",
     "setup:env:merge": "node scripts/setup-env-merge.mjs",
+    "setup:env:seed": "node scripts/seed-env-files.mjs",
     "setup:dev-vars:merge": "node scripts/setup-dev-vars-merge.mjs",
     "setup:dev-vars:sync": "node scripts/setup-dev-vars-sync.mjs",
     "rules:sync": "node scripts/rules-sync.mjs",

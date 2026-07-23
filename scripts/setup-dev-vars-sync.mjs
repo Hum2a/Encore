@@ -1,58 +1,47 @@
 #!/usr/bin/env node
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { fromRoot } from './lib/paths.mjs';
+import { relative } from 'node:path';
+import { root } from './lib/paths.mjs';
 import { parseEnvKeys } from './lib/env-merge.mjs';
+import {
+  ENCORE_ENVS,
+  exampleFilePath,
+  envFilePath,
+  mirrorDevVarsToApi,
+} from './lib/env-files.mjs';
 
-const examplePath = fromRoot('.dev.vars.example');
-const targetPath = fromRoot('.dev.vars');
+for (const env of ENCORE_ENVS) {
+  const examplePath = exampleFilePath('dev.vars', env);
+  const targetPath = envFilePath('dev.vars', env);
+  const label = relative(root, targetPath);
 
-if (!existsSync(examplePath)) {
-  console.error('setup:dev-vars:sync — .dev.vars.example not found.');
-  process.exit(1);
-}
-
-const exampleKeys = parseEnvKeys(readFileSync(examplePath, 'utf8'));
-const targetKeys = existsSync(targetPath)
-  ? parseEnvKeys(readFileSync(targetPath, 'utf8'))
-  : new Map();
-
-const missingInTarget = [...exampleKeys.keys()].filter((k) => !targetKeys.has(k));
-const extraInTarget = [...targetKeys.keys()].filter((k) => !exampleKeys.has(k));
-
-if (missingInTarget.length === 0 && extraInTarget.length === 0) {
-  console.log('setup:dev-vars:sync — .dev.vars matches .dev.vars.example.');
-  process.exit(0);
-}
-
-// Append only missing keys; never remove extras or overwrite values
-if (missingInTarget.length > 0) {
-  const exampleLines = readFileSync(examplePath, 'utf8').split(/\r?\n/);
-  const toAdd = [];
-  for (const line of exampleLines) {
-    const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith('#')) {
-      if (toAdd.length > 0 || missingInTarget.some((k) => exampleLines.includes(`${k}=`))) {
-        // skip orphan comments
-      }
-      continue;
-    }
-    const key = trimmed.split('=')[0].trim();
-    if (missingInTarget.includes(key)) toAdd.push(line);
+  if (!existsSync(examplePath)) {
+    console.error(`setup:dev-vars:sync — missing ${examplePath}`);
+    process.exit(1);
   }
 
-  let content = existsSync(targetPath) ? readFileSync(targetPath, 'utf8') : '';
-  if (content.length > 0 && !content.endsWith('\n')) content += '\n';
-  content += '\n# Added by setup:dev-vars:sync\n' + toAdd.join('\n') + '\n';
-  writeFileSync(targetPath, content);
-  console.log(
-    `setup:dev-vars:sync — added ${missingInTarget.length} missing key(s): ${missingInTarget.join(', ')}`,
-  );
-} else {
-  console.log('setup:dev-vars:sync — no missing keys.');
+  const exampleKeys = parseEnvKeys(readFileSync(examplePath, 'utf8'));
+  let targetContent = existsSync(targetPath) ? readFileSync(targetPath, 'utf8') : '';
+  const targetKeys = parseEnvKeys(targetContent);
+
+  const missing = [...exampleKeys.keys()].filter((k) => !targetKeys.has(k));
+  if (missing.length > 0) {
+    const lines = missing.map((k) => `${k}=${exampleKeys.get(k) ?? ''}`);
+    if (targetContent.length > 0 && !targetContent.endsWith('\n')) targetContent += '\n';
+    targetContent += `\n# Added by setup:dev-vars:sync (${env})\n${lines.join('\n')}\n`;
+    writeFileSync(targetPath, targetContent, 'utf8');
+    console.log(`setup:dev-vars:sync — ${label}: added ${missing.join(', ')}`);
+  } else {
+    console.log(`setup:dev-vars:sync — ${label}: matches example keys`);
+  }
+
+  const extra = [...targetKeys.keys()].filter((k) => !exampleKeys.has(k));
+  if (extra.length) {
+    console.log(`  (extra keys preserved: ${extra.join(', ')})`);
+  }
 }
 
-if (extraInTarget.length > 0) {
-  console.log(
-    `  (note: ${extraInTarget.length} extra key(s) in .dev.vars preserved: ${extraInTarget.join(', ')})`,
-  );
+const mirrored = mirrorDevVarsToApi();
+if (mirrored.length) {
+  console.log(`setup:dev-vars:sync — mirrored to apps/api/ (${mirrored.join(', ')})`);
 }

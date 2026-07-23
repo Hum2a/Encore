@@ -2,10 +2,16 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fromRoot } from './lib/paths.mjs';
+import { normalizeEnvName, resolveDotEnvPath } from './lib/env-files.mjs';
 
 function loadEnv() {
-  const envPath = fromRoot('.env');
-  if (!existsSync(envPath)) return;
+  const encoreEnv = normalizeEnvName(process.env.ENCORE_ENV ?? 'local');
+  const envPath = resolveDotEnvPath(encoreEnv);
+  if (!envPath || !existsSync(envPath)) {
+    console.warn(`[db-with-env] no env file for ${encoreEnv} (looked for .env${encoreEnv === 'local' ? '' : '.' + encoreEnv})`);
+    return;
+  }
+  console.log(`[db-with-env] loading ${envPath.replace(fromRoot() + '\\', '').replace(fromRoot() + '/', '')}`);
   for (const line of readFileSync(envPath, 'utf8').split(/\r?\n/)) {
     const trimmed = line.trim();
     if (!trimmed || trimmed.startsWith('#')) continue;
@@ -21,7 +27,7 @@ loadEnv();
 
 const [command, ...args] = process.argv.slice(2);
 if (!command) {
-  console.error('Usage: node scripts/db-with-env.mjs <command> [args…]');
+  console.error('Usage: ENCORE_ENV=staging node scripts/db-with-env.mjs <command> [args…]');
   process.exit(1);
 }
 

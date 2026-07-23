@@ -1,0 +1,21 @@
+# Cloudflare Workers — staging (`wrangler --env staging` / secrets:sync:staging)
+# File: .dev.vars.staging  (mirrored to apps/api/ for wrangler)
+# Never commit real values
+
+# ── App ──────────────────────────────────────────────────────────────────────
+ENVIRONMENT=staging
+VERSION=0.0.0
+
+# ── Auth ─────────────────────────────────────────────────────────────────────
+SESSION_SECRET=
+BETTER_AUTH_SECRET=
+ENABLE_ACCOUNTS=true
+WEB_ORIGIN=https://staging.encore.casa
+# RESEND_API_KEY=
+# EMAIL_FROM=Encore <hello@encore.casa>
+
+# ── Database ─────────────────────────────────────────────────────────────────
+DATABASE_URL=
+
+# ── Internal ─────────────────────────────────────────────────────────────────
+# CRON_SECRET=

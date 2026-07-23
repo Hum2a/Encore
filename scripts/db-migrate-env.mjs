@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
 import { fromRoot } from './lib/paths.mjs';
+import { normalizeEnvName } from './lib/env-files.mjs';
 
-const env = process.argv[2] ?? 'staging';
-const envFile = env === 'prod' || env === 'production' ? '.env.production' : `.env.${env}`;
-console.log(`[db:migrate:${env}] using ${envFile} if present`);
+const raw = process.argv[2] ?? 'staging';
+const env = normalizeEnvName(raw === 'prod' ? 'production' : raw);
+const envFile = env === 'local' ? '.env' : `.env.${env}`;
+console.log(`[db:migrate:${raw}] using ${envFile} if present`);
 
 const result = spawnSync('node', ['scripts/db-with-env.mjs', 'node', 'scripts/db-migrate.mjs'], {
   stdio: 'inherit',

@@ -21,7 +21,7 @@ function loadDotEnv(filePath: string): Record<string, string> {
 const root = resolve(import.meta.dirname);
 const envFromFile = {
   ...loadDotEnv(resolve(root, '.env')),
-  ...loadDotEnv(resolve(root, 'apps/api/.dev.vars')),
+  ...loadDotEnv(resolve(root, '.dev.vars')),
 };
 
 const apiEnv = {

@@ -1,0 +1,21 @@
+# Cloudflare Workers — production (`wrangler --env production` / secrets:sync:prod)
+# File: .dev.vars.production  (mirrored to apps/api/ for wrangler)
+# Never commit real values
+
+# ── App ──────────────────────────────────────────────────────────────────────
+ENVIRONMENT=production
+VERSION=0.0.0
+
+# ── Auth ─────────────────────────────────────────────────────────────────────
+SESSION_SECRET=
+BETTER_AUTH_SECRET=
+ENABLE_ACCOUNTS=true
+WEB_ORIGIN=https://encore.casa
+# RESEND_API_KEY=
+# EMAIL_FROM=Encore <hello@encore.casa>
+
+# ── Database ─────────────────────────────────────────────────────────────────
+DATABASE_URL=
+
+# ── Internal ─────────────────────────────────────────────────────────────────
+# CRON_SECRET=

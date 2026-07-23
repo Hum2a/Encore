@@ -1,5 +1,6 @@
-# Cloudflare Workers local dev vars (apps/api)
-# Copy/sync via setup:dev-vars:merge — never commit real values
+# Cloudflare Workers — local (`wrangler dev`, no --env)
+# File: .dev.vars  (merged by setup:dev-vars:merge; mirrored to apps/api/)
+# Never commit real values
 
 # ── App ──────────────────────────────────────────────────────────────────────
 ENVIRONMENT=development
@@ -13,9 +14,8 @@ WEB_ORIGIN=http://localhost:5173
 # RESEND_API_KEY=
 # EMAIL_FROM=Encore <hello@encore.casa>
 
-# ── Database (Phase 4) ─────────────────────────────────────────────────────
+# ── Database ─────────────────────────────────────────────────────────────────
 DATABASE_URL=
 
 # ── Internal ─────────────────────────────────────────────────────────────────
 # CRON_SECRET=
-# ANTHROPIC_API_KEY=
