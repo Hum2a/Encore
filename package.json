@@ -44,6 +44,7 @@
     "db:migrate": "node scripts/db-with-env.mjs node scripts/db-migrate.mjs",
     "db:migrate:staging": "node scripts/db-migrate-env.mjs staging",
     "db:migrate:prod": "node scripts/db-migrate-env.mjs prod",
+    "db:migrate:all": "npm run db:migrate && npm run db:migrate:staging && npm run db:migrate:prod",
     "db:force-rls": "node scripts/db-force-rls.mjs",
     "db:rls:check": "node scripts/db-rls-check.mjs",
     "db:prepare": "node scripts/db-with-env.mjs node scripts/db-prepare.mjs",
