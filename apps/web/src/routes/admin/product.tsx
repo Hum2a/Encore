@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { adminApi } from '../../lib/admin-api.js';
 import {
@@ -21,6 +21,8 @@ type TimeseriesDay = {
   playStarts: number;
   playCompletes: number;
 };
+
+type KpiTone = 'ok' | 'warn' | 'danger' | undefined;
 
 export function AdminProduct() {
   const [tab, setTab] = useState<Tab>('live');
@@ -117,6 +119,12 @@ export function AdminProduct() {
     conversionFromFirst: s.conversionFromFirst ?? null,
   }));
 
+  const visitorSpark = useMemo(
+    () => timeseries.map((d) => Number(d.visitors ?? 0)),
+    [timeseries],
+  );
+  const eventsSpark = useMemo(() => timeseries.map((d) => Number(d.events ?? 0)), [timeseries]);
+
   const tabs: { id: Tab; label: string }[] = [
     { id: 'live', label: 'Live' },
     { id: 'acquisition', label: 'Acquisition' },
@@ -128,12 +136,13 @@ export function AdminProduct() {
   ];
 
   const showOverview = tab !== 'live';
+  const engagementPct = Math.round(Number(digest?.engagementRate ?? 0) * 100);
 
   return (
     <AdminPage title="Product analytics">
       <div className="admin-toolbar">
-        <label>
-          Days{' '}
+        <label className="admin-field">
+          <span className="admin-field__label">Days</span>
           <select value={days} onChange={(e) => setDays(Number(e.target.value))}>
             {[7, 14, 30, 90].map((d) => (
               <option key={d} value={d}>
@@ -143,13 +152,16 @@ export function AdminProduct() {
           </select>
         </label>
         {tab === 'live' && (
-          <label>
-            <input
-              type="checkbox"
-              checked={includeStaff}
-              onChange={(e) => setIncludeStaff(e.target.checked)}
-            />{' '}
-            Show staff
+          <label className="admin-field admin-field--inline">
+            <span className="admin-field__label">Live feed</span>
+            <span className="admin-field__check">
+              <input
+                type="checkbox"
+                checked={includeStaff}
+                onChange={(e) => setIncludeStaff(e.target.checked)}
+              />
+              Show staff
+            </span>
           </label>
         )}
       </div>
@@ -158,34 +170,37 @@ export function AdminProduct() {
       {digest && (
         <>
           <div className="admin-kpi-grid">
-            <div className="admin-kpi">
-              <span>Unique visitors</span>
-              <strong>{String(digest.uniqueVisitors ?? digest.visitors ?? 0)}</strong>
-            </div>
-            <div className="admin-kpi">
-              <span>Engaged (played)</span>
-              <strong>{String(digest.engagedVisitors ?? 0)}</strong>
-            </div>
-            <div className="admin-kpi">
-              <span>Engagement</span>
-              <strong>{`${Math.round(Number(digest.engagementRate ?? 0) * 100)}%`}</strong>
-            </div>
-            <div className="admin-kpi">
-              <span>Bots blocked</span>
-              <strong>{String(digest.botRejects ?? 0)}</strong>
-            </div>
-            <div className="admin-kpi">
-              <span>Events</span>
-              <strong>{String(digest.events ?? 0)}</strong>
-            </div>
-            <div className="admin-kpi">
-              <span>Completions</span>
-              <strong>{String(digest.completions ?? 0)}</strong>
-            </div>
-            <div className="admin-kpi">
-              <span>Abandons</span>
-              <strong>{String(digest.abandons ?? 0)}</strong>
-            </div>
+            <KpiCard
+              label="Unique visitors"
+              value={String(digest.uniqueVisitors ?? digest.visitors ?? 0)}
+              spark={visitorSpark}
+            />
+            <KpiCard label="Engaged (played)" value={String(digest.engagedVisitors ?? 0)} />
+            <KpiCard
+              label="Engagement"
+              value={`${engagementPct}%`}
+              tone="ok"
+            />
+            <KpiCard
+              label="Bots blocked"
+              value={String(digest.botRejects ?? 0)}
+              tone="warn"
+            />
+            <KpiCard
+              label="Events"
+              value={String(digest.events ?? 0)}
+              spark={eventsSpark}
+            />
+            <KpiCard
+              label="Completions"
+              value={String(digest.completions ?? 0)}
+              tone="ok"
+            />
+            <KpiCard
+              label="Abandons"
+              value={String(digest.abandons ?? 0)}
+              tone="warn"
+            />
           </div>
           <p className="admin-shell__muted">
             Engagement = unique visitors with ≥1 play start in the last {days} days (staff
@@ -237,37 +252,63 @@ export function AdminProduct() {
               layout="horizontal"
             />
           </div>
-          <table className="admin-table">
-            <thead>
-              <tr>
-                <th>When</th>
-                <th>Event</th>
-                <th>Path</th>
-                <th>Geo</th>
-                <th>Visitor</th>
-                <th>IP hash</th>
-              </tr>
-            </thead>
-            <tbody>
-              {events.map((e) => (
-                <tr key={String(e.id)}>
-                  <td>{String(e.ts)}</td>
-                  <td>
-                    {String(e.name)}
-                    {e.isStaff ? ' · staff' : ''}
-                  </td>
-                  <td>{String(e.path ?? '')}</td>
-                  <td>{String(e.geoCountry ?? '')}</td>
-                  <td>
-                    <Link to={`/admin/product/visitors/${String(e.visitorId)}`}>
-                      {String(e.visitorId).slice(0, 8)}
-                    </Link>
-                  </td>
-                  <td className="admin-mono">{String(e.ipHash ?? '').slice(0, 12)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <section className="admin-panel">
+            <div className="admin-panel__header">
+              <h2 className="admin-panel__title">Live feed</h2>
+              <p className="admin-panel__lede">
+                Latest {events.length} events · refreshes every 15s
+              </p>
+            </div>
+            {events.length === 0 ? (
+              <p className="admin-shell__muted">No events in the feed yet.</p>
+            ) : (
+              <table className="admin-table admin-table--flush">
+                <thead>
+                  <tr>
+                    <th>When</th>
+                    <th>Event</th>
+                    <th>Path</th>
+                    <th>Geo</th>
+                    <th>Visitor</th>
+                    <th>IP hash</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {events.map((e) => {
+                    const ts = String(e.ts ?? '');
+                    const name = String(e.name ?? '');
+                    const visitorId = String(e.visitorId ?? '');
+                    return (
+                      <tr key={String(e.id)}>
+                        <td>
+                          <time dateTime={ts} title={ts}>
+                            {formatRelative(ts)}
+                          </time>
+                        </td>
+                        <td>
+                          <span className="admin-badge">{name}</span>
+                          {e.isStaff ? (
+                            <span className="admin-badge admin-badge--warn">staff</span>
+                          ) : null}
+                        </td>
+                        <td className="admin-mono">{String(e.path ?? '')}</td>
+                        <td>{String(e.geoCountry ?? '')}</td>
+                        <td>
+                          <Link
+                            to={`/admin/product/visitors/${visitorId}`}
+                            className="admin-id-chip encore-focus-ring"
+                          >
+                            {visitorId.slice(0, 8)}
+                          </Link>
+                        </td>
+                        <td className="admin-mono">{String(e.ipHash ?? '').slice(0, 12)}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            )}
+          </section>
         </>
       )}
 
@@ -309,31 +350,38 @@ export function AdminProduct() {
               valueKey="views"
             />
           </div>
-          <h2>Referrers</h2>
-          <SimpleTable
-            rows={(acquisition.byReferrer as Record<string, unknown>[]) ?? []}
-            cols={['referrer', 'views', 'visitors']}
-          />
-          <h2>UTM</h2>
-          <SimpleTable
-            rows={(acquisition.byUtm as Record<string, unknown>[]) ?? []}
-            cols={['utm_source', 'utm_medium', 'utm_campaign', 'views', 'visitors']}
-          />
-          <h2>Geo</h2>
-          <SimpleTable
-            rows={(acquisition.byGeo as Record<string, unknown>[]) ?? []}
-            cols={['geo_country', 'views', 'visitors']}
-          />
-          <h2>Device</h2>
-          <SimpleTable
-            rows={(acquisition.byDevice as Record<string, unknown>[]) ?? []}
-            cols={['device_class', 'views', 'visitors']}
-          />
-          <h2>Share via</h2>
-          <SimpleTable
-            rows={(acquisition.byVia as Record<string, unknown>[]) ?? []}
-            cols={['via', 'views', 'visitors']}
-          />
+          <div className="admin-product-stack">
+            <DataPanel title="Referrers" lede="Traffic sources by referrer host.">
+              <SimpleTable
+                rows={(acquisition.byReferrer as Record<string, unknown>[]) ?? []}
+                cols={['referrer', 'views', 'visitors']}
+              />
+            </DataPanel>
+            <DataPanel title="UTM" lede="Campaign attribution from UTM params.">
+              <SimpleTable
+                rows={(acquisition.byUtm as Record<string, unknown>[]) ?? []}
+                cols={['utm_source', 'utm_medium', 'utm_campaign', 'views', 'visitors']}
+              />
+            </DataPanel>
+            <DataPanel title="Geo" lede="Visitors by country.">
+              <SimpleTable
+                rows={(acquisition.byGeo as Record<string, unknown>[]) ?? []}
+                cols={['geo_country', 'views', 'visitors']}
+              />
+            </DataPanel>
+            <DataPanel title="Device" lede="Device class mix.">
+              <SimpleTable
+                rows={(acquisition.byDevice as Record<string, unknown>[]) ?? []}
+                cols={['device_class', 'views', 'visitors']}
+              />
+            </DataPanel>
+            <DataPanel title="Share via" lede="Share entry points.">
+              <SimpleTable
+                rows={(acquisition.byVia as Record<string, unknown>[]) ?? []}
+                cols={['via', 'views', 'visitors']}
+              />
+            </DataPanel>
+          </div>
         </>
       )}
 
@@ -356,16 +404,19 @@ export function AdminProduct() {
               ]}
             />
           </div>
-          <SimpleTable
-            rows={funnelSteps.map((s) => ({
-              name: s.name,
-              events: s.events,
-              visitors: s.visitors,
-              from_prev_pct: s.conversionFromPrev ?? '-',
-              from_first_pct: s.conversionFromFirst ?? '-',
-            }))}
-            cols={['name', 'events', 'visitors', 'from_prev_pct', 'from_first_pct']}
-          />
+          <DataPanel title="Funnel steps" lede="Conversion from previous and first step.">
+            <SimpleTable
+              rows={funnelSteps.map((s) => ({
+                name: s.name,
+                events: s.events,
+                visitors: s.visitors,
+                from_prev_pct: s.conversionFromPrev ?? '-',
+                from_first_pct: s.conversionFromFirst ?? '-',
+              }))}
+              cols={['name', 'events', 'visitors', 'from_prev_pct', 'from_first_pct']}
+              pctCols={['from_prev_pct', 'from_first_pct']}
+            />
+          </DataPanel>
         </>
       )}
 
@@ -382,7 +433,9 @@ export function AdminProduct() {
               ]}
             />
           </div>
-          <SimpleTable rows={games} cols={['game_id', 'name', 'events', 'visitors']} />
+          <DataPanel title="By game" lede="Event and visitor volume per game.">
+            <SimpleTable rows={games} cols={['game_id', 'name', 'events', 'visitors']} />
+          </DataPanel>
         </>
       )}
 
@@ -395,44 +448,91 @@ export function AdminProduct() {
               cohorts={retention}
             />
           </div>
-          <SimpleTable rows={retention} cols={['cohort', 'day_offset', 'visitors']} />
+          <DataPanel title="Cohort table" lede="Raw cohort × day-offset visitor counts.">
+            <SimpleTable rows={retention} cols={['cohort', 'day_offset', 'visitors']} />
+          </DataPanel>
         </>
       )}
 
       {tab === 'people' && (
         <>
-          <label className="admin-toolbar">
-            Search{' '}
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="email or visitor id"
-            />
-          </label>
-          <table className="admin-table">
-            <thead>
-              <tr>
-                <th>Visitor</th>
-                <th>Email</th>
-                <th>First</th>
-                <th>Last</th>
-                <th />
-              </tr>
-            </thead>
-            <tbody>
-              {visitors.map((v) => (
-                <tr key={String(v.id)}>
-                  <td className="admin-mono">{String(v.id).slice(0, 8)}</td>
-                  <td>{String(v.email ?? '-')}</td>
-                  <td>{String(v.firstSeenAt)}</td>
-                  <td>{String(v.lastSeenAt)}</td>
-                  <td>
-                    <Link to={`/admin/product/visitors/${String(v.id)}`}>Timeline</Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="admin-toolbar">
+            <label className="admin-field admin-field--grow">
+              <span className="admin-field__label">Search</span>
+              <input
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="email or visitor id"
+              />
+            </label>
+          </div>
+          <section className="admin-panel">
+            <div className="admin-panel__header">
+              <h2 className="admin-panel__title">People</h2>
+              <p className="admin-panel__lede">
+                {visitors.length === 0
+                  ? 'No visitors match this search.'
+                  : `${visitors.length} visitor${visitors.length === 1 ? '' : 's'}`}
+              </p>
+            </div>
+            {visitors.length === 0 ? (
+              <p className="admin-shell__muted">Try a different email or visitor id.</p>
+            ) : (
+              <table className="admin-table admin-table--flush">
+                <thead>
+                  <tr>
+                    <th>Visitor</th>
+                    <th>Status</th>
+                    <th>Email</th>
+                    <th>First</th>
+                    <th>Last</th>
+                    <th />
+                  </tr>
+                </thead>
+                <tbody>
+                  {visitors.map((v) => {
+                    const id = String(v.id);
+                    const email = v.email != null && String(v.email) !== '' ? String(v.email) : null;
+                    const first = String(v.firstSeenAt ?? '');
+                    const last = String(v.lastSeenAt ?? '');
+                    return (
+                      <tr key={id}>
+                        <td>
+                          <span className="admin-id-chip">{id.slice(0, 8)}</span>
+                        </td>
+                        <td>
+                          {email ? (
+                            <span className="admin-badge admin-badge--ok">Signed in</span>
+                          ) : (
+                            <span className="admin-badge">Guest</span>
+                          )}
+                        </td>
+                        <td>{email ?? '—'}</td>
+                        <td>
+                          <time dateTime={first} title={first}>
+                            {formatRelative(first)}
+                          </time>
+                        </td>
+                        <td>
+                          <time dateTime={last} title={last}>
+                            {formatRelative(last)}
+                          </time>
+                        </td>
+                        <td>
+                          <Link
+                            to={`/admin/product/visitors/${id}`}
+                            className="admin-btn encore-focus-ring"
+                          >
+                            Timeline
+                          </Link>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            )}
+          </section>
         </>
       )}
 
@@ -451,97 +551,271 @@ export function AdminProduct() {
             />
           </div>
           {digest && (
-            <ul className="admin-kpi-list">
-              <li>
-                Unique visitors ({days}d): {String(digest.uniqueVisitors ?? digest.visitors)}
-              </li>
-              <li>
-                Engaged: {String(digest.engagedVisitors ?? 0)} (
-                {Math.round(Number(digest.engagementRate ?? 0) * 100)}%)
-              </li>
-              <li>Events: {String(digest.events)}</li>
-              <li>Completions: {String(digest.completions)}</li>
-              <li>Abandons: {String(digest.abandons)}</li>
-              <li>Bots blocked: {String(digest.botRejects ?? 0)}</li>
-              <li>Errors: {String(digest.errors)}</li>
-            </ul>
+            <section className="admin-panel">
+              <div className="admin-panel__header">
+                <h2 className="admin-panel__title">Ops health</h2>
+                <p className="admin-panel__lede">
+                  Digest window · last {days} days (errors included here only).
+                </p>
+              </div>
+              <div className="admin-kpi-grid admin-kpi-grid--compact">
+                <KpiCard
+                  label={`Visitors (${days}d)`}
+                  value={String(digest.uniqueVisitors ?? digest.visitors ?? 0)}
+                />
+                <KpiCard
+                  label="Engaged"
+                  value={`${String(digest.engagedVisitors ?? 0)} (${engagementPct}%)`}
+                  tone="ok"
+                />
+                <KpiCard label="Events" value={String(digest.events ?? 0)} />
+                <KpiCard
+                  label="Completions"
+                  value={String(digest.completions ?? 0)}
+                  tone="ok"
+                />
+                <KpiCard
+                  label="Abandons"
+                  value={String(digest.abandons ?? 0)}
+                  tone="warn"
+                />
+                <KpiCard
+                  label="Bots blocked"
+                  value={String(digest.botRejects ?? 0)}
+                  tone="warn"
+                />
+                <KpiCard
+                  label="Errors"
+                  value={String(digest.errors ?? 0)}
+                  tone="danger"
+                />
+              </div>
+            </section>
           )}
-          <div className="admin-toolbar">
-            <button
-              type="button"
-              className="encore-focus-ring"
-              onClick={() =>
-                void adminApi
-                  .productRollups()
-                  .then((r) => setOpsMsg(`Rollups recomputed for ${r.day}`))
-                  .catch((e: Error) => setErr(e.message))
-              }
-            >
-              Recompute rollups
-            </button>
-            <button
-              type="button"
-              className="encore-focus-ring"
-              onClick={() =>
-                void adminApi
-                  .productCleanup({ dryRun: true })
-                  .then((r) => setOpsMsg(`Cleanup dry-run: ${JSON.stringify(r.wouldDelete ?? r)}`))
-                  .catch((e: Error) => setErr(e.message))
-              }
-            >
-              Cleanup dry-run
-            </button>
-            <button
-              type="button"
-              className="encore-focus-ring"
-              onClick={() => {
-                void adminApi
-                  .productEvents({ limit: 200, staff: includeStaff })
-                  .then((r) => {
-                    const csv = eventsToCsv(r.events);
-                    const blob = new Blob([csv], { type: 'text/csv' });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = 'encore-events.csv';
-                    a.click();
-                    URL.revokeObjectURL(url);
-                    setOpsMsg(`Exported ${r.events.length} live events`);
-                  })
-                  .catch((e: Error) => setErr(e.message));
-              }}
-            >
-              Export live CSV
-            </button>
-          </div>
-          {opsMsg && <p className="admin-shell__muted">{opsMsg}</p>}
+          <section className="admin-panel">
+            <div className="admin-panel__header">
+              <h2 className="admin-panel__title">Maintenance</h2>
+              <p className="admin-panel__lede">Rollups, cleanup dry-run, and live CSV export.</p>
+            </div>
+            <div className="admin-toolbar">
+              <button
+                type="button"
+                className="admin-btn admin-btn--primary encore-focus-ring"
+                onClick={() =>
+                  void adminApi
+                    .productRollups()
+                    .then((r) => setOpsMsg(`Rollups recomputed for ${r.day}`))
+                    .catch((e: Error) => setErr(e.message))
+                }
+              >
+                Recompute rollups
+              </button>
+              <button
+                type="button"
+                className="admin-btn encore-focus-ring"
+                onClick={() =>
+                  void adminApi
+                    .productCleanup({ dryRun: true })
+                    .then((r) =>
+                      setOpsMsg(`Cleanup dry-run: ${JSON.stringify(r.wouldDelete ?? r)}`),
+                    )
+                    .catch((e: Error) => setErr(e.message))
+                }
+              >
+                Cleanup dry-run
+              </button>
+              <button
+                type="button"
+                className="admin-btn encore-focus-ring"
+                onClick={() => {
+                  void adminApi
+                    .productEvents({ limit: 200, staff: includeStaff })
+                    .then((r) => {
+                      const csv = eventsToCsv(r.events);
+                      const blob = new Blob([csv], { type: 'text/csv' });
+                      const url = URL.createObjectURL(blob);
+                      const a = document.createElement('a');
+                      a.href = url;
+                      a.download = 'encore-events.csv';
+                      a.click();
+                      URL.revokeObjectURL(url);
+                      setOpsMsg(`Exported ${r.events.length} live events`);
+                    })
+                    .catch((e: Error) => setErr(e.message));
+                }}
+              >
+                Export live CSV
+              </button>
+            </div>
+            {opsMsg ? (
+              <p className="admin-flash--ok" role="status">
+                {opsMsg}
+              </p>
+            ) : null}
+          </section>
         </>
       )}
     </AdminPage>
   );
 }
 
-function SimpleTable({ rows, cols }: { rows: Record<string, unknown>[]; cols: string[] }) {
+function KpiCard({
+  label,
+  value,
+  tone,
+  spark,
+}: {
+  label: string;
+  value: string;
+  tone?: KpiTone;
+  spark?: number[];
+}) {
+  const toneClass = tone ? ` admin-kpi--${tone}` : '';
   return (
-    <table className="admin-table">
+    <div className={`admin-kpi${toneClass}`}>
+      <span>{label}</span>
+      <strong>{value}</strong>
+      {spark && spark.length > 1 ? <Sparkline values={spark} /> : null}
+    </div>
+  );
+}
+
+function Sparkline({ values }: { values: number[] }) {
+  const w = 72;
+  const h = 22;
+  const max = Math.max(...values, 1);
+  const min = Math.min(...values, 0);
+  const span = Math.max(max - min, 1);
+  const pts = values
+    .map((v, i) => {
+      const x = values.length === 1 ? 0 : (i / (values.length - 1)) * w;
+      const y = h - ((v - min) / span) * (h - 2) - 1;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(' ');
+  return (
+    <svg
+      className="admin-kpi__spark"
+      viewBox={`0 0 ${w} ${h}`}
+      width={w}
+      height={h}
+      aria-hidden="true"
+    >
+      <polyline fill="none" stroke="currentColor" strokeWidth="1.5" points={pts} />
+    </svg>
+  );
+}
+
+function DataPanel({
+  title,
+  lede,
+  children,
+}: {
+  title: string;
+  lede?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="admin-panel">
+      <div className="admin-panel__header">
+        <h2 className="admin-panel__title">{title}</h2>
+        {lede ? <p className="admin-panel__lede">{lede}</p> : null}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function SimpleTable({
+  rows,
+  cols,
+  pctCols = [],
+}: {
+  rows: Record<string, unknown>[];
+  cols: string[];
+  pctCols?: string[];
+}) {
+  if (rows.length === 0) {
+    return <p className="admin-shell__muted">No rows.</p>;
+  }
+  return (
+    <table className="admin-table admin-table--flush">
       <thead>
         <tr>
           {cols.map((c) => (
-            <th key={c}>{c}</th>
+            <th key={c}>{humanizeCol(c)}</th>
           ))}
         </tr>
       </thead>
       <tbody>
         {rows.map((r, i) => (
           <tr key={i}>
-            {cols.map((c) => (
-              <td key={c}>{String(r[c] ?? '')}</td>
-            ))}
+            {cols.map((c) => {
+              const raw = r[c];
+              if (pctCols.includes(c)) {
+                if (raw === '-' || raw == null || raw === '') {
+                  return <td key={c}>—</td>;
+                }
+                const n = typeof raw === 'number' ? raw : Number(raw);
+                if (Number.isFinite(n)) {
+                  // API returns percent already (e.g. 45.5), not a 0–1 fraction.
+                  const pct = Math.round(n);
+                  const tone =
+                    pct >= 50
+                      ? 'admin-badge--ok'
+                      : pct >= 20
+                        ? 'admin-badge--warn'
+                        : 'admin-badge--fail';
+                  return (
+                    <td key={c}>
+                      <span className={`admin-badge ${tone}`}>{pct}%</span>
+                    </td>
+                  );
+                }
+              }
+              return <td key={c}>{String(raw ?? '')}</td>;
+            })}
           </tr>
         ))}
       </tbody>
     </table>
   );
+}
+
+function humanizeCol(key: string): string {
+  const map: Record<string, string> = {
+    referrer: 'Referrer',
+    views: 'Views',
+    visitors: 'Visitors',
+    utm_source: 'Source',
+    utm_medium: 'Medium',
+    utm_campaign: 'Campaign',
+    geo_country: 'Country',
+    device_class: 'Device',
+    via: 'Via',
+    name: 'Name',
+    events: 'Events',
+    from_prev_pct: 'From prev',
+    from_first_pct: 'From first',
+    game_id: 'Game',
+    cohort: 'Cohort',
+    day_offset: 'Day offset',
+  };
+  return map[key] ?? key.replaceAll('_', ' ');
+}
+
+function formatRelative(iso: string): string {
+  if (!iso) return '—';
+  const t = Date.parse(iso);
+  if (!Number.isFinite(t)) return iso;
+  const diffSec = Math.round((Date.now() - t) / 1000);
+  const abs = Math.abs(diffSec);
+  const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+  if (abs < 60) return rtf.format(-diffSec, 'second');
+  if (abs < 3600) return rtf.format(-Math.round(diffSec / 60), 'minute');
+  if (abs < 86_400) return rtf.format(-Math.round(diffSec / 3600), 'hour');
+  if (abs < 86_400 * 30) return rtf.format(-Math.round(diffSec / 86_400), 'day');
+  return rtf.format(-Math.round(diffSec / (86_400 * 30)), 'month');
 }
 
 function eventsToCsv(events: Record<string, unknown>[]): string {

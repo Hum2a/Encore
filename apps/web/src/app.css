@@ -2851,6 +2851,7 @@ body {
 .admin-kpi {
   background: var(--encore-surface);
   border: 1px solid var(--encore-border);
+  border-left-width: 3px;
   border-radius: var(--encore-radius);
   padding: 0.85rem 1rem;
   display: flex;
@@ -2868,6 +2869,52 @@ body {
 .admin-kpi strong {
   font-size: 1.35rem;
   font-family: var(--encore-font-display);
+}
+
+.admin-kpi--ok {
+  border-left-color: var(--encore-success);
+  background: color-mix(in srgb, var(--encore-success) 6%, var(--encore-surface));
+}
+
+.admin-kpi--warn {
+  border-left-color: color-mix(in srgb, var(--encore-focus) 70%, var(--encore-ink));
+  background: color-mix(in srgb, var(--encore-focus) 8%, var(--encore-surface));
+}
+
+.admin-kpi--danger {
+  border-left-color: var(--encore-danger);
+  background: color-mix(in srgb, var(--encore-danger) 8%, var(--encore-surface));
+}
+
+.admin-kpi__spark {
+  margin-top: 0.35rem;
+  color: var(--encore-focus);
+  opacity: 0.85;
+  align-self: stretch;
+  max-width: 100%;
+}
+
+.admin-kpi-grid--compact {
+  margin: 0;
+}
+
+.admin-field--inline .admin-field__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.admin-field--grow {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.admin-field--grow input {
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .admin-toolbar {
@@ -3009,6 +3056,11 @@ body {
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
 }
 
 .admin-btn:hover:not(:disabled) {
@@ -3215,7 +3267,9 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-bottom: 0.75rem;
+  margin: 0.5rem 0 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--encore-border);
 }
 
 .admin-chip {
@@ -3233,6 +3287,44 @@ body {
   background: var(--encore-ink);
   color: var(--encore-bg, #fffdf8);
   border-color: var(--encore-ink);
+}
+
+.admin-product-stack {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-id-chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--encore-radius);
+  border: 1px solid var(--encore-border);
+  background: color-mix(in srgb, var(--encore-surface) 80%, var(--encore-ink));
+  color: var(--encore-ink);
+  text-decoration: none;
+}
+
+a.admin-id-chip:hover {
+  border-color: color-mix(in srgb, var(--encore-ink) 30%, var(--encore-border));
+}
+
+.admin-table td .admin-badge + .admin-badge {
+  margin-left: 0.35rem;
+}
+
+.admin-table td .admin-btn {
+  min-height: 2rem;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+.admin-panel + .admin-panel {
+  margin-top: 1rem;
 }
 
 .admin-kpi-list {
