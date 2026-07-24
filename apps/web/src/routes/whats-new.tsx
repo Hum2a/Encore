@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { BrandHomeLink } from '../components/brand-home-link.js';
 import { enterDelay } from '../lib/enter-delay.js';
 import { markWhatsNewSeen, type WhatsNewEntry } from '../lib/whats-new.js';
 
@@ -44,9 +44,7 @@ export function WhatsNewPage() {
 
   return (
     <div className="auth-page auth-page--wide">
-      <Link to="/" className="auth-page__back encore-focus-ring encore-enter--soft">
-        ← Encore
-      </Link>
+      <BrandHomeLink back className="auth-page__back encore-focus-ring encore-enter--soft" />
       <h1 className="auth-page__title encore-enter--brand">What's New</h1>
       <p className="auth-page__lead encore-enter encore-enter-delay-1">
         Release notes for Encore - newest first.

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { BrandHomeLink } from '../components/brand-home-link.js';
 import type { BillingEntitlement } from '@encore/shared';
 import { getAuthUser } from '../lib/auth.js';
 import { fetchEntitlement, openBillingPortal, startPremiumCheckout } from '../lib/billing-api.js';
@@ -53,9 +54,7 @@ export function PremiumPage() {
   return (
     <main className="premium-page">
       <p className="encore-enter--soft">
-        <Link to="/" className="premium-page__back encore-focus-ring">
-          ← Encore
-        </Link>
+        <BrandHomeLink back className="premium-page__back encore-focus-ring" />
       </p>
       <h1 className="premium-page__title encore-enter--brand">Encore Premium</h1>
       <p className="premium-page__lead encore-enter encore-enter-delay-1">

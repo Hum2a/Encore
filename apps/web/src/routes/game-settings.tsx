@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
+import { BrandHomeLink } from '../components/brand-home-link.js';
 import { ZipSettingsPanel } from '../games/zip-settings.js';
 import { WendSettingsPanel } from '../games/wend-settings.js';
 import { PatchesSettingsPanel } from '../games/patches-settings.js';
@@ -13,9 +14,7 @@ export function GameSettingsPage() {
     return (
       <div className="zip-settings-page">
         <p className="p-8 encore-enter--soft">Unknown game: {game}</p>
-        <Link to="/" className="zip-settings-page__back encore-enter encore-enter-delay-1">
-          ← Encore
-        </Link>
+        <BrandHomeLink back className="zip-settings-page__back encore-enter encore-enter-delay-1" />
       </div>
     );
   }

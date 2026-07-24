@@ -11,8 +11,16 @@
  * - Never returns HTML for script/style/worker/asset requests
  * - Falls back to a cached shell only for document navigations when offline
  */
-const CACHE = 'encore-shell-v2';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
+const CACHE = 'encore-shell-v3';
+const SHELL = [
+  '/',
+  '/index.html',
+  '/manifest.webmanifest',
+  '/icon.svg',
+  '/favicon.ico',
+  '/favicon-32.png',
+  '/apple-touch-icon.png',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)));

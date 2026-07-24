@@ -126,7 +126,16 @@ export function Home() {
 
       <header className="home-hero">
         <p className="home-hero__eyebrow encore-enter--soft">Daily grid logic</p>
-        <h1 className="home-hero__brand encore-enter--brand">Encore</h1>
+        <h1 className="home-hero__brand encore-enter--brand">
+          <img
+            className="home-hero__wordmark"
+            src="/brand/encore-wordmark.svg"
+            alt="Encore"
+            width={688}
+            height={240}
+            decoding="async"
+          />
+        </h1>
         <p className="home-hero__tagline encore-enter encore-enter-delay-1">
           Infinite practice. Replay any day.
         </p>

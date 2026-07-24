@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { BrandHomeLink } from '../components/brand-home-link.js';
 import type { ArchiveEntry, Difficulty } from '@encore/shared';
 import { fetchArchive } from '../lib/archive.js';
 import { enterDelay } from '../lib/enter-delay.js';
@@ -127,9 +128,7 @@ export function ArchiveList() {
     <main className="archive-page mx-auto max-w-lg p-6 space-y-6">
       <header className="space-y-2">
         <p className="encore-enter--soft">
-          <Link to="/" className="play-nav__home encore-focus-ring text-sm">
-            Encore
-          </Link>
+          <BrandHomeLink className="play-nav__home encore-focus-ring text-sm" />
         </p>
         <h1 className="text-2xl font-bold capitalize encore-enter--brand">{game} archive</h1>
         <p className="text-sm text-[var(--encore-muted)] encore-enter encore-enter-delay-1">

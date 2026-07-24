@@ -69,8 +69,16 @@ export function AdminShell() {
     <div className="admin-shell">
       <header className="admin-shell__header encore-enter--soft">
         <div>
-          <Link to="/" className="admin-shell__brand">
-            Encore
+          <Link to="/" className="admin-shell__brand" aria-label="Encore home">
+            <img
+              className="admin-shell__mark"
+              src="/icon.svg"
+              alt=""
+              width={28}
+              height={28}
+              decoding="async"
+            />
+            <span>Encore</span>
           </Link>
           <span className="admin-shell__badge">{user.role}</span>
         </div>

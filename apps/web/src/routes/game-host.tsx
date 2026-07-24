@@ -33,6 +33,7 @@ import {
   type ComponentType,
 } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { BrandHomeLink } from '../components/brand-home-link.js';
 import {
   isKnownGame,
   loadGameBoard,
@@ -1020,13 +1021,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       >
         <header className={`${shellPrefix}-shell__header`}>
           <div className={`${shellPrefix}-shell__left`}>
-            <Link
-              to="/"
-              className={`${shellPrefix}-shell__back encore-focus-ring encore-enter--soft`}
-              aria-label="Back to Encore"
-            >
-              ← Encore
-            </Link>
+            <BrandHomeLink back className={`${shellPrefix}-shell__back encore-focus-ring encore-enter--soft`} />
             <h1 className={`${shellPrefix}-shell__title encore-enter--brand`}>{shellName}</h1>
             {modeNav}
           </div>
@@ -1208,9 +1203,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
         header={
           <div className="flex items-center justify-between gap-4 flex-wrap">
             <div className="play-nav">
-              <Link to="/" className="play-nav__home encore-focus-ring encore-enter--soft">
-                Encore
-              </Link>
+              <BrandHomeLink className="play-nav__home encore-focus-ring encore-enter--soft" />
               <h1 className="play-nav__title encore-enter--brand">{gameModule.displayName}</h1>
               {modeNav}
             </div>

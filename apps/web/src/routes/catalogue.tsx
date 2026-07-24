@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { BrandHomeLink } from '../components/brand-home-link.js';
 import {
   fetchGameCatalogue,
   hasGameCatalogue,
@@ -170,9 +171,7 @@ export function CataloguePage() {
         <p className="catalogue__error encore-enter" role="alert">
           {error ?? 'Catalogue unavailable'}
         </p>
-        <Link to="/" className="catalogue__back encore-enter encore-enter-delay-1">
-          ← Encore
-        </Link>
+        <BrandHomeLink back className="catalogue__back encore-enter encore-enter-delay-1" />
       </main>
     );
   }
@@ -181,9 +180,7 @@ export function CataloguePage() {
     <main className="catalogue">
       <header className="catalogue__header">
         <p className="encore-enter--soft">
-          <Link to="/" className="catalogue__back encore-focus-ring">
-            ← Encore
-          </Link>
+          <BrandHomeLink back className="catalogue__back encore-focus-ring" />
         </p>
         <div className="catalogue__title-row">
           <h1 className="catalogue__title encore-enter--brand">{displayName} catalogue</h1>

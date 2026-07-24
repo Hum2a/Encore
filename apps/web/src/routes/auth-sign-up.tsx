@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, Navigate } from 'react-router-dom';
+import { BrandHomeLink } from '../components/brand-home-link.js';
 import { PasswordField } from '../components/password-field.js';
 import { TurnstileField } from '../components/turnstile-field.js';
 import { fetchAuthMeta, resendVerificationEmail, signUpWithPassword } from '../lib/auth.js';
@@ -82,9 +83,7 @@ export function AuthSignUp() {
 
   return (
     <div className="auth-page">
-      <Link to="/" className="auth-page__back encore-focus-ring encore-enter--soft">
-        ← Encore
-      </Link>
+      <BrandHomeLink back className="auth-page__back encore-focus-ring encore-enter--soft" />
       <h1 className="auth-page__title encore-enter--brand">Create account</h1>
       <p className="auth-page__lead encore-enter encore-enter-delay-1">
         Confirm your email (from verify@encore.casa) before signing in with a password. Magic link

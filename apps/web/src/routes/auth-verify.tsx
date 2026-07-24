@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { BrandHomeLink } from '../components/brand-home-link.js';
 import { afterAuthSuccess, getAuthUser } from '../lib/auth.js';
 import { track } from '../lib/analytics.js';
 import { ensureSession } from '../lib/session.js';
@@ -57,9 +58,7 @@ export function AuthVerify() {
 
   return (
     <div className="auth-page">
-      <Link to="/" className="auth-page__back encore-focus-ring encore-enter--soft">
-        ← Encore
-      </Link>
+      <BrandHomeLink back className="auth-page__back encore-focus-ring encore-enter--soft" />
       <h1 className="auth-page__title encore-enter--brand">
         {error ? 'Could not verify' : 'Confirming…'}
       </h1>

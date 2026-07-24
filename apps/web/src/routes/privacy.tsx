@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom';
+import { BrandHomeLink } from '../components/brand-home-link.js';
 
 export function PrivacyPage() {
   return (
     <div className="auth-page">
-      <Link to="/" className="auth-page__back encore-focus-ring encore-enter--soft">
-        ← Encore
-      </Link>
+      <BrandHomeLink back className="auth-page__back encore-focus-ring encore-enter--soft" />
       <h1 className="auth-page__title encore-enter--brand">Privacy</h1>
       <div className="auth-page__lead encore-enter encore-enter-delay-1" style={{ maxWidth: '40rem' }}>
         <p>

@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { BrandHomeLink } from '../components/brand-home-link.js';
 import { PasswordField } from '../components/password-field.js';
 import { accountFetch, getAuthUser, signOut, type AuthUser } from '../lib/auth.js';
 import { fetchEntitlement, openBillingPortal, startPremiumCheckout } from '../lib/billing-api.js';
@@ -141,9 +142,7 @@ export function AccountPage() {
     <div className="account-page">
       <header className="account-page__hero encore-enter">
         <div className="account-page__hero-top">
-          <Link to="/" className="account-page__back encore-focus-ring">
-            ← Encore
-          </Link>
+          <BrandHomeLink back className="account-page__back encore-focus-ring" />
           <button
             type="button"
             className="account-page__signout encore-focus-ring"
