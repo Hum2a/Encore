@@ -4,6 +4,7 @@ import type {
   Difficulty,
   LeaderboardBoard,
   LeaderboardEntry,
+  LeaderboardProfile,
   LeaderboardScope,
 } from '@encore/shared';
 import { difficultySchema } from '@encore/shared';
@@ -15,10 +16,12 @@ import { useCatalogAccess } from '../lib/beta-access.js';
 import {
   acceptFriend,
   fetchLeaderboard,
+  fetchLeaderboardProfile,
   listFriends,
   removeFriend,
   requestFriend,
   searchFriends,
+  updateLeaderboardProfile,
   type FriendRow,
 } from '../lib/leaderboard-api.js';
 
@@ -108,6 +111,13 @@ export function LeaderboardPage() {
   const [searchHits, setSearchHits] = useState<{ userId: string; displayName: string }[]>([]);
   const [puzzles, setPuzzles] = useState<CataloguePuzzle[]>([]);
   const [jumpId, setJumpId] = useState('');
+  const [lbProfile, setLbProfile] = useState<LeaderboardProfile | null>(null);
+  const [lbName, setLbName] = useState('');
+  const [lbOptIn, setLbOptIn] = useState(false);
+  const [lbBusy, setLbBusy] = useState(false);
+  const [lbMsg, setLbMsg] = useState<string | null>(null);
+  const [lbErr, setLbErr] = useState<string | null>(null);
+  const [boardReload, setBoardReload] = useState(0);
 
   const setParam = useCallback(
     (key: string, value: string) => {
@@ -192,13 +202,30 @@ export function LeaderboardPage() {
     return () => {
       cancelled = true;
     };
-  }, [game, board, scope, difficulty, streakMetric, token, catalogVersion]);
+  }, [game, board, scope, difficulty, streakMetric, token, catalogVersion, boardReload]);
 
   useEffect(() => {
-    if (!signedIn) return;
+    if (!signedIn) {
+      setLbProfile(null);
+      setLbName('');
+      setLbOptIn(false);
+      setFriends([]);
+      return;
+    }
     void listFriends()
       .then(setFriends)
       .catch(() => setFriends([]));
+    void fetchLeaderboardProfile()
+      .then((p) => {
+        setLbProfile(p);
+        setLbName(p.displayName);
+        setLbOptIn(p.optIn);
+      })
+      .catch(() => {
+        setLbProfile(null);
+        setLbName('');
+        setLbOptIn(false);
+      });
   }, [signedIn]);
 
   async function onSearch(e: FormEvent) {
@@ -207,6 +234,28 @@ export function LeaderboardPage() {
       setSearchHits(await searchFriends(searchQ));
     } catch {
       setSearchHits([]);
+    }
+  }
+
+  async function onSaveOptIn(e: FormEvent) {
+    e.preventDefault();
+    setLbBusy(true);
+    setLbMsg(null);
+    setLbErr(null);
+    try {
+      const profile = await updateLeaderboardProfile({
+        displayName: lbName,
+        optIn: lbOptIn,
+      });
+      setLbProfile(profile);
+      setLbName(profile.displayName);
+      setLbOptIn(profile.optIn);
+      setLbMsg(profile.optIn ? 'You are on the boards' : 'Opted out — rankings removed');
+      setBoardReload((n) => n + 1);
+    } catch (ex) {
+      setLbErr(ex instanceof Error ? ex.message : 'Could not save');
+    } finally {
+      setLbBusy(false);
     }
   }
 
@@ -241,12 +290,12 @@ export function LeaderboardPage() {
         <h1 className="lb-page__title">Leaderboard</h1>
         <p className="lb-page__lede">
           {board === 'catalogue' && currentPuzzle
-            ? `Puzzle #${currentPuzzle.id} · ${currentPuzzle.difficulty}. Opt in from Account to appear.`
+            ? `Puzzle #${currentPuzzle.id} · ${currentPuzzle.difficulty}.`
             : board === 'catalogue'
-              ? 'Puzzle ranks. Opt in from Account to appear.'
+              ? 'Puzzle ranks.'
               : board === 'catalogue_stats'
-                ? 'Catalogue clears (curated puzzles only). Opt in from Account to appear.'
-                : 'Daily and catalogue boards. Opt in from Account to appear.'}
+                ? 'Catalogue clears (curated puzzles only).'
+                : 'Daily and catalogue boards.'}
         </p>
         {board === 'catalogue_stats' ? (
           <p className="lb-page__muted">
@@ -373,6 +422,66 @@ export function LeaderboardPage() {
           </div>
         ) : null}
       </div>
+
+      {signedIn ? (
+        <section className="lb-optin encore-enter" aria-label="Leaderboard opt-in">
+          {lbProfile?.optIn && lbProfile.displayName ? (
+            <p className="lb-page__muted lb-optin__status">
+              Showing as <strong>{lbProfile.displayName}</strong>
+              {lbProfile.optedAt
+                ? ` · joined ${new Date(lbProfile.optedAt).toLocaleDateString()}`
+                : null}
+            </p>
+          ) : (
+            <p className="lb-optin__title">Join the board</p>
+          )}
+          <form className="lb-optin__form" onSubmit={(e) => void onSaveOptIn(e)}>
+            <label className="lb-optin__field" htmlFor="lb-page-display">
+              Public display name
+              <input
+                id="lb-page-display"
+                value={lbName}
+                onChange={(e) => setLbName(e.target.value)}
+                maxLength={40}
+                placeholder="Player"
+                autoComplete="nickname"
+                className="encore-focus-ring"
+              />
+            </label>
+            <label className="lb-optin__check" htmlFor="lb-page-optin">
+              <input
+                id="lb-page-optin"
+                type="checkbox"
+                checked={lbOptIn}
+                onChange={(e) => setLbOptIn(e.target.checked)}
+              />
+              Show me on leaderboards
+            </label>
+            <div className="lb-optin__actions">
+              <button
+                type="submit"
+                className="lb-btn lb-btn--primary encore-focus-ring"
+                disabled={lbBusy}
+              >
+                {lbBusy ? 'Saving…' : lbProfile?.optIn ? 'Save' : 'Join boards'}
+              </button>
+              <Link to="/account#leaderboard" className="lb-page__muted encore-focus-ring">
+                Account settings
+              </Link>
+            </div>
+            {lbMsg ? (
+              <p className="lb-page__muted" role="status">
+                {lbMsg}
+              </p>
+            ) : null}
+            {lbErr ? (
+              <p className="lb-page__error" role="alert">
+                {lbErr}
+              </p>
+            ) : null}
+          </form>
+        </section>
+      ) : null}
 
       {viewerRank != null ? (
         <p className="lb-page__rank encore-enter" role="status">
@@ -511,7 +620,7 @@ export function LeaderboardPage() {
             ))}
           </ul>
           <p className="lb-page__muted">
-            Manage opt-in on{' '}
+            Full account settings on{' '}
             <Link to="/account#leaderboard" className="encore-focus-ring">
               Account
             </Link>

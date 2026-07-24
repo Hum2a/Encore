@@ -4185,6 +4185,68 @@ body {
   font-weight: 700;
 }
 
+.lb-optin {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--encore-border);
+  border-bottom: 1px solid var(--encore-border);
+}
+
+.lb-optin__title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.lb-optin__status {
+  margin: 0;
+}
+
+.lb-optin__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.lb-optin__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--encore-muted);
+}
+
+.lb-optin__field input {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+  font: inherit;
+  font-weight: 500;
+  color: var(--encore-fg);
+}
+
+.lb-optin__check {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.lb-optin__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
 .lb-page__filters {
   display: flex;
   flex-direction: column;
