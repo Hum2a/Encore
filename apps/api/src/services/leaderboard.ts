@@ -305,9 +305,9 @@ async function viewerDailyRank(
 ): Promise<number | null> {
   const { rows } = await q(
     `WITH ranked AS (
-       SELECT user_id,
+       SELECT d.user_id,
               ROW_NUMBER() OVER (
-                ORDER BY elapsed_ms ASC, hints_used ASC, completed_at ASC
+                ORDER BY d.elapsed_ms ASC, d.hints_used ASC, d.completed_at ASC
               ) AS rank
        FROM leaderboard_daily d
        JOIN leaderboard_profiles p ON p.user_id = d.user_id
