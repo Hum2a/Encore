@@ -492,18 +492,28 @@ export function GameHost({ mode }: { mode: GameMode }) {
     if (activeStorageKeyRef.current !== storageKey) return;
     const payload: PersistedState = { puzzle, playState, difficulty, elapsedMs };
     void savePlayState(storageKey, payload);
+  }, [puzzle, playState, difficulty, elapsedMs, storageKey, loading]);
+
+  // Server upload only on board/progress changes - not every timer tick (rate-limit safe).
+  useEffect(() => {
+    if (loading || !puzzle || !playState) return;
+    if (activeStorageKeyRef.current !== storageKey) return;
     try {
-      if (localStorage.getItem('encore:last-user-id')) {
-        schedulePlayStateUpload(
-          storageKey,
-          payload,
-          computePlayProgressScore(game, playState),
-        );
-      }
+      if (!localStorage.getItem('encore:last-user-id')) return;
+      schedulePlayStateUpload(
+        storageKey,
+        {
+          puzzle,
+          playState,
+          difficulty,
+          elapsedMs: elapsedRef.current,
+        },
+        computePlayProgressScore(game, playState),
+      );
     } catch {
       /* ignore */
     }
-  }, [puzzle, playState, difficulty, elapsedMs, storageKey, loading, game]);
+  }, [puzzle, playState, difficulty, storageKey, loading, game]);
 
   const sfxOptions = useMemo(
     () => ({

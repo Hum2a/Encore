@@ -65,30 +65,59 @@ function clearLegacyLocalStorageBackup(userId: string): void {
   }
 }
 
+function coerceCatalogueProgress(progress: CatalogueProgress): CatalogueProgress {
+  const completed: CatalogueProgress['completed'] = {};
+  for (const [token, entry] of Object.entries(progress.completed)) {
+    completed[token] = {
+      completedAt: entry.completedAt,
+      bestTimeMs: Math.max(0, Math.round(entry.bestTimeMs)),
+    };
+  }
+  return { completed, bonus: progress.bonus };
+}
+
+function isPersistedPlayState(value: unknown): value is PersistedPlayState {
+  if (!value || typeof value !== 'object') return false;
+  const v = value as Record<string, unknown>;
+  return (
+    'puzzle' in v &&
+    'playState' in v &&
+    typeof v.difficulty === 'string' &&
+    v.difficulty.length > 0 &&
+    typeof v.elapsedMs === 'number' &&
+    Number.isFinite(v.elapsedMs)
+  );
+}
+
 /** Collect local catalogue (+ legacy localStorage backup) and play-states, sync, write IDB. */
 export async function syncProgressWithServer(userId: string): Promise<ProgressSnapshot | null> {
   const catalogue = [];
   for (const g of GAMES) {
     const local = await getCatalogueProgress(g.gameId, g.catalogVersion);
     const legacy = loadCatalogueProgressFromAccount(g.gameId, g.catalogVersion, userId);
+    const merged = legacy ? mergeCatalogueProgress(local, legacy) : local;
     catalogue.push({
       gameId: g.gameId,
       catalogVersion: g.catalogVersion,
-      progress: legacy ? mergeCatalogueProgress(local, legacy) : local,
+      progress: coerceCatalogueProgress(merged),
     });
   }
 
   const localPlays = await listAllPlayStates();
-  const playStates = localPlays.map(({ key, value }) => {
-    const payload = value as PersistedPlayState;
+  const playStates = [];
+  for (const { key, value } of localPlays) {
+    if (!isPersistedPlayState(value)) continue;
     const gameId = key.split(':')[0] ?? '';
-    return {
+    playStates.push({
       storageKey: key,
-      payload,
-      progressScore: computePlayProgressScore(gameId, payload.playState),
+      payload: {
+        ...value,
+        elapsedMs: Math.max(0, Math.round(value.elapsedMs)),
+      },
+      progressScore: Math.max(0, Math.round(computePlayProgressScore(gameId, value.playState))),
       updatedAt: new Date().toISOString(),
-    };
-  });
+    });
+  }
 
   const snapshot = await progressFetch<ProgressSnapshot & { ok: true }>('/sync', {
     method: 'POST',
@@ -113,7 +142,11 @@ export async function pushCatalogueProgress(
 ): Promise<void> {
   await progressFetch('/catalogue', {
     method: 'PUT',
-    body: JSON.stringify({ gameId, catalogVersion, progress }),
+    body: JSON.stringify({
+      gameId,
+      catalogVersion,
+      progress: coerceCatalogueProgress(progress),
+    }),
   });
 }
 
@@ -129,7 +162,14 @@ export function schedulePlayStateUpload(
   payload: PersistedPlayState,
   progressScore: number,
 ): void {
-  pendingPlayUpload = { storageKey, payload, progressScore };
+  pendingPlayUpload = {
+    storageKey,
+    payload: {
+      ...payload,
+      elapsedMs: Math.max(0, Math.round(payload.elapsedMs)),
+    },
+    progressScore: Math.max(0, Math.round(progressScore)),
+  };
   if (playUploadTimer) clearTimeout(playUploadTimer);
   playUploadTimer = setTimeout(() => {
     const job = pendingPlayUpload;

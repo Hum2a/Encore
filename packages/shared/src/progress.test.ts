@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
+  catalogueCompletionSchema,
   emptyCatalogueProgress,
   mergeCatalogueProgress,
   pickPlayStateWinner,
+  playStateRecordSchema,
 } from './progress.js';
 
 describe('mergeCatalogueProgress', () => {
@@ -41,5 +43,23 @@ describe('pickPlayStateWinner', () => {
         { progressScore: 5, updatedAt: '2026-01-02T00:00:00.000Z', payload: {} },
       ),
     ).toBe('b');
+  });
+});
+
+describe('progress schema coercion', () => {
+  it('rounds float bestTimeMs and progressScore', () => {
+    expect(
+      catalogueCompletionSchema.parse({
+        completedAt: '2026-01-01T00:00:00.000Z',
+        bestTimeMs: 1234.7,
+      }).bestTimeMs,
+    ).toBe(1235);
+    const ps = playStateRecordSchema.parse({
+      storageKey: 'stitch:daily',
+      payload: { puzzle: {}, playState: {}, difficulty: 'easy', elapsedMs: 10.2 },
+      progressScore: 3.6,
+    });
+    expect(ps.progressScore).toBe(4);
+    expect(ps.payload.elapsedMs).toBe(10);
   });
 });

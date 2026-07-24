@@ -11,6 +11,7 @@ const WINDOW_MS = 60_000;
 const MAX_PLAYS = 30;
 const MAX_AUTH = 10;
 const MAX_CONTACT = 5;
+const MAX_PROGRESS = 60;
 
 function rateLimit(key: string, max: number): boolean {
   const now = Date.now();
@@ -38,6 +39,15 @@ export const rateLimitPlays = createMiddleware<{ Variables: SessionVariables }>(
 export const rateLimitAuth = createMiddleware(async (c, next) => {
   const key = `auth:${c.req.header('cf-connecting-ip') ?? 'anon'}`;
   if (!rateLimit(key, MAX_AUTH)) {
+    return c.json({ error: 'Rate limit exceeded' }, 429);
+  }
+  await next();
+});
+
+/** Softer limit for catalogue / play-state sync (not the auth 10/min bucket). */
+export const rateLimitProgress = createMiddleware(async (c, next) => {
+  const key = `progress:${c.req.header('cf-connecting-ip') ?? 'anon'}`;
+  if (!rateLimit(key, MAX_PROGRESS)) {
     return c.json({ error: 'Rate limit exceeded' }, 429);
   }
   await next();

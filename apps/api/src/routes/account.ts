@@ -3,7 +3,7 @@ import type { Pool } from '@neondatabase/serverless';
 import type { ApiEnv, SessionVariables } from '../env.js';
 import { accountsEnabled } from '../env.js';
 import { requireDb, requireSession } from '../middleware/session.js';
-import { rateLimitAuth } from '../middleware/rate-limit.js';
+import { rateLimitAuth, rateLimitProgress } from '../middleware/rate-limit.js';
 import { createAuth, assertPasswordAllowed } from '../auth/auth.js';
 import {
   cancelAccountDeletion,
@@ -26,7 +26,6 @@ import {
 import {
   catalogueProgressEntrySchema,
   playStateRecordSchema,
-  progressSyncRequestSchema,
 } from '@encore/shared';
 
 type AccountEnv = {
@@ -36,7 +35,14 @@ type AccountEnv = {
 
 const account = new Hono<AccountEnv>();
 
-account.use('*', requireDb, requireSession, rateLimitAuth);
+account.use('*', requireDb, requireSession);
+account.use('*', async (c, next) => {
+  // Progress sync must not share the tight auth 10/min bucket (play uploads).
+  if (c.req.path.includes('/progress')) {
+    return rateLimitProgress(c, next);
+  }
+  return rateLimitAuth(c, next);
+});
 
 account.get('/me', async (c) => {
   if (!accountsEnabled(c.env)) return c.json({ error: 'Accounts disabled' }, 403);
@@ -222,12 +228,38 @@ account.post('/progress/sync', async (c) => {
   if (!accountsEnabled(c.env)) return c.json({ error: 'Accounts disabled' }, 403);
   const userId = c.get('userId');
   if (!userId) return c.json({ error: 'Sign in required' }, 401);
-  const body = await c.req.json().catch(() => ({}));
-  const parsed = progressSyncRequestSchema.safeParse(body);
-  if (!parsed.success) return c.json({ error: 'Invalid sync payload' }, 400);
+  const body = (await c.req.json().catch(() => ({}))) as {
+    catalogue?: unknown;
+    playStates?: unknown;
+  };
+  const catalogueRaw = Array.isArray(body.catalogue) ? body.catalogue : [];
+  const playRaw = Array.isArray(body.playStates) ? body.playStates : [];
+
+  const catalogue = [];
+  for (const entry of catalogueRaw) {
+    const parsed = catalogueProgressEntrySchema.safeParse(entry);
+    if (parsed.success) catalogue.push(parsed.data);
+  }
+
+  let skippedPlayStates = 0;
+  const playStates = [];
+  for (const ps of playRaw) {
+    const parsed = playStateRecordSchema.safeParse(ps);
+    if (parsed.success) playStates.push(parsed.data);
+    else skippedPlayStates += 1;
+  }
+
+  if (
+    catalogue.length === 0 &&
+    playStates.length === 0 &&
+    (catalogueRaw.length > 0 || playRaw.length > 0)
+  ) {
+    return c.json({ error: 'Invalid sync payload' }, 400);
+  }
+
   try {
-    const snapshot = await syncProgress(c.get('db'), userId, parsed.data);
-    return c.json({ ok: true, ...snapshot });
+    const snapshot = await syncProgress(c.get('db'), userId, { catalogue, playStates });
+    return c.json({ ok: true, skippedPlayStates, ...snapshot });
   } catch (err) {
     const msg = err instanceof Error ? err.message : 'Sync failed';
     return c.json({ error: msg }, msg.includes('too large') ? 413 : 400);

@@ -1,8 +1,14 @@
 import { z } from 'zod';
 
+/** Coerce floats from timers / JSON into non-negative ints. */
+const nonNegInt = z
+  .number()
+  .nonnegative()
+  .transform((n) => Math.round(n));
+
 export const catalogueCompletionSchema = z.object({
   completedAt: z.string().min(1),
-  bestTimeMs: z.number().int().nonnegative(),
+  bestTimeMs: nonNegInt,
 });
 export type CatalogueCompletion = z.infer<typeof catalogueCompletionSchema>;
 
@@ -50,14 +56,14 @@ export const playStatePayloadSchema = z.object({
   puzzle: z.unknown(),
   playState: z.unknown(),
   difficulty: z.string().min(1),
-  elapsedMs: z.number().nonnegative(),
+  elapsedMs: nonNegInt,
 });
 export type PlayStatePayload = z.infer<typeof playStatePayloadSchema>;
 
 export const playStateRecordSchema = z.object({
   storageKey: z.string().min(1).max(256),
   payload: playStatePayloadSchema,
-  progressScore: z.number().int().nonnegative(),
+  progressScore: nonNegInt,
   updatedAt: z.string().datetime().optional(),
 });
 export type PlayStateRecord = z.infer<typeof playStateRecordSchema>;
