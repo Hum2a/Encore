@@ -7,6 +7,9 @@ const FLUSH_MS = 80;
 const MAX_BATCH = 40;
 /** Cap reported dwell so a forgotten tab does not dominate totals. */
 const MAX_VISIBLE_MS = 30 * 60 * 1000;
+/** After a failed flush (API down / network), wait before retrying — avoids Vite proxy log storms. */
+const FLUSH_BACKOFF_START_MS = 1_000;
+const FLUSH_BACKOFF_MAX_MS = 30_000;
 
 type Queued = {
   clientEventId: string;
@@ -32,6 +35,8 @@ type Queued = {
 const queue: Queued[] = [];
 let flushTimer: number | null = null;
 let flushInFlight: Promise<void> | null = null;
+/** 0 = healthy; otherwise ms to wait after the next failed flush. */
+let flushBackoffMs = 0;
 let visitorId: string | undefined =
   typeof localStorage !== 'undefined' ? localStorage.getItem(VISITOR_KEY) || undefined : undefined;
 let bootstrapped = false;
@@ -75,29 +80,43 @@ function takeVisibleMs(): number {
   return Math.min(ms, MAX_VISIBLE_MS);
 }
 
-function scheduleFlush() {
+function scheduleFlush(delayMs?: number) {
   if (flushTimer != null) return;
+  const wait = delayMs ?? (flushBackoffMs > 0 ? flushBackoffMs : FLUSH_MS);
   const run = () => {
     flushTimer = null;
     void flush();
   };
-  if (typeof requestIdleCallback !== 'undefined') {
+  if (wait <= FLUSH_MS && flushBackoffMs === 0 && typeof requestIdleCallback !== 'undefined') {
     flushTimer = requestIdleCallback(run, { timeout: FLUSH_MS }) as unknown as number;
   } else {
-    flushTimer = window.setTimeout(run, FLUSH_MS);
+    flushTimer = window.setTimeout(run, wait);
   }
 }
 
 async function flush(): Promise<void> {
   if (flushInFlight) return flushInFlight;
-  flushInFlight = runFlush().finally(() => {
+  flushInFlight = (async () => {
+    const ok = await runFlush();
+    if (ok) {
+      flushBackoffMs = 0;
+      if (queue.length) scheduleFlush();
+      return;
+    }
+    if (!queue.length) return;
+    flushBackoffMs =
+      flushBackoffMs === 0
+        ? FLUSH_BACKOFF_START_MS
+        : Math.min(FLUSH_BACKOFF_MAX_MS, flushBackoffMs * 2);
+    scheduleFlush(flushBackoffMs);
+  })().finally(() => {
     flushInFlight = null;
-    if (queue.length) scheduleFlush();
   });
   return flushInFlight;
 }
 
-async function runFlush(): Promise<void> {
+/** @returns true if the queue drained without a transport/server failure. */
+async function runFlush(): Promise<boolean> {
   while (queue.length) {
     const batch = queue.splice(0, MAX_BATCH);
     try {
@@ -113,14 +132,14 @@ async function runFlush(): Promise<void> {
       });
       if (!res.ok) {
         queue.unshift(...batch);
-        return;
+        return false;
       }
       let json: unknown;
       try {
         json = await res.json();
       } catch {
         queue.unshift(...batch);
-        return;
+        return false;
       }
       const parsed = analyticsIngestResponseSchema.safeParse(json);
       if (!parsed.success) {
@@ -135,7 +154,7 @@ async function runFlush(): Promise<void> {
           }
         }
         queue.unshift(...batch);
-        return;
+        return false;
       }
       visitorId = parsed.data.visitorId;
       try {
@@ -145,9 +164,10 @@ async function runFlush(): Promise<void> {
       }
     } catch {
       queue.unshift(...batch);
-      return;
+      return false;
     }
   }
+  return true;
 }
 
 function enqueue(partial: { name: string; ts?: string } & Partial<Queued>) {
