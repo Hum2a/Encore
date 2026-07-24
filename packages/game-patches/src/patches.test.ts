@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { patchesGameModule } from './patches-game-module.js';
 import { applyMove, initPlay, isSolved } from './play.js';
 import { encode, decode } from './encode.js';
+import { MIN_REGION_AREA } from './generate.js';
 import { isUnique, solve } from './solver.js';
 import { rectsEqual } from './rect.js';
 
@@ -22,6 +23,25 @@ describe('patchesGameModule', () => {
         });
         expect(isUnique(puzzle)).toBe(true);
         expect(solve(puzzle, 2)).toHaveLength(1);
+        for (const clue of puzzle.clues) {
+          if (clue.size != null) expect(clue.size).toBeGreaterThanOrEqual(MIN_REGION_AREA);
+        }
+      }
+    }
+  });
+
+  it('never emits size-1 regions or clues', () => {
+    for (const difficulty of ['easy', 'medium', 'hard'] as const) {
+      for (let i = 0; i < 12; i++) {
+        const { puzzle, solution } = patchesGameModule.generate({
+          seed: `patches-minarea-${difficulty}-${i}`,
+          difficulty,
+        });
+        for (const rect of solution.regions) {
+          const area = (rect.r1 - rect.r0 + 1) * (rect.c1 - rect.c0 + 1);
+          expect(area).toBeGreaterThanOrEqual(MIN_REGION_AREA);
+        }
+        expect(puzzle.clues.every((c) => c.size == null || c.size >= MIN_REGION_AREA)).toBe(true);
       }
     }
   });
@@ -36,9 +56,7 @@ describe('patchesGameModule', () => {
       seed: 'patches-golden-v1',
       difficulty: 'easy',
     });
-    expect(encode(puzzle)).toMatchInlineSnapshot(
-      `"P1|5|4:3:t;5:5:t;8:3:t;11:1:s;1:2:w;24:2:t;23:2:t;22:3:t;16:2:t;7:2:w"`,
-    );
+    expect(encode(puzzle)).toMatchInlineSnapshot(`"P1|5|4:2:w;24:2:t;14:2:t;10:9:s;18:2:t;1:3:w;6:3:w;8:2:t"`);
   });
 
   it('play: setRect / undo / reset / solve via hints', () => {

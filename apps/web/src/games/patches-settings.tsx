@@ -50,24 +50,13 @@ function PreviewBoard({
   pathColor: string;
 }) {
   const cells = useMemo(() => {
-    // 4×4 with two placed regions + two seeds
-    const regionA = new Set([0, 1, 4, 5]);
-    const regionB = new Set([2, 3, 6, 7]);
-    const seeds = new Map<number, string>([
-      [0, '4·□'],
-      [2, '4·▭'],
-      [8, '4'],
-      [12, '4·▯'],
+    const seeds = new Map<number, { size: number; shape: string; color: string }>([
+      [0, { size: 4, shape: 'square', color: PATCHES_REGION_COLORS[0]! }],
+      [2, { size: 4, shape: 'wide', color: PATCHES_REGION_COLORS[1]! }],
+      [8, { size: 2, shape: 'any', color: PATCHES_REGION_COLORS[3]! }],
+      [12, { size: 4, shape: 'tall', color: PATCHES_REGION_COLORS[4]! }],
     ]);
-    return Array.from({ length: 16 }, (_, i) => ({
-      i,
-      color: regionA.has(i)
-        ? PATCHES_REGION_COLORS[0]
-        : regionB.has(i)
-          ? PATCHES_REGION_COLORS[1]
-          : undefined,
-      label: seeds.get(i),
-    }));
+    return Array.from({ length: 16 }, (_, i) => ({ i, seed: seeds.get(i) }));
   }, []);
 
   return (
@@ -81,12 +70,16 @@ function PreviewBoard({
           <div
             key={c.i}
             className="patches-settings__preview-cell"
-            style={{
-              background: c.color ? `color-mix(in srgb, ${c.color} 32%, ${visitedFill})` : boardBg,
-              boxShadow: c.label ? `inset 0 0 0 2px ${pathColor}` : undefined,
-            }}
+            style={{ background: visitedFill === boardBg ? boardBg : '#fff' }}
           >
-            {c.label ? <span style={{ color: waypointFill }}>{c.label}</span> : null}
+            {c.seed ? (
+              <span
+                className={`patches-seed patches-seed--${c.seed.shape}`}
+                style={{ background: c.seed.color, color: '#fff' }}
+              >
+                <span className="patches-seed__size">{c.seed.size}</span>
+              </span>
+            ) : null}
           </div>
         ))}
       </div>

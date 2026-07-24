@@ -5,6 +5,9 @@ import { isUnique } from './solver.js';
 import type { PatchesClue, PatchesPuzzle, PatchesSolution, Rect, ShapeClass } from './types.js';
 import { GENERATOR_VERSION } from './types.js';
 
+/** Product rule: regions smaller than 2 cells are not playable (no size-1 clues). */
+export const MIN_REGION_AREA = 2;
+
 export interface BandConfig {
   readonly size: number;
   readonly regionsMin: number;
@@ -14,10 +17,26 @@ export interface BandConfig {
 }
 
 export const BAND_CONFIG: Record<Difficulty, BandConfig> = {
-  easy: { size: 5, regionsMin: 6, regionsMax: 10, minArea: 2, stopProb: 0.35 },
-  medium: { size: 6, regionsMin: 8, regionsMax: 14, minArea: 2, stopProb: 0.28 },
-  hard: { size: 7, regionsMin: 10, regionsMax: 18, minArea: 1, stopProb: 0.22 },
+  easy: { size: 5, regionsMin: 6, regionsMax: 10, minArea: MIN_REGION_AREA, stopProb: 0.35 },
+  medium: { size: 6, regionsMin: 8, regionsMax: 14, minArea: MIN_REGION_AREA, stopProb: 0.28 },
+  hard: { size: 7, regionsMin: 10, regionsMax: 16, minArea: MIN_REGION_AREA, stopProb: 0.22 },
 };
+
+function validCuts(
+  rng: Rng,
+  lo: number,
+  hi: number,
+  otherSpan: number,
+  minArea: number,
+): number[] {
+  const cuts: number[] = [];
+  for (let cut = lo; cut < hi; cut++) {
+    const a = (cut - lo + 1) * otherSpan;
+    const b = (hi - cut) * otherSpan;
+    if (a >= minArea && b >= minArea) cuts.push(cut);
+  }
+  return rng.shuffle(cuts);
+}
 
 function partitionRect(
   rng: Rng,
@@ -27,61 +46,60 @@ function partitionRect(
   c1: number,
   cfg: BandConfig,
   acc: Rect[],
-): void {
+): boolean {
   const h = r1 - r0 + 1;
   const w = c1 - c0 + 1;
   const area = h * w;
 
-  if (area <= cfg.minArea || (h === 1 && w === 1)) {
+  if (area < cfg.minArea) return false;
+
+  if (area === cfg.minArea) {
     acc.push({ r0, c0, r1, c1 });
-    return;
+    return true;
   }
 
   if (acc.length + 1 >= cfg.regionsMax) {
     acc.push({ r0, c0, r1, c1 });
-    return;
+    return true;
   }
 
-  const canH = h >= 2;
-  const canV = w >= 2;
-  if (!canH && !canV) {
+  const hCuts = validCuts(rng, r0, r1, w, cfg.minArea);
+  const vCuts = validCuts(rng, c0, c1, h, cfg.minArea);
+  const canSplit = hCuts.length > 0 || vCuts.length > 0;
+
+  if (!canSplit || (rng.next() < cfg.stopProb && area <= cfg.minArea * 6)) {
     acc.push({ r0, c0, r1, c1 });
-    return;
+    return true;
   }
 
-  if (area <= cfg.minArea * 4 && rng.next() < cfg.stopProb) {
-    acc.push({ r0, c0, r1, c1 });
-    return;
+  const tryH = hCuts.length > 0 && (vCuts.length === 0 || rng.next() < 0.5);
+  if (tryH) {
+    const cut = hCuts[0]!;
+    return (
+      partitionRect(rng, r0, c0, cut, c1, cfg, acc) &&
+      partitionRect(rng, cut + 1, c0, r1, c1, cfg, acc)
+    );
   }
+  const cut = vCuts[0]!;
+  return (
+    partitionRect(rng, r0, c0, r1, cut, cfg, acc) &&
+    partitionRect(rng, r0, cut + 1, r1, c1, cfg, acc)
+  );
+}
 
-  let splitH: boolean;
-  if (canH && canV) splitH = rng.next() < 0.5;
-  else splitH = canH;
-
-  if (splitH) {
-    const cut = rng.int(r0, r1 - 1);
-    partitionRect(rng, r0, c0, cut, c1, cfg, acc);
-    partitionRect(rng, cut + 1, c0, r1, c1, cfg, acc);
-  } else {
-    const cut = rng.int(c0, c1 - 1);
-    partitionRect(rng, r0, c0, r1, cut, cfg, acc);
-    partitionRect(rng, r0, cut + 1, r1, c1, cfg, acc);
-  }
+function regionsValid(regions: readonly Rect[], cfg: BandConfig): boolean {
+  if (regions.length < cfg.regionsMin || regions.length > cfg.regionsMax) return false;
+  return regions.every((r) => rectArea(r) >= cfg.minArea);
 }
 
 export function bipartition(rng: Rng, n: number, cfg: BandConfig): Rect[] {
-  for (let attempt = 0; attempt < 40; attempt++) {
+  for (let attempt = 0; attempt < 64; attempt++) {
     const acc: Rect[] = [];
     const child = rng.fork(`part:${attempt}`);
-    partitionRect(child, 0, 0, n - 1, n - 1, cfg, acc);
-    if (acc.length >= cfg.regionsMin && acc.length <= cfg.regionsMax) {
-      return child.shuffle(acc);
-    }
+    if (!partitionRect(child, 0, 0, n - 1, n - 1, cfg, acc)) continue;
+    if (regionsValid(acc, cfg)) return child.shuffle(acc);
   }
-  // Fallback: accept whatever we get from a final attempt.
-  const acc: Rect[] = [];
-  partitionRect(rng.fork('part:fallback'), 0, 0, n - 1, n - 1, cfg, acc);
-  return acc;
+  throw new Error('Patches bipartition failed to find valid partition');
 }
 
 function pickSeedCell(rng: Rng, rect: Rect, cols: number): number {
@@ -116,6 +134,9 @@ function buildClues(
     const mode = pickReveal(rng.fork(`reveal:${i}`), difficulty);
     const actual: ShapeClass = shapeOf(rect);
     const size = rectArea(rect);
+    if (size < MIN_REGION_AREA) {
+      throw new Error(`Region area ${size} below minimum ${MIN_REGION_AREA}`);
+    }
     if (mode === 'both') return { cell, size, shape: actual };
     if (mode === 'size') return { cell, size, shape: 'any' as const };
     return { cell, size: null, shape: actual };
@@ -131,8 +152,15 @@ export function generatePuzzle(
 
   for (let attempt = 0; attempt < 48; attempt++) {
     const child = rng.fork(`gen:${attempt}`);
-    const regions = bipartition(child, n, cfg);
+    let regions: Rect[];
+    try {
+      regions = bipartition(child, n, cfg);
+    } catch {
+      continue;
+    }
     const clues = buildClues(child, regions, n, opts.difficulty);
+    if (clues.some((c) => c.size != null && c.size < MIN_REGION_AREA)) continue;
+
     const puzzle: PatchesPuzzle = {
       rows: n,
       cols: n,
@@ -141,7 +169,6 @@ export function generatePuzzle(
     };
     const solution: PatchesSolution = { regions };
 
-    // Sanity: seeds inside regions
     for (let i = 0; i < clues.length; i++) {
       const { row, col } = fromCell(clues[i]!.cell, n);
       const r = regions[i]!;

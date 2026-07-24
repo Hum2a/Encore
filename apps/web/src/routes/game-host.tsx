@@ -1119,9 +1119,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 </p>
               ) : isPatches ? (
                 <p>
-                  Select a seed, then drag to the opposite corner to place its rectangle. Every cell
-                  must be covered exactly once. Labels show size and/or shape (□ square, ▭ wide, ▯
-                  tall). Long-press a seed to clear. Keyboard: <kbd>U</kbd> undo, <kbd>H</kbd> hint.
+                  Drag from a coloured seed to grow its rectangle until the grid is filled. Chip
+                  shape shows square / tall / wide / any; a number is the required size. Long-press a
+                  seed to clear. Keyboard: <kbd>U</kbd> undo, <kbd>H</kbd> hint.
                 </p>
               ) : (
                 <p>

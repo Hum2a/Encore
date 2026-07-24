@@ -20,6 +20,7 @@ Players place one axis-aligned rectangle per seed clue; the board is solved when
 - Uniqueness is exact-cover backtracking over candidate rectangles per clue.
 - Delivery is **client-gen** like Zip (`generate` in a Worker); `generatorVersion` **1** is pinned.
 - Difficulty is primarily **grid size + clue density** (easy 5×5, medium 6×6, hard 7×7), with soft uniqueness retries via `retrySeed`. `gradeDifficulty` remains for analytics/catalogue scoring.
+- **Minimum region area is 2** (no size-1 clues). Shape is shown by seed chip geometry; size by a numeral on the chip.
 
 ## Consequences
 

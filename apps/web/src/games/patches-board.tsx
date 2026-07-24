@@ -1,22 +1,28 @@
-import type { PatchesMove, PatchesPlayState, PatchesPuzzle, Rect } from '@encore/game-patches';
+import type {
+  PatchesMove,
+  PatchesPlayState,
+  PatchesPuzzle,
+  Rect,
+  ShapeClass,
+} from '@encore/game-patches';
 import { fromCell, rectFromCorners, toCell } from '@encore/game-patches';
 import { GridBoard, usePointerInput, vibrate, type CellCoord, type CellRect } from '@encore/ui-kit';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { playGameSfx, unlockGameSfx, type SfxOptions } from '../lib/game-sfx.js';
 
-/** Encore-owned region palette (not third-party colours). */
+/** Encore-owned seed palette (reference mechanic only — own hues). */
 export const PATCHES_REGION_COLORS = [
-  '#0d9488',
-  '#b45309',
-  '#1d4ed8',
-  '#be123c',
-  '#4d7c0f',
-  '#7c3aed',
-  '#0f766e',
-  '#c2410c',
+  '#ea580c', // orange
+  '#ca8a04', // gold
+  '#16a34a', // green
+  '#7c3aed', // violet
+  '#0d9488', // teal
+  '#2563eb', // blue
+  '#db2777', // pink
+  '#be123c', // rose
+  '#57534e', // stone
+  '#0891b2', // cyan
 ] as const;
-
-const HATCH_PATTERNS = ['dots', 'stripes', 'grid', 'diag', 'cross', 'waves'] as const;
 
 export interface PatchesBoardProps {
   puzzle: PatchesPuzzle;
@@ -34,11 +40,6 @@ export interface PatchesBoardProps {
   sfx?: SfxOptions;
 }
 
-function coordFromCell(cell: number, cols: number): CellCoord {
-  const { row, col } = fromCell(cell, cols);
-  return { row, col };
-}
-
 function cellFromCoord(coord: CellCoord, cols: number): number {
   return toCell(coord.row, coord.col, cols);
 }
@@ -51,26 +52,41 @@ function regionColor(index: number): string {
   return PATCHES_REGION_COLORS[index % PATCHES_REGION_COLORS.length]!;
 }
 
-function hatchFor(index: number): (typeof HATCH_PATTERNS)[number] {
-  return HATCH_PATTERNS[index % HATCH_PATTERNS.length]!;
+function lightFill(hex: string, pct = 22): string {
+  return `color-mix(in srgb, ${hex} ${pct}%, white)`;
 }
 
-function shapeLabel(shape: string): string {
-  if (shape === 'square') return '□';
-  if (shape === 'wide') return '▭';
-  if (shape === 'tall') return '▯';
-  return '◇';
+function shapeWord(shape: ShapeClass): string {
+  if (shape === 'square') return 'square';
+  if (shape === 'wide') return 'wide rectangle';
+  if (shape === 'tall') return 'tall rectangle';
+  return 'any shape';
 }
 
-function clueCaption(size: number | null, shape: string): string {
-  const parts: string[] = [];
-  if (size != null) parts.push(String(size));
-  if (shape !== 'any') parts.push(shapeLabel(shape));
-  return parts.join('·') || '·';
-}
-
-function lightFill(hex: string): string {
-  return `color-mix(in srgb, ${hex} 32%, white)`;
+function paintRegion(
+  ctx: CanvasRenderingContext2D,
+  rects: readonly CellRect[],
+  rect: Rect,
+  color: string,
+  opts: { fillAlpha: number; lineWidth: number },
+) {
+  const tl = rects.find((x) => x.row === rect.r0 && x.col === rect.c0);
+  const br = rects.find((x) => x.row === rect.r1 && x.col === rect.c1);
+  if (!tl || !br) return;
+  const x = tl.x + 1;
+  const y = tl.y + 1;
+  const w = br.x + br.size - tl.x - 2;
+  const h = br.y + br.size - tl.y - 2;
+  ctx.fillStyle = lightFill(color, 28);
+  ctx.globalAlpha = opts.fillAlpha;
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') ctx.roundRect(x, y, w, h, 4);
+  else ctx.rect(x, y, w, h);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = opts.lineWidth;
+  ctx.stroke();
 }
 
 export function PatchesBoard({
@@ -134,29 +150,28 @@ export function PatchesBoard({
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, size, size);
 
-    const draft = draftRef.current;
-    const clueIndex = dragClueRef.current;
-    if (!draft || clueIndex == null) return;
+    const state = playStateRef.current;
+    state.regions.forEach((rect, i) => {
+      if (!rect) return;
+      paintRegion(ctx, rects, rect, regionColor(i), { fillAlpha: 0.55, lineWidth: 2.5 });
+    });
 
-    const color = regionColor(clueIndex);
-    ctx.fillStyle = lightFill(color);
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 2;
-    for (let r = draft.r0; r <= draft.r1; r++) {
-      for (let c = draft.c0; c <= draft.c1; c++) {
-        const cellRect = rects.find((x) => x.row === r && x.col === c);
-        if (!cellRect) continue;
-        ctx.globalAlpha = 0.5;
-        ctx.fillRect(cellRect.x, cellRect.y, cellRect.size, cellRect.size);
+    if (revealSolution && solution && typeof solution === 'object') {
+      const regions = (solution as { regions?: readonly Rect[] }).regions;
+      if (regions) {
+        for (let i = 0; i < regions.length; i++) {
+          if (state.regions[i]) continue;
+          paintRegion(ctx, rects, regions[i]!, regionColor(i), { fillAlpha: 0.2, lineWidth: 1.5 });
+        }
       }
     }
-    const tl = rects.find((x) => x.row === draft.r0 && x.col === draft.c0);
-    const br = rects.find((x) => x.row === draft.r1 && x.col === draft.c1);
-    if (tl && br) {
-      ctx.globalAlpha = 1;
-      ctx.strokeRect(tl.x + 1, tl.y + 1, br.x + br.size - tl.x - 2, br.y + br.size - tl.y - 2);
+
+    const draft = draftRef.current;
+    const clueIndex = dragClueRef.current;
+    if (draft && clueIndex != null) {
+      paintRegion(ctx, rects, draft, regionColor(clueIndex), { fillAlpha: 0.4, lineWidth: 3 });
     }
-  }, [cols]);
+  }, [cols, revealSolution, solution]);
 
   const schedulePaint = useCallback(() => {
     if (rafRef.current != null) return;
@@ -165,6 +180,10 @@ export function PatchesBoard({
       paintOverlay();
     });
   }, [paintOverlay]);
+
+  useEffect(() => {
+    schedulePaint();
+  }, [playState.regions, schedulePaint]);
 
   const acceptSet = useCallback(
     (clueIndex: number, rect: Rect) => {
@@ -234,7 +253,6 @@ export function PatchesBoard({
     getCellRects: () => rectsRef.current,
     snapTolerance: assistive ? 20 : 12,
     disabled: solved,
-    // Free rectangle drag — any cell may be the opposite corner.
     isAdjacent: () => true,
     onCellPress: (cell) => beginDrag(cell),
     onDragEnterCell: (cell) => updateDraft(cell),
@@ -262,78 +280,67 @@ export function PatchesBoard({
     return map;
   }, [playState.regions, cols]);
 
-  const revealRegions = useMemo(() => {
-    if (!revealSolution || !solution || typeof solution !== 'object') return null;
-    const regions = (solution as { regions?: readonly Rect[] }).regions;
-    return regions ?? null;
-  }, [revealSolution, solution]);
-
   const renderCell = useCallback(
     (row: number, col: number) => {
       const cell = toCell(row, col, cols);
       const clueIndex = clueIndexAt(puzzle, cell);
       const owner = cellOwner.get(cell);
       const selected = playState.selected;
-      const color =
-        owner != null ? regionColor(owner) : clueIndex >= 0 ? regionColor(clueIndex) : undefined;
-      const hatch = owner != null ? hatchFor(owner) : clueIndex >= 0 ? hatchFor(clueIndex) : null;
       const clue = clueIndex >= 0 ? puzzle.clues[clueIndex]! : null;
-      const isSeed = clue != null;
+      const color =
+        clueIndex >= 0
+          ? regionColor(clueIndex)
+          : owner != null
+            ? regionColor(owner)
+            : undefined;
       const isSelected = selected != null && (selected === clueIndex || selected === owner);
 
       return (
         <div
           className={[
             'patches-cell',
-            isSeed ? 'patches-cell--seed' : '',
+            clue ? 'patches-cell--seed' : '',
             isSelected ? 'patches-cell--selected' : '',
-            hatch ? `patches-cell--hatch-${hatch}` : '',
+            owner != null ? 'patches-cell--filled' : '',
           ]
             .filter(Boolean)
             .join(' ')}
           data-cell={`${row},${col}`}
           data-clue={clueIndex >= 0 ? String(clueIndex) : undefined}
-          style={
-            color
-              ? {
-                  ['--patches-region' as string]: color,
-                  background: owner != null ? lightFill(color) : undefined,
-                }
-              : undefined
-          }
+          style={color ? { ['--patches-region' as string]: color } : undefined}
           aria-label={
             clue
-              ? `Seed ${clueCaption(clue.size, clue.shape)}${
-                  clue.size != null ? `, size ${clue.size}` : ''
-                }, ${clue.shape}`
+              ? [
+                  clue.size != null ? `Size ${clue.size}` : null,
+                  shapeWord(clue.shape),
+                  'seed',
+                ]
+                  .filter(Boolean)
+                  .join(', ')
               : owner != null
                 ? `Region ${owner + 1}`
                 : `Cell ${row + 1}, ${col + 1}`
           }
         >
           {clue ? (
-            <span className="patches-cell__label" data-seed={clueIndex}>
-              {clueCaption(clue.size, clue.shape)}
+            <span
+              className={[
+                'patches-seed',
+                `patches-seed--${clue.shape}`,
+                clue.size == null ? 'patches-seed--shape-only' : '',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+              data-seed={clueIndex}
+              style={{ background: color }}
+            >
+              {clue.size != null ? <span className="patches-seed__size">{clue.size}</span> : null}
             </span>
           ) : null}
         </div>
       );
     },
     [puzzle, cols, cellOwner, playState.selected],
-  );
-
-  const cellSurface = useCallback(
-    (row: number, col: number) => {
-      if (!revealRegions) return undefined;
-      for (let i = 0; i < revealRegions.length; i++) {
-        const rect = revealRegions[i]!;
-        if (row >= rect.r0 && row <= rect.r1 && col >= rect.c0 && col <= rect.c1) {
-          return lightFill(regionColor(i));
-        }
-      }
-      return undefined;
-    },
-    [revealRegions],
   );
 
   const placedCount = playState.regions.filter(Boolean).length;
@@ -348,34 +355,47 @@ export function PatchesBoard({
       ]
         .filter(Boolean)
         .join(' ')}
-      style={{ position: 'relative' }}
     >
-      <GridBoard
-        rows={rows}
-        cols={cols}
-        path={[]}
-        renderCell={renderCell}
-        onRectsChange={(rects) => {
-          rectsRef.current = [...rects];
-          schedulePaint();
-        }}
-        pointerHandlers={pointerHandlers}
-        aria-label="Patches puzzle board"
-        {...(revealRegions ? { cellSurface, pathUnderContent: true as const } : {})}
-      />
-      <canvas
-        ref={overlayRef}
-        className="patches-board__overlay"
-        aria-hidden
-        style={{
-          position: 'absolute',
-          left: '50%',
-          top: 0,
-          transform: 'translateX(-50%)',
-          pointerEvents: 'none',
-          zIndex: 2,
-        }}
-      />
+      <div className="patches-board__stage">
+        <GridBoard
+          rows={rows}
+          cols={cols}
+          path={[]}
+          renderCell={renderCell}
+          onRectsChange={(rects) => {
+            rectsRef.current = [...rects];
+            schedulePaint();
+          }}
+          pointerHandlers={pointerHandlers}
+          aria-label="Patches puzzle board"
+          className="patches-board__grid"
+        />
+        <canvas ref={overlayRef} className="patches-board__overlay" aria-hidden />
+      </div>
+
+      <div className="patches-legend" aria-label="Shape key">
+        <p className="patches-legend__lead">Complete each shape to fill the grid</p>
+        <ul className="patches-legend__list">
+          <li>
+            <span className="patches-legend__icon patches-legend__icon--square" aria-hidden />
+            Square
+          </li>
+          <li>
+            <span className="patches-legend__icon patches-legend__icon--tall" aria-hidden />
+            Tall
+          </li>
+          <li>
+            <span className="patches-legend__icon patches-legend__icon--wide" aria-hidden />
+            Wide
+          </li>
+          <li>
+            <span className="patches-legend__icon patches-legend__icon--any" aria-hidden />
+            Any
+          </li>
+        </ul>
+        <p className="patches-legend__note">If a shape has a number, it must be that size.</p>
+      </div>
+
       {!compact ? (
         <p className="patches-board__status" aria-live="polite">
           {solved

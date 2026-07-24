@@ -88,7 +88,9 @@ Size, when present, must equal `(r1-r0+1) * (c1-c0+1)`.
 | ------ | --- | ---------------- | ---------------------------------- |
 | easy   | 5   | 6–10             | size + shape almost always         |
 | medium | 6   | 8–14             | mix; some size-only or shape-only  |
-| hard   | 7   | 10–18            | sparser; more `any` + size or none |
+| hard   | 7   | 10–16            | sparser; more `any` + size or none |
+
+**Minimum region area is 2** — never emit 1×1 regions or size-`1` clues.
 
 Soft grade via `gradeFromSolveTrace` after uniqueness; band is primarily size + clue density (ADR).
 
@@ -105,7 +107,8 @@ Soft grade via `gradeFromSolveTrace` after uniqueness; band is primarily size + 
 - Select seed (tap) → drag to opposite corner to set rect; invalid rects rejected with reason.
 - Undo pops last committed region change; reset clears all placements.
 - Hint places one correct region from the unique solution (prefer empty/wrong).
-- Colourblind: patterns + numeric/size labels on regions — not colour alone.
+- Colourblind: shape via chip geometry (+ hatch for `any`); size via numeral — not colour alone.
+- UI: dashed grid, solid coloured seed chips, region fill + border via rAF overlay (reference mechanic; own palette).
 
 ## 6. Encode / decode
 
