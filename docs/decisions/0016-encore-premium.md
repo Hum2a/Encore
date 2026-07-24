@@ -19,7 +19,8 @@ Encore ships unlimited free play (daily, curated catalogue, client-side generati
 - **Truth**: `billing_customers` + `subscriptions` synced from webhooks; client never self-grants.
 - **Entitled**: `status` in `active` | `trialing`, plus short `past_due` grace (3 days from `current_period_end` / update).
 - **Phase 1 gate**: Generate more / endless bonus requires entitlement (trialing counts). Premium unlocks endless without clearing the full curated set.
-- **Flag**: `ENABLE_BILLING`; when off, entitlement is free and billing routes 404.
+- **Flag**: `ENABLE_BILLING`; when off, Checkout/Portal/webhook stay disabled, but DB entitlement (including staff comps) is still read. Catalogue gate stays open for everyone when the flag is off (`!billingEnabled || entitled`).
+- **Staff comps**: Admin can gift complimentary Premium (`subscriptions` row with `comp_<userId>` / price `comp`) for N days or until revoked; audit `billing.premium.gift` / `billing.premium.revoke`.
 - Client-side `generate` remains possible offline — Phase 1 is product/API entitlement, not DRM.
 
 ## Consequences
@@ -27,3 +28,4 @@ Encore ships unlimited free play (daily, curated catalogue, client-side generati
 - Migration + RLS for billing tables; webhook idempotency; secrets `STRIPE_*` via `secrets:sync`.
 - Account hard-purge cancels Stripe subscription and deletes billing rows.
 - `/premium` + account Portal; catalogue upsell when not entitled.
+- Admin user detail: gift / revoke complimentary Premium.

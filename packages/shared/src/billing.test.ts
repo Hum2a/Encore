@@ -19,4 +19,12 @@ describe('isPremiumEntitled', () => {
     const expired = new Date(now - PAST_DUE_GRACE_MS - 1).toISOString();
     expect(isPremiumEntitled('past_due', expired, now)).toBe(false);
   });
+
+  it('expires time-boxed comps after period end', () => {
+    const now = Date.UTC(2026, 6, 24, 12);
+    const ended = new Date(now - 1000).toISOString();
+    expect(isPremiumEntitled('active', ended, now, { comp: true })).toBe(false);
+    const future = new Date(now + 86400000).toISOString();
+    expect(isPremiumEntitled('active', future, now, { comp: true })).toBe(true);
+  });
 });

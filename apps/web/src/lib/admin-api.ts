@@ -33,6 +33,15 @@ export const adminApi = {
     adminFetch<{ ok: true; status: string }>(`/users/${id}/resend-verification`, {
       method: 'POST',
     }),
+  giftPremium: (id: string, days?: number | null) =>
+    adminFetch<{ ok: true; premium: Record<string, unknown> }>(`/users/${id}/premium/gift`, {
+      method: 'POST',
+      body: JSON.stringify(days == null ? {} : { days }),
+    }),
+  revokePremium: (id: string) =>
+    adminFetch<{ ok: true; premium: Record<string, unknown> }>(`/users/${id}/premium/revoke`, {
+      method: 'POST',
+    }),
   online: (within = 5) =>
     adminFetch<{ sessions: Record<string, unknown>[] }>(`/online?within=${within}`),
   plays: (qs: string) => adminFetch<{ plays: Record<string, unknown>[] }>(`/plays?${qs}`),

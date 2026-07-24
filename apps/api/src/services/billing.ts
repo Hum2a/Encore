@@ -1,5 +1,7 @@
 import type { Pool } from '@neondatabase/serverless';
 import {
+  COMP_PRICE_ID,
+  isCompSubscription,
   isPremiumEntitled,
   type BillingEntitlement,
   type BillingPlan,
@@ -8,6 +10,7 @@ import {
 import type { ApiEnv } from '../env.js';
 import { withAdminDb } from '../db/client.js';
 import { createStripe, TRIAL_DAYS } from '../lib/stripe.js';
+import { writeAudit } from './admin.js';
 
 export { TRIAL_DAYS };
 
@@ -33,33 +36,27 @@ function asStatus(raw: string | null | undefined): BillingSubscriptionStatus {
     : 'none') as BillingSubscriptionStatus;
 }
 
+function emptyEntitlement(billingOn: boolean): BillingEntitlement {
+  return {
+    billingEnabled: billingOn,
+    plan: 'free',
+    status: 'none',
+    entitled: false,
+    trialEndsAt: null,
+    renewsAt: null,
+    cancelAtPeriodEnd: false,
+    source: 'none',
+  };
+}
+
 export async function getEntitlement(pool: Pool, userId: string | null, env: ApiEnv): Promise<BillingEntitlement> {
-  if (!billingEnabled(env)) {
-    return {
-      billingEnabled: false,
-      plan: 'free',
-      status: 'none',
-      entitled: false,
-      trialEndsAt: null,
-      renewsAt: null,
-      cancelAtPeriodEnd: false,
-    };
-  }
-  if (!userId) {
-    return {
-      billingEnabled: true,
-      plan: 'free',
-      status: 'none',
-      entitled: false,
-      trialEndsAt: null,
-      renewsAt: null,
-      cancelAtPeriodEnd: false,
-    };
-  }
+  const billingOn = billingEnabled(env);
+  if (!userId) return emptyEntitlement(billingOn);
 
   const row = await withAdminDb(pool, async (q) => {
     const { rows } = await q(
-      `SELECT status, current_period_end, trial_end, cancel_at_period_end
+      `SELECT status, current_period_end, trial_end, cancel_at_period_end,
+              stripe_subscription_id, stripe_price_id
        FROM subscriptions
        WHERE user_id = $1
        ORDER BY
@@ -79,34 +76,95 @@ export async function getEntitlement(pool: Pool, userId: string | null, env: Api
           current_period_end: string | null;
           trial_end: string | null;
           cancel_at_period_end: boolean;
+          stripe_subscription_id: string;
+          stripe_price_id: string;
         }
       | undefined;
   });
 
-  if (!row) {
-    return {
-      billingEnabled: true,
-      plan: 'free',
-      status: 'none',
-      entitled: false,
-      trialEndsAt: null,
-      renewsAt: null,
-      cancelAtPeriodEnd: false,
-    };
-  }
+  if (!row) return emptyEntitlement(billingOn);
 
   const status = asStatus(row.status);
-  const entitled = isPremiumEntitled(status, row.current_period_end);
+  const comp = isCompSubscription(row.stripe_subscription_id, row.stripe_price_id);
+  const entitled = isPremiumEntitled(status, row.current_period_end, Date.now(), { comp });
   const plan: BillingPlan = entitled ? 'premium' : 'free';
   return {
-    billingEnabled: true,
+    billingEnabled: billingOn,
     plan,
     status,
     entitled,
     trialEndsAt: row.trial_end,
     renewsAt: row.current_period_end,
     cancelAtPeriodEnd: Boolean(row.cancel_at_period_end),
+    source: entitled ? (comp ? 'comp' : 'stripe') : 'none',
   };
+}
+
+/** Admin complimentary Premium. `days` null/undefined = until revoked. */
+export async function giftCompPremium(
+  pool: Pool,
+  actorUserId: string,
+  targetUserId: string,
+  days: number | null | undefined,
+  env: ApiEnv,
+): Promise<BillingEntitlement> {
+  const exists = await withAdminDb(pool, async (q) => {
+    const { rows } = await q(`SELECT id FROM users WHERE id = $1`, [targetUserId]);
+    return rows.length > 0;
+  });
+  if (!exists) throw new Error('User not found');
+
+  const periodEnd =
+    days != null && days > 0
+      ? new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString()
+      : null;
+  const subId = `comp_${targetUserId}`;
+
+  await withAdminDb(pool, async (q) => {
+    await q(
+      `INSERT INTO subscriptions (
+         user_id, stripe_subscription_id, stripe_price_id, status,
+         current_period_end, trial_end, cancel_at_period_end, created_at, updated_at
+       ) VALUES ($1, $2, $3, 'active', $4, NULL, false, now(), now())
+       ON CONFLICT (stripe_subscription_id) DO UPDATE SET
+         status = 'active',
+         stripe_price_id = EXCLUDED.stripe_price_id,
+         current_period_end = EXCLUDED.current_period_end,
+         cancel_at_period_end = false,
+         updated_at = now()`,
+      [targetUserId, subId, COMP_PRICE_ID, periodEnd],
+    );
+    await writeAudit(q, actorUserId, 'billing.premium.gift', 'user', targetUserId, {
+      days: days ?? null,
+      periodEnd,
+      source: 'comp',
+    });
+  });
+
+  return getEntitlement(pool, targetUserId, env);
+}
+
+export async function revokeCompPremium(
+  pool: Pool,
+  actorUserId: string,
+  targetUserId: string,
+  env: ApiEnv,
+): Promise<BillingEntitlement> {
+  await withAdminDb(pool, async (q) => {
+    const { rows } = await q(
+      `UPDATE subscriptions
+       SET status = 'canceled', cancel_at_period_end = true, updated_at = now()
+       WHERE user_id = $1
+         AND (stripe_subscription_id LIKE 'comp_%' OR stripe_price_id = $2)
+       RETURNING id`,
+      [targetUserId, COMP_PRICE_ID],
+    );
+    await writeAudit(q, actorUserId, 'billing.premium.revoke', 'user', targetUserId, {
+      revoked: rows.length,
+      source: 'comp',
+    });
+  });
+  return getEntitlement(pool, targetUserId, env);
 }
 
 export async function getStripeCustomerId(pool: Pool, userId: string): Promise<string | null> {

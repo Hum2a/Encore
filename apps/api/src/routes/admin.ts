@@ -43,6 +43,7 @@ import {
   searchVisitors,
 } from '../services/analytics-admin.js';
 import { exportIdentityBundle, hardPurgeUser } from '../services/account.js';
+import { getEntitlement, giftCompPremium, revokeCompPremium } from '../services/billing.js';
 import {
   adminForceOptOut,
   adminHideLeaderboardUser,
@@ -126,7 +127,37 @@ admin.get('/users', async (c) => {
 admin.get('/users/:id', async (c) => {
   const detail = await getUserDetail(c.get('db'), c.req.param('id'));
   if (!detail) return c.json({ error: 'Not found' }, 404);
-  return c.json(detail);
+  const premium = await getEntitlement(c.get('db'), c.req.param('id'), c.env);
+  return c.json({ ...detail, premium });
+});
+
+admin.post('/users/:id/premium/gift', async (c) => {
+  const actorId = c.get('userId');
+  if (!actorId) return c.json({ error: 'Unauthorized' }, 401);
+  const body = await c.req.json().catch(() => ({}));
+  const rawDays = body.days;
+  let days: number | null = null;
+  if (rawDays !== undefined && rawDays !== null && rawDays !== '' && rawDays !== 'lifetime') {
+    const n = Number(rawDays);
+    if (!Number.isFinite(n) || n < 1 || n > 3650) {
+      return c.json({ error: 'days must be 1–3650, or omit for lifetime' }, 400);
+    }
+    days = Math.floor(n);
+  }
+  try {
+    const premium = await giftCompPremium(c.get('db'), actorId, c.req.param('id'), days, c.env);
+    return c.json({ ok: true, premium });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Gift failed';
+    return c.json({ error: msg }, msg === 'User not found' ? 404 : 400);
+  }
+});
+
+admin.post('/users/:id/premium/revoke', async (c) => {
+  const actorId = c.get('userId');
+  if (!actorId) return c.json({ error: 'Unauthorized' }, 401);
+  const premium = await revokeCompPremium(c.get('db'), actorId, c.req.param('id'), c.env);
+  return c.json({ ok: true, premium });
 });
 
 admin.patch('/users/:id/role', async (c) => {

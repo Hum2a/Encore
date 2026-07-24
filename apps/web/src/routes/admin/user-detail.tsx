@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useOutletContext, useParams } from 'react-router-dom';
-import { ROLES } from '@encore/shared';
+import { ROLES, type BillingEntitlement } from '@encore/shared';
 import type { AuthUser } from '../../lib/auth-client.js';
 import { adminApi } from '../../lib/admin-api.js';
 import { AdminPage } from './shell.js';
@@ -15,6 +15,7 @@ export function AdminUserDetail() {
   const [err, setErr] = useState<string | null>(null);
   const [lb, setLb] = useState<Record<string, unknown> | null>(null);
   const [busy, setBusy] = useState(false);
+  const [giftDays, setGiftDays] = useState('30');
 
   function reload() {
     void adminApi
@@ -61,10 +62,51 @@ export function AdminUserDetail() {
   const user = data.user as Record<string, unknown>;
   const plays = (data.plays as Record<string, unknown>[]) ?? [];
   const streaks = (data.streaks as Record<string, unknown>[]) ?? [];
+  const premium = (data.premium as BillingEntitlement | undefined) ?? null;
   const currentRole = String(user.role);
   const roleOptions = ROLES.filter((r) => assignable.includes(r) || r === currentRole);
   const isSelf = actor.id === id;
   const roleDirty = role !== currentRole;
+
+  async function giftPremium(days: number | null) {
+    const label =
+      days == null ? 'lifetime (until revoked) complimentary Premium' : `${days}-day complimentary Premium`;
+    if (!window.confirm(`Gift ${label} to ${String(user.email)}?`)) return;
+    setBusy(true);
+    setMsg(null);
+    setErr(null);
+    try {
+      const res = await adminApi.giftPremium(id, days);
+      setData((prev) => (prev ? { ...prev, premium: res.premium } : prev));
+      setMsg(
+        days == null
+          ? 'Gifted lifetime complimentary Premium'
+          : `Gifted ${days}-day complimentary Premium`,
+      );
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : 'Gift failed');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function revokeComp() {
+    if (!window.confirm(`Revoke complimentary Premium for ${String(user.email)}?\n\nStripe subscriptions are not affected.`)) {
+      return;
+    }
+    setBusy(true);
+    setMsg(null);
+    setErr(null);
+    try {
+      const res = await adminApi.revokePremium(id);
+      setData((prev) => (prev ? { ...prev, premium: res.premium } : prev));
+      setMsg('Complimentary Premium revoked');
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : 'Revoke failed');
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function saveRole() {
     if (!roleDirty) return;
@@ -173,6 +215,101 @@ export function AdminUserDetail() {
           {msg}
         </p>
       )}
+
+      <h2>Premium</h2>
+      <dl className="admin-dl">
+        <dt>Entitled</dt>
+        <dd>{premium?.entitled ? 'yes' : 'no'}</dd>
+        <dt>Plan</dt>
+        <dd>{premium?.plan ?? 'free'}</dd>
+        <dt>Status</dt>
+        <dd>{premium?.status ?? 'none'}</dd>
+        <dt>Source</dt>
+        <dd>{premium?.source ?? 'none'}</dd>
+        <dt>Renews / ends</dt>
+        <dd>
+          {premium?.renewsAt
+            ? String(premium.renewsAt).slice(0, 19)
+            : premium?.entitled && premium.source === 'comp'
+              ? 'until revoked'
+              : '-'}
+        </dd>
+        <dt>Billing flag</dt>
+        <dd>{premium?.billingEnabled ? 'on' : 'off'}</dd>
+      </dl>
+      <p className="admin-shell__muted">
+        Complimentary gifts work even when Stripe billing is off. They do not cancel paid Stripe
+        subscriptions.
+      </p>
+      <div className="admin-toolbar">
+        <button
+          type="button"
+          className="encore-focus-ring"
+          disabled={busy}
+          onClick={() => void giftPremium(7)}
+        >
+          Gift 7 days
+        </button>
+        <button
+          type="button"
+          className="encore-focus-ring"
+          disabled={busy}
+          onClick={() => void giftPremium(30)}
+        >
+          Gift 30 days
+        </button>
+        <button
+          type="button"
+          className="encore-focus-ring"
+          disabled={busy}
+          onClick={() => void giftPremium(90)}
+        >
+          Gift 90 days
+        </button>
+        <button
+          type="button"
+          className="encore-focus-ring"
+          disabled={busy}
+          onClick={() => void giftPremium(null)}
+        >
+          Gift lifetime
+        </button>
+        <label>
+          Days{' '}
+          <input
+            type="number"
+            min={1}
+            max={3650}
+            value={giftDays}
+            disabled={busy}
+            onChange={(e) => setGiftDays(e.target.value)}
+            style={{ width: '5rem' }}
+          />
+        </label>
+        <button
+          type="button"
+          className="encore-focus-ring"
+          disabled={busy}
+          onClick={() => {
+            const n = Number(giftDays);
+            if (!Number.isFinite(n) || n < 1 || n > 3650) {
+              setErr('Days must be between 1 and 3650');
+              return;
+            }
+            void giftPremium(Math.floor(n));
+          }}
+        >
+          Gift custom
+        </button>
+        <button
+          type="button"
+          className="encore-focus-ring"
+          disabled={busy}
+          onClick={() => void revokeComp()}
+        >
+          Revoke comp
+        </button>
+      </div>
 
       <h2>Leaderboard</h2>
       {lb ? (

@@ -12,6 +12,7 @@ export async function fetchEntitlement(): Promise<BillingEntitlement> {
       trialEndsAt: null,
       renewsAt: null,
       cancelAtPeriodEnd: false,
+      source: 'none',
     };
   }
   return (await res.json()) as BillingEntitlement;
