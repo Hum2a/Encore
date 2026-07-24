@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { BrandHomeLink } from '../components/brand-home-link.js';
 import { CONTACT_KINDS, type ContactKind } from '@encore/shared';
 import { TurnstileField } from '../components/turnstile-field.js';
 import { fetchAuthMeta } from '../lib/auth.js';
@@ -54,9 +55,7 @@ export function ContactPage() {
 
   return (
     <div className="auth-page">
-      <Link to="/" className="auth-page__back encore-focus-ring encore-enter--soft">
-        ← Encore
-      </Link>
+      <BrandHomeLink back className="auth-page__back encore-focus-ring encore-enter--soft" />
       <h1 className="auth-page__title encore-enter--brand">Contact us</h1>
       <p className="auth-page__lead encore-enter encore-enter-delay-1">
         Send an enquiry or report a bug. You’ll get a confirmation email with a ticket number.

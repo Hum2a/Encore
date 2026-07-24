@@ -33,12 +33,12 @@ Prefer **distinct** secrets for production (edit `.env.production` / `.dev.vars.
 
 One Cloudflare Worker per environment serves the Vite SPA (Static Assets) and the Hono API:
 
-| Env        | Hostname                      | Worker name         |
-| ---------- | ----------------------------- | ------------------- |
-| Staging    | `https://staging.encore.casa` | `encore-staging`    |
+| Env     | Hostname                      | Worker name      |
+| ------- | ----------------------------- | ---------------- |
+| Staging | `https://staging.encore.casa` | `encore-staging` |
 
 Protect staging from the public with **Cloudflare Access** (email OTP / Cloudflare login - no VPN). See [docs/staging-access.md](docs/staging-access.md). Staging `workers_dev` is off so the `*.workers.dev` URL is not a public bypass.
-| Production | `https://encore.casa`         | `encore-production` |
+| Production | `https://encore.casa` | `encore-production` |
 
 API is same-origin: `https://encore.casa/v1/...` (no separate API Worker or Pages project).
 
@@ -60,7 +60,7 @@ npm run secrets:list:staging       # names already on the Worker
 
 Also: `npm run secrets:sync -- staging --preview`. Before upload, root `.dev.vars*` is mirrored to `apps/api/` (skip with `--no-mirror`).
 
-Uploads non-empty allowlisted keys only: `SESSION_SECRET`, `BETTER_AUTH_SECRET`, `DATABASE_URL`, `RESEND_API_KEY`, `CRON_SECRET`, `TURNSTILE_SECRET_KEY`, `GOOGLE_CLIENT_SECRET`, `ANALYTICS_IP_SALT`. Plain wrangler `[vars]` (`ENABLE_ACCOUNTS`, `EMAIL_FROM`, `WEB_ORIGIN`, `TURNSTILE_SITE_KEY`, `GOOGLE_CLIENT_ID`, `ADMIN_EMAILS`, …) stay in `wrangler.toml` / dashboard vars.
+Uploads non-empty allowlisted keys only: `SESSION_SECRET`, `BETTER_AUTH_SECRET`, `DATABASE_URL`, `RESEND_API_KEY`, `CRON_SECRET`, `TURNSTILE_SECRET_KEY`, `GOOGLE_CLIENT_SECRET`, `ANALYTICS_IP_SALT`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`. Plain wrangler `[vars]` (`ENABLE_ACCOUNTS`, `ENABLE_BILLING`, `EMAIL_FROM`, `WEB_ORIGIN`, `TURNSTILE_SITE_KEY`, `STRIPE_PRICE_PREMIUM_MONTHLY`, `GOOGLE_CLIENT_ID`, `ADMIN_EMAILS`, …) stay in `wrangler.toml` / dashboard vars.
 
 ### Rotating Encore-owned secrets (not third-party)
 
@@ -103,58 +103,67 @@ In production / preview builds, enable with:
 
 Disable with `?devtools=0` or `localStorage.removeItem('encore:devtools')`.
 
-When enabled, Zip exposes a **Show solution** toggle (answer path overlay). Not a secret — just a local debug aid.
+When enabled, Stitch exposes a **Show solution** toggle (answer path overlay). Not a secret — just a local debug aid.
 
-### Wend (pool + catalogue)
+### Weave (pool + catalogue)
 
-Wend uses SCOWL-derived dictionaries in `@encore/game-wend` and an offline pool:
+Weave uses SCOWL-derived dictionaries in `@encore/game-weave` and an offline pool:
 
 ```bash
 npm run pool:generate
 npm run pool:validate
-npm run wend:catalogue
+npm run weave:catalogue
 ```
 
-Catalogue artifact: `apps/web/public/catalogues/wend-v1.json`. Daily/practice can also resolve via `GET /v1/puzzles/wend` from `daily_index` / `puzzle_pool` when Neon is populated (`--write-db` / `--pin-days` on pool:generate). Client generation remains available as a seed fallback.
+Catalogue artifact: `apps/web/public/catalogues/weave-v1.json`. Daily/practice can also resolve via `GET /v1/puzzles/weave` from `daily_index` / `puzzle_pool` when Neon is populated (`--write-db` / `--pin-days` on pool:generate). Client generation remains available as a seed fallback.
 
-### Zip catalogue
+### Stitch catalogue
 
-Curated practice puzzles live at `apps/web/public/catalogues/zip-v2.json` (served as `/catalogues/zip-v2.json`).
+Curated practice puzzles live at `apps/web/public/catalogues/stitch-v2.json` (served as `/catalogues/stitch-v2.json`).
 
 Regenerate (default 400 easy / 400 medium / 200 hard):
 
 ```bash
-npm run zip:catalogue
+npm run stitch:catalogue
 ```
 
 Optional flags: `--easy=N --medium=N --hard=N --out=path --concurrency=N`.
 
 ## API / Worker (`.dev.vars*` at repo root)
 
-| Variable                    | Required         | Description                                                      |
-| --------------------------- | ---------------- | ---------------------------------------------------------------- |
-| `ENVIRONMENT`               | No               | `development` / `staging` / `production`                         |
-| `VERSION`                   | No               | Synced by `version:sync`                                         |
-| `SESSION_SECRET`            | Yes (prod)       | Session cookie signing                                           |
-| `BETTER_AUTH_SECRET`        | When accounts on | Better Auth signing secret (falls back to `SESSION_SECRET`)      |
-| `ENABLE_ACCOUNTS`           | No               | `false` local default; `true` on staging/production              |
-| `DATABASE_URL`              | Phase 4+         | Neon connection string                                           |
-| `WEB_ORIGIN`                | Deployed         | Site origin for CORS + auth redirects                            |
-| `RESEND_API_KEY`            | When sending     | Resend API key for auth emails                                   |
-| `EMAIL_FROM`                | No               | Fallback from-address; staging/prod `Encore <hello@encore.casa>` |
-| `EMAIL_FROM_MAGIC`          | No               | Override; default `Encore <magic@encore.casa>`                   |
-| `EMAIL_FROM_VERIFY`         | No               | Override; default `Encore <verify@encore.casa>`                  |
-| `EMAIL_FROM_RESET`          | No               | Override; default `Encore <reset@encore.casa>`                   |
-| Contact From (fixed)        | —                | `enquiry@encore.casa` / `bugreport@encore.casa` (not env-editable; admin edits **To** lists in DB) |
-| `ADMIN_EMAILS`              | No               | Comma-separated emails auto-elevated to `admin`                  |
-| `DEVELOPER_EMAILS`          | No               | Comma-separated emails auto-elevated to `developer`              |
-| `ACCOUNT_DELETE_GRACE_DAYS` | No               | Soft-delete grace before hard purge (default `14`)               |
-| `TURNSTILE_SITE_KEY`        | Prod recommend   | Cloudflare Turnstile site key (exposed via `/v1/auth/me`)        |
-| `TURNSTILE_SECRET_KEY`      | Prod recommend   | Turnstile secret; required outside development when set gate     |
-| `GOOGLE_CLIENT_ID`          | No               | Google OAuth client id (enables “Continue with Google”)          |
-| `GOOGLE_CLIENT_SECRET`      | No               | Google OAuth client secret (sync via `secrets:sync`)             |
-| `ANALYTICS_ALERT_EMAIL`     | No               | Resend destination for analytics alerts + weekly digests         |
-| `ANALYTICS_IP_SALT`         | No               | Optional salt for IP hashing (defaults unused; SHA-256 of IP)    |
+| Variable                       | Required         | Description                                                                                        |
+| ------------------------------ | ---------------- | -------------------------------------------------------------------------------------------------- |
+| `ENVIRONMENT`                  | No               | `development` / `staging` / `production`                                                           |
+| `VERSION`                      | No               | Synced by `version:sync`                                                                           |
+| `SESSION_SECRET`               | Yes (prod)       | Session cookie signing                                                                             |
+| `BETTER_AUTH_SECRET`           | When accounts on | Better Auth signing secret (falls back to `SESSION_SECRET`)                                        |
+| `ENABLE_ACCOUNTS`              | No               | `false` local default; `true` on staging/production                                                |
+| `DATABASE_URL`                 | Phase 4+         | Neon connection string                                                                             |
+| `WEB_ORIGIN`                   | Deployed         | Site origin for CORS + auth redirects                                                              |
+| `RESEND_API_KEY`               | When sending     | Resend API key for auth emails                                                                     |
+| `EMAIL_FROM`                   | No               | Fallback from-address; staging/prod `Encore <hello@encore.casa>`                                   |
+| `EMAIL_FROM_MAGIC`             | No               | Override; default `Encore <magic@encore.casa>`                                                     |
+| `EMAIL_FROM_VERIFY`            | No               | Override; default `Encore <verify@encore.casa>`                                                    |
+| `EMAIL_FROM_RESET`             | No               | Override; default `Encore <reset@encore.casa>`                                                     |
+| Contact From (fixed)           | —                | `enquiry@encore.casa` / `bugreport@encore.casa` (not env-editable; admin edits **To** lists in DB) |
+| `ADMIN_EMAILS`                 | No               | Comma-separated emails auto-elevated to `admin`                                                    |
+| `DEVELOPER_EMAILS`             | No               | Comma-separated emails auto-elevated to `developer`                                                |
+| `ACCOUNT_DELETE_GRACE_DAYS`    | No               | Soft-delete grace before hard purge (default `14`)                                                 |
+| `TURNSTILE_SITE_KEY`           | Prod recommend   | Cloudflare Turnstile site key (exposed via `/v1/auth/me`)                                          |
+| `TURNSTILE_SECRET_KEY`         | Prod recommend   | Turnstile secret; required outside development when set gate                                       |
+| `GOOGLE_CLIENT_ID`             | No               | Google OAuth client id (enables “Continue with Google”)                                            |
+| `GOOGLE_CLIENT_SECRET`         | No               | Google OAuth client secret (sync via `secrets:sync`)                                               |
+| `ENABLE_BILLING`               | No               | `true` to enable Encore Premium (Stripe Checkout + webhooks)                                       |
+| `STRIPE_SECRET_KEY`            | Billing on       | Stripe secret or restricted key (`secrets:sync`)                                                   |
+| `STRIPE_WEBHOOK_SECRET`        | Billing on       | Webhook signing secret for `POST /v1/billing/webhook`                                              |
+| `STRIPE_PRICE_PREMIUM_MONTHLY` | Billing on       | Stripe Price id for £1.99/mo (plain Worker var)                                                    |
+| `STRIPE_PUBLISHABLE_KEY`       | No               | Optional publishable key (Checkout redirect usually enough)                                        |
+| `ANALYTICS_ALERT_EMAIL`        | No               | Resend destination for analytics alerts + weekly digests                                           |
+| `ANALYTICS_IP_SALT`            | No               | Optional salt for IP hashing (defaults unused; SHA-256 of IP)                                      |
+
+### Encore Premium (Stripe)
+
+Account-tied subscription with a **7-day free trial**, then the monthly Price in Stripe (target £1.99 GBP). Routes: `GET /v1/billing/entitlement`, `POST /v1/billing/checkout`, `POST /v1/billing/portal`, `POST /v1/billing/webhook`. Web: `/premium` + Account → Manage subscription. Phase 1 product gate: catalogue **Generate more** / endless. See ADR `0016-encore-premium`. Register UK VAT before enabling Stripe Tax `automatic_tax`.
 
 ### First-party analytics
 
@@ -194,24 +203,24 @@ ENCORE_ENV=staging npm run auth:grant-role -- you@example.com developer
 
 ### Auth flows (`ENABLE_ACCOUNTS=true`)
 
-| Flow                                 | Endpoint surface                                         | From-address         |
-| ------------------------------------ | -------------------------------------------------------- | -------------------- |
-| Email + password (sign-up / sign-in) | Better Auth `/api/auth/*`                                | —                    |
-| Email verification                   | BA + Resend                                              | `verify@encore.casa` |
-| Magic link sign-in                   | BA magicLink plugin                                      | `magic@encore.casa`  |
-| Password reset                       | BA `sendResetPassword`                                   | `reset@encore.casa`  |
-| Google OAuth                         | BA social provider (when `GOOGLE_*` set)                 | —                    |
-| Turnstile + lockout + HIBP           | `POST /v1/auth/preflight` (+ `login-result`)             | —                    |
-| Account settings                     | `/v1/account/*` + SPA `/account`                         | —                    |
-| Guest claim after login              | `POST /v1/auth/claim` (claim-once → 409)                 | —                    |
-| Sign-out                             | BA + `POST /v1/auth/sign-out` (rotates `encore_session`) | —                    |
+| Flow                                 | Endpoint surface                                         | From-address              |
+| ------------------------------------ | -------------------------------------------------------- | ------------------------- |
+| Email + password (sign-up / sign-in) | Better Auth `/api/auth/*`                                | —                         |
+| Email verification                   | BA + Resend                                              | `verify@encore.casa`      |
+| Magic link sign-in                   | BA magicLink plugin                                      | `magic@encore.casa`       |
+| Password reset                       | BA `sendResetPassword`                                   | `reset@encore.casa`       |
+| Google OAuth                         | BA social provider (when `GOOGLE_*` set)                 | —                         |
+| Turnstile + lockout + HIBP           | `POST /v1/auth/preflight` (+ `login-result`)             | —                         |
+| Account settings                     | `/v1/account/*` + SPA `/account`                         | —                         |
+| Guest claim after login              | `POST /v1/auth/claim` (claim-once → 409)                 | —                         |
+| Sign-out                             | BA + `POST /v1/auth/sign-out` (rotates `encore_session`) | —                         |
 | Contact form                         | `POST /v1/contact` + admin `/admin/contact`              | `enquiry@` / `bugreport@` |
 
 Contact submissions are staff-only (`contact_submissions`, FORCE RLS, no `encore_app` grants). Notify **To** addresses are stored in `contact_notify_emails` and edited in the admin Contact page (default seed `Humzab1711@hotmail.com`). Submitters get a confirmation email with a ticket number (`ENQ-…` / `BUG-…`).
 
 Password sign-in requires a verified email. Passwords: min 8 / max 128 + HIBP. Lockout: 10 failures / 10 minutes per email+IP. BA sessions expire in ~24 hours with `updateAge` rotation (5m); the web keepalive pings `/v1/auth/me` while the tab is visible and that endpoint forwards Better Auth `Set-Cookie` headers so the browser cookie jar stays warm. Canonical host is apex `encore.casa` (`www` → apex). Staging Worker crons are off. Anon play sessions (`encore_session` / `POST /v1/session`) stay separate from Better Auth sessions.
 
-Zip dailies always use `dailySeed(gameId, date, difficulty)` in the generate worker. Rows in `daily_index` are optional archive/history metadata and do **not** override client generation.
+Stitch dailies always use `dailySeed(gameId, date, difficulty)` in the generate worker. Rows in `daily_index` are optional archive/history metadata and do **not** override client generation.
 
 In `ENVIRONMENT=development` without `RESEND_API_KEY`, auth links are logged to the Worker console (dev from may be `onboarding@resend.dev`). Staging/production must send from `@encore.casa` only.
 
@@ -261,11 +270,11 @@ See [docs/launch-checklist.md](docs/launch-checklist.md). Minimum:
 
 ## Database clear / reset
 
-| Command | What it does |
-| ------- | ------------ |
-| `npm run db:clear:test` | Removes `@seed.encore.local` demo users (+ cascaded LB) and stub `daily_index` |
+| Command                       | What it does                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------------- |
+| `npm run db:clear:test`       | Removes `@seed.encore.local` demo users (+ cascaded LB) and stub `daily_index`  |
 | `npm run db:clear:all -- yes` | Truncates all app tables; keeps schema + migrations. **Blocked on production.** |
-| `npm run db:reset` | `clear:all` + migrate (empty slate) |
-| `npm run db:reset:seed` | Same as reset, then `db:seed` |
+| `npm run db:reset`            | `clear:all` + migrate (empty slate)                                             |
+| `npm run db:reset:seed`       | Same as reset, then `db:seed`                                                   |
 
 Preview: `npm run db:clear:test -- preview` / `npm run db:clear:all -- preview`. Staging: `ENCORE_ENV=staging npm run db:clear:test -- yes`. Never wipe production — use a Neon branch or restore.

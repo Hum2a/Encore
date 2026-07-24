@@ -5,7 +5,7 @@ import { AdminPage } from './shell.js';
 export function AdminContent() {
   const [counts, setCounts] = useState<Record<string, unknown>[]>([]);
   const [entries, setEntries] = useState<Record<string, unknown>[]>([]);
-  const [form, setForm] = useState({ gameId: 'zip', date: '', difficulty: 'medium', seed: '' });
+  const [form, setForm] = useState({ gameId: 'stitch', date: '', difficulty: 'medium', seed: '' });
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
@@ -52,7 +52,8 @@ export function AdminContent() {
         </tbody>
       </table>
       <p className="admin-shell__muted">
-        Long generation stays CLI: <code>npm run pool:generate</code> / <code>zip:catalogue</code>
+        Long generation stays CLI: <code>npm run pool:generate</code> /{' '}
+        <code>stitch:catalogue</code>
       </p>
       <button
         type="button"

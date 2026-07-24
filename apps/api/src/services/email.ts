@@ -1,4 +1,5 @@
 import type { ApiEnv } from '../env.js';
+import { webOrigin } from '../env.js';
 import { createDbPool } from '../db/client.js';
 import { recordEmailEvent } from './admin.js';
 
@@ -26,21 +27,28 @@ export function resolveEmailFrom(env: ApiEnv, kind: EmailKind): string {
   return DEFAULT_FROM[kind];
 }
 
-function brandHtml(title: string, bodyHtml: string, ctaUrl: string, ctaLabel: string): string {
+function brandHtml(
+  env: ApiEnv,
+  title: string,
+  bodyHtml: string,
+  ctaUrl: string,
+  ctaLabel: string,
+): string {
+  const logoUrl = `${webOrigin(env).replace(/\/$/, '')}/icon-192.png`;
   return `<!doctype html>
 <html lang="en">
-<body style="margin:0;padding:0;background:#f6f1e8;font-family:Georgia,'Times New Roman',serif;color:#1c1917;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f1e8;padding:32px 16px;">
+<body style="margin:0;padding:0;background:#f4f6fb;font-family:Georgia,'Times New Roman',serif;color:#0f1219;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6fb;padding:32px 16px;">
     <tr><td align="center">
-      <table role="presentation" width="100%" style="max-width:480px;background:#fffdf8;border:1px solid #e7e0d4;border-radius:12px;padding:28px 24px;">
+      <table role="presentation" width="100%" style="max-width:480px;background:#ffffff;border:1px solid #d8dee9;border-radius:12px;padding:28px 24px;">
         <tr><td>
-          <p style="margin:0 0 8px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#78716c;">Encore</p>
+          <img src="${logoUrl}" width="48" height="48" alt="Encore" style="display:block;margin:0 0 16px;border-radius:11px;" />
           <h1 style="margin:0 0 16px;font-size:28px;line-height:1.15;font-weight:700;">${title}</h1>
           ${bodyHtml}
           <p style="margin:24px 0;">
-            <a href="${ctaUrl}" style="display:inline-block;background:#c45c26;color:#fff;text-decoration:none;font-family:system-ui,sans-serif;font-weight:600;font-size:15px;padding:12px 18px;border-radius:8px;">${ctaLabel}</a>
+            <a href="${ctaUrl}" style="display:inline-block;background:#191140;color:#fff;text-decoration:none;font-family:system-ui,sans-serif;font-weight:600;font-size:15px;padding:12px 18px;border-radius:8px;">${ctaLabel}</a>
           </p>
-          <p style="margin:0;font-size:13px;line-height:1.5;color:#78716c;font-family:system-ui,sans-serif;">If the button does not work, paste this link into your browser:<br/><a href="${ctaUrl}" style="color:#c45c26;word-break:break-all;">${ctaUrl}</a></p>
+          <p style="margin:0;font-size:13px;line-height:1.5;color:#5c6578;font-family:system-ui,sans-serif;">If the button does not work, paste this link into your browser:<br/><a href="${ctaUrl}" style="color:#191140;word-break:break-all;">${ctaUrl}</a></p>
         </td></tr>
       </table>
     </td></tr>
@@ -113,6 +121,7 @@ export async function sendMagicLinkEmail(
   const subject = 'Your Encore sign-in link';
   const text = `Sign in to Encore with this link (expires soon):\n\n${url}\n\nIf you did not request this, you can ignore this email.`;
   const html = brandHtml(
+    env,
     'Sign in to Encore',
     `<p style="margin:0 0 12px;font-size:16px;line-height:1.5;font-family:system-ui,sans-serif;">Use this one-time link to continue. It expires shortly.</p>`,
     url,
@@ -129,6 +138,7 @@ export async function sendVerificationEmail(
   const subject = 'Confirm your Encore account';
   const text = `Confirm your Encore account:\n\n${url}\n\nYou must verify before signing in with a password.`;
   const html = brandHtml(
+    env,
     'Confirm your account',
     `<p style="margin:0 0 12px;font-size:16px;line-height:1.5;font-family:system-ui,sans-serif;">Thanks for joining Encore. Confirm your email to finish setting up your account - required before password sign-in.</p>`,
     url,
@@ -145,6 +155,7 @@ export async function sendPasswordResetEmail(
   const subject = 'Reset your Encore password';
   const text = `Reset your Encore password:\n\n${url}\n\nIf you did not request a reset, you can ignore this email.`;
   const html = brandHtml(
+    env,
     'Reset your password',
     `<p style="margin:0 0 12px;font-size:16px;line-height:1.5;font-family:system-ui,sans-serif;">We received a request to reset your password. This link expires shortly.</p>`,
     url,

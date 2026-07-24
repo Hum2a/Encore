@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@encore/engine-core": "*",
-    "@encore/game-wend": "*",
+    "@encore/game-weave": "*",
     "@encore/shared": "*"
   },
   "devDependencies": {

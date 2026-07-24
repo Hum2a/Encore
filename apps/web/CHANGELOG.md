@@ -4,7 +4,7 @@
 
 ### Minor Changes
 
-- 0ae4280: First public launch: Zip, Patches, and Wend with daily/practice/catalogue/archive, accounts, soft leaderboards, and a static What’s New board.
+- 0ae4280: First public launch: Stitch, Quilt, and Weave with daily/practice/catalogue/archive, accounts, soft leaderboards, and a static What’s New board.
 
 ### Patch Changes
 
@@ -13,9 +13,9 @@
   - @encore/engine-core@0.1.0
   - @encore/ui-kit@0.1.0
   - @encore/analytics@0.1.0
-  - @encore/game-zip@0.1.0
-  - @encore/game-wend@0.1.0
-  - @encore/game-patches@0.1.0
+  - @encore/game-stitch@0.1.0
+  - @encore/game-weave@0.1.0
+  - @encore/game-quilt@0.1.0
 
 ## 0.0.1
 

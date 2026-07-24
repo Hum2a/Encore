@@ -3,14 +3,14 @@ const STORE = 'catalogue-progress';
 const VERSION = 2;
 const PLAY_STORE = 'play-state';
 
-export const ZIP_CATALOGUE_VERSION = 'zip-v2';
-export const WEND_CATALOGUE_VERSION = 'wend-v1';
-export const PATCHES_CATALOGUE_VERSION = 'patches-v1';
+export const STITCH_CATALOGUE_VERSION = 'stitch-v2';
+export const WEAVE_CATALOGUE_VERSION = 'weave-v1';
+export const QUILT_CATALOGUE_VERSION = 'quilt-v1';
 
 export function catalogueVersionForGame(gameId: string): string {
-  if (gameId === 'wend') return WEND_CATALOGUE_VERSION;
-  if (gameId === 'patches') return PATCHES_CATALOGUE_VERSION;
-  return ZIP_CATALOGUE_VERSION;
+  if (gameId === 'weave') return WEAVE_CATALOGUE_VERSION;
+  if (gameId === 'quilt') return QUILT_CATALOGUE_VERSION;
+  return STITCH_CATALOGUE_VERSION;
 }
 
 export interface CatalogueCompletion {

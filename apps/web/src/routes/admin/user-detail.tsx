@@ -1,9 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link, useOutletContext, useParams } from 'react-router-dom';
-import { ROLES } from '@encore/shared';
+import { ROLES, type BillingEntitlement } from '@encore/shared';
 import type { AuthUser } from '../../lib/auth-client.js';
 import { adminApi } from '../../lib/admin-api.js';
 import { AdminPage } from './shell.js';
+
+function formatWhen(iso: unknown, len = 19): string {
+  if (iso == null) return '-';
+  return String(iso).slice(0, len).replace('T', ' ');
+}
 
 export function AdminUserDetail() {
   const { id = '' } = useParams();
@@ -15,6 +20,7 @@ export function AdminUserDetail() {
   const [err, setErr] = useState<string | null>(null);
   const [lb, setLb] = useState<Record<string, unknown> | null>(null);
   const [busy, setBusy] = useState(false);
+  const [giftDays, setGiftDays] = useState('30');
 
   function reload() {
     void adminApi
@@ -47,7 +53,9 @@ export function AdminUserDetail() {
       <AdminPage title="User">
         <p className="admin-page__error">{err}</p>
         <p>
-          <Link to="/admin/users">← Users</Link>
+          <Link to="/admin/users" className="admin-back">
+            ← Users
+          </Link>
         </p>
       </AdminPage>
     );
@@ -61,10 +69,64 @@ export function AdminUserDetail() {
   const user = data.user as Record<string, unknown>;
   const plays = (data.plays as Record<string, unknown>[]) ?? [];
   const streaks = (data.streaks as Record<string, unknown>[]) ?? [];
+  const premium = (data.premium as BillingEntitlement | undefined) ?? null;
   const currentRole = String(user.role);
   const roleOptions = ROLES.filter((r) => assignable.includes(r) || r === currentRole);
   const isSelf = actor.id === id;
   const roleDirty = role !== currentRole;
+  const displayName = user.name ? String(user.name) : null;
+  const premiumEnds =
+    premium?.renewsAt != null
+      ? formatWhen(premium.renewsAt)
+      : premium?.entitled && premium.source === 'comp'
+        ? 'Until revoked'
+        : '-';
+
+  async function giftPremium(days: number | null) {
+    const label =
+      days == null
+        ? 'lifetime (until revoked) complimentary Premium'
+        : `${days}-day complimentary Premium`;
+    if (!window.confirm(`Gift ${label} to ${String(user.email)}?`)) return;
+    setBusy(true);
+    setMsg(null);
+    setErr(null);
+    try {
+      const res = await adminApi.giftPremium(id, days);
+      setData((prev) => (prev ? { ...prev, premium: res.premium } : prev));
+      setMsg(
+        days == null
+          ? 'Gifted lifetime complimentary Premium'
+          : `Gifted ${days}-day complimentary Premium`,
+      );
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : 'Gift failed');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function revokeComp() {
+    if (
+      !window.confirm(
+        `Revoke complimentary Premium for ${String(user.email)}?\n\nStripe subscriptions are not affected.`,
+      )
+    ) {
+      return;
+    }
+    setBusy(true);
+    setMsg(null);
+    setErr(null);
+    try {
+      const res = await adminApi.revokePremium(id);
+      setData((prev) => (prev ? { ...prev, premium: res.premium } : prev));
+      setMsg('Complimentary Premium revoked');
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : 'Revoke failed');
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function saveRole() {
     if (!roleDirty) return;
@@ -93,190 +155,330 @@ export function AdminUserDetail() {
 
   return (
     <AdminPage title={String(user.email)}>
-      <p>
-        <Link to="/admin/users">← Users</Link>
-      </p>
-      <dl className="admin-dl">
-        <dt>Name</dt>
-        <dd>{user.name ? String(user.name) : '-'}</dd>
-        <dt>Role</dt>
-        <dd>{currentRole}</dd>
-        <dt>Verified</dt>
-        <dd>{user.email_verified ? 'yes' : 'no'}</dd>
-        <dt>BA sessions</dt>
-        <dd>{String(data.baSessionCount)}</dd>
-        <dt>Created</dt>
-        <dd>{String(user.created_at).slice(0, 19)}</dd>
-      </dl>
+      <div className="admin-user">
+        <Link to="/admin/users" className="admin-back">
+          ← Users
+        </Link>
 
-      <h2>Account</h2>
-      <div className="admin-toolbar">
-        <label>
-          Role{' '}
-          <select
-            value={role}
-            disabled={busy || assignable.length === 0}
-            onChange={(e) => setRole(e.target.value)}
-          >
-            {roleOptions.map((r) => (
-              <option key={r} value={r} disabled={!assignable.includes(r)}>
-                {r}
-                {!assignable.includes(r) ? ' (locked)' : ''}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button
-          type="button"
-          className="encore-focus-ring"
-          disabled={!roleDirty || busy}
-          onClick={() => void saveRole()}
-        >
-          {busy ? 'Saving…' : 'Save role'}
-        </button>
-        <button
-          type="button"
-          className="encore-focus-ring"
-          disabled={busy}
-          onClick={() => {
-            void adminApi
-              .revokeSessions(id)
-              .then(() => {
-                setMsg('Better Auth sessions revoked');
-                reload();
-              })
-              .catch((e: Error) => setErr(e.message));
-          }}
-        >
-          Revoke BA sessions
-        </button>
-        <button
-          type="button"
-          className="encore-focus-ring"
-          disabled={busy || Boolean(user.email_verified)}
-          onClick={() => {
-            void adminApi
-              .resendVerification(id)
-              .then((r) => setMsg(`Resend: ${r.status}`))
-              .catch((e: Error) => setErr(e.message));
-          }}
-        >
-          Resend verify
-        </button>
+        <header className="admin-user__hero">
+          <div className="admin-user__identity">
+            {displayName && <p className="admin-user__name">{displayName}</p>}
+            <p className="admin-user__meta">
+              Joined {formatWhen(user.created_at)}
+              {isSelf ? ' · your account' : ''}
+            </p>
+          </div>
+          <div className="admin-user__badges">
+            <span className={`admin-badge admin-badge--role-${currentRole}`}>{currentRole}</span>
+            <span
+              className={`admin-badge${user.email_verified ? ' admin-badge--ok' : ' admin-badge--warn'}`}
+            >
+              {user.email_verified ? 'Verified' : 'Unverified'}
+            </span>
+            <span className={`admin-badge${premium?.entitled ? ' admin-badge--premium' : ''}`}>
+              {premium?.entitled ? 'Premium' : 'Free'}
+            </span>
+          </div>
+        </header>
+
+        <div className="admin-kpi-grid admin-user__kpis">
+          <div className="admin-kpi">
+            <span>Role</span>
+            <strong>{currentRole}</strong>
+          </div>
+          <div className="admin-kpi">
+            <span>BA sessions</span>
+            <strong>{String(data.baSessionCount)}</strong>
+          </div>
+          <div className="admin-kpi">
+            <span>Premium</span>
+            <strong>{premium?.entitled ? premium.plan : 'free'}</strong>
+          </div>
+          <div className="admin-kpi">
+            <span>Source</span>
+            <strong>{premium?.source ?? 'none'}</strong>
+          </div>
+        </div>
+
+        {(err || msg) && (
+          <div className="admin-user__flash" role="status">
+            {err && <p className="admin-page__error">{err}</p>}
+            {msg && !err && <p className="admin-flash--ok">{msg}</p>}
+          </div>
+        )}
+
+        <div className="admin-user__grid">
+          <section className="admin-panel">
+            <div className="admin-panel__header">
+              <h2 className="admin-panel__title">Account</h2>
+              <p className="admin-panel__lede">Role, sessions, and verification.</p>
+            </div>
+            <div className="admin-toolbar">
+              <label className="admin-field">
+                <span className="admin-field__label">Role</span>
+                <select
+                  value={role}
+                  disabled={busy || assignable.length === 0}
+                  onChange={(e) => setRole(e.target.value)}
+                >
+                  {roleOptions.map((r) => (
+                    <option key={r} value={r} disabled={!assignable.includes(r)}>
+                      {r}
+                      {!assignable.includes(r) ? ' (locked)' : ''}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button
+                type="button"
+                className="admin-btn admin-btn--primary encore-focus-ring"
+                disabled={!roleDirty || busy}
+                onClick={() => void saveRole()}
+              >
+                {busy && roleDirty ? 'Saving…' : 'Save role'}
+              </button>
+            </div>
+            <div className="admin-toolbar">
+              <button
+                type="button"
+                className="admin-btn encore-focus-ring"
+                disabled={busy}
+                onClick={() => {
+                  void adminApi
+                    .revokeSessions(id)
+                    .then(() => {
+                      setMsg('Better Auth sessions revoked');
+                      reload();
+                    })
+                    .catch((e: Error) => setErr(e.message));
+                }}
+              >
+                Revoke BA sessions
+              </button>
+              <button
+                type="button"
+                className="admin-btn encore-focus-ring"
+                disabled={busy || Boolean(user.email_verified)}
+                onClick={() => {
+                  void adminApi
+                    .resendVerification(id)
+                    .then((r) => setMsg(`Resend: ${r.status}`))
+                    .catch((e: Error) => setErr(e.message));
+                }}
+              >
+                Resend verify
+              </button>
+            </div>
+            {isSelf && (
+              <p className="admin-shell__muted">
+                Avoid demoting yourself - you’d lose admin access.
+              </p>
+            )}
+          </section>
+
+          <section className="admin-panel">
+            <div className="admin-panel__header">
+              <h2 className="admin-panel__title">Premium</h2>
+              <p className="admin-panel__lede">
+                Complimentary gifts work even when Stripe billing is off. Paid subscriptions are not
+                cancelled by revoke.
+              </p>
+            </div>
+            <dl className="admin-dl admin-dl--compact">
+              <dt>Entitled</dt>
+              <dd>{premium?.entitled ? 'Yes' : 'No'}</dd>
+              <dt>Status</dt>
+              <dd>{premium?.status ?? 'none'}</dd>
+              <dt>Ends</dt>
+              <dd>{premiumEnds}</dd>
+              <dt>Billing flag</dt>
+              <dd>{premium?.billingEnabled ? 'On' : 'Off'}</dd>
+            </dl>
+            <div className="admin-product-tabs" role="group" aria-label="Gift duration">
+              {[7, 30, 90].map((d) => (
+                <button
+                  key={d}
+                  type="button"
+                  className="admin-chip encore-focus-ring"
+                  disabled={busy}
+                  onClick={() => void giftPremium(d)}
+                >
+                  Gift {d}d
+                </button>
+              ))}
+              <button
+                type="button"
+                className="admin-chip encore-focus-ring"
+                disabled={busy}
+                onClick={() => void giftPremium(null)}
+              >
+                Lifetime
+              </button>
+            </div>
+            <div className="admin-toolbar">
+              <label className="admin-field">
+                <span className="admin-field__label">Custom days</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={3650}
+                  value={giftDays}
+                  disabled={busy}
+                  onChange={(e) => setGiftDays(e.target.value)}
+                  className="admin-field__narrow"
+                />
+              </label>
+              <button
+                type="button"
+                className="admin-btn admin-btn--primary encore-focus-ring"
+                disabled={busy}
+                onClick={() => {
+                  const n = Number(giftDays);
+                  if (!Number.isFinite(n) || n < 1 || n > 3650) {
+                    setErr('Days must be between 1 and 3650');
+                    return;
+                  }
+                  void giftPremium(Math.floor(n));
+                }}
+              >
+                Gift custom
+              </button>
+              <button
+                type="button"
+                className="admin-btn admin-btn--danger encore-focus-ring"
+                disabled={busy}
+                onClick={() => void revokeComp()}
+              >
+                Revoke comp
+              </button>
+            </div>
+          </section>
+
+          <section className="admin-panel">
+            <div className="admin-panel__header">
+              <h2 className="admin-panel__title">Leaderboard</h2>
+              <p className="admin-panel__lede">
+                {lb
+                  ? `${String(lb.displayName || '-')} · opt-in ${lb.optIn ? 'yes' : 'no'}${lb.hidden ? ' · hidden' : ''}`
+                  : 'No leaderboard profile'}
+              </p>
+            </div>
+            <div className="admin-toolbar">
+              <button
+                type="button"
+                className="admin-btn encore-focus-ring"
+                disabled={busy}
+                onClick={() =>
+                  void adminApi
+                    .leaderboardHide(id, true)
+                    .then(() => {
+                      setMsg('Hidden from boards');
+                      reload();
+                    })
+                    .catch((e: Error) => setErr(e.message))
+                }
+              >
+                Hide on boards
+              </button>
+              <button
+                type="button"
+                className="admin-btn encore-focus-ring"
+                disabled={busy}
+                onClick={() =>
+                  void adminApi
+                    .leaderboardHide(id, false)
+                    .then(() => {
+                      setMsg('Unhidden');
+                      reload();
+                    })
+                    .catch((e: Error) => setErr(e.message))
+                }
+              >
+                Unhide
+              </button>
+              <button
+                type="button"
+                className="admin-btn admin-btn--danger encore-focus-ring"
+                disabled={busy}
+                onClick={() => {
+                  if (!window.confirm('Force opt-out and purge rankings for this user?')) return;
+                  void adminApi
+                    .leaderboardForceOptOut(id)
+                    .then(() => {
+                      setMsg('Forced opt-out + rankings purged');
+                      reload();
+                    })
+                    .catch((e: Error) => setErr(e.message));
+                }}
+              >
+                Force opt-out
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <section className="admin-panel">
+          <div className="admin-panel__header">
+            <h2 className="admin-panel__title">Streaks</h2>
+          </div>
+          {streaks.length === 0 ? (
+            <p className="admin-shell__muted">No streaks yet.</p>
+          ) : (
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th>Game</th>
+                  <th>Current</th>
+                  <th>Max</th>
+                  <th>Last</th>
+                </tr>
+              </thead>
+              <tbody>
+                {streaks.map((s) => (
+                  <tr key={String(s.id)}>
+                    <td>{String(s.game_id)}</td>
+                    <td>{String(s.current_streak)}</td>
+                    <td>{String(s.max_streak)}</td>
+                    <td>{String(s.last_completed_date ?? '-')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </section>
+
+        <section className="admin-panel">
+          <div className="admin-panel__header">
+            <h2 className="admin-panel__title">Recent plays</h2>
+          </div>
+          {plays.length === 0 ? (
+            <p className="admin-shell__muted">No plays yet.</p>
+          ) : (
+            <table className="admin-table admin-table--flush">
+              <thead>
+                <tr>
+                  <th>Game</th>
+                  <th>Mode</th>
+                  <th>Status</th>
+                  <th>Seed</th>
+                  <th>When</th>
+                </tr>
+              </thead>
+              <tbody>
+                {plays.map((p) => (
+                  <tr key={String(p.id)}>
+                    <td>{String(p.game_id)}</td>
+                    <td>{String(p.mode)}</td>
+                    <td>{String(p.status)}</td>
+                    <td className="admin-mono">{String(p.seed).slice(0, 12)}…</td>
+                    <td>{formatWhen(p.created_at, 16)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </section>
       </div>
-      {isSelf && (
-        <p className="admin-shell__muted">This is your account - avoid demoting yourself.</p>
-      )}
-      {err && <p className="admin-page__error">{err}</p>}
-      {msg && (
-        <p className="admin-shell__muted" role="status">
-          {msg}
-        </p>
-      )}
-
-      <h2>Leaderboard</h2>
-      {lb ? (
-        <p className="admin-shell__muted">
-          {String(lb.displayName || '-')} · opt-in {lb.optIn ? 'yes' : 'no'}
-          {lb.hidden ? ' · hidden' : ''}
-        </p>
-      ) : (
-        <p className="admin-shell__muted">No leaderboard profile</p>
-      )}
-      <div className="admin-toolbar">
-        <button
-          type="button"
-          className="encore-focus-ring"
-          onClick={() =>
-            void adminApi
-              .leaderboardHide(id, true)
-              .then(() => {
-                setMsg('Hidden from boards');
-                reload();
-              })
-              .catch((e: Error) => setErr(e.message))
-          }
-        >
-          Hide on boards
-        </button>
-        <button
-          type="button"
-          className="encore-focus-ring"
-          onClick={() =>
-            void adminApi
-              .leaderboardHide(id, false)
-              .then(() => {
-                setMsg('Unhidden');
-                reload();
-              })
-              .catch((e: Error) => setErr(e.message))
-          }
-        >
-          Unhide
-        </button>
-        <button
-          type="button"
-          className="encore-focus-ring"
-          onClick={() => {
-            if (!window.confirm('Force opt-out and purge rankings for this user?')) return;
-            void adminApi
-              .leaderboardForceOptOut(id)
-              .then(() => {
-                setMsg('Forced opt-out + rankings purged');
-                reload();
-              })
-              .catch((e: Error) => setErr(e.message));
-          }}
-        >
-          Force opt-out
-        </button>
-      </div>
-
-      <h2>Streaks</h2>
-      <table className="admin-table">
-        <thead>
-          <tr>
-            <th>Game</th>
-            <th>Current</th>
-            <th>Max</th>
-            <th>Last</th>
-          </tr>
-        </thead>
-        <tbody>
-          {streaks.map((s) => (
-            <tr key={String(s.id)}>
-              <td>{String(s.game_id)}</td>
-              <td>{String(s.current_streak)}</td>
-              <td>{String(s.max_streak)}</td>
-              <td>{String(s.last_completed_date ?? '-')}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-
-      <h2>Recent plays</h2>
-      <table className="admin-table">
-        <thead>
-          <tr>
-            <th>Game</th>
-            <th>Mode</th>
-            <th>Status</th>
-            <th>Seed</th>
-            <th>When</th>
-          </tr>
-        </thead>
-        <tbody>
-          {plays.map((p) => (
-            <tr key={String(p.id)}>
-              <td>{String(p.game_id)}</td>
-              <td>{String(p.mode)}</td>
-              <td>{String(p.status)}</td>
-              <td className="admin-mono">{String(p.seed).slice(0, 12)}…</td>
-              <td>{String(p.created_at).slice(0, 16)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
     </AdminPage>
   );
 }

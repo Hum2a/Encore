@@ -29,6 +29,8 @@ import { AdminProduct } from './routes/admin/product.js';
 import { AdminVisitor } from './routes/admin/visitor.js';
 import { AccountPage } from './routes/account.js';
 import { LeaderboardPage } from './routes/leaderboard.js';
+import { PremiumPage } from './routes/premium.js';
+import { LegacyGameRedirect, LEGACY_GAME_SLUGS } from './routes/legacy-game-redirect.js';
 
 export function App() {
   return (
@@ -39,6 +41,7 @@ export function App() {
       <Route path="/contact" element={<ContactPage />} />
       <Route path="/whats-new" element={<WhatsNewPage />} />
       <Route path="/account" element={<AccountPage />} />
+      <Route path="/premium" element={<PremiumPage />} />
       <Route path="/leaderboard" element={<LeaderboardPage />} />
       <Route path="/auth" element={<AuthSignIn />} />
       <Route path="/auth/sign-up" element={<AuthSignUp />} />
@@ -61,6 +64,12 @@ export function App() {
         <Route path="devtools" element={<AdminDevtools />} />
         <Route path="audit" element={<AdminAudit />} />
       </Route>
+      {LEGACY_GAME_SLUGS.map((slug) => (
+        <Route key={slug} path={`/${slug}/*`} element={<LegacyGameRedirect />} />
+      ))}
+      {LEGACY_GAME_SLUGS.map((slug) => (
+        <Route key={`${slug}-exact`} path={`/${slug}`} element={<LegacyGameRedirect />} />
+      ))}
       <Route path="/:game/catalogue" element={<CataloguePage />} />
       <Route path="/:game/settings" element={<GameSettingsPage />} />
       <Route path="/:game/leaderboard" element={<LeaderboardPage />} />

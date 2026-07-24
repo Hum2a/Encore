@@ -26,7 +26,7 @@ describe('API contracts', () => {
 
   it('parses start play request', () => {
     const payload = {
-      gameId: 'zip',
+      gameId: 'stitch',
       mode: 'daily' as const,
       difficulty: 'medium' as const,
       date: '2026-07-07',
@@ -45,7 +45,7 @@ describe('API contracts', () => {
 
   it('parses stats response', () => {
     const payload = {
-      gameId: 'zip',
+      gameId: 'stitch',
       plays: 10,
       wins: 8,
       winRate: 0.8,
@@ -58,7 +58,7 @@ describe('API contracts', () => {
 
   it('parses archive response', () => {
     const payload = {
-      gameId: 'zip',
+      gameId: 'stitch',
       entries: [
         { date: '2026-07-01', difficulty: 'easy' as const, completed: true, elapsedMs: 50_000 },
       ],
@@ -69,11 +69,11 @@ describe('API contracts', () => {
   it('parses share response', () => {
     const payload = {
       playId: '550e8400-e29b-41d4-a716-446655440002',
-      gameId: 'zip',
+      gameId: 'stitch',
       mode: 'daily' as const,
       difficulty: 'hard' as const,
       date: '2026-07-07',
-      seed: 'zip:daily:2026-07-07:hard',
+      seed: 'stitch:daily:2026-07-07:hard',
       elapsedMs: 60_000,
       shareUrl: 'https://encore.example/share/abc',
     };

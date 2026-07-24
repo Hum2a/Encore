@@ -35,8 +35,9 @@ routes = [
 ]
 # No crons on staging (analytics/auth maintenance prod-only).
 triggers = { crons = [] }
-vars = { VERSION = "0.1.0", ENVIRONMENT = "staging", WEB_ORIGIN = "https://staging.encore.casa", ENABLE_ACCOUNTS = "true", EMAIL_FROM = "Encore <hello@encore.casa>", ACCOUNT_DELETE_GRACE_DAYS = "14" }
-# Set ADMIN_EMAILS / DEVELOPER_EMAILS / TURNSTILE_* / GOOGLE_* via `wrangler secret put` or dashboard vars.
+vars = { VERSION = "0.1.0", ENVIRONMENT = "staging", WEB_ORIGIN = "https://staging.encore.casa", ENABLE_ACCOUNTS = "true", ENABLE_BILLING = "false", EMAIL_FROM = "Encore <hello@encore.casa>", ACCOUNT_DELETE_GRACE_DAYS = "14" }
+# Set ADMIN_EMAILS / DEVELOPER_EMAILS / TURNSTILE_* / GOOGLE_* / STRIPE_PRICE_PREMIUM_MONTHLY via dashboard vars.
+# STRIPE_SECRET_KEY / STRIPE_WEBHOOK_SECRET via secrets:sync. Flip ENABLE_BILLING=true when Price + webhook ready.
 
 [env.production]
 name = "encore-production"
@@ -47,4 +48,4 @@ routes = [
   { pattern = "www.encore.casa", custom_domain = true },
 ]
 triggers = { crons = ["0 * * * *"] }
-vars = { VERSION = "0.1.0", ENVIRONMENT = "production", WEB_ORIGIN = "https://encore.casa", ENABLE_ACCOUNTS = "true", EMAIL_FROM = "Encore <hello@encore.casa>", ACCOUNT_DELETE_GRACE_DAYS = "14" }
+vars = { VERSION = "0.1.0", ENVIRONMENT = "production", WEB_ORIGIN = "https://encore.casa", ENABLE_ACCOUNTS = "true", ENABLE_BILLING = "false", EMAIL_FROM = "Encore <hello@encore.casa>", ACCOUNT_DELETE_GRACE_DAYS = "14" }

@@ -35,7 +35,17 @@ export type ApiEnv = {
   /** Google OAuth */
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
+  /** Encore Premium (Stripe) */
+  ENABLE_BILLING?: string;
+  STRIPE_SECRET_KEY?: string;
+  STRIPE_WEBHOOK_SECRET?: string;
+  STRIPE_PRICE_PREMIUM_MONTHLY?: string;
+  STRIPE_PUBLISHABLE_KEY?: string;
 };
+
+export function billingEnabled(env: ApiEnv): boolean {
+  return env.ENABLE_BILLING === 'true' || env.ENABLE_BILLING === '1';
+}
 
 export type SessionVariables = {
   sessionId: string;

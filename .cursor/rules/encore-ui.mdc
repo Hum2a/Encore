@@ -13,14 +13,14 @@ When creating or editing UI in `apps/web` or `packages/ui-kit`:
 1. Use CSS variables from `packages/ui-kit/src/tokens/tokens.css` (`--encore-bg`, `--encore-ink`, `--encore-accent`, `--encore-font-display`, `--encore-radius`, etc.).
 2. **Never** rely on Tailwind utility classes for layout/chrome inside `packages/ui-kit` — they often do not ship in the web bundle (content scan miss). Result: full-width unstyled dialogs, single-column "grids", missing padding.
 3. Shared components must use semantic classes defined in `tokens.css` (e.g. `.encore-sheet`, `.encore-sheet__stats`, `.encore-focus-ring`) or plain CSS modules / `app.css`.
-4. In `apps/web`, prefer extending `.home-*`, `.zip-shell*`, `.auth-page*`, `.encore-sheet*` rather than one-off Tailwind stacks that diverge from the brand.
+4. In `apps/web`, prefer extending `.home-*`, `.encore-shell*`, `.auth-page*`, `.encore-sheet*` rather than one-off Tailwind stacks that diverge from the brand.
 
 ## Visual language
 
 - Light cool surface (`--encore-bg` / `--encore-surface`), ink text, blue accent — Fraunces for titles, Source Sans 3 for UI.
 - One composition per viewport/section; no dashboard clutter.
 - Modals: `.encore-sheet-backdrop` + `.encore-sheet`. Stats in a real CSS `grid` (`.encore-sheet__stats`). Actions are pill buttons (`.encore-sheet__btn`, primary = ink fill).
-- Game chrome (Zip): match `.zip-action` / `.zip-shell` proportions and tone.
+- Game chrome (Stitch): match `.zip-action` / `.encore-shell` proportions and tone.
 - Min 44×44px controls; focus via `.encore-focus-ring`.
 - Motion: short enter/solve animations only; honor `prefers-reduced-motion`.
 

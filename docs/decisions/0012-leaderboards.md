@@ -12,7 +12,7 @@ Spec §13.5 deferred competitive leaderboards because daily puzzles are determin
 
 ## Decision
 
-- Rank **daily mode** (same seed per game/date/difficulty) **and curated catalogue practice** tokens (`zip-cat-v2-*`, `wend-cat-v1-*`, `patches-cat-v1-*`).
+- Rank **daily mode** (same seed per game/date/difficulty) **and curated catalogue practice** tokens (`stitch-cat-v2-*`, `weave-cat-v1-*`, `quilt-cat-v1-*`).
 - **Do not** rank infinite practice UUIDs or post-catalogue bonus seeds.
 - Require a **signed-in account** and explicit **`leaderboard_opt_in`** to appear.
 - Publish to denormalized tables — do **not** open `plays` for cross-tenant reads:

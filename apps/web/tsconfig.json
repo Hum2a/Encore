@@ -14,9 +14,9 @@
     { "path": "../../packages/shared" },
     { "path": "../../packages/analytics" },
     { "path": "../../packages/engine-core" },
-    { "path": "../../packages/game-zip" },
-    { "path": "../../packages/game-wend" },
-    { "path": "../../packages/game-patches" },
+    { "path": "../../packages/game-stitch" },
+    { "path": "../../packages/game-weave" },
+    { "path": "../../packages/game-quilt" },
     { "path": "../../packages/ui-kit" }
   ]
 }

@@ -1,11 +1,11 @@
 import { makeRng, retrySeed } from '@encore/engine-core';
-import { encode, generatePuzzle, isUnique, wendGameModule } from '@encore/game-wend';
+import { encode, generatePuzzle, isUnique, weaveGameModule } from '@encore/game-weave';
 import type { Difficulty } from '@encore/engine-core';
 
 export const POOL_GENERATOR_READY = true;
 
 export interface PoolEntry {
-  readonly gameId: 'wend';
+  readonly gameId: 'weave';
   readonly difficulty: Difficulty;
   readonly encodedPuzzle: string;
   readonly generatorVersion: number;
@@ -20,7 +20,7 @@ export interface GeneratePoolOptions {
 }
 
 export function generatePoolEntries(opts: GeneratePoolOptions): PoolEntry[] {
-  const prefix = opts.seedPrefix ?? 'wend-pool';
+  const prefix = opts.seedPrefix ?? 'weave-pool';
   const out: PoolEntry[] = [];
   let i = 0;
   let guard = 0;
@@ -32,12 +32,12 @@ export function generatePoolEntries(opts: GeneratePoolOptions): PoolEntry[] {
       const rng = makeRng(seed);
       const { puzzle } = generatePuzzle({ seed, difficulty: opts.difficulty }, rng);
       if (!isUnique(puzzle)) continue;
-      const grade = wendGameModule.gradeDifficulty(puzzle);
+      const grade = weaveGameModule.gradeDifficulty(puzzle);
       out.push({
-        gameId: 'wend',
+        gameId: 'weave',
         difficulty: opts.difficulty,
         encodedPuzzle: encode(puzzle),
-        generatorVersion: wendGameModule.generatorVersion,
+        generatorVersion: weaveGameModule.generatorVersion,
         qualityScore: grade.score,
         seed,
       });
@@ -55,7 +55,7 @@ export function validatePoolEntry(
   entry: Pick<PoolEntry, 'encodedPuzzle' | 'generatorVersion'>,
 ): boolean {
   try {
-    const puzzle = wendGameModule.decode(entry.encodedPuzzle);
+    const puzzle = weaveGameModule.decode(entry.encodedPuzzle);
     if (puzzle.version !== entry.generatorVersion) return false;
     return isUnique(puzzle);
   } catch {

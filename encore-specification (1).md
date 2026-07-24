@@ -1,7 +1,7 @@
 # Encore — Product & Technical Specification
 
 > **Name:** `Encore` — locked. **Status:** v0.3 (scaffold-aligned). **Owner:** Humza.
-> Adapted to the Project Scaffold & Spec Template v0.4. Per-game specs (Zip first) implement the contracts here.
+> Adapted to the Project Scaffold & Spec Template v0.4. Per-game specs (Stitch first) implement the contracts here.
 
 **Stack (per your standard template):** TypeScript · React + Vite · Hono on Cloudflare Workers · Cloudflare Pages · Neon Postgres + **Drizzle** · **Better Auth** · **npm workspaces + Turborepo** · `concurrently` dev runner · Vitest + Playwright · Changesets · TypeDoc.
 
@@ -26,13 +26,13 @@
 
 Encore offers **infinite practice** and **replay of any past day** for grid logic puzzles — filling the gap left by suites that lock one puzzle per game per day. All puzzles are **self-generated and self-branded**; we own the genres (path-fill, rectangle-tiling, word-path), not anyone else's names, art, or puzzles.
 
-Launch games (build order): **Zip** (path), **Patches** (tiling), **Wend** (word-path) — all the same core problem, *cover the grid exactly once under constraints*, so they share one engine (~70% reuse). This is **mobile-heavy**: touch-first, 60 fps board interaction (§9).
+Launch games (build order): **Stitch** (path), **Quilt** (tiling), **Weave** (word-path) — all the same core problem, *cover the grid exactly once under constraints*, so they share one engine (~70% reuse). This is **mobile-heavy**: touch-first, 60 fps board interaction (§9).
 
 ### 2.1 The core insight
-A puzzle is a **pure function of a seed**: `generate(hash(version:gameId:date:difficulty))`. So **daily** = today's seed, **practice** = random seed (infinite), **replay any day** = that date's seed — **no puzzle storage needed**, it re-derives identically forever. Exception: **Wend** is generated offline into a **pre-validated pool** indexed by date (§7.4).
+A puzzle is a **pure function of a seed**: `generate(hash(version:gameId:date:difficulty))`. So **daily** = today's seed, **practice** = random seed (infinite), **replay any day** = that date's seed — **no puzzle storage needed**, it re-derives identically forever. Exception: **Weave** is generated offline into a **pre-validated pool** indexed by date (§7.4).
 
 ### 2.2 Branding & IP (non-negotiable)
-Own genres, own names, own puzzles. No third-party names/logos/colours/puzzles. Mechanics (Hamiltonian-path, exact-cover tiling, word-path) are public-domain genres. `Zip`/`Patches`/`Wend` = working genre names; finals confirmed per-game.
+Own genres, own names, own puzzles. No third-party names/logos/colours/puzzles. Mechanics (Hamiltonian-path, exact-cover tiling, word-path) are public-domain genres. `Stitch`/`Quilt`/`Weave` = working genre names; finals confirmed per-game.
 
 ---
 
@@ -50,9 +50,9 @@ Own genres, own names, own puzzles. No third-party names/logos/colours/puzzles. 
 
 | Game | Genre | On-the-fly? | Content dep | Solver core |
 |------|-------|-------------|-------------|-------------|
-| **Zip** | Hamiltonian path through ordered waypoints | Yes | None | Path DFS + waypoint order |
-| **Patches** | Partition into squares / tall / wide rects w/ size clues | Yes | None | Exact-cover / CSP |
-| **Wend** | Trace N words covering every open tile once, around walls | No — pool | Dictionary | Path DFS + dictionary exact-cover |
+| **Stitch** | Hamiltonian path through ordered waypoints | Yes | None | Path DFS + waypoint order |
+| **Quilt** | Partition into squares / tall / wide rects w/ size clues | Yes | None | Exact-cover / CSP |
+| **Weave** | Trace N words covering every open tile once, around walls | No — pool | Dictionary | Path DFS + dictionary exact-cover |
 
 ---
 
@@ -64,7 +64,7 @@ Own genres, own names, own puzzles. No third-party names/logos/colours/puzzles. 
 
 **What's New:** in-app changelog surface powered by **Herald** (your package), fed by the release pipeline (§9.4 build-process / release:board).
 
-**Accessibility (first-class):** colourblind-safe palettes + non-colour cues (patterns/labels) — essential for Patches regions & Wend colours; full keyboard play; ARIA; reduced-motion.
+**Accessibility (first-class):** colourblind-safe palettes + non-colour cues (patterns/labels) — essential for Quilt regions & Weave colours; full keyboard play; ARIA; reduced-motion.
 
 ---
 
@@ -83,7 +83,7 @@ Own genres, own names, own puzzles. No third-party names/logos/colours/puzzles. 
 apps/web (Pages, React+Vite, PWA) ──REST──► apps/api (Hono, Workers) ──► Neon (Drizzle, RLS)
         │  Web Worker: generation                     ▲ cron
         └── imports packages/engine-core + game-*      │
-tooling/pool-generator (offline → Neon, Wend) ─────────┘
+tooling/pool-generator (offline → Neon, Weave) ─────────┘
 ```
 
 ### 7.2 Monorepo layout (npm workspaces + TS project references)
@@ -110,7 +110,7 @@ encore/
 **Conventions (§4):** feature/domain folders (not type folders); shared types live only in `packages/shared`; framework-agnostic cores separate from adapters; `index.ts` barrels for public surface, deep imports discouraged; path aliases `@/...` (no `../../..`); kebab-case files, PascalCase components; tests co-located; each package owns `src/`, `package.json`, README; TS project references so `typecheck` = `tsc -b --pretty` is incremental.
 
 ### 7.3 Where generation runs
-Zip/Patches: client, in a **Web Worker** (UI free for 60 fps); deterministic, so daily+practice both client-side. Wend: **offline** pool (§7.4), fetched by date/random.
+Stitch/Quilt: client, in a **Web Worker** (UI free for 60 fps); deterministic, so daily+practice both client-side. Weave: **offline** pool (§7.4), fetched by date/random.
 
 ### 7.4 The game engine contract (engine-core)
 ```ts
@@ -132,7 +132,7 @@ A **game registry** (`register/getGame/listGames`) keeps app/api game-agnostic. 
 
 **Uniqueness harness** (shared, the codebase's most important invariant): `buildFullSolution → deriveClues → loop{ solve(cap=2); if 1 ship; if >1 addConstraint; if 0 reseed }`. Enforced in CI.
 
-**Wend pool:** `pool-generator` picks words → lays self-avoiding paths as an exact cover → places walls → `solve` against the broad validity dictionary (cap=2) → keep only unique → score → quality-filter → write to `puzzle_pool`; a cron keeps a buffer; `daily_index` pins each date.
+**Weave pool:** `pool-generator` picks words → lays self-avoiding paths as an exact cover → places walls → `solve` against the broad validity dictionary (cap=2) → keep only unique → score → quality-filter → write to `puzzle_pool`; a cron keeps a buffer; `daily_index` pins each date.
 
 **Difficulty grading (§7.5):** solver emits a trace (forced-technique count, backtrack depth, branching) → `DifficultyScore` → Easy/Medium/Hard by per-game thresholds. Not clue count.
 
@@ -161,7 +161,7 @@ A **game registry** (`register/getGame/listGames`) keeps app/api game-agnostic. 
 
 **Single input abstraction:** a `usePointerInput` hook using **Pointer Events only** (`pointerdown/move/up/cancel` + capture) — one codepath for mouse/touch/pen. Exposes `onCellPress/onDragEnterCell/onCellRelease/onLongPress` + live path. Games never touch raw events.
 
-**Touch rules:** drag-to-trace with back-track-to-undo (Zip/Wend) + tap-to-extend fallback; tap/cycle + long-press alt-action (Patches); `touch-action:none` (no scroll/zoom mid-drag); no double-tap-zoom / 300 ms delay; `user-select:none`, `-webkit-touch-callout:none`; nearest-cell snap tolerance; multi-touch suppressed during a trace; haptics (`navigator.vibrate`, gated by setting + reduced-motion).
+**Touch rules:** drag-to-trace with back-track-to-undo (Stitch/Weave) + tap-to-extend fallback; tap/cycle + long-press alt-action (Quilt); `touch-action:none` (no scroll/zoom mid-drag); no double-tap-zoom / 300 ms delay; `user-select:none`, `-webkit-touch-callout:none`; nearest-cell snap tolerance; multi-touch suppressed during a trace; haptics (`navigator.vibrate`, gated by setting + reduced-motion).
 
 **60 fps rendering:** path/region overlay on a dedicated SVG/canvas layer via `requestAnimationFrame` + coalesced pointer events — **not** React re-render per move; memoised geometry, recompute on resize only; code-split per game; reserve board space (no CLS).
 
@@ -212,7 +212,7 @@ Vitest (unit/integration) + Playwright (e2e/a11y/visual). Named scripts:
 
 ## 13. Non-functional
 
-**13.1 Perf** — gen < 50 ms off-thread; 60 fps drag on mid mobile; lazy game bundles; edge-cache Wend pool. **13.2 A11y** — WCAG-minded, ≥ 44 px, keyboard-complete, colourblind-safe + non-colour cues. **13.3 Privacy (UK/GDPR)** — anonymous by default, no PII without account, functional-only cookies, export/delete. **13.4 Security** — see §10. **13.5 Anti-cheat** — deterministic boards ⇒ **leaderboards out of scope v1**; personal stats don't need it. **13.6 i18n** — Zip/Patches language-neutral; Wend English v1, swappable dictionary.
+**13.1 Perf** — gen < 50 ms off-thread; 60 fps drag on mid mobile; lazy game bundles; edge-cache Weave pool. **13.2 A11y** — WCAG-minded, ≥ 44 px, keyboard-complete, colourblind-safe + non-colour cues. **13.3 Privacy (UK/GDPR)** — anonymous by default, no PII without account, functional-only cookies, export/delete. **13.4 Security** — see §10. **13.5 Anti-cheat** — deterministic boards ⇒ **leaderboards out of scope v1**; personal stats don't need it. **13.6 i18n** — Stitch/Quilt language-neutral; Weave English v1, swappable dictionary.
 
 ---
 
@@ -267,10 +267,10 @@ These stay in the template's toolbox; adding any is additive, not a rearchitectu
 | **P2** | `engine-core` (contract, RNG, uniqueness harness, difficulty grader, test kit) + `packages/shared` |
 | **P3** | `ui-kit` + app shells (responsive layout + touch/pointer input, PWA, session bootstrap) |
 | **P4** | Persistence + Auth + **RLS** (Drizzle schema v1, migrations, anon sessions, Better Auth flagged, `db:force-rls`/`db:rls:check`, `test:rls`, plays/stats/streak endpoints) |
-| **P5** | **Zip** (own spec) · **P6** Patches · **P7** Wend + pool pipeline |
+| **P5** | **Stitch** (own spec) · **P6** Quilt · **P7** Weave + pool pipeline |
 | **P8** | Polish: stats/streak/share, a11y + device pass, Herald What's-New surface, enable accounts, optional leaderboards |
 
-`encore-build-prompts.md` implements P0–P4; Zip's own spec implements P5.
+`encore-build-prompts.md` implements P0–P4; Stitch's own spec implements P5.
 
 ---
 
@@ -278,6 +278,6 @@ These stay in the template's toolbox; adding any is additive, not a rearchitectu
 1. **Styling** — **defaulted to Tailwind (app chrome/layout) + CSS custom-property design tokens (colourblind-safe)**; board overlay drawn in SVG/canvas regardless. Override if you'd prefer CSS Modules/vanilla.
 2. **Per-game final names** — confirmed in each game's spec.
 3. **License** — private v1; decide whether to open `engine-core` (then AGPL + canary).
-4. **Wend dictionaries** — **closed:** SCOWL-derived answer vs validity lists vendored in `@encore/game-wend` (ADR 0007).
+4. **Weave dictionaries** — **closed:** SCOWL-derived answer vs validity lists vendored in `@encore/game-weave` (ADR 0007).
 5. **Accounts at launch** — Better Auth enabled or flagged-off for v1.
 6. **Leaderboards** — confirm out-of-scope v1.

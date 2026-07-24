@@ -1,13 +1,13 @@
 import { dailySeed, practiceSeed, stubGameModule } from '@encore/engine-core';
-import { zipGameModule } from '@encore/game-zip';
-import { wendGameModule } from '@encore/game-wend';
-import { patchesGameModule } from '@encore/game-patches';
+import { stitchGameModule } from '@encore/game-stitch';
+import { weaveGameModule } from '@encore/game-weave';
+import { quiltGameModule } from '@encore/game-quilt';
 
 const modules = {
   stub: stubGameModule,
-  zip: zipGameModule,
-  wend: wendGameModule,
-  patches: patchesGameModule,
+  stitch: stitchGameModule,
+  weave: weaveGameModule,
+  quilt: quiltGameModule,
 } as const;
 
 self.onmessage = (event: MessageEvent) => {

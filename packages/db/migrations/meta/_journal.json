@@ -71,6 +71,20 @@
       "when": 9,
       "tag": "0009_contact",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 10,
+      "tag": "0010_billing",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 11,
+      "tag": "0011_rename_game_ids",
+      "breakpoints": true
     }
   ]
 }

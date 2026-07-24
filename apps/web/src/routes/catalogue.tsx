@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { BrandHomeLink } from '../components/brand-home-link.js';
 import {
   fetchGameCatalogue,
   hasGameCatalogue,
@@ -17,6 +18,7 @@ import {
   type CatalogueProgress,
 } from '../lib/catalogue-progress.js';
 import { track } from '../lib/analytics.js';
+import { fetchEntitlement } from '../lib/billing-api.js';
 import { enterDelay } from '../lib/enter-delay.js';
 import { hasPlayState, playStateKey } from '../lib/play-state-db.js';
 import { listPlayerGames } from '../games/registry.js';
@@ -38,7 +40,7 @@ function formatMs(ms: number): string {
 }
 
 export function CataloguePage() {
-  const { game = 'zip' } = useParams();
+  const { game = 'stitch' } = useParams();
   const navigate = useNavigate();
   const displayName =
     listPlayerGames().find((g) => g.id === game)?.displayName ??
@@ -48,6 +50,8 @@ export function CataloguePage() {
   const [inProgress, setInProgress] = useState<Record<string, boolean>>({});
   const [filter, setFilter] = useState<Filter>('all');
   const [page, setPage] = useState(0);
+  const [premiumEntitled, setPremiumEntitled] = useState(false);
+  const [billingEnabled, setBillingEnabled] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [generating, setGenerating] = useState(false);
@@ -99,10 +103,21 @@ export function CataloguePage() {
     };
   }, [game, reloadProgress]);
 
+  useEffect(() => {
+    void fetchEntitlement()
+      .then((e) => {
+        setBillingEnabled(e.billingEnabled);
+        setPremiumEntitled(e.entitled);
+      })
+      .catch(() => undefined);
+  }, [game]);
+
   const curatedTokens = useMemo(() => catalog?.puzzles.map((p) => p.token) ?? [], [catalog]);
   const cleared = progress ? curatedClearedCount(progress, curatedTokens) : 0;
   const total = catalog?.counts.total ?? curatedTokens.length;
-  const unlocked = endlessUnlocked(cleared, total);
+  const clearedAll = endlessUnlocked(cleared, total);
+  /** Premium (or trial) unlocks Generate more; clearing all curated is no longer enough alone. */
+  const canGenerateMore = !billingEnabled || premiumEntitled;
 
   const filtered = useMemo(() => {
     if (!catalog || !progress) return [];
@@ -124,7 +139,12 @@ export function CataloguePage() {
     `/${game}/practice?token=${encodeURIComponent(token)}&difficulty=${difficulty}`;
 
   async function onGenerateMore() {
-    if (!unlocked || !progress) return;
+    if (!progress) return;
+    if (!canGenerateMore) {
+      track('premium.generate_blocked', { gameId: game });
+      navigate('/premium');
+      return;
+    }
     setGenerating(true);
     try {
       const difficulty: Difficulty =
@@ -151,9 +171,7 @@ export function CataloguePage() {
         <p className="catalogue__error encore-enter" role="alert">
           {error ?? 'Catalogue unavailable'}
         </p>
-        <Link to="/" className="catalogue__back encore-enter encore-enter-delay-1">
-          ← Encore
-        </Link>
+        <BrandHomeLink back className="catalogue__back encore-enter encore-enter-delay-1" />
       </main>
     );
   }
@@ -162,14 +180,12 @@ export function CataloguePage() {
     <main className="catalogue">
       <header className="catalogue__header">
         <p className="encore-enter--soft">
-          <Link to="/" className="catalogue__back encore-focus-ring">
-            ← Encore
-          </Link>
+          <BrandHomeLink back className="catalogue__back encore-focus-ring" />
         </p>
         <div className="catalogue__title-row">
           <h1 className="catalogue__title encore-enter--brand">{displayName} catalogue</h1>
           <p
-            className={`catalogue__progress encore-enter encore-enter-delay-1${cleared > 0 ? ' catalogue__progress--lit' : ''}${unlocked ? ' catalogue__progress--complete' : ''}`}
+            className={`catalogue__progress encore-enter encore-enter-delay-1${cleared > 0 ? ' catalogue__progress--lit' : ''}${clearedAll ? ' catalogue__progress--complete' : ''}`}
             aria-live="polite"
           >
             {cleared} / {total} cleared
@@ -177,7 +193,7 @@ export function CataloguePage() {
         </div>
         <p className="catalogue__lede encore-enter encore-enter-delay-1">
           A curated set of practice puzzles. Progress is saved on this device
-          {unlocked ? ' - endless mode unlocked.' : '.'}
+          {canGenerateMore ? ' - endless Generate more unlocked.' : '.'}
         </p>
         <nav className="catalogue__modes encore-enter encore-enter-delay-2" aria-label="Game modes">
           <Link to={`/${game}`} className="catalogue__mode encore-focus-ring">
@@ -202,12 +218,16 @@ export function CataloguePage() {
       </header>
 
       <section
-        className={`catalogue__endless encore-enter encore-enter-delay-3${unlocked ? ' catalogue__endless--unlocked' : ''}`}
+        className={`catalogue__endless encore-enter encore-enter-delay-3${canGenerateMore ? ' catalogue__endless--unlocked' : ''}`}
         aria-label="Endless generation"
       >
-        {unlocked ? (
+        {canGenerateMore ? (
           <>
-            <p className="catalogue__banner">All 1000 cleared. Generate endless random puzzles.</p>
+            <p className="catalogue__banner">
+              {clearedAll
+                ? 'All curated puzzles cleared. Generate endless random puzzles.'
+                : 'Premium unlocked. Generate endless random puzzles anytime.'}
+            </p>
             <button
               type="button"
               className="catalogue__generate encore-focus-ring"
@@ -220,11 +240,12 @@ export function CataloguePage() {
         ) : (
           <>
             <p className="catalogue__banner catalogue__banner--muted">
-              Clear all {total} curated puzzles to unlock endless generation.
+              Endless Generate more is a Premium feature - 7 days free, then £1.99/month.
+              {clearedAll ? ' Nice work clearing the catalogue!' : ''}
             </p>
-            <button type="button" className="catalogue__generate" disabled>
-              Generate more
-            </button>
+            <Link to="/premium" className="catalogue__generate encore-focus-ring">
+              Unlock with Premium
+            </Link>
           </>
         )}
       </section>

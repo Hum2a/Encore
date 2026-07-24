@@ -25,6 +25,7 @@ import { createDbPool, insertSession } from './db/client.js';
 import type { Pool } from '@neondatabase/serverless';
 import { requireDb, requireSession } from './middleware/session.js';
 import { rateLimitAuth, rateLimitPlays } from './middleware/rate-limit.js';
+import { securityHeaders } from './middleware/security-headers.js';
 import { startPlay, completePlay, failPlay, getPlayById } from './services/plays.js';
 import { getStats, getArchive } from './services/stats.js';
 import { fetchDailyPuzzle, fetchPracticePuzzle } from './services/puzzles.js';
@@ -34,6 +35,7 @@ import { forwardSessionCookies } from './auth/forward-session-cookies.js';
 import { adminRoutes } from './routes/admin.js';
 import { contactRoutes } from './routes/contact.js';
 import { accountRoutes } from './routes/account.js';
+import { billingRoutes } from './routes/billing.js';
 import { friendsRoutes, leaderboardRoutes } from './routes/leaderboard.js';
 import { syncBootstrapRole } from './services/roles.js';
 import { ingestAnalytics, mergeVisitorToUser } from './services/analytics-ingest.js';
@@ -72,6 +74,8 @@ app.use('*', async (c, next) => {
     allowMethods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
   })(c, next);
 });
+
+app.use('*', securityHeaders);
 
 async function issuePlaySessionCookie(
   c: { req: { url: string }; header: (...args: never[]) => unknown },
@@ -279,7 +283,7 @@ app.get('/v1/archive/:game', async (c) => {
   return c.json(body);
 });
 
-/** Wend (and future pool games): resolve encoded puzzle from daily_index / puzzle_pool. */
+/** Weave (and future pool games): resolve encoded puzzle from daily_index / puzzle_pool. */
 app.use('/v1/puzzles/*', requireDb, requireSession);
 app.get('/v1/puzzles/:game', async (c) => {
   const gameId = c.req.param('game');
@@ -417,6 +421,7 @@ app.get('/v1/auth/me', requireDb, async (c) => {
 });
 
 app.route('/v1/account', accountRoutes);
+app.route('/v1/billing', billingRoutes);
 app.route('/v1/contact', contactRoutes);
 app.route('/v1/leaderboard', leaderboardRoutes);
 app.route('/v1/friends', friendsRoutes);

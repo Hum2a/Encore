@@ -23,6 +23,7 @@ TO encore_app;
 REVOKE ALL PRIVILEGES ON TABLE auth_session, auth_account, auth_verification FROM encore_app;
 REVOKE ALL PRIVILEGES ON TABLE admin_audit, email_events, auth_login_attempts, two_factor, passkey FROM encore_app;
 REVOKE ALL PRIVILEGES ON TABLE contact_submissions, contact_notify_emails FROM encore_app;
+REVOKE ALL PRIVILEGES ON TABLE stripe_webhook_events FROM encore_app;
 REVOKE ALL PRIVILEGES ON TABLE
   analytics_visitors, analytics_devices, analytics_events, analytics_play_paths,
   analytics_daily_rollups, analytics_bot_rejects, analytics_alert_state
@@ -405,4 +406,52 @@ CREATE POLICY leaderboard_catalogue_stats_write ON leaderboard_catalogue_stats F
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON leaderboard_catalogue TO encore_app;
 GRANT SELECT, INSERT, UPDATE, DELETE ON leaderboard_catalogue_stats TO encore_app;
+
+-- ── Billing (Encore Premium): users SELECT own; writes via owner/webhook ─────
+ALTER TABLE billing_customers ENABLE ROW LEVEL SECURITY;
+ALTER TABLE billing_customers FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS billing_customers_select ON billing_customers;
+DROP POLICY IF EXISTS billing_customers_service ON billing_customers;
+DROP POLICY IF EXISTS billing_customers_deny_write_app ON billing_customers;
+CREATE POLICY billing_customers_service ON billing_customers FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY billing_customers_select ON billing_customers FOR SELECT TO encore_app USING (
+  user_id::text = current_setting('app.current_user', true)
+);
+CREATE POLICY billing_customers_deny_write_app ON billing_customers AS RESTRICTIVE FOR INSERT TO encore_app
+  WITH CHECK (false);
+-- Restrictive UPDATE/DELETE for encore_app
+DROP POLICY IF EXISTS billing_customers_deny_update_app ON billing_customers;
+DROP POLICY IF EXISTS billing_customers_deny_delete_app ON billing_customers;
+CREATE POLICY billing_customers_deny_update_app ON billing_customers AS RESTRICTIVE FOR UPDATE TO encore_app
+  USING (false);
+CREATE POLICY billing_customers_deny_delete_app ON billing_customers AS RESTRICTIVE FOR DELETE TO encore_app
+  USING (false);
+
+ALTER TABLE subscriptions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE subscriptions FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS subscriptions_select ON subscriptions;
+DROP POLICY IF EXISTS subscriptions_service ON subscriptions;
+DROP POLICY IF EXISTS subscriptions_deny_insert_app ON subscriptions;
+DROP POLICY IF EXISTS subscriptions_deny_update_app ON subscriptions;
+DROP POLICY IF EXISTS subscriptions_deny_delete_app ON subscriptions;
+CREATE POLICY subscriptions_service ON subscriptions FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY subscriptions_select ON subscriptions FOR SELECT TO encore_app USING (
+  user_id::text = current_setting('app.current_user', true)
+);
+CREATE POLICY subscriptions_deny_insert_app ON subscriptions AS RESTRICTIVE FOR INSERT TO encore_app
+  WITH CHECK (false);
+CREATE POLICY subscriptions_deny_update_app ON subscriptions AS RESTRICTIVE FOR UPDATE TO encore_app
+  USING (false);
+CREATE POLICY subscriptions_deny_delete_app ON subscriptions AS RESTRICTIVE FOR DELETE TO encore_app
+  USING (false);
+
+ALTER TABLE stripe_webhook_events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE stripe_webhook_events FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS stripe_webhook_events_service ON stripe_webhook_events;
+DROP POLICY IF EXISTS stripe_webhook_events_deny_app ON stripe_webhook_events;
+CREATE POLICY stripe_webhook_events_service ON stripe_webhook_events FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY stripe_webhook_events_deny_app ON stripe_webhook_events AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+GRANT SELECT ON billing_customers, subscriptions TO encore_app;
 

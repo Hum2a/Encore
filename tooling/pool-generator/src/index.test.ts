@@ -11,7 +11,7 @@ describe('pool-generator', () => {
     expect(entries).toHaveLength(2);
     for (const e of entries) {
       expect(validatePoolEntry(e)).toBe(true);
-      expect(e.gameId).toBe('wend');
+      expect(e.gameId).toBe('weave');
     }
   });
 });

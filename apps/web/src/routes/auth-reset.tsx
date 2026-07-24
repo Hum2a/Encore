@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { BrandHomeLink } from '../components/brand-home-link.js';
 import { PasswordField } from '../components/password-field.js';
 import { TurnstileField } from '../components/turnstile-field.js';
 import { fetchAuthMeta, resetPassword } from '../lib/auth.js';
@@ -58,9 +59,7 @@ export function AuthReset() {
 
   return (
     <div className="auth-page">
-      <Link to="/" className="auth-page__back encore-focus-ring encore-enter--soft">
-        ← Encore
-      </Link>
+      <BrandHomeLink back className="auth-page__back encore-focus-ring encore-enter--soft" />
       <h1 className="auth-page__title encore-enter--brand">Choose a new password</h1>
       <form
         className="auth-page__form encore-enter encore-enter-delay-2"

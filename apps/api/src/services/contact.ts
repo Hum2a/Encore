@@ -16,14 +16,10 @@ async function sha256Hex(input: string): Promise<string> {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-export async function listNotifyEmails(
-  pool: Pool,
-): Promise<{ enquiry: string[]; bug: string[] }> {
+export async function listNotifyEmails(pool: Pool): Promise<{ enquiry: string[]; bug: string[] }> {
   return withAdminDb(pool, async (q) => {
     const rows = (
-      await q(
-        `SELECT kind, email FROM contact_notify_emails ORDER BY kind, lower(email)`,
-      )
+      await q(`SELECT kind, email FROM contact_notify_emails ORDER BY kind, lower(email)`)
     ).rows as { kind: string; email: string }[];
     const enquiry: string[] = [];
     const bug: string[] = [];
@@ -203,10 +199,7 @@ export async function listContactSubmissions(
     ).rows;
     const countParams = params.slice(0, -2);
     const [{ total } = { total: 0 }] = (
-      await q(
-        `SELECT count(*)::int AS total FROM contact_submissions ${whereSql}`,
-        countParams,
-      )
+      await q(`SELECT count(*)::int AS total FROM contact_submissions ${whereSql}`, countParams)
     ).rows as { total: number }[];
     return { submissions: rows, total: Number(total ?? 0) };
   });

@@ -2,7 +2,7 @@
 
 ![version](https://img.shields.io/badge/version-0.1.0-blue)
 
-Infinite practice + replay-any-day for daily grid logic puzzles (**Zip**, **Patches**, **Wend**).
+Infinite practice + replay-any-day for daily grid logic puzzles (**Stitch**, **Quilt**, **Weave**).
 
 ## Quick start
 
@@ -55,10 +55,10 @@ encore/
 │   ├── ui-kit         Board shell, pointer input
 │   ├── db             Drizzle schema + migrations
 │   ├── analytics      First-party analytics helpers
-│   ├── game-zip       Zip path-fill
-│   ├── game-patches   Patches rectangle tiling
-│   └── game-wend      Wend word-path
-└── tooling/pool-generator   Wend pool generation
+│   ├── game-stitch    Stitch path-fill
+│   ├── game-quilt     Quilt rectangle tiling
+│   └── game-weave     Weave word-path
+└── tooling/pool-generator   Weave pool generation
 ```
 
 ## Deploy
@@ -84,4 +84,4 @@ See [ENV.md](ENV.md) for per-env files, secrets (`secrets:sync` / `secrets:list`
 
 ## Launch status
 
-**Public games:** Zip, Patches, Wend (daily / practice / catalogue / archive / soft leaderboards). Accounts (Better Auth) on staging/production when `ENABLE_ACCOUNTS=true`. Platform through auth hardening, RLS, admin, and analytics is in place. First public cut targets **0.1.0**.
+**Public games:** Stitch, Quilt, Weave (daily / practice / catalogue / archive / soft leaderboards). Accounts (Better Auth) on staging/production when `ENABLE_ACCOUNTS=true`. Platform through auth hardening, RLS, admin, and analytics is in place. First public cut targets **0.1.0**.

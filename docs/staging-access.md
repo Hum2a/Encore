@@ -22,8 +22,8 @@ In [`apps/api/wrangler.toml`](../apps/api/wrangler.toml), staging uses `workers_
 
 Add a policy, e.g. **Allow staging staff**:
 
-| Action | Include |
-| ------ | ------- |
+| Action | Include                                                   |
+| ------ | --------------------------------------------------------- |
 | Allow  | Emails — `Humzab1711@hotmail.com` (add any other testers) |
 
 Optional: set a short session duration (e.g. 24h) so you re-auth periodically.

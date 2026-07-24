@@ -1,4 +1,5 @@
 import type { Pool } from '@neondatabase/serverless';
+import type { ApiEnv } from '../env.js';
 import { withAdminDb } from '../db/client.js';
 import { deleteUserAnalytics, exportUserAnalytics } from './analytics-admin.js';
 
@@ -133,7 +134,16 @@ export async function exportIdentityBundle(pool: Pool, userId: string) {
 }
 
 /** Hard purge identity; unlinks plays/streaks; clears analytics + BA rows. */
-export async function hardPurgeUser(pool: Pool, userId: string): Promise<void> {
+export async function hardPurgeUser(pool: Pool, userId: string, env?: ApiEnv): Promise<void> {
+  if (env) {
+    const { purgeBillingForUser } = await import('./billing.js');
+    await purgeBillingForUser(pool, env, userId);
+  } else {
+    await withAdminDb(pool, async (q) => {
+      await q(`DELETE FROM subscriptions WHERE user_id = $1`, [userId]);
+      await q(`DELETE FROM billing_customers WHERE user_id = $1`, [userId]);
+    });
+  }
   await withAdminDb(pool, async (q) => {
     const { rows } = await q(`SELECT email FROM users WHERE id = $1`, [userId]);
     const email = rows[0]?.email ? String(rows[0].email) : '';
@@ -155,7 +165,11 @@ export async function hardPurgeUser(pool: Pool, userId: string): Promise<void> {
   });
 }
 
-export async function purgeSoftDeletedUsers(pool: Pool, graceDays: number): Promise<number> {
+export async function purgeSoftDeletedUsers(
+  pool: Pool,
+  graceDays: number,
+  env?: ApiEnv,
+): Promise<number> {
   const ids = await withAdminDb(pool, async (q) => {
     const { rows } = await q(
       `SELECT id FROM users
@@ -166,7 +180,7 @@ export async function purgeSoftDeletedUsers(pool: Pool, graceDays: number): Prom
     return rows.map((r) => String(r.id));
   });
   for (const id of ids) {
-    await hardPurgeUser(pool, id);
+    await hardPurgeUser(pool, id, env);
   }
   return ids.length;
 }

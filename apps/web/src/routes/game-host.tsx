@@ -1,13 +1,13 @@
 import type { StatsResponse } from '@encore/shared';
 import type { AnyGameModule } from '@encore/engine-core';
 import type { StubPlayState } from '@encore/engine-core';
-import { legalExtends, type ZipPlayState, type ZipPuzzle } from '@encore/game-zip';
+import { legalExtends, type StitchPlayState, type StitchPuzzle } from '@encore/game-stitch';
 import {
   legalExtends as wendLegalExtends,
-  type WendPlayState,
-  type WendPuzzle,
-} from '@encore/game-wend';
-import type { PatchesPlayState, PatchesPuzzle } from '@encore/game-patches';
+  type WeavePlayState,
+  type WeavePuzzle,
+} from '@encore/game-weave';
+import type { QuiltPlayState, QuiltPuzzle } from '@encore/game-quilt';
 import {
   AppShell,
   BottomBar,
@@ -33,6 +33,7 @@ import {
   type ComponentType,
 } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { BrandHomeLink } from '../components/brand-home-link.js';
 import {
   isKnownGame,
   loadGameBoard,
@@ -59,13 +60,13 @@ import { ensureSession } from '../lib/session.js';
 import { useDevTools } from '../lib/dev-mode.js';
 import { track, trackPlayPath } from '../lib/analytics.js';
 import {
-  patchesShellCssVars,
-  patchesShellDataAttrs,
+  quiltShellCssVars,
+  quiltShellDataAttrs,
   useGamePrefs,
-  wendShellCssVars,
-  wendShellDataAttrs,
-  zipShellCssVars,
-  zipShellDataAttrs,
+  weaveShellCssVars,
+  weaveShellDataAttrs,
+  stitchShellCssVars,
+  stitchShellDataAttrs,
 } from '../lib/game-prefs.js';
 import { playGameSfx, unlockGameSfx } from '../lib/game-sfx.js';
 import GenerateWorker from '../workers/generate.worker?worker';
@@ -85,28 +86,28 @@ function todayIso(): string {
 
 function defaultDifficulty(gameId: string, fromQuery: string | null): string {
   if (fromQuery) return fromQuery;
-  return gameId === 'zip' || gameId === 'wend' || gameId === 'patches' ? 'easy' : 'medium';
+  return gameId === 'stitch' || gameId === 'weave' || gameId === 'quilt' ? 'easy' : 'medium';
 }
 
 function canUndoGame(gameId: string, playState: unknown): boolean {
   if (gameId === 'stub') {
     return ((playState as StubPlayState).guesses?.length ?? 0) > 0;
   }
-  if (gameId === 'zip') {
-    return ((playState as ZipPlayState).path?.length ?? 0) > 1;
+  if (gameId === 'stitch') {
+    return ((playState as StitchPlayState).path?.length ?? 0) > 1;
   }
-  if (gameId === 'wend') {
-    return ((playState as WendPlayState).activePath?.length ?? 0) > 0;
+  if (gameId === 'weave') {
+    return ((playState as WeavePlayState).activePath?.length ?? 0) > 0;
   }
-  if (gameId === 'patches') {
-    return ((playState as PatchesPlayState).history?.length ?? 0) > 0;
+  if (gameId === 'quilt') {
+    return ((playState as QuiltPlayState).history?.length ?? 0) > 0;
   }
   return false;
 }
 
 function isValidZipSaved(saved: PersistedState): boolean {
-  const p = saved.puzzle as ZipPuzzle | null;
-  const s = saved.playState as ZipPlayState | null;
+  const p = saved.puzzle as StitchPuzzle | null;
+  const s = saved.playState as StitchPlayState | null;
   if (!p || !s) return false;
   if (typeof p.rows !== 'number' || typeof p.cols !== 'number') return false;
   if (!Array.isArray(p.waypoints) || p.waypoints.length < 1) return false;
@@ -118,8 +119,8 @@ function isValidZipSaved(saved: PersistedState): boolean {
 }
 
 function isValidWendSaved(saved: PersistedState): boolean {
-  const p = saved.puzzle as WendPuzzle | null;
-  const s = saved.playState as WendPlayState | null;
+  const p = saved.puzzle as WeavePuzzle | null;
+  const s = saved.playState as WeavePlayState | null;
   if (!p || !s) return false;
   if (typeof p.rows !== 'number' || typeof p.cols !== 'number') return false;
   if (typeof p.letters !== 'string' || p.letters.length !== p.rows * p.cols) return false;
@@ -129,8 +130,8 @@ function isValidWendSaved(saved: PersistedState): boolean {
 }
 
 function isValidPatchesSaved(saved: PersistedState): boolean {
-  const p = saved.puzzle as PatchesPuzzle | null;
-  const s = saved.playState as PatchesPlayState | null;
+  const p = saved.puzzle as QuiltPuzzle | null;
+  const s = saved.playState as QuiltPlayState | null;
   if (!p || !s) return false;
   if (typeof p.rows !== 'number' || typeof p.cols !== 'number') return false;
   if (!Array.isArray(p.clues) || p.clues.length < 1) return false;
@@ -152,7 +153,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const [shakeToken, setShakeToken] = useState(0);
   const [deadEndMsg, setDeadEndMsg] = useState<string | null>(null);
   const [replayPath, setReplayPath] = useState<number[] | null>(null);
-  const { prefs: zipPrefs, updatePrefs: updateZipPrefs } = useGamePrefs(game);
+  const { prefs: gamePrefs, updatePrefs: updateGamePrefs } = useGamePrefs(game);
   const hintsUsedRef = useRef(0);
   const moveCountRef = useRef(0);
   const [playState, setPlayState] = useState<unknown>(null);
@@ -190,10 +191,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
   gameModuleRef.current = gameModule;
 
   const date = mode === 'daily' ? todayIso() : routeDate;
-  const isZip = game === 'zip';
-  const isWend = game === 'wend';
-  const isPatches = game === 'patches';
-  const isPathShell = isZip || isWend || isPatches;
+  const isStitch = game === 'stitch';
+  const isWeave = game === 'weave';
+  const isQuilt = game === 'quilt';
+  const isPathShell = isStitch || isWeave || isQuilt;
   const practiceToken = mode === 'practice' ? searchParams.get('token') : null;
   const practiceTokenRef = useRef<string | null>(practiceToken);
   practiceTokenRef.current = practiceToken;
@@ -324,11 +325,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
       const saved = await loadPlayState<PersistedState>(storageKey);
       if (saved && !cancelled) {
         const ok =
-          game === 'zip'
+          game === 'stitch'
             ? isValidZipSaved(saved)
-            : game === 'wend'
+            : game === 'weave'
               ? isValidWendSaved(saved)
-              : game === 'patches'
+              : game === 'quilt'
                 ? isValidPatchesSaved(saved)
                 : Boolean(saved.puzzle && saved.playState);
         if (ok) {
@@ -462,11 +463,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
   const sfxOptions = useMemo(
     () => ({
-      enabled: zipPrefs.soundsEnabled,
-      volume: zipPrefs.volume,
-      tone: zipPrefs.tone,
+      enabled: gamePrefs.soundsEnabled,
+      volume: gamePrefs.volume,
+      tone: gamePrefs.tone,
     }),
-    [zipPrefs.soundsEnabled, zipPrefs.volume, zipPrefs.tone],
+    [gamePrefs.soundsEnabled, gamePrefs.volume, gamePrefs.tone],
   );
 
   const applyMove = useCallback(
@@ -476,12 +477,12 @@ export function GameHost({ mode }: { mode: GameMode }) {
       if (!current || !mod) return false;
       const result = mod.applyMove(current, move);
       if (!result.valid) {
-        vibrate([20, 40, 20], zipPrefs.haptics);
-        if (zipPrefs.illegalShake) setShakeToken((t) => t + 1);
+        vibrate([20, 40, 20], gamePrefs.haptics);
+        if (gamePrefs.illegalShake) setShakeToken((t) => t + 1);
         playGameSfx('illegal', {
-          enabled: zipPrefs.soundsEnabled,
-          volume: zipPrefs.volume,
-          tone: zipPrefs.tone,
+          enabled: gamePrefs.soundsEnabled,
+          volume: gamePrefs.volume,
+          tone: gamePrefs.tone,
         });
         return false;
       }
@@ -491,10 +492,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
       if (m.type === 'extend' || m.type === 'setRect') {
         moveCountRef.current += 1;
       }
-      if (game === 'zip' && playIdRef.current) {
-        const zip = result.state as ZipPlayState;
-        const cols = zip.puzzle.cols;
-        const path = zip.path ?? [];
+      if (game === 'stitch' && playIdRef.current) {
+        const stitch = result.state as StitchPlayState;
+        const cols = stitch.puzzle.cols;
+        const path = stitch.path ?? [];
         if (path.length > 0 && path.length % 5 === 0) {
           void trackPlayPath(
             playIdRef.current,
@@ -504,22 +505,22 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
       if (result.solved) {
         setRunning(false);
-        if (zipPrefs.celebration) setCelebrating(true);
+        if (gamePrefs.celebration) setCelebrating(true);
         setVictoryOpen(true);
         setDeadEndMsg(null);
-        if (game === 'zip') {
-          const zip = result.state as ZipPlayState;
-          setReplayPath([...zip.path]);
+        if (game === 'stitch') {
+          const stitch = result.state as StitchPlayState;
+          setReplayPath([...stitch.path]);
         }
-        vibrate(50, zipPrefs.haptics);
+        vibrate(50, gamePrefs.haptics);
         playGameSfx('solve', {
-          enabled: zipPrefs.soundsEnabled,
-          volume: zipPrefs.volume,
-          tone: zipPrefs.tone,
+          enabled: gamePrefs.soundsEnabled,
+          volume: gamePrefs.volume,
+          tone: gamePrefs.tone,
         });
         window.setTimeout(() => setCelebrating(false), 1200);
         const token = practiceTokenRef.current;
-        if (token && (game === 'zip' || game === 'wend' || game === 'patches')) {
+        if (token && (game === 'stitch' || game === 'weave' || game === 'quilt')) {
           void markCatalogueCompleted(
             game,
             catalogueVersionForGame(game),
@@ -529,10 +530,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
         }
         if (playIdRef.current) {
           const pid = playIdRef.current;
-          if (game === 'zip') {
-            const zip = result.state as ZipPlayState;
-            const cols = zip.puzzle.cols;
-            const path = zip.path ?? [];
+          if (game === 'stitch') {
+            const stitch = result.state as StitchPlayState;
+            const cols = stitch.puzzle.cols;
+            const path = stitch.path ?? [];
             void trackPlayPath(
               pid,
               path.map((cell) => ({ r: Math.floor(cell / cols), c: cell % cols })),
@@ -607,19 +608,19 @@ export function GameHost({ mode }: { mode: GameMode }) {
             })
             .catch(() => undefined);
         }
-      } else if (game === 'zip') {
-        const zip = result.state as ZipPlayState;
-        if (zipPrefs.coachHints && legalExtends(zip).length === 0 && zip.path.length > 1) {
+      } else if (game === 'stitch') {
+        const stitch = result.state as StitchPlayState;
+        if (gamePrefs.coachHints && legalExtends(stitch).length === 0 && stitch.path.length > 1) {
           setDeadEndMsg('No moves left - try Undo.');
         } else {
           setDeadEndMsg(null);
         }
-      } else if (game === 'wend') {
-        const wend = result.state as WendPlayState;
+      } else if (game === 'weave') {
+        const weave = result.state as WeavePlayState;
         if (
-          zipPrefs.coachHints &&
-          wendLegalExtends(wend).length === 0 &&
-          wend.activePath.length > 0
+          gamePrefs.coachHints &&
+          wendLegalExtends(weave).length === 0 &&
+          weave.activePath.length > 0
         ) {
           setDeadEndMsg('No moves left - try Undo or reset the word.');
         } else {
@@ -628,7 +629,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
       return true;
     },
-    [game, mode, zipPrefs, accountsEnabled, difficulty, date],
+    [game, mode, gamePrefs, accountsEnabled, difficulty, date],
   );
 
   const onUndo = useCallback(() => {
@@ -644,39 +645,39 @@ export function GameHost({ mode }: { mode: GameMode }) {
       setRunning(true);
       return;
     }
-    if (game === 'zip' || game === 'wend') {
+    if (game === 'stitch' || game === 'weave') {
       const result = mod.applyMove(current, { type: 'backtrack' });
       if (result.valid) {
         playStateRef.current = result.state;
         setPlayState(result.state);
         setRunning(true);
         playGameSfx('undo', {
-          enabled: zipPrefs.soundsEnabled,
-          volume: zipPrefs.volume,
-          tone: zipPrefs.tone,
+          enabled: gamePrefs.soundsEnabled,
+          volume: gamePrefs.volume,
+          tone: gamePrefs.tone,
         });
       }
       return;
     }
-    if (game === 'patches') {
+    if (game === 'quilt') {
       const result = mod.applyMove(current, { type: 'undo' });
       if (result.valid) {
         playStateRef.current = result.state;
         setPlayState(result.state);
         setRunning(true);
         playGameSfx('undo', {
-          enabled: zipPrefs.soundsEnabled,
-          volume: zipPrefs.volume,
-          tone: zipPrefs.tone,
+          enabled: gamePrefs.soundsEnabled,
+          volume: gamePrefs.volume,
+          tone: gamePrefs.tone,
         });
       }
     }
-  }, [game, zipPrefs.soundsEnabled, zipPrefs.tone, zipPrefs.volume]);
+  }, [game, gamePrefs.soundsEnabled, gamePrefs.tone, gamePrefs.volume]);
 
   const onReset = useCallback(() => {
     if (!puzzle || !gameModule) return;
     const next =
-      game === 'zip' || game === 'wend' || game === 'patches'
+      game === 'stitch' || game === 'weave' || game === 'quilt'
         ? gameModule.applyMove(gameModule.init(puzzle), { type: 'reset' }).state
         : gameModule.init(puzzle);
     playStateRef.current = next;
@@ -715,7 +716,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   );
 
   const onNext = useCallback(async () => {
-    if ((game !== 'zip' && game !== 'wend' && game !== 'patches') || nextBusy) return;
+    if ((game !== 'stitch' && game !== 'weave' && game !== 'quilt') || nextBusy) return;
     setNextBusy(true);
     try {
       const token = practiceTokenRef.current;
@@ -725,13 +726,17 @@ export function GameHost({ mode }: { mode: GameMode }) {
           : 'medium'
       ) as 'easy' | 'medium' | 'hard';
 
+      const { fetchEntitlement } = await import('../lib/billing-api.js');
+      const entitlement = await fetchEntitlement().catch(() => null);
+      const allowBonus = Boolean(entitlement?.entitled);
+
       if (token) {
-        const next = await findNextCataloguePlay(game, token, diff);
+        const next = await findNextCataloguePlay(game, token, diff, { allowBonus });
         if (next) {
           goToPractice(next.token, next.difficulty);
           return;
         }
-        navigate(`/${game}/catalogue`);
+        navigate(allowBonus ? `/${game}/catalogue` : '/premium');
         return;
       }
 
@@ -741,12 +746,12 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
 
       // Daily / archive → jump into catalogue queue
-      const next = await findNextCataloguePlay(game, '', diff);
+      const next = await findNextCataloguePlay(game, '', diff, { allowBonus });
       if (next) {
         goToPractice(next.token, next.difficulty);
         return;
       }
-      navigate(`/${game}/catalogue`);
+      navigate(allowBonus ? `/${game}/catalogue` : '/premium');
     } catch {
       navigate(`/${game}/catalogue`);
     } finally {
@@ -767,15 +772,15 @@ export function GameHost({ mode }: { mode: GameMode }) {
     if (hint) {
       hintsUsedRef.current += 1;
       setHintsUsed(hintsUsedRef.current);
-      if (zipPrefs.coachHints) setDeadEndMsg(hint.reason);
+      if (gamePrefs.coachHints) setDeadEndMsg(hint.reason);
       playGameSfx('hint', {
-        enabled: zipPrefs.soundsEnabled,
-        volume: zipPrefs.volume,
-        tone: zipPrefs.tone,
+        enabled: gamePrefs.soundsEnabled,
+        volume: gamePrefs.volume,
+        tone: gamePrefs.tone,
       });
       applyMove(hint.move);
     }
-  }, [applyMove, zipPrefs.coachHints, zipPrefs.soundsEnabled, zipPrefs.tone, zipPrefs.volume]);
+  }, [applyMove, gamePrefs.coachHints, gamePrefs.soundsEnabled, gamePrefs.tone, gamePrefs.volume]);
 
   const onDifficultyChange = useCallback(
     async (next: string) => {
@@ -800,7 +805,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const solved = playState && gameModule ? gameModule.isSolved(playState) : false;
 
   const shareText = useMemo(() => {
-    if (!isZip || !solved) return undefined;
+    if (!isStitch || !solved) return undefined;
     const ms = elapsedRef.current || elapsedMs;
     const total = Math.floor(ms / 1000);
     const m = Math.floor(total / 60);
@@ -808,8 +813,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
     const streak = stats?.currentStreak ?? 0;
     const day = date ?? todayIso();
     const grid = difficulty === 'hard' ? '7×7' : difficulty === 'medium' ? '6×6' : '5×5';
-    return `Encore Zip · ${day}\n${grid} · ${m}:${s}${streak ? ` · streak ${streak}` : ''}${hintsUsed ? ` · ${hintsUsed} hint${hintsUsed === 1 ? '' : 's'}` : ''}`;
-  }, [isZip, solved, elapsedMs, stats?.currentStreak, date, difficulty, hintsUsed]);
+    return `Encore Stitch · ${day}\n${grid} · ${m}:${s}${streak ? ` · streak ${streak}` : ''}${hintsUsed ? ` · ${hintsUsed} hint${hintsUsed === 1 ? '' : 's'}` : ''}`;
+  }, [isStitch, solved, elapsedMs, stats?.currentStreak, date, difficulty, hintsUsed]);
 
   useEffect(() => {
     if (!isPathShell || solved) return;
@@ -907,12 +912,12 @@ export function GameHost({ mode }: { mode: GameMode }) {
   if (loading || !BoardComponent || !gameModule || !puzzle || !playState) {
     return (
       <p className="p-8 encore-enter--soft" role="status">
-        {isZip
-          ? 'Generating Zip…'
-          : isWend
-            ? 'Generating Wend…'
-            : isPatches
-              ? 'Generating Patches…'
+        {isStitch
+          ? 'Generating Stitch…'
+          : isWeave
+            ? 'Generating Weave…'
+            : isQuilt
+              ? 'Generating Quilt…'
               : 'Loading puzzle…'}
       </p>
     );
@@ -921,19 +926,19 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const Board = BoardComponent;
 
   const showNext = isPathShell;
-  const shellName = isWend ? 'Wend' : isPatches ? 'Patches' : 'Zip';
-  /** Patches reuses Zip chrome class names; board styles are patches-specific. */
-  const shellPrefix = isWend ? 'wend' : 'zip';
-  const shellCss = isWend
-    ? wendShellCssVars(zipPrefs)
-    : isPatches
-      ? patchesShellCssVars(zipPrefs)
-      : zipShellCssVars(zipPrefs);
-  const shellData = isWend
-    ? wendShellDataAttrs(zipPrefs)
-    : isPatches
-      ? patchesShellDataAttrs(zipPrefs)
-      : zipShellDataAttrs(zipPrefs);
+  const shellName = isWeave ? 'Weave' : isQuilt ? 'Quilt' : 'Stitch';
+  /** Stitch/Quilt share encore-shell chrome; Weave has weave-shell. */
+  const shellPrefix = isWeave ? 'weave' : 'encore';
+  const shellCss = isWeave
+    ? weaveShellCssVars(gamePrefs)
+    : isQuilt
+      ? quiltShellCssVars(gamePrefs)
+      : stitchShellCssVars(gamePrefs);
+  const shellData = isWeave
+    ? weaveShellDataAttrs(gamePrefs)
+    : isQuilt
+      ? quiltShellDataAttrs(gamePrefs)
+      : stitchShellDataAttrs(gamePrefs);
 
   const curatedPlay =
     mode === 'practice' && practiceToken && isCuratedCatalogueToken(practiceToken);
@@ -1010,19 +1015,16 @@ export function GameHost({ mode }: { mode: GameMode }) {
   if (isPathShell) {
     return (
       <div
-        className={`${shellPrefix}-shell${celebrating && zipPrefs.celebration ? ` ${shellPrefix}-shell--celebrating` : ''}`}
+        className={`${shellPrefix}-shell${celebrating && gamePrefs.celebration ? ` ${shellPrefix}-shell--celebrating` : ''}`}
         style={shellCss}
         {...shellData}
       >
         <header className={`${shellPrefix}-shell__header`}>
           <div className={`${shellPrefix}-shell__left`}>
-            <Link
-              to="/"
+            <BrandHomeLink
+              back
               className={`${shellPrefix}-shell__back encore-focus-ring encore-enter--soft`}
-              aria-label="Back to Encore"
-            >
-              ← Encore
-            </Link>
+            />
             <h1 className={`${shellPrefix}-shell__title encore-enter--brand`}>{shellName}</h1>
             {modeNav}
           </div>
@@ -1075,12 +1077,12 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 solution={solution}
                 revealSolution={devTools && showSolution}
                 shakeToken={shakeToken}
-                assistive={zipPrefs.assistive}
-                replayPath={isZip && solved ? replayPath : null}
-                haptics={zipPrefs.haptics}
-                illegalShake={zipPrefs.illegalShake}
-                pathWidth={zipPrefs.pathWidth}
-                pathStyle={zipPrefs.pathStyle}
+                assistive={gamePrefs.assistive}
+                replayPath={isStitch && solved ? replayPath : null}
+                haptics={gamePrefs.haptics}
+                illegalShake={gamePrefs.illegalShake}
+                pathWidth={gamePrefs.pathWidth}
+                pathStyle={gamePrefs.pathStyle}
                 sfx={sfxOptions}
               />
             </Suspense>
@@ -1117,8 +1119,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
               <label className={`${shellPrefix}-devtools`}>
                 <input
                   type="checkbox"
-                  checked={zipPrefs.assistive}
-                  onChange={(e) => updateZipPrefs({ assistive: e.target.checked })}
+                  checked={gamePrefs.assistive}
+                  onChange={(e) => updateGamePrefs({ assistive: e.target.checked })}
                 />
                 Larger targets
               </label>
@@ -1141,13 +1143,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
               onToggle={(e) => setHowtoOpen((e.target as HTMLDetailsElement).open)}
             >
               <summary>How to play</summary>
-              {isWend ? (
+              {isWeave ? (
                 <p>
                   Trace orthogonal paths that spell each word in the bank. Every letter cell is used
                   exactly once. Walls block edges. Complete words in any order. Keyboard:{' '}
                   <kbd>U</kbd> undo, <kbd>H</kbd> hint.
                 </p>
-              ) : isPatches ? (
+              ) : isQuilt ? (
                 <p>
                   Drag from a coloured seed to grow its rectangle - it stays when you release, and
                   you can drag again to resize. Chip shape shows square / tall / wide / any; a
@@ -1204,9 +1206,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
         header={
           <div className="flex items-center justify-between gap-4 flex-wrap">
             <div className="play-nav">
-              <Link to="/" className="play-nav__home encore-focus-ring encore-enter--soft">
-                Encore
-              </Link>
+              <BrandHomeLink className="play-nav__home encore-focus-ring encore-enter--soft" />
               <h1 className="play-nav__title encore-enter--brand">{gameModule.displayName}</h1>
               {modeNav}
             </div>

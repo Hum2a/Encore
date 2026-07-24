@@ -3,7 +3,7 @@ import {
   ZIP_PREFS_DEFAULTS,
   loadGamePrefs,
   parseZipPrefs,
-  patchZipPrefs,
+  mergeStitchPrefs,
   prefsForPreset,
   saveGamePrefs,
 } from './game-prefs.js';
@@ -29,11 +29,11 @@ describe('game-prefs', () => {
 
   it('marks patched prefs as custom unless keepPreset', () => {
     const base = prefsForPreset('soft');
-    const custom = patchZipPrefs(base, { pathColor: '#112233' });
+    const custom = mergeStitchPrefs(base, { pathColor: '#112233' });
     expect(custom.preset).toBe('custom');
     expect(custom.pathColor).toBe('#112233');
 
-    const kept = patchZipPrefs(base, { assistive: true }, { keepPreset: true });
+    const kept = mergeStitchPrefs(base, { assistive: true }, { keepPreset: true });
     expect(kept.preset).toBe('soft');
     expect(kept.assistive).toBe(true);
   });
@@ -45,10 +45,10 @@ describe('game-prefs', () => {
     expect(neon.soundsEnabled).toBe(true);
   });
 
-  it('persists zip prefs to localStorage', () => {
+  it('persists stitch prefs to localStorage', () => {
     const next = prefsForPreset('highContrast');
-    saveGamePrefs('zip', next);
-    expect(loadGamePrefs('zip')).toEqual(next);
+    saveGamePrefs('stitch', next);
+    expect(loadGamePrefs('stitch')).toEqual(next);
   });
 
   it('ignores unsupported game ids for storage', () => {
@@ -57,15 +57,15 @@ describe('game-prefs', () => {
     expect(loadGamePrefs('unknown-game')).toEqual(ZIP_PREFS_DEFAULTS);
   });
 
-  it('persists wend prefs', () => {
+  it('persists weave prefs', () => {
     const next = prefsForPreset('soft');
-    saveGamePrefs('wend', next);
-    expect(loadGamePrefs('wend')).toEqual(next);
+    saveGamePrefs('weave', next);
+    expect(loadGamePrefs('weave')).toEqual(next);
   });
 
-  it('persists patches prefs', () => {
+  it('persists quilt prefs', () => {
     const next = prefsForPreset('neon');
-    saveGamePrefs('patches', next);
-    expect(loadGamePrefs('patches')).toEqual(next);
+    saveGamePrefs('quilt', next);
+    expect(loadGamePrefs('quilt')).toEqual(next);
   });
 });

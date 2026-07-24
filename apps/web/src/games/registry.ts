@@ -1,16 +1,16 @@
 import { registerGame, stubGameModule, type AnyGameModule } from '@encore/engine-core';
-import { zipGameModule } from '@encore/game-zip';
-import { wendGameModule } from '@encore/game-wend';
-import { patchesGameModule } from '@encore/game-patches';
+import { stitchGameModule } from '@encore/game-stitch';
+import { weaveGameModule } from '@encore/game-weave';
+import { quiltGameModule } from '@encore/game-quilt';
 import type { ComponentType } from 'react';
 
 let initialized = false;
 
 const modules: Record<string, AnyGameModule> = {
   stub: stubGameModule as AnyGameModule,
-  zip: zipGameModule as AnyGameModule,
-  wend: wendGameModule as AnyGameModule,
-  patches: patchesGameModule as AnyGameModule,
+  stitch: stitchGameModule as AnyGameModule,
+  weave: weaveGameModule as AnyGameModule,
+  quilt: quiltGameModule as AnyGameModule,
 };
 
 export type CatalogStatus = 'live' | 'coming_soon';
@@ -26,22 +26,22 @@ export interface PlayerCatalogEntry {
 /** Player-facing catalog - Stub stays off this list for marketing/home UI. */
 export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
   {
-    id: 'zip',
-    displayName: 'Zip',
+    id: 'stitch',
+    displayName: 'Stitch',
     genre: 'Path fill',
     blurb: 'One continuous line through numbered waypoints - fill every cell.',
     status: 'live',
   },
   {
-    id: 'patches',
-    displayName: 'Patches',
+    id: 'quilt',
+    displayName: 'Quilt',
     genre: 'Rectangle tiling',
     blurb: 'Carve the grid into rectangles that fit the clues.',
     status: 'live',
   },
   {
-    id: 'wend',
-    displayName: 'Wend',
+    id: 'weave',
+    displayName: 'Weave',
     genre: 'Word path',
     blurb: 'Trace paths that spell every word - cover the grid once.',
     status: 'live',
@@ -66,7 +66,7 @@ export interface GameBoardProps {
   shakeToken?: number;
   assistive?: boolean;
   replayPath?: readonly number[] | null;
-  /** Zip cosmetics (ignored by other boards). */
+  /** Stitch cosmetics (ignored by other boards). */
   haptics?: boolean;
   illegalShake?: boolean;
   pathWidth?: number;
@@ -77,9 +77,9 @@ export interface GameBoardProps {
 export function ensureGamesRegistered(): void {
   if (initialized) return;
   registerGame(stubGameModule as AnyGameModule);
-  registerGame(zipGameModule as AnyGameModule);
-  registerGame(wendGameModule as AnyGameModule);
-  registerGame(patchesGameModule as AnyGameModule);
+  registerGame(stitchGameModule as AnyGameModule);
+  registerGame(weaveGameModule as AnyGameModule);
+  registerGame(quiltGameModule as AnyGameModule);
   initialized = true;
 }
 
@@ -117,17 +117,17 @@ export async function loadGameBoard(gameId: string): Promise<ComponentType<GameB
     const mod = await import('./stub-board.js');
     return mod.StubBoard as ComponentType<GameBoardProps>;
   }
-  if (gameId === 'zip') {
-    const mod = await import('./zip-board.js');
-    return mod.ZipBoard as ComponentType<GameBoardProps>;
+  if (gameId === 'stitch') {
+    const mod = await import('./stitch-board.js');
+    return mod.StitchBoard as ComponentType<GameBoardProps>;
   }
-  if (gameId === 'wend') {
-    const mod = await import('./wend-board.js');
-    return mod.WendBoard as ComponentType<GameBoardProps>;
+  if (gameId === 'weave') {
+    const mod = await import('./weave-board.js');
+    return mod.WeaveBoard as ComponentType<GameBoardProps>;
   }
-  if (gameId === 'patches') {
-    const mod = await import('./patches-board.js');
-    return mod.PatchesBoard as ComponentType<GameBoardProps>;
+  if (gameId === 'quilt') {
+    const mod = await import('./quilt-board.js');
+    return mod.QuiltBoard as ComponentType<GameBoardProps>;
   }
   throw new Error(`Unknown game: ${gameId}`);
 }

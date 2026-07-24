@@ -17,7 +17,7 @@
 | [Specification](<../encore-specification%20(1).md>) | Product & technical spec (filename legacy)      |
 | [Build prompts](<../encore-build-prompts%20(1).md>) | Phased implementation prompts (filename legacy) |
 
-Game specs: [Zip](../encore-zip-spec.md), [Patches](../encore-patches-spec.md), [Wend](../encore-wend-spec.md).
+Game specs: [Stitch](../encore-stitch-spec.md), [Quilt](../encore-quilt-spec.md), [Weave](../encore-weave-spec.md).
 
 ## Architecture decisions
 
@@ -28,16 +28,18 @@ See [decisions/](decisions/) for ADRs:
 - [0003 — Own-generated vs mirror](decisions/0003-own-generated-vs-mirror.md)
 - [0004 — npm workspaces](decisions/0004-npm-workspaces.md)
 - [0005 — RLS scoping](decisions/0005-rls-scoping.md)
-- [0006 — Zip solution model](decisions/0006-zip-solution-model.md)
+- [0006 — Stitch solution model](decisions/0006-zip-solution-model.md) (historical filename; see [0017](decisions/0017-game-renaming.md))
 - [0007 — Better Auth identity](decisions/0007-better-auth-identity.md)
 - [0008 — Application roles](decisions/0008-application-roles.md)
 - [0009 — Admin panel](decisions/0009-admin-panel.md)
 - [0010 — First-party analytics](decisions/0010-first-party-analytics.md)
 - [0011 — Auth hardening](decisions/0011-auth-hardening.md)
 - [0012 — Leaderboards](decisions/0012-leaderboards.md)
-- [0013 — Patches solution model](decisions/0013-patches-solution-model.md)
-- [0014 — Wend solution model](decisions/0014-wend-solution-model.md)
+- [0013 — Quilt solution model](decisions/0013-patches-solution-model.md) (historical filename; see [0017](decisions/0017-game-renaming.md))
+- [0014 — Weave solution model](decisions/0014-wend-solution-model.md) (historical filename; see [0017](decisions/0017-game-renaming.md))
 - [0015 — Static What’s New](decisions/0015-static-whats-new.md)
+- [0016 — Encore Premium](decisions/0016-encore-premium.md)
+- [0017 — Game renaming (Stitch / Quilt / Weave)](decisions/0017-game-renaming.md)
 
 ## API reference
 
