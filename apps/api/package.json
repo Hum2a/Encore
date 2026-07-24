@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node ../../scripts/ensure-web-dist.mjs && wrangler dev src/index.ts",
+    "dev": "node ../../scripts/ensure-web-dist.mjs && wrangler dev src/index.ts --ip 127.0.0.1 --port 8787",
     "build": "tsc -b",
     "clean": "node -e \"const fs=require('fs');for(const d of['dist','.wrangler','tsconfig.tsbuildinfo']){if(fs.existsSync(d))fs.rmSync(d,{recursive:true,force:true})}\"",
     "deploy": "wrangler deploy",
