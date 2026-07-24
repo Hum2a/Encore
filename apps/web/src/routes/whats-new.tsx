@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { enterDelay } from '../lib/enter-delay.js';
 import { markWhatsNewSeen, type WhatsNewEntry } from '../lib/whats-new.js';
 
 function Section({ title, items }: { title: string; items: string[] }) {
@@ -43,22 +44,36 @@ export function WhatsNewPage() {
 
   return (
     <div className="auth-page auth-page--wide">
-      <Link to="/" className="auth-page__back encore-focus-ring">
+      <Link to="/" className="auth-page__back encore-focus-ring encore-enter--soft">
         ← Encore
       </Link>
-      <h1 className="auth-page__title">What's New</h1>
-      <p className="auth-page__lead">Release notes for Encore — newest first.</p>
+      <h1 className="auth-page__title encore-enter--brand">What's New</h1>
+      <p className="auth-page__lead encore-enter encore-enter-delay-1">
+        Release notes for Encore — newest first.
+      </p>
 
-      {error ? <p className="auth-page__error">{error}</p> : null}
-      {!error && !entries ? <p className="auth-page__lead">Loading…</p> : null}
+      {error ? (
+        <p className="auth-page__error encore-enter encore-enter-delay-2" role="alert">
+          {error}
+        </p>
+      ) : null}
+      {!error && !entries ? (
+        <p className="auth-page__lead encore-enter encore-enter-delay-2" role="status">
+          Loading…
+        </p>
+      ) : null}
 
       {entries && entries.length === 0 ? (
-        <p className="auth-page__lead">No releases published yet.</p>
+        <p className="auth-page__lead encore-enter encore-enter-delay-2">No releases published yet.</p>
       ) : null}
 
       <div className="whats-new__entries">
-        {entries?.map((entry) => (
-          <article key={entry.version} className="whats-new__card">
+        {entries?.map((entry, index) => (
+          <article
+            key={entry.version}
+            className="whats-new__card encore-enter--fast"
+            style={enterDelay(index, 0.28)}
+          >
             <header className="whats-new__header">
               <h2 className="whats-new__version">v{entry.version}</h2>
               <time className="whats-new__date" dateTime={entry.date}>
