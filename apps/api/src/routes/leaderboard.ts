@@ -36,6 +36,8 @@ leaderboard.get('/:game', async (c) => {
   const date = c.req.query('date') ?? todayIso();
   const streakMetric = c.req.query('streakMetric') === 'max' ? 'max' : 'current';
   const limit = Number(c.req.query('limit') ?? 50);
+  const token = c.req.query('token') ?? undefined;
+  const catalogVersion = c.req.query('catalogVersion') ?? undefined;
 
   try {
     const result = await listLeaderboard(c.get('db'), c.get('sessionId'), c.get('userId'), {
@@ -45,6 +47,8 @@ leaderboard.get('/:game', async (c) => {
       date,
       scope: scopeParsed.data,
       streakMetric,
+      ...(token ? { token } : {}),
+      ...(catalogVersion ? { catalogVersion } : {}),
       limit,
     });
     return c.json({
@@ -53,6 +57,8 @@ leaderboard.get('/:game', async (c) => {
       gameId,
       difficulty: diffParsed.data,
       date,
+      ...(token ? { token } : {}),
+      ...(catalogVersion ? { catalogVersion } : {}),
       entries: result.entries,
       viewerRank: result.viewerRank,
     });
@@ -67,12 +73,16 @@ leaderboard.get('/:game/me', async (c) => {
   const diffParsed = difficultySchema.safeParse(c.req.query('difficulty') ?? 'easy');
   if (!boardParsed.success || !diffParsed.success) return c.json({ error: 'Invalid query' }, 400);
   const date = c.req.query('date') ?? todayIso();
+  const token = c.req.query('token') ?? undefined;
+  const catalogVersion = c.req.query('catalogVersion') ?? undefined;
   const result = await listLeaderboard(c.get('db'), c.get('sessionId'), c.get('userId'), {
     gameId,
     board: boardParsed.data,
     difficulty: diffParsed.data,
     date,
     scope: 'global',
+    ...(token ? { token } : {}),
+    ...(catalogVersion ? { catalogVersion } : {}),
     limit: 100,
   });
   const self = result.entries.find((e) => e.isSelf) ?? null;

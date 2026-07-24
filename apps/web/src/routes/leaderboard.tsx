@@ -23,6 +23,7 @@ const BOARDS: { id: LeaderboardBoard; label: string }[] = [
   { id: 'streak', label: 'Streaks' },
   { id: 'week', label: 'Week' },
   { id: 'alltime', label: 'All-time' },
+  { id: 'catalogue_stats', label: 'Catalogue' },
 ];
 
 function formatTime(ms: number | undefined | null): string {
@@ -37,14 +38,19 @@ function todayIso(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
+function defaultCatalogVersion(gameId: string): string {
+  return gameId === 'wend' ? 'wend-v1' : 'zip-v2';
+}
+
 function boardColumns(board: LeaderboardBoard): [string, string] {
-  if (board === 'daily') return ['Time', 'Hints'];
+  if (board === 'daily' || board === 'catalogue') return ['Time', 'Hints'];
   if (board === 'streak') return ['Current', 'Best'];
+  if (board === 'catalogue_stats') return ['Clears', 'Total time'];
   return ['Clears', 'Best time'];
 }
 
 function EntryCells({ board, entry }: { board: LeaderboardBoard; entry: LeaderboardEntry }) {
-  if (board === 'daily') {
+  if (board === 'daily' || board === 'catalogue') {
     return (
       <>
         <td className="lb-table__num">{formatTime(entry.elapsedMs)}</td>
@@ -57,6 +63,14 @@ function EntryCells({ board, entry }: { board: LeaderboardBoard; entry: Leaderbo
       <>
         <td className="lb-table__num">{entry.currentStreak ?? 0}</td>
         <td className="lb-table__num">{entry.maxStreak ?? 0}</td>
+      </>
+    );
+  }
+  if (board === 'catalogue_stats') {
+    return (
+      <>
+        <td className="lb-table__num">{entry.clears ?? 0}</td>
+        <td className="lb-table__num">{formatTime(entry.bestTimeSumMs)}</td>
       </>
     );
   }
@@ -76,6 +90,9 @@ export function LeaderboardPage() {
   const difficultyParsed = difficultySchema.safeParse(searchParams.get('difficulty') ?? 'easy');
   const difficulty: Difficulty = difficultyParsed.success ? difficultyParsed.data : 'easy';
   const streakMetric = searchParams.get('streakMetric') === 'max' ? 'max' : 'current';
+  const token = searchParams.get('token') ?? '';
+  const catalogVersion =
+    searchParams.get('catalogVersion') ?? defaultCatalogVersion(game);
 
   const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
   const [viewerRank, setViewerRank] = useState<number | null>(null);
@@ -112,6 +129,8 @@ export function LeaderboardPage() {
       difficulty,
       date: todayIso(),
       streakMetric,
+      ...(token ? { token } : {}),
+      ...(catalogVersion ? { catalogVersion } : {}),
       limit: 50,
     })
       .then((res) => {
@@ -128,7 +147,7 @@ export function LeaderboardPage() {
     return () => {
       cancelled = true;
     };
-  }, [game, board, scope, difficulty, streakMetric]);
+  }, [game, board, scope, difficulty, streakMetric, token, catalogVersion]);
 
   useEffect(() => {
     if (!signedIn) return;
@@ -153,23 +172,43 @@ export function LeaderboardPage() {
           ← {game}
         </Link>
         <h1 className="lb-page__title">Leaderboard</h1>
-        <p className="lb-page__lede">Daily clears only. Opt in from Account to appear.</p>
+        <p className="lb-page__lede">
+          {board === 'catalogue'
+            ? `Puzzle board · ${token || '—'}. Opt in from Account to appear.`
+            : board === 'catalogue_stats'
+              ? 'Catalogue clears (curated puzzles only). Opt in from Account to appear.'
+              : 'Daily and catalogue boards. Opt in from Account to appear.'}
+        </p>
       </header>
 
       <div className="lb-page__filters encore-enter encore-enter-delay-1">
         <div className="lb-tabs" role="tablist" aria-label="Board">
-          {BOARDS.map((b) => (
-            <button
-              key={b.id}
-              type="button"
-              role="tab"
-              aria-selected={board === b.id}
-              className={`lb-tab encore-focus-ring${board === b.id ? ' lb-tab--active' : ''}`}
-              onClick={() => setParam('board', b.id)}
-            >
-              {b.label}
-            </button>
-          ))}
+          {BOARDS.map((b) => {
+            const active =
+              board === b.id || (b.id === 'catalogue_stats' && board === 'catalogue');
+            return (
+              <button
+                key={b.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                className={`lb-tab encore-focus-ring${active ? ' lb-tab--active' : ''}`}
+                onClick={() => {
+                  const next = new URLSearchParams(searchParams);
+                  next.set('board', b.id);
+                  if (b.id !== 'catalogue') {
+                    next.delete('token');
+                  }
+                  if (b.id === 'catalogue_stats' || b.id === 'catalogue') {
+                    next.set('catalogVersion', defaultCatalogVersion(game));
+                  }
+                  setSearchParams(next, { replace: true });
+                }}
+              >
+                {b.label}
+              </button>
+            );
+          })}
         </div>
         <div className="lb-tabs" role="group" aria-label="Scope">
           {(['global', 'friends'] as const).map((s) => (

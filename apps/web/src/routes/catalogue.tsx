@@ -187,6 +187,12 @@ export function CataloguePage() {
           <Link to={`/${game}/archive`} className="catalogue__mode encore-focus-ring">
             Archive
           </Link>
+          <Link
+            to={`/${game}/leaderboard?board=catalogue_stats&catalogVersion=${encodeURIComponent(catalogueVersion(game))}`}
+            className="catalogue__mode encore-focus-ring"
+          >
+            Board
+          </Link>
         </nav>
       </header>
 
@@ -268,12 +274,20 @@ export function CataloguePage() {
                       : 'New'}
                 </span>
               </div>
-              <Link
-                className={`catalogue__play encore-focus-ring${done ? ' catalogue__play--cleared' : ''}`}
-                to={playHref(puzzle.token, puzzle.difficulty)}
-              >
-                {mid ? 'Resume' : done ? 'Replay' : 'Play'}
-              </Link>
+              <div className="catalogue__row-actions">
+                <Link
+                  className="catalogue__board encore-focus-ring"
+                  to={`/${game}/leaderboard?board=catalogue&token=${encodeURIComponent(puzzle.token)}&catalogVersion=${encodeURIComponent(catalogueVersion(game))}&difficulty=${encodeURIComponent(puzzle.difficulty)}`}
+                >
+                  Board
+                </Link>
+                <Link
+                  className={`catalogue__play encore-focus-ring${done ? ' catalogue__play--cleared' : ''}`}
+                  to={playHref(puzzle.token, puzzle.difficulty)}
+                >
+                  {mid ? 'Resume' : done ? 'Replay' : 'Play'}
+                </Link>
+              </div>
             </li>
           );
         })}

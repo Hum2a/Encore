@@ -29,6 +29,8 @@ import {
 } from './analytics.js';
 import {
   friendships,
+  leaderboardCatalogue,
+  leaderboardCatalogueStats,
   leaderboardDaily,
   leaderboardProfiles,
   leaderboardStreaks,
@@ -57,6 +59,8 @@ export {
 export {
   friendships,
   friendshipStatusEnum,
+  leaderboardCatalogue,
+  leaderboardCatalogueStats,
   leaderboardDaily,
   leaderboardProfiles,
   leaderboardStreaks,
@@ -185,6 +189,8 @@ export const schema = {
   leaderboardProfiles,
   leaderboardDaily,
   leaderboardStreaks,
+  leaderboardCatalogue,
+  leaderboardCatalogueStats,
   friendships,
   ...betterAuthSchema,
 };

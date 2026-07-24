@@ -44,7 +44,7 @@ import {
   playStateKey,
   savePlayState,
 } from '../lib/play-state-db.js';
-import { findNextCataloguePlay } from '../lib/catalogue.js';
+import { findNextCataloguePlay, isCuratedCatalogueToken } from '../lib/catalogue.js';
 import { markCatalogueCompleted, ZIP_CATALOGUE_VERSION } from '../lib/catalogue-progress.js';
 import { getAuthUser, signInWithMagicLink, type AuthUser } from '../lib/auth.js';
 import { completePlay, startPlay } from '../lib/plays.js';
@@ -530,27 +530,53 @@ export function GameHost({ mode }: { mode: GameMode }) {
             .then(async () => {
               const next = await fetchStats(game);
               setStats(next);
-              if (mode === 'daily' && accountsEnabled) {
-                try {
-                  const profile = await fetchLeaderboardProfile();
-                  setLeaderboardOptIn(profile.optIn);
-                  if (profile.optIn) {
-                    const me = await fetchMyLeaderboardEntry({
-                      gameId: game,
-                      board: 'daily',
-                      difficulty:
-                        difficulty === 'easy' || difficulty === 'medium' || difficulty === 'hard'
-                          ? difficulty
-                          : 'easy',
-                      ...(date ? { date } : {}),
-                    });
-                    setLeaderboardRank(me.viewerRank);
-                  } else {
+              if (accountsEnabled) {
+                const curatedToken =
+                  mode === 'practice' &&
+                  practiceTokenRef.current &&
+                  isCuratedCatalogueToken(practiceTokenRef.current)
+                    ? practiceTokenRef.current
+                    : null;
+                if (mode === 'daily' || curatedToken) {
+                  try {
+                    const profile = await fetchLeaderboardProfile();
+                    setLeaderboardOptIn(profile.optIn);
+                    if (profile.optIn) {
+                      const me = await fetchMyLeaderboardEntry(
+                        curatedToken
+                          ? {
+                              gameId: game,
+                              board: 'catalogue',
+                              token: curatedToken,
+                              catalogVersion:
+                                game === 'wend' ? 'wend-v1' : ZIP_CATALOGUE_VERSION,
+                              difficulty:
+                                difficulty === 'easy' ||
+                                difficulty === 'medium' ||
+                                difficulty === 'hard'
+                                  ? difficulty
+                                  : 'easy',
+                            }
+                          : {
+                              gameId: game,
+                              board: 'daily',
+                              difficulty:
+                                difficulty === 'easy' ||
+                                difficulty === 'medium' ||
+                                difficulty === 'hard'
+                                  ? difficulty
+                                  : 'easy',
+                              ...(date ? { date } : {}),
+                            },
+                      );
+                      setLeaderboardRank(me.viewerRank);
+                    } else {
+                      setLeaderboardRank(null);
+                    }
+                  } catch {
                     setLeaderboardRank(null);
+                    setLeaderboardOptIn(null);
                   }
-                } catch {
-                  setLeaderboardRank(null);
-                  setLeaderboardOptIn(null);
                 }
               }
             })
@@ -848,18 +874,37 @@ export function GameHost({ mode }: { mode: GameMode }) {
       showSaveProgress={accountsEnabled}
       signedInAs={authUser?.email ?? authUser?.name ?? null}
       {...(accountsEnabled && !authUser ? { onSaveProgress } : {})}
-      {...(mode === 'daily' && leaderboardRank != null ? { leaderboardRank } : {})}
-      {...(mode === 'daily' && authUser && leaderboardOptIn === false
-        ? {
+      {...(leaderboardRank != null ? { leaderboardRank } : {})}
+      {...(() => {
+        const curatedToken =
+          mode === 'practice' &&
+          practiceToken &&
+          isCuratedCatalogueToken(practiceToken)
+            ? practiceToken
+            : null;
+        const onBoard = mode === 'daily' || Boolean(curatedToken);
+        if (!onBoard) return {};
+        if (authUser && leaderboardOptIn === false) {
+          return {
             leaderboardCtaHref: '/account#leaderboard',
             leaderboardCtaLabel: 'Opt in to join the board',
-          }
-        : mode === 'daily' && leaderboardRank != null
-          ? {
-              leaderboardCtaHref: `/${game}/leaderboard`,
-              leaderboardCtaLabel: 'View leaderboard',
-            }
-          : {})}
+          };
+        }
+        if (leaderboardRank != null && curatedToken) {
+          const ver = game === 'wend' ? 'wend-v1' : ZIP_CATALOGUE_VERSION;
+          return {
+            leaderboardCtaHref: `/${game}/leaderboard?board=catalogue&token=${encodeURIComponent(curatedToken)}&catalogVersion=${encodeURIComponent(ver)}`,
+            leaderboardCtaLabel: 'View puzzle board',
+          };
+        }
+        if (mode === 'daily' && leaderboardRank != null) {
+          return {
+            leaderboardCtaHref: `/${game}/leaderboard`,
+            leaderboardCtaLabel: 'View leaderboard',
+          };
+        }
+        return {};
+      })()}
       onClose={() => setVictoryOpen(false)}
       onPlayAgain={() => void onPlayAgain()}
       {...(showNext

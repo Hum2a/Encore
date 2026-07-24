@@ -222,6 +222,71 @@ async function seed() {
     }
   }
 
+  // Catalogue boards (curated tokens only)
+  const catTables = await client`
+    SELECT to_regclass('public.leaderboard_catalogue') AS t
+  `;
+  if (catTables[0]?.t) {
+    const catTokens = {
+      zip: [
+        { version: 'zip-v2', token: 'zip-cat-v2-easy-0000' },
+        { version: 'zip-v2', token: 'zip-cat-v2-easy-0001' },
+        { version: 'zip-v2', token: 'zip-cat-v2-medium-0000' },
+      ],
+      wend: [
+        { version: 'wend-v1', token: 'wend-cat-v1-easy-0000' },
+        { version: 'wend-v1', token: 'wend-cat-v1-easy-0001' },
+      ],
+    };
+
+    for (const p of DEMO) {
+      const idx = DEMO.indexOf(p);
+      for (const gameId of ['zip', 'wend']) {
+        const tokens = catTokens[gameId];
+        let clears = 0;
+        let sumMs = 0;
+        for (let t = 0; t < tokens.length; t++) {
+          if (idx + t >= DEMO.length) continue;
+          const { version, token } = tokens[t];
+          const elapsed = p.easyMs + t * 5_000 + (gameId === 'wend' ? 4_000 : 0);
+          clears += 1;
+          sumMs += elapsed;
+          await client`
+            INSERT INTO leaderboard_catalogue
+              (game_id, catalog_version, token, user_id, elapsed_ms, hints_used, play_id, completed_at)
+            VALUES (
+              ${gameId},
+              ${version},
+              ${token},
+              ${p.id}::uuid,
+              ${elapsed},
+              ${p.hints},
+              NULL,
+              now() - (${idx} * interval '3 minutes')
+            )
+            ON CONFLICT (game_id, catalog_version, token, user_id) DO UPDATE SET
+              elapsed_ms = EXCLUDED.elapsed_ms,
+              hints_used = EXCLUDED.hints_used,
+              completed_at = EXCLUDED.completed_at
+          `;
+        }
+        if (clears > 0) {
+          const version = gameId === 'wend' ? 'wend-v1' : 'zip-v2';
+          await client`
+            INSERT INTO leaderboard_catalogue_stats
+              (game_id, catalog_version, user_id, clears, best_time_sum_ms, updated_at)
+            VALUES (${gameId}, ${version}, ${p.id}::uuid, ${clears}, ${sumMs}, now())
+            ON CONFLICT (game_id, catalog_version, user_id) DO UPDATE SET
+              clears = EXCLUDED.clears,
+              best_time_sum_ms = EXCLUDED.best_time_sum_ms,
+              updated_at = now()
+          `;
+        }
+      }
+    }
+    console.log('[db:seed] catalogue puzzle + aggregate boards seeded');
+  }
+
   // Friendships among demo players (Aria ↔ Blake accepted; Casey pending to Aria)
   await client`
     INSERT INTO friendships (id, requester_id, addressee_id, status, created_at, updated_at)
@@ -269,6 +334,9 @@ async function seed() {
   await client.end();
   console.log(`[db:seed] stub daily_index + ${DEMO.length} leaderboard demo players (zip/wend)`);
   console.log('[db:seed] open /zip/leaderboard — Global Today · Easy should show Aria…Harper');
+  console.log(
+    '[db:seed] catalogue: /zip/leaderboard?board=catalogue_stats and ?board=catalogue&token=zip-cat-v2-easy-0000&catalogVersion=zip-v2',
+  );
 }
 
 seed().catch((err) => {

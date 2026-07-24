@@ -1936,6 +1936,30 @@ body {
   color: var(--encore-muted);
 }
 
+.catalogue__row-actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.catalogue__board {
+  min-height: 40px;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  color: var(--encore-muted);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.catalogue__board:hover {
+  color: var(--encore-ink);
+  border-color: var(--encore-border);
+}
+
 .catalogue__play {
   flex-shrink: 0;
   min-height: 40px;

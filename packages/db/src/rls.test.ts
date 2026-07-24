@@ -34,6 +34,8 @@ const EXPECTED_TABLES = [
   'leaderboard_profiles',
   'leaderboard_daily',
   'leaderboard_streaks',
+  'leaderboard_catalogue',
+  'leaderboard_catalogue_stats',
   'friendships',
 ] as const;
 
@@ -101,6 +103,8 @@ describe('RLS policy catalog', () => {
     expect(names).toContain('auth_verification:auth_verification_deny_app');
     expect(names).toContain('leaderboard_profiles:leaderboard_profiles_select');
     expect(names).toContain('leaderboard_daily:leaderboard_daily_select');
+    expect(names).toContain('leaderboard_catalogue:leaderboard_catalogue_select');
+    expect(names).toContain('leaderboard_catalogue_stats:leaderboard_catalogue_stats_select');
     expect(names).toContain('friendships:friendships_tenant');
 
     await client.close();

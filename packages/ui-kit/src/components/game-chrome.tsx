@@ -291,9 +291,11 @@ export function VictorySheet({
           </p>
         ) : null}
 
-        {playMode === 'daily' && leaderboardRank != null ? (
+        {leaderboardRank != null ? (
           <p className="encore-sheet__lede" role="status">
-            You placed #{leaderboardRank} today
+            {playMode === 'daily'
+              ? `You placed #${leaderboardRank} today`
+              : `You placed #${leaderboardRank} on this puzzle`}
           </p>
         ) : null}
 

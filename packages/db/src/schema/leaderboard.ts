@@ -75,6 +75,55 @@ export const leaderboardStreaks = pgTable(
   ],
 );
 
+/** Per curated catalogue puzzle best time. */
+export const leaderboardCatalogue = pgTable(
+  'leaderboard_catalogue',
+  {
+    gameId: text('game_id').notNull(),
+    catalogVersion: text('catalog_version').notNull(),
+    token: text('token').notNull(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    elapsedMs: integer('elapsed_ms').notNull(),
+    hintsUsed: integer('hints_used').notNull().default(0),
+    playId: uuid('play_id'),
+    completedAt: timestamp('completed_at', { withTimezone: true, mode: 'string' }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.gameId, t.catalogVersion, t.token, t.userId] }),
+    index('leaderboard_catalogue_rank_idx').on(
+      t.gameId,
+      t.catalogVersion,
+      t.token,
+      t.elapsedMs,
+      t.hintsUsed,
+      t.completedAt,
+    ),
+  ],
+);
+
+/** Aggregate curated catalogue progress (distinct clears + sum of bests). */
+export const leaderboardCatalogueStats = pgTable(
+  'leaderboard_catalogue_stats',
+  {
+    gameId: text('game_id').notNull(),
+    catalogVersion: text('catalog_version').notNull(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    clears: integer('clears').notNull().default(0),
+    bestTimeSumMs: integer('best_time_sum_ms').notNull().default(0),
+    updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'string' })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.gameId, t.catalogVersion, t.userId] }),
+    index('leaderboard_catalogue_stats_clears_idx').on(t.gameId, t.catalogVersion, t.clears),
+  ],
+);
+
 export const friendships = pgTable(
   'friendships',
   {

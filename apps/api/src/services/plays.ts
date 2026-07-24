@@ -4,7 +4,13 @@ import type { Pool } from '@neondatabase/serverless';
 import type { PlayRecord } from '@encore/shared';
 import type { CompletePlayBody, FailPlayBody, StartPlayBody } from '@encore/shared';
 import { type QueryFn, withRls } from '../db/client.js';
-import { MIN_ELAPSED_MS, publishDailyResult, publishStreakResult } from './leaderboard.js';
+import {
+  MIN_ELAPSED_MS,
+  parseCuratedCatalogueSeed,
+  publishCatalogueResult,
+  publishDailyResult,
+  publishStreakResult,
+} from './leaderboard.js';
 
 function resolveSeed(body: StartPlayBody): string {
   if (body.mode === 'daily' && body.date) {
@@ -79,7 +85,14 @@ export async function completePlay(
     let elapsedMs = body.elapsedMs;
     if (body.status === 'completed') {
       elapsedMs = clampElapsed(body.elapsedMs, before[0].created_at);
-      if (before[0].mode === 'daily' && elapsedMs < MIN_ELAPSED_MS) {
+      const curated =
+        before[0].mode === 'practice'
+          ? parseCuratedCatalogueSeed(String(before[0].seed ?? ''))
+          : null;
+      if (
+        (before[0].mode === 'daily' || curated) &&
+        elapsedMs < MIN_ELAPSED_MS
+      ) {
         throw new Error('Elapsed time too low');
       }
     }
@@ -122,6 +135,21 @@ export async function completePlay(
             maxStreak: streak.maxStreak,
           });
         }
+      }
+    }
+
+    if (body.status === 'completed' && play.mode === 'practice' && userId) {
+      const curated = parseCuratedCatalogueSeed(String(play.seed ?? ''));
+      if (curated) {
+        await publishCatalogueResult(q, {
+          userId,
+          gameId: String(play.game_id),
+          catalogVersion: curated.catalogVersion,
+          token: curated.token,
+          elapsedMs,
+          hintsUsed,
+          playId: String(play.id),
+        });
       }
     }
 

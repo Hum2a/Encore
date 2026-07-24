@@ -5,7 +5,13 @@ import { type QueryFn, withAdminDb, withRls } from '../db/client.js';
 /** L1 floor: reject impossibly fast full-board clears. */
 export const MIN_ELAPSED_MS = 3_000;
 
-export type LeaderboardBoard = 'daily' | 'streak' | 'week' | 'alltime';
+export type LeaderboardBoard =
+  | 'daily'
+  | 'streak'
+  | 'week'
+  | 'alltime'
+  | 'catalogue'
+  | 'catalogue_stats';
 export type LeaderboardScope = 'global' | 'friends';
 export type StreakMetric = 'current' | 'max';
 
@@ -19,7 +25,26 @@ export interface LeaderboardEntry {
   maxStreak?: number;
   clears?: number;
   bestTimeMs?: number | null;
+  bestTimeSumMs?: number;
   isSelf?: boolean;
+}
+
+/** Parse `zip:practice:zip-cat-v2-…` / `wend:practice:wend-cat-v1-…` seeds. */
+export function parseCuratedCatalogueSeed(
+  seed: string,
+): { catalogVersion: string; token: string } | null {
+  const m = /^(zip|wend):practice:(.+)$/.exec(seed);
+  if (!m) return null;
+  const token = m[2]!;
+  if (token.startsWith('zip-cat-v2-')) return { catalogVersion: 'zip-v2', token };
+  if (token.startsWith('wend-cat-v1-')) return { catalogVersion: 'wend-v1', token };
+  return null;
+}
+
+export function catalogVersionForToken(token: string): string | null {
+  if (token.startsWith('zip-cat-v2-')) return 'zip-v2';
+  if (token.startsWith('wend-cat-v1-')) return 'wend-v1';
+  return null;
 }
 
 export async function getLeaderboardProfile(pool: Pool, userId: string) {
@@ -81,6 +106,8 @@ export async function upsertLeaderboardProfile(
     if (!optIn) {
       await q(`DELETE FROM leaderboard_daily WHERE user_id = $1`, [userId]);
       await q(`DELETE FROM leaderboard_streaks WHERE user_id = $1`, [userId]);
+      await q(`DELETE FROM leaderboard_catalogue WHERE user_id = $1`, [userId]);
+      await q(`DELETE FROM leaderboard_catalogue_stats WHERE user_id = $1`, [userId]);
     }
 
     return getLeaderboardProfile(pool, userId);
@@ -162,6 +189,83 @@ export async function publishStreakResult(
   );
 }
 
+/** Called inside completePlay after a curated catalogue (practice) win. */
+export async function publishCatalogueResult(
+  q: QueryFn,
+  opts: {
+    userId: string;
+    gameId: string;
+    catalogVersion: string;
+    token: string;
+    elapsedMs: number;
+    hintsUsed: number;
+    playId: string;
+  },
+): Promise<void> {
+  const { rows: profiles } = await q(
+    `SELECT opt_in, hidden FROM leaderboard_profiles WHERE user_id = $1`,
+    [opts.userId],
+  );
+  if (!profiles[0] || !profiles[0].opt_in || profiles[0].hidden) return;
+
+  const { rows: existing } = await q(
+    `SELECT elapsed_ms, hints_used FROM leaderboard_catalogue
+     WHERE game_id = $1 AND catalog_version = $2 AND token = $3 AND user_id = $4`,
+    [opts.gameId, opts.catalogVersion, opts.token, opts.userId],
+  );
+
+  const prev = existing[0];
+  const isFirst = !prev;
+  const better =
+    isFirst ||
+    opts.elapsedMs < Number(prev.elapsed_ms) ||
+    (opts.elapsedMs === Number(prev.elapsed_ms) && opts.hintsUsed < Number(prev.hints_used ?? 0));
+
+  if (!better) return;
+
+  if (isFirst) {
+    await q(
+      `INSERT INTO leaderboard_catalogue_stats
+         (game_id, catalog_version, user_id, clears, best_time_sum_ms, updated_at)
+       VALUES ($1, $2, $3, 1, $4, now())
+       ON CONFLICT (game_id, catalog_version, user_id) DO UPDATE SET
+         clears = leaderboard_catalogue_stats.clears + 1,
+         best_time_sum_ms = leaderboard_catalogue_stats.best_time_sum_ms + EXCLUDED.best_time_sum_ms,
+         updated_at = now()`,
+      [opts.gameId, opts.catalogVersion, opts.userId, opts.elapsedMs],
+    );
+  } else {
+    const delta = opts.elapsedMs - Number(prev.elapsed_ms);
+    await q(
+      `UPDATE leaderboard_catalogue_stats
+       SET best_time_sum_ms = best_time_sum_ms + $4,
+           updated_at = now()
+       WHERE game_id = $1 AND catalog_version = $2 AND user_id = $3`,
+      [opts.gameId, opts.catalogVersion, opts.userId, delta],
+    );
+  }
+
+  await q(
+    `INSERT INTO leaderboard_catalogue
+       (game_id, catalog_version, token, user_id, elapsed_ms, hints_used, play_id, completed_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, now())
+     ON CONFLICT (game_id, catalog_version, token, user_id) DO UPDATE SET
+       elapsed_ms = EXCLUDED.elapsed_ms,
+       hints_used = EXCLUDED.hints_used,
+       play_id = EXCLUDED.play_id,
+       completed_at = EXCLUDED.completed_at`,
+    [
+      opts.gameId,
+      opts.catalogVersion,
+      opts.token,
+      opts.userId,
+      opts.elapsedMs,
+      opts.hintsUsed,
+      opts.playId,
+    ],
+  );
+}
+
 async function friendIds(q: QueryFn, userId: string): Promise<string[]> {
   const { rows } = await q(
     `SELECT CASE WHEN requester_id = $1::uuid THEN addressee_id ELSE requester_id END AS friend_id
@@ -184,6 +288,8 @@ export async function listLeaderboard(
     date: string;
     scope: LeaderboardScope;
     streakMetric?: StreakMetric;
+    catalogVersion?: string;
+    token?: string;
     limit?: number;
   },
 ): Promise<{ entries: LeaderboardEntry[]; viewerRank: number | null; board: LeaderboardBoard }> {
@@ -194,6 +300,76 @@ export async function listLeaderboard(
     if (opts.scope === 'friends') {
       if (!userId) return { entries: [], viewerRank: null, board: opts.board };
       filterIds = await friendIds(q, userId);
+    }
+
+    if (opts.board === 'catalogue') {
+      const token = opts.token?.trim();
+      const catalogVersion =
+        opts.catalogVersion?.trim() || (token ? catalogVersionForToken(token) : null);
+      if (!token || !catalogVersion) {
+        throw new Error('token and catalogVersion required for catalogue board');
+      }
+      const params: unknown[] = [opts.gameId, catalogVersion, token, limit];
+      let friendClause = '';
+      if (filterIds) {
+        params.push(filterIds);
+        friendClause = `AND c.user_id = ANY($${params.length}::uuid[])`;
+      }
+      const { rows } = await q(
+        `SELECT c.user_id, p.display_name, c.elapsed_ms, c.hints_used
+         FROM leaderboard_catalogue c
+         JOIN leaderboard_profiles p ON p.user_id = c.user_id
+         WHERE c.game_id = $1 AND c.catalog_version = $2 AND c.token = $3
+           AND p.opt_in = true AND p.hidden = false
+           ${friendClause}
+         ORDER BY c.elapsed_ms ASC, c.hints_used ASC, c.completed_at ASC
+         LIMIT $4`,
+        params,
+      );
+      const entries = rows.map((r, i) => ({
+        rank: i + 1,
+        userId: String(r.user_id),
+        displayName: String(r.display_name),
+        elapsedMs: Number(r.elapsed_ms),
+        hintsUsed: Number(r.hints_used ?? 0),
+        isSelf: userId === String(r.user_id),
+      }));
+      const viewerRank = userId ? (entries.find((e) => e.userId === userId)?.rank ?? null) : null;
+      return { entries, viewerRank, board: opts.board };
+    }
+
+    if (opts.board === 'catalogue_stats') {
+      const catalogVersion =
+        opts.catalogVersion?.trim() ||
+        (opts.gameId === 'wend' ? 'wend-v1' : opts.gameId === 'zip' ? 'zip-v2' : null);
+      if (!catalogVersion) throw new Error('catalogVersion required for catalogue_stats board');
+      const params: unknown[] = [opts.gameId, catalogVersion, limit];
+      let friendClause = '';
+      if (filterIds) {
+        params.push(filterIds);
+        friendClause = `AND s.user_id = ANY($${params.length}::uuid[])`;
+      }
+      const { rows } = await q(
+        `SELECT s.user_id, p.display_name, s.clears, s.best_time_sum_ms
+         FROM leaderboard_catalogue_stats s
+         JOIN leaderboard_profiles p ON p.user_id = s.user_id
+         WHERE s.game_id = $1 AND s.catalog_version = $2
+           AND p.opt_in = true AND p.hidden = false
+           ${friendClause}
+         ORDER BY s.clears DESC, s.best_time_sum_ms ASC, s.updated_at ASC
+         LIMIT $3`,
+        params,
+      );
+      const entries = rows.map((r, i) => ({
+        rank: i + 1,
+        userId: String(r.user_id),
+        displayName: String(r.display_name),
+        clears: Number(r.clears),
+        bestTimeSumMs: Number(r.best_time_sum_ms),
+        isSelf: userId === String(r.user_id),
+      }));
+      const viewerRank = userId ? (entries.find((e) => e.userId === userId)?.rank ?? null) : null;
+      return { entries, viewerRank, board: opts.board };
     }
 
     if (opts.board === 'daily') {
@@ -451,6 +627,8 @@ export async function adminForceOptOut(pool: Pool, targetUserId: string) {
     );
     await q(`DELETE FROM leaderboard_daily WHERE user_id = $1`, [targetUserId]);
     await q(`DELETE FROM leaderboard_streaks WHERE user_id = $1`, [targetUserId]);
+    await q(`DELETE FROM leaderboard_catalogue WHERE user_id = $1`, [targetUserId]);
+    await q(`DELETE FROM leaderboard_catalogue_stats WHERE user_id = $1`, [targetUserId]);
     return { ok: true as const };
   });
 }

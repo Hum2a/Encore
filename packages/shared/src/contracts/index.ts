@@ -187,7 +187,14 @@ export const analyticsIngestResponseSchema = z.object({
 export type AnalyticsIngestResponse = z.infer<typeof analyticsIngestResponseSchema>;
 
 /** Leaderboard boards */
-export const leaderboardBoardSchema = z.enum(['daily', 'streak', 'week', 'alltime']);
+export const leaderboardBoardSchema = z.enum([
+  'daily',
+  'streak',
+  'week',
+  'alltime',
+  'catalogue',
+  'catalogue_stats',
+]);
 export type LeaderboardBoard = z.infer<typeof leaderboardBoardSchema>;
 export const leaderboardScopeSchema = z.enum(['global', 'friends']);
 export type LeaderboardScope = z.infer<typeof leaderboardScopeSchema>;
@@ -202,6 +209,8 @@ export const leaderboardEntrySchema = z.object({
   maxStreak: z.number().int().nonnegative().optional(),
   clears: z.number().int().nonnegative().optional(),
   bestTimeMs: z.number().int().nonnegative().nullable().optional(),
+  /** Sum of per-puzzle best times (catalogue_stats). */
+  bestTimeSumMs: z.number().int().nonnegative().optional(),
   isSelf: z.boolean().optional(),
 });
 export type LeaderboardEntry = z.infer<typeof leaderboardEntrySchema>;
@@ -212,6 +221,8 @@ export const leaderboardResponseSchema = z.object({
   gameId: z.string(),
   difficulty: difficultySchema,
   date: z.string().date(),
+  catalogVersion: z.string().optional(),
+  token: z.string().optional(),
   entries: z.array(leaderboardEntrySchema),
   viewerRank: z.number().int().positive().nullable(),
 });

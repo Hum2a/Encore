@@ -41,6 +41,8 @@ export async function fetchLeaderboard(opts: {
   difficulty?: Difficulty;
   date?: string;
   streakMetric?: 'current' | 'max';
+  token?: string;
+  catalogVersion?: string;
   limit?: number;
 }): Promise<LeaderboardResponse> {
   const qs = new URLSearchParams();
@@ -49,6 +51,8 @@ export async function fetchLeaderboard(opts: {
   if (opts.difficulty) qs.set('difficulty', opts.difficulty);
   if (opts.date) qs.set('date', opts.date);
   if (opts.streakMetric) qs.set('streakMetric', opts.streakMetric);
+  if (opts.token) qs.set('token', opts.token);
+  if (opts.catalogVersion) qs.set('catalogVersion', opts.catalogVersion);
   if (opts.limit) qs.set('limit', String(opts.limit));
   const json = await lbFetch<unknown>(`/v1/leaderboard/${encodeURIComponent(opts.gameId)}?${qs}`);
   return leaderboardResponseSchema.parse(json);
@@ -59,6 +63,8 @@ export async function fetchMyLeaderboardEntry(opts: {
   board?: LeaderboardBoard;
   difficulty?: Difficulty;
   date?: string;
+  token?: string;
+  catalogVersion?: string;
 }): Promise<{
   entry: LeaderboardResponse['entries'][number] | null;
   viewerRank: number | null;
@@ -68,6 +74,8 @@ export async function fetchMyLeaderboardEntry(opts: {
   if (opts.board) qs.set('board', opts.board);
   if (opts.difficulty) qs.set('difficulty', opts.difficulty);
   if (opts.date) qs.set('date', opts.date);
+  if (opts.token) qs.set('token', opts.token);
+  if (opts.catalogVersion) qs.set('catalogVersion', opts.catalogVersion);
   return lbFetch(`/v1/leaderboard/${encodeURIComponent(opts.gameId)}/me?${qs}`);
 }
 
