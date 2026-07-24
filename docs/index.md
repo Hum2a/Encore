@@ -38,6 +38,7 @@ See [decisions/](decisions/) for ADRs:
 - [0013 — Patches solution model](decisions/0013-patches-solution-model.md)
 - [0014 — Wend solution model](decisions/0014-wend-solution-model.md)
 - [0015 — Static What’s New](decisions/0015-static-whats-new.md)
+- [0016 — Encore Premium](decisions/0016-encore-premium.md)
 
 ## API reference
 

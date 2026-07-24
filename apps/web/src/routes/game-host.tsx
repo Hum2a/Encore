@@ -725,13 +725,17 @@ export function GameHost({ mode }: { mode: GameMode }) {
           : 'medium'
       ) as 'easy' | 'medium' | 'hard';
 
+      const { fetchEntitlement } = await import('../lib/billing-api.js');
+      const entitlement = await fetchEntitlement().catch(() => null);
+      const allowBonus = Boolean(entitlement?.entitled);
+
       if (token) {
-        const next = await findNextCataloguePlay(game, token, diff);
+        const next = await findNextCataloguePlay(game, token, diff, { allowBonus });
         if (next) {
           goToPractice(next.token, next.difficulty);
           return;
         }
-        navigate(`/${game}/catalogue`);
+        navigate(allowBonus ? `/${game}/catalogue` : '/premium');
         return;
       }
 
@@ -741,12 +745,12 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
 
       // Daily / archive → jump into catalogue queue
-      const next = await findNextCataloguePlay(game, '', diff);
+      const next = await findNextCataloguePlay(game, '', diff, { allowBonus });
       if (next) {
         goToPractice(next.token, next.difficulty);
         return;
       }
-      navigate(`/${game}/catalogue`);
+      navigate(allowBonus ? `/${game}/catalogue` : '/premium');
     } catch {
       navigate(`/${game}/catalogue`);
     } finally {

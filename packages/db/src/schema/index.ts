@@ -36,7 +36,6 @@ import {
   leaderboardProfiles,
   leaderboardStreaks,
 } from './leaderboard.js';
-
 export {
   authAccount,
   authLoginAttempts,
@@ -67,6 +66,7 @@ export {
   leaderboardProfiles,
   leaderboardStreaks,
 } from './leaderboard.js';
+export { billingCustomers, stripeWebhookEvents, subscriptions } from './billing.js';
 
 export const difficultyEnum = pgEnum('difficulty', ['easy', 'medium', 'hard']);
 export const playModeEnum = pgEnum('play_mode', ['daily', 'practice', 'archive']);

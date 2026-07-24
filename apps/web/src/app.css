@@ -3859,3 +3859,135 @@ body {
   border: 1px dashed #d4d4d8;
   box-sizing: border-box;
 }
+
+/* ── Premium ─────────────────────────────────────────────────────────────── */
+.premium-page {
+  position: relative;
+  z-index: 1;
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.premium-page__back {
+  display: inline-flex;
+  font-size: 0.9rem;
+  color: var(--encore-muted);
+  text-decoration: none;
+}
+
+.premium-page__back:hover {
+  color: var(--encore-ink);
+}
+
+.premium-page__title {
+  margin: 1.25rem 0 0.35rem;
+  font-family: var(--encore-font-display);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.premium-page__lead {
+  margin: 0 0 1.25rem;
+  color: var(--encore-muted);
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.premium-page__list {
+  margin: 0 0 1.5rem;
+  padding-left: 1.2rem;
+  color: var(--encore-ink);
+  line-height: 1.55;
+}
+
+.premium-page__list li + li {
+  margin-top: 0.35rem;
+}
+
+.premium-page__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  align-items: flex-start;
+}
+
+.premium-page__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.4rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--encore-ink);
+  color: var(--encore-paper, #fff);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.premium-page__cta:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.premium-page__muted,
+.premium-page__status,
+.premium-page__foot {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--encore-muted);
+}
+
+.premium-page__foot {
+  margin-top: 2rem;
+}
+
+.premium-page__foot a {
+  color: var(--encore-accent, #2563eb);
+}
+
+.premium-page__banner {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--encore-ink) 6%, transparent);
+  font-size: 0.95rem;
+}
+
+.premium-page__banner--ok {
+  background: color-mix(in srgb, var(--encore-accent, #16a34a) 14%, transparent);
+}
+
+.premium-page__error {
+  margin: 1rem 0 0;
+  color: #b91c1c;
+  font-size: 0.95rem;
+}
+
+.account-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1.15rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--encore-ink);
+  color: var(--encore-paper, #fff);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.account-card__btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.account-card__link {
+  font-size: 0.9rem;
+  color: var(--encore-accent, #2563eb);
+}

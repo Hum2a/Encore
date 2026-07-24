@@ -29,6 +29,7 @@ import { AdminProduct } from './routes/admin/product.js';
 import { AdminVisitor } from './routes/admin/visitor.js';
 import { AccountPage } from './routes/account.js';
 import { LeaderboardPage } from './routes/leaderboard.js';
+import { PremiumPage } from './routes/premium.js';
 
 export function App() {
   return (
@@ -39,6 +40,7 @@ export function App() {
       <Route path="/contact" element={<ContactPage />} />
       <Route path="/whats-new" element={<WhatsNewPage />} />
       <Route path="/account" element={<AccountPage />} />
+      <Route path="/premium" element={<PremiumPage />} />
       <Route path="/leaderboard" element={<LeaderboardPage />} />
       <Route path="/auth" element={<AuthSignIn />} />
       <Route path="/auth/sign-up" element={<AuthSignUp />} />

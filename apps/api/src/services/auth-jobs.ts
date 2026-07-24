@@ -8,7 +8,7 @@ export async function runAuthMaintenanceJobs(env: ApiEnv): Promise<void> {
   if (!url) return;
   const pool = createDbPool(url);
   const grace = Math.max(1, Number(env.ACCOUNT_DELETE_GRACE_DAYS ?? 14));
-  const purged = await purgeSoftDeletedUsers(pool, grace);
+  const purged = await purgeSoftDeletedUsers(pool, grace, env);
   if (purged > 0) console.log(`[auth:jobs] hard-purged ${purged} soft-deleted users`);
   const emails = await purgeOldEmailEvents(pool, 90);
   if (emails > 0) console.log(`[auth:jobs] purged ${emails} email_events >90d`);

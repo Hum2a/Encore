@@ -60,7 +60,7 @@ npm run secrets:list:staging       # names already on the Worker
 
 Also: `npm run secrets:sync -- staging --preview`. Before upload, root `.dev.vars*` is mirrored to `apps/api/` (skip with `--no-mirror`).
 
-Uploads non-empty allowlisted keys only: `SESSION_SECRET`, `BETTER_AUTH_SECRET`, `DATABASE_URL`, `RESEND_API_KEY`, `CRON_SECRET`, `TURNSTILE_SECRET_KEY`, `GOOGLE_CLIENT_SECRET`, `ANALYTICS_IP_SALT`. Plain wrangler `[vars]` (`ENABLE_ACCOUNTS`, `EMAIL_FROM`, `WEB_ORIGIN`, `TURNSTILE_SITE_KEY`, `GOOGLE_CLIENT_ID`, `ADMIN_EMAILS`, …) stay in `wrangler.toml` / dashboard vars.
+Uploads non-empty allowlisted keys only: `SESSION_SECRET`, `BETTER_AUTH_SECRET`, `DATABASE_URL`, `RESEND_API_KEY`, `CRON_SECRET`, `TURNSTILE_SECRET_KEY`, `GOOGLE_CLIENT_SECRET`, `ANALYTICS_IP_SALT`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`. Plain wrangler `[vars]` (`ENABLE_ACCOUNTS`, `ENABLE_BILLING`, `EMAIL_FROM`, `WEB_ORIGIN`, `TURNSTILE_SITE_KEY`, `STRIPE_PRICE_PREMIUM_MONTHLY`, `GOOGLE_CLIENT_ID`, `ADMIN_EMAILS`, …) stay in `wrangler.toml` / dashboard vars.
 
 ### Rotating Encore-owned secrets (not third-party)
 
@@ -153,8 +153,17 @@ Optional flags: `--easy=N --medium=N --hard=N --out=path --concurrency=N`.
 | `TURNSTILE_SECRET_KEY`      | Prod recommend   | Turnstile secret; required outside development when set gate     |
 | `GOOGLE_CLIENT_ID`          | No               | Google OAuth client id (enables “Continue with Google”)          |
 | `GOOGLE_CLIENT_SECRET`      | No               | Google OAuth client secret (sync via `secrets:sync`)             |
+| `ENABLE_BILLING`            | No               | `true` to enable Encore Premium (Stripe Checkout + webhooks)     |
+| `STRIPE_SECRET_KEY`         | Billing on       | Stripe secret or restricted key (`secrets:sync`)                 |
+| `STRIPE_WEBHOOK_SECRET`     | Billing on       | Webhook signing secret for `POST /v1/billing/webhook`            |
+| `STRIPE_PRICE_PREMIUM_MONTHLY` | Billing on    | Stripe Price id for £1.99/mo (plain Worker var)                  |
+| `STRIPE_PUBLISHABLE_KEY`    | No               | Optional publishable key (Checkout redirect usually enough)      |
 | `ANALYTICS_ALERT_EMAIL`     | No               | Resend destination for analytics alerts + weekly digests         |
 | `ANALYTICS_IP_SALT`         | No               | Optional salt for IP hashing (defaults unused; SHA-256 of IP)    |
+
+### Encore Premium (Stripe)
+
+Account-tied subscription with a **7-day free trial**, then the monthly Price in Stripe (target £1.99 GBP). Routes: `GET /v1/billing/entitlement`, `POST /v1/billing/checkout`, `POST /v1/billing/portal`, `POST /v1/billing/webhook`. Web: `/premium` + Account → Manage subscription. Phase 1 product gate: catalogue **Generate more** / endless. See ADR `0016-encore-premium`. Register UK VAT before enabling Stripe Tax `automatic_tax`.
 
 ### First-party analytics
 

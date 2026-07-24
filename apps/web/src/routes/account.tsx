@@ -2,8 +2,9 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PasswordField } from '../components/password-field.js';
 import { accountFetch, getAuthUser, signOut, type AuthUser } from '../lib/auth.js';
+import { fetchEntitlement, openBillingPortal, startPremiumCheckout } from '../lib/billing-api.js';
 import { fetchLeaderboardProfile, updateLeaderboardProfile } from '../lib/leaderboard-api.js';
-import type { LeaderboardProfile } from '@encore/shared';
+import type { BillingEntitlement, LeaderboardProfile } from '@encore/shared';
 
 function formatSessionTime(raw: unknown): string {
   if (!raw) return '-';
@@ -37,6 +38,8 @@ export function AccountPage() {
   const [lbProfile, setLbProfile] = useState<LeaderboardProfile | null>(null);
   const [lbName, setLbName] = useState('');
   const [lbOptIn, setLbOptIn] = useState(false);
+  const [entitlement, setEntitlement] = useState<BillingEntitlement | null>(null);
+  const [billingBusy, setBillingBusy] = useState(false);
 
   useEffect(() => {
     void getAuthUser()
@@ -56,6 +59,7 @@ export function AccountPage() {
         setLbOptIn(p.optIn);
       })
       .catch(() => undefined);
+    void fetchEntitlement().then(setEntitlement).catch(() => undefined);
   }, [navigate]);
 
   if (user === undefined) {
@@ -169,6 +173,65 @@ export function AccountPage() {
           </div>
         </div>
       </header>
+
+      {entitlement?.billingEnabled ? (
+        <section className="account-card encore-enter encore-enter-delay-1" aria-labelledby="billing-heading">
+          <h2 id="billing-heading" className="account-card__title">
+            Premium
+          </h2>
+          <p className="account-card__lede">
+            {entitlement.entitled
+              ? entitlement.status === 'trialing' && entitlement.trialEndsAt
+                ? `Trial active until ${new Date(entitlement.trialEndsAt).toLocaleDateString()}.`
+                : 'Encore Premium is active.'
+              : '7 days free, then £1.99/month — unlock Generate more / endless.'}
+          </p>
+          <div className="account-card__actions">
+            {entitlement.entitled ? (
+              <button
+                type="button"
+                className="account-card__btn encore-focus-ring"
+                disabled={billingBusy}
+                onClick={() => {
+                  setBillingBusy(true);
+                  void openBillingPortal()
+                    .then((url) => {
+                      window.location.href = url;
+                    })
+                    .catch((ex: Error) => {
+                      setErr(ex.message);
+                      setBillingBusy(false);
+                    });
+                }}
+              >
+                Manage subscription
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="account-card__btn encore-focus-ring"
+                disabled={billingBusy}
+                onClick={() => {
+                  setBillingBusy(true);
+                  void startPremiumCheckout()
+                    .then((url) => {
+                      window.location.href = url;
+                    })
+                    .catch((ex: Error) => {
+                      setErr(ex.message);
+                      setBillingBusy(false);
+                    });
+                }}
+              >
+                Start free trial
+              </button>
+            )}
+            <Link to="/premium" className="account-card__link encore-focus-ring">
+              Learn more
+            </Link>
+          </div>
+        </section>
+      ) : null}
 
       {(msg || err) && (
         <div

@@ -452,7 +452,7 @@ admin.delete('/users/:id/gdpr', async (c) => {
   const actorId = c.get('userId');
   if (!actorId) return c.json({ error: 'Unauthorized' }, 401);
   const id = c.req.param('id');
-  await hardPurgeUser(c.get('db'), id);
+  await hardPurgeUser(c.get('db'), id, c.env);
   await withAdminDb(c.get('db'), async (q) => {
     await writeAudit(q, actorId, 'user.gdpr.purge', 'user', id, {});
   });
