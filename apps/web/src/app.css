@@ -1139,8 +1139,8 @@ body {
   width: 140%;
   display: flex;
   align-items: center;
-  justify-content: center;
   height: 2.1rem;
+  overflow: hidden;
   border-block: 3px solid #111;
   background: repeating-linear-gradient(
     -55deg,
@@ -1162,9 +1162,23 @@ body {
   opacity: 0.95;
 }
 
+.home-game-row__tape-track {
+  display: flex;
+  flex-shrink: 0;
+  width: max-content;
+  animation: home-tape-marquee 18s linear infinite;
+  will-change: transform;
+}
+
+.home-game-row__tape-track--reverse {
+  animation-name: home-tape-marquee-reverse;
+  animation-duration: 22s;
+}
+
 .home-game-row__tape-text {
-  display: block;
-  padding: 0.15rem 1.1rem;
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 0.15rem 0;
   font-family: var(--encore-font-ui);
   font-size: 0.78rem;
   font-weight: 800;
@@ -1173,6 +1187,24 @@ body {
   color: #111;
   background: #f5c518;
   box-shadow: 0 0 0 2px #111;
+}
+
+@keyframes home-tape-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes home-tape-marquee-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 
 .home-game-row__status--sr {
@@ -1188,9 +1220,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-game-row__tape-band--a,
-  .home-game-row__tape-band--b {
-    transition: none;
+  .home-game-row__tape-track,
+  .home-game-row__tape-track--reverse {
+    animation: none;
   }
 }
 

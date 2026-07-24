@@ -203,14 +203,21 @@ function ModeRail({ gameId }: { gameId: string }) {
 }
 
 function KeepOutTape({ label }: { label: string }) {
-  const repeat = Array.from({ length: 8 }, () => label).join('  ·  ');
+  const unit = `${label}  ·  `;
+  const repeat = unit.repeat(10);
   return (
     <div className="home-game-row__tape" aria-hidden="true">
       <div className="home-game-row__tape-band home-game-row__tape-band--a">
-        <span className="home-game-row__tape-text">{repeat}</span>
+        <div className="home-game-row__tape-track">
+          <span className="home-game-row__tape-text">{repeat}</span>
+          <span className="home-game-row__tape-text">{repeat}</span>
+        </div>
       </div>
       <div className="home-game-row__tape-band home-game-row__tape-band--b">
-        <span className="home-game-row__tape-text">{repeat}</span>
+        <div className="home-game-row__tape-track home-game-row__tape-track--reverse">
+          <span className="home-game-row__tape-text">{repeat}</span>
+          <span className="home-game-row__tape-text">{repeat}</span>
+        </div>
       </div>
     </div>
   );
