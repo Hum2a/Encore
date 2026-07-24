@@ -87,9 +87,14 @@ function parseSections(markdown) {
     if (key === 'fixed') result.fixed = items;
   }
   if (!result.added.length && !result.changed.length && !result.fixed.length) {
-    const bullets = [...normalized.matchAll(/^\s*[-*]\s+(.+)$/gm)].map((m) => m[1].trim());
+    const bullets = [...normalized.matchAll(/^\s*[-*]\s+(.+)$/gm)].map((m) =>
+      m[1].replace(/^[0-9a-f]{7,40}:\s*/i, '').trim(),
+    );
     if (bullets.length) result.added = bullets;
     else if (normalized.trim()) result.changed = [normalized.trim().slice(0, 500)];
+  }
+  for (const key of ['added', 'changed', 'fixed']) {
+    result[key] = result[key].map((s) => s.replace(/^[0-9a-f]{7,40}:\s*/i, '').trim());
   }
   return result;
 }
