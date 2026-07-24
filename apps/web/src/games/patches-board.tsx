@@ -17,7 +17,7 @@ import {
 } from 'react';
 import { playGameSfx, unlockGameSfx, type SfxOptions } from '../lib/game-sfx.js';
 
-/** Encore-owned seed palette (reference mechanic only — own hues). */
+/** Encore-owned seed palette (reference mechanic only - own hues). */
 export const PATCHES_REGION_COLORS = [
   '#ea580c', // orange
   '#ca8a04', // gold

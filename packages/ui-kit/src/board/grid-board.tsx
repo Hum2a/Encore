@@ -231,7 +231,7 @@ export function GridBoard({
 
       const cellSize = rectsRef.current[0]?.size ?? 0;
       const under = underRef.current;
-      // ~80% of cell — LinkedIn Wend–style sausage highlights
+      // ~80% of cell - LinkedIn Wend-style sausage highlights
       const highlightWidth =
         under && cellSize > 0 ? Math.max(pathStrokeWidth, cellSize * 0.82) : pathStrokeWidth;
 

@@ -12,7 +12,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ZipPathStyle } from '../lib/game-prefs.js';
 import { playGameSfx, unlockGameSfx, type SfxOptions } from '../lib/game-sfx.js';
 
-/** LinkedIn-Wend–style path palette (Encore-owned hues, same role). */
+/** LinkedIn-Wend-style path palette (Encore-owned hues, same role). */
 export const WEND_PATH_COLORS = [
   '#c0267a', // magenta
   '#ea580c', // orange
@@ -229,7 +229,7 @@ export function WendBoard({
     snapTolerance: assistive ? 20 : 12,
     onDragEnterCell: (cell, dragPath) => {
       unlockGameSfx();
-      // Pointer layer keeps the seeded path on non-adjacent press — restart here.
+      // Pointer layer keeps the seeded path on non-adjacent press - restart here.
       if (tryRestartAt(cell)) {
         setPath([cell]);
         return;

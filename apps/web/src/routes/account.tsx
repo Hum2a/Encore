@@ -6,7 +6,7 @@ import { fetchLeaderboardProfile, updateLeaderboardProfile } from '../lib/leader
 import type { LeaderboardProfile } from '@encore/shared';
 
 function formatSessionTime(raw: unknown): string {
-  if (!raw) return '—';
+  if (!raw) return '-';
   const d = new Date(String(raw));
   if (Number.isNaN(d.getTime())) return String(raw);
   return d.toLocaleString(undefined, {
@@ -127,7 +127,7 @@ export function AccountPage() {
       setLbProfile(profile);
       setLbName(profile.displayName);
       setLbOptIn(profile.optIn);
-      setMsg(profile.optIn ? 'Leaderboard profile saved' : 'Opted out — rankings removed');
+      setMsg(profile.optIn ? 'Leaderboard profile saved' : 'Opted out - rankings removed');
     } catch (ex) {
       setErr(ex instanceof Error ? ex.message : 'Leaderboard update failed');
     }
@@ -383,7 +383,7 @@ export function AccountPage() {
               onClick={() =>
                 void accountFetch('/sessions/revoke-all', { method: 'POST' })
                   .then(() => setSessions([]))
-                  .then(() => setMsg('All sessions revoked — sign in again'))
+                  .then(() => setMsg('All sessions revoked - sign in again'))
                   .catch((ex: Error) => setErr(ex.message))
               }
             >
@@ -419,10 +419,10 @@ export function AccountPage() {
                     )
                     .then((res) => {
                       if (res.error) throw new Error(res.error.message ?? '2FA enable failed');
-                      setMsg('TOTP enabled — finish setup in your authenticator app');
+                      setMsg('TOTP enabled - finish setup in your authenticator app');
                       setTotpPassword('');
                     })
-                    .catch(() => setErr('Could not start 2FA — check current password'))
+                    .catch(() => setErr('Could not start 2FA - check current password'))
                     .finally(() => setTwoFactorBusy(false));
                 }}
               >

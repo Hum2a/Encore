@@ -131,7 +131,7 @@ export function AdminContent() {
               <td>{String(e.game_id)}</td>
               <td>{String(e.date)}</td>
               <td>{String(e.difficulty)}</td>
-              <td className="admin-mono">{e.seed ? String(e.seed).slice(0, 16) : '—'}</td>
+              <td className="admin-mono">{e.seed ? String(e.seed).slice(0, 16) : '-'}</td>
             </tr>
           ))}
         </tbody>

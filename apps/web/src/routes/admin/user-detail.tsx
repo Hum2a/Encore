@@ -98,7 +98,7 @@ export function AdminUserDetail() {
       </p>
       <dl className="admin-dl">
         <dt>Name</dt>
-        <dd>{user.name ? String(user.name) : '—'}</dd>
+        <dd>{user.name ? String(user.name) : '-'}</dd>
         <dt>Role</dt>
         <dd>{currentRole}</dd>
         <dt>Verified</dt>
@@ -165,7 +165,7 @@ export function AdminUserDetail() {
         </button>
       </div>
       {isSelf && (
-        <p className="admin-shell__muted">This is your account — avoid demoting yourself.</p>
+        <p className="admin-shell__muted">This is your account - avoid demoting yourself.</p>
       )}
       {err && <p className="admin-page__error">{err}</p>}
       {msg && (
@@ -177,7 +177,7 @@ export function AdminUserDetail() {
       <h2>Leaderboard</h2>
       {lb ? (
         <p className="admin-shell__muted">
-          {String(lb.displayName || '—')} · opt-in {lb.optIn ? 'yes' : 'no'}
+          {String(lb.displayName || '-')} · opt-in {lb.optIn ? 'yes' : 'no'}
           {lb.hidden ? ' · hidden' : ''}
         </p>
       ) : (
@@ -248,7 +248,7 @@ export function AdminUserDetail() {
               <td>{String(s.game_id)}</td>
               <td>{String(s.current_streak)}</td>
               <td>{String(s.max_streak)}</td>
-              <td>{String(s.last_completed_date ?? '—')}</td>
+              <td>{String(s.last_completed_date ?? '-')}</td>
             </tr>
           ))}
         </tbody>

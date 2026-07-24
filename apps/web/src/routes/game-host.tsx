@@ -112,7 +112,7 @@ function isValidZipSaved(saved: PersistedState): boolean {
   if (!Array.isArray(p.waypoints) || p.waypoints.length < 1) return false;
   if (!Array.isArray(s.path) || s.path.length < 1) return false;
   if (p.rows * p.cols < 9) return false;
-  // Regenerate pre–end-on-K boards (generatorVersion < 2).
+  // Regenerate pre-end-on-K boards (generatorVersion < 2).
   if (typeof p.version === 'number' && p.version < 2) return false;
   return true;
 }
@@ -364,7 +364,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 });
               }
             } catch {
-              // Play recording requires DATABASE_URL — local puzzle still works
+              // Play recording requires DATABASE_URL - local puzzle still works
             }
           }
           return;
@@ -425,7 +425,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
               difficulty,
             });
           } catch {
-            // Play recording requires DATABASE_URL — local puzzle still works
+            // Play recording requires DATABASE_URL - local puzzle still works
           }
         }
       } catch (err) {
@@ -610,7 +610,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       } else if (game === 'zip') {
         const zip = result.state as ZipPlayState;
         if (zipPrefs.coachHints && legalExtends(zip).length === 0 && zip.path.length > 1) {
-          setDeadEndMsg('No moves left — try Undo.');
+          setDeadEndMsg('No moves left - try Undo.');
         } else {
           setDeadEndMsg(null);
         }
@@ -621,7 +621,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
           wendLegalExtends(wend).length === 0 &&
           wend.activePath.length > 0
         ) {
-          setDeadEndMsg('No moves left — try Undo or reset the word.');
+          setDeadEndMsg('No moves left - try Undo or reset the word.');
         } else {
           setDeadEndMsg(null);
         }
@@ -1149,7 +1149,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 </p>
               ) : isPatches ? (
                 <p>
-                  Drag from a coloured seed to grow its rectangle — it stays when you release, and
+                  Drag from a coloured seed to grow its rectangle - it stays when you release, and
                   you can drag again to resize. Chip shape shows square / tall / wide / any; a
                   number is the required size (dashed border = not matching yet). Long-press a seed
                   to clear. Keyboard: <kbd>U</kbd> undo, <kbd>H</kbd> hint.

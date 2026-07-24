@@ -58,7 +58,7 @@ export function AdminPlays() {
           {rows.map((p) => (
             <tr key={String(p.id)}>
               <td>{String(p.game_id)}</td>
-              <td>{p.email ? String(p.email) : '—'}</td>
+              <td>{p.email ? String(p.email) : '-'}</td>
               <td>{String(p.mode)}</td>
               <td>{String(p.status)}</td>
               <td>{String(p.created_at).slice(0, 16)}</td>

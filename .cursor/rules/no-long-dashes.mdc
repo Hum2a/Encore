@@ -1,0 +1,27 @@
+---
+description: Never use em/en dashes in Encore product copy or UI strings
+alwaysApply: true
+---
+
+# No long dashes
+
+Do **not** use Unicode long dashes in Encore product copy:
+
+- Em dash (U+2014)
+- En dash (U+2013)
+- Horizontal bar / figure dash / hyphen variants in that family (U+2015, U+2012, U+2010)
+
+Use a normal ASCII hyphen-minus `-`, a colon, or rephrase.
+
+```text
+Bad:  Encore <em-dash> daily grid logic
+Good: Encore - daily grid logic
+
+Bad:  No moves left <em-dash> try Undo.
+Good: No moves left - try Undo.
+
+Bad:  empty cell placeholder with an em dash
+Good: '-'
+```
+
+Applies to UI copy, emails, meta/OG tags, `whats-new.json`, admin strings, and comments in `apps/web` / `packages/ui-kit`. ESLint + `npm run lint:dashes` enforce this; do not reintroduce in HTML/JSON/CSS either.

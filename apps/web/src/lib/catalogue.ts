@@ -128,7 +128,7 @@ export async function findNextCataloguePlay(
   const nextOpen = searchOrder.find((p) => isOpen(p.token));
   if (nextOpen) return playHrefParts(nextOpen.token, nextOpen.difficulty);
 
-  // All known puzzles cleared — spawn bonus if endless unlocked
+  // All known puzzles cleared - spawn bonus if endless unlocked
   const cleared = curatedClearedCount(progress, curatedTokens);
   if (endlessUnlocked(cleared, catalog.counts.total)) {
     const difficulty: CatalogueDifficulty =

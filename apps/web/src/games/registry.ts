@@ -23,13 +23,13 @@ export interface PlayerCatalogEntry {
   readonly status: CatalogStatus;
 }
 
-/** Player-facing catalog — Stub stays off this list for marketing/home UI. */
+/** Player-facing catalog - Stub stays off this list for marketing/home UI. */
 export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
   {
     id: 'zip',
     displayName: 'Zip',
     genre: 'Path fill',
-    blurb: 'One continuous line through numbered waypoints — fill every cell.',
+    blurb: 'One continuous line through numbered waypoints - fill every cell.',
     status: 'live',
   },
   {
@@ -43,7 +43,7 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     id: 'wend',
     displayName: 'Wend',
     genre: 'Word path',
-    blurb: 'Trace paths that spell every word — cover the grid once.',
+    blurb: 'Trace paths that spell every word - cover the grid once.',
     status: 'live',
   },
 ];
@@ -60,7 +60,7 @@ export interface GameBoardProps {
   onUndo: () => void;
   solved: boolean;
   compact?: boolean;
-  /** Developer peek — game-specific solution payload. */
+  /** Developer peek - game-specific solution payload. */
   solution?: unknown;
   revealSolution?: boolean;
   shakeToken?: number;

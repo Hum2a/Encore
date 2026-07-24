@@ -342,8 +342,8 @@ export function AdminProduct() {
               name: s.name,
               events: s.events,
               visitors: s.visitors,
-              from_prev_pct: s.conversionFromPrev ?? '—',
-              from_first_pct: s.conversionFromFirst ?? '—',
+              from_prev_pct: s.conversionFromPrev ?? '-',
+              from_first_pct: s.conversionFromFirst ?? '-',
             }))}
             cols={['name', 'events', 'visitors', 'from_prev_pct', 'from_first_pct']}
           />
@@ -404,7 +404,7 @@ export function AdminProduct() {
               {visitors.map((v) => (
                 <tr key={String(v.id)}>
                   <td className="admin-mono">{String(v.id).slice(0, 8)}</td>
-                  <td>{String(v.email ?? '—')}</td>
+                  <td>{String(v.email ?? '-')}</td>
                   <td>{String(v.firstSeenAt)}</td>
                   <td>{String(v.lastSeenAt)}</td>
                   <td>

@@ -7,7 +7,7 @@ import { ensureSession } from '../lib/session.js';
 import { isKnownGame } from '../games/registry.js';
 
 function formatMs(ms: number | null): string {
-  if (ms === null) return '—';
+  if (ms === null) return '-';
   const total = Math.floor(ms / 1000);
   const m = Math.floor(total / 60);
   const s = total % 60;
@@ -133,7 +133,7 @@ export function ArchiveList() {
         </p>
         <h1 className="text-2xl font-bold capitalize encore-enter--brand">{game} archive</h1>
         <p className="text-sm text-[var(--encore-muted)] encore-enter encore-enter-delay-1">
-          Replay any past daily. Seeds are deterministic — every date is playable even offline.
+          Replay any past daily. Seeds are deterministic - every date is playable even offline.
         </p>
         <nav className="zip-shell__modes encore-enter encore-enter-delay-2" aria-label="Play modes">
           <Link to={`/${game}`} className="zip-shell__mode encore-focus-ring">

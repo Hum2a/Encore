@@ -130,7 +130,7 @@ export async function sendVerificationEmail(
   const text = `Confirm your Encore account:\n\n${url}\n\nYou must verify before signing in with a password.`;
   const html = brandHtml(
     'Confirm your account',
-    `<p style="margin:0 0 12px;font-size:16px;line-height:1.5;font-family:system-ui,sans-serif;">Thanks for joining Encore. Confirm your email to finish setting up your account — required before password sign-in.</p>`,
+    `<p style="margin:0 0 12px;font-size:16px;line-height:1.5;font-family:system-ui,sans-serif;">Thanks for joining Encore. Confirm your email to finish setting up your account - required before password sign-in.</p>`,
     url,
     'Confirm email',
   );

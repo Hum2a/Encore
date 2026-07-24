@@ -16,6 +16,35 @@ const deterministicNoRandom = {
   },
 };
 
+const noLongDashes = {
+  files: [
+    'apps/web/**/*.{ts,tsx,js,jsx}',
+    'packages/ui-kit/src/**/*.{ts,tsx,js,jsx}',
+    'apps/api/src/services/email.ts',
+    'apps/api/src/services/contact-email.ts',
+  ],
+  rules: {
+    'no-restricted-syntax': [
+      'error',
+      {
+        selector: 'Literal[value=/[\\u2010\\u2012\\u2013\\u2014\\u2015]/]',
+        message:
+          'Use ASCII hyphen-minus (-) instead of em/en dashes (see AGENTS.md / no-long-dashes rule).',
+      },
+      {
+        selector: 'TemplateElement[value.raw=/[\\u2010\\u2012\\u2013\\u2014\\u2015]/]',
+        message:
+          'Use ASCII hyphen-minus (-) instead of em/en dashes (see AGENTS.md / no-long-dashes rule).',
+      },
+      {
+        selector: 'JSXText[value=/[\\u2010\\u2012\\u2013\\u2014\\u2015]/]',
+        message:
+          'Use ASCII hyphen-minus (-) instead of em/en dashes (see AGENTS.md / no-long-dashes rule).',
+      },
+    ],
+  },
+};
+
 export default tseslint.config(
   {
     ignores: [
@@ -35,6 +64,7 @@ export default tseslint.config(
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
   deterministicNoRandom,
+  noLongDashes,
   {
     files: ['apps/web/src/**/*.{ts,tsx}', 'packages/ui-kit/src/**/*.{ts,tsx}'],
     plugins: { 'react-hooks': reactHooks, 'react-refresh': reactRefresh },

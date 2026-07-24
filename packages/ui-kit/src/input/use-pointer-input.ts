@@ -140,7 +140,7 @@ export function usePointerInput(options: UsePointerInputOptions): UsePointerInpu
       } else {
         next = appendOrBacktrack(base, cell, isAdjacent);
         if (next.length === base.length && !(head && isAdjacent(head, cell))) {
-          // Pressed a non-adjacent cell — keep seeded path; feedback via game layer
+          // Pressed a non-adjacent cell - keep seeded path; feedback via game layer
           next = base;
           lastCell.current = head ?? null;
         } else {

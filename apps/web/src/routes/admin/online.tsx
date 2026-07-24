@@ -58,7 +58,7 @@ export function AdminOnline() {
                     'guest'
                   )}
                 </td>
-                <td>{s.role ? String(s.role) : '—'}</td>
+                <td>{s.role ? String(s.role) : '-'}</td>
                 <td>{String(s.last_seen_at).slice(0, 19)}</td>
               </tr>
             );

@@ -64,7 +64,7 @@ export function ContactPage() {
 
       {status === 'sent' ? (
         <div className="auth-page__status encore-enter encore-enter-delay-1" role="status">
-          <p>Thanks — your message is in.</p>
+          <p>Thanks - your message is in.</p>
           {ticketNumber && (
             <p>
               Ticket number: <strong className="admin-mono">{ticketNumber}</strong>

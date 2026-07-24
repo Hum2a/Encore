@@ -177,7 +177,7 @@ export function CataloguePage() {
         </div>
         <p className="catalogue__lede encore-enter encore-enter-delay-1">
           A curated set of practice puzzles. Progress is saved on this device
-          {unlocked ? ' — endless mode unlocked.' : '.'}
+          {unlocked ? ' - endless mode unlocked.' : '.'}
         </p>
         <nav className="catalogue__modes encore-enter encore-enter-delay-2" aria-label="Game modes">
           <Link to={`/${game}`} className="catalogue__mode encore-focus-ring">

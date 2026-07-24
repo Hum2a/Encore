@@ -15,7 +15,7 @@ export function coordKey(cell: CellCoord): string {
 /**
  * Drag-trace path update with back-track-to-undo.
  * Re-entering the previous cell removes the last step.
- * Appends only when `isAdjacent(head, cell)` — skips/diagonals are ignored.
+ * Appends only when `isAdjacent(head, cell)` - skips/diagonals are ignored.
  */
 export function appendOrBacktrack(
   path: readonly CellCoord[],

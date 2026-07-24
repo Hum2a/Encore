@@ -3663,7 +3663,7 @@ body {
   cursor: pointer;
 }
 
-/* ——— Patches board ——— */
+/* --- Patches board --- */
 .patches-board {
   display: flex;
   flex-direction: column;

@@ -6,20 +6,20 @@ globs:
 alwaysApply: true
 ---
 
-# Encore — Agent Instructions
+# Encore - Agent Instructions
 
 > Single source of truth for AI coding agents. Run `npm run rules:sync` after edits.
 
 ## Project
 
-**Encore** — infinite practice + replay-any-day for daily grid logic puzzles (Zip, Patches, Wend). TypeScript monorepo: React+Vite web, Hono Workers API, Neon+Drizzle, npm workspaces + Turborepo.
+**Encore** - infinite practice + replay-any-day for daily grid logic puzzles (Zip, Patches, Wend). TypeScript monorepo: React+Vite web, Hono Workers API, Neon+Drizzle, npm workspaces + Turborepo.
 
 ## Hard invariants (never violate)
 
 ### Determinism
 
 - `generate(seed, version)` is **pure**: same `(seed, version)` ⇒ byte-identical board everywhere, forever.
-- **Only** seeded PRNG (`makeRng` in `engine-core`) — **no** `Math.random`, `Date.now`, locale, or unstable iteration in generation paths (lint-enforced in `engine-core` and `game-*`).
+- **Only** seeded PRNG (`makeRng` in `engine-core`) - **no** `Math.random`, `Date.now`, locale, or unstable iteration in generation paths (lint-enforced in `engine-core` and `game-*`).
 - Seeds: `dailySeed(gameId, isoDate, difficulty)`, `practiceSeed(gameId, token)`.
 - Generator versions are pinned; never mutate shipped output.
 
@@ -27,11 +27,11 @@ alwaysApply: true
 
 - Every published puzzle has exactly one solution: `solve(puzzle, cap=2).length === 1`.
 - The `makeUnique` harness in `engine-core` enforces this in CI.
-- If a game needs an `engine-core` change, the contract was incomplete — fix the contract, not the game.
+- If a game needs an `engine-core` change, the contract was incomplete - fix the contract, not the game.
 
 ### Game-agnostic core
 
-- Games implement `GameModule<Puzzle, Solution, Move, PlayState>` — no game logic in `apps/web` or `apps/api`.
+- Games implement `GameModule<Puzzle, Solution, Move, PlayState>` - no game logic in `apps/web` or `apps/api`.
 - App and API use the game registry (`register` / `getGame` / `listGames`).
 - New game = one module + one renderer; no engine changes.
 
@@ -39,7 +39,7 @@ alwaysApply: true
 
 - All pointer/mouse/touch/pen input goes through `usePointerInput` (Pointer Events only).
 - Games never touch raw DOM events.
-- Board overlay renders via `requestAnimationFrame` — not React re-render per move.
+- Board overlay renders via `requestAnimationFrame` - not React re-render per move.
 
 ### Auth (accounts)
 
@@ -59,7 +59,7 @@ alwaysApply: true
 ### Roles (RBAC)
 
 - Exactly three application roles on `users.role`: **`user`** (default), **`admin`**, **`developer`**.
-- **Admin panel** (`/v1/admin/*`, `/admin` UI): `admin` and `developer` only — use `canAccessAdminPanel` / `requireStaff`. Ordinary `user` is always denied.
+- **Admin panel** (`/v1/admin/*`, `/admin` UI): `admin` and `developer` only - use `canAccessAdminPanel` / `requireStaff`. Ordinary `user` is always denied.
 - **Privilege order:** `user` < `admin` < `developer`. Bootstrap/env elevation never downgrades.
 - **Clients never set roles.** Better Auth `role` field is `input: false`; signup hooks force `user`.
 - **DB enforces role changes:** trigger `users_guard_role` requires `set_config('app.allow_role_change', 'on', true)` in-transaction. Staff role APIs exist under `/v1/admin/*` (audit-logged); no public self-serve role API.
@@ -69,7 +69,7 @@ alwaysApply: true
 ### RLS (database)
 
 - **Every** public table must have `ENABLE` + **`FORCE` ROW LEVEL SECURITY** and policies in [`packages/db/sql/rls/policies.sql`](packages/db/sql/rls/policies.sql) in the **same change** as the migration. Schema PRs without RLS are incomplete.
-- Dual path: play APIs use `withRls` → `SET LOCAL ROLE encore_app` + `app.current_session` / `app.current_user`. Identity (Better Auth / role ops) uses the **owner pool** — never `encore_app` for `auth_*`.
+- Dual path: play APIs use `withRls` → `SET LOCAL ROLE encore_app` + `app.current_session` / `app.current_user`. Identity (Better Auth / role ops) uses the **owner pool** - never `encore_app` for `auth_*`.
 - **Admin panel** (`/v1/admin/*`, `/admin` UI): staff-only; cross-tenant reads via `withAdminDb` (owner pool). Never return password hashes or raw auth tokens. Mutations must write `admin_audit`.
 - Auth secrets (`auth_session`, `auth_account`, `auth_verification`, passwords, tokens): **no GRANT to `encore_app`** + restrictive deny policies. Never query them from the play path.
 - Play/tenant writes (`plays` / `streaks`): `WITH CHECK` requires `session_id = app.current_session`.
@@ -79,7 +79,7 @@ alwaysApply: true
 ### Analytics (first-party)
 
 - Product analytics is **first-party only** (`@encore/analytics` + `POST /v1/analytics/ingest` + Neon). No third-party trackers.
-- Every visit creates/touches a visitor (`encore_vid`); events micro-batch from the web shell. Puzzle path capture is observe-only — do not add a second input codepath.
+- Every visit creates/touches a visitor (`encore_vid`); events micro-batch from the web shell. Puzzle path capture is observe-only - do not add a second input codepath.
 - Never return `ip_raw` from admin APIs (hash only). Never log passwords. Staff events are tagged `is_staff`.
 - Admin UI: `/admin/product`. Alerts/digests via `ANALYTICS_ALERT_EMAIL` + Resend. See ADR `0010-first-party-analytics`.
 
@@ -89,7 +89,7 @@ alwaysApply: true
 - **Structure:** feature/domain folders; shared types only in `packages/shared`; framework-agnostic cores separate from adapters.
 - **Imports:** path aliases `@encore/...`; barrels via `index.ts`; no deep `../../..` imports.
 - **Naming:** kebab-case files, PascalCase components; tests co-located.
-- **DB:** Drizzle is source of truth; RLS forced on every table — see **RLS (database)** invariants + schema map.
+- **DB:** Drizzle is source of truth; RLS forced on every table - see **RLS (database)** invariants + schema map.
 - **Auth:** Better Auth (password + magic + verify + reset + optional Google/TOTP/passkeys via Resend) + anon play sessions + claim-once; roles `user`/`admin`/`developer`; flagged `ENABLE_ACCOUNTS`.
 - **Secrets:** never committed, never in client bundle, never in Cursor context.
 - **Docs:** update README/ENV/ADR in the same change as meaningful decisions.
@@ -97,8 +97,9 @@ alwaysApply: true
 
 ## UI & design (web + ui-kit)
 
-Encore’s visual language is light, editorial grid-puzzle UI — not a generic dashboard.
+Encore's visual language is light, editorial grid-puzzle UI - not a generic dashboard.
 
+- **No long dashes:** never use em dash (U+2014), en dash (U+2013), or similar Unicode dashes in product copy, UI strings, emails, meta tags, or comments that ship with the site. Use a normal hyphen-minus (`-`) or rephrase. Enforced by ESLint + `lint:dashes`.
 - **Tokens first:** colours, fonts, radius, focus via CSS vars in `packages/ui-kit/src/tokens/tokens.css` (`--encore-*`). Fonts: Fraunces (display) + Source Sans 3 (UI).
 - **Do not style shared UI with Tailwind utility classes inside `packages/ui-kit`.** Vite/Tailwind often does not scan that package, so layouts collapse (full-width unstyled modals, broken grids). Use semantic classes in `tokens.css` (e.g. `.encore-sheet*`, `.encore-focus-ring`) or real CSS in `apps/web/src/app.css`.
 - **Tailwind is OK in `apps/web` only** when the class string lives in files Vite already scans. Prefer matching existing surfaces (`.home-*`, `.zip-shell*`, `.encore-sheet*`) over inventing a new look.
@@ -113,13 +114,13 @@ Own genres, own names, own puzzles. No third-party puzzle names, logos, colours,
 
 ## Phases
 
-- **P0–P4:** platform (this repo's build prompts) — no game logic until game specs.
+- **P0-P4:** platform (this repo's build prompts) - no game logic until game specs.
 - **P5+:** Zip, Patches, Wend each implement `GameModule` per their spec.
 
 ## When editing
 
 1. Match surrounding code style and abstractions.
-2. Minimize scope — focused diffs only.
+2. Minimize scope - focused diffs only.
 3. New logic needs Vitest tests; schema changes need migrations + `policies.sql` RLS + `test:rls` green.
 4. Run `rules:sync` and `ignore:sync` after changing this file or ignore base.
 5. Never commit `.env`, `.dev.vars`, or generated keys.

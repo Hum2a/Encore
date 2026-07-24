@@ -77,7 +77,7 @@ export function StatPanel({ plays, wins, bestTimeMs }: StatPanelProps) {
         </div>
         <div className="col-span-2">
           <dt className="text-[var(--encore-muted)]">Best time</dt>
-          <dd>{bestTimeMs === null ? '—' : formatMs(bestTimeMs)}</dd>
+          <dd>{bestTimeMs === null ? '-' : formatMs(bestTimeMs)}</dd>
         </div>
       </dl>
     </section>
@@ -280,7 +280,7 @@ export function VictorySheet({
           <div className="encore-sheet__stat">
             <dt className="encore-sheet__stat-label">Best time</dt>
             <dd className="encore-sheet__stat-value">
-              {bestTimeMs === null ? '—' : formatMs(bestTimeMs)}
+              {bestTimeMs === null ? '-' : formatMs(bestTimeMs)}
             </dd>
           </div>
         </dl>
@@ -311,7 +311,7 @@ export function VictorySheet({
           <div className="encore-sheet__form" role="status">
             <p className="encore-sheet__form-label">Progress saved</p>
             <p className="encore-sheet__lede">
-              Signed in as <strong>{signedInAs}</strong> — your streaks and wins sync to this
+              Signed in as <strong>{signedInAs}</strong> - your streaks and wins sync to this
               account.
             </p>
           </div>

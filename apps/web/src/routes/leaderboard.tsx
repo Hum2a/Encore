@@ -29,7 +29,7 @@ const BOARDS: { id: LeaderboardBoard; label: string }[] = [
 ];
 
 function formatTime(ms: number | undefined | null): string {
-  if (ms == null) return '—';
+  if (ms == null) return '-';
   const total = Math.max(0, Math.round(ms / 1000));
   const m = Math.floor(total / 60);
   const s = total % 60;
@@ -379,7 +379,7 @@ export function LeaderboardPage() {
       ) : entries.length === 0 ? (
         <p className="lb-list__empty encore-enter encore-enter-delay-2">
           {scope === 'friends'
-            ? 'No friends on this board yet — add friends below.'
+            ? 'No friends on this board yet - add friends below.'
             : 'No entries yet. Be the first.'}
         </p>
       ) : (

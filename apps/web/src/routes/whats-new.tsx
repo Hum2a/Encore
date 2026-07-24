@@ -49,7 +49,7 @@ export function WhatsNewPage() {
       </Link>
       <h1 className="auth-page__title encore-enter--brand">What's New</h1>
       <p className="auth-page__lead encore-enter encore-enter-delay-1">
-        Release notes for Encore — newest first.
+        Release notes for Encore - newest first.
       </p>
 
       {error ? (

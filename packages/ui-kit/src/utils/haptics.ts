@@ -1,4 +1,4 @@
-/** Optional haptics — gated by reduced-motion and user setting. */
+/** Optional haptics - gated by reduced-motion and user setting. */
 export function vibrate(pattern: number | number[], enabled = true): void {
   if (!enabled) return;
   if (typeof navigator === 'undefined' || !navigator.vibrate) return;

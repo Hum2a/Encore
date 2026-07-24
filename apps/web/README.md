@@ -1,6 +1,6 @@
 # @encore/web
 
-React + Vite frontend. In production it ships as **Workers Static Assets** on the unified Worker (`apps/api`) — not Cloudflare Pages.
+React + Vite frontend. In production it ships as **Workers Static Assets** on the unified Worker (`apps/api`) - not Cloudflare Pages.
 
 ## Dev
 

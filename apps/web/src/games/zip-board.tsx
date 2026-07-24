@@ -13,7 +13,7 @@ export interface ZipBoardProps {
   solved: boolean;
   /** When true, hide status footer (shell provides chrome). */
   compact?: boolean;
-  /** Zip solution `{ order }` — used when revealSolution is on. */
+  /** Zip solution `{ order }` - used when revealSolution is on. */
   solution?: unknown;
   revealSolution?: boolean;
   /** External shake trigger (illegal moves from host). */

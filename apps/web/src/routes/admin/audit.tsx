@@ -35,7 +35,7 @@ export function AdminAudit() {
               <td>{String(ev.action)}</td>
               <td>
                 {ev.target_type ? `${String(ev.target_type)}:` : ''}
-                {ev.target_id ? String(ev.target_id).slice(0, 24) : '—'}
+                {ev.target_id ? String(ev.target_id).slice(0, 24) : '-'}
               </td>
             </tr>
           ))}

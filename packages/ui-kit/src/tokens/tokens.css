@@ -81,7 +81,7 @@
   background-image: var(--encore-cell-trace-pattern);
 }
 
-/* Shared “cleared / success” surface — cool mint→blue wash */
+/* Shared “cleared / success” surface - cool mint→blue wash */
 .encore-cleared-wash {
   background:
     linear-gradient(
@@ -108,7 +108,7 @@
     0 8px 24px rgba(37, 99, 235, 0.1);
 }
 
-/* ── Sheets / modals (framework CSS — do not rely on Tailwind from ui-kit) ── */
+/* ── Sheets / modals (framework CSS - do not rely on Tailwind from ui-kit) ── */
 
 .encore-sheet-backdrop {
   position: fixed;

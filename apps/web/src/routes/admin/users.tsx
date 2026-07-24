@@ -152,7 +152,7 @@ export function AdminUsers() {
                 <td>
                   <Link to={`/admin/users/${id}`}>{email}</Link>
                 </td>
-                <td>{u.name ? String(u.name) : '—'}</td>
+                <td>{u.name ? String(u.name) : '-'}</td>
                 <td>
                   {canEdit ? (
                     <div className="admin-inline-role">

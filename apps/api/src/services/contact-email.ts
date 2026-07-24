@@ -144,7 +144,7 @@ export async function sendContactConfirm(
     '',
     `We'll get back to you by email if we need more information or have a reply.`,
     '',
-    `— Encore`,
+    `- Encore`,
   ].join('\n');
   const html = brandNoticeHtml(
     'We got your message',
