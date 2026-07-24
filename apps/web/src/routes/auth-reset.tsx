@@ -74,6 +74,7 @@ export function AuthReset() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           disabled={status === 'busy'}
+          showStrength
         />
         <PasswordField
           id="reset-confirm"

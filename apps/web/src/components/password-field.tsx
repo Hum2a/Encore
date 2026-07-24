@@ -1,8 +1,11 @@
 import { useId, useState, type InputHTMLAttributes } from 'react';
+import { scorePasswordStrength } from '@encore/shared';
 
 type PasswordFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'id'> & {
   id?: string;
   label: string;
+  /** Inline strength meter for new-password creation fields. */
+  showStrength?: boolean;
 };
 
 function EyeIcon({ open }: { open: boolean }) {
@@ -37,11 +40,17 @@ export function PasswordField({
   label,
   className,
   disabled,
+  showStrength = false,
+  value,
   ...inputProps
 }: PasswordFieldProps) {
   const genId = useId();
   const id = idProp ?? genId;
+  const strengthId = `${id}-strength`;
   const [visible, setVisible] = useState(false);
+  const password = typeof value === 'string' ? value : '';
+  const strength = showStrength ? scorePasswordStrength(password) : null;
+  const showMeter = Boolean(showStrength && strength && strength.level !== 'empty');
 
   return (
     <>
@@ -50,9 +59,11 @@ export function PasswordField({
         <input
           {...inputProps}
           id={id}
+          value={value}
           type={visible ? 'text' : 'password'}
           disabled={disabled}
           className="password-field__input"
+          aria-describedby={showMeter ? strengthId : undefined}
         />
         <button
           type="button"
@@ -66,6 +77,23 @@ export function PasswordField({
           <EyeIcon open={visible} />
         </button>
       </div>
+      {showMeter && strength ? (
+        <div
+          id={strengthId}
+          className={`password-field__strength password-field__strength--${strength.level}`}
+          aria-live="polite"
+        >
+          <div className="password-field__strength-bar" aria-hidden="true">
+            {[1, 2, 3, 4].map((seg) => (
+              <span
+                key={seg}
+                className={`password-field__strength-seg${seg <= strength.score ? ' is-on' : ''}`}
+              />
+            ))}
+          </div>
+          <span className="password-field__strength-label">{strength.label}</span>
+        </div>
+      ) : null}
     </>
   );
 }

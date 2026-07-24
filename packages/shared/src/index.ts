@@ -6,3 +6,4 @@ export * from './beta.js';
 export * from './devtools-health.js';
 export * from './contact.js';
 export * from './billing.js';
+export * from './password-strength.js';

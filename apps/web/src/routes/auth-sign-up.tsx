@@ -150,6 +150,7 @@ export function AuthSignUp() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             disabled={status === 'busy'}
+            showStrength
           />
           <PasswordField
             id="signup-confirm"

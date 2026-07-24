@@ -388,6 +388,7 @@ export function AccountPage() {
               required
               minLength={8}
               autoComplete="new-password"
+              showStrength
             />
             <PasswordField
               id="acct-confirm"
