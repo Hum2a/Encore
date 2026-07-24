@@ -180,6 +180,13 @@ export async function adminSetUserRole(
     return rows.rows[0] ? parseRole(rows.rows[0].role) : null;
   });
   if (!current) return { ok: false, error: 'User not found', status: 404 };
+  if (actorUserId === targetUserId && nextRole === 'user' && current !== 'user') {
+    return {
+      ok: false,
+      error: 'Cannot demote your own account to user (would lose admin access)',
+      status: 403,
+    };
+  }
   if (current === 'developer' && actorRole !== 'developer' && nextRole !== 'developer') {
     return { ok: false, error: 'Only developers can demote developers', status: 403 };
   }

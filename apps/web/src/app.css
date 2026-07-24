@@ -2343,6 +2343,24 @@ body {
   margin-bottom: 1rem;
 }
 
+.admin-inline-role {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.admin-inline-role select {
+  min-height: 36px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+.admin-inline-role button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .admin-toolbar input,
 .admin-toolbar select,
 .admin-page input,

@@ -1,16 +1,20 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useOutletContext, useParams } from 'react-router-dom';
+import { ROLES } from '@encore/shared';
+import type { AuthUser } from '../../lib/auth-client.js';
 import { adminApi } from '../../lib/admin-api.js';
 import { AdminPage } from './shell.js';
 
 export function AdminUserDetail() {
   const { id = '' } = useParams();
+  const { user: actor } = useOutletContext<{ user: AuthUser }>();
   const [data, setData] = useState<Record<string, unknown> | null>(null);
   const [assignable, setAssignable] = useState<string[]>([]);
   const [role, setRole] = useState('user');
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [lb, setLb] = useState<Record<string, unknown> | null>(null);
+  const [busy, setBusy] = useState(false);
 
   function reload() {
     void adminApi
@@ -28,6 +32,8 @@ export function AdminUserDetail() {
   }
 
   useEffect(() => {
+    setErr(null);
+    setMsg(null);
     reload();
     void adminApi
       .assignableRoles()
@@ -36,10 +42,13 @@ export function AdminUserDetail() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
-  if (err)
+  if (err && !data)
     return (
       <AdminPage title="User">
         <p className="admin-page__error">{err}</p>
+        <p>
+          <Link to="/admin/users">← Users</Link>
+        </p>
       </AdminPage>
     );
   if (!data)
@@ -52,6 +61,35 @@ export function AdminUserDetail() {
   const user = data.user as Record<string, unknown>;
   const plays = (data.plays as Record<string, unknown>[]) ?? [];
   const streaks = (data.streaks as Record<string, unknown>[]) ?? [];
+  const currentRole = String(user.role);
+  const roleOptions = ROLES.filter((r) => assignable.includes(r) || r === currentRole);
+  const isSelf = actor.id === id;
+  const roleDirty = role !== currentRole;
+
+  async function saveRole() {
+    if (!roleDirty) return;
+    if (isSelf && role === 'user') {
+      setErr('You cannot demote your own account to user (would lock you out of admin).');
+      return;
+    }
+    if (!window.confirm(`Change role for ${String(user.email)}?\n\n${currentRole} → ${role}`)) {
+      setRole(currentRole);
+      return;
+    }
+    setBusy(true);
+    setMsg(null);
+    setErr(null);
+    try {
+      await adminApi.setRole(id, role);
+      setMsg(`Role updated to ${role}`);
+      reload();
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : 'Role update failed');
+      setRole(currentRole);
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
     <AdminPage title={String(user.email)}>
@@ -59,21 +97,31 @@ export function AdminUserDetail() {
         <Link to="/admin/users">← Users</Link>
       </p>
       <dl className="admin-dl">
+        <dt>Name</dt>
+        <dd>{user.name ? String(user.name) : '—'}</dd>
         <dt>Role</dt>
-        <dd>{String(user.role)}</dd>
+        <dd>{currentRole}</dd>
         <dt>Verified</dt>
         <dd>{user.email_verified ? 'yes' : 'no'}</dd>
         <dt>BA sessions</dt>
         <dd>{String(data.baSessionCount)}</dd>
+        <dt>Created</dt>
+        <dd>{String(user.created_at).slice(0, 19)}</dd>
       </dl>
 
+      <h2>Account</h2>
       <div className="admin-toolbar">
         <label>
-          Set role{' '}
-          <select value={role} onChange={(e) => setRole(e.target.value)}>
-            {assignable.map((r) => (
-              <option key={r} value={r}>
+          Role{' '}
+          <select
+            value={role}
+            disabled={busy || assignable.length === 0}
+            onChange={(e) => setRole(e.target.value)}
+          >
+            {roleOptions.map((r) => (
+              <option key={r} value={r} disabled={!assignable.includes(r)}>
                 {r}
+                {!assignable.includes(r) ? ' (locked)' : ''}
               </option>
             ))}
           </select>
@@ -81,26 +129,20 @@ export function AdminUserDetail() {
         <button
           type="button"
           className="encore-focus-ring"
-          onClick={() => {
-            void adminApi
-              .setRole(id, role)
-              .then(() => {
-                setMsg('Role updated');
-                reload();
-              })
-              .catch((e: Error) => setErr(e.message));
-          }}
+          disabled={!roleDirty || busy}
+          onClick={() => void saveRole()}
         >
-          Save role
+          {busy ? 'Saving…' : 'Save role'}
         </button>
         <button
           type="button"
           className="encore-focus-ring"
+          disabled={busy}
           onClick={() => {
             void adminApi
               .revokeSessions(id)
               .then(() => {
-                setMsg('Sessions revoked');
+                setMsg('Better Auth sessions revoked');
                 reload();
               })
               .catch((e: Error) => setErr(e.message));
@@ -111,6 +153,7 @@ export function AdminUserDetail() {
         <button
           type="button"
           className="encore-focus-ring"
+          disabled={busy || Boolean(user.email_verified)}
           onClick={() => {
             void adminApi
               .resendVerification(id)
@@ -121,6 +164,10 @@ export function AdminUserDetail() {
           Resend verify
         </button>
       </div>
+      {isSelf && (
+        <p className="admin-shell__muted">This is your account — avoid demoting yourself.</p>
+      )}
+      {err && <p className="admin-page__error">{err}</p>}
       {msg && (
         <p className="admin-shell__muted" role="status">
           {msg}
@@ -170,15 +217,16 @@ export function AdminUserDetail() {
         <button
           type="button"
           className="encore-focus-ring"
-          onClick={() =>
+          onClick={() => {
+            if (!window.confirm('Force opt-out and purge rankings for this user?')) return;
             void adminApi
               .leaderboardForceOptOut(id)
               .then(() => {
                 setMsg('Forced opt-out + rankings purged');
                 reload();
               })
-              .catch((e: Error) => setErr(e.message))
-          }
+              .catch((e: Error) => setErr(e.message));
+          }}
         >
           Force opt-out
         </button>
