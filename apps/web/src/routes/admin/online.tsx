@@ -30,8 +30,8 @@ export function AdminOnline() {
   return (
     <AdminPage title="Online">
       <p className="admin-shell__muted">
-        Sessions with last_seen within 5 minutes (poll 20s). Open a signed-in user to change role
-        or revoke sessions.
+        Sessions with last_seen within 5 minutes (poll 20s). Open a signed-in user to change role or
+        revoke sessions.
       </p>
       {err && <p className="admin-page__error">{err}</p>}
       <table className="admin-table">

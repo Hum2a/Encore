@@ -1,7 +1,7 @@
 # Encore — Build Prompt Kit (Foundation, P0–P4)
 
 > Companion to `encore-specification.md`, aligned to Project Scaffold Template v0.4. Copy-paste into Cursor, run **in order**; verify each phase's **Acceptance criteria** before moving on. Every phase leaves the repo in a working, deployable state.
-> Games (Zip → Patches → Wend) are **separate prompt sets** after P4 that implement the `GameModule` contract. Do **not** build a game in these phases.
+> Games (Stitch → Quilt → Weave) are **separate prompt sets** after P4 that implement the `GameModule` contract. Do **not** build a game in these phases.
 > **Package manager:** npm workspaces. **Scripts:** `<domain>:<action>` (bare only for top-level aggregates: `dev/build/check/ship-it/doctor/setup`).
 
 ---
@@ -234,9 +234,9 @@ increments; with ENABLE_ACCOUNTS on, sign up + claim migrates stats. test:contra
 
 ## After P4 — next deliverables (separate docs)
 
-- **`encore-zip-spec.md`** (Phase 5): Zip's `Puzzle/Solution/Move/PlayState`, Hamiltonian-path generator +
+- **`encore-zip-spec.md`** (Phase 5): Stitch's `Puzzle/Solution/Move/PlayState`, Hamiltonian-path generator +
   waypoint placement, path solver, the `GenerationStrategy` for the uniqueness harness, hint deductions,
   difficulty bands, the drag-trace React renderer, and unit/property/e2e tests. Implements the contract — **no engine changes**.
-- Then **Patches** (exact-cover) and **Wend** (dictionary + `pool:generate`/`pool:validate` pipeline, cron) specs.
+- Then **Quilt** (exact-cover) and **Weave** (dictionary + `pool:generate`/`pool:validate` pipeline, cron) specs.
 
 **Rule of thumb:** if a game needs an `engine-core` change, the contract was incomplete — fix the contract, not the game.

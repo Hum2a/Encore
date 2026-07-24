@@ -7,7 +7,7 @@ import { validatePoolEntry } from '@encore/pool-generator';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 function parseArgs(argv) {
-  let file = 'reports/wend-pool.json';
+  let file = 'reports/weave-pool.json';
   for (const arg of argv) {
     if (arg.startsWith('--in=')) file = arg.slice(5);
   }

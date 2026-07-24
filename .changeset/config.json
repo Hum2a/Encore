@@ -9,9 +9,9 @@
       "@encore/ui-kit",
       "@encore/db",
       "@encore/analytics",
-      "@encore/game-zip",
-      "@encore/game-wend",
-      "@encore/game-patches",
+      "@encore/game-stitch",
+      "@encore/game-weave",
+      "@encore/game-quilt",
       "@encore/web",
       "@encore/api",
       "@encore/pool-generator"

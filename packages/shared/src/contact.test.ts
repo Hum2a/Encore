@@ -26,7 +26,7 @@ describe('contactSubmitSchema', () => {
       kind: 'enquiry',
       email: 'player@example.com',
       subject: 'Hello',
-      body: 'I have a question about Zip.',
+      body: 'I have a question about Stitch.',
     });
     expect(parsed.kind).toBe('enquiry');
   });

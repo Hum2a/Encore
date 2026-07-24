@@ -5,11 +5,11 @@ import { track } from './analytics.js';
 export const ZIP_PREFS_EVENT = 'encore:game-prefs';
 export const GAME_PREFS_EVENT = ZIP_PREFS_EVENT;
 
-const PREFS_GAMES = new Set(['zip', 'wend', 'patches']);
+const PREFS_GAMES = new Set(['stitch', 'weave', 'quilt']);
 
 const hexColor = z.string().regex(/^#[0-9a-fA-F]{6}$/);
 
-export const zipPathStyleSchema = z.enum(['solid', 'dashed', 'glow']);
+export const stitchPathStyleSchema = z.enum(['solid', 'dashed', 'glow']);
 export const zipToneSchema = z.enum(['soft', 'bright', 'arcade']);
 export const zipPresetSchema = z.enum(['default', 'highContrast', 'soft', 'neon', 'custom']);
 
@@ -23,7 +23,7 @@ export const zipPrefsSchema = z.object({
   panelBg: hexColor,
   boardBg: hexColor,
   pathWidth: z.number().int().min(4).max(12),
-  pathStyle: zipPathStyleSchema,
+  pathStyle: stitchPathStyleSchema,
   celebration: z.boolean(),
   confetti: z.boolean(),
   pathPulse: z.boolean(),
@@ -37,7 +37,7 @@ export const zipPrefsSchema = z.object({
 });
 
 export type ZipPrefs = z.infer<typeof zipPrefsSchema>;
-export type ZipPathStyle = z.infer<typeof zipPathStyleSchema>;
+export type StitchPathStyle = z.infer<typeof stitchPathStyleSchema>;
 export type ZipTone = z.infer<typeof zipToneSchema>;
 export type ZipPresetId = Exclude<z.infer<typeof zipPresetSchema>, 'custom'>;
 
@@ -129,10 +129,10 @@ export function parseZipPrefs(raw: unknown): ZipPrefs {
   return parsed.success ? parsed.data : { ...ZIP_PREFS_DEFAULTS };
 }
 
-export type WendPrefs = ZipPrefs;
-export const WEND_PREFS_DEFAULTS = ZIP_PREFS_DEFAULTS;
-export type PatchesPrefs = ZipPrefs;
-export const PATCHES_PREFS_DEFAULTS = ZIP_PREFS_DEFAULTS;
+export type WeavePrefs = ZipPrefs;
+export const WEAVE_PREFS_DEFAULTS = ZIP_PREFS_DEFAULTS;
+export type QuiltPrefs = ZipPrefs;
+export const QUILT_PREFS_DEFAULTS = ZIP_PREFS_DEFAULTS;
 
 export function loadGamePrefs(gameId: string): ZipPrefs {
   if (!PREFS_GAMES.has(gameId)) return { ...ZIP_PREFS_DEFAULTS };
@@ -157,7 +157,7 @@ export function saveGamePrefs(gameId: string, prefs: ZipPrefs): void {
   }
 }
 
-export function patchZipPrefs(
+export function mergeStitchPrefs(
   current: ZipPrefs,
   patch: Partial<ZipPrefs>,
   options?: { keepPreset?: boolean },
@@ -169,77 +169,77 @@ export function patchZipPrefs(
   return zipPrefsSchema.parse(next);
 }
 
-/** CSS custom properties + data attrs for the Zip shell. */
-export function zipShellCssVars(prefs: ZipPrefs): CSSProperties {
+/** CSS custom properties + data attrs for the Stitch shell. */
+export function stitchShellCssVars(prefs: ZipPrefs): CSSProperties {
   return {
-    ['--zip-path' as string]: prefs.pathColor,
-    ['--zip-visited' as string]: prefs.visitedFill,
-    ['--zip-head-ring' as string]: prefs.headRing,
-    ['--zip-waypoint' as string]: prefs.waypointFill,
-    ['--zip-wall' as string]: prefs.wallColor,
-    ['--zip-panel-bg' as string]: prefs.panelBg,
-    ['--zip-board-bg' as string]: prefs.boardBg,
-    ['--zip-path-width' as string]: `${prefs.pathWidth}px`,
+    ['--stitch-path' as string]: prefs.pathColor,
+    ['--stitch-visited' as string]: prefs.visitedFill,
+    ['--stitch-head-ring' as string]: prefs.headRing,
+    ['--stitch-waypoint' as string]: prefs.waypointFill,
+    ['--stitch-wall' as string]: prefs.wallColor,
+    ['--stitch-panel-bg' as string]: prefs.panelBg,
+    ['--stitch-board-bg' as string]: prefs.boardBg,
+    ['--stitch-path-width' as string]: `${prefs.pathWidth}px`,
     ['--encore-cell-trace' as string]: prefs.pathColor,
     ['--encore-cell-trace-dash' as string]: prefs.pathStyle === 'dashed' ? '8 6' : '0',
     ['--encore-cell-trace-glow' as string]: prefs.pathStyle === 'glow' ? '10' : '0',
   };
 }
 
-export function zipShellDataAttrs(prefs: ZipPrefs): Record<string, string> {
+export function stitchShellDataAttrs(prefs: ZipPrefs): Record<string, string> {
   return {
-    'data-zip-celebrate': prefs.celebration ? 'on' : 'off',
-    'data-zip-confetti': prefs.confetti ? 'on' : 'off',
-    'data-zip-path-pulse': prefs.pathPulse ? 'on' : 'off',
-    'data-zip-shake': prefs.illegalShake ? 'on' : 'off',
-    'data-zip-path-style': prefs.pathStyle,
+    'data-stitch-celebrate': prefs.celebration ? 'on' : 'off',
+    'data-stitch-confetti': prefs.confetti ? 'on' : 'off',
+    'data-stitch-path-pulse': prefs.pathPulse ? 'on' : 'off',
+    'data-stitch-shake': prefs.illegalShake ? 'on' : 'off',
+    'data-stitch-path-style': prefs.pathStyle,
   };
 }
 
-/** CSS custom properties for the Wend shell (path / letters / word bank). */
-export function wendShellCssVars(prefs: ZipPrefs): CSSProperties {
+/** CSS custom properties for the Weave shell (path / letters / word bank). */
+export function weaveShellCssVars(prefs: ZipPrefs): CSSProperties {
   return {
-    ['--wend-path' as string]: prefs.pathColor,
-    ['--wend-visited' as string]: prefs.visitedFill,
-    ['--wend-head-ring' as string]: prefs.headRing,
-    ['--wend-word-bank' as string]: prefs.waypointFill,
-    ['--wend-wall' as string]: prefs.wallColor,
-    ['--wend-panel-bg' as string]: prefs.panelBg,
-    ['--wend-board-bg' as string]: prefs.boardBg,
-    ['--wend-path-width' as string]: `${prefs.pathWidth}px`,
+    ['--weave-path' as string]: prefs.pathColor,
+    ['--weave-visited' as string]: prefs.visitedFill,
+    ['--weave-head-ring' as string]: prefs.headRing,
+    ['--weave-word-bank' as string]: prefs.waypointFill,
+    ['--weave-wall' as string]: prefs.wallColor,
+    ['--weave-panel-bg' as string]: prefs.panelBg,
+    ['--weave-board-bg' as string]: prefs.boardBg,
+    ['--weave-path-width' as string]: `${prefs.pathWidth}px`,
     ['--encore-cell-trace' as string]: prefs.pathColor,
     ['--encore-cell-trace-dash' as string]: prefs.pathStyle === 'dashed' ? '8 6' : '0',
     ['--encore-cell-trace-glow' as string]: prefs.pathStyle === 'glow' ? '10' : '0',
   };
 }
 
-export function wendShellDataAttrs(prefs: ZipPrefs): Record<string, string> {
+export function weaveShellDataAttrs(prefs: ZipPrefs): Record<string, string> {
   return {
-    'data-wend-celebrate': prefs.celebration ? 'on' : 'off',
-    'data-wend-confetti': prefs.confetti ? 'on' : 'off',
-    'data-wend-path-pulse': prefs.pathPulse ? 'on' : 'off',
-    'data-wend-shake': prefs.illegalShake ? 'on' : 'off',
-    'data-wend-path-style': prefs.pathStyle,
+    'data-weave-celebrate': prefs.celebration ? 'on' : 'off',
+    'data-weave-confetti': prefs.confetti ? 'on' : 'off',
+    'data-weave-path-pulse': prefs.pathPulse ? 'on' : 'off',
+    'data-weave-shake': prefs.illegalShake ? 'on' : 'off',
+    'data-weave-path-style': prefs.pathStyle,
   };
 }
 
-/** CSS vars for Patches; reuses Zip shell chrome tokens. */
-export function patchesShellCssVars(prefs: ZipPrefs): CSSProperties {
+/** CSS vars for Quilt; reuses Stitch shell chrome tokens. */
+export function quiltShellCssVars(prefs: ZipPrefs): CSSProperties {
   return {
-    ...zipShellCssVars(prefs),
-    ['--patches-panel-bg' as string]: prefs.panelBg,
-    ['--patches-board-bg' as string]: prefs.boardBg,
-    ['--patches-seed' as string]: prefs.waypointFill,
-    ['--patches-accent' as string]: prefs.pathColor,
+    ...stitchShellCssVars(prefs),
+    ['--quilt-panel-bg' as string]: prefs.panelBg,
+    ['--quilt-board-bg' as string]: prefs.boardBg,
+    ['--quilt-seed' as string]: prefs.waypointFill,
+    ['--quilt-accent' as string]: prefs.pathColor,
   };
 }
 
-export function patchesShellDataAttrs(prefs: ZipPrefs): Record<string, string> {
+export function quiltShellDataAttrs(prefs: ZipPrefs): Record<string, string> {
   return {
-    'data-patches-celebrate': prefs.celebration ? 'on' : 'off',
-    'data-patches-confetti': prefs.confetti ? 'on' : 'off',
-    'data-patches-shake': prefs.illegalShake ? 'on' : 'off',
-    ...zipShellDataAttrs(prefs),
+    'data-quilt-celebrate': prefs.celebration ? 'on' : 'off',
+    'data-quilt-confetti': prefs.confetti ? 'on' : 'off',
+    'data-quilt-shake': prefs.illegalShake ? 'on' : 'off',
+    ...stitchShellDataAttrs(prefs),
   };
 }
 
@@ -283,7 +283,7 @@ export function useGamePrefs(gameId: string): {
   const updatePrefs = useCallback(
     (patch: Partial<ZipPrefs>, options?: { keepPreset?: boolean }) => {
       setPrefsState((current) => {
-        const next = patchZipPrefs(current, patch, options);
+        const next = mergeStitchPrefs(current, patch, options);
         saveGamePrefs(gameId, next);
         const keys = Object.keys(patch);
         for (const key of keys) {

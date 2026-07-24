@@ -4,7 +4,7 @@
 
 ### Minor Changes
 
-- 0ae4280: First public launch: Zip, Patches, and Wend with daily/practice/catalogue/archive, accounts, soft leaderboards, and a static What’s New board.
+- 0ae4280: First public launch: Stitch, Quilt, and Weave with daily/practice/catalogue/archive, accounts, soft leaderboards, and a static What’s New board.
 
 Drizzle schema v1, migrations, RLS SQL, and streak helpers.
 

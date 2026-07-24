@@ -25,7 +25,7 @@ function shiftIso(iso: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-/** Local seed-derived recent days when API `daily_index` is empty (Zip replay-any-day). */
+/** Local seed-derived recent days when API `daily_index` is empty (Stitch replay-any-day). */
 function recentLocalEntries(count: number, difficulty: Difficulty = 'easy'): ArchiveEntry[] {
   const today = todayIso();
   const out: ArchiveEntry[] = [];
@@ -49,7 +49,7 @@ function heatLevel(completed: boolean, elapsedMs: number | null): number {
 }
 
 export function ArchiveList() {
-  const { game = 'zip' } = useParams();
+  const { game = 'stitch' } = useParams();
   const navigate = useNavigate();
   const [entries, setEntries] = useState<ArchiveEntry[]>([]);
   const [loading, setLoading] = useState(true);
@@ -134,17 +134,20 @@ export function ArchiveList() {
         <p className="text-sm text-[var(--encore-muted)] encore-enter encore-enter-delay-1">
           Replay any past daily. Seeds are deterministic - every date is playable even offline.
         </p>
-        <nav className="zip-shell__modes encore-enter encore-enter-delay-2" aria-label="Play modes">
-          <Link to={`/${game}`} className="zip-shell__mode encore-focus-ring">
+        <nav
+          className="encore-shell__modes encore-enter encore-enter-delay-2"
+          aria-label="Play modes"
+        >
+          <Link to={`/${game}`} className="encore-shell__mode encore-focus-ring">
             Today
           </Link>
-          <Link to={`/${game}/practice`} className="zip-shell__mode encore-focus-ring">
+          <Link to={`/${game}/practice`} className="encore-shell__mode encore-focus-ring">
             Practice
           </Link>
-          <Link to={`/${game}/catalogue`} className="zip-shell__mode encore-focus-ring">
+          <Link to={`/${game}/catalogue`} className="encore-shell__mode encore-focus-ring">
             Catalogue
           </Link>
-          <span className="zip-shell__mode zip-shell__mode--active" aria-current="page">
+          <span className="encore-shell__mode encore-shell__mode--active" aria-current="page">
             Archive
           </span>
         </nav>

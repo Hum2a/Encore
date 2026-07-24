@@ -29,7 +29,10 @@ export const PAST_DUE_GRACE_MS = 3 * 24 * 60 * 60 * 1000;
 
 export const COMP_PRICE_ID = 'comp';
 
-export function isCompSubscription(stripeSubscriptionId: string, stripePriceId?: string | null): boolean {
+export function isCompSubscription(
+  stripeSubscriptionId: string,
+  stripePriceId?: string | null,
+): boolean {
   return stripeSubscriptionId.startsWith('comp_') || stripePriceId === COMP_PRICE_ID;
 }
 

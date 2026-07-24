@@ -17,7 +17,7 @@ export interface MoveResult<PlayState> {
   readonly state: PlayState;
   readonly valid: boolean;
   readonly solved: boolean;
-  /** Optional machine-readable reject reason (e.g. Zip `walled` / `revisit`). */
+  /** Optional machine-readable reject reason (e.g. Stitch `walled` / `revisit`). */
   readonly reason?: string;
 }
 

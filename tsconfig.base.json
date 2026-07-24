@@ -28,8 +28,8 @@
       "@encore/ui-kit/*": ["packages/ui-kit/src/*"],
       "@encore/db": ["packages/db/src/index.ts"],
       "@encore/db/*": ["packages/db/src/*"],
-      "@encore/game-zip": ["packages/game-zip/src/index.ts"],
-      "@encore/game-zip/*": ["packages/game-zip/src/*"]
+      "@encore/game-stitch": ["packages/game-stitch/src/index.ts"],
+      "@encore/game-stitch/*": ["packages/game-stitch/src/*"]
     }
   }
 }

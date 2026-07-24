@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode 
 import type { CellCoord } from '../input/pointer-path.js';
 import type { CellRect } from '../input/pointer-path.js';
 
-/** Multi-color completed paths (e.g. Wend word traces). */
+/** Multi-color completed paths (e.g. Weave word traces). */
 export interface ColoredBoardPath {
   readonly cells: readonly CellCoord[];
   readonly color: string;
@@ -34,7 +34,7 @@ export interface GridBoardProps {
   coloredPaths?: readonly ColoredBoardPath[];
   /**
    * Draw paths between cell surfaces and cell content so strokes highlight
-   * behind letters/numbers instead of covering them (Wend-style).
+   * behind letters/numbers instead of covering them (Weave-style).
    */
   pathUnderContent?: boolean;
   /** Background for the surface layer when `pathUnderContent` is set. */
@@ -84,7 +84,7 @@ function strokePath(
   color: string,
   lineWidth: number,
   arrows: boolean,
-  /** Wide cell-filling highlight (LinkedIn Wend); solid stroke, small carets. */
+  /** Wide cell-filling highlight (LinkedIn Weave); solid stroke, small carets. */
   wideHighlight = false,
 ) {
   if (centers.length < 2) return;
@@ -103,7 +103,7 @@ function strokePath(
     }
     ctx.stroke();
   } else {
-    // Soft tube for thinner overlaid traces (Zip / legacy)
+    // Soft tube for thinner overlaid traces (Stitch / legacy)
     ctx.globalAlpha = 0.28;
     ctx.lineWidth = lineWidth + 5;
     ctx.beginPath();
@@ -231,7 +231,7 @@ export function GridBoard({
 
       const cellSize = rectsRef.current[0]?.size ?? 0;
       const under = underRef.current;
-      // ~80% of cell - LinkedIn Wend-style sausage highlights
+      // ~80% of cell - LinkedIn Weave-style sausage highlights
       const highlightWidth =
         under && cellSize > 0 ? Math.max(pathStrokeWidth, cellSize * 0.82) : pathStrokeWidth;
 

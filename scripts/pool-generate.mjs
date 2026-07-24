@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Generate Wend pool entries (JSON + optional Neon insert).
+ * Generate Weave pool entries (JSON + optional Neon insert).
  *
  * Usage:
  *   npm run pool:generate
- *   npm run pool:generate -- --easy=20 --medium=20 --hard=10 --out=reports/wend-pool.json --pin-days=14
+ *   npm run pool:generate -- --easy=20 --medium=20 --hard=10 --out=reports/weave-pool.json --pin-days=14
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -18,7 +18,7 @@ function parseArgs(argv) {
     easy: 20,
     medium: 20,
     hard: 10,
-    out: 'reports/wend-pool.json',
+    out: 'reports/weave-pool.json',
     pinDays: 0,
     writeDb: false,
   };
@@ -66,7 +66,7 @@ async function maybeWriteDb(entries, pinDays) {
         if (!pick) continue;
         await sql`
           INSERT INTO daily_index (game_id, date, difficulty, pool_id, seed)
-          VALUES ('wend', ${iso}, ${difficulty}, ${pick.id}, ${pick.seed})
+          VALUES ('weave', ${iso}, ${difficulty}, ${pick.id}, ${pick.seed})
           ON CONFLICT (game_id, date, difficulty)
           DO UPDATE SET pool_id = EXCLUDED.pool_id, seed = EXCLUDED.seed
         `;
@@ -90,7 +90,7 @@ async function main() {
     outPath,
     JSON.stringify(
       {
-        gameId: 'wend',
+        gameId: 'weave',
         generatorVersion: 1,
         createdAt: new Date().toISOString(),
         puzzles: entries,

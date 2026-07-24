@@ -99,8 +99,8 @@ export function AdminContact() {
   return (
     <AdminPage title="Contact">
       <p className="admin-shell__muted">
-        Enquiries and bug reports from /contact. From addresses are fixed (
-        enquiry@encore.casa / bugreport@encore.casa). Configure who gets notified below.
+        Enquiries and bug reports from /contact. From addresses are fixed ( enquiry@encore.casa /
+        bugreport@encore.casa). Configure who gets notified below.
       </p>
 
       <h2>Notify emails</h2>

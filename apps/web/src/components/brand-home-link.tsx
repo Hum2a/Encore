@@ -9,7 +9,11 @@ type Props = {
 /** Home link with the Encore mark + word. */
 export function BrandHomeLink({ className, back = false }: Props) {
   return (
-    <Link to="/" className={`brand-home-link${className ? ` ${className}` : ''}`} aria-label="Encore home">
+    <Link
+      to="/"
+      className={`brand-home-link${className ? ` ${className}` : ''}`}
+      aria-label="Encore home"
+    >
       {back ? (
         <span className="brand-home-link__back" aria-hidden="true">
           ←

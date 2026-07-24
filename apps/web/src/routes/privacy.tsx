@@ -6,7 +6,10 @@ export function PrivacyPage() {
     <div className="auth-page">
       <BrandHomeLink back className="auth-page__back encore-focus-ring encore-enter--soft" />
       <h1 className="auth-page__title encore-enter--brand">Privacy</h1>
-      <div className="auth-page__lead encore-enter encore-enter-delay-1" style={{ maxWidth: '40rem' }}>
+      <div
+        className="auth-page__lead encore-enter encore-enter-delay-1"
+        style={{ maxWidth: '40rem' }}
+      >
         <p>
           Encore processes first-party analytics (page views, play outcomes, puzzle paths, device
           class, coarse geo from the edge network, and hashed IP addresses) to operate and improve
@@ -36,8 +39,8 @@ export function PrivacyPage() {
           <a href="mailto:privacy@encore.casa" className="encore-focus-ring">
             privacy@encore.casa
           </a>
-          . Contact form messages are stored for staff support only (not shown publicly); you receive
-          a confirmation email with a ticket number. See also{' '}
+          . Contact form messages are stored for staff support only (not shown publicly); you
+          receive a confirmation email with a ticket number. See also{' '}
           <Link to="/terms" className="encore-focus-ring">
             Terms of use
           </Link>

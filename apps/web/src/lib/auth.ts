@@ -226,13 +226,13 @@ export async function afterAuthSuccess(): Promise<AuthUser | null> {
   try {
     const {
       mergeCatalogueProgressForUser,
-      ZIP_CATALOGUE_VERSION,
-      WEND_CATALOGUE_VERSION,
-      PATCHES_CATALOGUE_VERSION,
+      STITCH_CATALOGUE_VERSION,
+      WEAVE_CATALOGUE_VERSION,
+      QUILT_CATALOGUE_VERSION,
     } = await import('./catalogue-progress.js');
-    await mergeCatalogueProgressForUser('zip', ZIP_CATALOGUE_VERSION, user.id);
-    await mergeCatalogueProgressForUser('wend', WEND_CATALOGUE_VERSION, user.id);
-    await mergeCatalogueProgressForUser('patches', PATCHES_CATALOGUE_VERSION, user.id);
+    await mergeCatalogueProgressForUser('stitch', STITCH_CATALOGUE_VERSION, user.id);
+    await mergeCatalogueProgressForUser('weave', WEAVE_CATALOGUE_VERSION, user.id);
+    await mergeCatalogueProgressForUser('quilt', QUILT_CATALOGUE_VERSION, user.id);
   } catch {
     /* ignore */
   }

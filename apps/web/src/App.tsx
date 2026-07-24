@@ -30,6 +30,7 @@ import { AdminVisitor } from './routes/admin/visitor.js';
 import { AccountPage } from './routes/account.js';
 import { LeaderboardPage } from './routes/leaderboard.js';
 import { PremiumPage } from './routes/premium.js';
+import { LegacyGameRedirect, LEGACY_GAME_SLUGS } from './routes/legacy-game-redirect.js';
 
 export function App() {
   return (
@@ -63,6 +64,12 @@ export function App() {
         <Route path="devtools" element={<AdminDevtools />} />
         <Route path="audit" element={<AdminAudit />} />
       </Route>
+      {LEGACY_GAME_SLUGS.map((slug) => (
+        <Route key={slug} path={`/${slug}/*`} element={<LegacyGameRedirect />} />
+      ))}
+      {LEGACY_GAME_SLUGS.map((slug) => (
+        <Route key={`${slug}-exact`} path={`/${slug}`} element={<LegacyGameRedirect />} />
+      ))}
       <Route path="/:game/catalogue" element={<CataloguePage />} />
       <Route path="/:game/settings" element={<GameSettingsPage />} />
       <Route path="/:game/leaderboard" element={<LeaderboardPage />} />

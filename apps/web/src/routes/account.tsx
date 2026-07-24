@@ -60,7 +60,9 @@ export function AccountPage() {
         setLbOptIn(p.optIn);
       })
       .catch(() => undefined);
-    void fetchEntitlement().then(setEntitlement).catch(() => undefined);
+    void fetchEntitlement()
+      .then(setEntitlement)
+      .catch(() => undefined);
   }, [navigate]);
 
   if (user === undefined) {
@@ -174,7 +176,10 @@ export function AccountPage() {
       </header>
 
       {entitlement?.billingEnabled ? (
-        <section className="account-card encore-enter encore-enter-delay-1" aria-labelledby="billing-heading">
+        <section
+          className="account-card encore-enter encore-enter-delay-1"
+          aria-labelledby="billing-heading"
+        >
           <h2 id="billing-heading" className="account-card__title">
             Premium
           </h2>
@@ -183,7 +188,7 @@ export function AccountPage() {
               ? entitlement.status === 'trialing' && entitlement.trialEndsAt
                 ? `Trial active until ${new Date(entitlement.trialEndsAt).toLocaleDateString()}.`
                 : 'Encore Premium is active.'
-              : '7 days free, then £1.99/month — unlock Generate more / endless.'}
+              : '7 days free, then £1.99/month - unlock Generate more / endless.'}
           </p>
           <div className="account-card__actions">
             {entitlement.entitled ? (
@@ -356,7 +361,7 @@ export function AccountPage() {
               <button type="submit" className="account-btn account-btn--primary encore-focus-ring">
                 Save leaderboard
               </button>
-              <Link to="/zip/leaderboard" className="account-btn encore-focus-ring">
+              <Link to="/stitch/leaderboard" className="account-btn encore-focus-ring">
                 View boards
               </Link>
             </div>

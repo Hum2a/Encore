@@ -40,7 +40,7 @@ function formatMs(ms: number): string {
 }
 
 export function CataloguePage() {
-  const { game = 'zip' } = useParams();
+  const { game = 'stitch' } = useParams();
   const navigate = useNavigate();
   const displayName =
     listPlayerGames().find((g) => g.id === game)?.displayName ??
@@ -193,7 +193,7 @@ export function CataloguePage() {
         </div>
         <p className="catalogue__lede encore-enter encore-enter-delay-1">
           A curated set of practice puzzles. Progress is saved on this device
-          {canGenerateMore ? ' — endless Generate more unlocked.' : '.'}
+          {canGenerateMore ? ' - endless Generate more unlocked.' : '.'}
         </p>
         <nav className="catalogue__modes encore-enter encore-enter-delay-2" aria-label="Game modes">
           <Link to={`/${game}`} className="catalogue__mode encore-focus-ring">
@@ -240,7 +240,7 @@ export function CataloguePage() {
         ) : (
           <>
             <p className="catalogue__banner catalogue__banner--muted">
-              Endless Generate more is a Premium feature — 7 days free, then £1.99/month.
+              Endless Generate more is a Premium feature - 7 days free, then £1.99/month.
               {clearedAll ? ' Nice work clearing the catalogue!' : ''}
             </p>
             <Link to="/premium" className="catalogue__generate encore-focus-ring">

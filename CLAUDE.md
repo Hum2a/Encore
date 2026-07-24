@@ -6,7 +6,7 @@
 
 ## Project
 
-**Encore** - infinite practice + replay-any-day for daily grid logic puzzles (Zip, Patches, Wend). TypeScript monorepo: React+Vite web, Hono Workers API, Neon+Drizzle, npm workspaces + Turborepo.
+**Encore** - infinite practice + replay-any-day for daily grid logic puzzles (Stitch, Quilt, Weave). TypeScript monorepo: React+Vite web, Hono Workers API, Neon+Drizzle, npm workspaces + Turborepo.
 
 ## Hard invariants (never violate)
 
@@ -97,7 +97,7 @@ Encore's visual language is light, editorial grid-puzzle UI - not a generic dash
 - **No long dashes:** never use em dash (U+2014), en dash (U+2013), or similar Unicode dashes in product copy, UI strings, emails, meta tags, or comments that ship with the site. Use a normal hyphen-minus (`-`) or rephrase. Enforced by ESLint + `lint:dashes`.
 - **Tokens first:** colours, fonts, radius, focus via CSS vars in `packages/ui-kit/src/tokens/tokens.css` (`--encore-*`). Fonts: Fraunces (display) + Source Sans 3 (UI).
 - **Do not style shared UI with Tailwind utility classes inside `packages/ui-kit`.** Vite/Tailwind often does not scan that package, so layouts collapse (full-width unstyled modals, broken grids). Use semantic classes in `tokens.css` (e.g. `.encore-sheet*`, `.encore-focus-ring`) or real CSS in `apps/web/src/app.css`.
-- **Tailwind is OK in `apps/web` only** when the class string lives in files Vite already scans. Prefer matching existing surfaces (`.home-*`, `.zip-shell*`, `.encore-sheet*`) over inventing a new look.
+- **Tailwind is OK in `apps/web` only** when the class string lives in files Vite already scans. Prefer matching existing surfaces (`.home-*`, `.encore-shell*`, `.encore-sheet*`) over inventing a new look.
 - **Composition:** one job per section; brand/display type for titles; muted lede; pill buttons (`border-radius: 999px`) for primary game actions; 44px min touch targets; `encore-focus-ring` on interactive controls.
 - **Sheets/modals:** use `.encore-sheet-backdrop` + `.encore-sheet` (centered card, elevated surface, 2×2 stat tiles, pill actions). Bottom-sheet on small screens, centered on `sm+`.
 - **Motion:** short, purposeful (sheet enter, solve pulse); always respect `prefers-reduced-motion`.
@@ -110,7 +110,7 @@ Own genres, own names, own puzzles. No third-party puzzle names, logos, colours,
 ## Phases
 
 - **P0-P4:** platform (this repo's build prompts) - no game logic until game specs.
-- **P5+:** Zip, Patches, Wend each implement `GameModule` per their spec.
+- **P5+:** Stitch, Quilt, Weave each implement `GameModule` per their spec.
 
 ## When editing
 

@@ -25,7 +25,7 @@ Operator steps (secrets and DNS are never committed). Cross-check [ENV.md](../EN
 ## Smoke (staging)
 
 - [ ] Magic link / password sign-in
-- [ ] Daily complete (Zip / Patches / Wend)
+- [ ] Daily complete (Stitch / Quilt / Weave)
 - [ ] Catalogue progress
 - [ ] Leaderboard opt-in
 - [ ] `/whats-new` loads
@@ -36,13 +36,13 @@ Operator steps (secrets and DNS are never committed). Cross-check [ENV.md](../EN
 - [ ] `npm run release:cut -- --minor` (or merge Version PR) → tag `v0.1.0`
 - [ ] `release:board --approve` for first What’s New entry
 - [ ] Deploy via tag workflow or `npm run deploy:prod`
-- [ ] Confirm catalogues committed: `zip-v2`, `patches-v1`, `wend-v1`
+- [ ] Confirm catalogues committed: `stitch-v2`, `quilt-v1`, `weave-v1`
 - [ ] Competitive copy: times are soft-trusted
 
 ## Catalogues
 
-| Game    | Artifact                                 | Notes                                                          |
-| ------- | ---------------------------------------- | -------------------------------------------------------------- |
-| Zip     | `apps/web/public/catalogues/zip-v2.json` | ~1000                                                          |
-| Patches | `…/patches-v1.json`                      | ~1000                                                          |
-| Wend    | `…/wend-v1.json`                         | Smaller curated set (~100); grow later or pin dailies via pool |
+| Game   | Artifact                                    | Notes                                                          |
+| ------ | ------------------------------------------- | -------------------------------------------------------------- |
+| Stitch | `apps/web/public/catalogues/stitch-v2.json` | ~1000                                                          |
+| Quilt  | `…/quilt-v1.json`                           | ~1000                                                          |
+| Weave  | `…/weave-v1.json`                           | Smaller curated set (~100); grow later or pin dailies via pool |

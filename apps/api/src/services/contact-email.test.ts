@@ -1,10 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ApiEnv } from '../env.js';
-import {
-  resolveContactFrom,
-  sendContactConfirm,
-  sendContactStaffNotify,
-} from './contact-email.js';
+import { resolveContactFrom, sendContactConfirm, sendContactStaffNotify } from './contact-email.js';
 import type { CreatedSubmission } from './contact.js';
 
 const sample: CreatedSubmission = {

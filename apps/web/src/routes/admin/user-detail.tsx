@@ -6,7 +6,7 @@ import { adminApi } from '../../lib/admin-api.js';
 import { AdminPage } from './shell.js';
 
 function formatWhen(iso: unknown, len = 19): string {
-  if (iso == null) return '—';
+  if (iso == null) return '-';
   return String(iso).slice(0, len).replace('T', ' ');
 }
 
@@ -80,7 +80,7 @@ export function AdminUserDetail() {
       ? formatWhen(premium.renewsAt)
       : premium?.entitled && premium.source === 'comp'
         ? 'Until revoked'
-        : '—';
+        : '-';
 
   async function giftPremium(days: number | null) {
     const label =
@@ -175,9 +175,7 @@ export function AdminUserDetail() {
             >
               {user.email_verified ? 'Verified' : 'Unverified'}
             </span>
-            <span
-              className={`admin-badge${premium?.entitled ? ' admin-badge--premium' : ''}`}
-            >
+            <span className={`admin-badge${premium?.entitled ? ' admin-badge--premium' : ''}`}>
               {premium?.entitled ? 'Premium' : 'Free'}
             </span>
           </div>
@@ -272,7 +270,9 @@ export function AdminUserDetail() {
               </button>
             </div>
             {isSelf && (
-              <p className="admin-shell__muted">Avoid demoting yourself — you’d lose admin access.</p>
+              <p className="admin-shell__muted">
+                Avoid demoting yourself - you’d lose admin access.
+              </p>
             )}
           </section>
 
@@ -359,7 +359,7 @@ export function AdminUserDetail() {
               <h2 className="admin-panel__title">Leaderboard</h2>
               <p className="admin-panel__lede">
                 {lb
-                  ? `${String(lb.displayName || '—')} · opt-in ${lb.optIn ? 'yes' : 'no'}${lb.hidden ? ' · hidden' : ''}`
+                  ? `${String(lb.displayName || '-')} · opt-in ${lb.optIn ? 'yes' : 'no'}${lb.hidden ? ' · hidden' : ''}`
                   : 'No leaderboard profile'}
               </p>
             </div>
@@ -439,7 +439,7 @@ export function AdminUserDetail() {
                     <td>{String(s.game_id)}</td>
                     <td>{String(s.current_streak)}</td>
                     <td>{String(s.max_streak)}</td>
-                    <td>{String(s.last_completed_date ?? '—')}</td>
+                    <td>{String(s.last_completed_date ?? '-')}</td>
                   </tr>
                 ))}
               </tbody>

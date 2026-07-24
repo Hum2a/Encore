@@ -24,23 +24,23 @@ export interface LeaderboardEntry {
   isSelf?: boolean;
 }
 
-/** Parse `zip|wend|patches:practice:…-cat-…` curated catalogue seeds. */
+/** Parse `stitch|weave|quilt:practice:…-cat-…` curated catalogue seeds. */
 export function parseCuratedCatalogueSeed(
   seed: string,
 ): { catalogVersion: string; token: string } | null {
-  const m = /^(zip|wend|patches):practice:(.+)$/.exec(seed);
+  const m = /^(stitch|weave|quilt):practice:(.+)$/.exec(seed);
   if (!m) return null;
   const token = m[2]!;
-  if (token.startsWith('zip-cat-v2-')) return { catalogVersion: 'zip-v2', token };
-  if (token.startsWith('wend-cat-v1-')) return { catalogVersion: 'wend-v1', token };
-  if (token.startsWith('patches-cat-v1-')) return { catalogVersion: 'patches-v1', token };
+  if (token.startsWith('stitch-cat-v2-')) return { catalogVersion: 'stitch-v2', token };
+  if (token.startsWith('weave-cat-v1-')) return { catalogVersion: 'weave-v1', token };
+  if (token.startsWith('quilt-cat-v1-')) return { catalogVersion: 'quilt-v1', token };
   return null;
 }
 
 export function catalogVersionForToken(token: string): string | null {
-  if (token.startsWith('zip-cat-v2-')) return 'zip-v2';
-  if (token.startsWith('wend-cat-v1-')) return 'wend-v1';
-  if (token.startsWith('patches-cat-v1-')) return 'patches-v1';
+  if (token.startsWith('stitch-cat-v2-')) return 'stitch-v2';
+  if (token.startsWith('weave-cat-v1-')) return 'weave-v1';
+  if (token.startsWith('quilt-cat-v1-')) return 'quilt-v1';
   return null;
 }
 
@@ -338,7 +338,13 @@ export async function listLeaderboard(
     if (opts.board === 'catalogue_stats') {
       const catalogVersion =
         opts.catalogVersion?.trim() ||
-        (opts.gameId === 'wend' ? 'wend-v1' : opts.gameId === 'zip' ? 'zip-v2' : null);
+        (opts.gameId === 'weave'
+          ? 'weave-v1'
+          : opts.gameId === 'stitch'
+            ? 'stitch-v2'
+            : opts.gameId === 'quilt'
+              ? 'quilt-v1'
+              : null);
       if (!catalogVersion) throw new Error('catalogVersion required for catalogue_stats board');
       const params: unknown[] = [opts.gameId, catalogVersion, limit];
       let friendClause = '';

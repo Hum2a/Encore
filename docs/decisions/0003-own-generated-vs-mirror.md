@@ -12,7 +12,7 @@ Daily puzzle apps often mirror third-party brands and content. Encore is a portf
 
 ## Decision
 
-- Own genres (path-fill, rectangle-tiling, word-path), own names (Zip, Patches, Wend), own puzzles.
+- Own genres (path-fill, rectangle-tiling, word-path), own names (Stitch, Quilt, Weave), own puzzles.
 - No third-party puzzle names, logos, colour schemes, or puzzle data.
 - Mechanics are public-domain genres; branding and content are original.
 

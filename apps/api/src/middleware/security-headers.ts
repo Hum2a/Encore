@@ -4,7 +4,12 @@ import type { ApiEnv } from '../env.js';
 const API_CSP = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'";
 
 function isApiPath(path: string): boolean {
-  return path.startsWith('/v1/') || path === '/v1' || path.startsWith('/api/auth/') || path === '/api/auth';
+  return (
+    path.startsWith('/v1/') ||
+    path === '/v1' ||
+    path.startsWith('/api/auth/') ||
+    path === '/api/auth'
+  );
 }
 
 /**

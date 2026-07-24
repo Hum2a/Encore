@@ -283,7 +283,7 @@ app.get('/v1/archive/:game', async (c) => {
   return c.json(body);
 });
 
-/** Wend (and future pool games): resolve encoded puzzle from daily_index / puzzle_pool. */
+/** Weave (and future pool games): resolve encoded puzzle from daily_index / puzzle_pool. */
 app.use('/v1/puzzles/*', requireDb, requireSession);
 app.get('/v1/puzzles/:game', async (c) => {
   const gameId = c.req.param('game');

@@ -63,7 +63,7 @@ export function PremiumPage() {
 
       {checkoutResult === 'success' ? (
         <p className="premium-page__banner premium-page__banner--ok encore-enter" role="status">
-          Welcome to Premium — your trial is active. Endless Generate more is unlocked.
+          Welcome to Premium - your trial is active. Endless Generate more is unlocked.
         </p>
       ) : null}
       {checkoutResult === 'cancel' ? (
@@ -79,13 +79,15 @@ export function PremiumPage() {
       </ul>
 
       {!billingOn ? (
-        <p className="premium-page__muted encore-enter">Billing is not enabled on this environment yet.</p>
+        <p className="premium-page__muted encore-enter">
+          Billing is not enabled on this environment yet.
+        </p>
       ) : entitled ? (
         <div className="premium-page__actions encore-enter encore-enter-delay-3">
           <p className="premium-page__status">
             You are on Premium
             {entitlement?.status === 'trialing' && entitlement.trialEndsAt
-              ? ` — trial ends ${new Date(entitlement.trialEndsAt).toLocaleDateString()}`
+              ? ` - trial ends ${new Date(entitlement.trialEndsAt).toLocaleDateString()}`
               : ''}
             {entitlement?.cancelAtPeriodEnd ? ' (cancels at period end)' : ''}.
           </p>
@@ -108,7 +110,9 @@ export function PremiumPage() {
           >
             {busy ? 'Redirecting…' : 'Start 7-day free trial'}
           </button>
-          <p className="premium-page__muted">Card required up front. You will not be charged until the trial ends.</p>
+          <p className="premium-page__muted">
+            Card required up front. You will not be charged until the trial ends.
+          </p>
         </div>
       )}
 

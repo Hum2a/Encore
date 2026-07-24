@@ -34,9 +34,9 @@ const catalogueCache = new Map<string, CatalogueFile>();
 const cataloguePromise = new Map<string, Promise<CatalogueFile>>();
 
 const CATALOGUE_PATH: Record<string, string> = {
-  zip: '/catalogues/zip-v2.json',
-  wend: '/catalogues/wend-v1.json',
-  patches: '/catalogues/patches-v1.json',
+  stitch: '/catalogues/stitch-v2.json',
+  weave: '/catalogues/weave-v1.json',
+  quilt: '/catalogues/quilt-v1.json',
 };
 
 export function hasGameCatalogue(gameId: string): boolean {
@@ -44,7 +44,7 @@ export function hasGameCatalogue(gameId: string): boolean {
 }
 
 export async function fetchZipCatalogue(): Promise<CatalogueFile> {
-  return fetchGameCatalogue('zip');
+  return fetchGameCatalogue('stitch');
 }
 
 export async function fetchGameCatalogue(gameId: string): Promise<CatalogueFile> {
@@ -110,7 +110,6 @@ export async function findNextCataloguePlay(
   const version = catalogueVersionForGame(gameId);
   const progress = await getCatalogueProgress(gameId, version);
   const curated = catalog.puzzles;
-  const curatedTokens = curated.map((p) => p.token);
   const allowBonus = Boolean(options?.allowBonus);
 
   const ordered: Array<{ token: string; difficulty: CatalogueDifficulty }> = [
@@ -133,7 +132,7 @@ export async function findNextCataloguePlay(
   const nextOpen = searchOrder.find((p) => isOpen(p.token));
   if (nextOpen) return playHrefParts(nextOpen.token, nextOpen.difficulty);
 
-  // Queue exhausted — spawn endless bonus only for Premium / trial
+  // Queue exhausted - spawn endless bonus only for Premium / trial
   if (allowBonus) {
     const difficulty: CatalogueDifficulty =
       preferredDifficulty === 'easy' ||
@@ -161,22 +160,22 @@ export async function findNextCataloguePlay(
 
 export function isCuratedCatalogueToken(token: string): boolean {
   return (
-    token.startsWith('zip-cat-v2-') ||
-    token.startsWith('wend-cat-v1-') ||
-    token.startsWith('patches-cat-v1-')
+    token.startsWith('stitch-cat-v2-') ||
+    token.startsWith('weave-cat-v1-') ||
+    token.startsWith('quilt-cat-v1-')
   );
 }
 
 /** Band sizes used when assigning sequential catalogue `#id` (must match catalogue scripts). */
 const CATALOGUE_BAND_EASY: Record<string, number> = {
-  zip: 400,
-  patches: 400,
-  wend: 40,
+  stitch: 400,
+  quilt: 400,
+  weave: 40,
 };
 const CATALOGUE_BAND_MEDIUM: Record<string, number> = {
-  zip: 400,
-  patches: 400,
-  wend: 40,
+  stitch: 400,
+  quilt: 400,
+  weave: 40,
 };
 
 /**
@@ -184,13 +183,17 @@ const CATALOGUE_BAND_MEDIUM: Record<string, number> = {
  * Returns null for non-curated / unparseable tokens.
  */
 export function curatedCataloguePuzzleId(token: string): number | null {
-  const m = /^(zip-cat-v2|wend-cat-v1|patches-cat-v1)-(easy|medium|hard)-(\d{4})$/.exec(token);
+  const m = /^(stitch-cat-v2|weave-cat-v1|quilt-cat-v1)-(easy|medium|hard)-(\d{4})$/.exec(token);
   if (!m) return null;
   const prefix = m[1]!;
   const difficulty = m[2] as CatalogueDifficulty;
   const index = Number(m[3]);
   if (!Number.isInteger(index) || index < 0) return null;
-  const gameId = prefix.startsWith('zip') ? 'zip' : prefix.startsWith('wend') ? 'wend' : 'patches';
+  const gameId = prefix.startsWith('stitch')
+    ? 'stitch'
+    : prefix.startsWith('weave')
+      ? 'weave'
+      : 'quilt';
   const easyN = CATALOGUE_BAND_EASY[gameId] ?? 400;
   const mediumN = CATALOGUE_BAND_MEDIUM[gameId] ?? 400;
   if (difficulty === 'easy') return index + 1;

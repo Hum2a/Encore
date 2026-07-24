@@ -146,8 +146,8 @@ async function seed() {
         updated_at = now()
     `;
 
-    for (const gameId of ['zip', 'wend', 'patches']) {
-      const gameBump = gameId === 'wend' ? 8_000 : gameId === 'patches' ? 5_500 : 0;
+    for (const gameId of ['stitch', 'weave', 'quilt']) {
+      const gameBump = gameId === 'weave' ? 8_000 : gameId === 'quilt' ? 5_500 : 0;
       // Today — easy (primary board people open)
       await client`
         INSERT INTO leaderboard_daily
@@ -224,7 +224,7 @@ async function seed() {
   }
 
   // Catalogue boards — dense seed on early curated puzzles so Prev/Next browsing is populated.
-  // Zip catalogue ids: easy 1–400 = easy-0000…, medium 401–800, hard 801–1000.
+  // Stitch catalogue ids: easy 1–400 = easy-0000…, medium 401–800, hard 801–1000.
   const catTables = await client`
     SELECT to_regclass('public.leaderboard_catalogue') AS t
   `;
@@ -236,51 +236,51 @@ async function seed() {
     const catPuzzles = [];
     for (let i = 0; i < 24; i++) {
       catPuzzles.push({
-        gameId: 'zip',
-        version: 'zip-v2',
-        token: `zip-cat-v2-easy-${pad(i)}`,
+        gameId: 'stitch',
+        version: 'stitch-v2',
+        token: `stitch-cat-v2-easy-${pad(i)}`,
       });
     }
     for (let i = 0; i < 6; i++) {
       catPuzzles.push({
-        gameId: 'zip',
-        version: 'zip-v2',
-        token: `zip-cat-v2-medium-${pad(i)}`,
+        gameId: 'stitch',
+        version: 'stitch-v2',
+        token: `stitch-cat-v2-medium-${pad(i)}`,
       });
     }
     for (let i = 0; i < 3; i++) {
       catPuzzles.push({
-        gameId: 'zip',
-        version: 'zip-v2',
-        token: `zip-cat-v2-hard-${pad(i)}`,
+        gameId: 'stitch',
+        version: 'stitch-v2',
+        token: `stitch-cat-v2-hard-${pad(i)}`,
       });
     }
     for (let i = 0; i < 12; i++) {
       catPuzzles.push({
-        gameId: 'wend',
-        version: 'wend-v1',
-        token: `wend-cat-v1-easy-${pad(i)}`,
+        gameId: 'weave',
+        version: 'weave-v1',
+        token: `weave-cat-v1-easy-${pad(i)}`,
       });
     }
     for (let i = 0; i < 24; i++) {
       catPuzzles.push({
-        gameId: 'patches',
-        version: 'patches-v1',
-        token: `patches-cat-v1-easy-${pad(i)}`,
+        gameId: 'quilt',
+        version: 'quilt-v1',
+        token: `quilt-cat-v1-easy-${pad(i)}`,
       });
     }
     for (let i = 0; i < 6; i++) {
       catPuzzles.push({
-        gameId: 'patches',
-        version: 'patches-v1',
-        token: `patches-cat-v1-medium-${pad(i)}`,
+        gameId: 'quilt',
+        version: 'quilt-v1',
+        token: `quilt-cat-v1-medium-${pad(i)}`,
       });
     }
     for (let i = 0; i < 3; i++) {
       catPuzzles.push({
-        gameId: 'patches',
-        version: 'patches-v1',
-        token: `patches-cat-v1-hard-${pad(i)}`,
+        gameId: 'quilt',
+        version: 'quilt-v1',
+        token: `quilt-cat-v1-hard-${pad(i)}`,
       });
     }
 
@@ -296,8 +296,8 @@ async function seed() {
           p.easyMs +
           puzzleBump +
           idx * 1_100 +
-          (puzzle.gameId === 'wend' ? 5_000 : 0) +
-          (puzzle.gameId === 'patches' ? 3_500 : 0) +
+          (puzzle.gameId === 'weave' ? 5_000 : 0) +
+          (puzzle.gameId === 'quilt' ? 3_500 : 0) +
           (puzzle.token.includes('medium') ? 12_000 : 0) +
           (puzzle.token.includes('hard') ? 28_000 : 0);
         await client`
@@ -339,7 +339,7 @@ async function seed() {
       `;
     }
     console.log(
-      `[db:seed] catalogue: ${catPuzzles.length} puzzles × ${DEMO.length} players (zip/wend/patches)`,
+      `[db:seed] catalogue: ${catPuzzles.length} puzzles × ${DEMO.length} players (stitch/weave/quilt)`,
     );
   }
 
@@ -389,15 +389,15 @@ async function seed() {
 
   await client.end();
   console.log(
-    `[db:seed] stub daily_index + ${DEMO.length} leaderboard demo players (zip/wend/patches)`,
+    `[db:seed] stub daily_index + ${DEMO.length} leaderboard demo players (stitch/weave/quilt)`,
   );
-  console.log('[db:seed] Today: /zip/leaderboard · /wend/leaderboard · /patches/leaderboard');
-  console.log('[db:seed] Catalogue aggregate: /patches/leaderboard?board=catalogue_stats');
+  console.log('[db:seed] Today: /stitch/leaderboard · /weave/leaderboard · /quilt/leaderboard');
+  console.log('[db:seed] Catalogue aggregate: /quilt/leaderboard?board=catalogue_stats');
   console.log(
-    '[db:seed] Puzzle #1 ranks: /patches/leaderboard?board=catalogue&token=patches-cat-v1-easy-0000&catalogVersion=patches-v1',
+    '[db:seed] Puzzle #1 ranks: /quilt/leaderboard?board=catalogue&token=quilt-cat-v1-easy-0000&catalogVersion=quilt-v1',
   );
   console.log(
-    '[db:seed] Or open /patches/catalogue → Ranks on #1 (Prev/Next through #24 are filled)',
+    '[db:seed] Or open /quilt/catalogue → Ranks on #1 (Prev/Next through #24 are filled)',
   );
 }
 

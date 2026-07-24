@@ -62,7 +62,9 @@ export function WhatsNewPage() {
       ) : null}
 
       {entries && entries.length === 0 ? (
-        <p className="auth-page__lead encore-enter encore-enter-delay-2">No releases published yet.</p>
+        <p className="auth-page__lead encore-enter encore-enter-delay-2">
+          No releases published yet.
+        </p>
       ) : null}
 
       <div className="whats-new__entries">

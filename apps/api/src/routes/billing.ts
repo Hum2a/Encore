@@ -48,22 +48,14 @@ billing.post('/checkout', requireDb, requireSession, rateLimitAuth, async (c) =>
 
   const entitlement = await getEntitlement(c.get('db'), userId, c.env);
   if (entitlement.entitled || entitlement.status === 'past_due') {
-    return c.json(
-      { error: 'Already subscribed', code: 'ALREADY_SUBSCRIBED', entitlement },
-      409,
-    );
+    return c.json({ error: 'Already subscribed', code: 'ALREADY_SUBSCRIBED', entitlement }, 409);
   }
 
   const auth = createAuth(c.env, c.get('db'));
   const session = await auth.api.getSession({ headers: c.req.raw.headers });
   if (!session?.user?.email) return c.json({ error: 'Sign in required' }, 401);
 
-  const customerId = await ensureStripeCustomer(
-    c.get('db'),
-    c.env,
-    userId,
-    session.user.email,
-  );
+  const customerId = await ensureStripeCustomer(c.get('db'), c.env, userId, session.user.email);
   const origin = webOrigin(c.env);
   const stripe = createStripe(c.env);
   const checkout = await stripe.checkout.sessions.create({
@@ -153,8 +145,7 @@ billing.post('/webhook', requireDb, async (c) => {
       case 'customer.subscription.deleted': {
         const sub = event.data.object as Stripe.Subscription;
         const customerId = typeof sub.customer === 'string' ? sub.customer : sub.customer.id;
-        const userId =
-          sub.metadata?.userId || (await resolveUserIdForCustomer(pool, customerId));
+        const userId = sub.metadata?.userId || (await resolveUserIdForCustomer(pool, customerId));
         if (userId) await upsertSubscriptionFromStripe(pool, userId, sub);
         break;
       }
@@ -167,8 +158,7 @@ billing.post('/webhook', requireDb, async (c) => {
         if (!subId) break;
         const sub = await stripe.subscriptions.retrieve(subId);
         const customerId = typeof sub.customer === 'string' ? sub.customer : sub.customer.id;
-        const userId =
-          sub.metadata?.userId || (await resolveUserIdForCustomer(pool, customerId));
+        const userId = sub.metadata?.userId || (await resolveUserIdForCustomer(pool, customerId));
         if (userId) await upsertSubscriptionFromStripe(pool, userId, sub);
         break;
       }

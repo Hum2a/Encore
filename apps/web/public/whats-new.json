@@ -3,16 +3,12 @@
     "version": "0.1.0",
     "date": "2026-07-24",
     "added": [
-      "Zip, Patches, and Wend - daily, practice, catalogue, and archive play",
+      "Stitch, Quilt, and Weave - daily, practice, catalogue, and archive play",
       "Optional accounts with magic link and password sign-in",
       "Soft leaderboards (opt-in) for dailies and curated catalogues",
       "What's New board at /whats-new"
     ],
-    "changed": [
-      "Marketing copy and home footer now reflect the live game lineup"
-    ],
-    "fixed": [
-      "Production builds no longer expose the Stub demo game"
-    ]
+    "changed": ["Marketing copy and home footer now reflect the live game lineup"],
+    "fixed": ["Production builds no longer expose the Stub demo game"]
   }
 ]

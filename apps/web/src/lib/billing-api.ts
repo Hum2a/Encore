@@ -23,7 +23,11 @@ export async function startPremiumCheckout(): Promise<string> {
     method: 'POST',
     credentials: 'include',
   });
-  const body = (await res.json().catch(() => ({}))) as { url?: string; error?: string; code?: string };
+  const body = (await res.json().catch(() => ({}))) as {
+    url?: string;
+    error?: string;
+    code?: string;
+  };
   if (res.status === 409 && body.code === 'ALREADY_SUBSCRIBED') {
     const portal = await openBillingPortal();
     return portal;

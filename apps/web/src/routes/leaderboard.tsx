@@ -85,7 +85,7 @@ function EntryCells({ board, entry }: { board: LeaderboardBoard; entry: Leaderbo
 }
 
 export function LeaderboardPage() {
-  const { game = 'zip' } = useParams();
+  const { game = 'stitch' } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const board = (searchParams.get('board') as LeaderboardBoard) || 'daily';
   const scope = (searchParams.get('scope') as LeaderboardScope) || 'global';

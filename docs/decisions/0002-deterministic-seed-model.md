@@ -8,7 +8,7 @@ Accepted
 
 ## Context
 
-Encore puzzles must be byte-identical across devices, rebuilds, and time. Daily, practice, and archive modes all derive boards from seeds — we do not store puzzle grids (except Wend's pre-validated pool).
+Encore puzzles must be byte-identical across devices, rebuilds, and time. Daily, practice, and archive modes all derive boards from seeds — we do not store puzzle grids (except Weave's pre-validated pool).
 
 ## Decision
 
@@ -20,6 +20,6 @@ Encore puzzles must be byte-identical across devices, rebuilds, and time. Daily,
 
 ## Consequences
 
-- No puzzle storage for Zip/Patches; infinite practice is free.
+- No puzzle storage for Stitch/Quilt; infinite practice is free.
 - Golden snapshot tests guard generator drift.
-- Wend is the exception: offline pool indexed by date, still deterministic per pool entry.
+- Weave is the exception: offline pool indexed by date, still deterministic per pool entry.

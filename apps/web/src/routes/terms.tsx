@@ -6,7 +6,10 @@ export function TermsPage() {
     <div className="auth-page">
       <BrandHomeLink back className="auth-page__back encore-focus-ring encore-enter--soft" />
       <h1 className="auth-page__title encore-enter--brand">Terms of use</h1>
-      <div className="auth-page__lead encore-enter encore-enter-delay-1" style={{ maxWidth: '40rem' }}>
+      <div
+        className="auth-page__lead encore-enter encore-enter-delay-1"
+        style={{ maxWidth: '40rem' }}
+      >
         <p>
           Encore provides daily and practice grid logic puzzles for personal, non-commercial play.
           By using the site you agree to use it lawfully and not to abuse accounts, APIs, or other

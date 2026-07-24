@@ -31,9 +31,9 @@ function asStatus(raw: string | null | undefined): BillingSubscriptionStatus {
     'paused',
     'none',
   ];
-  return (allowed.includes(s as BillingSubscriptionStatus)
-    ? s
-    : 'none') as BillingSubscriptionStatus;
+  return (
+    allowed.includes(s as BillingSubscriptionStatus) ? s : 'none'
+  ) as BillingSubscriptionStatus;
 }
 
 function emptyEntitlement(billingOn: boolean): BillingEntitlement {
@@ -49,7 +49,11 @@ function emptyEntitlement(billingOn: boolean): BillingEntitlement {
   };
 }
 
-export async function getEntitlement(pool: Pool, userId: string | null, env: ApiEnv): Promise<BillingEntitlement> {
+export async function getEntitlement(
+  pool: Pool,
+  userId: string | null,
+  env: ApiEnv,
+): Promise<BillingEntitlement> {
   const billingOn = billingEnabled(env);
   if (!userId) return emptyEntitlement(billingOn);
 
@@ -169,9 +173,10 @@ export async function revokeCompPremium(
 
 export async function getStripeCustomerId(pool: Pool, userId: string): Promise<string | null> {
   return withAdminDb(pool, async (q) => {
-    const { rows } = await q(`SELECT stripe_customer_id FROM billing_customers WHERE user_id = $1`, [
-      userId,
-    ]);
+    const { rows } = await q(
+      `SELECT stripe_customer_id FROM billing_customers WHERE user_id = $1`,
+      [userId],
+    );
     return rows[0]?.stripe_customer_id ? String(rows[0].stripe_customer_id) : null;
   });
 }
@@ -262,7 +267,11 @@ export async function upsertSubscriptionFromStripe(
   });
 }
 
-export async function markWebhookProcessed(pool: Pool, eventId: string, type: string): Promise<boolean> {
+export async function markWebhookProcessed(
+  pool: Pool,
+  eventId: string,
+  type: string,
+): Promise<boolean> {
   return withAdminDb(pool, async (q) => {
     const { rows } = await q(
       `INSERT INTO stripe_webhook_events (id, type, processed_at)
@@ -275,7 +284,10 @@ export async function markWebhookProcessed(pool: Pool, eventId: string, type: st
   });
 }
 
-export async function resolveUserIdForCustomer(pool: Pool, stripeCustomerId: string): Promise<string | null> {
+export async function resolveUserIdForCustomer(
+  pool: Pool,
+  stripeCustomerId: string,
+): Promise<string | null> {
   return withAdminDb(pool, async (q) => {
     const { rows } = await q(
       `SELECT user_id FROM billing_customers WHERE stripe_customer_id = $1`,
@@ -291,7 +303,11 @@ export async function purgeBillingForUser(pool: Pool, env: ApiEnv, userId: strin
   if (customerId && env.STRIPE_SECRET_KEY?.trim()) {
     try {
       const stripe = createStripe(env);
-      const subs = await stripe.subscriptions.list({ customer: customerId, status: 'all', limit: 20 });
+      const subs = await stripe.subscriptions.list({
+        customer: customerId,
+        status: 'all',
+        limit: 20,
+      });
       for (const sub of subs.data) {
         if (sub.status !== 'canceled') {
           await stripe.subscriptions.cancel(sub.id).catch(() => undefined);

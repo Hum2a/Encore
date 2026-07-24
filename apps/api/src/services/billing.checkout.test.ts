@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { TRIAL_DAYS } from '../lib/stripe.js';
 
 describe('Premium Checkout session shape', () => {
-  it('requests a 7-day trial on subscription_data', () => {
-    const create = vi.fn(async (args: Record<string, unknown>) => ({ url: 'https://checkout.test' }));
+  it('requests a 7-day trial on subscription_data', async () => {
+    const create = vi.fn().mockResolvedValue({ url: 'https://checkout.test' });
     const args = {
       mode: 'subscription',
       customer: 'cus_test',
@@ -17,7 +17,7 @@ describe('Premium Checkout session shape', () => {
       },
       metadata: { userId: 'user-1' },
     };
-    void create(args);
+    await create(args);
     expect(create).toHaveBeenCalledWith(
       expect.objectContaining({
         mode: 'subscription',
