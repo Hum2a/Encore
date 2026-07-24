@@ -3,6 +3,13 @@ const STORE = 'play-state';
 const CATALOGUE_STORE = 'catalogue-progress';
 const VERSION = 2;
 
+export type PersistedPlayState = {
+  puzzle: unknown;
+  playState: unknown;
+  difficulty: string;
+  elapsedMs: number;
+};
+
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open(DB_NAME, VERSION);
@@ -63,4 +70,27 @@ export async function clearPlayState(key: string): Promise<void> {
 export async function hasPlayState(key: string): Promise<boolean> {
   const saved = await loadPlayState(key);
   return saved !== null;
+}
+
+export async function listAllPlayStates(): Promise<Array<{ key: string; value: unknown }>> {
+  const db = await openDb();
+  const out = await new Promise<Array<{ key: string; value: unknown }>>((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readonly');
+    tx.onerror = () => reject(tx.error ?? new Error('IndexedDB list failed'));
+    const store = tx.objectStore(STORE);
+    const req = store.openCursor();
+    const rows: Array<{ key: string; value: unknown }> = [];
+    req.onsuccess = () => {
+      const cursor = req.result;
+      if (!cursor) {
+        resolve(rows);
+        return;
+      }
+      rows.push({ key: String(cursor.key), value: cursor.value });
+      cursor.continue();
+    };
+    req.onerror = () => reject(req.error ?? new Error('IndexedDB cursor failed'));
+  });
+  db.close();
+  return out;
 }

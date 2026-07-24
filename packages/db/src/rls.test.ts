@@ -42,6 +42,8 @@ const EXPECTED_TABLES = [
   'billing_customers',
   'subscriptions',
   'stripe_webhook_events',
+  'user_catalogue_progress',
+  'user_play_states',
 ] as const;
 
 async function bootPgliteWithPolicies() {

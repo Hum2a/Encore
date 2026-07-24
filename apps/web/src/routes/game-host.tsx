@@ -48,6 +48,8 @@ import {
   playStateKey,
   savePlayState,
 } from '../lib/play-state-db.js';
+import { computePlayProgressScore } from '../lib/progress-score.js';
+import { schedulePlayStateUpload } from '../lib/progress-sync.js';
 import {
   curatedCataloguePuzzleId,
   findNextCataloguePlay,
@@ -490,7 +492,18 @@ export function GameHost({ mode }: { mode: GameMode }) {
     if (activeStorageKeyRef.current !== storageKey) return;
     const payload: PersistedState = { puzzle, playState, difficulty, elapsedMs };
     void savePlayState(storageKey, payload);
-  }, [puzzle, playState, difficulty, elapsedMs, storageKey, loading]);
+    try {
+      if (localStorage.getItem('encore:last-user-id')) {
+        schedulePlayStateUpload(
+          storageKey,
+          payload,
+          computePlayProgressScore(game, playState),
+        );
+      }
+    } catch {
+      /* ignore */
+    }
+  }, [puzzle, playState, difficulty, elapsedMs, storageKey, loading, game]);
 
   const sfxOptions = useMemo(
     () => ({

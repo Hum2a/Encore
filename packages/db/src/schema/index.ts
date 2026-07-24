@@ -67,6 +67,7 @@ export {
   leaderboardStreaks,
 } from './leaderboard.js';
 export { billingCustomers, stripeWebhookEvents, subscriptions } from './billing.js';
+export { userCatalogueProgress, userPlayStates } from './progress.js';
 
 export const difficultyEnum = pgEnum('difficulty', ['easy', 'medium', 'hard']);
 export const playModeEnum = pgEnum('play_mode', ['daily', 'practice', 'archive']);

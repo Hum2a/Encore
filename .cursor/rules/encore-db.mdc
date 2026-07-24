@@ -16,6 +16,7 @@ Use this map instead of re-indexing the whole schema. Source of truth: `packages
 | Identity | Owner pool (Better Auth / role ops / admin `withAdminDb`) | `users`, `auth_*`, `admin_audit`, `email_events`, `contact_*` |
 | Billing | Webhook/owner writes; `encore_app` SELECT own only | `billing_customers`, `subscriptions`; `stripe_webhook_events` owner-only |
 | Analytics | Ingest via verified session + `withAdminDb`; RLS on `analytics_*` | `analytics_visitors`, `analytics_events`, `analytics_play_paths`, … |
+| Account progress | Signed-in sync via account routes + `withAdminDb`; RLS self-scope | `user_catalogue_progress`, `user_play_states` |
 
 `encore_app` has **no GRANT** on `auth_*` (+ restrictive deny policies). Never query auth secrets from the play path.
 
@@ -28,6 +29,8 @@ erDiagram
   users ||--o{ sessions : "claims"
   users ||--o{ plays : "owns"
   users ||--o{ streaks : "owns"
+  users ||--o{ user_catalogue_progress : "syncs"
+  users ||--o{ user_play_states : "syncs"
   sessions ||--o{ plays : "has"
   sessions ||--o{ streaks : "has"
   users ||--o{ admin_audit : "acts"
@@ -73,6 +76,24 @@ erDiagram
     text name
     text image
     timestamptz created_at
+    timestamptz updated_at
+  }
+
+  user_catalogue_progress {
+    uuid id PK
+    uuid user_id FK
+    text game_id
+    text catalog_version
+    jsonb progress
+    timestamptz updated_at
+  }
+
+  user_play_states {
+    uuid id PK
+    uuid user_id FK
+    text storage_key
+    jsonb payload
+    int progress_score
     timestamptz updated_at
   }
 
@@ -147,6 +168,7 @@ erDiagram
 | `puzzle_pool` / `daily_index` | SELECT if session set; no writes |
 | `auth_*` | **Denied** (REVOKE + restrictive deny); owner via service policy |
 | `admin_audit` / `email_events` / `contact_submissions` / `contact_notify_emails` | **Denied** to `encore_app`; owner/admin path only |
+| `user_catalogue_progress` / `user_play_states` | ALL when `user_id = app.current_user` |
 
 Role column: trigger `users_guard_role` needs `app.allow_role_change=on`.
 Beta membership: trigger `users_guard_beta` needs `app.allow_beta_change=on`.

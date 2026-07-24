@@ -455,3 +455,28 @@ CREATE POLICY stripe_webhook_events_deny_app ON stripe_webhook_events AS RESTRIC
 
 GRANT SELECT ON billing_customers, subscriptions TO encore_app;
 
+-- ── user progress (catalogue + in-progress boards) ─────────────────────────
+ALTER TABLE user_catalogue_progress ENABLE ROW LEVEL SECURITY;
+ALTER TABLE user_catalogue_progress FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS user_catalogue_progress_self ON user_catalogue_progress;
+DROP POLICY IF EXISTS user_catalogue_progress_service ON user_catalogue_progress;
+CREATE POLICY user_catalogue_progress_self ON user_catalogue_progress FOR ALL TO encore_app
+  USING (user_id = NULLIF(current_setting('app.current_user', true), '')::uuid)
+  WITH CHECK (user_id = NULLIF(current_setting('app.current_user', true), '')::uuid);
+CREATE POLICY user_catalogue_progress_service ON user_catalogue_progress FOR ALL
+  USING (current_user IS DISTINCT FROM 'encore_app')
+  WITH CHECK (current_user IS DISTINCT FROM 'encore_app');
+
+ALTER TABLE user_play_states ENABLE ROW LEVEL SECURITY;
+ALTER TABLE user_play_states FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS user_play_states_self ON user_play_states;
+DROP POLICY IF EXISTS user_play_states_service ON user_play_states;
+CREATE POLICY user_play_states_self ON user_play_states FOR ALL TO encore_app
+  USING (user_id = NULLIF(current_setting('app.current_user', true), '')::uuid)
+  WITH CHECK (user_id = NULLIF(current_setting('app.current_user', true), '')::uuid);
+CREATE POLICY user_play_states_service ON user_play_states FOR ALL
+  USING (current_user IS DISTINCT FROM 'encore_app')
+  WITH CHECK (current_user IS DISTINCT FROM 'encore_app');
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE user_catalogue_progress, user_play_states TO encore_app;
+

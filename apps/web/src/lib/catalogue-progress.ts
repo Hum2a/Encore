@@ -1,3 +1,5 @@
+import { mergeCatalogueProgress } from '@encore/shared';
+
 const DB_NAME = 'encore';
 const STORE = 'catalogue-progress';
 const VERSION = 2;
@@ -90,39 +92,7 @@ function cloudKey(gameId: string, catalogVersion: string, userId: string): strin
   return `encore:catalogue:${gameId}:${catalogVersion}:${userId}`;
 }
 
-/** Merge device progress with optional account-scoped localStorage backup (claim sync). */
-function mergeProgress(a: CatalogueProgress, b: CatalogueProgress): CatalogueProgress {
-  const completed = { ...a.completed };
-  for (const [token, entry] of Object.entries(b.completed)) {
-    const prev = completed[token];
-    if (!prev) completed[token] = entry;
-    else {
-      completed[token] = {
-        completedAt: prev.completedAt < entry.completedAt ? prev.completedAt : entry.completedAt,
-        bestTimeMs: Math.min(prev.bestTimeMs, entry.bestTimeMs),
-      };
-    }
-  }
-  const bonus = [...a.bonus];
-  for (const entry of b.bonus) {
-    if (!bonus.some((x) => x.token === entry.token)) bonus.push(entry);
-  }
-  return { completed, bonus };
-}
-
-export function syncCatalogueProgressToAccount(
-  gameId: string,
-  catalogVersion: string,
-  userId: string,
-  progress: CatalogueProgress,
-): void {
-  try {
-    localStorage.setItem(cloudKey(gameId, catalogVersion, userId), JSON.stringify(progress));
-  } catch {
-    /* quota / private mode */
-  }
-}
-
+/** @deprecated Prefer server sync; kept to migrate one-time localStorage backups. */
 export function loadCatalogueProgressFromAccount(
   gameId: string,
   catalogVersion: string,
@@ -137,7 +107,7 @@ export function loadCatalogueProgressFromAccount(
   }
 }
 
-async function saveProgress(
+export async function saveCatalogueProgressLocal(
   gameId: string,
   catalogVersion: string,
   progress: CatalogueProgress,
@@ -153,7 +123,21 @@ async function saveProgress(
   db.close();
 }
 
-/** After sign-in/claim: merge account backup into IndexedDB and re-backup. */
+export async function clearLocalCatalogueProgress(): Promise<void> {
+  const db = await openDb();
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error ?? new Error('IndexedDB clear failed'));
+    tx.objectStore(STORE).clear();
+  });
+  db.close();
+}
+
+/**
+ * @deprecated Use syncProgressWithServer from progress-sync.ts after auth.
+ * Kept for callers that only need local+legacy merge without network.
+ */
 export async function mergeCatalogueProgressForUser(
   gameId: string,
   catalogVersion: string,
@@ -161,9 +145,8 @@ export async function mergeCatalogueProgressForUser(
 ): Promise<CatalogueProgress> {
   const local = await getCatalogueProgress(gameId, catalogVersion);
   const remote = loadCatalogueProgressFromAccount(gameId, catalogVersion, userId);
-  const merged = remote ? mergeProgress(local, remote) : local;
-  await saveProgress(gameId, catalogVersion, merged);
-  syncCatalogueProgressToAccount(gameId, catalogVersion, userId, merged);
+  const merged = remote ? mergeCatalogueProgress(local, remote) : local;
+  await saveCatalogueProgressLocal(gameId, catalogVersion, merged);
   return merged;
 }
 
@@ -181,10 +164,13 @@ export async function markCatalogueCompleted(
     completedAt: prev?.completedAt ?? new Date().toISOString(),
     bestTimeMs,
   };
-  await saveProgress(gameId, catalogVersion, progress);
+  await saveCatalogueProgressLocal(gameId, catalogVersion, progress);
   try {
     const userRaw = localStorage.getItem('encore:last-user-id');
-    if (userRaw) syncCatalogueProgressToAccount(gameId, catalogVersion, userRaw, progress);
+    if (userRaw) {
+      const { pushCatalogueProgress } = await import('./progress-sync.js');
+      void pushCatalogueProgress(gameId, catalogVersion, progress).catch(() => undefined);
+    }
   } catch {
     /* ignore */
   }
@@ -204,7 +190,18 @@ export async function addBonusPuzzle(
       difficulty,
       createdAt: new Date().toISOString(),
     });
-    await saveProgress(gameId, catalogVersion, progress);
+    await saveCatalogueProgressLocal(gameId, catalogVersion, progress);
+    try {
+      const userRaw = localStorage.getItem('encore:last-user-id');
+      if (userRaw) {
+        const { pushCatalogueProgress } = await import('./progress-sync.js');
+        void pushCatalogueProgress(gameId, catalogVersion, progress).catch(() => undefined);
+      }
+    } catch {
+      /* ignore */
+    }
   }
   return progress;
 }
+
+export { mergeCatalogueProgress };

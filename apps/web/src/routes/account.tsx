@@ -522,8 +522,9 @@ export function AccountPage() {
         >
           <h2 className="account-card__title">Your data</h2>
           <p className="account-card__lede">
-            Export a copy of your account data, or request deletion. See{' '}
-            <Link to="/privacy">Privacy</Link> for how Encore handles analytics and retention.
+            Export a copy of your account data, reset catalogue clears on this account, or request
+            deletion. See <Link to="/privacy">Privacy</Link> for how Encore handles analytics and
+            retention.
           </p>
           <div className="account-card__actions account-card__actions--row">
             <button
@@ -544,6 +545,34 @@ export function AccountPage() {
               }
             >
               Download my data
+            </button>
+            <button
+              type="button"
+              className="account-btn encore-focus-ring"
+              onClick={() => {
+                if (
+                  !confirm(
+                    'Reset catalogue progress?\n\nThis clears puzzle clears and bonus catalogue entries on your account and this device. In-progress boards and streaks are kept.',
+                  )
+                ) {
+                  return;
+                }
+                void (async () => {
+                  try {
+                    const {
+                      resetCatalogueProgressLocal,
+                      resetCatalogueProgressRemote,
+                    } = await import('../lib/progress-sync.js');
+                    await resetCatalogueProgressRemote();
+                    await resetCatalogueProgressLocal(user.id);
+                    setMsg('Catalogue progress reset');
+                  } catch (ex) {
+                    setErr(ex instanceof Error ? ex.message : 'Reset failed');
+                  }
+                })();
+              }}
+            >
+              Reset catalogue progress
             </button>
             <button
               type="button"

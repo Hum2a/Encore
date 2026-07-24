@@ -115,6 +115,16 @@ export async function exportIdentityBundle(pool: Pool, userId: string) {
         )
       : { rows: [] };
     const analytics = await exportUserAnalytics(pool, userId);
+    const { rows: catalogue } = await q(
+      `SELECT game_id, catalog_version, progress, updated_at
+       FROM user_catalogue_progress WHERE user_id = $1`,
+      [userId],
+    );
+    const { rows: playStates } = await q(
+      `SELECT storage_key, progress_score, updated_at
+       FROM user_play_states WHERE user_id = $1`,
+      [userId],
+    );
     return {
       user: users[0] ?? null,
       sessions: sessions.map((s) => ({
@@ -129,6 +139,12 @@ export async function exportIdentityBundle(pool: Pool, userId: string) {
       streaks,
       emailEvents: emails,
       analytics,
+      catalogueProgress: catalogue,
+      playStateKeys: playStates.map((r) => ({
+        storageKey: r.storage_key,
+        progressScore: r.progress_score,
+        updatedAt: r.updated_at,
+      })),
     };
   });
 }

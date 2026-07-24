@@ -16,6 +16,18 @@ import {
   updateDisplayName,
 } from '../services/account.js';
 import { getLeaderboardProfile, upsertLeaderboardProfile } from '../services/leaderboard.js';
+import {
+  getProgressSnapshot,
+  resetCatalogueProgress,
+  syncProgress,
+  upsertCatalogueProgress,
+  upsertPlayState,
+} from '../services/progress.js';
+import {
+  catalogueProgressEntrySchema,
+  playStateRecordSchema,
+  progressSyncRequestSchema,
+} from '@encore/shared';
 
 type AccountEnv = {
   Bindings: ApiEnv;
@@ -157,6 +169,77 @@ account.patch('/leaderboard', async (c) => {
   } catch (err) {
     return c.json({ error: err instanceof Error ? err.message : 'Update failed' }, 400);
   }
+});
+
+account.get('/progress', async (c) => {
+  if (!accountsEnabled(c.env)) return c.json({ error: 'Accounts disabled' }, 403);
+  const userId = c.get('userId');
+  if (!userId) return c.json({ error: 'Sign in required' }, 401);
+  return c.json(await getProgressSnapshot(c.get('db'), userId));
+});
+
+account.put('/progress/catalogue', async (c) => {
+  if (!accountsEnabled(c.env)) return c.json({ error: 'Accounts disabled' }, 403);
+  const userId = c.get('userId');
+  if (!userId) return c.json({ error: 'Sign in required' }, 401);
+  const body = await c.req.json().catch(() => ({}));
+  const parsed = catalogueProgressEntrySchema.safeParse(body);
+  if (!parsed.success) return c.json({ error: 'Invalid catalogue progress' }, 400);
+  const result = await upsertCatalogueProgress(
+    c.get('db'),
+    userId,
+    parsed.data.gameId,
+    parsed.data.catalogVersion,
+    parsed.data.progress,
+  );
+  return c.json({ ok: true, ...result });
+});
+
+account.put('/progress/play-state', async (c) => {
+  if (!accountsEnabled(c.env)) return c.json({ error: 'Accounts disabled' }, 403);
+  const userId = c.get('userId');
+  if (!userId) return c.json({ error: 'Sign in required' }, 401);
+  const body = await c.req.json().catch(() => ({}));
+  const parsed = playStateRecordSchema.safeParse(body);
+  if (!parsed.success) return c.json({ error: 'Invalid play state' }, 400);
+  try {
+    const result = await upsertPlayState(
+      c.get('db'),
+      userId,
+      parsed.data.storageKey,
+      parsed.data.payload,
+      parsed.data.progressScore,
+      parsed.data.updatedAt,
+    );
+    return c.json({ ok: true, ...result });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Update failed';
+    return c.json({ error: msg }, msg.includes('too large') ? 413 : 400);
+  }
+});
+
+account.post('/progress/sync', async (c) => {
+  if (!accountsEnabled(c.env)) return c.json({ error: 'Accounts disabled' }, 403);
+  const userId = c.get('userId');
+  if (!userId) return c.json({ error: 'Sign in required' }, 401);
+  const body = await c.req.json().catch(() => ({}));
+  const parsed = progressSyncRequestSchema.safeParse(body);
+  if (!parsed.success) return c.json({ error: 'Invalid sync payload' }, 400);
+  try {
+    const snapshot = await syncProgress(c.get('db'), userId, parsed.data);
+    return c.json({ ok: true, ...snapshot });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Sync failed';
+    return c.json({ error: msg }, msg.includes('too large') ? 413 : 400);
+  }
+});
+
+account.delete('/progress/catalogue', async (c) => {
+  if (!accountsEnabled(c.env)) return c.json({ error: 'Accounts disabled' }, 403);
+  const userId = c.get('userId');
+  if (!userId) return c.json({ error: 'Sign in required' }, 401);
+  const deleted = await resetCatalogueProgress(c.get('db'), userId);
+  return c.json({ ok: true, deleted });
 });
 
 export { account as accountRoutes };

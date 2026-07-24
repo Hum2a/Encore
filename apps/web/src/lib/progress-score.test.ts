@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'vitest';
+import { computePlayProgressScore } from './progress-score.js';
+
+describe('computePlayProgressScore', () => {
+  it('scores stitch by path length', () => {
+    expect(computePlayProgressScore('stitch', { path: [0, 1, 2] })).toBe(3);
+  });
+
+  it('scores weave by completed + active cells', () => {
+    expect(
+      computePlayProgressScore('weave', {
+        completed: [{ path: [1, 2] }],
+        activePath: [3],
+      }),
+    ).toBe(3);
+  });
+
+  it('scores quilt by region area', () => {
+    expect(
+      computePlayProgressScore('quilt', {
+        regions: [{ r0: 0, c0: 0, r1: 1, c1: 2 }, null],
+      }),
+    ).toBe(6);
+  });
+
+  it('returns 0 for unknown', () => {
+    expect(computePlayProgressScore('stub', {})).toBe(0);
+  });
+});

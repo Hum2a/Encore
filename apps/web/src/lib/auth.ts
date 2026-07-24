@@ -251,15 +251,8 @@ export async function afterAuthSuccess(): Promise<AuthUser | null> {
     /* ignore */
   }
   try {
-    const {
-      mergeCatalogueProgressForUser,
-      STITCH_CATALOGUE_VERSION,
-      WEAVE_CATALOGUE_VERSION,
-      QUILT_CATALOGUE_VERSION,
-    } = await import('./catalogue-progress.js');
-    await mergeCatalogueProgressForUser('stitch', STITCH_CATALOGUE_VERSION, user.id);
-    await mergeCatalogueProgressForUser('weave', WEAVE_CATALOGUE_VERSION, user.id);
-    await mergeCatalogueProgressForUser('quilt', QUILT_CATALOGUE_VERSION, user.id);
+    const { syncProgressWithServer } = await import('./progress-sync.js');
+    await syncProgressWithServer(user.id);
   } catch {
     /* ignore */
   }
