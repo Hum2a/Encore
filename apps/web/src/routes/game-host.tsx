@@ -711,7 +711,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   );
 
   const onNext = useCallback(async () => {
-    if ((game !== 'zip' && game !== 'wend') || nextBusy) return;
+    if ((game !== 'zip' && game !== 'wend' && game !== 'patches') || nextBusy) return;
     setNextBusy(true);
     try {
       const token = practiceTokenRef.current;

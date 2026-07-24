@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   fetchGameCatalogue,
+  hasGameCatalogue,
   type CatalogueDifficulty,
   type CatalogueFile,
   type CataloguePuzzle,
@@ -15,13 +16,14 @@ import {
   type CatalogueBonusEntry,
   type CatalogueProgress,
 } from '../lib/catalogue-progress.js';
+import { track } from '../lib/analytics.js';
+import { enterDelay } from '../lib/enter-delay.js';
+import { hasPlayState, playStateKey } from '../lib/play-state-db.js';
+import { listPlayerGames } from '../games/registry.js';
 
 function catalogueVersion(gameId: string): string {
   return catalogueVersionForGame(gameId);
 }
-import { track } from '../lib/analytics.js';
-import { enterDelay } from '../lib/enter-delay.js';
-import { hasPlayState, playStateKey } from '../lib/play-state-db.js';
 
 type Difficulty = CatalogueDifficulty;
 type Filter = 'all' | Difficulty | 'uncleared';
@@ -38,6 +40,9 @@ function formatMs(ms: number): string {
 export function CataloguePage() {
   const { game = 'zip' } = useParams();
   const navigate = useNavigate();
+  const displayName =
+    listPlayerGames().find((g) => g.id === game)?.displayName ??
+    game.charAt(0).toUpperCase() + game.slice(1);
   const [catalog, setCatalog] = useState<CatalogueFile | null>(null);
   const [progress, setProgress] = useState<CatalogueProgress | null>(null);
   const [inProgress, setInProgress] = useState<Record<string, boolean>>({});
@@ -74,7 +79,7 @@ export function CataloguePage() {
       setLoading(true);
       setError(null);
       try {
-        if (game !== 'zip' && game !== 'wend') {
+        if (!hasGameCatalogue(game)) {
           throw new Error('Catalogue is not available for this game yet');
         }
         const data = await fetchGameCatalogue(game);
@@ -92,7 +97,7 @@ export function CataloguePage() {
     return () => {
       cancelled = true;
     };
-  }, [reloadProgress]);
+  }, [game, reloadProgress]);
 
   const curatedTokens = useMemo(() => catalog?.puzzles.map((p) => p.token) ?? [], [catalog]);
   const cleared = progress ? curatedClearedCount(progress, curatedTokens) : 0;
@@ -162,7 +167,7 @@ export function CataloguePage() {
           </Link>
         </p>
         <div className="catalogue__title-row">
-          <h1 className="catalogue__title encore-enter--brand">Zip catalogue</h1>
+          <h1 className="catalogue__title encore-enter--brand">{displayName} catalogue</h1>
           <p
             className={`catalogue__progress encore-enter encore-enter-delay-1${cleared > 0 ? ' catalogue__progress--lit' : ''}${unlocked ? ' catalogue__progress--complete' : ''}`}
             aria-live="polite"

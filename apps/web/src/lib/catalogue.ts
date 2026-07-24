@@ -41,6 +41,10 @@ const CATALOGUE_PATH: Record<string, string> = {
   patches: '/catalogues/patches-v1.json',
 };
 
+export function hasGameCatalogue(gameId: string): boolean {
+  return gameId in CATALOGUE_PATH;
+}
+
 export async function fetchZipCatalogue(): Promise<CatalogueFile> {
   return fetchGameCatalogue('zip');
 }

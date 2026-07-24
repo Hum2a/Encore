@@ -59,3 +59,14 @@ test.describe('Patches practice mode', () => {
     await expect(page.getByRole('heading', { name: 'Patches', level: 1 })).toBeVisible();
   });
 });
+
+test.describe('Patches catalogue', () => {
+  test('loads curated catalogue list', async ({ page }) => {
+    await page.goto('/patches/catalogue');
+    await expect(page.getByRole('heading', { name: 'Patches catalogue', level: 1 })).toBeVisible({
+      timeout: 30_000,
+    });
+    await expect(page.getByText(/Catalogue is not available/i)).toHaveCount(0);
+    await expect(page.locator('.catalogue__row').first()).toBeVisible();
+  });
+});
