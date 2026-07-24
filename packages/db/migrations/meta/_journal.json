@@ -64,6 +64,13 @@
       "when": 8,
       "tag": "0008_leaderboard_catalogue",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 9,
+      "tag": "0009_contact",
+      "breakpoints": true
     }
   ]
 }

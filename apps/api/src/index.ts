@@ -32,6 +32,7 @@ import { ClaimConflictError, claimSession } from './services/auth.js';
 import { createAuth } from './auth/auth.js';
 import { forwardSessionCookies } from './auth/forward-session-cookies.js';
 import { adminRoutes } from './routes/admin.js';
+import { contactRoutes } from './routes/contact.js';
 import { accountRoutes } from './routes/account.js';
 import { friendsRoutes, leaderboardRoutes } from './routes/leaderboard.js';
 import { syncBootstrapRole } from './services/roles.js';
@@ -416,6 +417,7 @@ app.get('/v1/auth/me', requireDb, async (c) => {
 });
 
 app.route('/v1/account', accountRoutes);
+app.route('/v1/contact', contactRoutes);
 app.route('/v1/leaderboard', leaderboardRoutes);
 app.route('/v1/friends', friendsRoutes);
 app.route('/v1/admin', adminRoutes);

@@ -22,7 +22,11 @@ export function TermsPage() {
           or catalogues at scale without permission.
         </p>
         <p>
-          Questions: contact{' '}
+          Questions: use{' '}
+          <Link to="/contact" className="encore-focus-ring">
+            Contact us
+          </Link>{' '}
+          or email{' '}
           <a href="mailto:hello@encore.casa" className="encore-focus-ring">
             hello@encore.casa
           </a>

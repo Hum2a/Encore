@@ -29,6 +29,8 @@ const APP_TABLES = [
   'analytics_visitors',
   'admin_audit',
   'email_events',
+  'contact_submissions',
+  'contact_notify_emails',
   'friendships',
   'leaderboard_catalogue_stats',
   'leaderboard_catalogue',

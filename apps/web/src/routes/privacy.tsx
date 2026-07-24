@@ -25,11 +25,20 @@ export function PrivacyPage() {
           , or via staff tools when signed in as yourself through support.
         </p>
         <p>
-          General contact:{' '}
+          General contact: use the{' '}
+          <Link to="/contact" className="encore-focus-ring">
+            Contact us
+          </Link>{' '}
+          form (enquiry or bug report), or email{' '}
           <a href="mailto:hello@encore.casa" className="encore-focus-ring">
             hello@encore.casa
           </a>
-          . See also{' '}
+          . Privacy requests:{' '}
+          <a href="mailto:privacy@encore.casa" className="encore-focus-ring">
+            privacy@encore.casa
+          </a>
+          . Contact form messages are stored for staff support only (not shown publicly); you receive
+          a confirmation email with a ticket number. See also{' '}
           <Link to="/terms" className="encore-focus-ring">
             Terms of use
           </Link>

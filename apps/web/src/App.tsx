@@ -14,6 +14,7 @@ import { AdminPlays } from './routes/admin/plays.js';
 import { AdminAnalytics } from './routes/admin/analytics.js';
 import { AdminContent } from './routes/admin/content.js';
 import { AdminEmail } from './routes/admin/email.js';
+import { AdminContact } from './routes/admin/contact.js';
 import { AdminDevtools } from './routes/admin/devtools.js';
 import { AdminAudit } from './routes/admin/audit.js';
 import { CataloguePage } from './routes/catalogue.js';
@@ -22,6 +23,7 @@ import { GameSettingsPage } from './routes/game-settings.js';
 import { Home } from './routes/home.js';
 import { PrivacyPage } from './routes/privacy.js';
 import { TermsPage } from './routes/terms.js';
+import { ContactPage } from './routes/contact.js';
 import { WhatsNewPage } from './routes/whats-new.js';
 import { AdminProduct } from './routes/admin/product.js';
 import { AdminVisitor } from './routes/admin/visitor.js';
@@ -34,6 +36,7 @@ export function App() {
       <Route path="/" element={<Home />} />
       <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="/terms" element={<TermsPage />} />
+      <Route path="/contact" element={<ContactPage />} />
       <Route path="/whats-new" element={<WhatsNewPage />} />
       <Route path="/account" element={<AccountPage />} />
       <Route path="/leaderboard" element={<LeaderboardPage />} />
@@ -54,6 +57,7 @@ export function App() {
         <Route path="product/visitors/:id" element={<AdminVisitor />} />
         <Route path="content" element={<AdminContent />} />
         <Route path="email" element={<AdminEmail />} />
+        <Route path="contact" element={<AdminContact />} />
         <Route path="devtools" element={<AdminDevtools />} />
         <Route path="audit" element={<AdminAudit />} />
       </Route>

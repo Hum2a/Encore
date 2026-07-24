@@ -143,6 +143,7 @@ Optional flags: `--easy=N --medium=N --hard=N --out=path --concurrency=N`.
 | `EMAIL_FROM_MAGIC`          | No               | Override; default `Encore <magic@encore.casa>`                   |
 | `EMAIL_FROM_VERIFY`         | No               | Override; default `Encore <verify@encore.casa>`                  |
 | `EMAIL_FROM_RESET`          | No               | Override; default `Encore <reset@encore.casa>`                   |
+| Contact From (fixed)        | —                | `enquiry@encore.casa` / `bugreport@encore.casa` (not env-editable; admin edits **To** lists in DB) |
 | `ADMIN_EMAILS`              | No               | Comma-separated emails auto-elevated to `admin`                  |
 | `DEVELOPER_EMAILS`          | No               | Comma-separated emails auto-elevated to `developer`              |
 | `ACCOUNT_DELETE_GRACE_DAYS` | No               | Soft-delete grace before hard purge (default `14`)               |
@@ -202,6 +203,9 @@ ENCORE_ENV=staging npm run auth:grant-role -- you@example.com developer
 | Account settings                     | `/v1/account/*` + SPA `/account`                         | —                    |
 | Guest claim after login              | `POST /v1/auth/claim` (claim-once → 409)                 | —                    |
 | Sign-out                             | BA + `POST /v1/auth/sign-out` (rotates `encore_session`) | —                    |
+| Contact form                         | `POST /v1/contact` + admin `/admin/contact`              | `enquiry@` / `bugreport@` |
+
+Contact submissions are staff-only (`contact_submissions`, FORCE RLS, no `encore_app` grants). Notify **To** addresses are stored in `contact_notify_emails` and edited in the admin Contact page (default seed `Humzab1711@hotmail.com`). Submitters get a confirmation email with a ticket number (`ENQ-…` / `BUG-…`).
 
 Password sign-in requires a verified email. Passwords: min 8 / max 128 + HIBP. Lockout: 10 failures / 10 minutes per email+IP. BA sessions expire in ~24 hours with `updateAge` rotation (5m); the web keepalive pings `/v1/auth/me` while the tab is visible and that endpoint forwards Better Auth `Set-Cookie` headers so the browser cookie jar stays warm. Canonical host is apex `encore.casa` (`www` → apex). Staging Worker crons are off. Anon play sessions (`encore_session` / `POST /v1/session`) stay separate from Better Auth sessions.
 

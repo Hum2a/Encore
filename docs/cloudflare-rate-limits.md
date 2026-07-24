@@ -10,7 +10,8 @@ Configure in the Cloudflare dashboard for zone `encore.casa` (and staging if sep
 | `/v1/auth/preflight`    | POST   | 20 req / 1 min / IP | Block             |
 | `/v1/auth/login-result` | POST   | 40 req / 1 min / IP | Block             |
 | `/v1/session`           | POST   | 60 req / 1 min / IP | Managed Challenge |
+| `/v1/contact`           | POST   | 20 req / 1 min / IP | Block / Challenge |
 
-Worker already applies soft in-isolate `rateLimitAuth`. Edge rules provide account-wide protection.
+Worker already applies soft in-isolate `rateLimitAuth` / `rateLimitContact` (5/min/IP). Edge rules provide account-wide protection.
 
-Turnstile + Resend verification remain required for production accounts (see ENV.md).
+Turnstile is required on `/v1/contact` in production (same as auth forms). Resend verification remains required for `@encore.casa` sends (see ENV.md).

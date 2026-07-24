@@ -10,6 +10,7 @@ const buckets = new Map<string, { count: number; resetAt: number }>();
 const WINDOW_MS = 60_000;
 const MAX_PLAYS = 30;
 const MAX_AUTH = 10;
+const MAX_CONTACT = 5;
 
 function rateLimit(key: string, max: number): boolean {
   const now = Date.now();
@@ -37,6 +38,14 @@ export const rateLimitPlays = createMiddleware<{ Variables: SessionVariables }>(
 export const rateLimitAuth = createMiddleware(async (c, next) => {
   const key = `auth:${c.req.header('cf-connecting-ip') ?? 'anon'}`;
   if (!rateLimit(key, MAX_AUTH)) {
+    return c.json({ error: 'Rate limit exceeded' }, 429);
+  }
+  await next();
+});
+
+export const rateLimitContact = createMiddleware(async (c, next) => {
+  const key = `contact:${c.req.header('cf-connecting-ip') ?? 'anon'}`;
+  if (!rateLimit(key, MAX_CONTACT)) {
     return c.json({ error: 'Rate limit exceeded' }, 429);
   }
   await next();

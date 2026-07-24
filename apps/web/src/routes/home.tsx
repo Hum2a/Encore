@@ -177,6 +177,9 @@ export function Home() {
           <Link to="/terms" className="home-footer__link encore-focus-ring">
             Terms
           </Link>
+          <Link to="/contact" className="home-footer__link encore-focus-ring">
+            Contact
+          </Link>
         </nav>
       </footer>
     </div>

@@ -215,12 +215,33 @@ body {
   font-weight: 600;
 }
 
-.auth-page__form input {
+.auth-page__form input,
+.auth-page__form textarea {
   min-height: 44px;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--encore-border);
   border-radius: var(--encore-radius);
   font: inherit;
+}
+
+.auth-page__form textarea {
+  min-height: 10rem;
+  resize: vertical;
+}
+
+.contact-kind {
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  padding: 0.75rem 1rem;
+  margin: 0 0 0.5rem;
+}
+
+.contact-kind__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-right: 1rem;
+  font-weight: 500;
 }
 
 .password-field {
@@ -2359,6 +2380,22 @@ body {
 .admin-inline-role button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+.admin-contact-notify {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.admin-contact-notify__col h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.admin-contact-detail {
+  margin-bottom: 1.5rem;
 }
 
 .admin-toolbar input,

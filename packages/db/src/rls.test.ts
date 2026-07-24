@@ -21,6 +21,8 @@ const EXPECTED_TABLES = [
   'auth_verification',
   'admin_audit',
   'email_events',
+  'contact_submissions',
+  'contact_notify_emails',
   'auth_login_attempts',
   'two_factor',
   'passkey',
@@ -106,6 +108,37 @@ describe('RLS policy catalog', () => {
     expect(names).toContain('leaderboard_catalogue:leaderboard_catalogue_select');
     expect(names).toContain('leaderboard_catalogue_stats:leaderboard_catalogue_stats_select');
     expect(names).toContain('friendships:friendships_tenant');
+    expect(names).toContain('contact_submissions:contact_submissions_deny_app');
+    expect(names).toContain('contact_notify_emails:contact_notify_emails_deny_app');
+
+    await client.close();
+  });
+
+  it('blocks encore_app from reading or inserting contact tables', async () => {
+    const client = await bootPgliteWithPolicies();
+    const sessionA = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+
+    await client.exec(`INSERT INTO sessions (id) VALUES ('${sessionA}'::uuid)`);
+    await client.exec(`
+      INSERT INTO contact_submissions (ticket_number, kind, email, subject, body)
+      VALUES ('ENQ-TEST01', 'enquiry', 'a@example.com', 'Hi', 'Body')
+    `);
+
+    await asEncoreApp(client, sessionA, async () => {
+      await expect(client.query(`SELECT * FROM contact_submissions`)).rejects.toThrow();
+      await expect(client.query(`SELECT * FROM contact_notify_emails`)).rejects.toThrow();
+      await expect(
+        client.exec(`
+          INSERT INTO contact_submissions (ticket_number, kind, email, subject, body)
+          VALUES ('ENQ-HACK01', 'enquiry', 'x@example.com', 'x', 'x')
+        `),
+      ).rejects.toThrow();
+    });
+
+    const owner = await client.query<{ n: number }>(
+      `SELECT count(*)::int AS n FROM contact_submissions WHERE ticket_number = 'ENQ-TEST01'`,
+    );
+    expect(owner.rows[0]?.n).toBe(1);
 
     await client.close();
   });

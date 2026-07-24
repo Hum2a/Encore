@@ -18,6 +18,7 @@ import {
   users,
 } from './auth.js';
 import { adminAudit, emailEvents } from './admin.js';
+import { contactNotifyEmails, contactSubmissions } from './contact.js';
 import {
   analyticsAlertState,
   analyticsBotRejects,
@@ -47,6 +48,7 @@ export {
   users,
 } from './auth.js';
 export { adminAudit, emailEvents } from './admin.js';
+export { contactNotifyEmails, contactSubmissions } from './contact.js';
 export {
   analyticsAlertState,
   analyticsBotRejects,
@@ -179,6 +181,8 @@ export const schema = {
   authLoginAttempts,
   adminAudit,
   emailEvents,
+  contactSubmissions,
+  contactNotifyEmails,
   analyticsVisitors,
   analyticsDevices,
   analyticsEvents,
