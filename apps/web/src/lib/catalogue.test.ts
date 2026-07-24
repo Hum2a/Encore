@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { hasGameCatalogue, isCuratedCatalogueToken } from './catalogue.js';
+import {
+  curatedCataloguePuzzleId,
+  hasGameCatalogue,
+  isCuratedCatalogueToken,
+} from './catalogue.js';
 
 describe('catalogue helpers', () => {
   it('detects curated tokens', () => {
@@ -14,5 +18,13 @@ describe('catalogue helpers', () => {
     expect(hasGameCatalogue('wend')).toBe(true);
     expect(hasGameCatalogue('patches')).toBe(true);
     expect(hasGameCatalogue('stub')).toBe(false);
+  });
+
+  it('maps curated tokens to catalogue display ids', () => {
+    expect(curatedCataloguePuzzleId('patches-cat-v1-easy-0000')).toBe(1);
+    expect(curatedCataloguePuzzleId('patches-cat-v1-easy-0023')).toBe(24);
+    expect(curatedCataloguePuzzleId('patches-cat-v1-medium-0000')).toBe(401);
+    expect(curatedCataloguePuzzleId('wend-cat-v1-medium-0000')).toBe(41);
+    expect(curatedCataloguePuzzleId(crypto.randomUUID())).toBeNull();
   });
 });

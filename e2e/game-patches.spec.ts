@@ -47,8 +47,11 @@ test.describe('Patches game shell', () => {
     await expect(page.locator('.sr-only[aria-live="polite"]')).toContainText(/Regions 0 of/);
   });
 
-  test('difficulty control is available', async ({ page }) => {
-    await expect(page.getByLabel('Difficulty')).toBeVisible();
+  test('puzzle meta tags are shown', async ({ page }) => {
+    const meta = page.getByLabel('Puzzle details');
+    await expect(meta).toBeVisible();
+    await expect(meta.getByText('Today')).toBeVisible();
+    await expect(meta.getByText('easy')).toBeVisible();
   });
 });
 

@@ -45,7 +45,11 @@ import {
   playStateKey,
   savePlayState,
 } from '../lib/play-state-db.js';
-import { findNextCataloguePlay, isCuratedCatalogueToken } from '../lib/catalogue.js';
+import {
+  curatedCataloguePuzzleId,
+  findNextCataloguePlay,
+  isCuratedCatalogueToken,
+} from '../lib/catalogue.js';
 import { catalogueVersionForGame, markCatalogueCompleted } from '../lib/catalogue-progress.js';
 import { getAuthUser, signInWithMagicLink, type AuthUser } from '../lib/auth.js';
 import { completePlay, startPlay } from '../lib/plays.js';
@@ -920,6 +924,22 @@ export function GameHost({ mode }: { mode: GameMode }) {
     : isPatches
       ? patchesShellDataAttrs(zipPrefs)
       : zipShellDataAttrs(zipPrefs);
+
+  const curatedPlay =
+    mode === 'practice' && practiceToken && isCuratedCatalogueToken(practiceToken);
+  const cataloguePuzzleId =
+    curatedPlay && practiceToken ? curatedCataloguePuzzleId(practiceToken) : null;
+  const playModeLabel =
+    mode === 'daily'
+      ? 'Today'
+      : mode === 'archive'
+        ? 'Archive'
+        : curatedPlay
+          ? 'Catalogue'
+          : 'Practice';
+  const playDiffLabel =
+    difficulty === 'easy' || difficulty === 'medium' || difficulty === 'hard' ? difficulty : 'easy';
+
   const victory = (
     <VictorySheet
       open={victoryOpen}
@@ -1025,15 +1045,15 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
         <main className={`${shellPrefix}-shell__main`}>
           <div className={`${shellPrefix}-shell__panel encore-enter encore-enter-delay-3`}>
-            {(isZip || isPatches) && mode !== 'archive' ? (
-              <div className={`${shellPrefix}-shell__difficulty`}>
-                <DifficultyPicker
-                  value={difficulty}
-                  options={[...gameModule.difficulties]}
-                  onChange={(d) => void onDifficultyChange(d)}
-                />
-              </div>
-            ) : null}
+            <div className={`${shellPrefix}-shell__meta`} role="status" aria-label="Puzzle details">
+              <span className="play-meta-tag play-meta-tag--mode">{playModeLabel}</span>
+              {cataloguePuzzleId != null ? (
+                <span className="play-meta-tag play-meta-tag--id">#{cataloguePuzzleId}</span>
+              ) : null}
+              <span className={`play-meta-tag play-meta-tag--${playDiffLabel}`}>
+                {playDiffLabel}
+              </span>
+            </div>
             <Suspense fallback={<p role="status">Loading board…</p>}>
               <Board
                 puzzle={puzzle}
@@ -1120,9 +1140,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
               ) : isPatches ? (
                 <p>
                   Drag from a coloured seed to grow its rectangle — it stays when you release, and
-                  you can drag again to resize. Chip shape shows square / tall / wide / any; a number
-                  is the required size (dashed border = not matching yet). Long-press a seed to
-                  clear. Keyboard: <kbd>U</kbd> undo, <kbd>H</kbd> hint.
+                  you can drag again to resize. Chip shape shows square / tall / wide / any; a
+                  number is the required size (dashed border = not matching yet). Long-press a seed
+                  to clear. Keyboard: <kbd>U</kbd> undo, <kbd>H</kbd> hint.
                 </p>
               ) : (
                 <p>

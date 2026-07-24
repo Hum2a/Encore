@@ -49,8 +49,11 @@ test.describe('Zip game shell', () => {
     await expect(page.locator('.sr-only[aria-live="polite"]')).toContainText(/Path length 2/);
   });
 
-  test('difficulty control is available on zip shell', async ({ page }) => {
-    await expect(page.getByLabel('Difficulty')).toBeVisible();
+  test('puzzle meta tags are shown on zip shell', async ({ page }) => {
+    const meta = page.getByLabel('Puzzle details');
+    await expect(meta).toBeVisible();
+    await expect(meta.getByText('Today')).toBeVisible();
+    await expect(meta.getByText('easy')).toBeVisible();
   });
 
   test('illegal tap away from start shakes board', async ({ page }) => {

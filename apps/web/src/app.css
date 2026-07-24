@@ -1139,6 +1139,53 @@ body {
   margin-bottom: 0.75rem;
 }
 
+.zip-shell__meta,
+.wend-shell__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+}
+
+.play-meta-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--encore-border);
+  background: var(--encore-surface-elevated, #f4f4f5);
+  color: var(--encore-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.play-meta-tag--mode {
+  color: var(--encore-ink);
+  background: color-mix(in srgb, var(--encore-accent, #2563eb) 12%, white);
+  border-color: color-mix(in srgb, var(--encore-accent, #2563eb) 28%, var(--encore-border));
+}
+
+.play-meta-tag--id {
+  color: var(--encore-ink);
+  background: var(--encore-surface, #fff);
+}
+
+.play-meta-tag--easy {
+  color: var(--encore-success, #15803d);
+}
+
+.play-meta-tag--medium {
+  color: var(--encore-accent, #2563eb);
+}
+
+.play-meta-tag--hard {
+  color: var(--encore-danger, #b91c1c);
+}
+
 .zip-shell__coach {
   margin: 0.5rem 0 0;
   font-size: 0.875rem;

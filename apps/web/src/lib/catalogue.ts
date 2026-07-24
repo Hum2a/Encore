@@ -163,4 +163,35 @@ export function isCuratedCatalogueToken(token: string): boolean {
   );
 }
 
+/** Band sizes used when assigning sequential catalogue `#id` (must match catalogue scripts). */
+const CATALOGUE_BAND_EASY: Record<string, number> = {
+  zip: 400,
+  patches: 400,
+  wend: 40,
+};
+const CATALOGUE_BAND_MEDIUM: Record<string, number> = {
+  zip: 400,
+  patches: 400,
+  wend: 40,
+};
+
+/**
+ * Display id for a curated token (`#12`), matching catalogue list numbering.
+ * Returns null for non-curated / unparseable tokens.
+ */
+export function curatedCataloguePuzzleId(token: string): number | null {
+  const m = /^(zip-cat-v2|wend-cat-v1|patches-cat-v1)-(easy|medium|hard)-(\d{4})$/.exec(token);
+  if (!m) return null;
+  const prefix = m[1]!;
+  const difficulty = m[2] as CatalogueDifficulty;
+  const index = Number(m[3]);
+  if (!Number.isInteger(index) || index < 0) return null;
+  const gameId = prefix.startsWith('zip') ? 'zip' : prefix.startsWith('wend') ? 'wend' : 'patches';
+  const easyN = CATALOGUE_BAND_EASY[gameId] ?? 400;
+  const mediumN = CATALOGUE_BAND_MEDIUM[gameId] ?? 400;
+  if (difficulty === 'easy') return index + 1;
+  if (difficulty === 'medium') return easyN + index + 1;
+  return easyN + mediumN + index + 1;
+}
+
 export type { CatalogueProgress };
