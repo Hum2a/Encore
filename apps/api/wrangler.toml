@@ -5,7 +5,7 @@ compatibility_flags = ["nodejs_compat"]
 account_id = "e6d408ebc85e159e6e22ee963641d342"
 
 [vars]
-VERSION = "0.0.1"
+VERSION = "0.1.0"
 ENVIRONMENT = "development"
 WEB_ORIGIN = "http://localhost:5173"
 
@@ -24,7 +24,7 @@ crons = ["0 * * * *"]
 name = "encore-preview"
 workers_dev = true
 preview_urls = false
-vars = { VERSION = "0.0.1", ENVIRONMENT = "preview", WEB_ORIGIN = "http://localhost:5173" }
+vars = { VERSION = "0.1.0", ENVIRONMENT = "preview", WEB_ORIGIN = "http://localhost:5173" }
 
 [env.staging]
 name = "encore-staging"
@@ -35,7 +35,7 @@ routes = [
 ]
 # No crons on staging (analytics/auth maintenance prod-only).
 triggers = { crons = [] }
-vars = { VERSION = "0.0.1", ENVIRONMENT = "staging", WEB_ORIGIN = "https://staging.encore.casa", ENABLE_ACCOUNTS = "true", EMAIL_FROM = "Encore <hello@encore.casa>", ACCOUNT_DELETE_GRACE_DAYS = "14" }
+vars = { VERSION = "0.1.0", ENVIRONMENT = "staging", WEB_ORIGIN = "https://staging.encore.casa", ENABLE_ACCOUNTS = "true", EMAIL_FROM = "Encore <hello@encore.casa>", ACCOUNT_DELETE_GRACE_DAYS = "14" }
 # Set ADMIN_EMAILS / DEVELOPER_EMAILS / TURNSTILE_* / GOOGLE_* via `wrangler secret put` or dashboard vars.
 
 [env.production]
@@ -47,4 +47,4 @@ routes = [
   { pattern = "www.encore.casa", custom_domain = true },
 ]
 triggers = { crons = ["0 * * * *"] }
-vars = { VERSION = "0.0.1", ENVIRONMENT = "production", WEB_ORIGIN = "https://encore.casa", ENABLE_ACCOUNTS = "true", EMAIL_FROM = "Encore <hello@encore.casa>", ACCOUNT_DELETE_GRACE_DAYS = "14" }
+vars = { VERSION = "0.1.0", ENVIRONMENT = "production", WEB_ORIGIN = "https://encore.casa", ENABLE_ACCOUNTS = "true", EMAIL_FROM = "Encore <hello@encore.casa>", ACCOUNT_DELETE_GRACE_DAYS = "14" }

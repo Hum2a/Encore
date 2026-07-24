@@ -1,6 +1,6 @@
 # Encore
 
-![version](https://img.shields.io/badge/version-0.0.1-blue)
+![version](https://img.shields.io/badge/version-0.1.0-blue)
 
 Infinite practice + replay-any-day for daily grid logic puzzles (**Zip**, **Patches**, **Wend**).
 
