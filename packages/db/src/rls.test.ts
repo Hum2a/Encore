@@ -31,6 +31,12 @@ const EXPECTED_TABLES = [
   'analytics_daily_rollups',
   'analytics_bot_rejects',
   'analytics_alert_state',
+  'leaderboard_profiles',
+  'leaderboard_daily',
+  'leaderboard_streaks',
+  'leaderboard_catalogue',
+  'leaderboard_catalogue_stats',
+  'friendships',
 ] as const;
 
 async function bootPgliteWithPolicies() {
@@ -95,6 +101,11 @@ describe('RLS policy catalog', () => {
     expect(names).toContain('auth_account:auth_account_deny_app');
     expect(names).toContain('auth_session:auth_session_deny_app');
     expect(names).toContain('auth_verification:auth_verification_deny_app');
+    expect(names).toContain('leaderboard_profiles:leaderboard_profiles_select');
+    expect(names).toContain('leaderboard_daily:leaderboard_daily_select');
+    expect(names).toContain('leaderboard_catalogue:leaderboard_catalogue_select');
+    expect(names).toContain('leaderboard_catalogue_stats:leaderboard_catalogue_stats_select');
+    expect(names).toContain('friendships:friendships_tenant');
 
     await client.close();
   });
@@ -195,11 +206,16 @@ describe('RLS isolation (PGlite / encore_app)', () => {
       );
     `);
 
-    await asEncoreApp(client, sessionA, async () => {
-      await expect(client.query(`SELECT password FROM auth_account`)).rejects.toThrow();
-      await expect(client.query(`SELECT token FROM auth_session`)).rejects.toThrow();
-      await expect(client.query(`SELECT value FROM auth_verification`)).rejects.toThrow();
-    }, userId);
+    await asEncoreApp(
+      client,
+      sessionA,
+      async () => {
+        await expect(client.query(`SELECT password FROM auth_account`)).rejects.toThrow();
+        await expect(client.query(`SELECT token FROM auth_session`)).rejects.toThrow();
+        await expect(client.query(`SELECT value FROM auth_verification`)).rejects.toThrow();
+      },
+      userId,
+    );
 
     // Owner path still reads secrets (Better Auth).
     const owner = await client.query<{ password: string }>(
@@ -223,16 +239,21 @@ describe('RLS isolation (PGlite / encore_app)', () => {
         ('${userB}'::uuid, 'b@example.com', 'B', 'user');
     `);
 
-    await asEncoreApp(client, sessionA, async () => {
-      const updated = await client.query(
-        `UPDATE users SET name = 'hacked' WHERE id = '${userB}'::uuid RETURNING id`,
-      );
-      expect(updated.rows).toHaveLength(0);
+    await asEncoreApp(
+      client,
+      sessionA,
+      async () => {
+        const updated = await client.query(
+          `UPDATE users SET name = 'hacked' WHERE id = '${userB}'::uuid RETURNING id`,
+        );
+        expect(updated.rows).toHaveLength(0);
 
-      await expect(
-        client.exec(`UPDATE users SET role = 'admin' WHERE id = '${userA}'::uuid`),
-      ).rejects.toThrow(/allow_role_change/);
-    }, userA);
+        await expect(
+          client.exec(`UPDATE users SET role = 'admin' WHERE id = '${userA}'::uuid`),
+        ).rejects.toThrow(/allow_role_change/);
+      },
+      userA,
+    );
 
     const names = await client.query<{ name: string }>(
       `SELECT name FROM users WHERE id = '${userB}'::uuid`,

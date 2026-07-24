@@ -202,6 +202,17 @@
   color: var(--encore-muted);
 }
 
+.encore-sheet__link {
+  color: var(--encore-accent, #2563eb);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.encore-sheet__link:hover {
+  color: var(--encore-ink);
+}
+
 .encore-sheet__stats {
   display: grid;
   grid-template-columns: 1fr 1fr;

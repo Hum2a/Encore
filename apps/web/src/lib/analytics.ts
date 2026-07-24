@@ -1,8 +1,4 @@
-import {
-  encodePlayPath,
-  type AnalyticsEventName,
-  type PathCell,
-} from '@encore/analytics';
+import { encodePlayPath, type AnalyticsEventName, type PathCell } from '@encore/analytics';
 import { analyticsIngestResponseSchema } from '@encore/shared';
 import { apiUrl, ensureSession } from './session.js';
 
@@ -31,7 +27,7 @@ type Queued = {
   moveCount?: number;
 };
 
-let queue: Queued[] = [];
+const queue: Queued[] = [];
 let flushTimer: number | null = null;
 let visitorId: string | undefined =
   typeof localStorage !== 'undefined' ? localStorage.getItem(VISITOR_KEY) || undefined : undefined;

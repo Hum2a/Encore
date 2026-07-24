@@ -15,6 +15,7 @@ import {
   revokeUserSession,
   updateDisplayName,
 } from '../services/account.js';
+import { getLeaderboardProfile, upsertLeaderboardProfile } from '../services/leaderboard.js';
 
 type AccountEnv = {
   Bindings: ApiEnv;
@@ -79,7 +80,9 @@ account.post('/email-change', async (c) => {
   const userId = c.get('userId');
   if (!userId) return c.json({ error: 'Sign in required' }, 401);
   const body = await c.req.json().catch(() => ({}));
-  const newEmail = String(body.newEmail ?? '').trim().toLowerCase();
+  const newEmail = String(body.newEmail ?? '')
+    .trim()
+    .toLowerCase();
   if (!newEmail.includes('@')) return c.json({ error: 'Valid email required' }, 400);
   const auth = createAuth(c.env, c.get('db'), (p) => c.executionCtx.waitUntil(p));
   try {
@@ -133,6 +136,27 @@ account.post('/delete/cancel', async (c) => {
   if (!userId) return c.json({ error: 'Sign in required' }, 401);
   await cancelAccountDeletion(c.get('db'), userId);
   return c.json({ ok: true });
+});
+
+account.get('/leaderboard', async (c) => {
+  const userId = c.get('userId');
+  if (!userId) return c.json({ error: 'Sign in required' }, 401);
+  return c.json(await getLeaderboardProfile(c.get('db'), userId));
+});
+
+account.patch('/leaderboard', async (c) => {
+  const userId = c.get('userId');
+  if (!userId) return c.json({ error: 'Sign in required' }, 401);
+  const body = await c.req.json().catch(() => ({}));
+  const patch: { displayName?: string; optIn?: boolean } = {};
+  if (typeof body.displayName === 'string') patch.displayName = body.displayName;
+  if (typeof body.optIn === 'boolean') patch.optIn = body.optIn;
+  try {
+    const profile = await upsertLeaderboardProfile(c.get('db'), c.get('sessionId'), userId, patch);
+    return c.json(profile);
+  } catch (err) {
+    return c.json({ error: err instanceof Error ? err.message : 'Update failed' }, 400);
+  }
 });
 
 export { account as accountRoutes };

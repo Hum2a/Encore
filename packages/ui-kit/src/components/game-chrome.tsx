@@ -26,6 +26,8 @@ export function Timer({ running, initialMs = 0, onTick }: TimerProps) {
 
   useEffect(() => {
     if (!running) return;
+    // Re-baseline when initialMs changes so resets (catalogue Next) are not
+    // overwritten by a stale interval closure.
     const start = performance.now() - elapsedRef.current;
     const id = setInterval(() => {
       const next = Math.round(performance.now() - start);
@@ -34,7 +36,7 @@ export function Timer({ running, initialMs = 0, onTick }: TimerProps) {
       onTickRef.current?.(next);
     }, 250);
     return () => clearInterval(id);
-  }, [running]);
+  }, [running, initialMs]);
 
   return (
     <div className="tabular-nums text-lg font-semibold" aria-live="polite" aria-label="Timer">
@@ -170,6 +172,11 @@ export interface VictorySheetProps {
   signedInAs?: string | null;
   /** Streaks only update on daily; non-daily shows an explanatory note. */
   playMode?: 'daily' | 'practice' | 'archive';
+  /** Global Today placement when opted in (daily only). */
+  leaderboardRank?: number | null;
+  /** CTA when signed in but not on the board. */
+  leaderboardCtaHref?: string;
+  leaderboardCtaLabel?: string;
   onClose: () => void;
   onPlayAgain?: () => void;
   onNext?: () => void;
@@ -190,6 +197,9 @@ export function VictorySheet({
   onSaveProgress,
   signedInAs = null,
   playMode = 'daily',
+  leaderboardRank = null,
+  leaderboardCtaHref,
+  leaderboardCtaLabel = 'Join leaderboard',
   onClose,
   onPlayAgain,
   onNext,
@@ -281,11 +291,28 @@ export function VictorySheet({
           </p>
         ) : null}
 
+        {leaderboardRank != null ? (
+          <p className="encore-sheet__lede" role="status">
+            {playMode === 'daily'
+              ? `You placed #${leaderboardRank} today`
+              : `You placed #${leaderboardRank} on this puzzle`}
+          </p>
+        ) : null}
+
+        {playMode === 'daily' && leaderboardCtaHref ? (
+          <p className="encore-sheet__lede">
+            <a className="encore-sheet__link" href={leaderboardCtaHref}>
+              {leaderboardCtaLabel}
+            </a>
+          </p>
+        ) : null}
+
         {showSaveProgress && signedInAs ? (
           <div className="encore-sheet__form" role="status">
             <p className="encore-sheet__form-label">Progress saved</p>
             <p className="encore-sheet__lede">
-              Signed in as <strong>{signedInAs}</strong> — your streaks and wins sync to this account.
+              Signed in as <strong>{signedInAs}</strong> — your streaks and wins sync to this
+              account.
             </p>
           </div>
         ) : null}

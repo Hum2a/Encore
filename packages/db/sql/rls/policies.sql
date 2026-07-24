@@ -270,3 +270,122 @@ DROP POLICY IF EXISTS analytics_alert_state_deny_app ON analytics_alert_state;
 CREATE POLICY analytics_alert_state_service ON analytics_alert_state FOR ALL USING (true) WITH CHECK (true);
 CREATE POLICY analytics_alert_state_deny_app ON analytics_alert_state AS RESTRICTIVE FOR ALL TO encore_app
   USING (false) WITH CHECK (false);
+
+-- Leaderboards (also in 0007_leaderboards.sql; reapplied on migrate for FORCE RLS hygiene)
+ALTER TABLE leaderboard_profiles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE leaderboard_profiles FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS leaderboard_profiles_select ON leaderboard_profiles;
+CREATE POLICY leaderboard_profiles_select ON leaderboard_profiles FOR SELECT TO encore_app USING (
+  (opt_in = true AND hidden = false)
+  OR user_id::text = current_setting('app.current_user', true)
+);
+DROP POLICY IF EXISTS leaderboard_profiles_write ON leaderboard_profiles;
+CREATE POLICY leaderboard_profiles_write ON leaderboard_profiles FOR ALL TO encore_app USING (
+  user_id::text = current_setting('app.current_user', true)
+) WITH CHECK (
+  user_id::text = current_setting('app.current_user', true)
+);
+
+ALTER TABLE leaderboard_daily ENABLE ROW LEVEL SECURITY;
+ALTER TABLE leaderboard_daily FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS leaderboard_daily_select ON leaderboard_daily;
+CREATE POLICY leaderboard_daily_select ON leaderboard_daily FOR SELECT TO encore_app USING (
+  user_id::text = current_setting('app.current_user', true)
+  OR EXISTS (
+    SELECT 1 FROM leaderboard_profiles p
+    WHERE p.user_id = leaderboard_daily.user_id AND p.opt_in = true AND p.hidden = false
+  )
+);
+DROP POLICY IF EXISTS leaderboard_daily_write ON leaderboard_daily;
+CREATE POLICY leaderboard_daily_write ON leaderboard_daily FOR ALL TO encore_app USING (
+  user_id::text = current_setting('app.current_user', true)
+) WITH CHECK (
+  user_id::text = current_setting('app.current_user', true)
+  AND EXISTS (
+    SELECT 1 FROM leaderboard_profiles p
+    WHERE p.user_id = leaderboard_daily.user_id AND p.opt_in = true AND p.hidden = false
+  )
+);
+
+ALTER TABLE leaderboard_streaks ENABLE ROW LEVEL SECURITY;
+ALTER TABLE leaderboard_streaks FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS leaderboard_streaks_select ON leaderboard_streaks;
+CREATE POLICY leaderboard_streaks_select ON leaderboard_streaks FOR SELECT TO encore_app USING (
+  user_id::text = current_setting('app.current_user', true)
+  OR EXISTS (
+    SELECT 1 FROM leaderboard_profiles p
+    WHERE p.user_id = leaderboard_streaks.user_id AND p.opt_in = true AND p.hidden = false
+  )
+);
+DROP POLICY IF EXISTS leaderboard_streaks_write ON leaderboard_streaks;
+CREATE POLICY leaderboard_streaks_write ON leaderboard_streaks FOR ALL TO encore_app USING (
+  user_id::text = current_setting('app.current_user', true)
+) WITH CHECK (
+  user_id::text = current_setting('app.current_user', true)
+  AND EXISTS (
+    SELECT 1 FROM leaderboard_profiles p
+    WHERE p.user_id = leaderboard_streaks.user_id AND p.opt_in = true AND p.hidden = false
+  )
+);
+
+ALTER TABLE friendships ENABLE ROW LEVEL SECURITY;
+ALTER TABLE friendships FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS friendships_tenant ON friendships;
+CREATE POLICY friendships_tenant ON friendships FOR ALL TO encore_app USING (
+  requester_id::text = current_setting('app.current_user', true)
+  OR addressee_id::text = current_setting('app.current_user', true)
+) WITH CHECK (
+  requester_id::text = current_setting('app.current_user', true)
+  OR addressee_id::text = current_setting('app.current_user', true)
+);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON leaderboard_profiles TO encore_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON leaderboard_daily TO encore_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON leaderboard_streaks TO encore_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON friendships TO encore_app;
+
+ALTER TABLE leaderboard_catalogue ENABLE ROW LEVEL SECURITY;
+ALTER TABLE leaderboard_catalogue FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS leaderboard_catalogue_select ON leaderboard_catalogue;
+CREATE POLICY leaderboard_catalogue_select ON leaderboard_catalogue FOR SELECT TO encore_app USING (
+  user_id::text = current_setting('app.current_user', true)
+  OR EXISTS (
+    SELECT 1 FROM leaderboard_profiles p
+    WHERE p.user_id = leaderboard_catalogue.user_id AND p.opt_in = true AND p.hidden = false
+  )
+);
+DROP POLICY IF EXISTS leaderboard_catalogue_write ON leaderboard_catalogue;
+CREATE POLICY leaderboard_catalogue_write ON leaderboard_catalogue FOR ALL TO encore_app USING (
+  user_id::text = current_setting('app.current_user', true)
+) WITH CHECK (
+  user_id::text = current_setting('app.current_user', true)
+  AND EXISTS (
+    SELECT 1 FROM leaderboard_profiles p
+    WHERE p.user_id = leaderboard_catalogue.user_id AND p.opt_in = true AND p.hidden = false
+  )
+);
+
+ALTER TABLE leaderboard_catalogue_stats ENABLE ROW LEVEL SECURITY;
+ALTER TABLE leaderboard_catalogue_stats FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS leaderboard_catalogue_stats_select ON leaderboard_catalogue_stats;
+CREATE POLICY leaderboard_catalogue_stats_select ON leaderboard_catalogue_stats FOR SELECT TO encore_app USING (
+  user_id::text = current_setting('app.current_user', true)
+  OR EXISTS (
+    SELECT 1 FROM leaderboard_profiles p
+    WHERE p.user_id = leaderboard_catalogue_stats.user_id AND p.opt_in = true AND p.hidden = false
+  )
+);
+DROP POLICY IF EXISTS leaderboard_catalogue_stats_write ON leaderboard_catalogue_stats;
+CREATE POLICY leaderboard_catalogue_stats_write ON leaderboard_catalogue_stats FOR ALL TO encore_app USING (
+  user_id::text = current_setting('app.current_user', true)
+) WITH CHECK (
+  user_id::text = current_setting('app.current_user', true)
+  AND EXISTS (
+    SELECT 1 FROM leaderboard_profiles p
+    WHERE p.user_id = leaderboard_catalogue_stats.user_id AND p.opt_in = true AND p.hidden = false
+  )
+);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON leaderboard_catalogue TO encore_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON leaderboard_catalogue_stats TO encore_app;
+

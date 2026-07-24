@@ -187,6 +187,12 @@ export function CataloguePage() {
           <Link to={`/${game}/archive`} className="catalogue__mode encore-focus-ring">
             Archive
           </Link>
+          <Link
+            to={`/${game}/leaderboard?board=catalogue_stats&catalogVersion=${encodeURIComponent(catalogueVersion(game))}`}
+            className="catalogue__mode encore-focus-ring"
+          >
+            Catalogue ranks
+          </Link>
         </nav>
       </header>
 
@@ -249,6 +255,7 @@ export function CataloguePage() {
           const done = Boolean(progress.completed[puzzle.token]);
           const mid = inProgress[puzzle.token] && !done;
           const best = progress.completed[puzzle.token]?.bestTimeMs;
+          const ranksHref = `/${game}/leaderboard?board=catalogue&token=${encodeURIComponent(puzzle.token)}&catalogVersion=${encodeURIComponent(catalogueVersion(game))}&difficulty=${encodeURIComponent(puzzle.difficulty)}`;
           return (
             <li
               key={puzzle.token}
@@ -256,7 +263,13 @@ export function CataloguePage() {
               style={enterDelay(index, 0.44)}
             >
               <div className="catalogue__row-main">
-                <span className="catalogue__id">#{puzzle.id}</span>
+                <Link
+                  className="catalogue__id catalogue__id--link encore-focus-ring"
+                  to={ranksHref}
+                  title={`Ranks for puzzle #${puzzle.id}`}
+                >
+                  #{puzzle.id}
+                </Link>
                 <span className={`catalogue__diff catalogue__diff--${puzzle.difficulty}`}>
                   {puzzle.difficulty}
                 </span>
@@ -268,12 +281,17 @@ export function CataloguePage() {
                       : 'New'}
                 </span>
               </div>
-              <Link
-                className={`catalogue__play encore-focus-ring${done ? ' catalogue__play--cleared' : ''}`}
-                to={playHref(puzzle.token, puzzle.difficulty)}
-              >
-                {mid ? 'Resume' : done ? 'Replay' : 'Play'}
-              </Link>
+              <div className="catalogue__row-actions">
+                <Link className="catalogue__board encore-focus-ring" to={ranksHref}>
+                  Ranks
+                </Link>
+                <Link
+                  className={`catalogue__play encore-focus-ring${done ? ' catalogue__play--cleared' : ''}`}
+                  to={playHref(puzzle.token, puzzle.difficulty)}
+                >
+                  {mid ? 'Resume' : done ? 'Replay' : 'Play'}
+                </Link>
+              </div>
             </li>
           );
         })}

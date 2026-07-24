@@ -27,6 +27,14 @@ import {
   analyticsPlayPaths,
   analyticsVisitors,
 } from './analytics.js';
+import {
+  friendships,
+  leaderboardCatalogue,
+  leaderboardCatalogueStats,
+  leaderboardDaily,
+  leaderboardProfiles,
+  leaderboardStreaks,
+} from './leaderboard.js';
 
 export {
   authAccount,
@@ -48,6 +56,15 @@ export {
   analyticsPlayPaths,
   analyticsVisitors,
 } from './analytics.js';
+export {
+  friendships,
+  friendshipStatusEnum,
+  leaderboardCatalogue,
+  leaderboardCatalogueStats,
+  leaderboardDaily,
+  leaderboardProfiles,
+  leaderboardStreaks,
+} from './leaderboard.js';
 
 export const difficultyEnum = pgEnum('difficulty', ['easy', 'medium', 'hard']);
 export const playModeEnum = pgEnum('play_mode', ['daily', 'practice', 'archive']);
@@ -85,6 +102,7 @@ export const plays = pgTable(
     seed: text('seed').notNull(),
     elapsedMs: integer('elapsed_ms'),
     moves: integer('moves'),
+    hintsUsed: integer('hints_used'),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' })
       .notNull()
       .defaultNow(),
@@ -168,6 +186,12 @@ export const schema = {
   analyticsDailyRollups,
   analyticsBotRejects,
   analyticsAlertState,
+  leaderboardProfiles,
+  leaderboardDaily,
+  leaderboardStreaks,
+  leaderboardCatalogue,
+  leaderboardCatalogueStats,
+  friendships,
   ...betterAuthSchema,
 };
 

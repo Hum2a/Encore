@@ -10,6 +10,7 @@ export function AdminUserDetail() {
   const [role, setRole] = useState('user');
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [lb, setLb] = useState<Record<string, unknown> | null>(null);
 
   function reload() {
     void adminApi
@@ -20,16 +21,33 @@ export function AdminUserDetail() {
         setRole(String(u.role));
       })
       .catch((e: Error) => setErr(e.message));
+    void adminApi
+      .leaderboardProfile(id)
+      .then((p) => setLb(p as Record<string, unknown>))
+      .catch(() => setLb(null));
   }
 
   useEffect(() => {
     reload();
-    void adminApi.assignableRoles().then((r) => setAssignable(r.assignable)).catch(() => undefined);
+    void adminApi
+      .assignableRoles()
+      .then((r) => setAssignable(r.assignable))
+      .catch(() => undefined);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
-  if (err) return <AdminPage title="User"><p className="admin-page__error">{err}</p></AdminPage>;
-  if (!data) return <AdminPage title="User"><p className="admin-shell__muted">Loading…</p></AdminPage>;
+  if (err)
+    return (
+      <AdminPage title="User">
+        <p className="admin-page__error">{err}</p>
+      </AdminPage>
+    );
+  if (!data)
+    return (
+      <AdminPage title="User">
+        <p className="admin-shell__muted">Loading…</p>
+      </AdminPage>
+    );
 
   const user = data.user as Record<string, unknown>;
   const plays = (data.plays as Record<string, unknown>[]) ?? [];
@@ -103,7 +121,68 @@ export function AdminUserDetail() {
           Resend verify
         </button>
       </div>
-      {msg && <p className="admin-shell__muted" role="status">{msg}</p>}
+      {msg && (
+        <p className="admin-shell__muted" role="status">
+          {msg}
+        </p>
+      )}
+
+      <h2>Leaderboard</h2>
+      {lb ? (
+        <p className="admin-shell__muted">
+          {String(lb.displayName || '—')} · opt-in {lb.optIn ? 'yes' : 'no'}
+          {lb.hidden ? ' · hidden' : ''}
+        </p>
+      ) : (
+        <p className="admin-shell__muted">No leaderboard profile</p>
+      )}
+      <div className="admin-toolbar">
+        <button
+          type="button"
+          className="encore-focus-ring"
+          onClick={() =>
+            void adminApi
+              .leaderboardHide(id, true)
+              .then(() => {
+                setMsg('Hidden from boards');
+                reload();
+              })
+              .catch((e: Error) => setErr(e.message))
+          }
+        >
+          Hide on boards
+        </button>
+        <button
+          type="button"
+          className="encore-focus-ring"
+          onClick={() =>
+            void adminApi
+              .leaderboardHide(id, false)
+              .then(() => {
+                setMsg('Unhidden');
+                reload();
+              })
+              .catch((e: Error) => setErr(e.message))
+          }
+        >
+          Unhide
+        </button>
+        <button
+          type="button"
+          className="encore-focus-ring"
+          onClick={() =>
+            void adminApi
+              .leaderboardForceOptOut(id)
+              .then(() => {
+                setMsg('Forced opt-out + rankings purged');
+                reload();
+              })
+              .catch((e: Error) => setErr(e.message))
+          }
+        >
+          Force opt-out
+        </button>
+      </div>
 
       <h2>Streaks</h2>
       <table className="admin-table">

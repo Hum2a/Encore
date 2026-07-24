@@ -19,7 +19,8 @@ async function adminFetch<T>(path: string, init?: RequestInit): Promise<T> {
 export const adminApi = {
   me: () => adminFetch<{ ok: true; userId: string; role: string }>('/me'),
   overview: () => adminFetch<Record<string, unknown>>('/overview'),
-  users: (qs: string) => adminFetch<{ users: Record<string, unknown>[]; total: number }>(`/users?${qs}`),
+  users: (qs: string) =>
+    adminFetch<{ users: Record<string, unknown>[]; total: number }>(`/users?${qs}`),
   user: (id: string) => adminFetch<Record<string, unknown>>(`/users/${id}`),
   setRole: (id: string, role: string) =>
     adminFetch<{ ok: true; role: string }>(`/users/${id}/role`, {
@@ -64,7 +65,9 @@ export const adminApi = {
       { method: 'POST' },
     ),
   assignableRoles: () => adminFetch<{ assignable: string[] }>('/roles/assignable'),
-  productEvents: (opts: { limit?: number; name?: string; staff?: boolean; visitorId?: string } = {}) => {
+  productEvents: (
+    opts: { limit?: number; name?: string; staff?: boolean; visitorId?: string } = {},
+  ) => {
     const qs = new URLSearchParams();
     if (opts.limit) qs.set('limit', String(opts.limit));
     if (opts.name) qs.set('name', opts.name);
@@ -105,8 +108,7 @@ export const adminApi = {
       method: 'POST',
       body: JSON.stringify(body),
     }),
-  productDigest: (days = 7) =>
-    adminFetch<Record<string, unknown>>(`/product/digest?days=${days}`),
+  productDigest: (days = 7) => adminFetch<Record<string, unknown>>(`/product/digest?days=${days}`),
   productTimeseries: (days = 14) =>
     adminFetch<{
       days: {
@@ -118,4 +120,15 @@ export const adminApi = {
         playCompletes: number;
       }[];
     }>(`/product/timeseries?days=${days}`),
+  leaderboardProfile: (userId: string) =>
+    adminFetch<Record<string, unknown>>(`/leaderboard/${encodeURIComponent(userId)}`),
+  leaderboardHide: (userId: string, hidden: boolean) =>
+    adminFetch<{ ok: true; hidden: boolean }>(`/leaderboard/${encodeURIComponent(userId)}/hide`, {
+      method: 'POST',
+      body: JSON.stringify({ hidden }),
+    }),
+  leaderboardForceOptOut: (userId: string) =>
+    adminFetch<{ ok: true }>(`/leaderboard/${encodeURIComponent(userId)}/opt-out`, {
+      method: 'POST',
+    }),
 };

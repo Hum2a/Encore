@@ -185,3 +185,54 @@ export const analyticsIngestResponseSchema = z.object({
   isNewVisitor: z.boolean(),
 });
 export type AnalyticsIngestResponse = z.infer<typeof analyticsIngestResponseSchema>;
+
+/** Leaderboard boards */
+export const leaderboardBoardSchema = z.enum([
+  'daily',
+  'streak',
+  'week',
+  'alltime',
+  'catalogue',
+  'catalogue_stats',
+]);
+export type LeaderboardBoard = z.infer<typeof leaderboardBoardSchema>;
+export const leaderboardScopeSchema = z.enum(['global', 'friends']);
+export type LeaderboardScope = z.infer<typeof leaderboardScopeSchema>;
+
+export const leaderboardEntrySchema = z.object({
+  rank: z.number().int().positive(),
+  userId: z.string().uuid(),
+  displayName: z.string(),
+  elapsedMs: z.number().int().nonnegative().optional(),
+  hintsUsed: z.number().int().nonnegative().optional(),
+  currentStreak: z.number().int().nonnegative().optional(),
+  maxStreak: z.number().int().nonnegative().optional(),
+  clears: z.number().int().nonnegative().optional(),
+  bestTimeMs: z.number().int().nonnegative().nullable().optional(),
+  /** Sum of per-puzzle best times (catalogue_stats). */
+  bestTimeSumMs: z.number().int().nonnegative().optional(),
+  isSelf: z.boolean().optional(),
+});
+export type LeaderboardEntry = z.infer<typeof leaderboardEntrySchema>;
+
+export const leaderboardResponseSchema = z.object({
+  board: leaderboardBoardSchema,
+  scope: leaderboardScopeSchema,
+  gameId: z.string(),
+  difficulty: difficultySchema,
+  date: z.string().date(),
+  catalogVersion: z.string().optional(),
+  token: z.string().optional(),
+  entries: z.array(leaderboardEntrySchema),
+  viewerRank: z.number().int().positive().nullable(),
+});
+export type LeaderboardResponse = z.infer<typeof leaderboardResponseSchema>;
+
+export const leaderboardProfileSchema = z.object({
+  userId: z.string().uuid(),
+  displayName: z.string(),
+  optIn: z.boolean(),
+  optedAt: z.string().nullable(),
+  hidden: z.boolean().optional(),
+});
+export type LeaderboardProfile = z.infer<typeof leaderboardProfileSchema>;

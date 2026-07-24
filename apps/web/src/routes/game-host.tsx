@@ -44,10 +44,11 @@ import {
   playStateKey,
   savePlayState,
 } from '../lib/play-state-db.js';
-import { findNextCataloguePlay } from '../lib/catalogue.js';
+import { findNextCataloguePlay, isCuratedCatalogueToken } from '../lib/catalogue.js';
 import { markCatalogueCompleted, ZIP_CATALOGUE_VERSION } from '../lib/catalogue-progress.js';
 import { getAuthUser, signInWithMagicLink, type AuthUser } from '../lib/auth.js';
 import { completePlay, startPlay } from '../lib/plays.js';
+import { fetchLeaderboardProfile, fetchMyLeaderboardEntry } from '../lib/leaderboard-api.js';
 import { fetchStats } from '../lib/stats.js';
 import { ensureSession } from '../lib/session.js';
 import { useDevTools } from '../lib/dev-mode.js';
@@ -127,7 +128,6 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const practiceSeedParam = searchParams.get('seed');
   const [puzzle, setPuzzle] = useState<unknown>(null);
   const [hintsUsed, setHintsUsed] = useState(0);
-  const [moveCount, setMoveCount] = useState(0);
   const [shakeToken, setShakeToken] = useState(0);
   const [deadEndMsg, setDeadEndMsg] = useState<string | null>(null);
   const [replayPath, setReplayPath] = useState<number[] | null>(null);
@@ -143,6 +143,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const [elapsedMs, setElapsedMs] = useState(0);
   const [shareOpen, setShareOpen] = useState(false);
   const [victoryOpen, setVictoryOpen] = useState(false);
+  const [leaderboardRank, setLeaderboardRank] = useState<number | null>(null);
+  const [leaderboardOptIn, setLeaderboardOptIn] = useState<boolean | null>(null);
   const [celebrating, setCelebrating] = useState(false);
   const [accountsEnabled, setAccountsEnabled] = useState(false);
   const [authUser, setAuthUser] = useState<AuthUser | null>(null);
@@ -160,6 +162,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const sessionReadyRef = useRef(false);
   const playStateRef = useRef<unknown>(null);
   const gameModuleRef = useRef<AnyGameModule | null>(null);
+  /** Only persist under the key that currently owns puzzle/playState. */
+  const activeStorageKeyRef = useRef<string | null>(null);
 
   playStateRef.current = playState;
   gameModuleRef.current = gameModule;
@@ -183,6 +187,27 @@ export function GameHost({ mode }: { mode: GameMode }) {
   useEffect(() => {
     setDifficulty(defaultDifficulty(game, searchParams.get('difficulty')));
   }, [game, searchParams]);
+
+  // Clear in-memory play as soon as the storage identity changes so the save
+  // effect cannot write the previous puzzle/timer under the new key (catalogue Next).
+  useEffect(() => {
+    activeStorageKeyRef.current = null;
+    setPuzzle(null);
+    setPlayState(null);
+    playStateRef.current = null;
+    playIdRef.current = null;
+    setElapsedMs(0);
+    elapsedRef.current = 0;
+    setHintsUsed(0);
+    hintsUsedRef.current = 0;
+    moveCountRef.current = 0;
+    setDeadEndMsg(null);
+    setReplayPath(null);
+    setVictoryOpen(false);
+    setCelebrating(false);
+    setShowSolution(false);
+    setRunning(true);
+  }, [storageKey]);
 
   useEffect(() => {
     let cancelled = false;
@@ -293,6 +318,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
           setRunning(!alreadySolved);
           setVictoryOpen(alreadySolved);
           setSolution(mod.solve(saved.puzzle, 1)[0] ?? null);
+          activeStorageKeyRef.current = storageKey;
           setLoading(false);
           if (!alreadySolved && sessionReadyRef.current) {
             try {
@@ -339,13 +365,20 @@ export function GameHost({ mode }: { mode: GameMode }) {
         playStateRef.current = state;
         setSolution(result.solution ?? mod.solve(p, 1)[0] ?? null);
         setRunning(true);
+        setElapsedMs(0);
+        elapsedRef.current = 0;
         setHintsUsed(0);
-        setMoveCount(0);
         hintsUsedRef.current = 0;
         moveCountRef.current = 0;
         setDeadEndMsg(null);
         setReplayPath(null);
-        if (mode === 'practice' && !practiceToken && !practiceSeedParam && typeof window !== 'undefined') {
+        activeStorageKeyRef.current = storageKey;
+        if (
+          mode === 'practice' &&
+          !practiceToken &&
+          !practiceSeedParam &&
+          typeof window !== 'undefined'
+        ) {
           const url = new URL(window.location.href);
           url.searchParams.set('seed', token);
           url.searchParams.set('difficulty', difficulty);
@@ -397,10 +430,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
   ]);
 
   useEffect(() => {
-    if (!puzzle || !playState) return;
+    if (loading || !puzzle || !playState) return;
+    if (activeStorageKeyRef.current !== storageKey) return;
     const payload: PersistedState = { puzzle, playState, difficulty, elapsedMs };
     void savePlayState(storageKey, payload);
-  }, [puzzle, playState, difficulty, elapsedMs, storageKey]);
+  }, [puzzle, playState, difficulty, elapsedMs, storageKey, loading]);
 
   const sfxOptions = useMemo(
     () => ({
@@ -432,7 +466,6 @@ export function GameHost({ mode }: { mode: GameMode }) {
       const m = move as { type?: string };
       if (m.type === 'extend') {
         moveCountRef.current += 1;
-        setMoveCount(moveCountRef.current);
       }
       if (game === 'zip' && playIdRef.current) {
         const zip = result.state as ZipPlayState;
@@ -494,17 +527,64 @@ export function GameHost({ mode }: { mode: GameMode }) {
             moves: moveCountRef.current,
             hintsUsed: hintsUsedRef.current,
           })
-            .then(() => fetchStats(game))
-            .then(setStats)
+            .then(async () => {
+              const next = await fetchStats(game);
+              setStats(next);
+              if (accountsEnabled) {
+                const curatedToken =
+                  mode === 'practice' &&
+                  practiceTokenRef.current &&
+                  isCuratedCatalogueToken(practiceTokenRef.current)
+                    ? practiceTokenRef.current
+                    : null;
+                if (mode === 'daily' || curatedToken) {
+                  try {
+                    const profile = await fetchLeaderboardProfile();
+                    setLeaderboardOptIn(profile.optIn);
+                    if (profile.optIn) {
+                      const me = await fetchMyLeaderboardEntry(
+                        curatedToken
+                          ? {
+                              gameId: game,
+                              board: 'catalogue',
+                              token: curatedToken,
+                              catalogVersion:
+                                game === 'wend' ? 'wend-v1' : ZIP_CATALOGUE_VERSION,
+                              difficulty:
+                                difficulty === 'easy' ||
+                                difficulty === 'medium' ||
+                                difficulty === 'hard'
+                                  ? difficulty
+                                  : 'easy',
+                            }
+                          : {
+                              gameId: game,
+                              board: 'daily',
+                              difficulty:
+                                difficulty === 'easy' ||
+                                difficulty === 'medium' ||
+                                difficulty === 'hard'
+                                  ? difficulty
+                                  : 'easy',
+                              ...(date ? { date } : {}),
+                            },
+                      );
+                      setLeaderboardRank(me.viewerRank);
+                    } else {
+                      setLeaderboardRank(null);
+                    }
+                  } catch {
+                    setLeaderboardRank(null);
+                    setLeaderboardOptIn(null);
+                  }
+                }
+              }
+            })
             .catch(() => undefined);
         }
       } else if (game === 'zip') {
         const zip = result.state as ZipPlayState;
-        if (
-          zipPrefs.coachHints &&
-          legalExtends(zip).length === 0 &&
-          zip.path.length > 1
-        ) {
+        if (zipPrefs.coachHints && legalExtends(zip).length === 0 && zip.path.length > 1) {
           setDeadEndMsg('No moves left — try Undo.');
         } else {
           setDeadEndMsg(null);
@@ -523,7 +603,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
       return true;
     },
-    [game, mode, zipPrefs],
+    [game, mode, zipPrefs, accountsEnabled, difficulty, date],
   );
 
   const onUndo = useCallback(() => {
@@ -572,6 +652,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const onPlayAgain = useCallback(async () => {
     setVictoryOpen(false);
     setCelebrating(false);
+    setLeaderboardRank(null);
+    setLeaderboardOptIn(null);
     await clearPlayState(storageKey);
     setPuzzle(null);
     setPlayState(null);
@@ -661,9 +743,15 @@ export function GameHost({ mode }: { mode: GameMode }) {
       if (next === difficulty) return;
       setDifficulty(next);
       await clearPlayState(storageKey);
+      activeStorageKeyRef.current = null;
       setPuzzle(null);
       setPlayState(null);
       playStateRef.current = null;
+      setElapsedMs(0);
+      elapsedRef.current = 0;
+      setHintsUsed(0);
+      hintsUsedRef.current = 0;
+      moveCountRef.current = 0;
       setGenerationEpoch((e) => e + 1);
     },
     [difficulty, storageKey],
@@ -680,8 +768,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
     const s = (total % 60).toString().padStart(2, '0');
     const streak = stats?.currentStreak ?? 0;
     const day = date ?? todayIso();
-    const grid =
-      difficulty === 'hard' ? '7×7' : difficulty === 'medium' ? '6×6' : '5×5';
+    const grid = difficulty === 'hard' ? '7×7' : difficulty === 'medium' ? '6×6' : '5×5';
     return `Encore Zip · ${day}\n${grid} · ${m}:${s}${streak ? ` · streak ${streak}` : ''}${hintsUsed ? ` · ${hintsUsed} hint${hintsUsed === 1 ? '' : 's'}` : ''}`;
   }, [isZip, solved, elapsedMs, stats?.currentStreak, date, difficulty, hintsUsed]);
 
@@ -735,6 +822,18 @@ export function GameHost({ mode }: { mode: GameMode }) {
       >
         Archive
       </Link>
+      {mode === 'practice' && practiceToken && isCuratedCatalogueToken(practiceToken) ? (
+        <Link
+          to={`/${game}/leaderboard?board=catalogue&token=${encodeURIComponent(practiceToken)}&catalogVersion=${encodeURIComponent(game === 'wend' ? 'wend-v1' : ZIP_CATALOGUE_VERSION)}&difficulty=${encodeURIComponent(difficulty)}`}
+          className="play-nav__mode encore-focus-ring"
+        >
+          Ranks
+        </Link>
+      ) : (
+        <Link to={`/${game}/leaderboard`} className="play-nav__mode encore-focus-ring">
+          Board
+        </Link>
+      )}
       <Link to={`/${game}/settings`} className="play-nav__mode encore-focus-ring">
         Settings
       </Link>
@@ -784,6 +883,37 @@ export function GameHost({ mode }: { mode: GameMode }) {
       showSaveProgress={accountsEnabled}
       signedInAs={authUser?.email ?? authUser?.name ?? null}
       {...(accountsEnabled && !authUser ? { onSaveProgress } : {})}
+      {...(leaderboardRank != null ? { leaderboardRank } : {})}
+      {...(() => {
+        const curatedToken =
+          mode === 'practice' &&
+          practiceToken &&
+          isCuratedCatalogueToken(practiceToken)
+            ? practiceToken
+            : null;
+        const onBoard = mode === 'daily' || Boolean(curatedToken);
+        if (!onBoard) return {};
+        if (authUser && leaderboardOptIn === false) {
+          return {
+            leaderboardCtaHref: '/account#leaderboard',
+            leaderboardCtaLabel: 'Opt in to join the board',
+          };
+        }
+        if (leaderboardRank != null && curatedToken) {
+          const ver = game === 'wend' ? 'wend-v1' : ZIP_CATALOGUE_VERSION;
+          return {
+            leaderboardCtaHref: `/${game}/leaderboard?board=catalogue&token=${encodeURIComponent(curatedToken)}&catalogVersion=${encodeURIComponent(ver)}`,
+            leaderboardCtaLabel: 'View puzzle board',
+          };
+        }
+        if (mode === 'daily' && leaderboardRank != null) {
+          return {
+            leaderboardCtaHref: `/${game}/leaderboard`,
+            leaderboardCtaLabel: 'View leaderboard',
+          };
+        }
+        return {};
+      })()}
       onClose={() => setVictoryOpen(false)}
       onPlayAgain={() => void onPlayAgain()}
       {...(showNext

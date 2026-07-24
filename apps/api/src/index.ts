@@ -33,6 +33,7 @@ import { createAuth } from './auth/auth.js';
 import { forwardSessionCookies } from './auth/forward-session-cookies.js';
 import { adminRoutes } from './routes/admin.js';
 import { accountRoutes } from './routes/account.js';
+import { friendsRoutes, leaderboardRoutes } from './routes/leaderboard.js';
 import { syncBootstrapRole } from './services/roles.js';
 import { ingestAnalytics, mergeVisitorToUser } from './services/analytics-ingest.js';
 import { runScheduledJobs } from './services/auth-jobs.js';
@@ -113,10 +114,11 @@ app.post('/v1/auth/preflight', requireDb, rateLimitAuth, async (c) => {
   if (!accountsEnabled(c.env)) return c.json({ error: 'Accounts disabled' }, 403);
   const body = await c.req.json().catch(() => ({}));
   const action = String(body.action ?? '');
-  const email = String(body.email ?? '').trim().toLowerCase();
+  const email = String(body.email ?? '')
+    .trim()
+    .toLowerCase();
   const password = typeof body.password === 'string' ? body.password : undefined;
-  const turnstileToken =
-    typeof body.turnstileToken === 'string' ? body.turnstileToken : undefined;
+  const turnstileToken = typeof body.turnstileToken === 'string' ? body.turnstileToken : undefined;
   const ip = c.req.header('cf-connecting-ip') ?? null;
 
   const ts = await verifyTurnstile(c.env, turnstileToken, ip);
@@ -126,7 +128,11 @@ app.post('/v1/auth/preflight', requireDb, rateLimitAuth, async (c) => {
     const lock = await assertNotLocked(c.get('db'), email, ip);
     if (lock.locked) {
       return c.json(
-        { error: 'Too many attempts. Try again later.', code: 'LOCKED', retryAfterSec: lock.retryAfterSec },
+        {
+          error: 'Too many attempts. Try again later.',
+          code: 'LOCKED',
+          retryAfterSec: lock.retryAfterSec,
+        },
         429,
       );
     }
@@ -142,7 +148,9 @@ app.post('/v1/auth/preflight', requireDb, rateLimitAuth, async (c) => {
 
 app.post('/v1/auth/login-result', requireDb, rateLimitAuth, async (c) => {
   const body = await c.req.json().catch(() => ({}));
-  const email = String(body.email ?? '').trim().toLowerCase();
+  const email = String(body.email ?? '')
+    .trim()
+    .toLowerCase();
   const ok = Boolean(body.ok);
   const ip = c.req.header('cf-connecting-ip') ?? null;
   if (!email) return c.json({ ok: true });
@@ -186,8 +194,9 @@ app.post('/v1/analytics/ingest', async (c) => {
     return c.json({ error: 'Invalid request', details: parsed.error.flatten() }, 400);
   }
 
-  const cf = (c.req.raw as Request & { cf?: { country?: string; botManagement?: { score?: number } } })
-    .cf;
+  const cf = (
+    c.req.raw as Request & { cf?: { country?: string; botManagement?: { score?: number } } }
+  ).cf;
   const result = await ingestAnalytics(
     c.get('db'),
     {
@@ -407,6 +416,8 @@ app.get('/v1/auth/me', requireDb, async (c) => {
 });
 
 app.route('/v1/account', accountRoutes);
+app.route('/v1/leaderboard', leaderboardRoutes);
+app.route('/v1/friends', friendsRoutes);
 app.route('/v1/admin', adminRoutes);
 
 const worker = Object.assign(app, {

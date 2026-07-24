@@ -4,6 +4,13 @@ import type { Pool } from '@neondatabase/serverless';
 import type { PlayRecord } from '@encore/shared';
 import type { CompletePlayBody, FailPlayBody, StartPlayBody } from '@encore/shared';
 import { type QueryFn, withRls } from '../db/client.js';
+import {
+  MIN_ELAPSED_MS,
+  parseCuratedCatalogueSeed,
+  publishCatalogueResult,
+  publishDailyResult,
+  publishStreakResult,
+} from './leaderboard.js';
 
 function resolveSeed(body: StartPlayBody): string {
   if (body.mode === 'daily' && body.date) {
@@ -34,6 +41,14 @@ function rowToPlay(row: Record<string, unknown>): PlayRecord {
   };
 }
 
+/** L2: clamp client elapsed to server wall time since start. */
+function clampElapsed(reported: number, createdAt: unknown): number {
+  const started = createdAt ? new Date(String(createdAt)).getTime() : NaN;
+  if (!Number.isFinite(started)) return reported;
+  const serverDelta = Math.max(0, Date.now() - started);
+  return Math.min(reported, serverDelta);
+}
+
 export async function startPlay(
   pool: Pool,
   sessionId: string,
@@ -61,18 +76,81 @@ export async function completePlay(
   body: CompletePlayBody,
 ): Promise<PlayRecord> {
   return withRls(pool, sessionId, userId, async (q) => {
+    const { rows: before } = await q(`SELECT * FROM plays WHERE id = $1 AND session_id = $2`, [
+      body.playId,
+      sessionId,
+    ]);
+    if (!before[0]) throw new Error('Play not found');
+
+    let elapsedMs = body.elapsedMs;
+    if (body.status === 'completed') {
+      elapsedMs = clampElapsed(body.elapsedMs, before[0].created_at);
+      const curated =
+        before[0].mode === 'practice'
+          ? parseCuratedCatalogueSeed(String(before[0].seed ?? ''))
+          : null;
+      if (
+        (before[0].mode === 'daily' || curated) &&
+        elapsedMs < MIN_ELAPSED_MS
+      ) {
+        throw new Error('Elapsed time too low');
+      }
+    }
+
+    const hintsUsed = body.hintsUsed ?? 0;
+
     const { rows } = await q(
       `UPDATE plays
-       SET status = $2, elapsed_ms = $3, moves = $4, completed_at = now()
-       WHERE id = $1 AND session_id = $5
+       SET status = $2, elapsed_ms = $3, moves = $4, hints_used = $5, completed_at = now()
+       WHERE id = $1 AND session_id = $6
        RETURNING *`,
-      [body.playId, body.status, body.elapsedMs, body.moves ?? null, sessionId],
+      [body.playId, body.status, elapsedMs, body.moves ?? null, hintsUsed, sessionId],
     );
     if (!rows[0]) throw new Error('Play not found');
 
     const play = rows[0];
     if (body.status === 'completed' && play.mode === 'daily' && play.date) {
-      await updateStreak(q, sessionId, userId, String(play.game_id), String(play.date));
+      const streak = await updateStreak(
+        q,
+        sessionId,
+        userId,
+        String(play.game_id),
+        String(play.date),
+      );
+      if (userId) {
+        await publishDailyResult(q, {
+          userId,
+          gameId: String(play.game_id),
+          date: String(play.date),
+          difficulty: String(play.difficulty),
+          elapsedMs,
+          hintsUsed,
+          playId: String(play.id),
+        });
+        if (streak) {
+          await publishStreakResult(q, {
+            userId,
+            gameId: String(play.game_id),
+            currentStreak: streak.currentStreak,
+            maxStreak: streak.maxStreak,
+          });
+        }
+      }
+    }
+
+    if (body.status === 'completed' && play.mode === 'practice' && userId) {
+      const curated = parseCuratedCatalogueSeed(String(play.seed ?? ''));
+      if (curated) {
+        await publishCatalogueResult(q, {
+          userId,
+          gameId: String(play.game_id),
+          catalogVersion: curated.catalogVersion,
+          token: curated.token,
+          elapsedMs,
+          hintsUsed,
+          playId: String(play.id),
+        });
+      }
     }
 
     return rowToPlay(play);
@@ -104,7 +182,7 @@ async function updateStreak(
   userId: string | null,
   gameId: string,
   completedDate: string,
-): Promise<void> {
+): Promise<{ currentStreak: number; maxStreak: number } | null> {
   const { rows: existing } = await q(
     `SELECT current_streak, max_streak, last_completed_date FROM streaks
      WHERE session_id = $1 AND game_id = $2 LIMIT 1`,
@@ -137,6 +215,7 @@ async function updateStreak(
       [sessionId, userId, gameId, next.currentStreak, next.maxStreak, next.lastCompletedDate],
     );
   }
+  return { currentStreak: next.currentStreak, maxStreak: next.maxStreak };
 }
 
 export async function getPlayById(

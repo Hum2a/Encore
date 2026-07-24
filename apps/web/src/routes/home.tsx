@@ -20,6 +20,9 @@ function ModeRail({ gameId }: { gameId: string }) {
       <Link className="home-mode-link" to={`/${gameId}/archive`}>
         Archive
       </Link>
+      <Link className="home-mode-link" to={`/${gameId}/leaderboard`}>
+        Board
+      </Link>
     </div>
   );
 }
@@ -82,7 +85,11 @@ export function Home() {
                 Admin
               </Link>
             ) : null}
-            <Link to="/account" className="home-account__link encore-focus-ring" title={accountEmail}>
+            <Link
+              to="/account"
+              className="home-account__link encore-focus-ring"
+              title={accountEmail}
+            >
               Account
             </Link>
             <button

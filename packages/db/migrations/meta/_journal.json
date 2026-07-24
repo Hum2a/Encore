@@ -50,6 +50,20 @@
       "when": 6,
       "tag": "0006_passkeys",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 7,
+      "tag": "0007_leaderboards",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 8,
+      "tag": "0008_leaderboard_catalogue",
+      "breakpoints": true
     }
   ]
 }
