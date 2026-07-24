@@ -124,6 +124,7 @@
     "stitch:catalogue": "npm run build -w @encore/engine-core -w @encore/game-stitch && node scripts/stitch-catalogue.mjs",
     "weave:catalogue": "npm run build -w @encore/engine-core -w @encore/game-weave -w @encore/pool-generator && node scripts/weave-catalogue.mjs",
     "quilt:catalogue": "npm run build -w @encore/engine-core -w @encore/game-quilt && node scripts/quilt-catalogue.mjs",
+    "lattice:catalogue": "npm run build -w @encore/engine-core -w @encore/game-lattice && node scripts/lattice-catalogue.mjs",
     "pool:generate": "npm run build -w @encore/engine-core -w @encore/game-weave -w @encore/pool-generator && node scripts/pool-generate.mjs",
     "pool:validate": "npm run build -w @encore/pool-generator && node scripts/pool-validate.mjs"
   },

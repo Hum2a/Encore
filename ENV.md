@@ -230,7 +230,7 @@ npm run auth:revoke-beta:prod -- you@example.com
 
 Or list emails in `BETA_TESTER_EMAILS` (upgrade-only on `/v1/auth/me`).
 
-Active beta flag: `catalog.lattice` (Lattice 6×6 digit grid). Granted testers unlock daily/practice/archive on home; curated Lattice catalogue + leaderboard parsers are a follow-up.
+Active beta flag: `catalog.lattice` (Lattice 6×6 digit grid). Granted testers unlock daily/practice/archive on home. Generate curated catalogue with `npm run lattice:catalogue` → `apps/web/public/catalogues/lattice-v1.json`.
 
 ### Auth flows (`ENABLE_ACCOUNTS=true`)
 

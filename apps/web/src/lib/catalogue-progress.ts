@@ -8,10 +8,12 @@ const PLAY_STORE = 'play-state';
 export const STITCH_CATALOGUE_VERSION = 'stitch-v2';
 export const WEAVE_CATALOGUE_VERSION = 'weave-v1';
 export const QUILT_CATALOGUE_VERSION = 'quilt-v1';
+export const LATTICE_CATALOGUE_VERSION = 'lattice-v1';
 
 export function catalogueVersionForGame(gameId: string): string {
   if (gameId === 'weave') return WEAVE_CATALOGUE_VERSION;
   if (gameId === 'quilt') return QUILT_CATALOGUE_VERSION;
+  if (gameId === 'lattice') return LATTICE_CATALOGUE_VERSION;
   return STITCH_CATALOGUE_VERSION;
 }
 

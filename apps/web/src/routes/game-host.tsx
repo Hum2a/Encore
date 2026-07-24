@@ -1010,7 +1010,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
   const Board = BoardComponent;
 
-  const showNext = isStitch || isWeave || isQuilt;
+  const showNext = isStitch || isWeave || isQuilt || isLattice;
   const shellName = isWeave
     ? 'Weave'
     : isQuilt

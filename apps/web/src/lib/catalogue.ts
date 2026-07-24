@@ -37,6 +37,7 @@ const CATALOGUE_PATH: Record<string, string> = {
   stitch: '/catalogues/stitch-v2.json',
   weave: '/catalogues/weave-v1.json',
   quilt: '/catalogues/quilt-v1.json',
+  lattice: '/catalogues/lattice-v1.json',
 };
 
 export function hasGameCatalogue(gameId: string): boolean {
@@ -162,7 +163,8 @@ export function isCuratedCatalogueToken(token: string): boolean {
   return (
     token.startsWith('stitch-cat-v2-') ||
     token.startsWith('weave-cat-v1-') ||
-    token.startsWith('quilt-cat-v1-')
+    token.startsWith('quilt-cat-v1-') ||
+    token.startsWith('lattice-cat-v1-')
   );
 }
 
@@ -171,11 +173,13 @@ const CATALOGUE_BAND_EASY: Record<string, number> = {
   stitch: 400,
   quilt: 400,
   weave: 40,
+  lattice: 400,
 };
 const CATALOGUE_BAND_MEDIUM: Record<string, number> = {
   stitch: 400,
   quilt: 400,
   weave: 40,
+  lattice: 400,
 };
 
 /**
@@ -183,7 +187,10 @@ const CATALOGUE_BAND_MEDIUM: Record<string, number> = {
  * Returns null for non-curated / unparseable tokens.
  */
 export function curatedCataloguePuzzleId(token: string): number | null {
-  const m = /^(stitch-cat-v2|weave-cat-v1|quilt-cat-v1)-(easy|medium|hard)-(\d{4})$/.exec(token);
+  const m =
+    /^(stitch-cat-v2|weave-cat-v1|quilt-cat-v1|lattice-cat-v1)-(easy|medium|hard)-(\d{4})$/.exec(
+      token,
+    );
   if (!m) return null;
   const prefix = m[1]!;
   const difficulty = m[2] as CatalogueDifficulty;
@@ -193,7 +200,9 @@ export function curatedCataloguePuzzleId(token: string): number | null {
     ? 'stitch'
     : prefix.startsWith('weave')
       ? 'weave'
-      : 'quilt';
+      : prefix.startsWith('quilt')
+        ? 'quilt'
+        : 'lattice';
   const easyN = CATALOGUE_BAND_EASY[gameId] ?? 400;
   const mediumN = CATALOGUE_BAND_MEDIUM[gameId] ?? 400;
   if (difficulty === 'easy') return index + 1;

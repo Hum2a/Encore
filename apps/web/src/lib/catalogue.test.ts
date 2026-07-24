@@ -10,6 +10,7 @@ describe('catalogue helpers', () => {
     expect(isCuratedCatalogueToken('stitch-cat-v2-easy-0001')).toBe(true);
     expect(isCuratedCatalogueToken('weave-cat-v1-easy-0000')).toBe(true);
     expect(isCuratedCatalogueToken('quilt-cat-v1-easy-0000')).toBe(true);
+    expect(isCuratedCatalogueToken('lattice-cat-v1-easy-0000')).toBe(true);
     expect(isCuratedCatalogueToken(crypto.randomUUID())).toBe(false);
   });
 
@@ -17,6 +18,7 @@ describe('catalogue helpers', () => {
     expect(hasGameCatalogue('stitch')).toBe(true);
     expect(hasGameCatalogue('weave')).toBe(true);
     expect(hasGameCatalogue('quilt')).toBe(true);
+    expect(hasGameCatalogue('lattice')).toBe(true);
     expect(hasGameCatalogue('stub')).toBe(false);
   });
 
@@ -25,6 +27,7 @@ describe('catalogue helpers', () => {
     expect(curatedCataloguePuzzleId('quilt-cat-v1-easy-0023')).toBe(24);
     expect(curatedCataloguePuzzleId('quilt-cat-v1-medium-0000')).toBe(401);
     expect(curatedCataloguePuzzleId('weave-cat-v1-medium-0000')).toBe(41);
+    expect(curatedCataloguePuzzleId('lattice-cat-v1-hard-0000')).toBe(801);
     expect(curatedCataloguePuzzleId(crypto.randomUUID())).toBeNull();
   });
 });
