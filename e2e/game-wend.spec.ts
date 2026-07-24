@@ -12,9 +12,13 @@ test.describe('Wend game shell', () => {
     await waitForBoard(page);
   });
 
-  test('renders board and word bank', async ({ page }) => {
+  test('renders board and hidden word bank', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'Wend', level: 1 })).toBeVisible();
-    await expect(page.getByLabel('Word bank')).toBeVisible();
+    const bank = page.getByLabel('Word bank');
+    await expect(bank).toBeVisible();
+    // Spoilers hidden: placeholders only, no plaintext answers
+    await expect(bank.locator('.wend-wordbank__ph').first()).toBeVisible();
+    await expect(bank).not.toContainText(/[A-Z]{3,}/);
     const cells = page.locator('[data-testid^="wend-cell-"]');
     await expect(cells.first()).toBeVisible();
     await expect(cells).toHaveCount(16); // easy 4×4

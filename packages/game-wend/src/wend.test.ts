@@ -40,18 +40,47 @@ describe('wend engine', () => {
     expect(wendGameModule.isSolved(state)).toBe(true);
   });
 
-  it('rejects illegal diagonal extend', () => {
+  it('does not diagonally append — restarts or rejects', () => {
     const { puzzle } = wendGameModule.generate({ seed: 'wend-illegal-1', difficulty: 'easy' });
     let state = initPlay(puzzle);
-    // Start at 0 if legal
     const start = wendGameModule.applyMove(state, { type: 'extend', to: 0 });
     if (!start.valid) return;
     state = start.state;
     if (state.activePath.length === 0) return; // committed single-letter — skip
-    const diag = wendGameModule.applyMove(state, { type: 'extend', to: puzzle.cols + 1 });
+    const diagCell = puzzle.cols + 1;
+    const diag = wendGameModule.applyMove(state, { type: 'extend', to: diagCell });
     if (state.activePath[0] === 0 && puzzle.cols > 1) {
-      // cell cols+1 is diagonal from 0
-      expect(diag.valid).toBe(false);
+      if (diag.valid) {
+        // Legal new start: abandon path, do not append diagonally
+        expect(diag.state.activePath).toEqual([diagCell]);
+      } else {
+        expect(diag.valid).toBe(false);
+      }
     }
+  });
+
+  it('abandons an incomplete path to start on another cell', () => {
+    const { puzzle, solution } = wendGameModule.generate({
+      seed: 'wend-restart-1',
+      difficulty: 'easy',
+    });
+    const first = solution.paths[0]!;
+    const second = solution.paths.find((p) => p.path[0] !== first.path[0]);
+    if (!second || first.path.length < 2) return;
+
+    let state = initPlay(puzzle);
+    const a = applyMove(state, { type: 'extend', to: first.path[0]! });
+    expect(a.valid).toBe(true);
+    state = a.state;
+    if (state.activePath.length === 0) return;
+    const b = applyMove(state, { type: 'extend', to: first.path[1]! });
+    expect(b.valid).toBe(true);
+    state = b.state;
+    if (state.activePath.length < 2) return;
+
+    const restart = applyMove(state, { type: 'extend', to: second.path[0]! });
+    expect(restart.valid).toBe(true);
+    expect(restart.state.activePath).toEqual([second.path[0]]);
+    expect(restart.state.completed).toEqual(state.completed);
   });
 });

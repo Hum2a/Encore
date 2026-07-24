@@ -166,6 +166,8 @@ export interface VictorySheetProps {
   shareUrl?: string;
   showSaveProgress?: boolean;
   onSaveProgress?: (email: string) => Promise<void>;
+  /** When set, skip the magic-link form and confirm progress is on this account. */
+  signedInAs?: string | null;
   onClose: () => void;
   onPlayAgain?: () => void;
   onNext?: () => void;
@@ -184,6 +186,7 @@ export function VictorySheet({
   shareUrl,
   showSaveProgress = false,
   onSaveProgress,
+  signedInAs = null,
   onClose,
   onPlayAgain,
   onNext,
@@ -269,7 +272,16 @@ export function VictorySheet({
           </div>
         </dl>
 
-        {showSaveProgress && onSaveProgress && (
+        {showSaveProgress && signedInAs ? (
+          <div className="encore-sheet__form" role="status">
+            <p className="encore-sheet__form-label">Progress saved</p>
+            <p className="encore-sheet__lede">
+              Signed in as <strong>{signedInAs}</strong> — your streaks and wins sync to this account.
+            </p>
+          </div>
+        ) : null}
+
+        {showSaveProgress && !signedInAs && onSaveProgress && (
           <form className="encore-sheet__form" onSubmit={(e) => void submitSave(e)}>
             <label htmlFor="victory-email">Save progress with email</label>
             {saveState === 'sent' ? (

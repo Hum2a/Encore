@@ -116,23 +116,35 @@ export function applyMove(
     return { state: next, valid: true, solved: isSolved(next) };
   }
 
-  const reason = rejectReason(state, move.to);
-  if (reason) return { state, valid: false, solved: false, reason };
+  let base = state;
+  const reason = rejectReason(base, move.to);
+  if (reason) {
+    // Abandon the incomplete path and start elsewhere (LinkedIn Wend–style).
+    if (base.activePath.length > 0) {
+      const cleared: WendPlayState = { ...base, activePath: [] };
+      if (rejectReason(cleared, move.to)) {
+        return { state, valid: false, solved: false, reason };
+      }
+      base = cleared;
+    } else {
+      return { state, valid: false, solved: false, reason };
+    }
+  }
 
-  const activePath = [...state.activePath, move.to];
-  const spelled = pathSpells(state.puzzle, activePath);
-  const remaining = remainingWords(state);
+  const activePath = [...base.activePath, move.to];
+  const spelled = pathSpells(base.puzzle, activePath);
+  const remaining = remainingWords(base);
   const word = matchingWord(spelled, remaining);
 
-  let completed = state.completed;
+  let completed = base.completed;
   let nextActive = activePath;
   if (word) {
     const entry: WendWordPath = { word, path: activePath };
-    completed = [...state.completed, entry];
+    completed = [...base.completed, entry];
     nextActive = [];
   }
 
-  const next: WendPlayState = { puzzle: state.puzzle, activePath: nextActive, completed };
+  const next: WendPlayState = { puzzle: base.puzzle, activePath: nextActive, completed };
   return { state: next, valid: true, solved: isSolved(next) };
 }
 

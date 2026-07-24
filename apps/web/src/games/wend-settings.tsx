@@ -20,7 +20,7 @@ const COLORS: { key: keyof typeof ZIP_PREFS_DEFAULTS; label: string }[] = [
   { key: 'pathColor', label: 'Path' },
   { key: 'visitedFill', label: 'Visited cells' },
   { key: 'headRing', label: 'Head ring' },
-  { key: 'waypointFill', label: 'Word bank' },
+  { key: 'waypointFill', label: 'Found-word tiles' },
   { key: 'wallColor', label: 'Walls' },
   { key: 'panelBg', label: 'Panel' },
   { key: 'boardBg', label: 'Board' },

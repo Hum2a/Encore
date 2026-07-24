@@ -46,7 +46,7 @@ import {
 } from '../lib/play-state-db.js';
 import { findNextCataloguePlay } from '../lib/catalogue.js';
 import { markCatalogueCompleted, ZIP_CATALOGUE_VERSION } from '../lib/catalogue-progress.js';
-import { signInWithMagicLink } from '../lib/auth.js';
+import { getAuthUser, signInWithMagicLink, type AuthUser } from '../lib/auth.js';
 import { completePlay, startPlay } from '../lib/plays.js';
 import { fetchStats } from '../lib/stats.js';
 import { ensureSession } from '../lib/session.js';
@@ -145,6 +145,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const [victoryOpen, setVictoryOpen] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
   const [accountsEnabled, setAccountsEnabled] = useState(false);
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
   const [stats, setStats] = useState<StatsResponse | null>(null);
   const [BoardComponent, setBoardComponent] = useState<ComponentType<GameBoardProps> | null>(null);
   const [generationEpoch, setGenerationEpoch] = useState(0);
@@ -217,6 +218,24 @@ export function GameHost({ mode }: { mode: GameMode }) {
       cancelled = true;
     };
   }, [sessionReady, game]);
+
+  useEffect(() => {
+    if (!accountsEnabled) {
+      setAuthUser(null);
+      return;
+    }
+    let cancelled = false;
+    void getAuthUser()
+      .then((user) => {
+        if (!cancelled) setAuthUser(user);
+      })
+      .catch(() => {
+        if (!cancelled) setAuthUser(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [accountsEnabled, victoryOpen]);
 
   useEffect(() => {
     let cancelled = false;
@@ -762,7 +781,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
       bestTimeMs={stats?.bestTimeMs ?? null}
       shareUrl={shareUrl}
       showSaveProgress={accountsEnabled}
-      {...(accountsEnabled ? { onSaveProgress } : {})}
+      signedInAs={authUser?.email ?? authUser?.name ?? null}
+      {...(accountsEnabled && !authUser ? { onSaveProgress } : {})}
       onClose={() => setVictoryOpen(false)}
       onPlayAgain={() => void onPlayAgain()}
       {...(showNext
@@ -827,7 +847,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
         <main className={`${shellPrefix}-shell__main`}>
           <div className={`${shellPrefix}-shell__panel encore-enter encore-enter-delay-3`}>
-            {mode !== 'archive' ? (
+            {isZip && mode !== 'archive' ? (
               <div className={`${shellPrefix}-shell__difficulty`}>
                 <DifficultyPicker
                   value={difficulty}

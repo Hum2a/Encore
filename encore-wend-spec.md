@@ -7,7 +7,7 @@
 
 ## 1. What Wend is
 
-A **letter grid** with optional **wall edges**. The player traces **orthogonal** paths that spell the words in a visible **word bank**. Every open cell is used **exactly once** (exact cover). Words may be completed in **any order**. One active path at a time; backtrack undoes; completing a remaining answer **commits** that word.
+A **letter grid** with optional **wall edges**. The player traces **orthogonal** paths that spell words from a **hidden word bank** (length placeholders until found). Every open cell is used **exactly once** (exact cover). Words may be completed in **any order**. One active path at a time; backtrack undoes; completing a remaining answer **commits** that word.
 
 Formally: given letters `L[cell]`, undirected wall edges, and multiset of answer words `W`, a solution is a set of cell-paths `{P_w}` such that:
 
@@ -73,7 +73,7 @@ export interface WendPlayState {
 
 ## 4. Play
 
-- **extend `to`:** if `activePath` empty, start on unused cell; else must be orthogonally adjacent, unwalled, unused, and letter-consistent with some remaining answer prefix. If the path exactly equals a remaining answer, **commit** (push to `completed`, clear `activePath`).
+- **extend `to`:** if `activePath` empty, start on unused cell; else must be orthogonally adjacent, unwalled, unused, and letter-consistent with some remaining answer prefix. If extend is illegal but `to` is a legal **new** start, **abandon** `activePath` and start there. If the path exactly equals a remaining answer, **commit** (push to `completed`, clear `activePath`).
 - **backtrack:** pop active path (no-op invalid at empty).
 - **reset:** clear `activePath` only (completed words stay).
 
@@ -121,15 +121,16 @@ Wend is the **pool exception** (ADR 0002 / 0007):
 ## 9. UI / a11y
 
 - `GridBoard` + `usePointerInput` (one pointer codepath).
-- Visible word bank with non-colour completion cues (strikethrough / check).
-- Colourblind-safe path / letter tokens; cosmetics via `encore:wend:prefs`.
+- **Hidden word bank:** length placeholders until found; reveal as coloured letter tiles + check (no spoilers beforehand).
+- Completed words: distinct path colour, directional arrows on the stroke, green start check on the first cell, tinted cell fill.
+- Words completable in any order; colourblind-safe + non-colour cues (checkmarks, length pills); cosmetics via `encore:wend:prefs`.
 - Keyboard: arrows + Enter extend, U undo, H hint.
 
 ---
 
 ## 10. Closed decisions
 
-1. Word bank visible; any completion order.
+1. Word bank hidden (length only) until found; any completion order; per-word coloured paths.
 2. SCOWL-derived answer vs validity split (ADR 0007).
 3. Soft bands; pool + seed fallback.
 4. Own branding — no LinkedIn assets or puzzle feeds.
