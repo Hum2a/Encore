@@ -8,15 +8,9 @@ import { relative } from 'node:path';
 import { root } from './lib/paths.mjs';
 import { parseEnvKeys, hasEnvValue } from './lib/env-merge.mjs';
 import { envFilePath, mirrorDevVarsToApi, wranglerDevVarsPath } from './lib/env-files.mjs';
+import { WORKER_SECRET_KEYS } from './lib/worker-secrets.mjs';
 
-const SECRETISH = [
-  'SESSION_SECRET',
-  'BETTER_AUTH_SECRET',
-  'DATABASE_URL',
-  'RESEND_API_KEY',
-  'CRON_SECRET',
-];
-
+const SECRETISH = WORKER_SECRET_KEYS;
 function loadMap(path) {
   if (!existsSync(path)) return new Map();
   return parseEnvKeys(readFileSync(path, 'utf8'));

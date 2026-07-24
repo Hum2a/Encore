@@ -6,7 +6,7 @@ Operator steps (secrets and DNS are never committed). Cross-check [ENV.md](../EN
 
 - [ ] Fill `.dev.vars.production` / `.env.production`: `SESSION_SECRET`, `BETTER_AUTH_SECRET`, `DATABASE_URL`, `RESEND_API_KEY`, `ANALYTICS_IP_SALT`, `TURNSTILE_SECRET_KEY`, `CRON_SECRET`
 - [ ] Wrangler vars: `ENABLE_ACCOUNTS=true`, `WEB_ORIGIN=https://encore.casa`, `TURNSTILE_SITE_KEY`, `EMAIL_FROM=Encore <hello@encore.casa>`
-- [ ] `npm run secrets:sync:prod`
+- [ ] `npm run secrets:check:prod` then `npm run secrets:sync:prod`
 - [ ] Resend: verify `encore.casa` (DKIM / SPF / MX per ENV.md)
 - [ ] Staging: same with `.dev.vars.staging` → `secrets:sync:staging`
 

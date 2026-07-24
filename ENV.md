@@ -42,16 +42,20 @@ npm run deploy:staging
 npm run deploy:prod
 ```
 
-Secrets — sync the matching root `.dev.vars.<env>` file:
+Secrets — sync the matching root `.dev.vars.<env>` file (allowlisted keys only, via `wrangler secret bulk`):
 
 ```bash
-npm run secrets:sync:staging   # .dev.vars.staging → encore-staging
-npm run secrets:sync:prod      # .dev.vars.production → encore-production
-npm run secrets:sync -- all
-npm run secrets:sync -- staging preview
+npm run secrets:check:staging      # present / missing / empty (no upload)
+npm run secrets:preview:staging    # show what would upload
+npm run secrets:sync:staging       # .dev.vars.staging → encore-staging
+npm run secrets:sync:prod          # .dev.vars.production → encore-production
+npm run secrets:sync:all           # both
+npm run secrets:list:staging       # names already on the Worker
 ```
 
-Uploads non-empty allowlisted keys only: `SESSION_SECRET`, `BETTER_AUTH_SECRET`, `DATABASE_URL`, `RESEND_API_KEY`, `CRON_SECRET`, `TURNSTILE_SECRET_KEY`, `GOOGLE_CLIENT_SECRET`, `ANALYTICS_IP_SALT`. Plain wrangler `[vars]` (`ENABLE_ACCOUNTS`, `EMAIL_FROM`, `WEB_ORIGIN`, `TURNSTILE_SITE_KEY`, `GOOGLE_CLIENT_ID`, `ADMIN_EMAILS`, …) can be dashboard/vars.
+Also: `npm run secrets:sync -- staging --preview`. Before upload, root `.dev.vars*` is mirrored to `apps/api/` (skip with `--no-mirror`).
+
+Uploads non-empty allowlisted keys only: `SESSION_SECRET`, `BETTER_AUTH_SECRET`, `DATABASE_URL`, `RESEND_API_KEY`, `CRON_SECRET`, `TURNSTILE_SECRET_KEY`, `GOOGLE_CLIENT_SECRET`, `ANALYTICS_IP_SALT`. Plain wrangler `[vars]` (`ENABLE_ACCOUNTS`, `EMAIL_FROM`, `WEB_ORIGIN`, `TURNSTILE_SITE_KEY`, `GOOGLE_CLIENT_ID`, `ADMIN_EMAILS`, …) stay in `wrangler.toml` / dashboard vars.
 
 Staging/production wrangler vars already set `ENABLE_ACCOUNTS=true` and `EMAIL_FROM=Encore <hello@encore.casa>` (domain must be verified in Resend — DKIM/SPF on `encore.casa`).
 

@@ -69,9 +69,10 @@ Staging / production are a **single Worker** each (`encore-staging` / `encore-pr
 npm run deploy:staging
 npm run deploy:prod
 npm run secrets:sync:staging   # push .dev.vars.staging → Worker
+npm run secrets:check:prod     # verify required secrets before prod sync
 ```
 
-See [ENV.md](ENV.md) for per-env files, secrets, DNS, and the production go-live checklist. Ops checklist: [docs/launch-checklist.md](docs/launch-checklist.md).
+See [ENV.md](ENV.md) for per-env files, secrets (`secrets:sync` / `secrets:list` / `secrets:check`), DNS, and the production go-live checklist. Ops checklist: [docs/launch-checklist.md](docs/launch-checklist.md).
 
 ## Docs
 
