@@ -102,3 +102,47 @@ export function rectFromCorners(seed: Cell, opposite: Cell, cols: number): Rect 
   const b = fromCell(opposite, cols);
   return normalizeRect({ r0: a.row, c0: a.col, r1: b.row, c1: b.col });
 }
+
+/**
+ * Resize `existing` by moving the corner nearest to `at`.
+ * The opposite corner stays fixed; the rect is expanded so `seed` remains inside.
+ */
+export function resizeRectToward(
+  existing: Rect,
+  seed: Cell,
+  at: { readonly row: number; readonly col: number },
+  cols: number,
+): Rect {
+  const s = fromCell(seed, cols);
+  const corners = [
+    { r: existing.r0, c: existing.c0 },
+    { r: existing.r0, c: existing.c1 },
+    { r: existing.r1, c: existing.c0 },
+    { r: existing.r1, c: existing.c1 },
+  ] as const;
+  let free = corners[0]!;
+  let best = Infinity;
+  for (const corner of corners) {
+    const d = Math.abs(corner.r - at.row) + Math.abs(corner.c - at.col);
+    if (d < best) {
+      best = d;
+      free = corner;
+    }
+  }
+  const fixed = {
+    r: free.r === existing.r0 ? existing.r1 : existing.r0,
+    c: free.c === existing.c0 ? existing.c1 : existing.c0,
+  };
+  const next = normalizeRect({
+    r0: fixed.r,
+    c0: fixed.c,
+    r1: at.row,
+    c1: at.col,
+  });
+  return {
+    r0: Math.min(next.r0, s.row),
+    c0: Math.min(next.c0, s.col),
+    r1: Math.max(next.r1, s.row),
+    c1: Math.max(next.c1, s.col),
+  };
+}

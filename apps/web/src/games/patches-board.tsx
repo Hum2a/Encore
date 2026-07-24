@@ -5,7 +5,12 @@ import type {
   Rect,
   ShapeClass,
 } from '@encore/game-patches';
-import { fromCell, rectFromCorners, toCell } from '@encore/game-patches';
+import {
+  matchesClue,
+  rectFromCorners,
+  resizeRectToward,
+  toCell,
+} from '@encore/game-patches';
 import { GridBoard, usePointerInput, vibrate, type CellCoord, type CellRect } from '@encore/ui-kit';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { playGameSfx, unlockGameSfx, type SfxOptions } from '../lib/game-sfx.js';
@@ -68,7 +73,7 @@ function paintRegion(
   rects: readonly CellRect[],
   rect: Rect,
   color: string,
-  opts: { fillAlpha: number; lineWidth: number },
+  opts: { fillAlpha: number; lineWidth: number; dashed?: boolean },
 ) {
   const tl = rects.find((x) => x.row === rect.r0 && x.col === rect.c0);
   const br = rects.find((x) => x.row === rect.r1 && x.col === rect.c1);
@@ -86,7 +91,9 @@ function paintRegion(
   ctx.globalAlpha = 1;
   ctx.strokeStyle = color;
   ctx.lineWidth = opts.lineWidth;
+  ctx.setLineDash(opts.dashed ? [5, 4] : []);
   ctx.stroke();
+  ctx.setLineDash([]);
 }
 
 export function PatchesBoard({
@@ -112,6 +119,9 @@ export function PatchesBoard({
   playStateRef.current = playState;
   const draftRef = useRef<Rect | null>(null);
   const dragClueRef = useRef<number | null>(null);
+  /** When set, drag resizes an existing placement; otherwise grow from seed. */
+  const resizeBaseRef = useRef<Rect | null>(null);
+  const movedRef = useRef(false);
   const sfxRef = useRef(sfx);
   sfxRef.current = sfx;
   const hapticsRef = useRef(haptics);
@@ -151,9 +161,17 @@ export function PatchesBoard({
     ctx.clearRect(0, 0, size, size);
 
     const state = playStateRef.current;
+    const dragging = dragClueRef.current;
     state.regions.forEach((rect, i) => {
       if (!rect) return;
-      paintRegion(ctx, rects, rect, regionColor(i), { fillAlpha: 0.55, lineWidth: 2.5 });
+      // Hide committed region while actively editing it (draft paints instead).
+      if (dragging === i && draftRef.current) return;
+      const mismatched = !matchesClue(rect, puzzle.clues[i]!, cols);
+      paintRegion(ctx, rects, rect, regionColor(i), {
+        fillAlpha: mismatched ? 0.35 : 0.55,
+        lineWidth: 2.5,
+        dashed: mismatched,
+      });
     });
 
     if (revealSolution && solution && typeof solution === 'object') {
@@ -169,9 +187,14 @@ export function PatchesBoard({
     const draft = draftRef.current;
     const clueIndex = dragClueRef.current;
     if (draft && clueIndex != null) {
-      paintRegion(ctx, rects, draft, regionColor(clueIndex), { fillAlpha: 0.4, lineWidth: 3 });
+      const mismatched = !matchesClue(draft, puzzle.clues[clueIndex]!, cols);
+      paintRegion(ctx, rects, draft, regionColor(clueIndex), {
+        fillAlpha: 0.45,
+        lineWidth: 3,
+        dashed: mismatched,
+      });
     }
-  }, [cols, revealSolution, solution]);
+  }, [cols, puzzle.clues, revealSolution, solution]);
 
   const schedulePaint = useCallback(() => {
     if (rafRef.current != null) return;
@@ -207,22 +230,49 @@ export function PatchesBoard({
   const beginDrag = useCallback(
     (coord: CellCoord) => {
       unlockGameSfx();
+      movedRef.current = false;
       const cell = cellFromCoord(coord, cols);
-      const clueIndex = clueIndexAt(puzzle, cell);
-      if (clueIndex >= 0) {
-        onMove({ type: 'select', clueIndex });
-        dragClueRef.current = clueIndex;
-        draftRef.current = { r0: coord.row, c0: coord.col, r1: coord.row, c1: coord.col };
+      const state = playStateRef.current;
+      const seedClue = clueIndexAt(puzzle, cell);
+      const owner = (() => {
+        for (let i = 0; i < state.regions.length; i++) {
+          const rect = state.regions[i];
+          if (!rect) continue;
+          if (
+            coord.row >= rect.r0 &&
+            coord.row <= rect.r1 &&
+            coord.col >= rect.c0 &&
+            coord.col <= rect.c1
+          ) {
+            return i;
+          }
+        }
+        return -1;
+      })();
+
+      const clueIndex = seedClue >= 0 ? seedClue : owner;
+      if (clueIndex < 0) {
+        const selected = state.selected;
+        if (selected == null) return;
+        const seed = puzzle.clues[selected]!.cell;
+        const existing = state.regions[selected] ?? null;
+        onMove({ type: 'select', clueIndex: selected });
+        dragClueRef.current = selected;
+        resizeBaseRef.current = existing;
+        draftRef.current = existing ?? rectFromCorners(seed, cell, cols);
         schedulePaint();
         return;
       }
-      const selected = playStateRef.current.selected;
-      if (selected != null) {
-        const seed = puzzle.clues[selected]!.cell;
-        dragClueRef.current = selected;
-        draftRef.current = rectFromCorners(seed, cell, cols);
-        schedulePaint();
-      }
+
+      onMove({ type: 'select', clueIndex });
+      dragClueRef.current = clueIndex;
+      const existing = state.regions[clueIndex] ?? null;
+      resizeBaseRef.current = existing;
+      // Keep current patch while editing; only start as a seed cell when empty.
+      draftRef.current =
+        existing ??
+        ({ r0: coord.row, c0: coord.col, r1: coord.row, c1: coord.col } satisfies Rect);
+      schedulePaint();
     },
     [cols, onMove, puzzle, schedulePaint],
   );
@@ -231,8 +281,13 @@ export function PatchesBoard({
     (coord: CellCoord) => {
       const clueIndex = dragClueRef.current;
       if (clueIndex == null) return;
+      movedRef.current = true;
       const seed = puzzle.clues[clueIndex]!.cell;
-      draftRef.current = rectFromCorners(seed, cellFromCoord(coord, cols), cols);
+      const base = resizeBaseRef.current;
+      // Keep the drag-start rect as the resize base so the opposite corner stays stable.
+      draftRef.current = base
+        ? resizeRectToward(base, seed, coord, cols)
+        : rectFromCorners(seed, cellFromCoord(coord, cols), cols);
       schedulePaint();
     },
     [cols, puzzle, schedulePaint],
@@ -241,10 +296,16 @@ export function PatchesBoard({
   const endDrag = useCallback(() => {
     const clueIndex = dragClueRef.current;
     const draft = draftRef.current;
+    const moved = movedRef.current;
+    const prior = clueIndex != null ? playStateRef.current.regions[clueIndex] : null;
     dragClueRef.current = null;
     draftRef.current = null;
+    resizeBaseRef.current = null;
+    movedRef.current = false;
     schedulePaint();
     if (clueIndex == null || !draft) return;
+    // Tap without drag: keep existing patch; don't collapse to a 1×1.
+    if (!moved && prior) return;
     acceptSet(clueIndex, draft);
   }, [acceptSet, schedulePaint]);
 

@@ -104,11 +104,12 @@ Soft grade via `gradeFromSolveTrace` after uniqueness; band is primarily size + 
 
 - Pointer Events only via `usePointerInput`.
 - Region overlay via `requestAnimationFrame`, not React re-render per move.
-- Select seed (tap) → drag to opposite corner to set rect; invalid rects rejected with reason.
+- Select seed → drag to grow rect; placement is kept on release (size/shape soft until solved).
+- Drag again from seed or region to resize in other directions; overlap / off-grid still rejected.
 - Undo pops last committed region change; reset clears all placements.
 - Hint places one correct region from the unique solution (prefer empty/wrong).
 - Colourblind: shape via chip geometry (+ hatch for `any`); size via numeral — not colour alone.
-- UI: dashed grid, solid coloured seed chips, region fill + border via rAF overlay (reference mechanic; own palette).
+- UI: dashed grid, solid coloured seed chips, region fill + border via rAF overlay; dashed border when size/shape not yet matched.
 
 ## 6. Encode / decode
 

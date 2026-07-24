@@ -123,4 +123,26 @@ describe('patchesGameModule', () => {
     expect(bad.valid).toBe(false);
     expect(bad.reason).toBe('overlap');
   });
+
+  it('keeps provisional rects that miss size/shape until solved', () => {
+    const puzzle = decode('P1|3|0:4:s;2:2:w;6:3:t');
+    let state = initPlay(puzzle);
+    // Size-4 square clue, but place a 1×2 provisional — must stick for editing.
+    const placed = applyMove(state, {
+      type: 'setRect',
+      clueIndex: 0,
+      rect: { r0: 0, c0: 0, r1: 0, c1: 1 },
+    });
+    expect(placed.valid).toBe(true);
+    expect(placed.state.regions[0]).toEqual({ r0: 0, c0: 0, r1: 0, c1: 1 });
+    expect(isSolved(placed.state)).toBe(false);
+
+    // Grow it toward the matching square.
+    state = applyMove(placed.state, {
+      type: 'setRect',
+      clueIndex: 0,
+      rect: { r0: 0, c0: 0, r1: 1, c1: 1 },
+    }).state;
+    expect(state.regions[0]).toEqual({ r0: 0, c0: 0, r1: 1, c1: 1 });
+  });
 });

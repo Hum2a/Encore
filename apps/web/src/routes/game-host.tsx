@@ -1119,9 +1119,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 </p>
               ) : isPatches ? (
                 <p>
-                  Drag from a coloured seed to grow its rectangle until the grid is filled. Chip
-                  shape shows square / tall / wide / any; a number is the required size. Long-press a
-                  seed to clear. Keyboard: <kbd>U</kbd> undo, <kbd>H</kbd> hint.
+                  Drag from a coloured seed to grow its rectangle — it stays when you release, and
+                  you can drag again to resize. Chip shape shows square / tall / wide / any; a number
+                  is the required size (dashed border = not matching yet). Long-press a seed to
+                  clear. Keyboard: <kbd>U</kbd> undo, <kbd>H</kbd> hint.
                 </p>
               ) : (
                 <p>

@@ -1,5 +1,12 @@
 import type { Hint, MoveResult } from '@encore/engine-core';
-import { coversAll, matchesClue, rectInGrid, rectsEqual, rectsOverlap } from './rect.js';
+import {
+  cellInRect,
+  coversAll,
+  matchesClue,
+  rectInGrid,
+  rectsEqual,
+  rectsOverlap,
+} from './rect.js';
 import { solve } from './solver.js';
 import type { InvalidReason, PatchesMove, PatchesPlayState, PatchesPuzzle, Rect } from './types.js';
 
@@ -24,6 +31,10 @@ function reject(state: PatchesPlayState, reason: InvalidReason): MoveResult<Patc
   return { state, valid: false, solved: false, reason };
 }
 
+/**
+ * Place/edit a rectangle. Size/shape are soft during play (checked in `isSolved`);
+ * hard rules: on-grid, contains seed, no overlap with other placed regions.
+ */
 export function applyMove(
   state: PatchesPlayState,
   move: PatchesMove,
@@ -50,16 +61,21 @@ export function applyMove(
         return reject(state, 'off-grid');
       }
       const clue = puzzle.clues[clueIndex]!;
-      if (!matchesClue(rect, clue, puzzle.cols)) {
-        if (clue.size != null && (rect.r1 - rect.r0 + 1) * (rect.c1 - rect.c0 + 1) !== clue.size) {
-          return reject(state, 'bad-size');
-        }
-        return reject(state, 'bad-shape');
+      if (!cellInRect(clue.cell, rect, puzzle.cols)) {
+        return reject(state, 'bad-seed');
       }
       for (let i = 0; i < state.regions.length; i++) {
         if (i === clueIndex) continue;
         const other = state.regions[i];
         if (other && rectsOverlap(rect, other)) return reject(state, 'overlap');
+      }
+      const prev = state.regions[clueIndex];
+      if (prev && rectsEqual(prev, rect)) {
+        return {
+          state: { ...state, selected: clueIndex },
+          valid: true,
+          solved: isSolved(state),
+        };
       }
       const nextRegions = state.regions.map((r, i) => (i === clueIndex ? rect : r));
       const next = pushHistory({ ...state, selected: clueIndex }, nextRegions);
@@ -105,6 +121,16 @@ export function isSolved(state: PatchesPlayState): boolean {
     if (!matchesClue(regions[i]!, puzzle.clues[i]!, puzzle.cols)) return false;
   }
   return coversAll(regions, puzzle.rows, puzzle.cols);
+}
+
+/** True when a placed region does not yet satisfy its clue size/shape. */
+export function regionMismatchesClue(
+  puzzle: PatchesPuzzle,
+  clueIndex: number,
+  rect: Rect | null,
+): boolean {
+  if (!rect) return false;
+  return !matchesClue(rect, puzzle.clues[clueIndex]!, puzzle.cols);
 }
 
 export function hintMove(state: PatchesPlayState): Hint<PatchesMove> | null {

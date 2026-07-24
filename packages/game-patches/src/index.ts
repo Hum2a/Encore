@@ -27,9 +27,10 @@ export {
   paintRegions,
   coversAll,
   rectFromCorners,
+  resizeRectToward,
 } from './rect.js';
 export { candidateRects, solve, isUnique, solvePuzzle } from './solver.js';
-export { initPlay, applyMove, isSolved, hintMove } from './play.js';
+export { initPlay, applyMove, isSolved, hintMove, regionMismatchesClue } from './play.js';
 export { bipartition, generatePuzzle, BAND_CONFIG, MIN_REGION_AREA } from './generate.js';
 export { encode, decode } from './encode.js';
 export { patchesGameModule } from './patches-game-module.js';
