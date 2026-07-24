@@ -258,6 +258,17 @@ export function StitchBoard({
         path={overlayPath}
         pathStrokeWidth={strokeWidth}
         pathStrokeStyle={pathStyle}
+        pathUnderContent
+        cellSurface={(row, col) => {
+          const cell = cellFromCoord({ row, col }, cols);
+          const onPath = playState.path.includes(cell);
+          const isHead = cell === headCell;
+          if (isHead) {
+            return `color-mix(in srgb, var(--stitch-visited, #e8eef8) 70%, var(--stitch-path, #0f1219))`;
+          }
+          if (onPath) return 'var(--stitch-visited, #e8eef8)';
+          return 'var(--stitch-board-bg, var(--encore-surface))';
+        }}
         {...(ghostPath ? { ghostPath } : {})}
         onRectsChange={(rects) => {
           rectsRef.current = [...rects];
