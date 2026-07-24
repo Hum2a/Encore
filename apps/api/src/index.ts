@@ -25,6 +25,7 @@ import { createDbPool, insertSession } from './db/client.js';
 import type { Pool } from '@neondatabase/serverless';
 import { requireDb, requireSession } from './middleware/session.js';
 import { rateLimitAuth, rateLimitPlays } from './middleware/rate-limit.js';
+import { securityHeaders } from './middleware/security-headers.js';
 import { startPlay, completePlay, failPlay, getPlayById } from './services/plays.js';
 import { getStats, getArchive } from './services/stats.js';
 import { fetchDailyPuzzle, fetchPracticePuzzle } from './services/puzzles.js';
@@ -73,6 +74,8 @@ app.use('*', async (c, next) => {
     allowMethods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
   })(c, next);
 });
+
+app.use('*', securityHeaders);
 
 async function issuePlaySessionCookie(
   c: { req: { url: string }; header: (...args: never[]) => unknown },
