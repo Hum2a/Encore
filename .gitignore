@@ -43,3 +43,6 @@ playwright/.cache/
 
 # Release drafts
 docs/herald-draft.md
+
+*.tsbuildinfo
+**/*.tsbuildinfo
