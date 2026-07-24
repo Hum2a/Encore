@@ -138,7 +138,7 @@ export const adminApi = {
       method: 'POST',
       body: JSON.stringify(day ? { day } : {}),
     }),
-  productCleanup: (body: { olderThanDays?: number; dryRun?: boolean }) =>
+  productCleanup: (body: { olderThanDays?: number; dryRun?: boolean; orphans?: boolean }) =>
     adminFetch<Record<string, unknown>>('/product/cleanup', {
       method: 'POST',
       body: JSON.stringify(body),

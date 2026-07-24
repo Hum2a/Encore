@@ -482,9 +482,11 @@ export function AdminProduct() {
                 <thead>
                   <tr>
                     <th>Visitor</th>
+                    <th>Device</th>
+                    <th>Visits</th>
                     <th>Status</th>
+                    <th>Geo</th>
                     <th>Email</th>
-                    <th>First</th>
                     <th>Last</th>
                     <th />
                   </tr>
@@ -493,26 +495,45 @@ export function AdminProduct() {
                   {visitors.map((v) => {
                     const id = String(v.id);
                     const email = v.email != null && String(v.email) !== '' ? String(v.email) : null;
-                    const first = String(v.firstSeenAt ?? '');
                     const last = String(v.lastSeenAt ?? '');
+                    const device = v.lastDeviceClass != null ? String(v.lastDeviceClass) : null;
+                    const visits = Number(v.visitCount ?? 0);
+                    const geo = v.lastGeoCountry != null ? String(v.lastGeoCountry) : null;
+                    const os = v.lastOs != null ? String(v.lastOs) : null;
+                    const browser = v.lastBrowser != null ? String(v.lastBrowser) : null;
                     return (
                       <tr key={id}>
                         <td>
-                          <span className="admin-id-chip">{id.slice(0, 8)}</span>
+                          <span className="admin-id-chip" title={id}>
+                            {id.slice(0, 8)}
+                          </span>
                         </td>
+                        <td>
+                          {device ? (
+                            <span className={`admin-badge${deviceBadgeClass(device)}`}>{device}</span>
+                          ) : (
+                            '—'
+                          )}
+                          {os || browser ? (
+                            <span className="admin-shell__muted">
+                              {' '}
+                              {[os, browser].filter(Boolean).join(' · ')}
+                            </span>
+                          ) : null}
+                        </td>
+                        <td>{visits > 0 ? visits : '—'}</td>
                         <td>
                           {email ? (
                             <span className="admin-badge admin-badge--ok">Signed in</span>
                           ) : (
                             <span className="admin-badge">Guest</span>
                           )}
+                          {v.isStaff ? (
+                            <span className="admin-badge admin-badge--warn">staff</span>
+                          ) : null}
                         </td>
+                        <td>{geo ?? '—'}</td>
                         <td>{email ?? '—'}</td>
-                        <td>
-                          <time dateTime={first} title={first}>
-                            {formatRelative(first)}
-                          </time>
-                        </td>
                         <td>
                           <time dateTime={last} title={last}>
                             {formatRelative(last)}
@@ -595,7 +616,9 @@ export function AdminProduct() {
           <section className="admin-panel">
             <div className="admin-panel__header">
               <h2 className="admin-panel__title">Maintenance</h2>
-              <p className="admin-panel__lede">Rollups, cleanup dry-run, and live CSV export.</p>
+              <p className="admin-panel__lede">
+                Rollups, cleanup, orphan visitor purge (≤1 event, unclaimed), and CSV export.
+              </p>
             </div>
             <div className="admin-toolbar">
               <button
@@ -615,7 +638,7 @@ export function AdminProduct() {
                 className="admin-btn encore-focus-ring"
                 onClick={() =>
                   void adminApi
-                    .productCleanup({ dryRun: true })
+                    .productCleanup({ dryRun: true, olderThanDays: 1, orphans: true })
                     .then((r) =>
                       setOpsMsg(`Cleanup dry-run: ${JSON.stringify(r.wouldDelete ?? r)}`),
                     )
@@ -623,6 +646,25 @@ export function AdminProduct() {
                 }
               >
                 Cleanup dry-run
+              </button>
+              <button
+                type="button"
+                className="admin-btn admin-btn--danger encore-focus-ring"
+                onClick={() => {
+                  if (
+                    !confirm(
+                      'Delete unclaimed orphan visitors (≤1 event, last seen ≥1 day ago)? Dry-run first if unsure.',
+                    )
+                  ) {
+                    return;
+                  }
+                  void adminApi
+                    .productCleanup({ dryRun: false, olderThanDays: 1, orphans: true })
+                    .then((r) => setOpsMsg(`Cleanup done: ${JSON.stringify(r.deleted ?? r)}`))
+                    .catch((e: Error) => setErr(e.message));
+                }}
+              >
+                Purge orphan visitors
               </button>
               <button
                 type="button"
@@ -816,6 +858,12 @@ function formatRelative(iso: string): string {
   if (abs < 86_400) return rtf.format(-Math.round(diffSec / 3600), 'hour');
   if (abs < 86_400 * 30) return rtf.format(-Math.round(diffSec / 86_400), 'day');
   return rtf.format(-Math.round(diffSec / (86_400 * 30)), 'month');
+}
+
+function deviceBadgeClass(device: string): string {
+  if (device === 'mobile') return ' admin-badge--warn';
+  if (device === 'desktop') return ' admin-badge--ok';
+  return '';
 }
 
 function eventsToCsv(events: Record<string, unknown>[]): string {

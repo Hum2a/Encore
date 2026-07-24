@@ -377,7 +377,8 @@ admin.post('/product/cleanup', async (c) => {
   const body = await c.req.json().catch(() => ({}));
   const olderThanDays = Number(body.olderThanDays ?? 3650);
   const dryRun = body.dryRun !== false;
-  return c.json(await cleanupAnalytics(c.get('db'), { olderThanDays, dryRun }));
+  const orphans = body.orphans === true;
+  return c.json(await cleanupAnalytics(c.get('db'), { olderThanDays, dryRun, orphans }));
 });
 
 admin.get('/product/digest', async (c) => {

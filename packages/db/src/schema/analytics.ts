@@ -42,6 +42,17 @@ export const analyticsVisitors = pgTable(
       .notNull()
       .defaultNow(),
     isStaff: boolean('is_staff').notNull().default(false),
+    visitCount: integer('visit_count').notNull().default(1),
+    pageViewCount: integer('page_view_count').notNull().default(0),
+    eventCount: integer('event_count').notNull().default(0),
+    totalActiveMs: integer('total_active_ms').notNull().default(0),
+    lastDeviceClass: text('last_device_class'),
+    lastOs: text('last_os'),
+    lastBrowser: text('last_browser'),
+    lastLanguage: text('last_language'),
+    lastScreen: text('last_screen'),
+    lastGeoCountry: text('last_geo_country'),
+    lastIpHash: text('last_ip_hash'),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' })
       .notNull()
       .defaultNow(),

@@ -9,3 +9,4 @@ export {
 } from './path-codec.js';
 export { gzipBytes, gunzipBytes, utf8Decode, utf8Encode } from './compress.js';
 export { classifyBot, type BotVerdict } from './bot.js';
+export { parseUserAgent, type ParsedUserAgent } from './ua.js';

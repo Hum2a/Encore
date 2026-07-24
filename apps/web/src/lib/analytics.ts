@@ -5,6 +5,8 @@ import { apiUrl, ensureSession } from './session.js';
 const VISITOR_KEY = 'encore_vid_client';
 const FLUSH_MS = 80;
 const MAX_BATCH = 40;
+/** Cap reported dwell so a forgotten tab does not dominate totals. */
+const MAX_VISIBLE_MS = 30 * 60 * 1000;
 
 type Queued = {
   clientEventId: string;
@@ -29,10 +31,12 @@ type Queued = {
 
 const queue: Queued[] = [];
 let flushTimer: number | null = null;
+let flushInFlight: Promise<void> | null = null;
 let visitorId: string | undefined =
   typeof localStorage !== 'undefined' ? localStorage.getItem(VISITOR_KEY) || undefined : undefined;
 let bootstrapped = false;
 let frictionBound = false;
+let visibleSince = typeof performance !== 'undefined' ? performance.now() : Date.now();
 
 function deviceClass(): string {
   const w = window.innerWidth;
@@ -59,6 +63,18 @@ function utmFromSearch(search: string): Partial<Queued> {
   return out;
 }
 
+function markVisible() {
+  visibleSince = typeof performance !== 'undefined' ? performance.now() : Date.now();
+}
+
+function takeVisibleMs(): number {
+  const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  const ms = Math.round(now - visibleSince);
+  markVisible();
+  if (!Number.isFinite(ms) || ms < 0) return 0;
+  return Math.min(ms, MAX_VISIBLE_MS);
+}
+
 function scheduleFlush() {
   if (flushTimer != null) return;
   const run = () => {
@@ -72,35 +88,66 @@ function scheduleFlush() {
   }
 }
 
-async function flush() {
-  if (!queue.length) return;
-  const batch = queue.splice(0, MAX_BATCH);
-  try {
-    await ensureSession().catch(() => undefined);
-    const body: { visitorId?: string; events: Queued[] } = { events: batch };
-    if (visitorId) body.visitorId = visitorId;
-    const res = await fetch(`${apiUrl}/v1/analytics/ingest`, {
-      method: 'POST',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-      keepalive: true,
-    });
-    if (!res.ok) {
+async function flush(): Promise<void> {
+  if (flushInFlight) return flushInFlight;
+  flushInFlight = runFlush().finally(() => {
+    flushInFlight = null;
+    if (queue.length) scheduleFlush();
+  });
+  return flushInFlight;
+}
+
+async function runFlush(): Promise<void> {
+  while (queue.length) {
+    const batch = queue.splice(0, MAX_BATCH);
+    try {
+      await ensureSession().catch(() => undefined);
+      const body: { visitorId?: string; events: Queued[] } = { events: batch };
+      if (visitorId) body.visitorId = visitorId;
+      const res = await fetch(`${apiUrl}/v1/analytics/ingest`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        keepalive: true,
+      });
+      if (!res.ok) {
+        queue.unshift(...batch);
+        return;
+      }
+      let json: unknown;
+      try {
+        json = await res.json();
+      } catch {
+        queue.unshift(...batch);
+        return;
+      }
+      const parsed = analyticsIngestResponseSchema.safeParse(json);
+      if (!parsed.success) {
+        // Server may have minted an id even if schema drifts — try to stick to it.
+        const maybeId = (json as { visitorId?: unknown })?.visitorId;
+        if (typeof maybeId === 'string' && maybeId.length > 0) {
+          visitorId = maybeId;
+          try {
+            localStorage.setItem(VISITOR_KEY, visitorId);
+          } catch {
+            /* ignore */
+          }
+        }
+        queue.unshift(...batch);
+        return;
+      }
+      visitorId = parsed.data.visitorId;
+      try {
+        localStorage.setItem(VISITOR_KEY, visitorId);
+      } catch {
+        /* ignore */
+      }
+    } catch {
       queue.unshift(...batch);
       return;
     }
-    const json = analyticsIngestResponseSchema.parse(await res.json());
-    visitorId = json.visitorId;
-    try {
-      localStorage.setItem(VISITOR_KEY, visitorId);
-    } catch {
-      /* ignore */
-    }
-  } catch {
-    queue.unshift(...batch);
   }
-  if (queue.length) scheduleFlush();
 }
 
 function enqueue(partial: { name: string; ts?: string } & Partial<Queued>) {
@@ -213,17 +260,21 @@ function bindFriction() {
 
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') {
-      track('page.hide');
+      track('page.hide', { visibleMs: takeVisibleMs() });
       void flush();
     } else {
+      markVisible();
       track('tab.focus');
     }
   });
 
   window.addEventListener('blur', () => track('tab.blur'));
-  window.addEventListener('focus', () => track('tab.focus'));
+  window.addEventListener('focus', () => {
+    markVisible();
+    track('tab.focus');
+  });
   window.addEventListener('pagehide', () => {
-    track('page.hide');
+    track('page.hide', { visibleMs: takeVisibleMs() });
     void flush();
   });
 
@@ -245,6 +296,7 @@ function bindFriction() {
 export function bootstrapAnalytics(pathname?: string) {
   bindFriction();
   const path = pathname ?? `${window.location.pathname}${window.location.search}`;
+  markVisible();
   track('page.view', { boot: !bootstrapped }, { path });
   bootstrapped = true;
   void ensureSession().catch(() => undefined);

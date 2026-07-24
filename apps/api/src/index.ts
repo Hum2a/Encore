@@ -209,6 +209,8 @@ app.post('/v1/analytics/ingest', async (c) => {
   const cf = (
     c.req.raw as Request & { cf?: { country?: string; botManagement?: { score?: number } } }
   ).cf;
+  const secret = sessionSecret(c.env);
+  const cookieVisitorId = await verifySignedValue(getCookie(c, 'encore_vid'), secret);
   const result = await ingestAnalytics(
     c.get('db'),
     {
@@ -219,12 +221,12 @@ app.post('/v1/analytics/ingest', async (c) => {
       userAgent: c.req.header('user-agent') ?? null,
       geoCountry: cf?.country ?? c.req.header('cf-ipcountry') ?? null,
       cfBotScore: cf?.botManagement?.score ?? null,
+      cookieVisitorId,
     },
     parsed.data,
   );
 
-  const secret = sessionSecret(c.env);
-  const existingVid = await verifySignedValue(getCookie(c, 'encore_vid'), secret);
+  const existingVid = cookieVisitorId;
   if (!existingVid || existingVid !== result.visitorId) {
     const signature = await signValue(result.visitorId, secret);
     setCookie(c, 'encore_vid', `${result.visitorId}.${signature}`, {

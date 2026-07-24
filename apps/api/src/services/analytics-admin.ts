@@ -284,7 +284,10 @@ export async function getGameEngagement(pool: Pool, days: number) {
 export async function getVisitorTimeline(pool: Pool, visitorId: string, limit: number) {
   return withAdminDb(pool, async (q) => {
     const { rows: visitor } = await q(
-      `SELECT id, user_id, first_seen_at, last_seen_at, is_staff
+      `SELECT id, user_id, first_seen_at, last_seen_at, is_staff,
+              visit_count, page_view_count, event_count, total_active_ms,
+              last_device_class, last_os, last_browser, last_language, last_screen,
+              last_geo_country, last_ip_hash
        FROM analytics_visitors WHERE id = $1`,
       [visitorId],
     );
@@ -298,6 +301,14 @@ export async function getVisitorTimeline(pool: Pool, visitorId: string, limit: n
        LIMIT $2`,
       [visitorId, limit],
     );
+    const { rows: devices } = await q(
+      `SELECT id, ua_hash, device_class, os, browser, language, screen,
+              first_seen_at, last_seen_at
+       FROM analytics_devices
+       WHERE visitor_id = $1
+       ORDER BY last_seen_at DESC`,
+      [visitorId],
+    );
     const v = visitor[0]!;
     return {
       visitor: {
@@ -306,8 +317,30 @@ export async function getVisitorTimeline(pool: Pool, visitorId: string, limit: n
         firstSeenAt: v.first_seen_at,
         lastSeenAt: v.last_seen_at,
         isStaff: v.is_staff,
-        isReturning: String(v.first_seen_at) !== String(v.last_seen_at),
+        isReturning: Number(v.visit_count ?? 0) > 1,
+        visitCount: num(v.visit_count),
+        pageViewCount: num(v.page_view_count),
+        eventCount: num(v.event_count),
+        totalActiveMs: num(v.total_active_ms),
+        lastDeviceClass: v.last_device_class != null ? String(v.last_device_class) : null,
+        lastOs: v.last_os != null ? String(v.last_os) : null,
+        lastBrowser: v.last_browser != null ? String(v.last_browser) : null,
+        lastLanguage: v.last_language != null ? String(v.last_language) : null,
+        lastScreen: v.last_screen != null ? String(v.last_screen) : null,
+        lastGeoCountry: v.last_geo_country != null ? String(v.last_geo_country) : null,
+        lastIpHash: v.last_ip_hash != null ? String(v.last_ip_hash) : null,
       },
+      devices: devices.map((d) => ({
+        id: d.id,
+        uaHash: d.ua_hash,
+        deviceClass: d.device_class,
+        os: d.os,
+        browser: d.browser,
+        language: d.language,
+        screen: d.screen,
+        firstSeenAt: d.first_seen_at,
+        lastSeenAt: d.last_seen_at,
+      })),
       events: events.map((e) => ({
         id: e.id,
         name: e.name,
@@ -469,9 +502,10 @@ export async function markAbandonedPlays(pool: Pool) {
 
 export async function cleanupAnalytics(
   pool: Pool,
-  opts: { olderThanDays?: number; dryRun?: boolean },
+  opts: { olderThanDays?: number; dryRun?: boolean; orphans?: boolean },
 ) {
   const days = opts.olderThanDays ?? 3650;
+  const orphans = opts.orphans === true;
   return withAdminDb(pool, async (q) => {
     const { rows: counts } = await q(
       `SELECT
@@ -479,9 +513,27 @@ export async function cleanupAnalytics(
          (SELECT COUNT(*)::int FROM analytics_play_paths WHERE updated_at < now() - ($1::text || ' days')::interval) AS paths`,
       [String(days)],
     );
-    if (opts.dryRun) {
-      return { dryRun: true, wouldDelete: counts[0] };
+
+    let orphanCount = 0;
+    if (orphans) {
+      const { rows: orphanRows } = await q(
+        `SELECT COUNT(*)::int AS n
+         FROM analytics_visitors v
+         WHERE v.user_id IS NULL
+           AND COALESCE(v.event_count, 0) <= 1
+           AND v.last_seen_at < now() - ($1::text || ' days')::interval`,
+        [String(Math.max(days, 1))],
+      );
+      orphanCount = num(orphanRows[0]?.n);
     }
+
+    if (opts.dryRun) {
+      return {
+        dryRun: true,
+        wouldDelete: { ...counts[0], orphanVisitors: orphanCount },
+      };
+    }
+
     await q(
       `DELETE FROM analytics_play_paths WHERE updated_at < now() - ($1::text || ' days')::interval`,
       [String(days)],
@@ -489,7 +541,24 @@ export async function cleanupAnalytics(
     await q(`DELETE FROM analytics_events WHERE ts < now() - ($1::text || ' days')::interval`, [
       String(days),
     ]);
-    return { dryRun: false, deleted: counts[0] };
+
+    let deletedOrphans = 0;
+    if (orphans) {
+      const { rows: deleted } = await q(
+        `DELETE FROM analytics_visitors v
+         WHERE v.user_id IS NULL
+           AND COALESCE(v.event_count, 0) <= 1
+           AND v.last_seen_at < now() - ($1::text || ' days')::interval
+         RETURNING v.id`,
+        [String(Math.max(days, 1))],
+      );
+      deletedOrphans = deleted.length;
+    }
+
+    return {
+      dryRun: false,
+      deleted: { ...counts[0], orphanVisitors: deletedOrphans },
+    };
   });
 }
 
@@ -724,6 +793,8 @@ export async function searchVisitors(pool: Pool, qstr: string, limit: number) {
   return withAdminDb(pool, async (q) => {
     const { rows } = await q(
       `SELECT v.id, v.user_id, v.first_seen_at, v.last_seen_at, v.is_staff,
+              v.visit_count, v.page_view_count, v.event_count, v.total_active_ms,
+              v.last_device_class, v.last_os, v.last_browser, v.last_geo_country, v.last_ip_hash,
               u.email
        FROM analytics_visitors v
        LEFT JOIN users u ON u.id = v.user_id
@@ -740,6 +811,15 @@ export async function searchVisitors(pool: Pool, qstr: string, limit: number) {
         firstSeenAt: r.first_seen_at,
         lastSeenAt: r.last_seen_at,
         isStaff: r.is_staff,
+        visitCount: num(r.visit_count),
+        pageViewCount: num(r.page_view_count),
+        eventCount: num(r.event_count),
+        totalActiveMs: num(r.total_active_ms),
+        lastDeviceClass: r.last_device_class != null ? String(r.last_device_class) : null,
+        lastOs: r.last_os != null ? String(r.last_os) : null,
+        lastBrowser: r.last_browser != null ? String(r.last_browser) : null,
+        lastGeoCountry: r.last_geo_country != null ? String(r.last_geo_country) : null,
+        lastIpHash: r.last_ip_hash != null ? String(r.last_ip_hash) : null,
       })),
     };
   });

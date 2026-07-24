@@ -1,8 +1,14 @@
-import { classifyBot, PATH_CODEC_VERSION } from '@encore/analytics';
+import { classifyBot, parseUserAgent, PATH_CODEC_VERSION } from '@encore/analytics';
 import type { AnalyticsIngestRequest } from '@encore/shared';
 import { canAccessAdminPanel, parseRole } from '@encore/shared';
 import type { Pool } from '@neondatabase/serverless';
 import { withAdminDb, type QueryFn } from '../db/client.js';
+
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+/** Gap after which a page.view starts a new visit. */
+const VISIT_GAP_MS = 30 * 60 * 1000;
 
 async function sha256Hex(input: string): Promise<string> {
   const data = new TextEncoder().encode(input);
@@ -21,6 +27,19 @@ function b64ToBytes(b64: string): Uint8Array {
   return out;
 }
 
+function isUuid(value: string | null | undefined): value is string {
+  return typeof value === 'string' && UUID_RE.test(value);
+}
+
+function resolveVisitorId(
+  bodyVisitorId: string | undefined,
+  cookieVisitorId: string | null | undefined,
+): string | undefined {
+  if (isUuid(bodyVisitorId)) return bodyVisitorId;
+  if (isUuid(cookieVisitorId)) return cookieVisitorId;
+  return undefined;
+}
+
 async function bumpBotReject(q: QueryFn, reason: string): Promise<void> {
   await q(
     `INSERT INTO analytics_bot_rejects (day, reason, count)
@@ -28,6 +47,13 @@ async function bumpBotReject(q: QueryFn, reason: string): Promise<void> {
      ON CONFLICT (day, reason) DO UPDATE SET count = analytics_bot_rejects.count + 1`,
     [todayUtc(), reason],
   );
+}
+
+function visibleMsFromProps(props: Record<string, unknown> | undefined): number {
+  const raw = props?.visibleMs;
+  const n = typeof raw === 'number' ? raw : Number(raw);
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  return Math.min(Math.round(n), 30 * 60 * 1000);
 }
 
 export type IngestContext = {
@@ -38,6 +64,8 @@ export type IngestContext = {
   userAgent: string | null;
   geoCountry: string | null;
   cfBotScore: number | null;
+  /** Verified encore_vid cookie — used when body omits visitorId. */
+  cookieVisitorId: string | null;
 };
 
 export async function ingestAnalytics(
@@ -60,8 +88,8 @@ export async function ingestAnalytics(
   return withAdminDb(pool, async (q) => {
     if (verdict.bot) {
       await bumpBotReject(q, verdict.reason ?? 'bot');
-      // Still ensure a stable visitor id for the cookie, but drop events.
-      const visitorId = body.visitorId ?? crypto.randomUUID();
+      const visitorId =
+        resolveVisitorId(body.visitorId, ctx.cookieVisitorId) ?? crypto.randomUUID();
       return {
         visitorId,
         accepted: 0,
@@ -72,19 +100,24 @@ export async function ingestAnalytics(
     }
 
     const isStaff = canAccessAdminPanel(parseRole(ctx.role));
-    let visitorId = body.visitorId;
+    let visitorId = resolveVisitorId(body.visitorId, ctx.cookieVisitorId);
     let isNewVisitor = false;
+    let previousLastSeen: string | null = null;
 
     if (visitorId) {
-      const existing = await q(`SELECT id FROM analytics_visitors WHERE id = $1`, [visitorId]);
+      const existing = await q(
+        `SELECT id, last_seen_at FROM analytics_visitors WHERE id = $1`,
+        [visitorId],
+      );
       if (!existing.rows.length) {
         await q(
-          `INSERT INTO analytics_visitors (id, user_id, is_staff)
-           VALUES ($1, $2, $3)`,
+          `INSERT INTO analytics_visitors (id, user_id, is_staff, visit_count)
+           VALUES ($1, $2, $3, 1)`,
           [visitorId, ctx.userId, isStaff],
         );
         isNewVisitor = true;
       } else {
+        previousLastSeen = String(existing.rows[0]!.last_seen_at);
         await q(
           `UPDATE analytics_visitors
            SET last_seen_at = now(),
@@ -97,8 +130,8 @@ export async function ingestAnalytics(
     } else {
       visitorId = crypto.randomUUID();
       await q(
-        `INSERT INTO analytics_visitors (id, user_id, is_staff)
-         VALUES ($1, $2, $3)`,
+        `INSERT INTO analytics_visitors (id, user_id, is_staff, visit_count)
+         VALUES ($1, $2, $3, 1)`,
         [visitorId, ctx.userId, isStaff],
       );
       isNewVisitor = true;
@@ -106,21 +139,24 @@ export async function ingestAnalytics(
 
     const ua = ctx.userAgent ?? '';
     const uaHash = await sha256Hex(ua || 'unknown');
+    const { os, browser } = parseUserAgent(ua);
     const sample = body.events[0];
     const deviceClass = sample?.deviceClass ?? null;
     const language = sample?.language ?? null;
     const screen = sample?.screen ?? null;
 
     const deviceRows = await q(
-      `INSERT INTO analytics_devices (visitor_id, ua_hash, device_class, language, screen)
-       VALUES ($1, $2, $3, $4, $5)
+      `INSERT INTO analytics_devices (visitor_id, ua_hash, device_class, os, browser, language, screen)
+       VALUES ($1, $2, $3, $4, $5, $6, $7)
        ON CONFLICT (visitor_id, ua_hash) DO UPDATE
          SET last_seen_at = now(),
              device_class = COALESCE(EXCLUDED.device_class, analytics_devices.device_class),
+             os = COALESCE(EXCLUDED.os, analytics_devices.os),
+             browser = COALESCE(EXCLUDED.browser, analytics_devices.browser),
              language = COALESCE(EXCLUDED.language, analytics_devices.language),
              screen = COALESCE(EXCLUDED.screen, analytics_devices.screen)
        RETURNING id`,
-      [visitorId, uaHash, deviceClass, language, screen],
+      [visitorId, uaHash, deviceClass, os, browser, language, screen],
     );
     const deviceId = String(deviceRows.rows[0]?.id);
 
@@ -130,6 +166,8 @@ export async function ingestAnalytics(
     let accepted = 0;
     let duplicates = 0;
     let rejected = 0;
+    let pageViews = 0;
+    let dwellMs = 0;
 
     for (const ev of body.events) {
       try {
@@ -175,6 +213,8 @@ export async function ingestAnalytics(
           continue;
         }
         accepted += 1;
+        if (ev.name === 'page.view') pageViews += 1;
+        if (ev.name === 'page.hide') dwellMs += visibleMsFromProps(ev.props);
 
         if (ev.pathBlobBase64 && ev.playId) {
           const blob = b64ToBytes(ev.pathBlobBase64);
@@ -200,6 +240,46 @@ export async function ingestAnalytics(
         rejected += 1;
       }
     }
+
+    let visitBump = 0;
+    if (!isNewVisitor && pageViews > 0 && previousLastSeen) {
+      const gap = Date.now() - Date.parse(previousLastSeen);
+      if (Number.isFinite(gap) && gap >= VISIT_GAP_MS) visitBump = 1;
+    }
+
+    const lastDeviceClass =
+      [...body.events].reverse().find((e) => e.deviceClass)?.deviceClass ?? deviceClass;
+
+    await q(
+      `UPDATE analytics_visitors SET
+         event_count = event_count + $2,
+         page_view_count = page_view_count + $3,
+         total_active_ms = total_active_ms + $4,
+         visit_count = visit_count + $5,
+         last_device_class = COALESCE($6, last_device_class),
+         last_os = COALESCE($7, last_os),
+         last_browser = COALESCE($8, last_browser),
+         last_language = COALESCE($9, last_language),
+         last_screen = COALESCE($10, last_screen),
+         last_geo_country = COALESCE($11, last_geo_country),
+         last_ip_hash = COALESCE($12, last_ip_hash),
+         last_seen_at = now()
+       WHERE id = $1`,
+      [
+        visitorId,
+        accepted,
+        pageViews,
+        dwellMs,
+        visitBump,
+        lastDeviceClass,
+        os,
+        browser,
+        language,
+        screen,
+        ctx.geoCountry,
+        ipHash,
+      ],
+    );
 
     return { visitorId, accepted, duplicates, rejected, isNewVisitor };
   });
