@@ -168,6 +168,8 @@ export interface VictorySheetProps {
   onSaveProgress?: (email: string) => Promise<void>;
   /** When set, skip the magic-link form and confirm progress is on this account. */
   signedInAs?: string | null;
+  /** Streaks only update on daily; non-daily shows an explanatory note. */
+  playMode?: 'daily' | 'practice' | 'archive';
   onClose: () => void;
   onPlayAgain?: () => void;
   onNext?: () => void;
@@ -187,6 +189,7 @@ export function VictorySheet({
   showSaveProgress = false,
   onSaveProgress,
   signedInAs = null,
+  playMode = 'daily',
   onClose,
   onPlayAgain,
   onNext,
@@ -253,11 +256,11 @@ export function VictorySheet({
 
         <dl className="encore-sheet__stats">
           <div className="encore-sheet__stat">
-            <dt className="encore-sheet__stat-label">Streak</dt>
+            <dt className="encore-sheet__stat-label">Daily streak</dt>
             <dd className="encore-sheet__stat-value">{currentStreak}</dd>
           </div>
           <div className="encore-sheet__stat">
-            <dt className="encore-sheet__stat-label">Best streak</dt>
+            <dt className="encore-sheet__stat-label">Best daily</dt>
             <dd className="encore-sheet__stat-value">{maxStreak}</dd>
           </div>
           <div className="encore-sheet__stat">
@@ -271,6 +274,12 @@ export function VictorySheet({
             </dd>
           </div>
         </dl>
+
+        {playMode !== 'daily' ? (
+          <p className="encore-sheet__lede" role="note">
+            Only Today&apos;s puzzle counts toward your streak.
+          </p>
+        ) : null}
 
         {showSaveProgress && signedInAs ? (
           <div className="encore-sheet__form" role="status">

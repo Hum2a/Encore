@@ -780,6 +780,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       wins={stats?.wins ?? 0}
       bestTimeMs={stats?.bestTimeMs ?? null}
       shareUrl={shareUrl}
+      playMode={mode}
       showSaveProgress={accountsEnabled}
       signedInAs={authUser?.email ?? authUser?.name ?? null}
       {...(accountsEnabled && !authUser ? { onSaveProgress } : {})}
