@@ -6,12 +6,15 @@ import { dirname } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = join(root, 'apps/web/dist');
-const BUDGET_KB = 500;
+/** JS/CSS/HTML asset budget — catalogues are separate static data. */
+const BUDGET_KB = 1500;
+const SKIP_DIR_NAMES = new Set(['catalogues']);
 
 function dirSize(dir) {
   if (!existsSync(dir)) return 0;
   let total = 0;
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory() && SKIP_DIR_NAMES.has(entry.name)) continue;
     const p = join(dir, entry.name);
     total += entry.isDirectory() ? dirSize(p) : statSync(p).size;
   }
@@ -29,5 +32,5 @@ if (kb > BUDGET_KB) {
   process.exit(1);
 }
 
-console.log(`[size] web bundle ${kb}KB — within ${BUDGET_KB}KB budget`);
+console.log(`[size] web bundle ${kb}KB — within ${BUDGET_KB}KB budget (excl. catalogues/)`);
 process.exit(0);

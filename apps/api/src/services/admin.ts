@@ -1,9 +1,5 @@
 import type { Pool } from '@neondatabase/serverless';
-import {
-  canAssignRole,
-  parseRole,
-  type Role,
-} from '@encore/shared';
+import { canAssignRole, parseRole, type Role } from '@encore/shared';
 import { withAdminDb, type QueryFn } from '../db/client.js';
 import { setUserRole } from './roles.js';
 
@@ -370,7 +366,14 @@ export async function upsertDailyIndex(
       `,
       [entry.gameId, entry.date, entry.difficulty, entry.poolId ?? null, entry.seed ?? null],
     );
-    await writeAudit(q, actorUserId, 'content.daily.upsert', 'daily_index', `${entry.gameId}:${entry.date}:${entry.difficulty}`, entry);
+    await writeAudit(
+      q,
+      actorUserId,
+      'content.daily.upsert',
+      'daily_index',
+      `${entry.gameId}:${entry.date}:${entry.difficulty}`,
+      entry,
+    );
     return { ok: true as const };
   });
 }
@@ -440,12 +443,15 @@ export async function revokeBaSessions(pool: Pool, actorUserId: string, targetUs
   });
 }
 
-export async function getDiagnostics(pool: Pool, env: {
-  ENVIRONMENT?: string;
-  ENABLE_ACCOUNTS?: string;
-  VERSION?: string;
-  RESEND_API_KEY?: string;
-}) {
+export async function getDiagnostics(
+  pool: Pool,
+  env: {
+    ENVIRONMENT?: string;
+    ENABLE_ACCOUNTS?: string;
+    VERSION?: string;
+    RESEND_API_KEY?: string;
+  },
+) {
   return withAdminDb(pool, async (q) => {
     const tables = (
       await q(`

@@ -11,7 +11,7 @@ Number-path fill puzzle: orthogonal Hamiltonian path from waypoint **1** through
 ## Difficulty bands (soft)
 
 | Band   | Grid | Waypoints | Walls |
-|--------|------|-----------|-------|
+| ------ | ---- | --------- | ----- |
 | easy   | 5×5  | 5–7       | 0–2   |
 | medium | 6×6  | 5–6       | 1–3   |
 | hard   | 7×7  | 4–6       | 2–5   |

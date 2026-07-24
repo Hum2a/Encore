@@ -55,10 +55,7 @@ Syncs: ${SECRET_KEYS.join(', ')}
 
 function unquote(value) {
   const v = value.trim();
-  if (
-    (v.startsWith('"') && v.endsWith('"')) ||
-    (v.startsWith("'") && v.endsWith("'"))
-  ) {
+  if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
     return v.slice(1, -1);
   }
   return v;
@@ -71,16 +68,7 @@ function putSecret(name, value, wranglerEnv, dryRun) {
   }
   const result = spawnSync(
     'npx',
-    [
-      'wrangler',
-      'secret',
-      'put',
-      name,
-      '--env',
-      wranglerEnv,
-      '--config',
-      'apps/api/wrangler.toml',
-    ],
+    ['wrangler', 'secret', 'put', name, '--env', wranglerEnv, '--config', 'apps/api/wrangler.toml'],
     {
       cwd: fromRoot(),
       input: value,
@@ -124,7 +112,9 @@ for (const wranglerEnv of envs) {
   const toSync = SECRET_KEYS.filter((name) => hasEnvValue(keys, name));
   const skippedEmpty = SECRET_KEYS.filter((name) => !hasEnvValue(keys, name));
 
-  console.log(`\n→ ${wranglerEnv}  (source ${relative(root, varsPath)})${dryRun ? ' [preview]' : ''}`);
+  console.log(
+    `\n→ ${wranglerEnv}  (source ${relative(root, varsPath)})${dryRun ? ' [preview]' : ''}`,
+  );
   if (toSync.length === 0) {
     console.error(`  no non-empty secrets to sync`);
     if (skippedEmpty.length) console.error(`  empty/missing: ${skippedEmpty.join(', ')}`);

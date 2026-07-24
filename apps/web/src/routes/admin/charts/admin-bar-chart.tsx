@@ -50,7 +50,11 @@ export function AdminBarChart({
             <CartesianGrid stroke={colors.border} strokeDasharray="3 3" />
             {horizontal ? (
               <>
-                <XAxis type="number" tick={{ fill: colors.muted, fontSize: 11 }} allowDecimals={false} />
+                <XAxis
+                  type="number"
+                  tick={{ fill: colors.muted, fontSize: 11 }}
+                  allowDecimals={false}
+                />
                 <YAxis
                   type="category"
                   dataKey={categoryKey}

@@ -88,12 +88,21 @@ export function getRegisteredGameIds(): string[] {
   return Object.keys(modules);
 }
 
+/** Stub remains available in Vite dev for engine demos; blocked in production builds. */
+export function isStubAllowed(): boolean {
+  return import.meta.env.DEV;
+}
+
 export function isKnownGame(gameId: string): boolean {
+  if (gameId === 'stub' && !isStubAllowed()) return false;
   return gameId in modules;
 }
 
 export async function loadGameModule(gameId: string): Promise<AnyGameModule> {
   ensureGamesRegistered();
+  if (gameId === 'stub' && !isStubAllowed()) {
+    throw new Error('Stub is not available in production');
+  }
   const mod = modules[gameId];
   if (!mod) throw new Error(`Unknown game: ${gameId}`);
   return mod;
@@ -101,6 +110,9 @@ export async function loadGameModule(gameId: string): Promise<AnyGameModule> {
 
 export async function loadGameBoard(gameId: string): Promise<ComponentType<GameBoardProps>> {
   ensureGamesRegistered();
+  if (gameId === 'stub' && !isStubAllowed()) {
+    throw new Error('Stub is not available in production');
+  }
   if (gameId === 'stub') {
     const mod = await import('./stub-board.js');
     return mod.StubBoard as ComponentType<GameBoardProps>;

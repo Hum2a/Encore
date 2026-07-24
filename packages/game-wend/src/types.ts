@@ -38,13 +38,7 @@ export interface WendPlayState {
 }
 
 export type InvalidReason =
-  | 'diagonal'
-  | 'walled'
-  | 'revisit'
-  | 'off-grid'
-  | 'used'
-  | 'bad-prefix'
-  | 'at-start';
+  'diagonal' | 'walled' | 'revisit' | 'off-grid' | 'used' | 'bad-prefix' | 'at-start';
 
 export const GENERATOR_VERSION = 1;
 export const MIN_DECODE_VERSION = 1;

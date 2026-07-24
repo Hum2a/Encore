@@ -80,6 +80,7 @@
     "version:sync:check": "node scripts/version-sync.mjs --check",
     "release": "node scripts/release.mjs",
     "release:patch": "node scripts/release-patch.mjs",
+    "release:cut": "node scripts/release-cut.mjs",
     "release:board": "node scripts/release-board.mjs",
     "release:board:approve": "node scripts/release-board.mjs --approve",
     "docs:api": "typedoc",

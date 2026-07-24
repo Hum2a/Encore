@@ -28,7 +28,11 @@ export function AdminEmail() {
         </a>
       </p>
       {err && <p className="admin-page__error">{err}</p>}
-      {msg && <p className="admin-shell__muted" role="status">{msg}</p>}
+      {msg && (
+        <p className="admin-shell__muted" role="status">
+          {msg}
+        </p>
+      )}
       <form
         className="admin-toolbar"
         onSubmit={(e) => {

@@ -5,8 +5,7 @@ import type { Role } from '@encore/shared';
 import { apiUrl } from './session.js';
 
 export const authBaseUrl =
-  apiUrl ||
-  (typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5173');
+  apiUrl || (typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5173');
 
 export const authClient = createAuthClient({
   baseURL: authBaseUrl,

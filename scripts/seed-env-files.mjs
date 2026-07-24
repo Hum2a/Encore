@@ -49,7 +49,11 @@ function seedFile(sourcePath, destPath, patches) {
   }
   for (const [k, v] of Object.entries(patches)) next.set(k, v);
 
-  writeFileSync(destPath, serialize(next, '# Seeded/updated by scripts/seed-env-files.mjs'), 'utf8');
+  writeFileSync(
+    destPath,
+    serialize(next, '# Seeded/updated by scripts/seed-env-files.mjs'),
+    'utf8',
+  );
   console.log(`seed — wrote ${relative(root, destPath)}`);
 }
 

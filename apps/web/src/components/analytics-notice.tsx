@@ -21,8 +21,7 @@ export function AnalyticsNotice() {
     <div className="analytics-notice" role="status">
       <p>
         Encore uses essential first-party analytics to understand visits and improve puzzles. No
-        third-party ad trackers.{' '}
-        <Link to="/privacy">Privacy</Link>
+        third-party ad trackers. <Link to="/privacy">Privacy</Link>
       </p>
       <button
         type="button"

@@ -21,6 +21,8 @@ import { ArchiveByDate, ArchiveGame, DailyGame, PracticeGame } from './routes/ga
 import { GameSettingsPage } from './routes/game-settings.js';
 import { Home } from './routes/home.js';
 import { PrivacyPage } from './routes/privacy.js';
+import { TermsPage } from './routes/terms.js';
+import { WhatsNewPage } from './routes/whats-new.js';
 import { AdminProduct } from './routes/admin/product.js';
 import { AdminVisitor } from './routes/admin/visitor.js';
 import { AccountPage } from './routes/account.js';
@@ -31,6 +33,8 @@ export function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/privacy" element={<PrivacyPage />} />
+      <Route path="/terms" element={<TermsPage />} />
+      <Route path="/whats-new" element={<WhatsNewPage />} />
       <Route path="/account" element={<AccountPage />} />
       <Route path="/leaderboard" element={<LeaderboardPage />} />
       <Route path="/auth" element={<AuthSignIn />} />

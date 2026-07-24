@@ -4,6 +4,7 @@ import type { ArchiveEntry, Difficulty } from '@encore/shared';
 import { fetchArchive } from '../lib/archive.js';
 import { enterDelay } from '../lib/enter-delay.js';
 import { ensureSession } from '../lib/session.js';
+import { isKnownGame } from '../games/registry.js';
 
 function formatMs(ms: number | null): string {
   if (ms === null) return '—';
@@ -47,14 +48,16 @@ function heatLevel(completed: boolean, elapsedMs: number | null): number {
 }
 
 export function ArchiveList() {
-  const { game = 'stub' } = useParams();
+  const { game = 'zip' } = useParams();
   const navigate = useNavigate();
   const [entries, setEntries] = useState<ArchiveEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [offline, setOffline] = useState(false);
   const [pickDate, setPickDate] = useState(todayIso());
+  const known = isKnownGame(game);
 
   useEffect(() => {
+    if (!known) return;
     let cancelled = false;
 
     async function load() {
@@ -81,7 +84,7 @@ export function ArchiveList() {
     return () => {
       cancelled = true;
     };
-  }, [game]);
+  }, [game, known]);
 
   const heatmap = useMemo(() => {
     const byDate = new Map(entries.map((e) => [e.date, e]));
@@ -99,6 +102,17 @@ export function ArchiveList() {
     e.preventDefault();
     if (!pickDate) return;
     navigate(`/${game}/d/${pickDate}`);
+  }
+
+  if (!known) {
+    return (
+      <p className="p-8">
+        {game === 'stub' ? 'Stub is not available in production. ' : `Unknown game: ${game}. `}
+        <Link to="/" className="encore-focus-ring">
+          Back home
+        </Link>
+      </p>
+    );
   }
 
   if (loading) {

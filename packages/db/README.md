@@ -8,10 +8,10 @@ Drizzle schema, migrations, and RLS policies for Encore (Neon Postgres).
 
 ## Dual path + RLS
 
-| Path | How | Tables |
-|------|-----|--------|
-| Play | `withRls` → `encore_app` + session/user GUCs | play tables + self `users` |
-| Identity | Owner pool (Better Auth / role ops) | `users`, `auth_*` |
+| Path     | How                                          | Tables                     |
+| -------- | -------------------------------------------- | -------------------------- |
+| Play     | `withRls` → `encore_app` + session/user GUCs | play tables + self `users` |
+| Identity | Owner pool (Better Auth / role ops)          | `users`, `auth_*`          |
 
 Policies: [`sql/rls/policies.sql`](sql/rls/policies.sql) (applied on every migrate). Cursor map: [`.cursor/rules/encore-db.mdc`](../../.cursor/rules/encore-db.mdc).
 

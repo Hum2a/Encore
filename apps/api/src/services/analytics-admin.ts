@@ -161,9 +161,7 @@ export async function getProductFunnels(pool: Pool, days: number) {
           conversionFromPrev:
             prev === null || prev === 0 ? null : Math.round((step.visitors / prev) * 1000) / 10,
           conversionFromFirst:
-            firstVisitors === 0
-              ? null
-              : Math.round((step.visitors / firstVisitors) * 1000) / 10,
+            firstVisitors === 0 ? null : Math.round((step.visitors / firstVisitors) * 1000) / 10,
         };
       }),
     };
@@ -386,10 +384,9 @@ export async function deleteVisitorData(pool: Pool, visitorId: string) {
 
 export async function exportUserAnalytics(pool: Pool, userId: string) {
   return withAdminDb(pool, async (q) => {
-    const { rows: visitors } = await q(
-      `SELECT id FROM analytics_visitors WHERE user_id = $1`,
-      [userId],
-    );
+    const { rows: visitors } = await q(`SELECT id FROM analytics_visitors WHERE user_id = $1`, [
+      userId,
+    ]);
     const bundles = [];
     for (const v of visitors) {
       bundles.push(await exportVisitorData(pool, String(v.id)));
@@ -470,7 +467,10 @@ export async function markAbandonedPlays(pool: Pool) {
   });
 }
 
-export async function cleanupAnalytics(pool: Pool, opts: { olderThanDays?: number; dryRun?: boolean }) {
+export async function cleanupAnalytics(
+  pool: Pool,
+  opts: { olderThanDays?: number; dryRun?: boolean },
+) {
   const days = opts.olderThanDays ?? 3650;
   return withAdminDb(pool, async (q) => {
     const { rows: counts } = await q(
@@ -482,9 +482,10 @@ export async function cleanupAnalytics(pool: Pool, opts: { olderThanDays?: numbe
     if (opts.dryRun) {
       return { dryRun: true, wouldDelete: counts[0] };
     }
-    await q(`DELETE FROM analytics_play_paths WHERE updated_at < now() - ($1::text || ' days')::interval`, [
-      String(days),
-    ]);
+    await q(
+      `DELETE FROM analytics_play_paths WHERE updated_at < now() - ($1::text || ' days')::interval`,
+      [String(days)],
+    );
     await q(`DELETE FROM analytics_events WHERE ts < now() - ($1::text || ' days')::interval`, [
       String(days),
     ]);

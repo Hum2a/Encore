@@ -29,7 +29,10 @@ export function AdminAnalytics() {
   );
 
   const playsByDay = useMemo(() => {
-    const map = new Map<string, { day: string; completed: number; started: number; failed: number }>();
+    const map = new Map<
+      string,
+      { day: string; completed: number; started: number; failed: number }
+    >();
     for (const r of playSeries) {
       const day = String(r.day).slice(0, 10);
       const status = String(r.status ?? '');

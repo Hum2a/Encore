@@ -13,9 +13,10 @@ export function AuthReset() {
   const [status, setStatus] = useState<'idle' | 'busy' | 'error'>('idle');
   const [error, setError] = useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState<string | undefined>();
-  const [meta, setMeta] = useState<{ accountsEnabled: boolean; turnstileSiteKey: string | null } | null>(
-    null,
-  );
+  const [meta, setMeta] = useState<{
+    accountsEnabled: boolean;
+    turnstileSiteKey: string | null;
+  } | null>(null);
 
   useEffect(() => {
     void fetchAuthMeta().then(setMeta);

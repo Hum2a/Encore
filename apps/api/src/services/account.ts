@@ -9,7 +9,10 @@ export async function isUserSoftDeleted(pool: Pool, userId: string): Promise<boo
   });
 }
 
-export async function requestAccountDeletion(pool: Pool, userId: string): Promise<{ deletedAt: string }> {
+export async function requestAccountDeletion(
+  pool: Pool,
+  userId: string,
+): Promise<{ deletedAt: string }> {
   return withAdminDb(pool, async (q) => {
     const { rows } = await q(
       `UPDATE users SET deleted_at = now(), updated_at = now()
@@ -27,10 +30,7 @@ export async function requestAccountDeletion(pool: Pool, userId: string): Promis
 
 export async function cancelAccountDeletion(pool: Pool, userId: string): Promise<void> {
   await withAdminDb(pool, async (q) => {
-    await q(
-      `UPDATE users SET deleted_at = NULL, updated_at = now() WHERE id = $1`,
-      [userId],
-    );
+    await q(`UPDATE users SET deleted_at = NULL, updated_at = now() WHERE id = $1`, [userId]);
   });
 }
 
@@ -61,7 +61,11 @@ export async function listUserSessions(pool: Pool, userId: string) {
   });
 }
 
-export async function revokeUserSession(pool: Pool, userId: string, sessionId: string): Promise<boolean> {
+export async function revokeUserSession(
+  pool: Pool,
+  userId: string,
+  sessionId: string,
+): Promise<boolean> {
   return withAdminDb(pool, async (q) => {
     const { rows } = await q(
       `DELETE FROM auth_session WHERE id = $1 AND user_id = $2 RETURNING id`,

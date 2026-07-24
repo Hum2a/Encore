@@ -880,6 +880,16 @@ export function GameHost({ mode }: { mode: GameMode }) {
   );
 
   if (!isKnownGame(game)) {
+    if (game === 'stub') {
+      return (
+        <p className="p-8">
+          Stub is not available in production.{' '}
+          <Link to="/" className="encore-focus-ring">
+            Back home
+          </Link>
+        </p>
+      );
+    }
     return <p className="p-8">Unknown game: {game}</p>;
   }
 

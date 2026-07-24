@@ -19,9 +19,10 @@ export function AuthSignUp() {
   const [cooldownUntil, setCooldownUntil] = useState(0);
   const [now, setNow] = useState(() => Date.now());
   const [turnstileToken, setTurnstileToken] = useState<string | undefined>();
-  const [meta, setMeta] = useState<{ accountsEnabled: boolean; turnstileSiteKey: string | null } | null>(
-    null,
-  );
+  const [meta, setMeta] = useState<{
+    accountsEnabled: boolean;
+    turnstileSiteKey: string | null;
+  } | null>(null);
 
   useEffect(() => {
     void fetchAuthMeta().then(setMeta);

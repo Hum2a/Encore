@@ -14,12 +14,26 @@ export function PrivacyPage() {
           the product under UK GDPR legitimate interest for essential service analytics.
         </p>
         <p>
-          Raw IP addresses are stored for security/abuse control and are never shown in the admin
-          UI (hashed only). Passwords are never logged. Staff traffic is tagged, not excluded.
+          Raw IP addresses are stored for security/abuse control and are never shown in the admin UI
+          (hashed only). Passwords are never logged. Staff traffic is tagged, not excluded.
         </p>
         <p>
-          You can request export or deletion of analytics linked to your account by contacting the
-          site operator, or via staff tools when signed in as yourself through support.
+          You can request export or deletion of analytics linked to your account by emailing{' '}
+          <a href="mailto:privacy@encore.casa" className="encore-focus-ring">
+            privacy@encore.casa
+          </a>
+          , or via staff tools when signed in as yourself through support.
+        </p>
+        <p>
+          General contact:{' '}
+          <a href="mailto:hello@encore.casa" className="encore-focus-ring">
+            hello@encore.casa
+          </a>
+          . See also{' '}
+          <Link to="/terms" className="encore-focus-ring">
+            Terms of use
+          </Link>
+          .
         </p>
       </div>
     </div>

@@ -29,10 +29,7 @@ function parseEnvFile(path) {
     const i = t.indexOf('=');
     if (i === -1) continue;
     let v = t.slice(i + 1).trim();
-    if (
-      (v.startsWith('"') && v.endsWith('"')) ||
-      (v.startsWith("'") && v.endsWith("'"))
-    ) {
+    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
       v = v.slice(1, -1);
     }
     out[t.slice(0, i).trim()] = v;
@@ -65,8 +62,7 @@ const devVars = parseEnvFile(join(root, '.dev.vars'));
 const envLocal = parseEnvFile(join(root, '.env'));
 const merged = { ...envLocal, ...devVars };
 const environment = merged.ENVIRONMENT || 'development';
-const accountsOn =
-  merged.ENABLE_ACCOUNTS === 'true' || merged.ENABLE_ACCOUNTS === '1';
+const accountsOn = merged.ENABLE_ACCOUNTS === 'true' || merged.ENABLE_ACCOUNTS === '1';
 
 info(`ENVIRONMENT=${environment} ENABLE_ACCOUNTS=${accountsOn ? 'true' : 'false'}`);
 

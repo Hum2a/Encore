@@ -110,7 +110,10 @@ async function main() {
     generatorVersion: zipGameModule.generatorVersion,
     generatedAt: new Date().toISOString(),
     counts: { easy: opts.easy, medium: opts.medium, hard: opts.hard, total },
-    quality: { bandMismatch, note: 'qualityScore from gradeDifficulty; bands are size/clue targets' },
+    quality: {
+      bandMismatch,
+      note: 'qualityScore from gradeDifficulty; bands are size/clue targets',
+    },
     puzzles,
   };
 

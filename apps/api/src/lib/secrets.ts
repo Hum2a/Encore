@@ -10,7 +10,11 @@ export function requireSigningSecrets(env: ApiEnv): { ok: true } | { ok: false; 
   if (!env.SESSION_SECRET?.trim()) {
     return { ok: false, error: 'SESSION_SECRET required outside development' };
   }
-  if (accountsNeedAuthSecret(env) && !env.BETTER_AUTH_SECRET?.trim() && !env.SESSION_SECRET?.trim()) {
+  if (
+    accountsNeedAuthSecret(env) &&
+    !env.BETTER_AUTH_SECRET?.trim() &&
+    !env.SESSION_SECRET?.trim()
+  ) {
     return { ok: false, error: 'BETTER_AUTH_SECRET required when accounts enabled' };
   }
   return { ok: true };

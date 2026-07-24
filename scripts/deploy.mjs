@@ -70,7 +70,5 @@ const u = urls[env];
 console.log(`\ndeploy:${env} — done (v${version})`);
 console.log(`  site: ${u.web}`);
 if (u.workersDev) console.log(`  workers.dev: ${u.workersDev}`);
-console.log(
-  `  api:  ${env === 'preview' ? `${u.web}/v1/healthz` : `${u.web}/v1/healthz`}`,
-);
+console.log(`  api:  ${env === 'preview' ? `${u.web}/v1/healthz` : `${u.web}/v1/healthz`}`);
 console.log(`  (${u.note})\n`);

@@ -26,11 +26,11 @@ Players expect the line to **finish on the last number**, not wander through unl
 
 Difficulty is a **size / clue / wall target**, not a hard `gradeDifficulty` reseed loop:
 
-| Band | Grid | Waypoint floor–ceil | Walls |
-|------|------|---------------------|-------|
-| easy | 5×5 | 5–7 | 0–2 |
-| medium | 6×6 | 5–6 | 1–3 |
-| hard | 7×7 | 4–6 | 2–5 |
+| Band   | Grid | Waypoint floor–ceil | Walls |
+| ------ | ---- | ------------------- | ----- |
+| easy   | 5×5  | 5–7                 | 0–2   |
+| medium | 6×6  | 5–6                 | 1–3   |
+| hard   | 7×7  | 4–6                 | 2–5   |
 
 `gradeDifficulty` remains available for analytics/catalogue quality scoring. Dailies always use `dailySeed(gameId, date, difficulty)` — `daily_index.seed` is optional ops metadata and does not override client generation.
 

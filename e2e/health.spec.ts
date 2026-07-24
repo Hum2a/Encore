@@ -10,7 +10,12 @@ test.describe('Encore', () => {
     await expect(page.getByRole('heading', { name: 'Zip' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Play Zip today' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Today' }).first()).toHaveAttribute('href', '/zip');
-    await expect(page.getByText('Coming soon').first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Patches' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Wend' })).toBeVisible();
+    await expect(page.getByText('Coming soon')).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Stub' })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Privacy' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Terms' })).toBeVisible();
+    await expect(page.getByRole('link', { name: "What's New" })).toBeVisible();
   });
 });

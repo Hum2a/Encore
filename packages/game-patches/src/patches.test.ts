@@ -56,7 +56,9 @@ describe('patchesGameModule', () => {
       seed: 'patches-golden-v1',
       difficulty: 'easy',
     });
-    expect(encode(puzzle)).toMatchInlineSnapshot(`"P1|5|4:2:w;24:2:t;14:2:t;10:9:s;18:2:t;1:3:w;6:3:w;8:2:t"`);
+    expect(encode(puzzle)).toMatchInlineSnapshot(
+      `"P1|5|4:2:w;24:2:t;14:2:t;10:9:s;18:2:t;1:3:w;6:3:w;8:2:t"`,
+    );
   });
 
   it('play: setRect / undo / reset / solve via hints', () => {

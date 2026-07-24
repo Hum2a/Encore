@@ -23,6 +23,9 @@ export function chartColors(el?: HTMLElement | null): {
   };
 }
 
-export function hasPositiveValues(rows: { value?: number; [k: string]: unknown }[], keys: string[]): boolean {
+export function hasPositiveValues(
+  rows: { value?: number; [k: string]: unknown }[],
+  keys: string[],
+): boolean {
   return rows.some((r) => keys.some((k) => Number(r[k] ?? r.value ?? 0) > 0));
 }

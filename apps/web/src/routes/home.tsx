@@ -4,6 +4,7 @@ import { listPlayerGames, type PlayerCatalogEntry } from '../games/registry.js';
 import { fetchAuthMeta, getAuthUser, signOut } from '../lib/auth.js';
 import { enterDelay } from '../lib/enter-delay.js';
 import { canAccessAdminPanel, parseRole } from '@encore/shared';
+import { getLastSeenWhatsNew, type WhatsNewEntry } from '../lib/whats-new.js';
 
 function ModeRail({ gameId }: { gameId: string }) {
   return (
@@ -57,6 +58,7 @@ export function Home() {
   const [accountEmail, setAccountEmail] = useState<string | null>(null);
   const [isStaff, setIsStaff] = useState(false);
   const [accountsEnabled, setAccountsEnabled] = useState(true);
+  const [whatsNewUnread, setWhatsNewUnread] = useState(false);
 
   useEffect(() => {
     void fetchAuthMeta()
@@ -71,6 +73,14 @@ export function Home() {
         setAccountEmail(null);
         setIsStaff(false);
       });
+    void fetch('/whats-new.json')
+      .then(async (res) => (res.ok ? ((await res.json()) as WhatsNewEntry[]) : []))
+      .then((list) => {
+        const latest = Array.isArray(list) && list[0]?.version ? list[0].version : null;
+        if (!latest) return;
+        setWhatsNewUnread(getLastSeenWhatsNew() !== latest);
+      })
+      .catch(() => undefined);
   }, []);
 
   return (
@@ -152,6 +162,23 @@ export function Home() {
           ))}
         </ul>
       </section>
+
+      <footer className="home-footer">
+        <nav className="home-footer__nav" aria-label="Site">
+          <Link
+            to="/whats-new"
+            className={`home-footer__link encore-focus-ring${whatsNewUnread ? ' home-footer__link--unread' : ''}`}
+          >
+            What's New
+          </Link>
+          <Link to="/privacy" className="home-footer__link encore-focus-ring">
+            Privacy
+          </Link>
+          <Link to="/terms" className="home-footer__link encore-focus-ring">
+            Terms
+          </Link>
+        </nav>
+      </footer>
     </div>
   );
 }

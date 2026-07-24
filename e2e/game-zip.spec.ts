@@ -60,7 +60,10 @@ test.describe('Zip game shell', () => {
     const board = page.locator('.zip-board');
     // Tap a non-start cell while path length is 1
     const start = page.locator('[data-waypoint="1"]');
-    const other = page.locator('[data-cell]').filter({ hasNot: page.locator('[data-waypoint="1"]') }).first();
+    const other = page
+      .locator('[data-cell]')
+      .filter({ hasNot: page.locator('[data-waypoint="1"]') })
+      .first();
     await expect(start).toBeVisible();
     await other.click();
     await expect(board).toHaveClass(/encore-shake|zip-board/);

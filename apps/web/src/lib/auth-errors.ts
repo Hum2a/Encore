@@ -1,5 +1,8 @@
 /** Generic public-facing auth errors (anti-enumeration). */
-export function publicAuthError(_err: unknown, fallback = 'Something went wrong. Try again.'): string {
+export function publicAuthError(
+  _err: unknown,
+  fallback = 'Something went wrong. Try again.',
+): string {
   return fallback;
 }
 

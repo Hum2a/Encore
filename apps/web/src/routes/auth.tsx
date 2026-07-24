@@ -89,7 +89,11 @@ export function AuthSignIn() {
         </button>
       ) : null}
 
-      <div className="auth-tabs encore-enter encore-enter-delay-1" role="tablist" aria-label="Sign-in method">
+      <div
+        className="auth-tabs encore-enter encore-enter-delay-1"
+        role="tablist"
+        aria-label="Sign-in method"
+      >
         <button
           type="button"
           role="tab"
@@ -123,7 +127,10 @@ export function AuthSignIn() {
           Check your inbox for a sign-in link from magic@encore.casa. It expires in 15 minutes.
         </p>
       ) : tab === 'password' ? (
-        <form className="auth-page__form encore-enter encore-enter-delay-2" onSubmit={(e) => void onPassword(e)}>
+        <form
+          className="auth-page__form encore-enter encore-enter-delay-2"
+          onSubmit={(e) => void onPassword(e)}
+        >
           <label htmlFor="auth-email">Email</label>
           <input
             id="auth-email"
@@ -159,7 +166,9 @@ export function AuthSignIn() {
             disabled={!email.trim() || status === 'busy'}
             onClick={() =>
               void resendVerificationEmail(email.trim())
-                .then(() => setResendMsg('If the account needs verification, a new email was sent.'))
+                .then(() =>
+                  setResendMsg('If the account needs verification, a new email was sent.'),
+                )
                 .catch((ex: Error) => setError(ex.message))
             }
           >
@@ -172,7 +181,10 @@ export function AuthSignIn() {
           )}
         </form>
       ) : (
-        <form className="auth-page__form encore-enter encore-enter-delay-2" onSubmit={(e) => void onMagic(e)}>
+        <form
+          className="auth-page__form encore-enter encore-enter-delay-2"
+          onSubmit={(e) => void onMagic(e)}
+        >
           <label htmlFor="auth-magic-email">Email</label>
           <input
             id="auth-magic-email"

@@ -12,13 +12,7 @@ import { sessionResponseSchema, type SessionResponse } from '@encore/shared';
  * - Override: VITE_API_URL=http://localhost:8787 for direct API calls
  */
 const raw = import.meta.env.VITE_API_URL;
-const apiUrl = (
-  import.meta.env.PROD
-    ? (raw ?? '')
-    : (raw ?? '')
-)
-  .toString()
-  .replace(/\/$/, '');
+const apiUrl = (import.meta.env.PROD ? (raw ?? '') : (raw ?? '')).toString().replace(/\/$/, '');
 
 export async function ensureSession(): Promise<SessionResponse> {
   const res = await fetch(`${apiUrl}/v1/session`, {

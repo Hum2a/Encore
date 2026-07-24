@@ -23,7 +23,9 @@ export async function assertNotLocked(
       [emailKey, ipHash],
     );
     if (!rows.length) return { locked: false };
-    const lockedUntil = rows[0]?.locked_until ? new Date(String(rows[0].locked_until)).getTime() : 0;
+    const lockedUntil = rows[0]?.locked_until
+      ? new Date(String(rows[0].locked_until)).getTime()
+      : 0;
     if (lockedUntil > Date.now()) {
       return { locked: true, retryAfterSec: Math.ceil((lockedUntil - Date.now()) / 1000) };
     }
@@ -31,7 +33,11 @@ export async function assertNotLocked(
   });
 }
 
-export async function recordLoginFailure(pool: Pool, email: string, ip: string | null): Promise<void> {
+export async function recordLoginFailure(
+  pool: Pool,
+  email: string,
+  ip: string | null,
+): Promise<void> {
   const emailKey = email.trim().toLowerCase();
   const ipHash = await sha256Hex(ip ?? 'unknown');
   const now = Date.now();
@@ -62,8 +68,7 @@ export async function recordLoginFailure(pool: Pool, email: string, ip: string |
       return;
     }
     failures += 1;
-    const lockedUntil =
-      failures >= MAX_FAILURES ? new Date(now + WINDOW_MS).toISOString() : null;
+    const lockedUntil = failures >= MAX_FAILURES ? new Date(now + WINDOW_MS).toISOString() : null;
     await q(
       `UPDATE auth_login_attempts
        SET failures = $3, locked_until = $4::timestamptz, updated_at = now()
@@ -73,7 +78,11 @@ export async function recordLoginFailure(pool: Pool, email: string, ip: string |
   });
 }
 
-export async function clearLoginFailures(pool: Pool, email: string, ip: string | null): Promise<void> {
+export async function clearLoginFailures(
+  pool: Pool,
+  email: string,
+  ip: string | null,
+): Promise<void> {
   const emailKey = email.trim().toLowerCase();
   const ipHash = await sha256Hex(ip ?? 'unknown');
   await withAdminDb(pool, async (q) => {

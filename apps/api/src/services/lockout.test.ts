@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 /** Pure lockout arithmetic mirrored from lockout.ts (10 / 10m). */
-function nextLockState(failuresBefore: number, windowExpired: boolean): {
+function nextLockState(
+  failuresBefore: number,
+  windowExpired: boolean,
+): {
   failures: number;
   locked: boolean;
 } {
