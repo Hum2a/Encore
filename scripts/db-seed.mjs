@@ -222,69 +222,102 @@ async function seed() {
     }
   }
 
-  // Catalogue boards (curated tokens only)
+  // Catalogue boards — dense seed on early curated puzzles so Prev/Next browsing is populated.
+  // Zip catalogue ids: easy 1–400 = easy-0000…, medium 401–800, hard 801–1000.
   const catTables = await client`
     SELECT to_regclass('public.leaderboard_catalogue') AS t
   `;
   if (catTables[0]?.t) {
-    const catTokens = {
-      zip: [
-        { version: 'zip-v2', token: 'zip-cat-v2-easy-0000' },
-        { version: 'zip-v2', token: 'zip-cat-v2-easy-0001' },
-        { version: 'zip-v2', token: 'zip-cat-v2-medium-0000' },
-      ],
-      wend: [
-        { version: 'wend-v1', token: 'wend-cat-v1-easy-0000' },
-        { version: 'wend-v1', token: 'wend-cat-v1-easy-0001' },
-      ],
-    };
+    function pad(n) {
+      return String(n).padStart(4, '0');
+    }
+    /** @type {{ gameId: string; version: string; token: string }[]} */
+    const catPuzzles = [];
+    for (let i = 0; i < 24; i++) {
+      catPuzzles.push({
+        gameId: 'zip',
+        version: 'zip-v2',
+        token: `zip-cat-v2-easy-${pad(i)}`,
+      });
+    }
+    for (let i = 0; i < 6; i++) {
+      catPuzzles.push({
+        gameId: 'zip',
+        version: 'zip-v2',
+        token: `zip-cat-v2-medium-${pad(i)}`,
+      });
+    }
+    for (let i = 0; i < 3; i++) {
+      catPuzzles.push({
+        gameId: 'zip',
+        version: 'zip-v2',
+        token: `zip-cat-v2-hard-${pad(i)}`,
+      });
+    }
+    for (let i = 0; i < 12; i++) {
+      catPuzzles.push({
+        gameId: 'wend',
+        version: 'wend-v1',
+        token: `wend-cat-v1-easy-${pad(i)}`,
+      });
+    }
 
-    for (const p of DEMO) {
-      const idx = DEMO.indexOf(p);
-      for (const gameId of ['zip', 'wend']) {
-        const tokens = catTokens[gameId];
-        let clears = 0;
-        let sumMs = 0;
-        for (let t = 0; t < tokens.length; t++) {
-          if (idx + t >= DEMO.length) continue;
-          const { version, token } = tokens[t];
-          const elapsed = p.easyMs + t * 5_000 + (gameId === 'wend' ? 4_000 : 0);
-          clears += 1;
-          sumMs += elapsed;
-          await client`
-            INSERT INTO leaderboard_catalogue
-              (game_id, catalog_version, token, user_id, elapsed_ms, hints_used, play_id, completed_at)
-            VALUES (
-              ${gameId},
-              ${version},
-              ${token},
-              ${p.id}::uuid,
-              ${elapsed},
-              ${p.hints},
-              NULL,
-              now() - (${idx} * interval '3 minutes')
-            )
-            ON CONFLICT (game_id, catalog_version, token, user_id) DO UPDATE SET
-              elapsed_ms = EXCLUDED.elapsed_ms,
-              hints_used = EXCLUDED.hints_used,
-              completed_at = EXCLUDED.completed_at
-          `;
-        }
-        if (clears > 0) {
-          const version = gameId === 'wend' ? 'wend-v1' : 'zip-v2';
-          await client`
-            INSERT INTO leaderboard_catalogue_stats
-              (game_id, catalog_version, user_id, clears, best_time_sum_ms, updated_at)
-            VALUES (${gameId}, ${version}, ${p.id}::uuid, ${clears}, ${sumMs}, now())
-            ON CONFLICT (game_id, catalog_version, user_id) DO UPDATE SET
-              clears = EXCLUDED.clears,
-              best_time_sum_ms = EXCLUDED.best_time_sum_ms,
-              updated_at = now()
-          `;
-        }
+    /** @type {Map<string, { clears: number; sumMs: number }>} */
+    const statsByKey = new Map();
+
+    for (const puzzle of catPuzzles) {
+      for (let idx = 0; idx < DEMO.length; idx++) {
+        const p = DEMO[idx];
+        // Vary times per puzzle so boards look distinct when flipping Prev/Next.
+        const puzzleBump = Number.parseInt(puzzle.token.slice(-4), 10) * 900;
+        const elapsed =
+          p.easyMs +
+          puzzleBump +
+          idx * 1_100 +
+          (puzzle.gameId === 'wend' ? 5_000 : 0) +
+          (puzzle.token.includes('medium') ? 12_000 : 0) +
+          (puzzle.token.includes('hard') ? 28_000 : 0);
+        await client`
+          INSERT INTO leaderboard_catalogue
+            (game_id, catalog_version, token, user_id, elapsed_ms, hints_used, play_id, completed_at)
+          VALUES (
+            ${puzzle.gameId},
+            ${puzzle.version},
+            ${puzzle.token},
+            ${p.id}::uuid,
+            ${elapsed},
+            ${p.hints},
+            NULL,
+            now() - (${idx} * interval '45 seconds')
+          )
+          ON CONFLICT (game_id, catalog_version, token, user_id) DO UPDATE SET
+            elapsed_ms = EXCLUDED.elapsed_ms,
+            hints_used = EXCLUDED.hints_used,
+            completed_at = EXCLUDED.completed_at
+        `;
+        const key = `${puzzle.gameId}|${puzzle.version}|${p.id}`;
+        const prev = statsByKey.get(key) ?? { clears: 0, sumMs: 0 };
+        prev.clears += 1;
+        prev.sumMs += elapsed;
+        statsByKey.set(key, prev);
       }
     }
-    console.log('[db:seed] catalogue puzzle + aggregate boards seeded');
+
+    for (const [key, { clears, sumMs }] of statsByKey) {
+      const [gameId, version, userId] = key.split('|');
+      await client`
+        INSERT INTO leaderboard_catalogue_stats
+          (game_id, catalog_version, user_id, clears, best_time_sum_ms, updated_at)
+        VALUES (${gameId}, ${version}, ${userId}::uuid, ${clears}, ${sumMs}, now())
+        ON CONFLICT (game_id, catalog_version, user_id) DO UPDATE SET
+          clears = EXCLUDED.clears,
+          best_time_sum_ms = EXCLUDED.best_time_sum_ms,
+          updated_at = now()
+      `;
+    }
+    console.log(
+      `[db:seed] catalogue: ${catPuzzles.length} puzzles × ${DEMO.length} players (zip easy #1–24 etc.)`,
+    );
   }
 
   // Friendships among demo players (Aria ↔ Blake accepted; Casey pending to Aria)
@@ -333,10 +366,12 @@ async function seed() {
 
   await client.end();
   console.log(`[db:seed] stub daily_index + ${DEMO.length} leaderboard demo players (zip/wend)`);
-  console.log('[db:seed] open /zip/leaderboard — Global Today · Easy should show Aria…Harper');
+  console.log('[db:seed] Today: /zip/leaderboard');
+  console.log('[db:seed] Catalogue aggregate: /zip/leaderboard?board=catalogue_stats');
   console.log(
-    '[db:seed] catalogue: /zip/leaderboard?board=catalogue_stats and ?board=catalogue&token=zip-cat-v2-easy-0000&catalogVersion=zip-v2',
+    '[db:seed] Puzzle #1 ranks: /zip/leaderboard?board=catalogue&token=zip-cat-v2-easy-0000&catalogVersion=zip-v2',
   );
+  console.log('[db:seed] Or open /zip/catalogue → Ranks on #1 (Prev/Next through #24 are filled)');
 }
 
 seed().catch((err) => {
