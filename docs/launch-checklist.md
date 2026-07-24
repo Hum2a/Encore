@@ -18,7 +18,7 @@ Operator steps (secrets and DNS are never committed). Cross-check [ENV.md](../EN
 
 ## Database
 
-- [ ] `npm run db:migrate:staging` then `db:migrate:prod` (never `db:seed` in prod)
+- [ ] `npm run db:migrate:staging` then `db:migrate:prod` (never `db:seed` / `db:clear:all` / `db:reset` in prod)
 - [ ] Promote admin/developer emails (`auth:promote:admin:prod`, etc.)
 
 ## Smoke (staging)

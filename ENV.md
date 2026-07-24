@@ -251,4 +251,15 @@ See [docs/launch-checklist.md](docs/launch-checklist.md). Minimum:
 
 ## Setup flow
 
-`npm run setup` runs `setup:env:merge` → `setup:dev-vars:merge` → `keys:generate` → `db:prepare` (stub) → `rules:sync` → `ignore:sync` → `doctor`.
+`npm run setup` runs `setup:env:merge` → `setup:dev-vars:merge` → `keys:generate` → `db:prepare` → `rules:sync` → `ignore:sync` → `doctor`.
+
+## Database clear / reset
+
+| Command | What it does |
+| ------- | ------------ |
+| `npm run db:clear:test` | Removes `@seed.encore.local` demo users (+ cascaded LB) and stub `daily_index` |
+| `npm run db:clear:all -- yes` | Truncates all app tables; keeps schema + migrations. **Blocked on production.** |
+| `npm run db:reset` | `clear:all` + migrate (empty slate) |
+| `npm run db:reset:seed` | Same as reset, then `db:seed` |
+
+Preview: `npm run db:clear:test -- preview` / `npm run db:clear:all -- preview`. Staging: `ENCORE_ENV=staging npm run db:clear:test -- yes`. Never wipe production — use a Neon branch or restore.

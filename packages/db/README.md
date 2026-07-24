@@ -89,3 +89,22 @@ erDiagram
 - `npm run db:force-rls` — re-run migrate (re-applies policies)
 - `npm run db:rls:check` / `test:rls` — FORCE catalog + isolation proofs
 - `npm run db:prepare` — migrate + seed
+- `npm run db:seed` — demo leaderboard players (`@seed.encore.local`) — **local only**
+- `npm run db:clear:test` — remove seed/demo users (+ cascaded LB) and stub `daily_index`
+- `npm run db:clear:all -- yes` — truncate all app tables (schema kept); blocked on production
+- `npm run db:reset` — clear:all + migrate; `db:reset:seed` also reseeds
+
+```bash
+# Preview what seed clear would remove
+npm run db:clear:test -- preview
+
+# Wipe local DB rows and start empty
+npm run db:clear:all -- yes
+# or
+npm run db:reset
+
+# Wipe + put demo leaderboard data back
+npm run db:reset:seed
+```
+
+Staging: `ENCORE_ENV=staging npm run db:clear:test -- yes` (never `clear:all` / `reset` on production).
