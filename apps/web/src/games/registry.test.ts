@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { isCatalogEntryUnlocked, type PlayerCatalogEntry } from './registry.js';
+import {
+  isCatalogEntryUnlocked,
+  listPlayerGames,
+  type PlayerCatalogEntry,
+} from './registry.js';
 
 const live: PlayerCatalogEntry = {
   id: 'stitch',
@@ -25,6 +29,20 @@ const beta: PlayerCatalogEntry = {
   status: 'beta',
   betaFlag: 'catalog.example',
 };
+
+const COMING_SOON_IDS = ['lattice', 'polar', 'crest', 'rung', 'needle'] as const;
+
+describe('PLAYER_CATALOG coming soon scaffolding', () => {
+  it('includes the five coming-soon games', () => {
+    const byId = new Map(listPlayerGames().map((g) => [g.id, g]));
+    for (const id of COMING_SOON_IDS) {
+      const entry = byId.get(id);
+      expect(entry, id).toBeDefined();
+      expect(entry!.status).toBe('coming_soon');
+      expect(isCatalogEntryUnlocked(entry!, true)).toBe(false);
+    }
+  });
+});
 
 describe('isCatalogEntryUnlocked', () => {
   it('unlocks live for everyone', () => {

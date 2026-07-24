@@ -202,6 +202,20 @@ function ModeRail({ gameId }: { gameId: string }) {
   );
 }
 
+function KeepOutTape({ label }: { label: string }) {
+  const repeat = Array.from({ length: 8 }, () => label).join('  ·  ');
+  return (
+    <div className="home-game-row__tape" aria-hidden="true">
+      <div className="home-game-row__tape-band home-game-row__tape-band--a">
+        <span className="home-game-row__tape-text">{repeat}</span>
+      </div>
+      <div className="home-game-row__tape-band home-game-row__tape-band--b">
+        <span className="home-game-row__tape-text">{repeat}</span>
+      </div>
+    </div>
+  );
+}
+
 function GameRow({
   entry,
   index,
@@ -211,12 +225,17 @@ function GameRow({
   index: number;
   unlocked: boolean;
 }) {
+  const soonLabel = entry.status === 'beta' ? 'BETA' : 'COMING SOON';
+  const soonAnnounce = entry.status === 'beta' ? 'Beta' : 'Coming soon';
+
   return (
     <li
       className={`home-game-row encore-enter--fast${unlocked ? '' : ' home-game-row--soon'}`}
       style={enterDelay(index)}
       aria-disabled={unlocked ? undefined : true}
+      aria-label={unlocked ? undefined : `${entry.displayName}, ${soonAnnounce}`}
     >
+      {!unlocked ? <KeepOutTape label={soonLabel} /> : null}
       <div className="home-game-row__copy">
         <div className="home-game-row__titles">
           <h3 className="home-game-row__name">{entry.displayName}</h3>
@@ -227,9 +246,7 @@ function GameRow({
       {unlocked ? (
         <ModeRail gameId={entry.id} />
       ) : (
-        <span className="home-game-row__status">
-          {entry.status === 'beta' ? 'Beta' : 'Coming soon'}
-        </span>
+        <span className="home-game-row__status home-game-row__status--sr">{soonAnnounce}</span>
       )}
     </li>
   );

@@ -49,6 +49,41 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     blurb: 'Trace paths that spell every word - cover the grid once.',
     status: 'live',
   },
+  {
+    id: 'lattice',
+    displayName: 'Lattice',
+    genre: 'Number grid',
+    blurb: 'Fill every row, column, and box with digits once - no repeats.',
+    status: 'coming_soon',
+  },
+  {
+    id: 'polar',
+    displayName: 'Polar',
+    genre: 'Binary tiles',
+    blurb: 'Paint cells with two values - balance the grid and avoid runs of three.',
+    status: 'coming_soon',
+  },
+  {
+    id: 'crest',
+    displayName: 'Crest',
+    genre: 'Placement',
+    blurb: 'Place marks so none share a row, column, or diagonal.',
+    status: 'coming_soon',
+  },
+  {
+    id: 'rung',
+    displayName: 'Rung',
+    genre: 'Word ladder',
+    blurb: 'Climb the ladder - change one letter at a time to reach the top.',
+    status: 'coming_soon',
+  },
+  {
+    id: 'needle',
+    displayName: 'Needle',
+    genre: 'Category guess',
+    blurb: 'Use the clues to narrow in on the shared category.',
+    status: 'coming_soon',
+  },
 ];
 
 export function listPlayerGames(): readonly PlayerCatalogEntry[] {
