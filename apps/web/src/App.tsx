@@ -24,6 +24,7 @@ import { PrivacyPage } from './routes/privacy.js';
 import { AdminProduct } from './routes/admin/product.js';
 import { AdminVisitor } from './routes/admin/visitor.js';
 import { AccountPage } from './routes/account.js';
+import { LeaderboardPage } from './routes/leaderboard.js';
 
 export function App() {
   return (
@@ -31,6 +32,7 @@ export function App() {
       <Route path="/" element={<Home />} />
       <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="/account" element={<AccountPage />} />
+      <Route path="/leaderboard" element={<LeaderboardPage />} />
       <Route path="/auth" element={<AuthSignIn />} />
       <Route path="/auth/sign-up" element={<AuthSignUp />} />
       <Route path="/auth/verify" element={<AuthVerify />} />
@@ -53,6 +55,7 @@ export function App() {
       </Route>
       <Route path="/:game/catalogue" element={<CataloguePage />} />
       <Route path="/:game/settings" element={<GameSettingsPage />} />
+      <Route path="/:game/leaderboard" element={<LeaderboardPage />} />
       <Route path="/:game" element={<DailyGame />} />
       <Route path="/:game/practice" element={<PracticeGame />} />
       <Route path="/:game/archive" element={<ArchiveGame />} />

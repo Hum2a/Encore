@@ -309,7 +309,8 @@ export function VictorySheet({
           <div className="encore-sheet__form" role="status">
             <p className="encore-sheet__form-label">Progress saved</p>
             <p className="encore-sheet__lede">
-              Signed in as <strong>{signedInAs}</strong> — your streaks and wins sync to this account.
+              Signed in as <strong>{signedInAs}</strong> — your streaks and wins sync to this
+              account.
             </p>
           </div>
         ) : null}

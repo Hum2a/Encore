@@ -2,6 +2,8 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PasswordField } from '../components/password-field.js';
 import { accountFetch, getAuthUser, signOut, type AuthUser } from '../lib/auth.js';
+import { fetchLeaderboardProfile, updateLeaderboardProfile } from '../lib/leaderboard-api.js';
+import type { LeaderboardProfile } from '@encore/shared';
 
 function formatSessionTime(raw: unknown): string {
   if (!raw) return '—';
@@ -32,6 +34,9 @@ export function AccountPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [newEmail, setNewEmail] = useState('');
   const [twoFactorBusy, setTwoFactorBusy] = useState(false);
+  const [lbProfile, setLbProfile] = useState<LeaderboardProfile | null>(null);
+  const [lbName, setLbName] = useState('');
+  const [lbOptIn, setLbOptIn] = useState(false);
 
   useEffect(() => {
     void getAuthUser()
@@ -43,6 +48,13 @@ export function AccountPage() {
       .catch(() => navigate('/auth?next=/account', { replace: true }));
     void accountFetch<{ sessions: Record<string, unknown>[] }>('/sessions')
       .then((r) => setSessions(r.sessions))
+      .catch(() => undefined);
+    void fetchLeaderboardProfile()
+      .then((p) => {
+        setLbProfile(p);
+        setLbName(p.displayName);
+        setLbOptIn(p.optIn);
+      })
       .catch(() => undefined);
   }, [navigate]);
 
@@ -104,6 +116,23 @@ export function AccountPage() {
     }
   }
 
+  async function onLeaderboard(e: FormEvent) {
+    e.preventDefault();
+    setErr(null);
+    try {
+      const profile = await updateLeaderboardProfile({
+        displayName: lbName,
+        optIn: lbOptIn,
+      });
+      setLbProfile(profile);
+      setLbName(profile.displayName);
+      setLbOptIn(profile.optIn);
+      setMsg(profile.optIn ? 'Leaderboard profile saved' : 'Opted out — rankings removed');
+    } catch (ex) {
+      setErr(ex instanceof Error ? ex.message : 'Leaderboard update failed');
+    }
+  }
+
   return (
     <div className="account-page">
       <header className="account-page__hero encore-enter">
@@ -161,9 +190,15 @@ export function AccountPage() {
         </div>
       )}
 
-      <nav className="account-page__nav encore-enter encore-enter-delay-1" aria-label="Account sections">
+      <nav
+        className="account-page__nav encore-enter encore-enter-delay-1"
+        aria-label="Account sections"
+      >
         <a className="account-chip encore-focus-ring" href="#profile">
           Profile
+        </a>
+        <a className="account-chip encore-focus-ring" href="#leaderboard">
+          Leaderboard
         </a>
         <a className="account-chip encore-focus-ring" href="#security">
           Security
@@ -220,6 +255,46 @@ export function AccountPage() {
           </form>
         </section>
 
+        <section id="leaderboard" className="account-card encore-enter encore-enter-delay-2">
+          <h2 className="account-card__title">Leaderboard</h2>
+          <p className="account-card__lede">
+            Opt in to appear on Global and Friends boards for daily puzzles. Practice never ranks.
+          </p>
+          <form className="account-card__form" onSubmit={(e) => void onLeaderboard(e)}>
+            <label htmlFor="lb-display">Public display name</label>
+            <input
+              id="lb-display"
+              value={lbName}
+              onChange={(e) => setLbName(e.target.value)}
+              maxLength={40}
+              placeholder="Player"
+              autoComplete="nickname"
+            />
+            <label className="account-card__check" htmlFor="lb-optin">
+              <input
+                id="lb-optin"
+                type="checkbox"
+                checked={lbOptIn}
+                onChange={(e) => setLbOptIn(e.target.checked)}
+              />
+              Show me on leaderboards
+            </label>
+            {lbProfile?.optedAt ? (
+              <p className="account-card__empty">
+                Opted in {new Date(lbProfile.optedAt).toLocaleDateString()}
+              </p>
+            ) : null}
+            <div className="account-card__actions">
+              <button type="submit" className="account-btn account-btn--primary encore-focus-ring">
+                Save leaderboard
+              </button>
+              <Link to="/zip/leaderboard" className="account-btn encore-focus-ring">
+                View boards
+              </Link>
+            </div>
+          </form>
+        </section>
+
         <section id="security" className="account-card encore-enter encore-enter-delay-3">
           <h2 className="account-card__title">Security</h2>
           <p className="account-card__lede">Update your password. Use a unique passphrase.</p>
@@ -268,7 +343,9 @@ export function AccountPage() {
               {sessions.map((s) => (
                 <li key={String(s.id)} className="account-session">
                   <div className="account-session__meta">
-                    <span className="account-session__id admin-mono">{String(s.id).slice(0, 8)}</span>
+                    <span className="account-session__id admin-mono">
+                      {String(s.id).slice(0, 8)}
+                    </span>
                     <span className="account-session__time">
                       {formatSessionTime(s.updatedAt ?? s.createdAt)}
                     </span>

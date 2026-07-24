@@ -43,6 +43,11 @@ import {
   searchVisitors,
 } from '../services/analytics-admin.js';
 import { exportIdentityBundle, hardPurgeUser } from '../services/account.js';
+import {
+  adminForceOptOut,
+  adminHideLeaderboardUser,
+  getLeaderboardProfile,
+} from '../services/leaderboard.js';
 import { withAdminDb } from '../db/client.js';
 import {
   sendMagicLinkEmail,
@@ -342,7 +347,8 @@ admin.put('/content/daily', async (c) => {
 });
 
 admin.delete('/content/pool', async (c) => {
-  if (!requireDeveloper(c)) return c.json({ error: 'Developer required', code: 'DEVELOPER_REQUIRED' }, 403);
+  if (!requireDeveloper(c))
+    return c.json({ error: 'Developer required', code: 'DEVELOPER_REQUIRED' }, 403);
   const actorId = c.get('userId');
   if (!actorId) return c.json({ error: 'Unauthorized' }, 401);
   const gameId = c.req.query('game') || undefined;
@@ -355,7 +361,8 @@ admin.get('/email/events', async (c) => {
 });
 
 admin.post('/email/smoke', async (c) => {
-  if (!requireDeveloper(c)) return c.json({ error: 'Developer required', code: 'DEVELOPER_REQUIRED' }, 403);
+  if (!requireDeveloper(c))
+    return c.json({ error: 'Developer required', code: 'DEVELOPER_REQUIRED' }, 403);
   const body = await c.req.json().catch(() => ({}));
   const to = String(body.to ?? '').trim();
   if (!to.includes('@')) return c.json({ error: 'Valid to email required' }, 400);
@@ -390,12 +397,14 @@ admin.post('/devtools/tests/rls', async (c) => {
   }
   // Worker cannot spawn vitest; return a live catalog probe instead.
   const diag = await getDiagnostics(c.get('db'), c.env);
-  const passed =
-    diag.poolOk && diag.forceRlsTables >= 18 && diag.encoreAppAuthDenied;
+  const passed = diag.poolOk && diag.forceRlsTables >= 18 && diag.encoreAppAuthDenied;
   const actorId = c.get('userId');
   if (actorId) {
     await withAdminDb(c.get('db'), async (q) => {
-      await writeAudit(q, actorId, 'devtools.tests.rls', 'diagnostics', undefined, { passed, diag });
+      await writeAudit(q, actorId, 'devtools.tests.rls', 'diagnostics', undefined, {
+        passed,
+        diag,
+      });
     });
   }
   return c.json({
@@ -413,7 +422,9 @@ admin.post('/devtools/tests/rls', async (c) => {
 /** Assignable roles for the current actor (UI helper). */
 admin.get('/roles/assignable', (c) => {
   const actor = parseRole(c.get('role'));
-  const assignable = (['user', 'admin', 'developer'] as const).filter((r) => canAssignRole(actor, r));
+  const assignable = (['user', 'admin', 'developer'] as const).filter((r) =>
+    canAssignRole(actor, r),
+  );
   return c.json({ assignable });
 });
 
@@ -430,6 +441,35 @@ admin.delete('/users/:id/gdpr', async (c) => {
   await hardPurgeUser(c.get('db'), id);
   await withAdminDb(c.get('db'), async (q) => {
     await writeAudit(q, actorId, 'user.gdpr.purge', 'user', id, {});
+  });
+  return c.json({ ok: true });
+});
+
+admin.get('/leaderboard/:userId', async (c) => {
+  const profile = await getLeaderboardProfile(c.get('db'), c.req.param('userId'));
+  return c.json(profile);
+});
+
+admin.post('/leaderboard/:userId/hide', async (c) => {
+  const actorId = c.get('userId');
+  if (!actorId) return c.json({ error: 'Unauthorized' }, 401);
+  const body = await c.req.json().catch(() => ({}));
+  const hidden = body.hidden !== false;
+  const userId = c.req.param('userId');
+  await adminHideLeaderboardUser(c.get('db'), userId, hidden);
+  await withAdminDb(c.get('db'), async (q) => {
+    await writeAudit(q, actorId, 'leaderboard.hide', 'user', userId, { hidden });
+  });
+  return c.json({ ok: true, hidden });
+});
+
+admin.post('/leaderboard/:userId/opt-out', async (c) => {
+  const actorId = c.get('userId');
+  if (!actorId) return c.json({ error: 'Unauthorized' }, 401);
+  const userId = c.req.param('userId');
+  await adminForceOptOut(c.get('db'), userId);
+  await withAdminDb(c.get('db'), async (q) => {
+    await writeAudit(q, actorId, 'leaderboard.force_opt_out', 'user', userId, {});
   });
   return c.json({ ok: true });
 });

@@ -48,10 +48,7 @@ import { findNextCataloguePlay } from '../lib/catalogue.js';
 import { markCatalogueCompleted, ZIP_CATALOGUE_VERSION } from '../lib/catalogue-progress.js';
 import { getAuthUser, signInWithMagicLink, type AuthUser } from '../lib/auth.js';
 import { completePlay, startPlay } from '../lib/plays.js';
-import {
-  fetchLeaderboardProfile,
-  fetchMyLeaderboardEntry,
-} from '../lib/leaderboard-api.js';
+import { fetchLeaderboardProfile, fetchMyLeaderboardEntry } from '../lib/leaderboard-api.js';
 import { fetchStats } from '../lib/stats.js';
 import { ensureSession } from '../lib/session.js';
 import { useDevTools } from '../lib/dev-mode.js';
@@ -131,7 +128,6 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const practiceSeedParam = searchParams.get('seed');
   const [puzzle, setPuzzle] = useState<unknown>(null);
   const [hintsUsed, setHintsUsed] = useState(0);
-  const [moveCount, setMoveCount] = useState(0);
   const [shakeToken, setShakeToken] = useState(0);
   const [deadEndMsg, setDeadEndMsg] = useState<string | null>(null);
   const [replayPath, setReplayPath] = useState<number[] | null>(null);
@@ -203,7 +199,6 @@ export function GameHost({ mode }: { mode: GameMode }) {
     setElapsedMs(0);
     elapsedRef.current = 0;
     setHintsUsed(0);
-    setMoveCount(0);
     hintsUsedRef.current = 0;
     moveCountRef.current = 0;
     setDeadEndMsg(null);
@@ -373,13 +368,17 @@ export function GameHost({ mode }: { mode: GameMode }) {
         setElapsedMs(0);
         elapsedRef.current = 0;
         setHintsUsed(0);
-        setMoveCount(0);
         hintsUsedRef.current = 0;
         moveCountRef.current = 0;
         setDeadEndMsg(null);
         setReplayPath(null);
         activeStorageKeyRef.current = storageKey;
-        if (mode === 'practice' && !practiceToken && !practiceSeedParam && typeof window !== 'undefined') {
+        if (
+          mode === 'practice' &&
+          !practiceToken &&
+          !practiceSeedParam &&
+          typeof window !== 'undefined'
+        ) {
           const url = new URL(window.location.href);
           url.searchParams.set('seed', token);
           url.searchParams.set('difficulty', difficulty);
@@ -467,7 +466,6 @@ export function GameHost({ mode }: { mode: GameMode }) {
       const m = move as { type?: string };
       if (m.type === 'extend') {
         moveCountRef.current += 1;
-        setMoveCount(moveCountRef.current);
       }
       if (game === 'zip' && playIdRef.current) {
         const zip = result.state as ZipPlayState;
@@ -541,9 +539,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
                       gameId: game,
                       board: 'daily',
                       difficulty:
-                        difficulty === 'easy' ||
-                        difficulty === 'medium' ||
-                        difficulty === 'hard'
+                        difficulty === 'easy' || difficulty === 'medium' || difficulty === 'hard'
                           ? difficulty
                           : 'easy',
                       ...(date ? { date } : {}),
@@ -562,11 +558,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
         }
       } else if (game === 'zip') {
         const zip = result.state as ZipPlayState;
-        if (
-          zipPrefs.coachHints &&
-          legalExtends(zip).length === 0 &&
-          zip.path.length > 1
-        ) {
+        if (zipPrefs.coachHints && legalExtends(zip).length === 0 && zip.path.length > 1) {
           setDeadEndMsg('No moves left — try Undo.');
         } else {
           setDeadEndMsg(null);
@@ -732,7 +724,6 @@ export function GameHost({ mode }: { mode: GameMode }) {
       setElapsedMs(0);
       elapsedRef.current = 0;
       setHintsUsed(0);
-      setMoveCount(0);
       hintsUsedRef.current = 0;
       moveCountRef.current = 0;
       setGenerationEpoch((e) => e + 1);
@@ -751,8 +742,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
     const s = (total % 60).toString().padStart(2, '0');
     const streak = stats?.currentStreak ?? 0;
     const day = date ?? todayIso();
-    const grid =
-      difficulty === 'hard' ? '7×7' : difficulty === 'medium' ? '6×6' : '5×5';
+    const grid = difficulty === 'hard' ? '7×7' : difficulty === 'medium' ? '6×6' : '5×5';
     return `Encore Zip · ${day}\n${grid} · ${m}:${s}${streak ? ` · streak ${streak}` : ''}${hintsUsed ? ` · ${hintsUsed} hint${hintsUsed === 1 ? '' : 's'}` : ''}`;
   }, [isZip, solved, elapsedMs, stats?.currentStreak, date, difficulty, hintsUsed]);
 

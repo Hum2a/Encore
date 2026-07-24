@@ -1,13 +1,10 @@
 #!/usr/bin/env node
 import { relative } from 'node:path';
-import { fromRoot, root } from './lib/paths.mjs';
+import { root } from './lib/paths.mjs';
 import { generateMissingKeys } from './lib/keys.mjs';
 import { ENCORE_ENVS, envFilePath, mirrorDevVarsToApi } from './lib/env-files.mjs';
 
-const paths = ENCORE_ENVS.flatMap((env) => [
-  envFilePath('env', env),
-  envFilePath('dev.vars', env),
-]);
+const paths = ENCORE_ENVS.flatMap((env) => [envFilePath('env', env), envFilePath('dev.vars', env)]);
 
 const added = generateMissingKeys(...paths);
 mirrorDevVarsToApi();

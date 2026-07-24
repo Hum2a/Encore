@@ -27,6 +27,7 @@ See [decisions/](decisions/) for ADRs:
 - [0009 — Admin panel](decisions/0009-admin-panel.md)
 - [0010 — First-party analytics](decisions/0010-first-party-analytics.md)
 - [0011 — Auth hardening](decisions/0011-auth-hardening.md)
+- [0012 — Leaderboards](decisions/0012-leaderboards.md)
 
 ## API reference
 
