@@ -344,9 +344,6 @@ export function Home() {
           >
             Choose a game
           </a>
-          <Link className="home-cta home-cta--secondary" to="/stitch">
-            Play Stitch today
-          </Link>
         </div>
       </header>
 
