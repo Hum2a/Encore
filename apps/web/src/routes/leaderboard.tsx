@@ -8,6 +8,7 @@ import type {
 } from '@encore/shared';
 import { difficultySchema } from '@encore/shared';
 import { fetchGameCatalogue, type CataloguePuzzle } from '../lib/catalogue.js';
+import { catalogueVersionForGame } from '../lib/catalogue-progress.js';
 import { getAuthUser } from '../lib/auth.js';
 import {
   acceptFriend,
@@ -40,7 +41,7 @@ function todayIso(): string {
 }
 
 function defaultCatalogVersion(gameId: string): string {
-  return gameId === 'wend' ? 'wend-v1' : 'zip-v2';
+  return catalogueVersionForGame(gameId);
 }
 
 function boardColumns(board: LeaderboardBoard): [string, string] {
@@ -92,8 +93,7 @@ export function LeaderboardPage() {
   const difficulty: Difficulty = difficultyParsed.success ? difficultyParsed.data : 'easy';
   const streakMetric = searchParams.get('streakMetric') === 'max' ? 'max' : 'current';
   const token = searchParams.get('token') ?? '';
-  const catalogVersion =
-    searchParams.get('catalogVersion') ?? defaultCatalogVersion(game);
+  const catalogVersion = searchParams.get('catalogVersion') ?? defaultCatalogVersion(game);
 
   const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
   const [viewerRank, setViewerRank] = useState<number | null>(null);
@@ -291,8 +291,7 @@ export function LeaderboardPage() {
       <div className="lb-page__filters encore-enter encore-enter-delay-1">
         <div className="lb-tabs" role="tablist" aria-label="Board">
           {BOARDS.map((b) => {
-            const active =
-              board === b.id || (b.id === 'catalogue_stats' && board === 'catalogue');
+            const active = board === b.id || (b.id === 'catalogue_stats' && board === 'catalogue');
             return (
               <button
                 key={b.id}

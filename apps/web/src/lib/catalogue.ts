@@ -3,7 +3,7 @@ import {
   endlessUnlocked,
   getCatalogueProgress,
   curatedClearedCount,
-  ZIP_CATALOGUE_VERSION,
+  catalogueVersionForGame,
   type CatalogueProgress,
 } from './catalogue-progress.js';
 
@@ -38,7 +38,12 @@ const cataloguePromise = new Map<string, Promise<CatalogueFile>>();
 const CATALOGUE_PATH: Record<string, string> = {
   zip: '/catalogues/zip-v2.json',
   wend: '/catalogues/wend-v1.json',
+  patches: '/catalogues/patches-v1.json',
 };
+
+export function hasGameCatalogue(gameId: string): boolean {
+  return gameId in CATALOGUE_PATH;
+}
 
 export async function fetchZipCatalogue(): Promise<CatalogueFile> {
   return fetchGameCatalogue('zip');
@@ -98,7 +103,7 @@ export async function findNextCataloguePlay(
   preferredDifficulty?: CatalogueDifficulty | null,
 ): Promise<NextCataloguePlay | null> {
   const catalog = await fetchGameCatalogue(gameId);
-  const version = gameId === 'wend' ? 'wend-v1' : ZIP_CATALOGUE_VERSION;
+  const version = catalogueVersionForGame(gameId);
   const progress = await getCatalogueProgress(gameId, version);
   const curated = catalog.puzzles;
   const curatedTokens = curated.map((p) => p.token);
@@ -151,7 +156,42 @@ export async function findNextCataloguePlay(
 }
 
 export function isCuratedCatalogueToken(token: string): boolean {
-  return token.startsWith('zip-cat-v2-') || token.startsWith('wend-cat-v1-');
+  return (
+    token.startsWith('zip-cat-v2-') ||
+    token.startsWith('wend-cat-v1-') ||
+    token.startsWith('patches-cat-v1-')
+  );
+}
+
+/** Band sizes used when assigning sequential catalogue `#id` (must match catalogue scripts). */
+const CATALOGUE_BAND_EASY: Record<string, number> = {
+  zip: 400,
+  patches: 400,
+  wend: 40,
+};
+const CATALOGUE_BAND_MEDIUM: Record<string, number> = {
+  zip: 400,
+  patches: 400,
+  wend: 40,
+};
+
+/**
+ * Display id for a curated token (`#12`), matching catalogue list numbering.
+ * Returns null for non-curated / unparseable tokens.
+ */
+export function curatedCataloguePuzzleId(token: string): number | null {
+  const m = /^(zip-cat-v2|wend-cat-v1|patches-cat-v1)-(easy|medium|hard)-(\d{4})$/.exec(token);
+  if (!m) return null;
+  const prefix = m[1]!;
+  const difficulty = m[2] as CatalogueDifficulty;
+  const index = Number(m[3]);
+  if (!Number.isInteger(index) || index < 0) return null;
+  const gameId = prefix.startsWith('zip') ? 'zip' : prefix.startsWith('wend') ? 'wend' : 'patches';
+  const easyN = CATALOGUE_BAND_EASY[gameId] ?? 400;
+  const mediumN = CATALOGUE_BAND_MEDIUM[gameId] ?? 400;
+  if (difficulty === 'easy') return index + 1;
+  if (difficulty === 'medium') return easyN + index + 1;
+  return easyN + mediumN + index + 1;
 }
 
 export type { CatalogueProgress };

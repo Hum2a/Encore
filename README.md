@@ -66,4 +66,4 @@ See [ENV.md](ENV.md) for per-env `.env` / `.dev.vars` files, secrets, and hostna
 
 ## Phase
 
-Platform through **P4+** (persistence, Better Auth, RLS, admin, analytics) is in place. Auth hardening (account settings, abuse controls, short sessions, optional Google / MFA) ships with migrations `0005`–`0006`. Games (Zip + Wend live; Patches TBD) remain guest-playable.
+Platform through **P4+** (persistence, Better Auth, RLS, admin, analytics) is in place. Auth hardening (account settings, abuse controls, short sessions, optional Google / MFA) ships with migrations `0005`–`0006`. Games (Zip, Patches, Wend) remain guest-playable.
