@@ -8,6 +8,7 @@ import {
   type WeavePuzzle,
 } from '@encore/game-weave';
 import type { QuiltPlayState, QuiltPuzzle } from '@encore/game-quilt';
+import type { LatticePlayState, LatticePuzzle } from '@encore/game-lattice';
 import {
   AppShell,
   BottomBar,
@@ -90,7 +91,12 @@ function todayIso(): string {
 
 function defaultDifficulty(gameId: string, fromQuery: string | null): string {
   if (fromQuery) return fromQuery;
-  return gameId === 'stitch' || gameId === 'weave' || gameId === 'quilt' ? 'easy' : 'medium';
+  return gameId === 'stitch' ||
+    gameId === 'weave' ||
+    gameId === 'quilt' ||
+    gameId === 'lattice'
+    ? 'easy'
+    : 'medium';
 }
 
 function canUndoGame(gameId: string, playState: unknown): boolean {
@@ -105,6 +111,9 @@ function canUndoGame(gameId: string, playState: unknown): boolean {
   }
   if (gameId === 'quilt') {
     return ((playState as QuiltPlayState).history?.length ?? 0) > 0;
+  }
+  if (gameId === 'lattice') {
+    return ((playState as LatticePlayState).history?.length ?? 0) > 0;
   }
   return false;
 }
@@ -140,6 +149,19 @@ function isValidPatchesSaved(saved: PersistedState): boolean {
   if (typeof p.rows !== 'number' || typeof p.cols !== 'number') return false;
   if (!Array.isArray(p.clues) || p.clues.length < 1) return false;
   if (!Array.isArray(s.regions) || s.regions.length !== p.clues.length) return false;
+  if (!Array.isArray(s.history)) return false;
+  return true;
+}
+
+function isValidLatticeSaved(saved: PersistedState): boolean {
+  const p = saved.puzzle as LatticePuzzle | null;
+  const s = saved.playState as LatticePlayState | null;
+  if (!p || !s) return false;
+  if (p.size !== 6) return false;
+  if (!Array.isArray(p.givens) || p.givens.length !== 36) return false;
+  if (!Array.isArray(s.board) || s.board.length !== 36) return false;
+  if (!Array.isArray(s.notes) || s.notes.length !== 36) return false;
+  if (!Array.isArray(s.solution) || s.solution.length !== 36) return false;
   if (!Array.isArray(s.history)) return false;
   return true;
 }
@@ -200,7 +222,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const isStitch = game === 'stitch';
   const isWeave = game === 'weave';
   const isQuilt = game === 'quilt';
-  const isPathShell = isStitch || isWeave || isQuilt;
+  const isLattice = game === 'lattice';
+  const isPathShell = isStitch || isWeave || isQuilt || isLattice;
   const practiceToken = mode === 'practice' ? searchParams.get('token') : null;
   const practiceTokenRef = useRef<string | null>(practiceToken);
   practiceTokenRef.current = practiceToken;
@@ -362,7 +385,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
               ? isValidWendSaved(saved)
               : game === 'quilt'
                 ? isValidPatchesSaved(saved)
-                : Boolean(saved.puzzle && saved.playState);
+                : game === 'lattice'
+                  ? isValidLatticeSaved(saved)
+                  : Boolean(saved.puzzle && saved.playState);
         if (ok) {
           setPuzzle(saved.puzzle);
           setPlayState(saved.playState);
@@ -713,7 +738,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
       return;
     }
-    if (game === 'quilt') {
+    if (game === 'quilt' || game === 'lattice') {
       const result = mod.applyMove(current, { type: 'undo' });
       if (result.valid) {
         playStateRef.current = result.state;
@@ -731,7 +756,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const onReset = useCallback(() => {
     if (!puzzle || !gameModule) return;
     const next =
-      game === 'stitch' || game === 'weave' || game === 'quilt'
+      game === 'stitch' || game === 'weave' || game === 'quilt' || game === 'lattice'
         ? gameModule.applyMove(gameModule.init(puzzle), { type: 'reset' }).state
         : gameModule.init(puzzle);
     playStateRef.current = next;
@@ -976,15 +1001,23 @@ export function GameHost({ mode }: { mode: GameMode }) {
             ? 'Generating Weave…'
             : isQuilt
               ? 'Generating Quilt…'
-              : 'Loading puzzle…'}
+              : isLattice
+                ? 'Generating Lattice…'
+                : 'Loading puzzle…'}
       </p>
     );
   }
 
   const Board = BoardComponent;
 
-  const showNext = isPathShell;
-  const shellName = isWeave ? 'Weave' : isQuilt ? 'Quilt' : 'Stitch';
+  const showNext = isStitch || isWeave || isQuilt;
+  const shellName = isWeave
+    ? 'Weave'
+    : isQuilt
+      ? 'Quilt'
+      : isLattice
+        ? 'Lattice'
+        : 'Stitch';
   /** Stitch/Quilt share encore-shell chrome; Weave has weave-shell. */
   const shellPrefix = isWeave ? 'weave' : 'encore';
   const shellCss = isWeave
@@ -1213,6 +1246,12 @@ export function GameHost({ mode }: { mode: GameMode }) {
                   you can drag again to resize. Chip shape shows square / tall / wide / any; a
                   number is the required size (dashed border = not matching yet). Long-press a seed
                   to clear. Keyboard: <kbd>U</kbd> undo, <kbd>H</kbd> hint.
+                </p>
+              ) : isLattice ? (
+                <p>
+                  Fill the 6×6 grid so every row, column, and 2×3 box contains digits 1–6 once. Tap a
+                  cell, then a digit. Toggle Notes for pencil marks. Keyboard: <kbd>U</kbd> undo,{' '}
+                  <kbd>H</kbd> hint.
                 </p>
               ) : (
                 <p>

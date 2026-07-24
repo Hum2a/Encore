@@ -19,8 +19,11 @@ export type BetaFlagDef = {
  * (`users.is_beta_tester`); staff roles do not imply access.
  */
 export const BETA_FLAGS: readonly BetaFlagDef[] = [
-  // Example shape (not active):
-  // { id: 'catalog.example', description: 'Example beta catalog game', status: 'beta' },
+  {
+    id: 'catalog.lattice',
+    description: 'Lattice early access (6×6 digit grid)',
+    status: 'beta',
+  },
 ];
 
 export const betaFlagIdSchema = z.string().min(1).max(128);

@@ -175,11 +175,12 @@ function ModeIconTile({
 }
 
 function ModeRail({ gameId }: { gameId: string }) {
+  const showCatalogue = hasGameCatalogue(gameId);
   return (
     <div className="home-mode-rail" role="group" aria-label={`${gameId} play modes`}>
       <div className="home-mode-rail__primary">
         <TodayTile gameId={gameId} />
-        <CatalogueTile gameId={gameId} />
+        {showCatalogue ? <CatalogueTile gameId={gameId} /> : null}
       </div>
       <div className="home-mode-rail__secondary">
         <ModeIconTile

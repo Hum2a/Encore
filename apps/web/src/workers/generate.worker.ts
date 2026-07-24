@@ -2,12 +2,14 @@ import { dailySeed, practiceSeed, stubGameModule } from '@encore/engine-core';
 import { stitchGameModule } from '@encore/game-stitch';
 import { weaveGameModule } from '@encore/game-weave';
 import { quiltGameModule } from '@encore/game-quilt';
+import { latticeGameModule } from '@encore/game-lattice';
 
 const modules = {
   stub: stubGameModule,
   stitch: stitchGameModule,
   weave: weaveGameModule,
   quilt: quiltGameModule,
+  lattice: latticeGameModule,
 } as const;
 
 self.onmessage = (event: MessageEvent) => {

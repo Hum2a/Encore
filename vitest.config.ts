@@ -10,6 +10,7 @@ export default defineConfig({
       'packages/game-stitch',
       'packages/game-weave',
       'packages/game-quilt',
+      'packages/game-lattice',
       'packages/ui-kit',
       'tooling/pool-generator',
       'apps/web',

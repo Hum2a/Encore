@@ -12,6 +12,7 @@
       "@encore/game-stitch",
       "@encore/game-weave",
       "@encore/game-quilt",
+      "@encore/game-lattice",
       "@encore/web",
       "@encore/api",
       "@encore/pool-generator"

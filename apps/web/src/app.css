@@ -1839,6 +1839,161 @@ body {
   min-height: 48px;
 }
 
+/* Lattice */
+.lattice-board {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  width: min(100%, 22rem);
+  margin: 0 auto;
+}
+
+.lattice-board__grid {
+  touch-action: none;
+  user-select: none;
+}
+
+.lattice-cell {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-right: 1px solid var(--encore-border);
+  border-bottom: 1px solid var(--encore-border);
+  background: var(--encore-surface);
+  box-sizing: border-box;
+}
+
+.lattice-cell--box-r {
+  border-right-width: 2px;
+  border-right-color: var(--encore-ink);
+}
+
+.lattice-cell--box-b {
+  border-bottom-width: 2px;
+  border-bottom-color: var(--encore-ink);
+}
+
+.lattice-cell--selected {
+  background: color-mix(in srgb, var(--encore-focus) 18%, var(--encore-surface));
+  box-shadow: inset 0 0 0 2px var(--encore-focus);
+}
+
+.lattice-cell--conflict {
+  background: color-mix(in srgb, var(--encore-danger) 12%, var(--encore-surface));
+}
+
+.lattice-cell--conflict.lattice-cell--selected {
+  background: color-mix(in srgb, var(--encore-danger) 16%, var(--encore-focus) 12%, var(--encore-surface));
+}
+
+.lattice-cell__digit {
+  font-family: var(--encore-font-display);
+  font-size: clamp(1.15rem, 4.5vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--encore-ink);
+}
+
+.lattice-cell__digit--given {
+  color: color-mix(in srgb, var(--encore-ink) 72%, var(--encore-muted));
+  font-weight: 700;
+}
+
+.lattice-cell__notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  width: 100%;
+  height: 100%;
+  padding: 0.12rem;
+  font-size: 0.55rem;
+  line-height: 1;
+  color: var(--encore-muted);
+  font-weight: 600;
+}
+
+.lattice-cell__notes span {
+  display: grid;
+  place-items: center;
+}
+
+.lattice-cell__peek {
+  opacity: 0.35;
+  font-family: var(--encore-font-display);
+  font-size: 1.2rem;
+}
+
+.lattice-toolbar {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.lattice-tool {
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--encore-border);
+  border-radius: 999px;
+  background: var(--encore-surface);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: var(--encore-ink);
+}
+
+.lattice-tool:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lattice-tool--active {
+  border-color: var(--encore-ink);
+  background: color-mix(in srgb, var(--encore-ink) 8%, var(--encore-surface));
+}
+
+.lattice-tool__state {
+  color: var(--encore-muted);
+  font-weight: 500;
+  margin-left: 0.25rem;
+}
+
+.lattice-pad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.lattice-pad__btn {
+  min-height: 48px;
+  border: 1px solid var(--encore-border);
+  border-radius: calc(var(--encore-radius) + 2px);
+  background: var(--encore-surface);
+  font-family: var(--encore-font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--encore-ink);
+}
+
+.lattice-pad__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.lattice-pad__btn--util {
+  font-size: 1rem;
+  font-family: var(--encore-font-ui, inherit);
+}
+
+.lattice-board--assistive .lattice-pad__btn,
+.lattice-board--assistive .lattice-tool {
+  min-height: 52px;
+}
+
 .archive-heat__grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));

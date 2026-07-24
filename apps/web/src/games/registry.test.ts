@@ -30,10 +30,10 @@ const beta: PlayerCatalogEntry = {
   betaFlag: 'catalog.example',
 };
 
-const COMING_SOON_IDS = ['lattice', 'polar', 'crest', 'rung', 'needle'] as const;
+const COMING_SOON_IDS = ['polar', 'crest', 'rung', 'needle'] as const;
 
 describe('PLAYER_CATALOG coming soon scaffolding', () => {
-  it('includes the five coming-soon games', () => {
+  it('includes the coming-soon games', () => {
     const byId = new Map(listPlayerGames().map((g) => [g.id, g]));
     for (const id of COMING_SOON_IDS) {
       const entry = byId.get(id);
@@ -41,6 +41,14 @@ describe('PLAYER_CATALOG coming soon scaffolding', () => {
       expect(entry!.status).toBe('coming_soon');
       expect(isCatalogEntryUnlocked(entry!, true)).toBe(false);
     }
+  });
+
+  it('exposes Lattice as beta with catalog.lattice', () => {
+    const lattice = listPlayerGames().find((g) => g.id === 'lattice');
+    expect(lattice).toBeDefined();
+    expect(lattice!.status).toBe('beta');
+    expect(lattice!.betaFlag).toBe('catalog.lattice');
+    expect(isCatalogEntryUnlocked(lattice!, false)).toBe(false);
   });
 });
 

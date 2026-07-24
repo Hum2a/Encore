@@ -3,6 +3,7 @@ import { hasBetaFlag, type BetaFlagDef } from '@encore/shared';
 import { stitchGameModule } from '@encore/game-stitch';
 import { weaveGameModule } from '@encore/game-weave';
 import { quiltGameModule } from '@encore/game-quilt';
+import { latticeGameModule } from '@encore/game-lattice';
 import type { ComponentType } from 'react';
 
 let initialized = false;
@@ -12,6 +13,7 @@ const modules: Record<string, AnyGameModule> = {
   stitch: stitchGameModule as AnyGameModule,
   weave: weaveGameModule as AnyGameModule,
   quilt: quiltGameModule as AnyGameModule,
+  lattice: latticeGameModule as AnyGameModule,
 };
 
 export type CatalogStatus = 'live' | 'coming_soon' | 'beta';
@@ -54,7 +56,8 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     displayName: 'Lattice',
     genre: 'Number grid',
     blurb: 'Fill every row, column, and box with digits once - no repeats.',
-    status: 'coming_soon',
+    status: 'beta',
+    betaFlag: 'catalog.lattice',
   },
   {
     id: 'polar',
@@ -146,6 +149,7 @@ export function ensureGamesRegistered(): void {
   registerGame(stitchGameModule as AnyGameModule);
   registerGame(weaveGameModule as AnyGameModule);
   registerGame(quiltGameModule as AnyGameModule);
+  registerGame(latticeGameModule as AnyGameModule);
   initialized = true;
 }
 
@@ -231,6 +235,10 @@ export async function loadGameBoard(gameId: string): Promise<ComponentType<GameB
   if (gameId === 'quilt') {
     const mod = await importBoard(() => import('./quilt-board.js'));
     return mod.QuiltBoard as ComponentType<GameBoardProps>;
+  }
+  if (gameId === 'lattice') {
+    const mod = await importBoard(() => import('./lattice-board.js'));
+    return mod.LatticeBoard as ComponentType<GameBoardProps>;
   }
   throw new Error(`Unknown game: ${gameId}`);
 }

@@ -17,6 +17,7 @@
     "@encore/game-quilt": "*",
     "@encore/game-stitch": "*",
     "@encore/game-weave": "*",
+    "@encore/game-lattice": "*",
     "@encore/shared": "*",
     "@encore/ui-kit": "*",
     "better-auth": "^1.6.25",
