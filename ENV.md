@@ -174,7 +174,7 @@ ENCORE_ENV=staging npm run auth:grant-role -- you@example.com developer
 | Guest claim after login | `POST /v1/auth/claim` (claim-once → 409) | — |
 | Sign-out | BA + `POST /v1/auth/sign-out` (rotates `encore_session`) | — |
 
-Password sign-in requires a verified email. Passwords: min 8 / max 128 + HIBP. Lockout: 10 failures / 10 minutes per email+IP. BA sessions expire in ~5 minutes with `updateAge` rotation; the web keepalive pings `/v1/auth/me` while the tab is visible. Canonical host is apex `encore.casa` (`www` → apex). Staging Worker crons are off. Anon play sessions (`encore_session` / `POST /v1/session`) stay separate from Better Auth sessions.
+Password sign-in requires a verified email. Passwords: min 8 / max 128 + HIBP. Lockout: 10 failures / 10 minutes per email+IP. BA sessions expire in ~24 hours with `updateAge` rotation (5m); the web keepalive pings `/v1/auth/me` while the tab is visible and that endpoint forwards Better Auth `Set-Cookie` headers so the browser cookie jar stays warm. Canonical host is apex `encore.casa` (`www` → apex). Staging Worker crons are off. Anon play sessions (`encore_session` / `POST /v1/session`) stay separate from Better Auth sessions.
 
 Zip dailies always use `dailySeed(gameId, date, difficulty)` in the generate worker. Rows in `daily_index` are optional archive/history metadata and do **not** override client generation.
 

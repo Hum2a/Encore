@@ -2,7 +2,7 @@ import { apiUrl } from './session.js';
 
 let timer: number | null = null;
 
-/** Ping /v1/auth/me while visible so 5m BA sessions rotate via updateAge. */
+/** Ping /v1/auth/me while visible so BA sessions rotate cookies via updateAge. */
 export function startSessionKeepalive(): () => void {
   const tick = () => {
     if (document.visibilityState !== 'visible') return;

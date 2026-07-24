@@ -30,6 +30,7 @@ import { getStats, getArchive } from './services/stats.js';
 import { fetchDailyPuzzle, fetchPracticePuzzle } from './services/puzzles.js';
 import { ClaimConflictError, claimSession } from './services/auth.js';
 import { createAuth } from './auth/auth.js';
+import { forwardSessionCookies } from './auth/forward-session-cookies.js';
 import { adminRoutes } from './routes/admin.js';
 import { accountRoutes } from './routes/account.js';
 import { syncBootstrapRole } from './services/roles.js';
@@ -363,7 +364,7 @@ app.post('/v1/auth/claim', requireDb, requireSession, rateLimitAuth, async (c) =
   }
 });
 
-app.get('/v1/auth/me', requireDb, rateLimitAuth, async (c) => {
+app.get('/v1/auth/me', requireDb, async (c) => {
   const authMeta = {
     turnstileSiteKey: c.env.TURNSTILE_SITE_KEY ?? null,
     googleEnabled: Boolean(c.env.GOOGLE_CLIENT_ID?.trim() && c.env.GOOGLE_CLIENT_SECRET?.trim()),
@@ -373,7 +374,11 @@ app.get('/v1/auth/me', requireDb, rateLimitAuth, async (c) => {
   }
   const pool = c.get('db');
   const auth = createAuth(c.env, pool);
-  const session = await auth.api.getSession({ headers: c.req.raw.headers });
+  const { headers: sessionHeaders, response: session } = await auth.api.getSession({
+    headers: c.req.raw.headers,
+    returnHeaders: true,
+  });
+  forwardSessionCookies(c, sessionHeaders);
   if (!session) {
     return c.json({ user: null, accountsEnabled: true, ...authMeta });
   }

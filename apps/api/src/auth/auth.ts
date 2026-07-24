@@ -92,8 +92,8 @@ export function createAuth(env: ApiEnv, pool: Pool, waitUntil?: WaitUntil) {
       },
     },
     session: {
-      expiresIn: 60 * 5,
-      updateAge: 60,
+      expiresIn: 60 * 60 * 24,
+      updateAge: 60 * 5,
       freshAge: 60 * 5,
     },
     databaseHooks: {

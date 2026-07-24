@@ -18,8 +18,8 @@ describe('createAuth', () => {
     expect(auth.options.emailAndPassword?.requireEmailVerification).toBe(true);
     expect(auth.options.emailAndPassword?.revokeSessionsOnPasswordReset).toBe(true);
     expect(auth.options.emailAndPassword?.maxPasswordLength).toBe(128);
-    expect(auth.options.session?.expiresIn).toBe(300);
-    expect(auth.options.session?.updateAge).toBe(60);
+    expect(auth.options.session?.expiresIn).toBe(60 * 60 * 24);
+    expect(auth.options.session?.updateAge).toBe(60 * 5);
     expect(auth.options.baseURL).toBe('http://localhost:8787');
     expect(auth.options.plugins?.some((p) => p.id === 'magic-link')).toBe(true);
     expect(auth.options.plugins?.some((p) => p.id === 'two-factor')).toBe(true);

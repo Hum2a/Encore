@@ -1869,6 +1869,83 @@ body {
   gap: 0.35rem;
 }
 
+.admin-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+}
+
+.admin-chart-grid--wide {
+  grid-template-columns: 1fr;
+}
+
+.admin-chart-card {
+  background: var(--encore-surface);
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  padding: 0.85rem 1rem 1rem;
+  min-width: 0;
+}
+
+.admin-chart-card__header {
+  margin-bottom: 0.5rem;
+}
+
+.admin-chart-card__title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--encore-ink);
+}
+
+.admin-chart-card__caption {
+  margin: 0.2rem 0 0;
+  font-size: 0.75rem;
+  color: var(--encore-muted);
+}
+
+.admin-chart-plot {
+  width: 100%;
+  min-height: 220px;
+}
+
+.admin-heatmap__grid {
+  display: grid;
+  gap: 2px;
+  overflow-x: auto;
+  font-size: 0.7rem;
+}
+
+.admin-heatmap__corner {
+  min-height: 1.5rem;
+}
+
+.admin-heatmap__colhead,
+.admin-heatmap__rowhead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--encore-muted);
+  font-weight: 600;
+  padding: 0.2rem;
+}
+
+.admin-heatmap__rowhead {
+  justify-content: flex-start;
+}
+
+.admin-heatmap__cell {
+  min-height: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--encore-border);
+  border-radius: 2px;
+  font-variant-numeric: tabular-nums;
+  color: var(--encore-ink);
+}
+
 .admin-path-viewer {
   margin: 1rem 0;
   padding: 0.75rem;

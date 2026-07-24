@@ -2,7 +2,6 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PasswordField } from '../components/password-field.js';
 import { accountFetch, getAuthUser, signOut, type AuthUser } from '../lib/auth.js';
-import { startSessionKeepalive } from '../lib/session-keepalive.js';
 
 export function AccountPage() {
   const navigate = useNavigate();
@@ -18,7 +17,6 @@ export function AccountPage() {
   const [twoFactorBusy, setTwoFactorBusy] = useState(false);
 
   useEffect(() => {
-    const stop = startSessionKeepalive();
     void getAuthUser()
       .then((u) => {
         setUser(u);
@@ -29,7 +27,6 @@ export function AccountPage() {
     void accountFetch<{ sessions: Record<string, unknown>[] }>('/sessions')
       .then((r) => setSessions(r.sessions))
       .catch(() => undefined);
-    return stop;
   }, [navigate]);
 
   if (user === undefined) {
