@@ -94,6 +94,8 @@ erDiagram
 - `npm run db:clear:test` — remove seed/demo users (+ cascaded LB) and stub `daily_index`
 - `npm run db:clear:all -- yes` — truncate all app tables (schema kept); blocked on production
 - `npm run db:reset` — clear:all + migrate; `db:reset:seed` also reseeds
+- `npm run db:copy:prod-to-staging -- preview` — show prod/staging hosts + approx row counts
+- `npm run db:copy:prod-to-staging -- yes` — wipe staging and restore a full production dump (`pg_dump` / `pg_restore`; re-applies RLS)
 
 ```bash
 # Preview what seed clear would remove
@@ -106,6 +108,10 @@ npm run db:reset
 
 # Wipe + put demo leaderboard data back
 npm run db:reset:seed
+
+# Clone production → staging for real-data deploy tests (staging only)
+npm run db:copy:prod-to-staging -- preview
+npm run db:copy:prod-to-staging -- yes
 ```
 
-Staging: `ENCORE_ENV=staging npm run db:clear:test -- yes` (never `clear:all` / `reset` on production).
+Staging: `ENCORE_ENV=staging npm run db:clear:test -- yes` (never `clear:all` / `reset` on production). After a prod→staging copy, keep staging Access-gated (real PII + password hashes).

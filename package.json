@@ -56,6 +56,7 @@
     "db:reset": "node scripts/db-with-env.mjs node scripts/db-reset.mjs",
     "db:reset:seed": "node scripts/db-with-env.mjs node scripts/db-reset.mjs seed yes",
     "db:studio": "node scripts/db-with-env.mjs npx drizzle-kit studio --config packages/db/drizzle.config.ts",
+    "db:copy:prod-to-staging": "node scripts/db-copy-env.mjs",
     "keys:generate": "node scripts/keys-generate.mjs",
     "keys:show": "node scripts/keys-show.mjs",
     "keys:rotate": "node scripts/keys-rotate.mjs",

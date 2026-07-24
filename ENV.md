@@ -29,6 +29,17 @@ Prefer **distinct** secrets for production (edit `.env.production` / `.dev.vars.
 `db:migrate:staging` / `db:migrate:prod` load `.env.staging` / `.env.production` via `ENCORE_ENV`.
 `secrets:sync:staging` reads `.dev.vars.staging` (same for production).
 
+### Refresh staging DB from production
+
+After launch, clone real prod data into staging for deploy smoke tests (destructive to **staging only**):
+
+```bash
+npm run db:copy:prod-to-staging -- preview   # hosts + approx row counts
+npm run db:copy:prod-to-staging -- yes       # pg_dump prod → pg_restore staging + re-apply RLS
+```
+
+Needs `DATABASE_URL` in `.env.production` and `.env.staging`, plus local `pg_dump` / `pg_restore`. Never points at production as the restore target.
+
 ## Topology (deployed)
 
 One Cloudflare Worker per environment serves the Vite SPA (Static Assets) and the Hono API:
