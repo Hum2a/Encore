@@ -36,6 +36,8 @@ One Cloudflare Worker per environment serves the Vite SPA (Static Assets) and th
 | Env        | Hostname                      | Worker name         |
 | ---------- | ----------------------------- | ------------------- |
 | Staging    | `https://staging.encore.casa` | `encore-staging`    |
+
+Protect staging from the public with **Cloudflare Access** (email OTP / Cloudflare login - no VPN). See [docs/staging-access.md](docs/staging-access.md). Staging `workers_dev` is off so the `*.workers.dev` URL is not a public bypass.
 | Production | `https://encore.casa`         | `encore-production` |
 
 API is same-origin: `https://encore.casa/v1/...` (no separate API Worker or Pages project).

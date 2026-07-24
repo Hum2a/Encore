@@ -12,6 +12,7 @@
 | [CONTRIBUTING.md](../CONTRIBUTING.md)               | PR / release workflow                           |
 | [SECURITY.md](../SECURITY.md)                       | Vulnerability reporting                         |
 | [Launch checklist](launch-checklist.md)             | Staging/prod smoke + ops                        |
+| [Staging Access](staging-access.md)                 | Lock staging with Cloudflare Access (no VPN)    |
 | [Cloudflare rate limits](cloudflare-rate-limits.md) | Edge auth rate-limit guide                      |
 | [Specification](<../encore-specification%20(1).md>) | Product & technical spec (filename legacy)      |
 | [Build prompts](<../encore-build-prompts%20(1).md>) | Phased implementation prompts (filename legacy) |

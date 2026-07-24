@@ -13,6 +13,7 @@ Operator steps (secrets and DNS are never committed). Cross-check [ENV.md](../EN
 ## DNS & edge
 
 - [ ] Apex `encore.casa` + `staging.encore.casa` point at Workers
+- [ ] Staging behind Cloudflare Access ([staging-access.md](staging-access.md)); `workers_dev` off for staging
 - [ ] `www` → apex redirect
 - [ ] Cloudflare Rate Limiting / WAF on `/api/auth/*` and sensitive `/v1/auth/*`
 

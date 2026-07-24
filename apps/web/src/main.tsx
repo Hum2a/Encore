@@ -5,9 +5,10 @@ import { AnalyticsRoot } from './components/analytics-root.js';
 import { App } from './App.js';
 import './app.css';
 
-if ('serviceWorker' in navigator) {
+// Register only in production builds. Dev Vite HMR + a caching SW fight each other.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   void navigator.serviceWorker.register('/sw.js').catch(() => {
-    // PWA optional in dev
+    // PWA optional
   });
 }
 

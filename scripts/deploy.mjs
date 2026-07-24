@@ -22,8 +22,7 @@ const urls = {
   },
   staging: {
     web: 'https://staging.encore.casa',
-    workersDev: 'https://encore-staging.humzab1711.workers.dev',
-    note: 'unified Worker (SPA + /v1 API)',
+    note: 'Cloudflare Access recommended (docs/staging-access.md); workers.dev disabled',
   },
   production: {
     web: 'https://encore.casa',

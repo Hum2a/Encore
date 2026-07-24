@@ -1,4 +1,17 @@
-const CACHE = 'encore-shell-v1';
+/**
+ * Recovery + safe shell worker.
+ *
+ * Previous encore-shell-v1 was cache-first for index.html forever. After deploys,
+ * browsers kept stale HTML that pointed at deleted hashed /assets/*.js; Cloudflare
+ * SPA fallback then returned text/html for those URLs → white screen MIME error.
+ *
+ * This worker:
+ * - Purges every Cache Storage entry on activate (including encore-shell-v1)
+ * - Serves navigations network-first (never long-lived HTML)
+ * - Never returns HTML for script/style/worker/asset requests
+ * - Falls back to a cached shell only for document navigations when offline
+ */
+const CACHE = 'encore-shell-v2';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -7,15 +20,85 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)));
+      await self.clients.claim();
+      // Force controlled pages onto fresh HTML after the v1 → v2 cutover.
+      const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      await Promise.all(
+        clients.map((client) => {
+          if ('navigate' in client) return client.navigate(client.url);
+          return undefined;
+        }),
+      );
+    })(),
+  );
 });
+
+function isNavigationRequest(request) {
+  if (request.mode === 'navigate') return true;
+  const accept = request.headers.get('accept') || '';
+  return accept.includes('text/html');
+}
+
+function isAssetOrModuleRequest(request, url) {
+  if (url.pathname.startsWith('/assets/')) return true;
+  const dest = request.destination;
+  return dest === 'script' || dest === 'style' || dest === 'worker' || dest === 'audioworklet';
+}
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Hashed build output and module scripts: network only. Never HTML fallback.
+  if (isAssetOrModuleRequest(request, url)) {
+    event.respondWith(fetch(request));
+    return;
+  }
+
+  // HTML navigations: network-first, update shell cache, offline document fallback only.
+  if (isNavigationRequest(request)) {
+    event.respondWith(
+      (async () => {
+        try {
+          const fresh = await fetch(request);
+          if (fresh.ok) {
+            const cache = await caches.open(CACHE);
+            void cache.put('/index.html', fresh.clone());
+            void cache.put('/', fresh.clone());
+          }
+          return fresh;
+        } catch {
+          return (
+            (await caches.match(request)) ||
+            (await caches.match('/index.html')) ||
+            Response.error()
+          );
+        }
+      })(),
+    );
+    return;
+  }
+
+  // Other same-origin GETs (manifest, icons): stale-while-revalidate-ish.
   event.respondWith(
-    caches
-      .match(request)
-      .then((cached) => cached ?? fetch(request).catch(() => caches.match('/index.html'))),
+    caches.match(request).then(async (cached) => {
+      try {
+        const fresh = await fetch(request);
+        if (fresh.ok) {
+          const cache = await caches.open(CACHE);
+          void cache.put(request, fresh.clone());
+        }
+        return fresh;
+      } catch {
+        return cached || Response.error();
+      }
+    }),
   );
 });

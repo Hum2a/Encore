@@ -28,7 +28,7 @@ vars = { VERSION = "0.1.0", ENVIRONMENT = "preview", WEB_ORIGIN = "http://localh
 
 [env.staging]
 name = "encore-staging"
-workers_dev = true
+workers_dev = false
 preview_urls = false
 routes = [
   { pattern = "staging.encore.casa", custom_domain = true },
