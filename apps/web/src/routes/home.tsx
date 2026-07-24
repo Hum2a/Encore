@@ -1,33 +1,203 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { HiOutlineCalendarDays, HiOutlineTrophy } from 'react-icons/hi2';
+import { LuDumbbell } from 'react-icons/lu';
 import {
   isCatalogEntryUnlocked,
   listPlayerGames,
+  loadGameModule,
   type PlayerCatalogEntry,
 } from '../games/registry.js';
 import { fetchAuthMeta, getAuthUser, signOut } from '../lib/auth.js';
+import { fetchGameCatalogue, hasGameCatalogue } from '../lib/catalogue.js';
+import {
+  catalogueVersionForGame,
+  curatedClearedCount,
+  getCatalogueProgress,
+} from '../lib/catalogue-progress.js';
 import { enterDelay } from '../lib/enter-delay.js';
+import { loadPlayState, playStateKey, type PersistedPlayState } from '../lib/play-state-db.js';
 import { canAccessAdminPanel, parseRole } from '@encore/shared';
 import { getLastSeenWhatsNew, type WhatsNewEntry } from '../lib/whats-new.js';
+
+/** Match game-host / archive daily date (UTC calendar day). */
+function todayIso(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function formatTodayLabel(iso: string): { short: string; long: string } {
+  const [y, m, d] = iso.split('-').map(Number);
+  const date = new Date(Date.UTC(y!, (m ?? 1) - 1, d ?? 1));
+  return {
+    short: date.toLocaleDateString(undefined, {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+      timeZone: 'UTC',
+    }),
+    long: date.toLocaleDateString(undefined, {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      timeZone: 'UTC',
+    }),
+  };
+}
+
+function TodayTile({ gameId }: { gameId: string }) {
+  const iso = todayIso();
+  const labels = formatTodayLabel(iso);
+  const [cleared, setCleared] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const [mod, saved] = await Promise.all([
+          loadGameModule(gameId),
+          loadPlayState<PersistedPlayState>(playStateKey(gameId, 'daily')),
+        ]);
+        if (cancelled) return;
+        if (!saved?.playState) {
+          setCleared(false);
+          return;
+        }
+        setCleared(Boolean(mod.isSolved(saved.playState)));
+      } catch {
+        if (!cancelled) setCleared(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [gameId]);
+
+  const status =
+    cleared === null ? '…' : cleared ? 'Cleared' : 'Open';
+  const statusWord =
+    cleared === null ? 'loading' : cleared ? 'cleared' : 'open';
+
+  return (
+    <Link
+      className={`home-mode-tile home-mode-tile--today encore-focus-ring${
+        cleared ? ' home-mode-tile--today-cleared' : ''
+      }`}
+      to={`/${gameId}`}
+      aria-label={`Today, ${labels.long}, ${statusWord}`}
+    >
+      <span className="home-mode-tile__kicker">Today</span>
+      <span className="home-mode-tile__date">{labels.short}</span>
+      <span
+        className={`home-mode-tile__badge${cleared ? ' home-mode-tile__badge--cleared' : ''}`}
+      >
+        {status}
+      </span>
+    </Link>
+  );
+}
+
+function CatalogueTile({ gameId }: { gameId: string }) {
+  const [cleared, setCleared] = useState<number | null>(null);
+  const [total, setTotal] = useState<number | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      if (!hasGameCatalogue(gameId)) {
+        if (!cancelled) {
+          setCleared(0);
+          setTotal(0);
+        }
+        return;
+      }
+      try {
+        const version = catalogueVersionForGame(gameId);
+        const [progress, catalog] = await Promise.all([
+          getCatalogueProgress(gameId, version),
+          fetchGameCatalogue(gameId),
+        ]);
+        if (cancelled) return;
+        const tokens = catalog.puzzles.map((p) => p.token);
+        setCleared(curatedClearedCount(progress, tokens));
+        setTotal(catalog.counts.total ?? tokens.length);
+      } catch {
+        if (!cancelled) {
+          setCleared(0);
+          setTotal(null);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [gameId]);
+
+  const ratio =
+    cleared !== null && total !== null && total > 0 ? Math.min(1, cleared / total) : 0;
+  const countLabel =
+    cleared === null || total === null ? '…' : `${cleared} / ${total}`;
+  const a11y =
+    cleared === null || total === null
+      ? 'Catalogue, loading progress'
+      : `Catalogue, ${cleared} of ${total} cleared`;
+
+  return (
+    <Link
+      className="home-mode-tile home-mode-tile--catalogue encore-focus-ring"
+      to={`/${gameId}/catalogue`}
+      aria-label={a11y}
+      style={{ '--home-catalogue-progress': String(ratio) } as CSSProperties}
+    >
+      <span className="home-mode-tile__kicker">Catalogue</span>
+      <span className="home-mode-tile__count">{countLabel}</span>
+      <span className="home-mode-tile__hint">cleared</span>
+    </Link>
+  );
+}
+
+function ModeIconTile({
+  to,
+  label,
+  icon,
+}: {
+  to: string;
+  label: string;
+  icon: ReactNode;
+}) {
+  return (
+    <Link className="home-mode-tile home-mode-tile--icon encore-focus-ring" to={to}>
+      <span className="home-mode-tile__icon" aria-hidden="true">
+        {icon}
+      </span>
+      <span className="home-mode-tile__label">{label}</span>
+    </Link>
+  );
+}
 
 function ModeRail({ gameId }: { gameId: string }) {
   return (
     <div className="home-mode-rail" role="group" aria-label={`${gameId} play modes`}>
-      <Link className="home-mode-link home-mode-link--primary" to={`/${gameId}`}>
-        Today
-      </Link>
-      <Link className="home-mode-link" to={`/${gameId}/practice`}>
-        Practice
-      </Link>
-      <Link className="home-mode-link" to={`/${gameId}/catalogue`}>
-        Catalogue
-      </Link>
-      <Link className="home-mode-link" to={`/${gameId}/archive`}>
-        Archive
-      </Link>
-      <Link className="home-mode-link" to={`/${gameId}/leaderboard`}>
-        Board
-      </Link>
+      <div className="home-mode-rail__primary">
+        <TodayTile gameId={gameId} />
+        <CatalogueTile gameId={gameId} />
+      </div>
+      <div className="home-mode-rail__secondary">
+        <ModeIconTile
+          to={`/${gameId}/practice`}
+          label="Practice"
+          icon={<LuDumbbell size={18} />}
+        />
+        <ModeIconTile
+          to={`/${gameId}/archive`}
+          label="Archive"
+          icon={<HiOutlineCalendarDays size={18} />}
+        />
+        <ModeIconTile
+          to={`/${gameId}/leaderboard`}
+          label="Board"
+          icon={<HiOutlineTrophy size={18} />}
+        />
+      </div>
     </div>
   );
 }
