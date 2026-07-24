@@ -136,6 +136,20 @@ export async function upsertPlayState(
   });
 }
 
+export async function deletePlayState(
+  pool: Pool,
+  userId: string,
+  storageKey: string,
+): Promise<boolean> {
+  return withAdminDb(pool, async (q) => {
+    const { rows } = await q(
+      `DELETE FROM user_play_states WHERE user_id = $1 AND storage_key = $2 RETURNING id`,
+      [userId, storageKey],
+    );
+    return rows.length > 0;
+  });
+}
+
 export async function syncProgress(
   pool: Pool,
   userId: string,

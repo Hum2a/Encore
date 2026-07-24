@@ -44,13 +44,15 @@ import {
   type GameBoardProps,
 } from '../games/registry.js';
 import {
-  clearPlayState,
   loadPlayState,
   playStateKey,
   savePlayState,
 } from '../lib/play-state-db.js';
 import { computePlayProgressScore } from '../lib/progress-score.js';
-import { schedulePlayStateUpload } from '../lib/progress-sync.js';
+import {
+  clearPlayStateSynced,
+  schedulePlayStateUpload,
+} from '../lib/progress-sync.js';
 import {
   curatedCataloguePuzzleId,
   findNextCataloguePlay,
@@ -426,7 +428,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
           }
           return;
         }
-        await clearPlayState(storageKey);
+        await clearPlayStateSynced(storageKey);
       }
 
       try {
@@ -523,21 +525,16 @@ export function GameHost({ mode }: { mode: GameMode }) {
   useEffect(() => {
     if (loading || !puzzle || !playState) return;
     if (activeStorageKeyRef.current !== storageKey) return;
-    try {
-      if (!localStorage.getItem('encore:last-user-id')) return;
-      schedulePlayStateUpload(
-        storageKey,
-        {
-          puzzle,
-          playState,
-          difficulty,
-          elapsedMs: elapsedRef.current,
-        },
-        computePlayProgressScore(game, playState),
-      );
-    } catch {
-      /* ignore */
-    }
+    schedulePlayStateUpload(
+      storageKey,
+      {
+        puzzle,
+        playState,
+        difficulty,
+        elapsedMs: elapsedRef.current,
+      },
+      computePlayProgressScore(game, playState),
+    );
   }, [puzzle, playState, difficulty, storageKey, loading, game]);
 
   const sfxOptions = useMemo(
@@ -773,7 +770,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
     setCelebrating(false);
     setLeaderboardRank(null);
     setLeaderboardOptIn(null);
-    await clearPlayState(storageKey);
+    await clearPlayStateSynced(storageKey);
     setPuzzle(null);
     setPlayState(null);
     playStateRef.current = null;
@@ -865,7 +862,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
     async (next: string) => {
       if (next === difficulty) return;
       setDifficulty(next);
-      await clearPlayState(storageKey);
+      await clearPlayStateSynced(storageKey);
       activeStorageKeyRef.current = null;
       setPuzzle(null);
       setPlayState(null);

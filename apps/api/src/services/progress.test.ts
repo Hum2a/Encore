@@ -74,6 +74,11 @@ vi.mock('../db/client.js', () => {
           }
           return { rows: Array.from({ length: n }, () => ({ id: 'x' })) };
         }
+        if (sql.includes('DELETE FROM user_play_states')) {
+          const key = `${params[0]}:${params[1]}`;
+          const had = store.plays.delete(key);
+          return { rows: had ? [{ id: 'x' }] : [] };
+        }
         if (sql.includes('FROM user_catalogue_progress WHERE user_id')) {
           const uid = String(params[0]);
           const rows = [];
@@ -118,5 +123,22 @@ describe('progress service upsert/reset', () => {
     expect(deleted).toBe(1);
     const snap = await getProgressSnapshot(pool, userId);
     expect(snap.catalogue).toHaveLength(0);
+  });
+
+  it('deletes a single play-state row', async () => {
+    const { upsertPlayState, deletePlayState, getProgressSnapshot } = await import('./progress.js');
+    const pool = {} as never;
+    const userId = '11111111-1111-4111-8111-111111111111';
+    await upsertPlayState(
+      pool,
+      userId,
+      'stitch:daily',
+      { puzzle: {}, playState: { path: [1] }, difficulty: 'easy', elapsedMs: 10 },
+      1,
+    );
+    expect(await deletePlayState(pool, userId, 'stitch:daily')).toBe(true);
+    expect(await deletePlayState(pool, userId, 'stitch:daily')).toBe(false);
+    const snap = await getProgressSnapshot(pool, userId);
+    expect(snap.playStates).toHaveLength(0);
   });
 });

@@ -167,15 +167,15 @@ export async function markCatalogueCompleted(
     bestTimeMs,
   };
   await saveCatalogueProgressLocal(gameId, catalogVersion, progress);
-  try {
-    const userRaw = localStorage.getItem('encore:last-user-id');
-    if (userRaw) {
-      const { pushCatalogueProgress } = await import('./progress-sync.js');
-      void pushCatalogueProgress(gameId, catalogVersion, progress).catch(() => undefined);
+  void (async () => {
+    try {
+      const { isSignedInForProgress, pushCatalogueProgress } = await import('./progress-sync.js');
+      if (!(await isSignedInForProgress())) return;
+      await pushCatalogueProgress(gameId, catalogVersion, progress);
+    } catch {
+      /* tracked inside push */
     }
-  } catch {
-    /* ignore */
-  }
+  })();
   return progress;
 }
 
@@ -193,15 +193,15 @@ export async function addBonusPuzzle(
       createdAt: new Date().toISOString(),
     });
     await saveCatalogueProgressLocal(gameId, catalogVersion, progress);
-    try {
-      const userRaw = localStorage.getItem('encore:last-user-id');
-      if (userRaw) {
-        const { pushCatalogueProgress } = await import('./progress-sync.js');
-        void pushCatalogueProgress(gameId, catalogVersion, progress).catch(() => undefined);
+    void (async () => {
+      try {
+        const { isSignedInForProgress, pushCatalogueProgress } = await import('./progress-sync.js');
+        if (!(await isSignedInForProgress())) return;
+        await pushCatalogueProgress(gameId, catalogVersion, progress);
+      } catch {
+        /* tracked inside push */
       }
-    } catch {
-      /* ignore */
-    }
+    })();
   }
   return progress;
 }

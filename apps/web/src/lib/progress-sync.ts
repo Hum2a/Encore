@@ -1,9 +1,11 @@
 import { mergeCatalogueProgress } from '@encore/shared';
+import { track } from './analytics.js';
 import { apiUrl } from './session.js';
 import {
   catalogueVersionForGame,
   clearLocalCatalogueProgress,
   getCatalogueProgress,
+  LATTICE_CATALOGUE_VERSION,
   loadCatalogueProgressFromAccount,
   QUILT_CATALOGUE_VERSION,
   saveCatalogueProgressLocal,
@@ -12,6 +14,7 @@ import {
   type CatalogueProgress,
 } from './catalogue-progress.js';
 import {
+  clearPlayState,
   listAllPlayStates,
   savePlayState,
   type PersistedPlayState,
@@ -37,7 +40,36 @@ const GAMES = [
   { gameId: 'stitch', catalogVersion: STITCH_CATALOGUE_VERSION },
   { gameId: 'weave', catalogVersion: WEAVE_CATALOGUE_VERSION },
   { gameId: 'quilt', catalogVersion: QUILT_CATALOGUE_VERSION },
+  { gameId: 'lattice', catalogVersion: LATTICE_CATALOGUE_VERSION },
 ] as const;
+
+const LAST_USER_KEY = 'encore:last-user-id';
+
+/** Listeners notified after IDB is hydrated from the server. */
+const epochListeners = new Set<() => void>();
+let progressEpoch = 0;
+
+export function getProgressEpoch(): number {
+  return progressEpoch;
+}
+
+export function subscribeProgressEpoch(listener: () => void): () => void {
+  epochListeners.add(listener);
+  return () => {
+    epochListeners.delete(listener);
+  };
+}
+
+export function bumpProgressEpoch(): void {
+  progressEpoch += 1;
+  for (const listener of epochListeners) {
+    try {
+      listener();
+    } catch {
+      /* ignore */
+    }
+  }
+}
 
 async function progressFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${apiUrl}/v1/account/progress${path}`, {
@@ -89,6 +121,62 @@ function isPersistedPlayState(value: unknown): value is PersistedPlayState {
   );
 }
 
+async function applyProgressSnapshot(snapshot: ProgressSnapshot): Promise<void> {
+  for (const entry of snapshot.catalogue) {
+    await saveCatalogueProgressLocal(entry.gameId, entry.catalogVersion, entry.progress);
+  }
+  for (const ps of snapshot.playStates) {
+    if (!isPersistedPlayState(ps.payload)) continue;
+    await savePlayState(ps.storageKey, ps.payload);
+  }
+  bumpProgressEpoch();
+}
+
+/** Resolve signed-in user id for progress uploads (session cookie + legacy localStorage). */
+export async function resolveProgressUserId(): Promise<string | null> {
+  try {
+    const { getAuthUser } = await import('./auth.js');
+    const user = await getAuthUser();
+    if (user?.id) {
+      try {
+        localStorage.setItem(LAST_USER_KEY, user.id);
+      } catch {
+        /* ignore */
+      }
+      return user.id;
+    }
+  } catch {
+    /* fall through */
+  }
+  try {
+    const cached = localStorage.getItem(LAST_USER_KEY);
+    return cached && cached.length > 0 ? cached : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function isSignedInForProgress(): Promise<boolean> {
+  return (await resolveProgressUserId()) != null;
+}
+
+/** GET server snapshot and write into IndexedDB (no local merge). */
+export async function pullProgressFromServer(): Promise<ProgressSnapshot | null> {
+  const snapshot = await progressFetch<ProgressSnapshot>('');
+  await applyProgressSnapshot(snapshot);
+  return snapshot;
+}
+
+/**
+ * Merge local ∪ server for a signed-in user, then hydrate IDB.
+ * Prefer this on boot / visibility so unpushed local progress is not wiped.
+ */
+export async function hydrateSignedInProgress(): Promise<ProgressSnapshot | null> {
+  const userId = await resolveProgressUserId();
+  if (!userId) return null;
+  return syncProgressWithServer(userId);
+}
+
 /** Collect local catalogue (+ legacy localStorage backup) and play-states, sync, write IDB. */
 export async function syncProgressWithServer(userId: string): Promise<ProgressSnapshot | null> {
   const catalogue = [];
@@ -124,13 +212,7 @@ export async function syncProgressWithServer(userId: string): Promise<ProgressSn
     body: JSON.stringify({ catalogue, playStates }),
   });
 
-  for (const entry of snapshot.catalogue) {
-    await saveCatalogueProgressLocal(entry.gameId, entry.catalogVersion, entry.progress);
-  }
-  for (const ps of snapshot.playStates) {
-    await savePlayState(ps.storageKey, ps.payload);
-  }
-
+  await applyProgressSnapshot(snapshot);
   clearLegacyLocalStorageBackup(userId);
   return snapshot;
 }
@@ -140,14 +222,36 @@ export async function pushCatalogueProgress(
   catalogVersion: string,
   progress: CatalogueProgress,
 ): Promise<void> {
-  await progressFetch('/catalogue', {
-    method: 'PUT',
-    body: JSON.stringify({
-      gameId,
-      catalogVersion,
-      progress: coerceCatalogueProgress(progress),
-    }),
-  });
+  if (!(await isSignedInForProgress())) return;
+  try {
+    await progressFetch('/catalogue', {
+      method: 'PUT',
+      body: JSON.stringify({
+        gameId,
+        catalogVersion,
+        progress: coerceCatalogueProgress(progress),
+      }),
+    });
+  } catch (err) {
+    track('error.client', {
+      kind: 'progress.push_catalogue',
+      message: String((err as Error)?.message ?? err).slice(0, 200),
+    });
+    // One retry
+    await progressFetch('/catalogue', {
+      method: 'PUT',
+      body: JSON.stringify({
+        gameId,
+        catalogVersion,
+        progress: coerceCatalogueProgress(progress),
+      }),
+    }).catch((retryErr) => {
+      track('error.client', {
+        kind: 'progress.push_catalogue_retry',
+        message: String((retryErr as Error)?.message ?? retryErr).slice(0, 200),
+      });
+    });
+  }
 }
 
 let playUploadTimer: ReturnType<typeof setTimeout> | null = null;
@@ -176,16 +280,46 @@ export function schedulePlayStateUpload(
     pendingPlayUpload = null;
     playUploadTimer = null;
     if (!job) return;
-    void progressFetch('/play-state', {
-      method: 'PUT',
-      body: JSON.stringify({
+    void (async () => {
+      if (!(await isSignedInForProgress())) return;
+      const body = JSON.stringify({
         storageKey: job.storageKey,
         payload: job.payload,
         progressScore: job.progressScore,
         updatedAt: new Date().toISOString(),
-      }),
-    }).catch(() => undefined);
+      });
+      try {
+        await progressFetch('/play-state', { method: 'PUT', body });
+      } catch (err) {
+        track('error.client', {
+          kind: 'progress.push_play_state',
+          message: String((err as Error)?.message ?? err).slice(0, 200),
+        });
+        await progressFetch('/play-state', { method: 'PUT', body }).catch((retryErr) => {
+          track('error.client', {
+            kind: 'progress.push_play_state_retry',
+            message: String((retryErr as Error)?.message ?? retryErr).slice(0, 200),
+          });
+        });
+      }
+    })();
   }, 800);
+}
+
+/** Clear local board and delete the matching Neon row when signed in. */
+export async function clearPlayStateSynced(storageKey: string): Promise<void> {
+  await clearPlayState(storageKey);
+  if (!(await isSignedInForProgress())) return;
+  try {
+    await progressFetch(`/play-state?storageKey=${encodeURIComponent(storageKey)}`, {
+      method: 'DELETE',
+    });
+  } catch (err) {
+    track('error.client', {
+      kind: 'progress.delete_play_state',
+      message: String((err as Error)?.message ?? err).slice(0, 200),
+    });
+  }
 }
 
 export async function resetCatalogueProgressRemote(): Promise<void> {
@@ -197,4 +331,4 @@ export async function resetCatalogueProgressLocal(userId: string | null): Promis
   if (userId) clearLegacyLocalStorageBackup(userId);
 }
 
-export { catalogueVersionForGame };
+export { catalogueVersionForGame, GAMES as PROGRESS_SYNC_GAMES };

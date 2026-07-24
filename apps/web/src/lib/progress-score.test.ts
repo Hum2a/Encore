@@ -23,6 +23,15 @@ describe('computePlayProgressScore', () => {
     ).toBe(6);
   });
 
+  it('scores lattice by filled cells and notes', () => {
+    expect(
+      computePlayProgressScore('lattice', {
+        board: [1, 0, 2, 0],
+        notes: [0b111, 0, 0, 0],
+      }),
+    ).toBe(2 * 10 + 3);
+  });
+
   it('returns 0 for unknown', () => {
     expect(computePlayProgressScore('stub', {})).toBe(0);
   });

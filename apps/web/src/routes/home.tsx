@@ -18,6 +18,7 @@ import {
 } from '../lib/catalogue-progress.js';
 import { enterDelay } from '../lib/enter-delay.js';
 import { loadPlayState, playStateKey, type PersistedPlayState } from '../lib/play-state-db.js';
+import { useProgressEpoch } from '../lib/use-progress-epoch.js';
 import { canAccessAdminPanel, parseRole } from '@encore/shared';
 import { getLastSeenWhatsNew, type WhatsNewEntry } from '../lib/whats-new.js';
 
@@ -49,6 +50,7 @@ function TodayTile({ gameId }: { gameId: string }) {
   const iso = todayIso();
   const labels = formatTodayLabel(iso);
   const [cleared, setCleared] = useState<boolean | null>(null);
+  const progressEpoch = useProgressEpoch();
 
   useEffect(() => {
     let cancelled = false;
@@ -71,7 +73,7 @@ function TodayTile({ gameId }: { gameId: string }) {
     return () => {
       cancelled = true;
     };
-  }, [gameId]);
+  }, [gameId, progressEpoch]);
 
   const status =
     cleared === null ? '…' : cleared ? 'Cleared' : 'Open';
@@ -100,6 +102,7 @@ function TodayTile({ gameId }: { gameId: string }) {
 function CatalogueTile({ gameId }: { gameId: string }) {
   const [cleared, setCleared] = useState<number | null>(null);
   const [total, setTotal] = useState<number | null>(null);
+  const progressEpoch = useProgressEpoch();
 
   useEffect(() => {
     let cancelled = false;
@@ -131,7 +134,7 @@ function CatalogueTile({ gameId }: { gameId: string }) {
     return () => {
       cancelled = true;
     };
-  }, [gameId]);
+  }, [gameId, progressEpoch]);
 
   const ratio =
     cleared !== null && total !== null && total > 0 ? Math.min(1, cleared / total) : 0;

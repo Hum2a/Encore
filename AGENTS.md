@@ -45,7 +45,7 @@
 - Abuse controls: Turnstile on auth forms, login lockout (10/10m), HIBP password checks, generic public errors.
 - Account settings at `/account` (`/v1/account/*`): profile, password, email change, sessions/revoke-all, export, soft-delete.
 - Soft-delete + grace (`ACCOUNT_DELETE_GRACE_DAYS`); hard purge unlinks plays/streaks (`user_id = null`), cancels Stripe Premium when billing on, and wipes identity/BA/email_events/analytics. Staff DSAR: `/v1/admin/users/:id/gdpr`.
-- **Progress sync (signed-in):** catalogue clears and in-progress boards sync to Neon (`user_catalogue_*` / `user_play_states`) on login via `POST /v1/account/progress/sync` (most-progress merge). Account settings can reset **catalogue** only. Guests stay IndexedDB-local. See ADR `0019-account-progress-sync`.
+- **Progress sync (signed-in):** catalogue clears and in-progress boards sync to Neon (`user_catalogue_*` / `user_play_states`) on login, app boot, and tab focus via merge sync (`POST /v1/account/progress/sync`). Account settings can reset **catalogue** only. Guests stay IndexedDB-local. See ADR `0019-account-progress-sync`.
 - **Premium (optional `ENABLE_BILLING`):** Stripe Checkout + 7-day trial + Customer Portal; entitlement from `subscriptions` via webhooks. Phase 1 gate: catalogue Generate more / endless. See ADR `0016-encore-premium`.
 - BA sessions ~24h with `updateAge` rotation + web keepalive (`/v1/auth/me` forwards `Set-Cookie`); sign-out rotates `encore_session`. Canonical host apex `encore.casa` (www → apex); staging crons off.
 - Auth UI and transactional emails use Encore branding only (no third-party puzzle IP).

@@ -5,11 +5,13 @@ const getCatalogueProgress = vi.fn();
 const loadCatalogueProgressFromAccount = vi.fn();
 const listAllPlayStates = vi.fn();
 const savePlayState = vi.fn();
+const clearPlayState = vi.fn();
 
 vi.mock('./catalogue-progress.js', () => ({
   STITCH_CATALOGUE_VERSION: 'stitch-v2',
   WEAVE_CATALOGUE_VERSION: 'weave-v1',
   QUILT_CATALOGUE_VERSION: 'quilt-v1',
+  LATTICE_CATALOGUE_VERSION: 'lattice-v1',
   catalogueVersionForGame: (g: string) => `${g}-v`,
   getCatalogueProgress,
   loadCatalogueProgressFromAccount,
@@ -20,6 +22,7 @@ vi.mock('./catalogue-progress.js', () => ({
 vi.mock('./play-state-db.js', () => ({
   listAllPlayStates,
   savePlayState,
+  clearPlayState,
 }));
 
 vi.mock('./session.js', () => ({
@@ -30,15 +33,24 @@ vi.mock('./progress-score.js', () => ({
   computePlayProgressScore: () => 3,
 }));
 
+vi.mock('./analytics.js', () => ({
+  track: vi.fn(),
+}));
+
+vi.mock('./auth.js', () => ({
+  getAuthUser: vi.fn().mockResolvedValue({ id: 'user-1', email: 'a@b.c' }),
+}));
+
 describe('syncProgressWithServer', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     getCatalogueProgress.mockResolvedValue({ completed: {}, bonus: [] });
     loadCatalogueProgressFromAccount.mockReturnValue(null);
     listAllPlayStates.mockResolvedValue([]);
+    vi.resetModules();
   });
 
-  it('posts local snapshot and writes merged IDB results', async () => {
+  it('posts local snapshot including lattice and writes merged IDB results', async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({
@@ -57,7 +69,12 @@ describe('syncProgressWithServer', () => {
         playStates: [
           {
             storageKey: 'stitch:practice:abc',
-            payload: { version: 1, playState: { path: [[0, 0]] }, elapsedMs: 1, updatedAt: 1 },
+            payload: {
+              puzzle: {},
+              playState: { path: [[0, 0]] },
+              difficulty: 'easy',
+              elapsedMs: 1,
+            },
             progressScore: 1,
             updatedAt: '2026-01-01T00:00:00.000Z',
           },
@@ -66,13 +83,27 @@ describe('syncProgressWithServer', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
 
-    const { syncProgressWithServer } = await import('./progress-sync.js');
+    const { syncProgressWithServer, PROGRESS_SYNC_GAMES } = await import('./progress-sync.js');
+    expect(PROGRESS_SYNC_GAMES.map((g) => g.gameId)).toEqual([
+      'stitch',
+      'weave',
+      'quilt',
+      'lattice',
+    ]);
+
     const snap = await syncProgressWithServer('user-1');
 
     expect(fetchMock).toHaveBeenCalledWith(
       'https://api.test/v1/account/progress/sync',
       expect.objectContaining({ method: 'POST', credentials: 'include' }),
     );
+    const body = JSON.parse(String(fetchMock.mock.calls[0]![1].body));
+    expect(body.catalogue.map((c: { gameId: string }) => c.gameId)).toEqual([
+      'stitch',
+      'weave',
+      'quilt',
+      'lattice',
+    ]);
     expect(saveCatalogueProgressLocal).toHaveBeenCalledWith(
       'stitch',
       'stitch-v2',
@@ -80,8 +111,56 @@ describe('syncProgressWithServer', () => {
     );
     expect(savePlayState).toHaveBeenCalledWith(
       'stitch:practice:abc',
-      expect.objectContaining({ version: 1 }),
+      expect.objectContaining({ difficulty: 'easy' }),
     );
     expect(snap?.catalogue).toHaveLength(1);
+  });
+
+  it('pullProgressFromServer GETs snapshot and writes IDB', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        catalogue: [
+          {
+            gameId: 'lattice',
+            catalogVersion: 'lattice-v1',
+            progress: { completed: {}, bonus: [] },
+            updatedAt: '2026-01-01T00:00:00.000Z',
+          },
+        ],
+        playStates: [],
+      }),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const { pullProgressFromServer } = await import('./progress-sync.js');
+    await pullProgressFromServer();
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      'https://api.test/v1/account/progress',
+      expect.objectContaining({ credentials: 'include' }),
+    );
+    expect(saveCatalogueProgressLocal).toHaveBeenCalledWith(
+      'lattice',
+      'lattice-v1',
+      expect.any(Object),
+    );
+  });
+
+  it('skips catalogue push when signed out', async () => {
+    const { getAuthUser } = await import('./auth.js');
+    vi.mocked(getAuthUser).mockResolvedValueOnce(null);
+    vi.stubGlobal('localStorage', {
+      getItem: () => null,
+      setItem: () => undefined,
+      removeItem: () => undefined,
+    });
+
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+
+    const { pushCatalogueProgress } = await import('./progress-sync.js');
+    await pushCatalogueProgress('stitch', 'stitch-v2', { completed: {}, bonus: [] });
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

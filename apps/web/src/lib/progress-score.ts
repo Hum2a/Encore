@@ -54,5 +54,30 @@ export function computePlayProgressScore(gameId: string, playState: unknown): nu
     return cells;
   }
 
+  if (gameId === 'lattice') {
+    const board = s.board;
+    const notes = s.notes;
+    let filled = 0;
+    if (Array.isArray(board)) {
+      for (const cell of board) {
+        if (typeof cell === 'number' && cell > 0) filled += 1;
+      }
+    }
+    let noteMarks = 0;
+    if (Array.isArray(notes)) {
+      for (const mask of notes) {
+        if (typeof mask === 'number' && mask > 0) {
+          // Popcount of note bitmask (digits 1–6 in low bits).
+          let m = mask >>> 0;
+          while (m) {
+            noteMarks += m & 1;
+            m >>>= 1;
+          }
+        }
+      }
+    }
+    return filled * 10 + noteMarks;
+  }
+
   return 0;
 }

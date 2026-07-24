@@ -24,6 +24,7 @@ import { hasPlayState, playStateKey } from '../lib/play-state-db.js';
 import { BetaLockedNotice } from '../components/beta-locked.js';
 import { listPlayerGames } from '../games/registry.js';
 import { useCatalogAccess } from '../lib/beta-access.js';
+import { useProgressEpoch } from '../lib/use-progress-epoch.js';
 
 function catalogueVersion(gameId: string): string {
   return catalogueVersionForGame(gameId);
@@ -58,6 +59,7 @@ export function CataloguePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [generating, setGenerating] = useState(false);
+  const progressEpoch = useProgressEpoch();
 
   const reloadProgress = useCallback(
     async (puzzles: CataloguePuzzle[], bonus: CatalogueBonusEntry[]) => {
@@ -105,6 +107,11 @@ export function CataloguePage() {
       cancelled = true;
     };
   }, [game, reloadProgress]);
+
+  useEffect(() => {
+    if (!catalog) return;
+    void reloadProgress(catalog.puzzles, progress?.bonus ?? []);
+  }, [progressEpoch]); // eslint-disable-line react-hooks/exhaustive-deps -- hydrate refresh only
 
   useEffect(() => {
     void fetchEntitlement()

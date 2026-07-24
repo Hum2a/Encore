@@ -17,6 +17,7 @@ import {
 } from '../services/account.js';
 import { getLeaderboardProfile, upsertLeaderboardProfile } from '../services/leaderboard.js';
 import {
+  deletePlayState,
   getProgressSnapshot,
   resetCatalogueProgress,
   syncProgress,
@@ -222,6 +223,18 @@ account.put('/progress/play-state', async (c) => {
     const msg = err instanceof Error ? err.message : 'Update failed';
     return c.json({ error: msg }, msg.includes('too large') ? 413 : 400);
   }
+});
+
+account.delete('/progress/play-state', async (c) => {
+  if (!accountsEnabled(c.env)) return c.json({ error: 'Accounts disabled' }, 403);
+  const userId = c.get('userId');
+  if (!userId) return c.json({ error: 'Sign in required' }, 401);
+  const storageKey = c.req.query('storageKey')?.trim();
+  if (!storageKey || storageKey.length > 512) {
+    return c.json({ error: 'storageKey required' }, 400);
+  }
+  const deleted = await deletePlayState(c.get('db'), userId, storageKey);
+  return c.json({ ok: true, deleted });
 });
 
 account.post('/progress/sync', async (c) => {
