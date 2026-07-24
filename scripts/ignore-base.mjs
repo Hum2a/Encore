@@ -47,6 +47,8 @@ export const GITIGNORE = [
   '',
   '# Release drafts',
   'docs/herald-draft.md',
+  '*.tsbuildinfo',
+  '**/*.tsbuildinfo',
 ];
 
 /** Extra hard-excludes for Cursor (secrets, build, large media) */

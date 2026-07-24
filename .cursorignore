@@ -42,6 +42,8 @@ playwright/.cache/
 
 # Release drafts
 docs/herald-draft.md
+*.tsbuildinfo
+**/*.tsbuildinfo
 
 # Secrets & environment
 .env
