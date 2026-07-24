@@ -8,6 +8,7 @@ import {
   loadGameModule,
   type PlayerCatalogEntry,
 } from '../games/registry.js';
+import { GameIntroTeaser } from '../games/game-intros.js';
 import { fetchAuthMeta, getAuthUser, signOut } from '../lib/auth.js';
 import { fetchGameCatalogue, hasGameCatalogue } from '../lib/catalogue.js';
 import {
@@ -250,6 +251,7 @@ function GameRow({
           <span className="home-game-row__genre">{entry.genre}</span>
         </div>
         <p className="home-game-row__blurb">{entry.blurb}</p>
+        <GameIntroTeaser entry={entry} unlocked={unlocked} />
       </div>
       {unlocked ? (
         <ModeRail gameId={entry.id} />

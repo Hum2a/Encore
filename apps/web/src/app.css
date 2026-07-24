@@ -1262,6 +1262,107 @@ body {
   max-width: 28rem;
 }
 
+.game-intro-teaser {
+  margin-top: 0.65rem;
+  max-width: 28rem;
+}
+
+.game-intro-teaser__preview {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.35rem 0.45rem 0.35rem 0.35rem;
+  border: 1px solid var(--encore-border);
+  border-radius: calc(var(--encore-radius) - 2px);
+  background: color-mix(in srgb, var(--encore-surface) 88%, var(--encore-surface-elevated));
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.game-intro-teaser__preview:hover {
+  border-color: color-mix(in srgb, var(--encore-accent) 35%, var(--encore-border));
+  background: var(--encore-surface);
+}
+
+.game-intro-teaser__diagram {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.4rem;
+  background: var(--encore-bg);
+  overflow: hidden;
+}
+
+.game-intro-diagram {
+  display: block;
+}
+
+.game-intro-teaser__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.game-intro-teaser__familiar {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--encore-muted);
+}
+
+.game-intro-teaser__cta {
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--encore-accent);
+}
+
+.game-intro-sheet__familiar {
+  font-style: italic;
+}
+
+.game-intro-sheet__diagram {
+  display: grid;
+  place-items: center;
+  margin: 0.25rem 0 0.75rem;
+  padding: 0.75rem;
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface-elevated);
+}
+
+.game-intro-sheet__steps {
+  margin: 0 0 1rem;
+  padding: 0 0 0 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--encore-text);
+}
+
+.encore-sheet__actions a.encore-sheet__btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-game-row--soon .game-intro-teaser {
+  position: relative;
+  z-index: 1;
+}
+
 .home-game-row__status {
   font-size: 0.8rem;
   font-weight: 600;
