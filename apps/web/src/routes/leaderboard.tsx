@@ -37,27 +37,34 @@ function todayIso(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-function EntryMetric({ board, entry }: { board: LeaderboardBoard; entry: LeaderboardEntry }) {
+function boardColumns(board: LeaderboardBoard): [string, string] {
+  if (board === 'daily') return ['Time', 'Hints'];
+  if (board === 'streak') return ['Current', 'Best'];
+  return ['Clears', 'Best time'];
+}
+
+function EntryCells({ board, entry }: { board: LeaderboardBoard; entry: LeaderboardEntry }) {
   if (board === 'daily') {
     return (
-      <span>
-        {formatTime(entry.elapsedMs)}
-        {entry.hintsUsed ? ` · ${entry.hintsUsed}h` : ''}
-      </span>
+      <>
+        <td className="lb-table__num">{formatTime(entry.elapsedMs)}</td>
+        <td className="lb-table__num">{entry.hintsUsed ?? 0}</td>
+      </>
     );
   }
   if (board === 'streak') {
     return (
-      <span>
-        {entry.currentStreak ?? 0} current · {entry.maxStreak ?? 0} best
-      </span>
+      <>
+        <td className="lb-table__num">{entry.currentStreak ?? 0}</td>
+        <td className="lb-table__num">{entry.maxStreak ?? 0}</td>
+      </>
     );
   }
   return (
-    <span>
-      {entry.clears ?? 0} clears
-      {entry.bestTimeMs != null ? ` · best ${formatTime(entry.bestTimeMs)}` : ''}
-    </span>
+    <>
+      <td className="lb-table__num">{entry.clears ?? 0}</td>
+      <td className="lb-table__num">{formatTime(entry.bestTimeMs)}</td>
+    </>
   );
 }
 
@@ -224,26 +231,41 @@ export function LeaderboardPage() {
         <p className="lb-page__muted" role="status">
           Loading…
         </p>
+      ) : entries.length === 0 ? (
+        <p className="lb-list__empty encore-enter encore-enter-delay-2">
+          {scope === 'friends'
+            ? 'No friends on this board yet — add friends below.'
+            : 'No entries yet. Be the first.'}
+        </p>
       ) : (
-        <ol className="lb-list encore-enter encore-enter-delay-2">
-          {entries.length === 0 ? (
-            <li className="lb-list__empty">
-              {scope === 'friends'
-                ? 'No friends on this board yet — add friends below.'
-                : 'No entries yet. Be the first.'}
-            </li>
-          ) : (
-            entries.map((e) => (
-              <li key={e.userId} className={`lb-row${e.isSelf ? ' lb-row--self' : ''}`}>
-                <span className="lb-row__rank">#{e.rank}</span>
-                <span className="lb-row__name">{e.displayName}</span>
-                <span className="lb-row__metric">
-                  <EntryMetric board={board} entry={e} />
-                </span>
-              </li>
-            ))
-          )}
-        </ol>
+        <div className="lb-table-wrap encore-enter encore-enter-delay-2">
+          <table className="lb-table">
+            <thead>
+              <tr>
+                <th scope="col" className="lb-table__rank">
+                  Rank
+                </th>
+                <th scope="col" className="lb-table__name">
+                  Player
+                </th>
+                {boardColumns(board).map((label) => (
+                  <th key={label} scope="col" className="lb-table__num">
+                    {label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {entries.map((e) => (
+                <tr key={e.userId} className={e.isSelf ? 'lb-table__row--self' : undefined}>
+                  <td className="lb-table__rank">#{e.rank}</td>
+                  <td className="lb-table__name">{e.displayName}</td>
+                  <EntryCells board={board} entry={e} />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
 
       {signedIn ? (

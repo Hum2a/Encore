@@ -3239,47 +3239,71 @@ body {
   background: var(--encore-surface);
 }
 
-.lb-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
 .lb-list__empty {
   color: var(--encore-muted);
   padding: 0.75rem 0;
+  margin: 0;
 }
 
-.lb-row {
-  display: grid;
-  grid-template-columns: 2.5rem 1fr auto;
-  gap: 0.5rem;
-  align-items: center;
-  padding: 0.65rem 0.75rem;
+.lb-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--encore-border);
   border-radius: var(--encore-radius);
   background: var(--encore-surface);
-  border: 1px solid var(--encore-border);
 }
 
-.lb-row--self {
-  border-color: var(--encore-ink);
+.lb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
 }
 
-.lb-row__rank {
+.lb-table th,
+.lb-table td {
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.lb-table thead th {
+  font-size: 0.75rem;
   font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--encore-muted);
+  border-bottom: 1px solid var(--encore-border);
+  background: color-mix(in srgb, var(--encore-surface) 88%, var(--encore-ink) 4%);
 }
 
-.lb-row__name {
+.lb-table tbody tr + tr td {
+  border-top: 1px solid var(--encore-border);
+}
+
+.lb-table__row--self td {
+  background: color-mix(in srgb, var(--encore-surface) 85%, var(--encore-ink) 8%);
   font-weight: 600;
 }
 
-.lb-row__metric {
+.lb-table__rank {
+  width: 3.25rem;
+  font-weight: 700;
+  color: var(--encore-muted);
   font-variant-numeric: tabular-nums;
-  font-size: 0.9rem;
+}
+
+.lb-table__name {
+  font-weight: 600;
+}
+
+.lb-table__num {
+  width: 5.5rem;
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lb-table thead .lb-table__num {
+  font-weight: 700;
 }
 
 .lb-friends {
