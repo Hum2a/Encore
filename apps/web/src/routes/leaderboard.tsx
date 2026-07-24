@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import type {
   Difficulty,
@@ -7,6 +7,7 @@ import type {
   LeaderboardScope,
 } from '@encore/shared';
 import { difficultySchema } from '@encore/shared';
+import { fetchGameCatalogue, type CataloguePuzzle } from '../lib/catalogue.js';
 import { getAuthUser } from '../lib/auth.js';
 import {
   acceptFriend,
@@ -102,6 +103,8 @@ export function LeaderboardPage() {
   const [friends, setFriends] = useState<FriendRow[]>([]);
   const [searchQ, setSearchQ] = useState('');
   const [searchHits, setSearchHits] = useState<{ userId: string; displayName: string }[]>([]);
+  const [puzzles, setPuzzles] = useState<CataloguePuzzle[]>([]);
+  const [jumpId, setJumpId] = useState('');
 
   const setParam = useCallback(
     (key: string, value: string) => {
@@ -112,11 +115,50 @@ export function LeaderboardPage() {
     [searchParams, setSearchParams],
   );
 
+  const goToPuzzle = useCallback(
+    (puzzle: CataloguePuzzle) => {
+      const next = new URLSearchParams(searchParams);
+      next.set('board', 'catalogue');
+      next.set('token', puzzle.token);
+      next.set('catalogVersion', defaultCatalogVersion(game));
+      next.set('difficulty', puzzle.difficulty);
+      setSearchParams(next, { replace: true });
+    },
+    [game, searchParams, setSearchParams],
+  );
+
   useEffect(() => {
     void getAuthUser()
       .then((u) => setSignedIn(Boolean(u)))
       .catch(() => setSignedIn(false));
   }, []);
+
+  useEffect(() => {
+    if (board !== 'catalogue' && board !== 'catalogue_stats') {
+      setPuzzles([]);
+      return;
+    }
+    let cancelled = false;
+    void fetchGameCatalogue(game)
+      .then((cat) => {
+        if (!cancelled) setPuzzles(cat.puzzles);
+      })
+      .catch(() => {
+        if (!cancelled) setPuzzles([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [game, board]);
+
+  const puzzleIndex = useMemo(
+    () => (token ? puzzles.findIndex((p) => p.token === token) : -1),
+    [puzzles, token],
+  );
+  const currentPuzzle = puzzleIndex >= 0 ? puzzles[puzzleIndex] : undefined;
+  const prevPuzzle = puzzleIndex > 0 ? puzzles[puzzleIndex - 1] : undefined;
+  const nextPuzzle =
+    puzzleIndex >= 0 && puzzleIndex < puzzles.length - 1 ? puzzles[puzzleIndex + 1] : undefined;
 
   useEffect(() => {
     let cancelled = false;
@@ -165,6 +207,17 @@ export function LeaderboardPage() {
     }
   }
 
+  function onJumpPuzzle(e: FormEvent) {
+    e.preventDefault();
+    const id = Number(jumpId);
+    if (!Number.isFinite(id)) return;
+    const hit = puzzles.find((p) => p.id === id);
+    if (hit) {
+      goToPuzzle(hit);
+      setJumpId('');
+    }
+  }
+
   return (
     <div className="lb-page">
       <header className="lb-page__header encore-enter">
@@ -173,12 +226,66 @@ export function LeaderboardPage() {
         </Link>
         <h1 className="lb-page__title">Leaderboard</h1>
         <p className="lb-page__lede">
-          {board === 'catalogue'
-            ? `Puzzle board · ${token || '—'}. Opt in from Account to appear.`
-            : board === 'catalogue_stats'
-              ? 'Catalogue clears (curated puzzles only). Opt in from Account to appear.'
-              : 'Daily and catalogue boards. Opt in from Account to appear.'}
+          {board === 'catalogue' && currentPuzzle
+            ? `Puzzle #${currentPuzzle.id} · ${currentPuzzle.difficulty}. Opt in from Account to appear.`
+            : board === 'catalogue'
+              ? 'Puzzle ranks. Opt in from Account to appear.'
+              : board === 'catalogue_stats'
+                ? 'Catalogue clears (curated puzzles only). Opt in from Account to appear.'
+                : 'Daily and catalogue boards. Opt in from Account to appear.'}
         </p>
+        {board === 'catalogue_stats' ? (
+          <p className="lb-page__muted">
+            Open any puzzle from the{' '}
+            <Link to={`/${game}/catalogue`} className="encore-focus-ring">
+              catalogue
+            </Link>{' '}
+            to see its ranks.
+          </p>
+        ) : null}
+        {board === 'catalogue' ? (
+          <div className="lb-puzzle-nav">
+            <Link to={`/${game}/catalogue`} className="lb-btn encore-focus-ring">
+              Back to catalogue
+            </Link>
+            <div className="lb-puzzle-nav__browse">
+              <button
+                type="button"
+                className="lb-btn encore-focus-ring"
+                disabled={!prevPuzzle}
+                onClick={() => prevPuzzle && goToPuzzle(prevPuzzle)}
+              >
+                ← Prev puzzle
+              </button>
+              <button
+                type="button"
+                className="lb-btn encore-focus-ring"
+                disabled={!nextPuzzle}
+                onClick={() => nextPuzzle && goToPuzzle(nextPuzzle)}
+              >
+                Next puzzle →
+              </button>
+            </div>
+            <form className="lb-puzzle-nav__jump" onSubmit={onJumpPuzzle}>
+              <label htmlFor="lb-jump">
+                Go to #
+                <input
+                  id="lb-jump"
+                  type="number"
+                  min={1}
+                  inputMode="numeric"
+                  value={jumpId}
+                  onChange={(e) => setJumpId(e.target.value)}
+                  className="encore-focus-ring"
+                  placeholder={currentPuzzle ? String(currentPuzzle.id) : '1'}
+                />
+              </label>
+              <button type="submit" className="lb-btn lb-btn--primary encore-focus-ring">
+                Go
+              </button>
+            </form>
+          </div>
+        ) : null}
       </header>
 
       <div className="lb-page__filters encore-enter encore-enter-delay-1">

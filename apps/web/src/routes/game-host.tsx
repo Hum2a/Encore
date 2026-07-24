@@ -822,9 +822,18 @@ export function GameHost({ mode }: { mode: GameMode }) {
       >
         Archive
       </Link>
-      <Link to={`/${game}/leaderboard`} className="play-nav__mode encore-focus-ring">
-        Board
-      </Link>
+      {mode === 'practice' && practiceToken && isCuratedCatalogueToken(practiceToken) ? (
+        <Link
+          to={`/${game}/leaderboard?board=catalogue&token=${encodeURIComponent(practiceToken)}&catalogVersion=${encodeURIComponent(game === 'wend' ? 'wend-v1' : ZIP_CATALOGUE_VERSION)}&difficulty=${encodeURIComponent(difficulty)}`}
+          className="play-nav__mode encore-focus-ring"
+        >
+          Ranks
+        </Link>
+      ) : (
+        <Link to={`/${game}/leaderboard`} className="play-nav__mode encore-focus-ring">
+          Board
+        </Link>
+      )}
       <Link to={`/${game}/settings`} className="play-nav__mode encore-focus-ring">
         Settings
       </Link>
