@@ -148,6 +148,7 @@ Optional flags: `--easy=N --medium=N --hard=N --out=path --concurrency=N`.
 | Contact From (fixed)           | —                | `enquiry@encore.casa` / `bugreport@encore.casa` (not env-editable; admin edits **To** lists in DB) |
 | `ADMIN_EMAILS`                 | No               | Comma-separated emails auto-elevated to `admin`                                                    |
 | `DEVELOPER_EMAILS`             | No               | Comma-separated emails auto-elevated to `developer`                                                |
+| `BETA_TESTER_EMAILS`           | No               | Comma-separated emails granted `is_beta_tester` (upgrade-only; staff roles do not imply beta)      |
 | `ACCOUNT_DELETE_GRACE_DAYS`    | No               | Soft-delete grace before hard purge (default `14`)                                                 |
 | `TURNSTILE_SITE_KEY`           | Prod recommend   | Cloudflare Turnstile site key (exposed via `/v1/auth/me`)                                          |
 | `TURNSTILE_SECRET_KEY`         | Prod recommend   | Turnstile secret; required outside development when set gate                                       |
@@ -200,6 +201,16 @@ Generic role set (including demote to `user`):
 ```bash
 ENCORE_ENV=staging npm run auth:grant-role -- you@example.com developer
 ```
+
+Beta tester membership (not a staff role; upgrade/revoke explicitly):
+
+```bash
+npm run auth:grant-beta -- you@example.com
+npm run auth:grant-beta:staging -- you@example.com
+npm run auth:revoke-beta:prod -- you@example.com
+```
+
+Or list emails in `BETA_TESTER_EMAILS` (upgrade-only on `/v1/auth/me`).
 
 ### Auth flows (`ENABLE_ACCOUNTS=true`)
 

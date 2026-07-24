@@ -44,6 +44,7 @@ import {
 } from '../services/analytics-admin.js';
 import { exportIdentityBundle, hardPurgeUser } from '../services/account.js';
 import { getEntitlement, giftCompPremium, revokeCompPremium } from '../services/billing.js';
+import { adminSetUserBeta } from '../services/beta.js';
 import {
   adminForceOptOut,
   adminHideLeaderboardUser,
@@ -108,18 +109,22 @@ admin.get('/users', async (c) => {
   const q = c.req.query('q');
   const role = c.req.query('role');
   const verified = c.req.query('verified');
+  const beta = c.req.query('beta');
   const limit = Math.min(Number(c.req.query('limit') ?? 50), 100);
   const offset = Math.max(Number(c.req.query('offset') ?? 0), 0);
   const opts: {
     q?: string;
     role?: string;
     verified?: boolean;
+    beta?: boolean;
     limit: number;
     offset: number;
   } = { limit, offset };
   if (q) opts.q = q;
   if (role) opts.role = role;
   if (verified !== undefined) opts.verified = verified === 'true';
+  if (beta === 'true' || beta === '1') opts.beta = true;
+  if (beta === 'false' || beta === '0') opts.beta = false;
   const data = await listUsers(c.get('db'), opts);
   return c.json(data);
 });
@@ -158,6 +163,23 @@ admin.post('/users/:id/premium/revoke', async (c) => {
   if (!actorId) return c.json({ error: 'Unauthorized' }, 401);
   const premium = await revokeCompPremium(c.get('db'), actorId, c.req.param('id'), c.env);
   return c.json({ ok: true, premium });
+});
+
+admin.patch('/users/:id/beta', async (c) => {
+  const actorId = c.get('userId');
+  if (!actorId) return c.json({ error: 'Unauthorized' }, 401);
+  const body = await c.req.json().catch(() => ({}));
+  if (typeof body.isBetaTester !== 'boolean') {
+    return c.json({ error: 'isBetaTester must be a boolean' }, 400);
+  }
+  const result = await adminSetUserBeta(
+    c.get('db'),
+    actorId,
+    c.req.param('id'),
+    body.isBetaTester,
+  );
+  if (!result.ok) return c.json({ error: result.error }, result.status as 404);
+  return c.json({ ok: true, isBetaTester: result.isBetaTester });
 });
 
 admin.patch('/users/:id/role', async (c) => {

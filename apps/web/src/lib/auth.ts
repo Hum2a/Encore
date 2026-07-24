@@ -48,27 +48,54 @@ export async function getAuthUser(): Promise<AuthUser | null> {
   };
 }
 
-export async function fetchAuthMeta(): Promise<{
+export type AuthMeta = {
   accountsEnabled: boolean;
   turnstileSiteKey: string | null;
   googleEnabled: boolean;
-}> {
+  isBetaTester: boolean;
+  betaFlags: string[];
+};
+
+const emptyAuthMeta: AuthMeta = {
+  accountsEnabled: false,
+  turnstileSiteKey: null,
+  googleEnabled: false,
+  isBetaTester: false,
+  betaFlags: [],
+};
+
+export async function fetchAuthMeta(): Promise<AuthMeta> {
   try {
     const res = await fetch(`${apiUrl}/v1/auth/me`, { credentials: 'include' });
-    if (!res.ok) return { accountsEnabled: false, turnstileSiteKey: null, googleEnabled: false };
+    if (!res.ok) return emptyAuthMeta;
     const body = (await res.json()) as {
       accountsEnabled?: boolean;
       turnstileSiteKey?: string | null;
       googleEnabled?: boolean;
+      isBetaTester?: boolean;
+      betaFlags?: string[];
     };
     return {
       accountsEnabled: Boolean(body.accountsEnabled),
       turnstileSiteKey: body.turnstileSiteKey ?? null,
       googleEnabled: Boolean(body.googleEnabled),
+      isBetaTester: Boolean(body.isBetaTester),
+      betaFlags: Array.isArray(body.betaFlags)
+        ? body.betaFlags.filter((f): f is string => typeof f === 'string')
+        : [],
     };
   } catch {
-    return { accountsEnabled: false, turnstileSiteKey: null, googleEnabled: false };
+    return emptyAuthMeta;
   }
+}
+
+/** Membership + named flags from `/v1/auth/me`. */
+export async function fetchBetaAccess(): Promise<{
+  isBetaTester: boolean;
+  betaFlags: string[];
+}> {
+  const meta = await fetchAuthMeta();
+  return { isBetaTester: meta.isBetaTester, betaFlags: meta.betaFlags };
 }
 
 export async function signInWithPassword(

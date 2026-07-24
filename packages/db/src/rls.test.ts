@@ -172,6 +172,33 @@ describe('RLS policy catalog', () => {
 
     await client.close();
   });
+
+  it('beta trigger blocks is_beta_tester without allow_beta_change', async () => {
+    const client = await bootPgliteWithPolicies();
+
+    await client.exec(`
+      INSERT INTO users (id, email, name, role)
+      VALUES ('22222222-2222-4222-8222-222222222222', 'beta-test@example.com', '', 'user')
+    `);
+    await expect(
+      client.exec(`
+        UPDATE users SET is_beta_tester = true
+        WHERE id = '22222222-2222-4222-8222-222222222222'
+      `),
+    ).rejects.toThrow(/allow_beta_change/);
+
+    await client.exec(`SELECT set_config('app.allow_beta_change', 'on', false)`);
+    await client.exec(`
+      UPDATE users SET is_beta_tester = true
+      WHERE id = '22222222-2222-4222-8222-222222222222'
+    `);
+    const granted = await client.query<{ is_beta_tester: boolean }>(
+      `SELECT is_beta_tester FROM users WHERE id = '22222222-2222-4222-8222-222222222222'`,
+    );
+    expect(granted.rows[0]?.is_beta_tester).toBe(true);
+
+    await client.close();
+  });
 });
 
 describe('RLS isolation (PGlite / encore_app)', () => {
@@ -287,6 +314,17 @@ describe('RLS isolation (PGlite / encore_app)', () => {
         await expect(
           client.exec(`UPDATE users SET role = 'admin' WHERE id = '${userA}'::uuid`),
         ).rejects.toThrow(/allow_role_change/);
+      },
+      userA,
+    );
+
+    await asEncoreApp(
+      client,
+      sessionA,
+      async () => {
+        await expect(
+          client.exec(`UPDATE users SET is_beta_tester = true WHERE id = '${userA}'::uuid`),
+        ).rejects.toThrow(/allow_beta_change/);
       },
       userA,
     );

@@ -2,5 +2,6 @@ export const VERSION = '0.1.0';
 
 export * from './contracts/index.js';
 export * from './roles.js';
+export * from './beta.js';
 export * from './contact.js';
 export * from './billing.js';

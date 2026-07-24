@@ -386,12 +386,14 @@ app.post('/v1/auth/claim', requireDb, requireSession, rateLimitAuth, async (c) =
 });
 
 app.get('/v1/auth/me', requireDb, async (c) => {
+  const { betaCapability } = await import('./services/beta.js');
+  const noBeta = betaCapability(false);
   const authMeta = {
     turnstileSiteKey: c.env.TURNSTILE_SITE_KEY ?? null,
     googleEnabled: Boolean(c.env.GOOGLE_CLIENT_ID?.trim() && c.env.GOOGLE_CLIENT_SECRET?.trim()),
   };
   if (!accountsEnabled(c.env)) {
-    return c.json({ user: null, accountsEnabled: false, ...authMeta });
+    return c.json({ user: null, accountsEnabled: false, ...noBeta, ...authMeta });
   }
   const pool = c.get('db');
   const auth = createAuth(c.env, pool);
@@ -401,17 +403,25 @@ app.get('/v1/auth/me', requireDb, async (c) => {
   });
   forwardSessionCookies(c, sessionHeaders);
   if (!session) {
-    return c.json({ user: null, accountsEnabled: true, ...authMeta });
+    return c.json({ user: null, accountsEnabled: true, ...noBeta, ...authMeta });
   }
   if (await isUserSoftDeleted(pool, session.user.id)) {
     return c.json({
       user: null,
       accountsEnabled: true,
       accountPendingDeletion: true,
+      ...noBeta,
       ...authMeta,
     });
   }
   const role = await syncBootstrapRole(pool, c.env, session.user.id, session.user.email);
+  const { syncBootstrapBeta } = await import('./services/beta.js');
+  const isBetaTester = await syncBootstrapBeta(
+    pool,
+    c.env,
+    session.user.id,
+    session.user.email,
+  );
   const user = authUserSchema.parse({
     id: session.user.id,
     email: session.user.email,
@@ -423,6 +433,7 @@ app.get('/v1/auth/me', requireDb, async (c) => {
     accountsEnabled: true,
     user,
     canAccessAdminPanel: canAccessAdminPanel(role),
+    ...betaCapability(isBetaTester),
     ...authMeta,
   });
 });

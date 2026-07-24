@@ -1,14 +1,17 @@
 import { Link, useParams } from 'react-router-dom';
+import { BetaLockedNotice } from '../components/beta-locked.js';
 import { BrandHomeLink } from '../components/brand-home-link.js';
 import { StitchSettingsPanel } from '../games/stitch-settings.js';
 import { WeaveSettingsPanel } from '../games/weave-settings.js';
 import { QuiltSettingsPanel } from '../games/quilt-settings.js';
 import { isKnownGame, listPlayerGames } from '../games/registry.js';
+import { useCatalogAccess } from '../lib/beta-access.js';
 
 export function GameSettingsPage() {
   const { game = '' } = useParams();
   const entry = listPlayerGames().find((g) => g.id === game);
   const title = entry?.displayName ?? game;
+  const catalogAccess = useCatalogAccess(game);
 
   if (!isKnownGame(game)) {
     return (
@@ -20,6 +23,13 @@ export function GameSettingsPage() {
         />
       </div>
     );
+  }
+
+  if (catalogAccess === 'loading') {
+    return <p className="p-8 encore-enter--soft">Loading…</p>;
+  }
+  if (catalogAccess === 'locked') {
+    return <BetaLockedNotice />;
   }
 
   return (

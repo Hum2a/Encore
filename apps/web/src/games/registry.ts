@@ -1,4 +1,5 @@
 import { registerGame, stubGameModule, type AnyGameModule } from '@encore/engine-core';
+import { hasBetaFlag, type BetaFlagDef } from '@encore/shared';
 import { stitchGameModule } from '@encore/game-stitch';
 import { weaveGameModule } from '@encore/game-weave';
 import { quiltGameModule } from '@encore/game-quilt';
@@ -13,7 +14,7 @@ const modules: Record<string, AnyGameModule> = {
   quilt: quiltGameModule as AnyGameModule,
 };
 
-export type CatalogStatus = 'live' | 'coming_soon';
+export type CatalogStatus = 'live' | 'coming_soon' | 'beta';
 
 export interface PlayerCatalogEntry {
   readonly id: string;
@@ -21,6 +22,8 @@ export interface PlayerCatalogEntry {
   readonly genre: string;
   readonly blurb: string;
   readonly status: CatalogStatus;
+  /** Required when `status === 'beta'` - id from `@encore/shared` BETA_FLAGS. */
+  readonly betaFlag?: string;
 }
 
 /** Player-facing catalog - Stub stays off this list for marketing/home UI. */
@@ -50,6 +53,34 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
 
 export function listPlayerGames(): readonly PlayerCatalogEntry[] {
   return PLAYER_CATALOG;
+}
+
+/** Live always; beta only with membership + active flag; coming_soon never. */
+export function isCatalogEntryUnlocked(
+  entry: PlayerCatalogEntry,
+  isBetaTester: boolean,
+  flags?: readonly BetaFlagDef[],
+): boolean {
+  if (entry.status === 'live') return true;
+  if (entry.status === 'beta' && entry.betaFlag) {
+    return hasBetaFlag(isBetaTester, entry.betaFlag, flags);
+  }
+  return false;
+}
+
+/** Player-catalog entry for a game id, if any. */
+export function getPlayerCatalogEntry(gameId: string): PlayerCatalogEntry | undefined {
+  return PLAYER_CATALOG.find((g) => g.id === gameId);
+}
+
+/**
+ * True when deep links / game host may load this catalog game.
+ * Unknown / non-catalog ids (e.g. stub in DEV) are allowed for known modules.
+ */
+export function isCatalogGameAccessible(gameId: string, isBetaTester: boolean): boolean {
+  const entry = getPlayerCatalogEntry(gameId);
+  if (!entry) return true;
+  return isCatalogEntryUnlocked(entry, isBetaTester);
 }
 
 export interface GameBoardProps {

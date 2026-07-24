@@ -21,6 +21,11 @@ export type ApiEnv = {
   ADMIN_EMAILS?: string;
   /** Comma-separated emails auto-elevated to `developer` on session resolve. */
   DEVELOPER_EMAILS?: string;
+  /**
+   * Comma-separated emails granted `users.is_beta_tester` on session resolve
+   * (upgrade-only; never revokes; staff roles do not imply beta).
+   */
+  BETA_TESTER_EMAILS?: string;
   /** Workers Static Assets binding (SPA). Present when deployed with [assets]. */
   ASSETS?: Fetcher;
   /** Resend destination for analytics alerts + weekly digests. */

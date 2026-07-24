@@ -11,7 +11,8 @@ import {
 
 /**
  * Identity user table — shared by Better Auth (`user` model → `users`) and Encore FKs.
- * `role`: `user` | `admin` | `developer` — never client-writable (DB trigger + BA `input: false`).
+ * `role`: `user` | `admin` | `developer` - never client-writable (DB trigger + BA `input: false`).
+ * `is_beta_tester`: explicit early-access cohort (not a role; separate DB trigger).
  */
 export const users = pgTable('users', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -20,6 +21,11 @@ export const users = pgTable('users', {
   emailVerified: boolean('email_verified').notNull().default(false),
   image: text('image'),
   role: text('role').notNull().default('user'),
+  /**
+   * Explicit beta-cohort membership (not a staff role).
+   * Writes require `app.allow_beta_change=on` (DB trigger).
+   */
+  isBetaTester: boolean('is_beta_tester').notNull().default(false),
   /** Soft-delete timestamp; sign-in blocked while set. */
   deletedAt: timestamp('deleted_at', { withTimezone: true, mode: 'string' }),
   twoFactorEnabled: boolean('two_factor_enabled').notNull().default(false),

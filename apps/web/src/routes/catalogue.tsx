@@ -21,7 +21,9 @@ import { track } from '../lib/analytics.js';
 import { fetchEntitlement } from '../lib/billing-api.js';
 import { enterDelay } from '../lib/enter-delay.js';
 import { hasPlayState, playStateKey } from '../lib/play-state-db.js';
+import { BetaLockedNotice } from '../components/beta-locked.js';
 import { listPlayerGames } from '../games/registry.js';
+import { useCatalogAccess } from '../lib/beta-access.js';
 
 function catalogueVersion(gameId: string): string {
   return catalogueVersionForGame(gameId);
@@ -42,6 +44,7 @@ function formatMs(ms: number): string {
 export function CataloguePage() {
   const { game = 'stitch' } = useParams();
   const navigate = useNavigate();
+  const catalogAccess = useCatalogAccess(game);
   const displayName =
     listPlayerGames().find((g) => g.id === game)?.displayName ??
     game.charAt(0).toUpperCase() + game.slice(1);
@@ -157,7 +160,11 @@ export function CataloguePage() {
     }
   }
 
-  if (loading) {
+  if (catalogAccess === 'locked') {
+    return <BetaLockedNotice />;
+  }
+
+  if (loading || catalogAccess === 'loading') {
     return (
       <p className="p-8 encore-enter--soft" role="status">
         Loading catalogue…

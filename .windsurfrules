@@ -61,6 +61,13 @@
 - **Elevation paths:** (1) `DEVELOPER_EMAILS` / `ADMIN_EMAILS` allowlists on session resolve; (2) ops promote scripts `auth:promote:admin[:staging|:prod]` / `auth:promote:developer[:staging|:prod]` (or `auth:grant-role` with `ENCORE_ENV`); (3) staff admin role mutations.
 - Never put role allowlists in the client bundle. Treat role grants like secrets/ops.
 
+### Beta testers (early access)
+
+- **Not a fourth role.** Binary membership on `users.is_beta_tester` (default false). Staff (`admin` / `developer`) do **not** get beta access unless explicitly granted.
+- **Named flags** in `@encore/shared` (`BETA_FLAGS`); `/v1/auth/me` returns `isBetaTester` + `betaFlags` (active registry ids for members only). Gate with `hasBetaFlag` / catalog `status: 'beta'`.
+- **DB enforces membership changes:** trigger `users_guard_beta` requires `set_config('app.allow_beta_change', 'on', true)`.
+- **Grant paths:** (1) `BETA_TESTER_EMAILS` allowlist (upgrade-only on `/v1/auth/me`); (2) ops `auth:grant-beta[:staging|:prod]` / `auth:revoke-beta[:staging|:prod]`; (3) staff admin `PATCH /v1/admin/users/:id/beta` (audit `user.beta.set`). See ADR `0018-beta-tester-early-access`.
+
 ### RLS (database)
 
 - **Every** public table must have `ENABLE` + **`FORCE` ROW LEVEL SECURITY** and policies in [`packages/db/sql/rls/policies.sql`](packages/db/sql/rls/policies.sql) in the **same change** as the migration. Schema PRs without RLS are incomplete.

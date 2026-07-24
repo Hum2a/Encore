@@ -33,8 +33,10 @@ import {
   type ComponentType,
 } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { BetaLockedNotice } from '../components/beta-locked.js';
 import { BrandHomeLink } from '../components/brand-home-link.js';
 import {
+  isCatalogGameAccessible,
   isKnownGame,
   loadGameBoard,
   loadGameModule,
@@ -52,7 +54,7 @@ import {
   isCuratedCatalogueToken,
 } from '../lib/catalogue.js';
 import { catalogueVersionForGame, markCatalogueCompleted } from '../lib/catalogue-progress.js';
-import { getAuthUser, signInWithMagicLink, type AuthUser } from '../lib/auth.js';
+import { fetchBetaAccess, getAuthUser, signInWithMagicLink, type AuthUser } from '../lib/auth.js';
 import { completePlay, startPlay } from '../lib/plays.js';
 import { fetchLeaderboardProfile, fetchMyLeaderboardEntry } from '../lib/leaderboard-api.js';
 import { fetchStats } from '../lib/stats.js';
@@ -170,6 +172,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const [celebrating, setCelebrating] = useState(false);
   const [accountsEnabled, setAccountsEnabled] = useState(false);
   const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [betaReady, setBetaReady] = useState(false);
+  const [isBetaTester, setIsBetaTester] = useState(false);
   const [stats, setStats] = useState<StatsResponse | null>(null);
   const [BoardComponent, setBoardComponent] = useState<ComponentType<GameBoardProps> | null>(null);
   const [generationEpoch, setGenerationEpoch] = useState(0);
@@ -287,6 +291,30 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
   useEffect(() => {
     let cancelled = false;
+    setBetaReady(false);
+    void fetchBetaAccess()
+      .then((b) => {
+        if (!cancelled) {
+          setIsBetaTester(b.isBetaTester);
+          setBetaReady(true);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setIsBetaTester(false);
+          setBetaReady(true);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [game]);
+
+  const catalogLocked = betaReady && !isCatalogGameAccessible(game, isBetaTester);
+
+  useEffect(() => {
+    if (!betaReady || catalogLocked) return;
+    let cancelled = false;
     loadGameModule(game)
       .then((mod) => {
         if (!cancelled) setGameModule(mod);
@@ -304,9 +332,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
     return () => {
       cancelled = true;
     };
-  }, [game]);
+  }, [game, betaReady, catalogLocked]);
 
   useEffect(() => {
+    if (!betaReady || catalogLocked) return;
     if (!BoardComponent || !gameModule || !isKnownGame(game)) return;
 
     const mod = gameModule;
@@ -452,6 +481,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
     generationEpoch,
     practiceToken,
     practiceSeedParam,
+    betaReady,
+    catalogLocked,
   ]);
 
   useEffect(() => {
@@ -896,6 +927,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
       );
     }
     return <p className="p-8 encore-enter--soft">Unknown game: {game}</p>;
+  }
+
+  if (catalogLocked) {
+    return <BetaLockedNotice />;
   }
 
   if (error) {

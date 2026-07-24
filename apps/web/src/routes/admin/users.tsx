@@ -7,6 +7,7 @@ import { AdminPage } from './shell.js';
 export function AdminUsers() {
   const [q, setQ] = useState('');
   const [roleFilter, setRoleFilter] = useState<string>('');
+  const [betaOnly, setBetaOnly] = useState(false);
   const [rows, setRows] = useState<Record<string, unknown>[]>([]);
   const [total, setTotal] = useState(0);
   const [assignable, setAssignable] = useState<string[]>([]);
@@ -15,11 +16,12 @@ export function AdminUsers() {
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
-  function load(search = q, role = roleFilter) {
+  function load(search = q, role = roleFilter, beta = betaOnly) {
     setErr(null);
     const qs = new URLSearchParams({ limit: '50', offset: '0' });
     if (search.trim()) qs.set('q', search.trim());
     if (role) qs.set('role', role);
+    if (beta) qs.set('beta', 'true');
     void adminApi
       .users(qs.toString())
       .then((r) => {
@@ -33,7 +35,7 @@ export function AdminUsers() {
   }
 
   useEffect(() => {
-    load('', '');
+    load('', '', false);
     void adminApi
       .assignableRoles()
       .then((r) => setAssignable(r.assignable))
@@ -71,8 +73,8 @@ export function AdminUsers() {
   return (
     <AdminPage title="Users">
       <p className="admin-shell__muted">
-        Search accounts, filter by role, or change roles inline. Open a user for sessions,
-        verification, and leaderboard controls.
+        Search accounts, filter by role or beta testers, or change roles inline. Open a user for
+        sessions, verification, beta access, and leaderboard controls.
       </p>
       <form
         className="admin-toolbar"
@@ -96,10 +98,11 @@ export function AdminUsers() {
       <div className="admin-product-tabs" role="group" aria-label="Filter by role">
         <button
           type="button"
-          className={`admin-chip${roleFilter === '' ? ' admin-chip--active' : ''}`}
+          className={`admin-chip${roleFilter === '' && !betaOnly ? ' admin-chip--active' : ''}`}
           onClick={() => {
             setRoleFilter('');
-            load(q, '');
+            setBetaOnly(false);
+            load(q, '', false);
           }}
         >
           All
@@ -108,15 +111,27 @@ export function AdminUsers() {
           <button
             key={r}
             type="button"
-            className={`admin-chip${roleFilter === r ? ' admin-chip--active' : ''}`}
+            className={`admin-chip${roleFilter === r && !betaOnly ? ' admin-chip--active' : ''}`}
             onClick={() => {
               setRoleFilter(r);
-              load(q, r);
+              setBetaOnly(false);
+              load(q, r, false);
             }}
           >
             {r}
           </button>
         ))}
+        <button
+          type="button"
+          className={`admin-chip${betaOnly ? ' admin-chip--active' : ''}`}
+          onClick={() => {
+            setRoleFilter('');
+            setBetaOnly(true);
+            load(q, '', true);
+          }}
+        >
+          beta
+        </button>
       </div>
 
       {err && <p className="admin-page__error">{err}</p>}
@@ -132,6 +147,7 @@ export function AdminUsers() {
             <th>Email</th>
             <th>Name</th>
             <th>Role</th>
+            <th>Beta</th>
             <th>Verified</th>
             <th>Created</th>
             <th />
@@ -146,6 +162,7 @@ export function AdminUsers() {
             const dirty = draft !== currentRole;
             const options = roleOptionsFor(currentRole);
             const canEdit = assignable.length > 0;
+            const isBeta = Boolean(u.is_beta_tester);
 
             return (
               <tr key={id}>
@@ -184,6 +201,13 @@ export function AdminUsers() {
                     </div>
                   ) : (
                     currentRole
+                  )}
+                </td>
+                <td>
+                  {isBeta ? (
+                    <span className="admin-badge admin-badge--ok">beta</span>
+                  ) : (
+                    '-'
                   )}
                 </td>
                 <td>{u.email_verified ? 'yes' : 'no'}</td>

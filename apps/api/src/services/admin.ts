@@ -80,7 +80,14 @@ export async function getOverview(pool: Pool) {
 
 export async function listUsers(
   pool: Pool,
-  opts: { q?: string; role?: string; verified?: boolean; limit: number; offset: number },
+  opts: {
+    q?: string;
+    role?: string;
+    verified?: boolean;
+    beta?: boolean;
+    limit: number;
+    offset: number;
+  },
 ) {
   return withAdminDb(pool, async (query) => {
     const params: unknown[] = [];
@@ -97,12 +104,16 @@ export async function listUsers(
       params.push(opts.verified);
       where.push(`u.email_verified = $${params.length}`);
     }
+    if (opts.beta !== undefined) {
+      params.push(opts.beta);
+      where.push(`u.is_beta_tester = $${params.length}`);
+    }
     const whereSql = where.length ? `WHERE ${where.join(' AND ')}` : '';
     params.push(opts.limit, opts.offset);
     const rows = (
       await query(
         `
-        SELECT u.id, u.email, u.name, u.role, u.email_verified, u.created_at,
+        SELECT u.id, u.email, u.name, u.role, u.email_verified, u.is_beta_tester, u.created_at,
           (SELECT max(s.last_seen_at) FROM sessions s WHERE s.user_id = u.id) AS last_seen_at,
           (SELECT max(p.created_at) FROM plays p WHERE p.user_id = u.id) AS last_play_at
         FROM users u
@@ -125,7 +136,7 @@ export async function getUserDetail(pool: Pool, userId: string) {
   return withAdminDb(pool, async (q) => {
     const userRows = (
       await q(
-        `SELECT id, email, name, role, email_verified, created_at, updated_at
+        `SELECT id, email, name, role, email_verified, is_beta_tester, created_at, updated_at
          FROM users WHERE id = $1`,
         [userId],
       )

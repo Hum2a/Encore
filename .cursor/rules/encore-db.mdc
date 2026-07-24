@@ -69,6 +69,7 @@ erDiagram
     text email UK
     boolean email_verified
     text role "user|admin|developer"
+    boolean is_beta_tester
     text name
     text image
     timestamptz created_at
@@ -148,6 +149,7 @@ erDiagram
 | `admin_audit` / `email_events` / `contact_submissions` / `contact_notify_emails` | **Denied** to `encore_app`; owner/admin path only |
 
 Role column: trigger `users_guard_role` needs `app.allow_role_change=on`.
+Beta membership: trigger `users_guard_beta` needs `app.allow_beta_change=on`.
 
 ## When editing schema
 

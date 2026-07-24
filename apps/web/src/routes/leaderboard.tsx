@@ -9,7 +9,9 @@ import type {
 import { difficultySchema } from '@encore/shared';
 import { fetchGameCatalogue, type CataloguePuzzle } from '../lib/catalogue.js';
 import { catalogueVersionForGame } from '../lib/catalogue-progress.js';
+import { BetaLockedNotice } from '../components/beta-locked.js';
 import { getAuthUser } from '../lib/auth.js';
+import { useCatalogAccess } from '../lib/beta-access.js';
 import {
   acceptFriend,
   fetchLeaderboard,
@@ -86,6 +88,7 @@ function EntryCells({ board, entry }: { board: LeaderboardBoard; entry: Leaderbo
 
 export function LeaderboardPage() {
   const { game = 'stitch' } = useParams();
+  const catalogAccess = useCatalogAccess(game);
   const [searchParams, setSearchParams] = useSearchParams();
   const board = (searchParams.get('board') as LeaderboardBoard) || 'daily';
   const scope = (searchParams.get('scope') as LeaderboardScope) || 'global';
@@ -216,6 +219,17 @@ export function LeaderboardPage() {
       goToPuzzle(hit);
       setJumpId('');
     }
+  }
+
+  if (catalogAccess === 'loading') {
+    return (
+      <p className="p-8 encore-enter--soft" role="status">
+        Loading…
+      </p>
+    );
+  }
+  if (catalogAccess === 'locked') {
+    return <BetaLockedNotice />;
   }
 
   return (

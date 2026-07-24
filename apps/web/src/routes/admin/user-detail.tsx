@@ -21,6 +21,7 @@ export function AdminUserDetail() {
   const [lb, setLb] = useState<Record<string, unknown> | null>(null);
   const [busy, setBusy] = useState(false);
   const [giftDays, setGiftDays] = useState('30');
+  const [betaTester, setBetaTester] = useState(false);
 
   function reload() {
     void adminApi
@@ -29,6 +30,7 @@ export function AdminUserDetail() {
         setData(d);
         const u = d.user as Record<string, unknown>;
         setRole(String(u.role));
+        setBetaTester(Boolean(u.is_beta_tester));
       })
       .catch((e: Error) => setErr(e.message));
     void adminApi
@@ -153,6 +155,28 @@ export function AdminUserDetail() {
     }
   }
 
+  async function saveBeta(next: boolean) {
+    const label = next ? 'grant beta tester access' : 'revoke beta tester access';
+    if (!window.confirm(`${label} for ${String(user.email)}?`)) return;
+    setBusy(true);
+    setMsg(null);
+    setErr(null);
+    try {
+      const res = await adminApi.setBeta(id, next);
+      setBetaTester(res.isBetaTester);
+      setData((prev) => {
+        if (!prev) return prev;
+        const u = { ...(prev.user as Record<string, unknown>), is_beta_tester: res.isBetaTester };
+        return { ...prev, user: u };
+      });
+      setMsg(next ? 'Beta tester access granted' : 'Beta tester access revoked');
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : 'Beta update failed');
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <AdminPage title={String(user.email)}>
       <div className="admin-user">
@@ -178,6 +202,7 @@ export function AdminUserDetail() {
             <span className={`admin-badge${premium?.entitled ? ' admin-badge--premium' : ''}`}>
               {premium?.entitled ? 'Premium' : 'Free'}
             </span>
+            {betaTester ? <span className="admin-badge admin-badge--ok">Beta</span> : null}
           </div>
         </header>
 
@@ -187,16 +212,16 @@ export function AdminUserDetail() {
             <strong>{currentRole}</strong>
           </div>
           <div className="admin-kpi">
+            <span>Beta</span>
+            <strong>{betaTester ? 'yes' : 'no'}</strong>
+          </div>
+          <div className="admin-kpi">
             <span>BA sessions</span>
             <strong>{String(data.baSessionCount)}</strong>
           </div>
           <div className="admin-kpi">
             <span>Premium</span>
             <strong>{premium?.entitled ? premium.plan : 'free'}</strong>
-          </div>
-          <div className="admin-kpi">
-            <span>Source</span>
-            <strong>{premium?.source ?? 'none'}</strong>
           </div>
         </div>
 
@@ -274,6 +299,33 @@ export function AdminUserDetail() {
                 Avoid demoting yourself - you’d lose admin access.
               </p>
             )}
+          </section>
+
+          <section className="admin-panel">
+            <div className="admin-panel__header">
+              <h2 className="admin-panel__title">Beta tester</h2>
+              <p className="admin-panel__lede">
+                Explicit early-access membership. Staff roles do not grant this automatically.
+              </p>
+            </div>
+            <div className="admin-toolbar">
+              <button
+                type="button"
+                className={`admin-btn${betaTester ? '' : ' admin-btn--primary'} encore-focus-ring`}
+                disabled={busy || betaTester}
+                onClick={() => void saveBeta(true)}
+              >
+                Grant beta
+              </button>
+              <button
+                type="button"
+                className="admin-btn encore-focus-ring"
+                disabled={busy || !betaTester}
+                onClick={() => void saveBeta(false)}
+              >
+                Revoke beta
+              </button>
+            </div>
           </section>
 
           <section className="admin-panel">

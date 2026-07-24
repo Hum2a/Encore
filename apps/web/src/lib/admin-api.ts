@@ -27,6 +27,11 @@ export const adminApi = {
       method: 'PATCH',
       body: JSON.stringify({ role }),
     }),
+  setBeta: (id: string, isBetaTester: boolean) =>
+    adminFetch<{ ok: true; isBetaTester: boolean }>(`/users/${id}/beta`, {
+      method: 'PATCH',
+      body: JSON.stringify({ isBetaTester }),
+    }),
   revokeSessions: (id: string) =>
     adminFetch<{ ok: true }>(`/users/${id}/revoke-sessions`, { method: 'POST' }),
   resendVerification: (id: string) =>

@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { listPlayerGames, type PlayerCatalogEntry } from '../games/registry.js';
+import {
+  isCatalogEntryUnlocked,
+  listPlayerGames,
+  type PlayerCatalogEntry,
+} from '../games/registry.js';
 import { fetchAuthMeta, getAuthUser, signOut } from '../lib/auth.js';
 import { enterDelay } from '../lib/enter-delay.js';
 import { canAccessAdminPanel, parseRole } from '@encore/shared';
@@ -28,14 +32,20 @@ function ModeRail({ gameId }: { gameId: string }) {
   );
 }
 
-function GameRow({ entry, index }: { entry: PlayerCatalogEntry; index: number }) {
-  const live = entry.status === 'live';
-
+function GameRow({
+  entry,
+  index,
+  unlocked,
+}: {
+  entry: PlayerCatalogEntry;
+  index: number;
+  unlocked: boolean;
+}) {
   return (
     <li
-      className={`home-game-row encore-enter--fast${live ? '' : ' home-game-row--soon'}`}
+      className={`home-game-row encore-enter--fast${unlocked ? '' : ' home-game-row--soon'}`}
       style={enterDelay(index)}
-      aria-disabled={live ? undefined : true}
+      aria-disabled={unlocked ? undefined : true}
     >
       <div className="home-game-row__copy">
         <div className="home-game-row__titles">
@@ -44,10 +54,12 @@ function GameRow({ entry, index }: { entry: PlayerCatalogEntry; index: number })
         </div>
         <p className="home-game-row__blurb">{entry.blurb}</p>
       </div>
-      {live ? (
+      {unlocked ? (
         <ModeRail gameId={entry.id} />
       ) : (
-        <span className="home-game-row__status">Coming soon</span>
+        <span className="home-game-row__status">
+          {entry.status === 'beta' ? 'Beta' : 'Coming soon'}
+        </span>
       )}
     </li>
   );
@@ -57,13 +69,20 @@ export function Home() {
   const games = listPlayerGames();
   const [accountEmail, setAccountEmail] = useState<string | null>(null);
   const [isStaff, setIsStaff] = useState(false);
+  const [isBetaTester, setIsBetaTester] = useState(false);
   const [accountsEnabled, setAccountsEnabled] = useState(true);
   const [whatsNewUnread, setWhatsNewUnread] = useState(false);
 
   useEffect(() => {
     void fetchAuthMeta()
-      .then((m) => setAccountsEnabled(m.accountsEnabled))
-      .catch(() => setAccountsEnabled(false));
+      .then((m) => {
+        setAccountsEnabled(m.accountsEnabled);
+        setIsBetaTester(m.isBetaTester);
+      })
+      .catch(() => {
+        setAccountsEnabled(false);
+        setIsBetaTester(false);
+      });
     void getAuthUser()
       .then((u) => {
         setAccountEmail(u?.email ?? null);
@@ -167,7 +186,12 @@ export function Home() {
         </h2>
         <ul className="home-games__list">
           {games.map((entry, index) => (
-            <GameRow key={entry.id} entry={entry} index={index} />
+            <GameRow
+              key={entry.id}
+              entry={entry}
+              index={index}
+              unlocked={isCatalogEntryUnlocked(entry, isBetaTester)}
+            />
           ))}
         </ul>
       </section>
