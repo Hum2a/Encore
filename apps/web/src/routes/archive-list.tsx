@@ -106,7 +106,7 @@ export function ArchiveList() {
 
   if (!known) {
     return (
-      <p className="p-8">
+      <p className="p-8 encore-enter--soft">
         {game === 'stub' ? 'Stub is not available in production. ' : `Unknown game: ${game}. `}
         <Link to="/" className="encore-focus-ring">
           Back home
@@ -117,7 +117,7 @@ export function ArchiveList() {
 
   if (loading) {
     return (
-      <p className="p-8" role="status">
+      <p className="p-8 encore-enter--soft" role="status">
         Loading archive…
       </p>
     );

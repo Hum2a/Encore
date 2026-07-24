@@ -18,7 +18,7 @@ export function AnalyticsNotice() {
   if (!open) return null;
 
   return (
-    <div className="analytics-notice" role="status">
+    <div className="analytics-notice encore-enter--soft" role="status">
       <p>
         Encore uses essential first-party analytics to understand visits and improve puzzles. No
         third-party ad trackers. <Link to="/privacy">Privacy</Link>

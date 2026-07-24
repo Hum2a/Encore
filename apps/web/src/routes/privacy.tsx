@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom';
 export function PrivacyPage() {
   return (
     <div className="auth-page">
-      <Link to="/" className="auth-page__back encore-focus-ring">
+      <Link to="/" className="auth-page__back encore-focus-ring encore-enter--soft">
         ← Encore
       </Link>
-      <h1 className="auth-page__title">Privacy</h1>
-      <div className="auth-page__lead" style={{ maxWidth: '40rem' }}>
+      <h1 className="auth-page__title encore-enter--brand">Privacy</h1>
+      <div className="auth-page__lead encore-enter encore-enter-delay-1" style={{ maxWidth: '40rem' }}>
         <p>
           Encore processes first-party analytics (page views, play outcomes, puzzle paths, device
           class, coarse geo from the edge network, and hashed IP addresses) to operate and improve

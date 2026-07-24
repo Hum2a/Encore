@@ -39,7 +39,7 @@ export function AdminShell() {
   if (user === undefined) {
     return (
       <div className="admin-shell">
-        <p className="admin-shell__muted">Checking access…</p>
+        <p className="admin-shell__muted encore-enter--soft">Checking access…</p>
       </div>
     );
   }
@@ -47,13 +47,17 @@ export function AdminShell() {
   if (error || !user || !canAccessAdminPanel(parseRole(user.role))) {
     return (
       <div className="admin-shell">
-        <p className="admin-shell__error" role="alert">
+        <p className="admin-shell__error encore-enter--soft" role="alert">
           {error ?? 'Forbidden'}
         </p>
-        <button type="button" className="encore-focus-ring" onClick={() => navigate('/auth')}>
+        <button
+          type="button"
+          className="encore-focus-ring encore-enter encore-enter-delay-1"
+          onClick={() => navigate('/auth')}
+        >
           Sign in
         </button>
-        <Link to="/" className="admin-shell__back">
+        <Link to="/" className="admin-shell__back encore-enter encore-enter-delay-2">
           ← Home
         </Link>
       </div>
@@ -71,7 +75,7 @@ export function AdminShell() {
         </div>
         <p className="admin-shell__email">{user.email}</p>
       </header>
-      <nav className="admin-shell__nav" aria-label="Admin">
+      <nav className="admin-shell__nav encore-enter encore-enter-delay-1" aria-label="Admin">
         {NAV.map((item) => (
           <NavLink
             key={item.to}
@@ -85,7 +89,7 @@ export function AdminShell() {
           </NavLink>
         ))}
       </nav>
-      <main className="admin-shell__main encore-enter">
+      <main className="admin-shell__main encore-enter encore-enter-delay-2">
         <Outlet context={{ user } satisfies { user: AuthUser }} />
       </main>
     </div>
@@ -95,8 +99,8 @@ export function AdminShell() {
 export function AdminPage({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="admin-page">
-      <h1 className="admin-page__title">{title}</h1>
-      {children}
+      <h1 className="admin-page__title encore-enter--brand">{title}</h1>
+      <div className="admin-page__body encore-enter encore-enter-delay-1">{children}</div>
     </section>
   );
 }

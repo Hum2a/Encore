@@ -87,7 +87,7 @@ export function Home() {
     <div className="home">
       <div className="home-atmosphere" aria-hidden="true" />
 
-      <div className="home-account">
+      <div className="home-account encore-enter--soft">
         {accountEmail ? (
           <>
             {isStaff ? (
@@ -153,7 +153,7 @@ export function Home() {
       </header>
 
       <section id="games" className="home-games" aria-labelledby="games-heading">
-        <h2 id="games-heading" className="home-games__heading">
+        <h2 id="games-heading" className="home-games__heading encore-enter encore-enter-delay-3">
           Select game
         </h2>
         <ul className="home-games__list">
@@ -163,7 +163,7 @@ export function Home() {
         </ul>
       </section>
 
-      <footer className="home-footer">
+      <footer className="home-footer encore-enter encore-enter-delay-4">
         <nav className="home-footer__nav" aria-label="Site">
           <Link
             to="/whats-new"
