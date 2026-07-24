@@ -1,22 +1,78 @@
 import { randomBytes } from 'node:crypto';
 import { existsSync, readFileSync, appendFileSync, writeFileSync } from 'node:fs';
-import { parseEnvKeys, hasEnvValue } from './env-merge.mjs';
+import { parseEnvKeys, hasEnvValue, upsertEnvValue } from './env-merge.mjs';
+import { ROTATABLE_SECRET_KEYS } from './worker-secrets.mjs';
 
+/** Third-party / external credentials — never mint or rotate these. */
+export const THIRD_PARTY_SECRET_KEYS = [
+  'BETTER_AUTH_SECRET',
+  'DATABASE_URL',
+  'RESEND_API_KEY',
+  'TURNSTILE_SECRET_KEY',
+  'TURNSTILE_SITE_KEY',
+  'GOOGLE_CLIENT_SECRET',
+  'GOOGLE_CLIENT_ID',
+];
+
+/**
+ * Locally generated secrets only (see {@link ROTATABLE_SECRET_KEYS}).
+ * Rotating SESSION_SECRET invalidates existing anon/session cookies.
+ * BETTER_AUTH_SECRET is treated as third-party — set/sync by hand, never rotate here.
+ */
 export const KEY_DEFINITIONS = [
-  { name: 'SESSION_SECRET', bytes: 32, comment: '# Session cookie signing secret (anon auth)' },
   {
-    name: 'BETTER_AUTH_SECRET',
+    name: 'SESSION_SECRET',
     bytes: 32,
-    comment: '# Better Auth secret (when ENABLE_ACCOUNTS=true)',
+    comment: '# Session cookie signing secret (anon auth)',
+    group: 'signing',
+    invalidatesSessions: true,
+  },
+  {
+    name: 'CRON_SECRET',
+    bytes: 32,
+    comment: '# Shared secret for Worker cron / internal jobs',
+    group: 'internal',
+    invalidatesSessions: false,
+  },
+  {
+    name: 'ANALYTICS_IP_SALT',
+    bytes: 32,
+    comment: '# Salt for analytics IP hashing',
+    group: 'internal',
+    invalidatesSessions: false,
   },
 ];
+
+export const KEY_NAMES = KEY_DEFINITIONS.map((d) => d.name);
 
 export function generateSecret(bytes = 32) {
   return randomBytes(bytes).toString('base64url');
 }
 
 /**
- * Append missing signing keys to the given files. Never overwrites existing values.
+ * @param {string[]} [names]  subset of KEY_NAMES; default all
+ */
+export function resolveKeyDefinitions(names) {
+  if (!names?.length) return [...KEY_DEFINITIONS];
+  const wanted = new Set(names);
+  const thirdParty = [...wanted].filter((n) => THIRD_PARTY_SECRET_KEYS.includes(n));
+  if (thirdParty.length) {
+    throw new Error(
+      `Refusing to rotate third-party key(s): ${thirdParty.join(', ')}. ` +
+        `Change those in the provider dashboard / .dev.vars by hand. ` +
+        `Rotatable: ${ROTATABLE_SECRET_KEYS.join(', ')}`,
+    );
+  }
+  const defs = KEY_DEFINITIONS.filter((d) => wanted.has(d.name));
+  const unknown = [...wanted].filter((n) => !KEY_NAMES.includes(n));
+  if (unknown.length) {
+    throw new Error(`Unknown key(s): ${unknown.join(', ')}. Rotatable: ${KEY_NAMES.join(', ')}`);
+  }
+  return defs;
+}
+
+/**
+ * Append missing signing/internal keys to the given files. Never overwrites existing values.
  * @param {...string} filePaths
  */
 export function generateMissingKeys(...filePaths) {
@@ -49,6 +105,36 @@ export function generateMissingKeys(...filePaths) {
   }
 
   return added;
+}
+
+/**
+ * Rotate (overwrite) key values in files. Same values written to every path in `filePaths`
+ * (use one env's .env + .dev.vars together).
+ * @param {{ filePaths: string[], definitions?: typeof KEY_DEFINITIONS, dryRun?: boolean }} opts
+ */
+export function rotateKeysInFiles({ filePaths, definitions = KEY_DEFINITIONS, dryRun = false }) {
+  /** @type {Record<string, string>} */
+  const values = {};
+  for (const def of definitions) {
+    values[def.name] = generateSecret(def.bytes);
+  }
+
+  /** @type {{ path: string, key: string, action: string }[]} */
+  const changes = [];
+
+  for (const filePath of filePaths) {
+    for (const def of definitions) {
+      const value = values[def.name];
+      if (dryRun) {
+        changes.push({ path: filePath, key: def.name, action: 'would-rotate' });
+        continue;
+      }
+      const action = upsertEnvValue(filePath, def.name, value);
+      changes.push({ path: filePath, key: def.name, action });
+    }
+  }
+
+  return { values, changes };
 }
 
 export function maskValue(value) {

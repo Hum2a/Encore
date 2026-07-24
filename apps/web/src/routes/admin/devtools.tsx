@@ -37,8 +37,8 @@ export function AdminDevtools() {
       </button>
       {probe && <pre className="admin-pre">{JSON.stringify(probe, null, 2)}</pre>}
       <p className="admin-shell__muted">
-        Client cheat toggle remains <code>?devtools=1</code> on play pages — not staff RBAC.
-        Full suite: <code>npm run test:rls</code> in CI.
+        Client cheat toggle remains <code>?devtools=1</code> on play pages — not staff RBAC. Full
+        suite: <code>npm run test:rls</code> in CI.
       </p>
     </AdminPage>
   );

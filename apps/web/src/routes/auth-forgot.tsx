@@ -8,9 +8,10 @@ export function AuthForgot() {
   const [status, setStatus] = useState<'idle' | 'busy' | 'sent' | 'error'>('idle');
   const [error, setError] = useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState<string | undefined>();
-  const [meta, setMeta] = useState<{ accountsEnabled: boolean; turnstileSiteKey: string | null } | null>(
-    null,
-  );
+  const [meta, setMeta] = useState<{
+    accountsEnabled: boolean;
+    turnstileSiteKey: string | null;
+  } | null>(null);
 
   useEffect(() => {
     void fetchAuthMeta().then(setMeta);
@@ -33,16 +34,19 @@ export function AuthForgot() {
 
   return (
     <div className="auth-page">
-      <Link to="/" className="auth-page__back encore-focus-ring">
+      <Link to="/" className="auth-page__back encore-focus-ring encore-enter--soft">
         ← Encore
       </Link>
-      <h1 className="auth-page__title">Reset password</h1>
+      <h1 className="auth-page__title encore-enter--brand">Reset password</h1>
       {status === 'sent' ? (
-        <p className="auth-page__status" role="status">
+        <p className="auth-page__status encore-enter encore-enter-delay-1" role="status">
           If that email can receive mail, a reset link is on its way.
         </p>
       ) : (
-        <form className="auth-page__form" onSubmit={(e) => void onSubmit(e)}>
+        <form
+          className="auth-page__form encore-enter encore-enter-delay-2"
+          onSubmit={(e) => void onSubmit(e)}
+        >
           <label htmlFor="forgot-email">Email</label>
           <input
             id="forgot-email"
@@ -63,7 +67,7 @@ export function AuthForgot() {
           </button>
         </form>
       )}
-      <p className="auth-page__footer">
+      <p className="auth-page__footer encore-enter encore-enter-delay-3">
         <Link to="/auth">Back to sign in</Link>
       </p>
     </div>

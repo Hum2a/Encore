@@ -1,16 +1,22 @@
 # Encore documentation
 
-![version](https://img.shields.io/badge/version-0.0.1-blue)
+![version](https://img.shields.io/badge/version-0.1.0-blue)
 
 ## Start here
 
-| Doc                                                 | Description                           |
-| --------------------------------------------------- | ------------------------------------- |
-| [README](../README.md)                              | Quick start (`setup` → `dev`)         |
-| [ENV.md](../ENV.md)                                 | Environment variables                 |
-| [AGENTS.md](../AGENTS.md)                           | AI agent instructions (single source) |
-| [Specification](<../encore-specification%20(1).md>) | Product & technical spec              |
-| [Build prompts](<../encore-build-prompts%20(1).md>) | Phased implementation prompts         |
+| Doc                                                 | Description                                     |
+| --------------------------------------------------- | ----------------------------------------------- |
+| [README](../README.md)                              | Quick start (`setup` → `dev`)                   |
+| [ENV.md](../ENV.md)                                 | Environment variables + go-live secrets         |
+| [AGENTS.md](../AGENTS.md)                           | AI agent instructions (single source)           |
+| [CONTRIBUTING.md](../CONTRIBUTING.md)               | PR / release workflow                           |
+| [SECURITY.md](../SECURITY.md)                       | Vulnerability reporting                         |
+| [Launch checklist](launch-checklist.md)             | Staging/prod smoke + ops                        |
+| [Cloudflare rate limits](cloudflare-rate-limits.md) | Edge auth rate-limit guide                      |
+| [Specification](<../encore-specification%20(1).md>) | Product & technical spec (filename legacy)      |
+| [Build prompts](<../encore-build-prompts%20(1).md>) | Phased implementation prompts (filename legacy) |
+
+Game specs: [Zip](../encore-zip-spec.md), [Patches](../encore-patches-spec.md), [Wend](../encore-wend-spec.md).
 
 ## Architecture decisions
 
@@ -29,11 +35,15 @@ See [decisions/](decisions/) for ADRs:
 - [0011 — Auth hardening](decisions/0011-auth-hardening.md)
 - [0012 — Leaderboards](decisions/0012-leaderboards.md)
 - [0013 — Patches solution model](decisions/0013-patches-solution-model.md)
+- [0014 — Wend solution model](decisions/0014-wend-solution-model.md)
+- [0015 — Static What’s New](decisions/0015-static-whats-new.md)
 
 ## API reference
 
 Generated via TypeDoc: `npm run docs:api` → [generated/api/](generated/api/).
 
-## Release notes
+## What’s New / release notes
 
-Draft Herald board entries: `npm run release:board` → `docs/herald-draft.md`.
+- Player surface: [`/whats-new`](../apps/web/public/whats-new.json) (static JSON).
+- Draft: `npm run release:board` → `docs/herald-draft.md` (gitignored).
+- Publish: `npm run release:board -- --approve` merges into `apps/web/public/whats-new.json`.

@@ -1,0 +1,42 @@
+import { Link } from 'react-router-dom';
+
+export function TermsPage() {
+  return (
+    <div className="auth-page">
+      <Link to="/" className="auth-page__back encore-focus-ring encore-enter--soft">
+        ← Encore
+      </Link>
+      <h1 className="auth-page__title encore-enter--brand">Terms of use</h1>
+      <div className="auth-page__lead encore-enter encore-enter-delay-1" style={{ maxWidth: '40rem' }}>
+        <p>
+          Encore provides daily and practice grid logic puzzles for personal, non-commercial play.
+          By using the site you agree to use it lawfully and not to abuse accounts, APIs, or other
+          players.
+        </p>
+        <p>
+          Leaderboard times and ranks are soft-trusted (client-reported). We may remove scores,
+          suspend accounts, or change features when needed to keep the product fair and operable.
+        </p>
+        <p>
+          Content and branding are owned by Encore. Do not scrape, mirror, or redistribute puzzles
+          or catalogues at scale without permission.
+        </p>
+        <p>
+          Questions: use{' '}
+          <Link to="/contact" className="encore-focus-ring">
+            Contact us
+          </Link>{' '}
+          or email{' '}
+          <a href="mailto:hello@encore.casa" className="encore-focus-ring">
+            hello@encore.casa
+          </a>
+          . Privacy details are on the{' '}
+          <Link to="/privacy" className="encore-focus-ring">
+            Privacy
+          </Link>{' '}
+          page.
+        </p>
+      </div>
+    </div>
+  );
+}

@@ -75,9 +75,7 @@ export function AdminVisitor() {
       {path && (
         <div className="admin-path-viewer">
           <h2>Play path ({String(path.moveCount)} moves)</h2>
-          <pre className="admin-mono">
-            {JSON.stringify(path.cells, null, 0)}
-          </pre>
+          <pre className="admin-mono">{JSON.stringify(path.cells, null, 0)}</pre>
         </div>
       )}
       <h2>Event stream</h2>

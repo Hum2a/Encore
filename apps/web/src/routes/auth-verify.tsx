@@ -15,7 +15,11 @@ export function AuthVerify() {
 
   useEffect(() => {
     if (params.get('error')) {
-      setError(params.get('error') === 'invalid_token' ? 'Invalid or expired link.' : 'Verification failed.');
+      setError(
+        params.get('error') === 'invalid_token'
+          ? 'Invalid or expired link.'
+          : 'Verification failed.',
+      );
       track('auth.verify_fail', { error: params.get('error') });
       return;
     }
@@ -31,7 +35,8 @@ export function AuthVerify() {
           await new Promise((r) => setTimeout(r, 400));
           const again = await getAuthUser();
           if (!again) {
-            if (!cancelled) setError('Not signed in yet. Open the link from your email again, or sign in.');
+            if (!cancelled)
+              setError('Not signed in yet. Open the link from your email again, or sign in.');
             return;
           }
         }

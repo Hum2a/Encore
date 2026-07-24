@@ -10,8 +10,14 @@ export function AdminContent() {
   const [err, setErr] = useState<string | null>(null);
 
   function reload() {
-    void adminApi.pool().then((r) => setCounts(r.counts)).catch((e: Error) => setErr(e.message));
-    void adminApi.daily().then((r) => setEntries(r.entries)).catch((e: Error) => setErr(e.message));
+    void adminApi
+      .pool()
+      .then((r) => setCounts(r.counts))
+      .catch((e: Error) => setErr(e.message));
+    void adminApi
+      .daily()
+      .then((r) => setEntries(r.entries))
+      .catch((e: Error) => setErr(e.message));
   }
 
   useEffect(() => {
@@ -21,7 +27,11 @@ export function AdminContent() {
   return (
     <AdminPage title="Content">
       {err && <p className="admin-page__error">{err}</p>}
-      {msg && <p className="admin-shell__muted" role="status">{msg}</p>}
+      {msg && (
+        <p className="admin-shell__muted" role="status">
+          {msg}
+        </p>
+      )}
       <h2>Puzzle pool</h2>
       <table className="admin-table">
         <thead>

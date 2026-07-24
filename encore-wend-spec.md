@@ -22,7 +22,10 @@ Formally: given letters `L[cell]`, undirected wall edges, and multiset of answer
 ```ts
 export type Cell = number; // r * cols + c
 
-export interface WallEdge { a: Cell; b: Cell } // canonical a < b
+export interface WallEdge {
+  a: Cell;
+  b: Cell;
+} // canonical a < b
 
 export interface WendPuzzle {
   rows: number;
@@ -42,10 +45,7 @@ export interface WendSolution {
   paths: WendWordPath[];
 }
 
-export type WendMove =
-  | { type: 'extend'; to: Cell }
-  | { type: 'backtrack' }
-  | { type: 'reset' };
+export type WendMove = { type: 'extend'; to: Cell } | { type: 'backtrack' } | { type: 'reset' };
 
 export interface WendPlayState {
   puzzle: WendPuzzle;
@@ -111,7 +111,7 @@ Wend is the **pool exception** (ADR 0002 / 0007):
 ## 8. Soft difficulty bands
 
 | Band   | Grid | Words (approx) | Walls |
-|--------|------|----------------|-------|
+| ------ | ---- | -------------- | ----- |
 | easy   | 4×4  | 3–5            | 0–2   |
 | medium | 5×5  | 4–6            | 1–4   |
 | hard   | 6×6  | 5–8            | 2–6   |

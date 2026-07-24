@@ -26,11 +26,23 @@ export function AdminFunnelChart({
 
   return (
     <AdminChartCard title={title} {...(caption ? { caption } : {})}>
-      <div ref={wrapRef} className="admin-chart-plot" style={{ height: Math.max(240, steps.length * 36) }}>
+      <div
+        ref={wrapRef}
+        className="admin-chart-plot"
+        style={{ height: Math.max(240, steps.length * 36) }}
+      >
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={steps} layout="vertical" margin={{ top: 8, right: 24, left: 8, bottom: 8 }}>
+          <BarChart
+            data={steps}
+            layout="vertical"
+            margin={{ top: 8, right: 24, left: 8, bottom: 8 }}
+          >
             <CartesianGrid stroke={colors.border} strokeDasharray="3 3" />
-            <XAxis type="number" tick={{ fill: colors.muted, fontSize: 11 }} allowDecimals={false} />
+            <XAxis
+              type="number"
+              tick={{ fill: colors.muted, fontSize: 11 }}
+              allowDecimals={false}
+            />
             <YAxis
               type="category"
               dataKey="name"

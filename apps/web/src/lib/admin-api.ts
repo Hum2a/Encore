@@ -131,4 +131,20 @@ export const adminApi = {
     adminFetch<{ ok: true }>(`/leaderboard/${encodeURIComponent(userId)}/opt-out`, {
       method: 'POST',
     }),
+  contactList: (qs: string) =>
+    adminFetch<{ submissions: Record<string, unknown>[]; total: number }>(`/contact?${qs}`),
+  contactGet: (id: string) =>
+    adminFetch<{ submission: Record<string, unknown> }>(`/contact/${encodeURIComponent(id)}`),
+  contactSetStatus: (id: string, status: string) =>
+    adminFetch<{ ok: true; submission: Record<string, unknown> }>(
+      `/contact/${encodeURIComponent(id)}`,
+      { method: 'PATCH', body: JSON.stringify({ status }) },
+    ),
+  contactNotifyEmails: () =>
+    adminFetch<{ enquiry: string[]; bug: string[] }>('/contact/notify-emails'),
+  contactSetNotifyEmails: (body: { enquiry: string[]; bug: string[] }) =>
+    adminFetch<{ ok: true; enquiry: string[]; bug: string[] }>('/contact/notify-emails', {
+      method: 'PUT',
+      body: JSON.stringify(body),
+    }),
 };

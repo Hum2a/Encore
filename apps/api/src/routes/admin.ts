@@ -48,7 +48,21 @@ import {
   adminHideLeaderboardUser,
   getLeaderboardProfile,
 } from '../services/leaderboard.js';
+import {
+  getContactSubmission,
+  listContactSubmissions,
+  listNotifyEmails,
+  replaceNotifyEmails,
+  updateContactStatus,
+} from '../services/contact.js';
 import { withAdminDb } from '../db/client.js';
+import {
+  contactKindSchema,
+  contactNotifyEmailsPutSchema,
+  contactStatusSchema,
+  type ContactKind,
+  type ContactStatus,
+} from '@encore/shared';
 import {
   sendMagicLinkEmail,
   sendPasswordResetEmail,
@@ -472,6 +486,60 @@ admin.post('/leaderboard/:userId/opt-out', async (c) => {
     await writeAudit(q, actorId, 'leaderboard.force_opt_out', 'user', userId, {});
   });
   return c.json({ ok: true });
+});
+
+admin.get('/contact/notify-emails', async (c) => {
+  return c.json(await listNotifyEmails(c.get('db')));
+});
+
+admin.put('/contact/notify-emails', async (c) => {
+  const actorId = c.get('userId');
+  if (!actorId) return c.json({ error: 'Unauthorized' }, 401);
+  const body = await c.req.json().catch(() => ({}));
+  const parsed = contactNotifyEmailsPutSchema.safeParse(body);
+  if (!parsed.success) return c.json({ error: 'Invalid notify email lists' }, 400);
+  const lists = await replaceNotifyEmails(c.get('db'), actorId, parsed.data);
+  return c.json({ ok: true as const, ...lists });
+});
+
+admin.get('/contact', async (c) => {
+  const kindRaw = c.req.query('kind');
+  const statusRaw = c.req.query('status');
+  const kind = kindRaw ? contactKindSchema.safeParse(kindRaw) : null;
+  const status = statusRaw ? contactStatusSchema.safeParse(statusRaw) : null;
+  if (kindRaw && !kind?.success) return c.json({ error: 'Invalid kind' }, 400);
+  if (statusRaw && !status?.success) return c.json({ error: 'Invalid status' }, 400);
+  const limit = Math.min(Number(c.req.query('limit') ?? 50), 100);
+  const offset = Math.max(Number(c.req.query('offset') ?? 0), 0);
+  const opts: {
+    kind?: ContactKind;
+    status?: ContactStatus;
+    q?: string;
+    limit: number;
+    offset: number;
+  } = { limit, offset };
+  if (kind?.success) opts.kind = kind.data;
+  if (status?.success) opts.status = status.data;
+  const q = c.req.query('q');
+  if (q) opts.q = q;
+  return c.json(await listContactSubmissions(c.get('db'), opts));
+});
+
+admin.get('/contact/:id', async (c) => {
+  const row = await getContactSubmission(c.get('db'), c.req.param('id'));
+  if (!row) return c.json({ error: 'Not found' }, 404);
+  return c.json({ submission: row });
+});
+
+admin.patch('/contact/:id', async (c) => {
+  const actorId = c.get('userId');
+  if (!actorId) return c.json({ error: 'Unauthorized' }, 401);
+  const body = await c.req.json().catch(() => ({}));
+  const parsed = contactStatusSchema.safeParse(body.status);
+  if (!parsed.success) return c.json({ error: 'Invalid status' }, 400);
+  const row = await updateContactStatus(c.get('db'), actorId, c.req.param('id'), parsed.data);
+  if (!row) return c.json({ error: 'Not found' }, 404);
+  return c.json({ ok: true as const, submission: row });
 });
 
 export { admin as adminRoutes };

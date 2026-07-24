@@ -1,9 +1,5 @@
 import type { Pool } from '@neondatabase/serverless';
-import {
-  isRoleElevation,
-  parseRole,
-  type Role,
-} from '@encore/shared';
+import { isRoleElevation, parseRole, type Role } from '@encore/shared';
 import type { ApiEnv } from '../env.js';
 import { query } from '../db/client.js';
 

@@ -8,10 +8,14 @@ function loadEnv() {
   const encoreEnv = normalizeEnvName(process.env.ENCORE_ENV ?? 'local');
   const envPath = resolveDotEnvPath(encoreEnv);
   if (!envPath || !existsSync(envPath)) {
-    console.warn(`[db-with-env] no env file for ${encoreEnv} (looked for .env${encoreEnv === 'local' ? '' : '.' + encoreEnv})`);
+    console.warn(
+      `[db-with-env] no env file for ${encoreEnv} (looked for .env${encoreEnv === 'local' ? '' : '.' + encoreEnv})`,
+    );
     return;
   }
-  console.log(`[db-with-env] loading ${envPath.replace(fromRoot() + '\\', '').replace(fromRoot() + '/', '')}`);
+  console.log(
+    `[db-with-env] loading ${envPath.replace(fromRoot() + '\\', '').replace(fromRoot() + '/', '')}`,
+  );
   for (const line of readFileSync(envPath, 'utf8').split(/\r?\n/)) {
     const trimmed = line.trim();
     if (!trimmed || trimmed.startsWith('#')) continue;

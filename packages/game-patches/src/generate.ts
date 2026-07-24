@@ -22,13 +22,7 @@ export const BAND_CONFIG: Record<Difficulty, BandConfig> = {
   hard: { size: 7, regionsMin: 10, regionsMax: 16, minArea: MIN_REGION_AREA, stopProb: 0.22 },
 };
 
-function validCuts(
-  rng: Rng,
-  lo: number,
-  hi: number,
-  otherSpan: number,
-  minArea: number,
-): number[] {
+function validCuts(rng: Rng, lo: number, hi: number, otherSpan: number, minArea: number): number[] {
   const cuts: number[] = [];
   for (let cut = lo; cut < hi; cut++) {
     const a = (cut - lo + 1) * otherSpan;

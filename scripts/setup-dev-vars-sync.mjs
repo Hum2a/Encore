@@ -3,12 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { relative } from 'node:path';
 import { root } from './lib/paths.mjs';
 import { parseEnvKeys } from './lib/env-merge.mjs';
-import {
-  ENCORE_ENVS,
-  exampleFilePath,
-  envFilePath,
-  mirrorDevVarsToApi,
-} from './lib/env-files.mjs';
+import { ENCORE_ENVS, exampleFilePath, envFilePath, mirrorDevVarsToApi } from './lib/env-files.mjs';
 
 for (const env of ENCORE_ENVS) {
   const examplePath = exampleFilePath('dev.vars', env);

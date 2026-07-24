@@ -880,12 +880,22 @@ export function GameHost({ mode }: { mode: GameMode }) {
   );
 
   if (!isKnownGame(game)) {
-    return <p className="p-8">Unknown game: {game}</p>;
+    if (game === 'stub') {
+      return (
+        <p className="p-8 encore-enter--soft">
+          Stub is not available in production.{' '}
+          <Link to="/" className="encore-focus-ring">
+            Back home
+          </Link>
+        </p>
+      );
+    }
+    return <p className="p-8 encore-enter--soft">Unknown game: {game}</p>;
   }
 
   if (error) {
     return (
-      <div className="p-8 space-y-3">
+      <div className="p-8 space-y-3 encore-enter--soft">
         <p className="text-[var(--encore-danger)]">{error}</p>
         <Link to="/" className="text-[var(--encore-accent)] underline">
           Back to Encore

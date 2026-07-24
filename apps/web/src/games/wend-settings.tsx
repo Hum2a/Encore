@@ -134,11 +134,7 @@ function PreviewBoard({
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeDasharray={pathStyle === 'dashed' ? '6 5' : undefined}
-          style={
-            pathStyle === 'glow'
-              ? { filter: `drop-shadow(0 0 4px ${pathColor})` }
-              : undefined
-          }
+          style={pathStyle === 'glow' ? { filter: `drop-shadow(0 0 4px ${pathColor})` } : undefined}
         />
       </svg>
     </div>
@@ -330,11 +326,7 @@ export function WendSettingsPanel() {
       </section>
 
       <div className="wend-settings__footer">
-        <button
-          type="button"
-          className="zip-action encore-focus-ring"
-          onClick={() => resetPrefs()}
-        >
+        <button type="button" className="zip-action encore-focus-ring" onClick={() => resetPrefs()}>
           Reset to defaults
         </button>
       </div>

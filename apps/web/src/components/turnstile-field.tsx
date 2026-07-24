@@ -5,7 +5,11 @@ declare global {
     turnstile?: {
       render: (
         el: HTMLElement,
-        opts: { sitekey: string; callback: (token: string) => void; 'expired-callback'?: () => void },
+        opts: {
+          sitekey: string;
+          callback: (token: string) => void;
+          'expired-callback'?: () => void;
+        },
       ) => string;
       reset: (id?: string) => void;
     };

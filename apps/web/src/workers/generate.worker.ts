@@ -24,6 +24,14 @@ self.onmessage = (event: MessageEvent) => {
   if (data.type !== 'generate') return;
 
   const gameId = data.gameId ?? 'stub';
+  if (gameId === 'stub') {
+    self.postMessage({
+      type: 'error',
+      id: data.id,
+      message: 'Stub is not available for generation',
+    });
+    return;
+  }
   const mod = modules[gameId as keyof typeof modules];
   if (!mod) {
     self.postMessage({

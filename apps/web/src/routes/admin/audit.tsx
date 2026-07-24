@@ -29,7 +29,9 @@ export function AdminAudit() {
           {events.map((ev) => (
             <tr key={String(ev.id)}>
               <td>{String(ev.created_at).slice(0, 19)}</td>
-              <td>{ev.actor_email ? String(ev.actor_email) : String(ev.actor_user_id).slice(0, 8)}</td>
+              <td>
+                {ev.actor_email ? String(ev.actor_email) : String(ev.actor_user_id).slice(0, 8)}
+              </td>
               <td>{String(ev.action)}</td>
               <td>
                 {ev.target_type ? `${String(ev.target_type)}:` : ''}

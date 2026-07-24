@@ -4,14 +4,14 @@ Drizzle schema, migrations, and RLS policies for Encore (Neon Postgres).
 
 ## Tables
 
-`sessions` (play), `users` (`role`), `plays`, `streaks`, `puzzle_pool`, `daily_index`, Better Auth `auth_*`, staff `admin_audit` / `email_events`, first-party `analytics_*` (visitors, devices, events, play_paths, rollups, bot_rejects, alert_state).
+`sessions` (play), `users` (`role`), `plays`, `streaks`, `puzzle_pool`, `daily_index`, Better Auth `auth_*`, staff `admin_audit` / `email_events` / `contact_submissions` / `contact_notify_emails`, first-party `analytics_*` (visitors, devices, events, play_paths, rollups, bot_rejects, alert_state).
 
 ## Dual path + RLS
 
-| Path | How | Tables |
-|------|-----|--------|
-| Play | `withRls` → `encore_app` + session/user GUCs | play tables + self `users` |
-| Identity | Owner pool (Better Auth / role ops) | `users`, `auth_*` |
+| Path     | How                                          | Tables                     |
+| -------- | -------------------------------------------- | -------------------------- |
+| Play     | `withRls` → `encore_app` + session/user GUCs | play tables + self `users` |
+| Identity | Owner pool (Better Auth / role ops)          | `users`, `auth_*`          |
 
 Policies: [`sql/rls/policies.sql`](sql/rls/policies.sql) (applied on every migrate). Cursor map: [`.cursor/rules/encore-db.mdc`](../../.cursor/rules/encore-db.mdc).
 
@@ -89,3 +89,22 @@ erDiagram
 - `npm run db:force-rls` — re-run migrate (re-applies policies)
 - `npm run db:rls:check` / `test:rls` — FORCE catalog + isolation proofs
 - `npm run db:prepare` — migrate + seed
+- `npm run db:seed` — demo leaderboard players (`@seed.encore.local`) — **local only**
+- `npm run db:clear:test` — remove seed/demo users (+ cascaded LB) and stub `daily_index`
+- `npm run db:clear:all -- yes` — truncate all app tables (schema kept); blocked on production
+- `npm run db:reset` — clear:all + migrate; `db:reset:seed` also reseeds
+
+```bash
+# Preview what seed clear would remove
+npm run db:clear:test -- preview
+
+# Wipe local DB rows and start empty
+npm run db:clear:all -- yes
+# or
+npm run db:reset
+
+# Wipe + put demo leaderboard data back
+npm run db:reset:seed
+```
+
+Staging: `ENCORE_ENV=staging npm run db:clear:test -- yes` (never `clear:all` / `reset` on production).

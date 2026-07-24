@@ -35,36 +35,28 @@ describe('zip encode/decode', () => {
 
 describe('zip generation properties', () => {
   for (const difficulty of ['easy', 'medium'] as const) {
-    it(
-      `is unique and valid for ${difficulty} (property sample)`,
-      () => {
-        for (const seed of PROPERTY_SEEDS) {
-          const { puzzle, solution } = zipGameModule.generate({ seed, difficulty });
-          expect(solve(puzzle, 2).length).toBe(1);
-          expect(isValidSolution(puzzle, solution.order)).toBe(true);
-          expect(solution.order[solution.order.length - 1]).toBe(
-            puzzle.waypoints.find(
-              (w) => w.label === Math.max(...puzzle.waypoints.map((x) => x.label)),
-            )!.cell,
-          );
-          expect(encode(puzzle)).toBe(encode(zipGameModule.generate({ seed, difficulty }).puzzle));
-        }
-      },
-      45_000,
-    );
-  }
-
-  it(
-    'is unique and valid for hard (property sample)',
-    () => {
-      for (const seed of HARD_SEEDS) {
-        const { puzzle, solution } = zipGameModule.generate({ seed, difficulty: 'hard' });
+    it(`is unique and valid for ${difficulty} (property sample)`, () => {
+      for (const seed of PROPERTY_SEEDS) {
+        const { puzzle, solution } = zipGameModule.generate({ seed, difficulty });
         expect(solve(puzzle, 2).length).toBe(1);
         expect(isValidSolution(puzzle, solution.order)).toBe(true);
+        expect(solution.order[solution.order.length - 1]).toBe(
+          puzzle.waypoints.find(
+            (w) => w.label === Math.max(...puzzle.waypoints.map((x) => x.label)),
+          )!.cell,
+        );
+        expect(encode(puzzle)).toBe(encode(zipGameModule.generate({ seed, difficulty }).puzzle));
       }
-    },
-    90_000,
-  );
+    }, 45_000);
+  }
+
+  it('is unique and valid for hard (property sample)', () => {
+    for (const seed of HARD_SEEDS) {
+      const { puzzle, solution } = zipGameModule.generate({ seed, difficulty: 'hard' });
+      expect(solve(puzzle, 2).length).toBe(1);
+      expect(isValidSolution(puzzle, solution.order)).toBe(true);
+    }
+  }, 90_000);
 
   it('always starts at 1 and ends at K', () => {
     for (const seed of [...QUICK_SEEDS, 'end-a', 'end-b', 'end-c']) {
@@ -165,26 +157,22 @@ describe('zip hints', () => {
 });
 
 describe('zip golden encodings', () => {
-  it(
-    'matches fixed seed snapshots',
-    () => {
-      const golden: Record<string, string> = {
-        'golden-easy-1': zipGameModule.encode(
-          zipGameModule.generate({ seed: 'golden-easy-1', difficulty: 'easy' }).puzzle,
-        ),
-        'golden-medium-1': zipGameModule.encode(
-          zipGameModule.generate({ seed: 'golden-medium-1', difficulty: 'medium' }).puzzle,
-        ),
-        'golden-hard-1': zipGameModule.encode(
-          zipGameModule.generate({ seed: 'golden-hard-1', difficulty: 'hard' }).puzzle,
-        ),
-      };
-      expect(golden['golden-easy-1']).toMatchSnapshot();
-      expect(golden['golden-medium-1']).toMatchSnapshot();
-      expect(golden['golden-hard-1']).toMatchSnapshot();
-    },
-    60_000,
-  );
+  it('matches fixed seed snapshots', () => {
+    const golden: Record<string, string> = {
+      'golden-easy-1': zipGameModule.encode(
+        zipGameModule.generate({ seed: 'golden-easy-1', difficulty: 'easy' }).puzzle,
+      ),
+      'golden-medium-1': zipGameModule.encode(
+        zipGameModule.generate({ seed: 'golden-medium-1', difficulty: 'medium' }).puzzle,
+      ),
+      'golden-hard-1': zipGameModule.encode(
+        zipGameModule.generate({ seed: 'golden-hard-1', difficulty: 'hard' }).puzzle,
+      ),
+    };
+    expect(golden['golden-easy-1']).toMatchSnapshot();
+    expect(golden['golden-medium-1']).toMatchSnapshot();
+    expect(golden['golden-hard-1']).toMatchSnapshot();
+  }, 60_000);
 });
 
 describe('zip solver hand-built', () => {

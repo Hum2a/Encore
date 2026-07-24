@@ -13,7 +13,10 @@ const daysArg = process.argv.find((a) => a.startsWith('--days='));
 const days = Number(daysArg?.split('=')[1] ?? 3650);
 const apply = process.argv.includes('--apply');
 const envArg = process.argv.find(
-  (a) => !a.startsWith('-') && !a.includes('analytics-cleanup') && ['local', 'staging', 'production', 'prod', 'dev'].includes(a),
+  (a) =>
+    !a.startsWith('-') &&
+    !a.includes('analytics-cleanup') &&
+    ['local', 'staging', 'production', 'prod', 'dev'].includes(a),
 );
 
 const encoreEnv = normalizeEnvName(envArg ?? process.env.ENCORE_ENV ?? 'local');

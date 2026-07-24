@@ -1,8 +1,4 @@
-export {
-  ANALYTICS_EVENT_NAMES,
-  isAnalyticsEventName,
-  type AnalyticsEventName,
-} from './events.js';
+export { ANALYTICS_EVENT_NAMES, isAnalyticsEventName, type AnalyticsEventName } from './events.js';
 export {
   PATH_CODEC_VERSION,
   deltaDecode,

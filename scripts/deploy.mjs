@@ -4,9 +4,12 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fromRoot } from './lib/paths.mjs';
 
 const env = process.argv[2] ?? 'staging';
+const flags = new Set(process.argv.slice(3).filter((a) => a.startsWith('-')));
+const syncSecrets = flags.has('--secrets') || flags.has('--with-secrets');
 const valid = ['preview', 'staging', 'production'];
 if (!valid.includes(env)) {
   console.error(`deploy — unknown env "${env}". Use: preview | staging | production`);
+  console.error('         optional: --secrets  (run secrets:sync for that env first)');
   process.exit(1);
 }
 
@@ -51,6 +54,14 @@ function deployWorker(wranglerEnv) {
 
 const wranglerEnv = env === 'production' ? 'production' : env === 'preview' ? 'preview' : 'staging';
 
+if (syncSecrets && env !== 'preview') {
+  console.log(`deploy:${env} — secrets:sync…`);
+  execSync(`node scripts/secrets-sync.mjs ${wranglerEnv}`, {
+    stdio: 'inherit',
+    cwd: fromRoot(),
+  });
+}
+
 if (env !== 'preview') {
   console.log(`deploy:${env} — migrate…`);
   try {
@@ -70,7 +81,5 @@ const u = urls[env];
 console.log(`\ndeploy:${env} — done (v${version})`);
 console.log(`  site: ${u.web}`);
 if (u.workersDev) console.log(`  workers.dev: ${u.workersDev}`);
-console.log(
-  `  api:  ${env === 'preview' ? `${u.web}/v1/healthz` : `${u.web}/v1/healthz`}`,
-);
+console.log(`  api:  ${env === 'preview' ? `${u.web}/v1/healthz` : `${u.web}/v1/healthz`}`);
 console.log(`  (${u.note})\n`);

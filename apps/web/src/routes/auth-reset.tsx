@@ -13,9 +13,10 @@ export function AuthReset() {
   const [status, setStatus] = useState<'idle' | 'busy' | 'error'>('idle');
   const [error, setError] = useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState<string | undefined>();
-  const [meta, setMeta] = useState<{ accountsEnabled: boolean; turnstileSiteKey: string | null } | null>(
-    null,
-  );
+  const [meta, setMeta] = useState<{
+    accountsEnabled: boolean;
+    turnstileSiteKey: string | null;
+  } | null>(null);
 
   useEffect(() => {
     void fetchAuthMeta().then(setMeta);
@@ -57,11 +58,14 @@ export function AuthReset() {
 
   return (
     <div className="auth-page">
-      <Link to="/" className="auth-page__back encore-focus-ring">
+      <Link to="/" className="auth-page__back encore-focus-ring encore-enter--soft">
         ← Encore
       </Link>
-      <h1 className="auth-page__title">Choose a new password</h1>
-      <form className="auth-page__form" onSubmit={(e) => void onSubmit(e)}>
+      <h1 className="auth-page__title encore-enter--brand">Choose a new password</h1>
+      <form
+        className="auth-page__form encore-enter encore-enter-delay-2"
+        onSubmit={(e) => void onSubmit(e)}
+      >
         <PasswordField
           id="reset-password"
           label="New password"

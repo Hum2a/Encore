@@ -51,7 +51,9 @@ export function generatePoolEntries(opts: GeneratePoolOptions): PoolEntry[] {
   return out;
 }
 
-export function validatePoolEntry(entry: Pick<PoolEntry, 'encodedPuzzle' | 'generatorVersion'>): boolean {
+export function validatePoolEntry(
+  entry: Pick<PoolEntry, 'encodedPuzzle' | 'generatorVersion'>,
+): boolean {
   try {
     const puzzle = wendGameModule.decode(entry.encodedPuzzle);
     if (puzzle.version !== entry.generatorVersion) return false;

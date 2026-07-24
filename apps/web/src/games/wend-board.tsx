@@ -69,7 +69,12 @@ function lightFill(hex: string): string {
 function bankSlots(words: readonly string[]): { word: string; puzzleIndex: number }[] {
   return words
     .map((word, puzzleIndex) => ({ word, puzzleIndex }))
-    .sort((a, b) => a.word.length - b.word.length || a.word.localeCompare(b.word) || a.puzzleIndex - b.puzzleIndex);
+    .sort(
+      (a, b) =>
+        a.word.length - b.word.length ||
+        a.word.localeCompare(b.word) ||
+        a.puzzleIndex - b.puzzleIndex,
+    );
 }
 
 function matchCompleted(
@@ -176,8 +181,7 @@ export function WendBoard({
       if (active.includes(to)) return false;
       const head = active[active.length - 1]!;
       const headCoord = coordFromCell(head, cols);
-      const isAdj =
-        Math.abs(headCoord.row - coord.row) + Math.abs(headCoord.col - coord.col) === 1;
+      const isAdj = Math.abs(headCoord.row - coord.row) + Math.abs(headCoord.col - coord.col) === 1;
       if (isAdj) return false;
       const accepted = onMove({ type: 'extend', to });
       if (accepted === false) return false;

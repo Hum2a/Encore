@@ -1,9 +1,5 @@
 import type { Pool } from '@neondatabase/serverless';
-import {
-  canAssignRole,
-  parseRole,
-  type Role,
-} from '@encore/shared';
+import { canAssignRole, parseRole, type Role } from '@encore/shared';
 import { withAdminDb, type QueryFn } from '../db/client.js';
 import { setUserRole } from './roles.js';
 
@@ -184,6 +180,13 @@ export async function adminSetUserRole(
     return rows.rows[0] ? parseRole(rows.rows[0].role) : null;
   });
   if (!current) return { ok: false, error: 'User not found', status: 404 };
+  if (actorUserId === targetUserId && nextRole === 'user' && current !== 'user') {
+    return {
+      ok: false,
+      error: 'Cannot demote your own account to user (would lose admin access)',
+      status: 403,
+    };
+  }
   if (current === 'developer' && actorRole !== 'developer' && nextRole !== 'developer') {
     return { ok: false, error: 'Only developers can demote developers', status: 403 };
   }
@@ -370,7 +373,14 @@ export async function upsertDailyIndex(
       `,
       [entry.gameId, entry.date, entry.difficulty, entry.poolId ?? null, entry.seed ?? null],
     );
-    await writeAudit(q, actorUserId, 'content.daily.upsert', 'daily_index', `${entry.gameId}:${entry.date}:${entry.difficulty}`, entry);
+    await writeAudit(
+      q,
+      actorUserId,
+      'content.daily.upsert',
+      'daily_index',
+      `${entry.gameId}:${entry.date}:${entry.difficulty}`,
+      entry,
+    );
     return { ok: true as const };
   });
 }
@@ -440,12 +450,15 @@ export async function revokeBaSessions(pool: Pool, actorUserId: string, targetUs
   });
 }
 
-export async function getDiagnostics(pool: Pool, env: {
-  ENVIRONMENT?: string;
-  ENABLE_ACCOUNTS?: string;
-  VERSION?: string;
-  RESEND_API_KEY?: string;
-}) {
+export async function getDiagnostics(
+  pool: Pool,
+  env: {
+    ENVIRONMENT?: string;
+    ENABLE_ACCOUNTS?: string;
+    VERSION?: string;
+    RESEND_API_KEY?: string;
+  },
+) {
   return withAdminDb(pool, async (q) => {
     const tables = (
       await q(`

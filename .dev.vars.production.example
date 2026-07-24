@@ -26,3 +26,4 @@ DATABASE_URL=
 
 # ── Internal ─────────────────────────────────────────────────────────────────
 # CRON_SECRET=
+# ANALYTICS_IP_SALT=

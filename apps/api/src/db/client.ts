@@ -71,10 +71,7 @@ export async function insertSession(pool: Pool, sessionId: string): Promise<void
   }
 }
 
-export async function withAdminDb<T>(
-  pool: Pool,
-  fn: (query: QueryFn) => Promise<T>,
-): Promise<T> {
+export async function withAdminDb<T>(pool: Pool, fn: (query: QueryFn) => Promise<T>): Promise<T> {
   const client = await pool.connect();
   try {
     await client.query('BEGIN');

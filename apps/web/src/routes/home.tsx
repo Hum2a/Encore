@@ -4,6 +4,7 @@ import { listPlayerGames, type PlayerCatalogEntry } from '../games/registry.js';
 import { fetchAuthMeta, getAuthUser, signOut } from '../lib/auth.js';
 import { enterDelay } from '../lib/enter-delay.js';
 import { canAccessAdminPanel, parseRole } from '@encore/shared';
+import { getLastSeenWhatsNew, type WhatsNewEntry } from '../lib/whats-new.js';
 
 function ModeRail({ gameId }: { gameId: string }) {
   return (
@@ -57,6 +58,7 @@ export function Home() {
   const [accountEmail, setAccountEmail] = useState<string | null>(null);
   const [isStaff, setIsStaff] = useState(false);
   const [accountsEnabled, setAccountsEnabled] = useState(true);
+  const [whatsNewUnread, setWhatsNewUnread] = useState(false);
 
   useEffect(() => {
     void fetchAuthMeta()
@@ -71,13 +73,21 @@ export function Home() {
         setAccountEmail(null);
         setIsStaff(false);
       });
+    void fetch('/whats-new.json')
+      .then(async (res) => (res.ok ? ((await res.json()) as WhatsNewEntry[]) : []))
+      .then((list) => {
+        const latest = Array.isArray(list) && list[0]?.version ? list[0].version : null;
+        if (!latest) return;
+        setWhatsNewUnread(getLastSeenWhatsNew() !== latest);
+      })
+      .catch(() => undefined);
   }, []);
 
   return (
     <div className="home">
       <div className="home-atmosphere" aria-hidden="true" />
 
-      <div className="home-account">
+      <div className="home-account encore-enter--soft">
         {accountEmail ? (
           <>
             {isStaff ? (
@@ -143,7 +153,7 @@ export function Home() {
       </header>
 
       <section id="games" className="home-games" aria-labelledby="games-heading">
-        <h2 id="games-heading" className="home-games__heading">
+        <h2 id="games-heading" className="home-games__heading encore-enter encore-enter-delay-3">
           Select game
         </h2>
         <ul className="home-games__list">
@@ -152,6 +162,26 @@ export function Home() {
           ))}
         </ul>
       </section>
+
+      <footer className="home-footer encore-enter encore-enter-delay-4">
+        <nav className="home-footer__nav" aria-label="Site">
+          <Link
+            to="/whats-new"
+            className={`home-footer__link encore-focus-ring${whatsNewUnread ? ' home-footer__link--unread' : ''}`}
+          >
+            What's New
+          </Link>
+          <Link to="/privacy" className="home-footer__link encore-focus-ring">
+            Privacy
+          </Link>
+          <Link to="/terms" className="home-footer__link encore-focus-ring">
+            Terms
+          </Link>
+          <Link to="/contact" className="home-footer__link encore-focus-ring">
+            Contact
+          </Link>
+        </nav>
+      </footer>
     </div>
   );
 }

@@ -1,11 +1,6 @@
 import type { Difficulty, GenerateOptions, Generated, Rng } from '@encore/engine-core';
 import { ANSWER_WORDS } from './dictionary/answer-words.js';
-import {
-  canonicalEdge,
-  neighbors,
-  toCell,
-  wallKey,
-} from './grid.js';
+import { canonicalEdge, neighbors, toCell, wallKey } from './grid.js';
 import { isUnique } from './solver.js';
 import type { Cell, WallEdge, WendPuzzle, WendSolution, WendWordPath } from './types.js';
 import { GENERATOR_VERSION } from './types.js';
@@ -31,7 +26,12 @@ function wordsByLength(): Map<number, string[]> {
 
 const BY_LEN = wordsByLength();
 
-function pickWordSet(rng: Rng, totalCells: number, wordMin: number, wordMax: number): string[] | null {
+function pickWordSet(
+  rng: Rng,
+  totalCells: number,
+  wordMin: number,
+  wordMax: number,
+): string[] | null {
   for (let attempt = 0; attempt < 80; attempt++) {
     const targetCount = wordMin + Math.floor(rng.next() * (wordMax - wordMin + 1));
     const words: string[] = [];

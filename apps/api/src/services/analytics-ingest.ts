@@ -219,9 +219,9 @@ export async function mergeVisitorToUser(
        WHERE id = $1`,
       [visitorId, userId, isStaff],
     );
-    await q(
-      `UPDATE analytics_events SET user_id = $2 WHERE visitor_id = $1 AND user_id IS NULL`,
-      [visitorId, userId],
-    );
+    await q(`UPDATE analytics_events SET user_id = $2 WHERE visitor_id = $1 AND user_id IS NULL`, [
+      visitorId,
+      userId,
+    ]);
   });
 }

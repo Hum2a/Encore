@@ -2,7 +2,21 @@
   "$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
-  "fixed": [],
+  "fixed": [
+    [
+      "@encore/shared",
+      "@encore/engine-core",
+      "@encore/ui-kit",
+      "@encore/db",
+      "@encore/analytics",
+      "@encore/game-zip",
+      "@encore/game-wend",
+      "@encore/game-patches",
+      "@encore/web",
+      "@encore/api",
+      "@encore/pool-generator"
+    ]
+  ],
   "linked": [],
   "access": "restricted",
   "baseBranch": "main",

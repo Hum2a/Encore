@@ -5,14 +5,16 @@ import type {
   Rect,
   ShapeClass,
 } from '@encore/game-patches';
-import {
-  matchesClue,
-  rectFromCorners,
-  resizeRectToward,
-  toCell,
-} from '@encore/game-patches';
+import { matchesClue, rectFromCorners, resizeRectToward, toCell } from '@encore/game-patches';
 import { GridBoard, usePointerInput, vibrate, type CellCoord, type CellRect } from '@encore/ui-kit';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from 'react';
 import { playGameSfx, unlockGameSfx, type SfxOptions } from '../lib/game-sfx.js';
 
 /** Encore-owned seed palette (reference mechanic only — own hues). */
@@ -115,6 +117,7 @@ export function PatchesBoard({
   const overlayRef = useRef<HTMLCanvasElement>(null);
   const boardWrapRef = useRef<HTMLDivElement>(null);
   const [shake, setShake] = useState(false);
+  const [focusSeed, setFocusSeed] = useState(0);
   const playStateRef = useRef(playState);
   playStateRef.current = playState;
   const draftRef = useRef<Rect | null>(null);
@@ -270,8 +273,7 @@ export function PatchesBoard({
       resizeBaseRef.current = existing;
       // Keep current patch while editing; only start as a seed cell when empty.
       draftRef.current =
-        existing ??
-        ({ r0: coord.row, c0: coord.col, r1: coord.row, c1: coord.col } satisfies Rect);
+        existing ?? ({ r0: coord.row, c0: coord.col, r1: coord.row, c1: coord.col } satisfies Rect);
       schedulePaint();
     },
     [cols, onMove, puzzle, schedulePaint],
@@ -328,6 +330,44 @@ export function PatchesBoard({
   });
   clearPathRef.current = clearPath;
 
+  const onBoardKeyDown = useCallback(
+    (e: ReactKeyboardEvent) => {
+      if (solved) return;
+      const n = puzzle.clues.length;
+      if (n === 0) return;
+
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        setFocusSeed((i) => (i + 1) % n);
+        return;
+      }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        setFocusSeed((i) => (i - 1 + n) % n);
+        return;
+      }
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        onMove({ type: 'select', clueIndex: focusSeed });
+        return;
+      }
+      if (
+        e.key === 'Backspace' ||
+        e.key === 'Delete' ||
+        (e.key === 'c' && (e.metaKey || e.ctrlKey))
+      ) {
+        e.preventDefault();
+        const idx = playStateRef.current.selected ?? focusSeed;
+        onMove({ type: 'clear', clueIndex: idx });
+      }
+    },
+    [solved, puzzle.clues.length, focusSeed, onMove],
+  );
+
+  useEffect(() => {
+    if (playState.selected != null) setFocusSeed(playState.selected);
+  }, [playState.selected]);
+
   const cellOwner = useMemo(() => {
     const map = new Map<number, number>();
     playState.regions.forEach((rect, i) => {
@@ -349,12 +389,9 @@ export function PatchesBoard({
       const selected = playState.selected;
       const clue = clueIndex >= 0 ? puzzle.clues[clueIndex]! : null;
       const color =
-        clueIndex >= 0
-          ? regionColor(clueIndex)
-          : owner != null
-            ? regionColor(owner)
-            : undefined;
+        clueIndex >= 0 ? regionColor(clueIndex) : owner != null ? regionColor(owner) : undefined;
       const isSelected = selected != null && (selected === clueIndex || selected === owner);
+      const isFocusSeed = clueIndex >= 0 && clueIndex === focusSeed;
 
       return (
         <div
@@ -362,12 +399,15 @@ export function PatchesBoard({
             'patches-cell',
             clue ? 'patches-cell--seed' : '',
             isSelected ? 'patches-cell--selected' : '',
+            isFocusSeed ? 'patches-cell--focus' : '',
             owner != null ? 'patches-cell--filled' : '',
           ]
             .filter(Boolean)
             .join(' ')}
           data-cell={`${row},${col}`}
           data-clue={clueIndex >= 0 ? String(clueIndex) : undefined}
+          tabIndex={clue && isFocusSeed ? 0 : -1}
+          role={clue ? 'button' : undefined}
           style={color ? { ['--patches-region' as string]: color } : undefined}
           aria-label={
             clue
@@ -375,6 +415,7 @@ export function PatchesBoard({
                   clue.size != null ? `Size ${clue.size}` : null,
                   shapeWord(clue.shape),
                   'seed',
+                  isSelected ? 'selected' : null,
                 ]
                   .filter(Boolean)
                   .join(', ')
@@ -382,6 +423,9 @@ export function PatchesBoard({
                 ? `Region ${owner + 1}`
                 : `Cell ${row + 1}, ${col + 1}`
           }
+          onFocus={() => {
+            if (clueIndex >= 0) setFocusSeed(clueIndex);
+          }}
         >
           {clue ? (
             <span
@@ -401,7 +445,7 @@ export function PatchesBoard({
         </div>
       );
     },
-    [puzzle, cols, cellOwner, playState.selected],
+    [puzzle, cols, cellOwner, playState.selected, focusSeed],
   );
 
   const placedCount = playState.regions.filter(Boolean).length;
@@ -416,6 +460,7 @@ export function PatchesBoard({
       ]
         .filter(Boolean)
         .join(' ')}
+      onKeyDown={onBoardKeyDown}
     >
       <div className="patches-board__stage">
         <GridBoard

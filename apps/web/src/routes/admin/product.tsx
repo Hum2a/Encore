@@ -384,7 +384,11 @@ export function AdminProduct() {
         <>
           <label className="admin-toolbar">
             Search{' '}
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="email or visitor id" />
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="email or visitor id"
+            />
           </label>
           <table className="admin-table">
             <thead>
@@ -429,7 +433,9 @@ export function AdminProduct() {
           </div>
           {digest && (
             <ul className="admin-kpi-list">
-              <li>Visitors ({days}d): {String(digest.visitors)}</li>
+              <li>
+                Visitors ({days}d): {String(digest.visitors)}
+              </li>
               <li>Events: {String(digest.events)}</li>
               <li>Completions: {String(digest.completions)}</li>
               <li>Abandons: {String(digest.abandons)}</li>

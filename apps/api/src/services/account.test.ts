@@ -7,7 +7,8 @@ function exportShape(bundle: Record<string, unknown>) {
     hasSessions: Array.isArray(bundle.sessions),
     hasAccounts: Array.isArray(bundle.accounts),
     hasPlays: Array.isArray(bundle.plays),
-    omitsPassword: !('password' in (bundle.user as object)) && !JSON.stringify(bundle).includes('"password":'),
+    omitsPassword:
+      !('password' in (bundle.user as object)) && !JSON.stringify(bundle).includes('"password":'),
   };
 }
 

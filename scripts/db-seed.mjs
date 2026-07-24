@@ -396,7 +396,9 @@ async function seed() {
   console.log(
     '[db:seed] Puzzle #1 ranks: /patches/leaderboard?board=catalogue&token=patches-cat-v1-easy-0000&catalogVersion=patches-v1',
   );
-  console.log('[db:seed] Or open /patches/catalogue → Ranks on #1 (Prev/Next through #24 are filled)');
+  console.log(
+    '[db:seed] Or open /patches/catalogue → Ranks on #1 (Prev/Next through #24 are filled)',
+  );
 }
 
 seed().catch((err) => {

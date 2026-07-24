@@ -75,7 +75,7 @@ function PreviewBoard({
             {c.seed ? (
               <span
                 className={`patches-seed patches-seed--${c.seed.shape}`}
-                style={{ background: c.seed.color, color: '#fff' }}
+                style={{ background: c.seed.color, color: waypointFill }}
               >
                 <span className="patches-seed__size">{c.seed.size}</span>
               </span>

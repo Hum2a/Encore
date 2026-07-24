@@ -29,8 +29,7 @@ export async function fetchDailyPuzzle(
       [gameId, date, difficulty],
     );
     const row = rows[0] as
-      | { encoded_puzzle: string; generator_version: number; seed: string | null }
-      | undefined;
+      { encoded_puzzle: string; generator_version: number; seed: string | null } | undefined;
     if (!row) return null;
     return {
       gameId,
@@ -71,9 +70,7 @@ export async function fetchPracticePuzzle(
        OFFSET $3 LIMIT 1`,
       [gameId, difficulty, offset],
     );
-    const row = rows[0] as
-      | { encoded_puzzle: string; generator_version: number }
-      | undefined;
+    const row = rows[0] as { encoded_puzzle: string; generator_version: number } | undefined;
     if (!row) return null;
     return {
       gameId,

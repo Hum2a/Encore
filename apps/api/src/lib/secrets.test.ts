@@ -12,9 +12,9 @@ describe('secrets helpers', () => {
   });
 
   it('includes localhost only in development', () => {
-    expect(allowedOrigins({ ENVIRONMENT: 'production', WEB_ORIGIN: 'https://encore.casa' })).toEqual([
-      'https://encore.casa',
-    ]);
+    expect(
+      allowedOrigins({ ENVIRONMENT: 'production', WEB_ORIGIN: 'https://encore.casa' }),
+    ).toEqual(['https://encore.casa']);
     expect(allowedOrigins({ ENVIRONMENT: 'development' })).toContain('http://localhost:5173');
   });
 });

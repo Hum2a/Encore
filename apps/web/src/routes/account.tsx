@@ -212,8 +212,14 @@ export function AccountPage() {
         <a className="account-chip encore-focus-ring" href="#data">
           Your data
         </a>
+        <Link className="account-chip encore-focus-ring" to="/whats-new">
+          What's New
+        </Link>
         <Link className="account-chip encore-focus-ring" to="/privacy">
           Privacy
+        </Link>
+        <Link className="account-chip encore-focus-ring" to="/terms">
+          Terms
         </Link>
       </nav>
 

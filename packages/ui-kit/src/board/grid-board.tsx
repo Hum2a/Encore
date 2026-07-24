@@ -299,9 +299,7 @@ export function GridBoard({
               .filter((n) => Number.isFinite(n) && n > 0)
           : [];
       const glow =
-        pathStrokeStyle === 'glow' || Number(glowRaw) > 0
-          ? Math.max(Number(glowRaw) || 10, 6)
-          : 0;
+        pathStrokeStyle === 'glow' || Number(glowRaw) > 0 ? Math.max(Number(glowRaw) || 10, 6) : 0;
 
       ctx.strokeStyle = traceColor;
       ctx.lineWidth = pathStrokeWidth;

@@ -22,6 +22,7 @@ TO encore_app;
 
 REVOKE ALL PRIVILEGES ON TABLE auth_session, auth_account, auth_verification FROM encore_app;
 REVOKE ALL PRIVILEGES ON TABLE admin_audit, email_events, auth_login_attempts, two_factor, passkey FROM encore_app;
+REVOKE ALL PRIVILEGES ON TABLE contact_submissions, contact_notify_emails FROM encore_app;
 REVOKE ALL PRIVILEGES ON TABLE
   analytics_visitors, analytics_devices, analytics_events, analytics_play_paths,
   analytics_daily_rollups, analytics_bot_rejects, analytics_alert_state
@@ -161,6 +162,22 @@ DROP POLICY IF EXISTS email_events_service ON email_events;
 DROP POLICY IF EXISTS email_events_deny_app ON email_events;
 CREATE POLICY email_events_service ON email_events FOR ALL USING (true) WITH CHECK (true);
 CREATE POLICY email_events_deny_app ON email_events AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+ALTER TABLE contact_submissions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE contact_submissions FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS contact_submissions_service ON contact_submissions;
+DROP POLICY IF EXISTS contact_submissions_deny_app ON contact_submissions;
+CREATE POLICY contact_submissions_service ON contact_submissions FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY contact_submissions_deny_app ON contact_submissions AS RESTRICTIVE FOR ALL TO encore_app
+  USING (false) WITH CHECK (false);
+
+ALTER TABLE contact_notify_emails ENABLE ROW LEVEL SECURITY;
+ALTER TABLE contact_notify_emails FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS contact_notify_emails_service ON contact_notify_emails;
+DROP POLICY IF EXISTS contact_notify_emails_deny_app ON contact_notify_emails;
+CREATE POLICY contact_notify_emails_service ON contact_notify_emails FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY contact_notify_emails_deny_app ON contact_notify_emails AS RESTRICTIVE FOR ALL TO encore_app
   USING (false) WITH CHECK (false);
 
 ALTER TABLE auth_login_attempts ENABLE ROW LEVEL SECURITY;

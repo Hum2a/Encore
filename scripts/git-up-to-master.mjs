@@ -86,11 +86,7 @@ function listLocalBranches() {
 
 function listRemoteBranches() {
   // Use full refnames so a stale `refs/remotes/origin` file is not mistaken for a branch.
-  const out = git([
-    'for-each-ref',
-    '--format=%(refname)',
-    `refs/remotes/${REMOTE}/`,
-  ]).stdout;
+  const out = git(['for-each-ref', '--format=%(refname)', `refs/remotes/${REMOTE}/`]).stdout;
   const prefix = `refs/remotes/${REMOTE}/`;
   return out
     ? out

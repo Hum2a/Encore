@@ -40,12 +40,7 @@ function pickSize(_rng: Rng, band: BandConfig): { rows: number; cols: number } {
   return { rows: size, cols: size };
 }
 
-function denseWaypoints(
-  order: readonly Cell[],
-  rng: Rng,
-  cols: number,
-  ceil: number,
-): Set<Cell> {
+function denseWaypoints(order: readonly Cell[], rng: Rng, cols: number, ceil: number): Set<Cell> {
   const cells = new Set<Cell>();
   // Both Hamiltonian endpoints are always clues: start = 1, end = K after relabel.
   cells.add(order[0]!);

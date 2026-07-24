@@ -89,10 +89,7 @@ export async function completePlay(
         before[0].mode === 'practice'
           ? parseCuratedCatalogueSeed(String(before[0].seed ?? ''))
           : null;
-      if (
-        (before[0].mode === 'daily' || curated) &&
-        elapsedMs < MIN_ELAPSED_MS
-      ) {
+      if ((before[0].mode === 'daily' || curated) && elapsedMs < MIN_ELAPSED_MS) {
         throw new Error('Elapsed time too low');
       }
     }

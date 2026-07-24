@@ -10,7 +10,10 @@ const added = generateMissingKeys(...paths);
 mirrorDevVarsToApi();
 
 if (added.length === 0) {
-  console.log('keys:generate — all signing keys already present across local/staging/production.');
+  console.log(
+    'keys:generate — all rotatable secrets already present across local/staging/production.',
+  );
+  console.log('  To mint new values: npm run keys:rotate');
 } else {
   console.log(`keys:generate — generated ${added.length} key(s): ${added.join(', ')}`);
   console.log(

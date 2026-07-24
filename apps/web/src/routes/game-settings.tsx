@@ -12,8 +12,8 @@ export function GameSettingsPage() {
   if (!isKnownGame(game)) {
     return (
       <div className="zip-settings-page">
-        <p className="p-8">Unknown game: {game}</p>
-        <Link to="/" className="zip-settings-page__back">
+        <p className="p-8 encore-enter--soft">Unknown game: {game}</p>
+        <Link to="/" className="zip-settings-page__back encore-enter encore-enter-delay-1">
           ← Encore
         </Link>
       </div>
@@ -25,15 +25,15 @@ export function GameSettingsPage() {
       <header className="zip-settings-page__header">
         <Link
           to={`/${game}`}
-          className="zip-settings-page__back encore-focus-ring"
+          className="zip-settings-page__back encore-focus-ring encore-enter--soft"
           aria-label={`Back to ${title}`}
         >
           ← {title}
         </Link>
-        <h1 className="zip-settings-page__title">{title} settings</h1>
+        <h1 className="zip-settings-page__title encore-enter--brand">{title} settings</h1>
       </header>
 
-      <main className="zip-settings-page__main">
+      <main className="zip-settings-page__main encore-enter encore-enter-delay-2">
         {game === 'zip' ? (
           <ZipSettingsPanel />
         ) : game === 'wend' ? (
