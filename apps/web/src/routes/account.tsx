@@ -3,6 +3,22 @@ import { Link, useNavigate } from 'react-router-dom';
 import { PasswordField } from '../components/password-field.js';
 import { accountFetch, getAuthUser, signOut, type AuthUser } from '../lib/auth.js';
 
+function formatSessionTime(raw: unknown): string {
+  if (!raw) return '—';
+  const d = new Date(String(raw));
+  if (Number.isNaN(d.getTime())) return String(raw);
+  return d.toLocaleString(undefined, {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
+}
+
+function avatarLetter(user: AuthUser): string {
+  const fromName = user.name?.trim()?.[0];
+  if (fromName) return fromName.toUpperCase();
+  return (user.email?.[0] ?? '?').toUpperCase();
+}
+
 export function AccountPage() {
   const navigate = useNavigate();
   const [user, setUser] = useState<AuthUser | null | undefined>(undefined);
@@ -11,6 +27,7 @@ export function AccountPage() {
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [currentPassword, setCurrentPassword] = useState('');
+  const [totpPassword, setTotpPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [newEmail, setNewEmail] = useState('');
@@ -31,8 +48,10 @@ export function AccountPage() {
 
   if (user === undefined) {
     return (
-      <div className="auth-page">
-        <p className="auth-page__status">Loading…</p>
+      <div className="account-page">
+        <p className="account-page__loading encore-enter--soft" role="status">
+          Loading account…
+        </p>
       </div>
     );
   }
@@ -43,6 +62,7 @@ export function AccountPage() {
     setErr(null);
     try {
       await accountFetch('/profile', { method: 'PATCH', body: JSON.stringify({ name }) });
+      setUser((prev) => (prev ? { ...prev, name } : prev));
       setMsg('Display name updated');
     } catch (ex) {
       setErr(ex instanceof Error ? ex.message : 'Update failed');
@@ -85,192 +105,316 @@ export function AccountPage() {
   }
 
   return (
-    <div className="auth-page auth-page--wide">
-      <Link to="/" className="auth-page__back encore-focus-ring">
-        ← Encore
-      </Link>
-      <h1 className="auth-page__title">Account</h1>
-      <p className="auth-page__lead">{user.email}</p>
-      {msg && (
-        <p className="auth-page__status" role="status">
-          {msg}
-        </p>
+    <div className="account-page">
+      <header className="account-page__hero encore-enter">
+        <div className="account-page__hero-top">
+          <Link to="/" className="account-page__back encore-focus-ring">
+            ← Encore
+          </Link>
+          <button
+            type="button"
+            className="account-page__signout encore-focus-ring"
+            onClick={() =>
+              void signOut()
+                .then(() => navigate('/'))
+                .catch((ex: Error) => setErr(ex.message))
+            }
+          >
+            Sign out
+          </button>
+        </div>
+        <div className="account-page__identity">
+          <div className="account-page__avatar" aria-hidden="true">
+            {avatarLetter(user)}
+          </div>
+          <div className="account-page__identity-text">
+            <h1 className="account-page__title">{user.name?.trim() || 'Account'}</h1>
+            <p className="account-page__email">
+              {user.email}
+              {user.emailVerified ? (
+                <span className="account-page__badge">Verified</span>
+              ) : (
+                <span className="account-page__badge account-page__badge--warn">Unverified</span>
+              )}
+            </p>
+          </div>
+        </div>
+      </header>
+
+      {(msg || err) && (
+        <div
+          className={`account-page__toast encore-enter encore-enter-delay-1${err ? ' account-page__toast--error' : ''}`}
+          role={err ? 'alert' : 'status'}
+        >
+          <p>{err ?? msg}</p>
+          <button
+            type="button"
+            className="account-page__toast-dismiss encore-focus-ring"
+            aria-label="Dismiss"
+            onClick={() => {
+              setMsg(null);
+              setErr(null);
+            }}
+          >
+            ×
+          </button>
+        </div>
       )}
-      {err && (
-        <p className="auth-page__error" role="alert">
-          {err}
-        </p>
-      )}
 
-      <form className="auth-page__form" onSubmit={(e) => void onSaveName(e)}>
-        <h2>Display name</h2>
-        <label htmlFor="acct-name">Name</label>
-        <input id="acct-name" value={name} onChange={(e) => setName(e.target.value)} required />
-        <button type="submit" className="encore-focus-ring">
-          Save name
-        </button>
-      </form>
+      <nav className="account-page__nav encore-enter encore-enter-delay-1" aria-label="Account sections">
+        <a className="account-chip encore-focus-ring" href="#profile">
+          Profile
+        </a>
+        <a className="account-chip encore-focus-ring" href="#security">
+          Security
+        </a>
+        <a className="account-chip encore-focus-ring" href="#sessions">
+          Sessions
+        </a>
+        <a className="account-chip encore-focus-ring" href="#protect">
+          Protect
+        </a>
+        <a className="account-chip encore-focus-ring" href="#data">
+          Your data
+        </a>
+        <Link className="account-chip encore-focus-ring" to="/privacy">
+          Privacy
+        </Link>
+      </nav>
 
-      <form className="auth-page__form" onSubmit={(e) => void onPassword(e)}>
-        <h2>Change password</h2>
-        <PasswordField
-          id="acct-cur"
-          label="Current password"
-          value={currentPassword}
-          onChange={(e) => setCurrentPassword(e.target.value)}
-          required
-          autoComplete="current-password"
-        />
-        <PasswordField
-          id="acct-new"
-          label="New password"
-          value={newPassword}
-          onChange={(e) => setNewPassword(e.target.value)}
-          required
-          minLength={8}
-          autoComplete="new-password"
-        />
-        <PasswordField
-          id="acct-confirm"
-          label="Confirm new password"
-          value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
-          required
-          minLength={8}
-          autoComplete="new-password"
-        />
-        <button type="submit" className="encore-focus-ring">
-          Update password
-        </button>
-      </form>
+      <div className="account-page__grid">
+        <section id="profile" className="account-card encore-enter encore-enter-delay-2">
+          <h2 className="account-card__title">Profile</h2>
+          <p className="account-card__lede">How you appear across Encore.</p>
+          <form className="account-card__form" onSubmit={(e) => void onSaveName(e)}>
+            <label htmlFor="acct-name">Display name</label>
+            <input
+              id="acct-name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+              autoComplete="nickname"
+            />
+            <div className="account-card__actions">
+              <button type="submit" className="account-btn account-btn--primary encore-focus-ring">
+                Save name
+              </button>
+            </div>
+          </form>
+          <form className="account-card__form" onSubmit={(e) => void onEmail(e)}>
+            <label htmlFor="acct-email">New email</label>
+            <input
+              id="acct-email"
+              type="email"
+              value={newEmail}
+              onChange={(e) => setNewEmail(e.target.value)}
+              required
+              autoComplete="email"
+              placeholder={user.email}
+            />
+            <div className="account-card__actions">
+              <button type="submit" className="account-btn encore-focus-ring">
+                Send confirmation
+              </button>
+            </div>
+          </form>
+        </section>
 
-      <form className="auth-page__form" onSubmit={(e) => void onEmail(e)}>
-        <h2>Change email</h2>
-        <label htmlFor="acct-email">New email</label>
-        <input
-          id="acct-email"
-          type="email"
-          value={newEmail}
-          onChange={(e) => setNewEmail(e.target.value)}
-          required
-        />
-        <button type="submit" className="encore-focus-ring">
-          Send confirmation
-        </button>
-      </form>
+        <section id="security" className="account-card encore-enter encore-enter-delay-3">
+          <h2 className="account-card__title">Security</h2>
+          <p className="account-card__lede">Update your password. Use a unique passphrase.</p>
+          <form className="account-card__form" onSubmit={(e) => void onPassword(e)}>
+            <PasswordField
+              id="acct-cur"
+              label="Current password"
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              required
+              autoComplete="current-password"
+            />
+            <PasswordField
+              id="acct-new"
+              label="New password"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              required
+              minLength={8}
+              autoComplete="new-password"
+            />
+            <PasswordField
+              id="acct-confirm"
+              label="Confirm new password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              required
+              minLength={8}
+              autoComplete="new-password"
+            />
+            <div className="account-card__actions">
+              <button type="submit" className="account-btn account-btn--primary encore-focus-ring">
+                Update password
+              </button>
+            </div>
+          </form>
+        </section>
 
-      <section className="auth-page__form">
-        <h2>Sessions</h2>
-        <ul className="admin-kpi-list">
-          {sessions.map((s) => (
-            <li key={String(s.id)}>
-              <span className="admin-mono">{String(s.id).slice(0, 8)}</span> ·{' '}
-              {String(s.updatedAt ?? s.createdAt)}
+        <section id="sessions" className="account-card encore-enter encore-enter-delay-4">
+          <h2 className="account-card__title">Sessions</h2>
+          <p className="account-card__lede">Devices signed into your account.</p>
+          {sessions.length === 0 ? (
+            <p className="account-card__empty">No active sessions listed.</p>
+          ) : (
+            <ul className="account-sessions">
+              {sessions.map((s) => (
+                <li key={String(s.id)} className="account-session">
+                  <div className="account-session__meta">
+                    <span className="account-session__id admin-mono">{String(s.id).slice(0, 8)}</span>
+                    <span className="account-session__time">
+                      {formatSessionTime(s.updatedAt ?? s.createdAt)}
+                    </span>
+                    {s.userAgent ? (
+                      <span className="account-session__ua" title={String(s.userAgent)}>
+                        {String(s.userAgent)}
+                      </span>
+                    ) : null}
+                  </div>
+                  <button
+                    type="button"
+                    className="account-btn account-btn--ghost encore-focus-ring"
+                    onClick={() =>
+                      void accountFetch(`/sessions/${String(s.id)}`, { method: 'DELETE' })
+                        .then(() => setSessions((prev) => prev.filter((x) => x.id !== s.id)))
+                        .catch((ex: Error) => setErr(ex.message))
+                    }
+                  >
+                    Revoke
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="account-card__actions">
+            <button
+              type="button"
+              className="account-btn account-btn--secondary encore-focus-ring"
+              onClick={() =>
+                void accountFetch('/sessions/revoke-all', { method: 'POST' })
+                  .then(() => setSessions([]))
+                  .then(() => setMsg('All sessions revoked — sign in again'))
+                  .catch((ex: Error) => setErr(ex.message))
+              }
+            >
+              Revoke all sessions
+            </button>
+          </div>
+        </section>
+
+        <section id="protect" className="account-card encore-enter encore-enter-delay-5">
+          <h2 className="account-card__title">Protect account</h2>
+          <p className="account-card__lede">
+            Optional TOTP authenticator or a device passkey for stronger sign-in.
+          </p>
+          <div className="account-card__form">
+            <PasswordField
+              id="acct-totp-pw"
+              label="Current password (for TOTP)"
+              value={totpPassword}
+              onChange={(e) => setTotpPassword(e.target.value)}
+              autoComplete="current-password"
+            />
+            <div className="account-card__actions account-card__actions--stack">
               <button
                 type="button"
-                className="encore-focus-ring"
-                onClick={() =>
-                  void accountFetch(`/sessions/${String(s.id)}`, { method: 'DELETE' })
-                    .then(() => setSessions((prev) => prev.filter((x) => x.id !== s.id)))
-                    .catch((ex: Error) => setErr(ex.message))
-                }
+                className="account-btn account-btn--primary encore-focus-ring"
+                disabled={twoFactorBusy || !totpPassword}
+                onClick={() => {
+                  setTwoFactorBusy(true);
+                  setErr(null);
+                  void import('../lib/auth-client.js')
+                    .then(({ authClient }) =>
+                      authClient.twoFactor.enable({ password: totpPassword }),
+                    )
+                    .then((res) => {
+                      if (res.error) throw new Error(res.error.message ?? '2FA enable failed');
+                      setMsg('TOTP enabled — finish setup in your authenticator app');
+                      setTotpPassword('');
+                    })
+                    .catch(() => setErr('Could not start 2FA — check current password'))
+                    .finally(() => setTwoFactorBusy(false));
+                }}
               >
-                Revoke
+                {twoFactorBusy ? 'Starting…' : 'Enable TOTP'}
               </button>
-            </li>
-          ))}
-        </ul>
-        <button
-          type="button"
-          className="encore-focus-ring"
-          onClick={() =>
-            void accountFetch('/sessions/revoke-all', { method: 'POST' })
-              .then(() => setSessions([]))
-              .then(() => setMsg('All sessions revoked — sign in again'))
-              .catch((ex: Error) => setErr(ex.message))
-          }
-        >
-          Revoke all sessions
-        </button>
-      </section>
+              <button
+                type="button"
+                className="account-btn encore-focus-ring"
+                onClick={() => {
+                  setErr(null);
+                  void import('../lib/auth-client.js')
+                    .then(({ authClient }) => authClient.passkey.addPasskey({ name: 'Encore' }))
+                    .then((res) => {
+                      if (res?.error) throw new Error(res.error.message ?? 'Passkey failed');
+                      setMsg('Passkey registered on this device');
+                    })
+                    .catch(() => setErr('Could not register passkey on this device/browser'));
+                }}
+              >
+                Add passkey
+              </button>
+            </div>
+          </div>
+        </section>
 
-      <section className="auth-page__form">
-        <h2>Two-factor &amp; passkeys (optional)</h2>
-        <p className="auth-page__lead">
-          Add a TOTP authenticator or a device passkey. Enter your current password above first when
-          enabling TOTP.
-        </p>
-        <button
-          type="button"
-          className="encore-focus-ring"
-          disabled={twoFactorBusy || !currentPassword}
-          onClick={() => {
-            setTwoFactorBusy(true);
-            setErr(null);
-            void import('../lib/auth-client.js')
-              .then(({ authClient }) => authClient.twoFactor.enable({ password: currentPassword }))
-              .then((res) => {
-                if (res.error) throw new Error(res.error.message ?? '2FA enable failed');
-                setMsg('Scan the authenticator QR / enter the secret from the API response UI');
-              })
-              .catch(() => setErr('Could not start 2FA — check current password'))
-              .finally(() => setTwoFactorBusy(false));
-          }}
+        <section
+          id="data"
+          className="account-card account-card--danger account-card--span encore-enter encore-enter-delay-6"
         >
-          {twoFactorBusy ? 'Starting…' : 'Enable TOTP'}
-        </button>
-        <button
-          type="button"
-          className="encore-focus-ring"
-          onClick={() => {
-            setErr(null);
-            void import('../lib/auth-client.js')
-              .then(({ authClient }) => authClient.passkey.addPasskey({ name: 'Encore' }))
-              .then((res) => {
-                if (res?.error) throw new Error(res.error.message ?? 'Passkey failed');
-                setMsg('Passkey registered on this device');
-              })
-              .catch(() => setErr('Could not register passkey on this device/browser'));
-          }}
-        >
-          Add passkey
-        </button>
-      </section>
-
-      <section className="auth-page__form">
-        <h2>Your data</h2>
-        <button
-          type="button"
-          className="encore-focus-ring"
-          onClick={() =>
-            void accountFetch<Record<string, unknown>>('/export').then((data) => {
-              const a = document.createElement('a');
-              a.href = URL.createObjectURL(
-                new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }),
-              );
-              a.download = 'encore-account-export.json';
-              a.click();
-              setMsg('Export downloaded');
-            })
-          }
-        >
-          Download my data
-        </button>
-        <button
-          type="button"
-          className="encore-focus-ring"
-          onClick={() => {
-            if (!confirm('Request account deletion? You can contact support during the grace period.'))
-              return;
-            void accountFetch('/delete', { method: 'POST' })
-              .then(() => signOut())
-              .then(() => navigate('/'))
-              .catch((ex: Error) => setErr(ex.message));
-          }}
-        >
-          Delete my account
-        </button>
-      </section>
+          <h2 className="account-card__title">Your data</h2>
+          <p className="account-card__lede">
+            Export a copy of your account data, or request deletion. See{' '}
+            <Link to="/privacy">Privacy</Link> for how Encore handles analytics and retention.
+          </p>
+          <div className="account-card__actions account-card__actions--row">
+            <button
+              type="button"
+              className="account-btn account-btn--primary encore-focus-ring"
+              onClick={() =>
+                void accountFetch<Record<string, unknown>>('/export')
+                  .then((data) => {
+                    const a = document.createElement('a');
+                    a.href = URL.createObjectURL(
+                      new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }),
+                    );
+                    a.download = 'encore-account-export.json';
+                    a.click();
+                    setMsg('Export downloaded');
+                  })
+                  .catch((ex: Error) => setErr(ex.message))
+              }
+            >
+              Download my data
+            </button>
+            <button
+              type="button"
+              className="account-btn account-btn--danger encore-focus-ring"
+              onClick={() => {
+                if (
+                  !confirm(
+                    'Request account deletion? You can contact support during the grace period.',
+                  )
+                )
+                  return;
+                void accountFetch('/delete', { method: 'POST' })
+                  .then(() => signOut())
+                  .then(() => navigate('/'))
+                  .catch((ex: Error) => setErr(ex.message));
+              }}
+            >
+              Delete my account
+            </button>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
