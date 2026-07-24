@@ -47,7 +47,7 @@ alwaysApply: true
 - Password sign-in requires a **verified** email (`requireEmailVerification`).
 - Magic link, verification, and password-reset tokens are single-use and short-lived (BA defaults / plugin TTL).
 - Never log secrets or full magic/reset/verify URLs outside `ENVIRONMENT=development`.
-- Resend from-addresses in staging/prod must be `@encore.casa` (`magic@` / `verify@` / `reset@`; fallback `hello@`). No `onboarding@resend.dev` outside local development.
+- Resend from-addresses in staging/prod must be `@encore.casa` (`magic@` / `verify@` / `reset@` / `traffic@`; fallback `hello@`). No `onboarding@resend.dev` outside local development.
 - Guest progress is claimable **once** per anon session after auth (`POST /v1/auth/claim`); already-claimed sessions → **409**.
 - Google OAuth is optional when `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` are set. Optional MFA: TOTP + passkeys (Better Auth plugins).
 - Abuse controls: Turnstile on auth forms, login lockout (10/10m), HIBP password checks, generic public errors.

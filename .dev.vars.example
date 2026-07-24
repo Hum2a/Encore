@@ -34,3 +34,6 @@ DATABASE_URL=
 # ── Internal ─────────────────────────────────────────────────────────────────
 # CRON_SECRET=
 # ANALYTICS_IP_SALT=
+# ANALYTICS_ALERT_EMAIL=
+# TRAFFIC_ALERT_EMAIL=
+# EMAIL_FROM_TRAFFIC=Encore Traffic <traffic@encore.casa>

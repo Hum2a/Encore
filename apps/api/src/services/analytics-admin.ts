@@ -493,27 +493,184 @@ export async function cleanupAnalytics(
   });
 }
 
+/** Engaged / unique; 0 when no visitors. */
+export function computeEngagementRate(uniqueVisitors: number, engagedVisitors: number): number {
+  if (uniqueVisitors <= 0) return 0;
+  return engagedVisitors / uniqueVisitors;
+}
+
 export async function buildAnalyticsDigest(pool: Pool, days: number) {
   return withAdminDb(pool, async (q) => {
     const { rows: totals } = await q(
       `SELECT COUNT(*)::int AS events,
               COUNT(DISTINCT visitor_id)::int AS visitors,
+              COUNT(DISTINCT visitor_id) FILTER (WHERE name = 'play.start')::int AS engaged,
               COUNT(*) FILTER (WHERE name = 'play.complete')::int AS completions,
+              COUNT(DISTINCT visitor_id) FILTER (WHERE name = 'play.complete')::int AS completed_visitors,
               COUNT(*) FILTER (WHERE name = 'play.abandon')::int AS abandons,
               COUNT(*) FILTER (WHERE name = 'error.client' OR name = 'error.api')::int AS errors
        FROM analytics_events
        WHERE ts > now() - ($1::text || ' days')::interval AND is_staff = false`,
       [String(days)],
     );
+    const { rows: bots } = await q(
+      `SELECT COALESCE(SUM(count), 0)::int AS bot_rejects
+       FROM analytics_bot_rejects
+       WHERE day >= (CURRENT_DATE - (($1::int) - 1))`,
+      [days],
+    );
+    const { rows: botReasons } = await q(
+      `SELECT reason, SUM(count)::int AS count
+       FROM analytics_bot_rejects
+       WHERE day >= (CURRENT_DATE - (($1::int) - 1))
+       GROUP BY reason
+       ORDER BY count DESC
+       LIMIT 5`,
+      [days],
+    );
     const t = totals[0] ?? {};
+    const uniqueVisitors = num(t.visitors);
+    const engagedVisitors = num(t.engaged);
     return {
       days,
       events: num(t.events),
-      visitors: num(t.visitors),
+      visitors: uniqueVisitors,
+      uniqueVisitors,
+      engagedVisitors,
+      engagementRate: computeEngagementRate(uniqueVisitors, engagedVisitors),
       completions: num(t.completions),
+      completedVisitors: num(t.completed_visitors),
       abandons: num(t.abandons),
       errors: num(t.errors),
+      botRejects: num(bots[0]?.bot_rejects),
+      botReasons: botReasons.map((r) => ({
+        reason: String(r.reason),
+        count: num(r.count),
+      })),
     };
+  });
+}
+
+const TRAFFIC_ALERT_KEY = 'traffic_new_visitors';
+
+export type NewVisitorTrafficAlert = {
+  fire: boolean;
+  newCount: number;
+  since: string;
+  sample: { id: string; firstSeenAt: string; geoCountry: string | null; deviceClass: string | null }[];
+  topCountries: { country: string; count: number }[];
+  topDevices: { device: string; count: number }[];
+};
+
+/** New non-staff visitors since watermark; one digest email when count > 0. */
+export async function collectNewVisitorTrafficAlert(pool: Pool): Promise<NewVisitorTrafficAlert> {
+  return withAdminDb(pool, async (q) => {
+    const { rows: stateRows } = await q(
+      `SELECT last_fired_at, meta FROM analytics_alert_state WHERE key = $1`,
+      [TRAFFIC_ALERT_KEY],
+    );
+    const meta = (stateRows[0]?.meta ?? {}) as Record<string, unknown>;
+    const watermarkRaw =
+      typeof meta.watermark === 'string'
+        ? meta.watermark
+        : stateRows[0]?.last_fired_at
+          ? String(stateRows[0].last_fired_at)
+          : null;
+    const since =
+      watermarkRaw ?? new Date(Date.now() - 60 * 60 * 1000).toISOString();
+
+    const { rows: countRows } = await q(
+      `SELECT COUNT(*)::int AS n
+       FROM analytics_visitors
+       WHERE first_seen_at > $1::timestamptz AND is_staff = false`,
+      [since],
+    );
+    const newCount = num(countRows[0]?.n);
+    if (newCount === 0) {
+      return {
+        fire: false,
+        newCount: 0,
+        since,
+        sample: [],
+        topCountries: [],
+        topDevices: [],
+      };
+    }
+
+    const { rows: sampleRows } = await q(
+      `SELECT v.id, v.first_seen_at,
+              (SELECT e.geo_country FROM analytics_events e
+               WHERE e.visitor_id = v.id AND e.is_staff = false
+               ORDER BY e.ts DESC LIMIT 1) AS geo_country,
+              (SELECT e.device_class FROM analytics_events e
+               WHERE e.visitor_id = v.id AND e.is_staff = false
+               ORDER BY e.ts DESC LIMIT 1) AS device_class
+       FROM analytics_visitors v
+       WHERE v.first_seen_at > $1::timestamptz AND v.is_staff = false
+       ORDER BY v.first_seen_at DESC
+       LIMIT 10`,
+      [since],
+    );
+
+    const { rows: countryRows } = await q(
+      `SELECT COALESCE(e.geo_country, '(none)') AS country, COUNT(DISTINCT v.id)::int AS count
+       FROM analytics_visitors v
+       LEFT JOIN LATERAL (
+         SELECT geo_country FROM analytics_events e
+         WHERE e.visitor_id = v.id AND e.is_staff = false
+         ORDER BY e.ts DESC LIMIT 1
+       ) e ON true
+       WHERE v.first_seen_at > $1::timestamptz AND v.is_staff = false
+       GROUP BY 1
+       ORDER BY count DESC
+       LIMIT 5`,
+      [since],
+    );
+
+    const { rows: deviceRows } = await q(
+      `SELECT COALESCE(e.device_class, '(none)') AS device, COUNT(DISTINCT v.id)::int AS count
+       FROM analytics_visitors v
+       LEFT JOIN LATERAL (
+         SELECT device_class FROM analytics_events e
+         WHERE e.visitor_id = v.id AND e.is_staff = false
+         ORDER BY e.ts DESC LIMIT 1
+       ) e ON true
+       WHERE v.first_seen_at > $1::timestamptz AND v.is_staff = false
+       GROUP BY 1
+       ORDER BY count DESC
+       LIMIT 5`,
+      [since],
+    );
+
+    return {
+      fire: true,
+      newCount,
+      since,
+      sample: sampleRows.map((r) => ({
+        id: String(r.id),
+        firstSeenAt: String(r.first_seen_at),
+        geoCountry: r.geo_country != null ? String(r.geo_country) : null,
+        deviceClass: r.device_class != null ? String(r.device_class) : null,
+      })),
+      topCountries: countryRows.map((r) => ({
+        country: String(r.country),
+        count: num(r.count),
+      })),
+      topDevices: deviceRows.map((r) => ({
+        device: String(r.device),
+        count: num(r.count),
+      })),
+    };
+  });
+}
+
+/** Advance traffic alert watermark after a successful send (or bootstrap). */
+export async function markTrafficAlertSent(
+  pool: Pool,
+  meta: { watermark: string; newCount: number; since: string },
+): Promise<void> {
+  await withAdminDb(pool, async (q) => {
+    await markAlertFired(q, TRAFFIC_ALERT_KEY, meta);
   });
 }
 

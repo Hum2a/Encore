@@ -145,6 +145,7 @@ Optional flags: `--easy=N --medium=N --hard=N --out=path --concurrency=N`.
 | `EMAIL_FROM_MAGIC`             | No               | Override; default `Encore <magic@encore.casa>`                                                     |
 | `EMAIL_FROM_VERIFY`            | No               | Override; default `Encore <verify@encore.casa>`                                                    |
 | `EMAIL_FROM_RESET`             | No               | Override; default `Encore <reset@encore.casa>`                                                     |
+| `EMAIL_FROM_TRAFFIC`           | No               | Override; default `Encore Traffic <traffic@encore.casa>` (hourly new-visitor digest)              |
 | Contact From (fixed)           | —                | `enquiry@encore.casa` / `bugreport@encore.casa` (not env-editable; admin edits **To** lists in DB) |
 | `ADMIN_EMAILS`                 | No               | Comma-separated emails auto-elevated to `admin`                                                    |
 | `DEVELOPER_EMAILS`             | No               | Comma-separated emails auto-elevated to `developer`                                                |
@@ -160,6 +161,7 @@ Optional flags: `--easy=N --medium=N --hard=N --out=path --concurrency=N`.
 | `STRIPE_PRICE_PREMIUM_MONTHLY` | Billing on       | Stripe Price id for £1.99/mo (plain Worker var)                                                    |
 | `STRIPE_PUBLISHABLE_KEY`       | No               | Optional publishable key (Checkout redirect usually enough)                                        |
 | `ANALYTICS_ALERT_EMAIL`        | No               | Resend destination for analytics alerts + weekly digests                                           |
+| `TRAFFIC_ALERT_EMAIL`          | No               | Resend destination for hourly new-visitor digests (falls back to `ANALYTICS_ALERT_EMAIL`)          |
 | `ANALYTICS_IP_SALT`            | No               | Optional salt for IP hashing (defaults unused; SHA-256 of IP)                                      |
 
 ### Encore Premium (Stripe)
@@ -175,7 +177,12 @@ npm run analytics:cleanup -- --days=3650
 ENCORE_ENV=staging npm run analytics:cleanup -- --days=3650 --apply
 ```
 
-Hourly Worker cron recomputes rollups, marks abandoned plays, and may email `ANALYTICS_ALERT_EMAIL` (completion drops / Monday digest).
+Hourly Worker cron recomputes rollups, marks abandoned plays, and may email:
+
+- `ANALYTICS_ALERT_EMAIL` — completion-drop alerts + Monday weekly digest
+- `TRAFFIC_ALERT_EMAIL` (or `ANALYTICS_ALERT_EMAIL`) — **one** digest when new visitors arrived since the last send, from `traffic@encore.casa` (not one email per hit)
+
+Admin Product KPIs (`/admin/product`): unique visitors, engagement % (≥1 `play.start`), bots blocked (ingest rejects).
 
 ### Roles
 

@@ -131,20 +131,6 @@ export function AdminProduct() {
 
   return (
     <AdminPage title="Product analytics">
-      <div className="admin-product-tabs" role="tablist">
-        {tabs.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            aria-selected={tab === t.id}
-            className={`admin-chip${tab === t.id ? ' admin-chip--active' : ''}`}
-            onClick={() => setTab(t.id)}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
       <div className="admin-toolbar">
         <label>
           Days{' '}
@@ -169,26 +155,59 @@ export function AdminProduct() {
       </div>
       {err && <p className="admin-page__error">{err}</p>}
 
-      {showOverview && digest && (
-        <div className="admin-kpi-grid">
-          <div className="admin-kpi">
-            <span>Events</span>
-            <strong>{String(digest.events ?? 0)}</strong>
+      {digest && (
+        <>
+          <div className="admin-kpi-grid">
+            <div className="admin-kpi">
+              <span>Unique visitors</span>
+              <strong>{String(digest.uniqueVisitors ?? digest.visitors ?? 0)}</strong>
+            </div>
+            <div className="admin-kpi">
+              <span>Engaged (played)</span>
+              <strong>{String(digest.engagedVisitors ?? 0)}</strong>
+            </div>
+            <div className="admin-kpi">
+              <span>Engagement</span>
+              <strong>{`${Math.round(Number(digest.engagementRate ?? 0) * 100)}%`}</strong>
+            </div>
+            <div className="admin-kpi">
+              <span>Bots blocked</span>
+              <strong>{String(digest.botRejects ?? 0)}</strong>
+            </div>
+            <div className="admin-kpi">
+              <span>Events</span>
+              <strong>{String(digest.events ?? 0)}</strong>
+            </div>
+            <div className="admin-kpi">
+              <span>Completions</span>
+              <strong>{String(digest.completions ?? 0)}</strong>
+            </div>
+            <div className="admin-kpi">
+              <span>Abandons</span>
+              <strong>{String(digest.abandons ?? 0)}</strong>
+            </div>
           </div>
-          <div className="admin-kpi">
-            <span>Visitors</span>
-            <strong>{String(digest.visitors ?? 0)}</strong>
-          </div>
-          <div className="admin-kpi">
-            <span>Completions</span>
-            <strong>{String(digest.completions ?? 0)}</strong>
-          </div>
-          <div className="admin-kpi">
-            <span>Abandons</span>
-            <strong>{String(digest.abandons ?? 0)}</strong>
-          </div>
-        </div>
+          <p className="admin-shell__muted">
+            Engagement = unique visitors with ≥1 play start in the last {days} days (staff
+            excluded). Bots are dropped at ingest and never appear in the live feed.
+          </p>
+        </>
       )}
+
+      <div className="admin-product-tabs" role="tablist">
+        {tabs.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={tab === t.id}
+            className={`admin-chip${tab === t.id ? ' admin-chip--active' : ''}`}
+            onClick={() => setTab(t.id)}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
 
       {showOverview && (
         <div className="admin-chart-grid admin-chart-grid--wide">
@@ -434,11 +453,16 @@ export function AdminProduct() {
           {digest && (
             <ul className="admin-kpi-list">
               <li>
-                Visitors ({days}d): {String(digest.visitors)}
+                Unique visitors ({days}d): {String(digest.uniqueVisitors ?? digest.visitors)}
+              </li>
+              <li>
+                Engaged: {String(digest.engagedVisitors ?? 0)} (
+                {Math.round(Number(digest.engagementRate ?? 0) * 100)}%)
               </li>
               <li>Events: {String(digest.events)}</li>
               <li>Completions: {String(digest.completions)}</li>
               <li>Abandons: {String(digest.abandons)}</li>
+              <li>Bots blocked: {String(digest.botRejects ?? 0)}</li>
               <li>Errors: {String(digest.errors)}</li>
             </ul>
           )}

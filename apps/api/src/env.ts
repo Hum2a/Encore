@@ -14,6 +14,8 @@ export type ApiEnv = {
   EMAIL_FROM_MAGIC?: string;
   EMAIL_FROM_VERIFY?: string;
   EMAIL_FROM_RESET?: string;
+  /** Hourly new-visitor digest From; default Encore Traffic <traffic@encore.casa> */
+  EMAIL_FROM_TRAFFIC?: string;
   /**
    * Comma-separated emails auto-elevated to `admin` on session resolve (never downgrades).
    * Prefer DEVELOPER_EMAILS for engineering access.
@@ -30,6 +32,8 @@ export type ApiEnv = {
   ASSETS?: Fetcher;
   /** Resend destination for analytics alerts + weekly digests. */
   ANALYTICS_ALERT_EMAIL?: string;
+  /** Resend destination for hourly new-visitor digests (falls back to ANALYTICS_ALERT_EMAIL). */
+  TRAFFIC_ALERT_EMAIL?: string;
   /** Optional HMAC salt for IP hashing (defaults to SESSION_SECRET). */
   ANALYTICS_IP_SALT?: string;
   /** Soft-delete grace period in days (default 14). */
