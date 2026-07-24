@@ -45,13 +45,15 @@ function usage(code = 1) {
   console.error(`secrets:sync — push .dev.vars secrets to Cloudflare Workers
 
 Usage:
-  node scripts/secrets-sync.mjs <staging|production|all|prod> [--preview|--dry-run] [--check] [--list] [--no-mirror]
+  node scripts/secrets-sync.mjs <staging|production|all|prod> [--preview|--dry-run] [--check] [--list]
+                               [--only KEY,KEY] [--no-mirror]
 
 Commands (via flags or npm scripts):
   (default)   Upload non-empty allowlisted secrets via wrangler secret bulk
   --check     Report present / missing / empty (no upload)
   --list      List secret names already on the Worker (no upload)
   --preview   Show what would upload (alias: --dry-run)
+  --only      Upload a subset of the allowlist (e.g. after keys:rotate)
 
 Sources:
   staging    → .dev.vars.staging
@@ -125,8 +127,24 @@ function bulkPutSecrets(payload, wranglerEnv, dryRun) {
 }
 
 const rawArgs = process.argv.slice(2).filter((a) => a !== '--');
-const flags = new Set(rawArgs.filter((a) => a.startsWith('-')));
-const positionals = rawArgs.filter((a) => !a.startsWith('-'));
+/** @type {string | null} */
+let onlyOpt = null;
+const filteredArgs = [];
+for (let i = 0; i < rawArgs.length; i++) {
+  const a = rawArgs[i];
+  if (a.startsWith('--only=')) {
+    onlyOpt = a.slice('--only='.length);
+    continue;
+  }
+  if (a === '--only') {
+    onlyOpt = rawArgs[++i] ?? '';
+    continue;
+  }
+  filteredArgs.push(a);
+}
+
+const flags = new Set(filteredArgs.filter((a) => a.startsWith('-')));
+const positionals = filteredArgs.filter((a) => !a.startsWith('-'));
 
 const dryRun = flags.has('--preview') || flags.has('--dry-run') || positionals.includes('preview');
 const checkOnly = flags.has('--check') || positionals.includes('check');
@@ -138,6 +156,21 @@ if (wantHelp) usage(0);
 
 const envArg = positionals.find((a) => a in ENV_ALIASES);
 if (!envArg) usage(1);
+
+/** @type {string[] | null} */
+let onlyKeys = null;
+if (onlyOpt != null) {
+  onlyKeys = onlyOpt
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const unknown = onlyKeys.filter((k) => !WORKER_SECRET_KEYS.includes(k));
+  if (unknown.length) {
+    console.error(`secrets:sync — --only unknown key(s): ${unknown.join(', ')}`);
+    console.error(`  Allowlist: ${WORKER_SECRET_KEYS.join(', ')}`);
+    process.exit(1);
+  }
+}
 
 const target = ENV_ALIASES[envArg];
 const envs = target === 'all' ? ['staging', 'production'] : [target];
@@ -179,11 +212,15 @@ for (const wranglerEnv of envs) {
   }
 
   const keys = parseEnvKeys(readFileSync(varsPath, 'utf8'));
-  const present = WORKER_SECRET_KEYS.filter((name) => hasEnvValue(keys, name));
-  const empty = WORKER_SECRET_KEYS.filter((name) => !hasEnvValue(keys, name));
-  const missingRequired = WORKER_SECRET_REQUIRED.filter((name) => !hasEnvValue(keys, name));
+  const scope = onlyKeys ?? WORKER_SECRET_KEYS;
+  const present = scope.filter((name) => hasEnvValue(keys, name));
+  const empty = scope.filter((name) => !hasEnvValue(keys, name));
+  const missingRequired = onlyKeys
+    ? []
+    : WORKER_SECRET_REQUIRED.filter((name) => !hasEnvValue(keys, name));
 
   console.log(`  source ${relative(root, varsPath)}`);
+  if (onlyKeys) console.log(`  only: ${onlyKeys.join(', ')}`);
   console.log(`  ready: ${present.length ? present.join(', ') : '(none)'}`);
   if (empty.length) console.log(`  empty/skip: ${empty.join(', ')}`);
   if (missingRequired.length) {

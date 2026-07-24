@@ -18,7 +18,10 @@ Committed templates: `.env.example`, `.env.staging.example`, `.env.production.ex
 npm run setup:env:merge          # append missing keys from *.example → .env* (incl. commented templates)
 npm run setup:dev-vars:merge     # same for .dev.vars* (+ mirror to apps/api/)
 npm run setup:env:seed           # copy local secrets into staging/production files
-npm run keys:generate            # fill missing SESSION_SECRET / BETTER_AUTH_SECRET in all
+npm run keys:generate            # fill missing rotatable secrets (session / cron / analytics salt)
+npm run keys:rotate              # regenerate secrets in .env* / .dev.vars* (see below)
+npm run keys:rotate:internal     # rotate CRON_SECRET + ANALYTICS_IP_SALT only
+npm run keys:rotate:staging -- --sync   # rotate staging files + push to Worker
 ```
 
 Prefer **distinct** secrets for production (edit `.env.production` / `.dev.vars.production` after seeding).
@@ -56,6 +59,28 @@ npm run secrets:list:staging       # names already on the Worker
 Also: `npm run secrets:sync -- staging --preview`. Before upload, root `.dev.vars*` is mirrored to `apps/api/` (skip with `--no-mirror`).
 
 Uploads non-empty allowlisted keys only: `SESSION_SECRET`, `BETTER_AUTH_SECRET`, `DATABASE_URL`, `RESEND_API_KEY`, `CRON_SECRET`, `TURNSTILE_SECRET_KEY`, `GOOGLE_CLIENT_SECRET`, `ANALYTICS_IP_SALT`. Plain wrangler `[vars]` (`ENABLE_ACCOUNTS`, `EMAIL_FROM`, `WEB_ORIGIN`, `TURNSTILE_SITE_KEY`, `GOOGLE_CLIENT_ID`, `ADMIN_EMAILS`, …) stay in `wrangler.toml` / dashboard vars.
+
+### Rotating Encore-owned secrets (not third-party)
+
+`keys:rotate` / `keys:generate` only touch **locally minted** secrets:
+
+- `SESSION_SECRET` (signing)
+- `CRON_SECRET`, `ANALYTICS_IP_SALT` (internal)
+
+They **never** change third-party credentials (`BETTER_AUTH_SECRET`, `DATABASE_URL`, `RESEND_API_KEY`, `TURNSTILE_*`, `GOOGLE_*`) — set those in `.dev.vars*` by hand (Better Auth falls back to `SESSION_SECRET` if unset), then `secrets:sync`.
+
+```bash
+npm run keys:rotate:internal                 # CRON_SECRET + ANALYTICS_IP_SALT (local+staging; skips prod)
+npm run keys:rotate:signing                  # SESSION_SECRET only (invalidates sessions)
+npm run keys:rotate:staging                  # rotate Encore-owned keys for staging files
+npm run keys:rotate:staging -- sync          # …then secrets:sync **only those keys** to the Worker
+npm run keys:rotate:prod -- sync             # production (--yes baked in); invalidates sessions
+node scripts/keys-rotate.mjs internal local preview
+```
+
+(Windows npm often strips `--flags`; prefer the named scripts or positional args: `internal` / `signing` / `staging` / `sync` / `preview` / `yes`.)
+
+Each environment gets its **own** new values (staging ≠ production). Within an env, `.env.<env>` and `.dev.vars.<env>` stay aligned.
 
 Staging/production wrangler vars already set `ENABLE_ACCOUNTS=true` and `EMAIL_FROM=Encore <hello@encore.casa>` (domain must be verified in Resend — DKIM/SPF on `encore.casa`).
 

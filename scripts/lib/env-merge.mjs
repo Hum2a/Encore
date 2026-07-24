@@ -64,6 +64,64 @@ export function hasEnvValue(keys, name) {
 }
 
 /**
+ * Set or replace KEY=value in an env file (activates `# KEY=` templates).
+ * Creates the file if missing. Preserves other lines and ordering when possible.
+ * @param {string} filePath
+ * @param {string} key
+ * @param {string} value
+ * @returns {'created' | 'updated' | 'appended'}
+ */
+export function upsertEnvValue(filePath, key, value) {
+  if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(key)) {
+    throw new Error(`Invalid env key: ${key}`);
+  }
+  const line = `${key}=${value}`;
+  if (!existsSync(filePath)) {
+    writeFileSync(filePath, `${line}\n`, 'utf8');
+    return 'created';
+  }
+
+  const content = readFileSync(filePath, 'utf8');
+  const lines = content.split(/\r?\n/);
+  let replaced = false;
+  const next = lines.map((raw) => {
+    const trimmed = raw.trim();
+    if (!trimmed) return raw;
+
+    if (trimmed.startsWith('#')) {
+      const commented = parseCommentedEnvLine(trimmed);
+      if (commented && commented.key === key) {
+        replaced = true;
+        return line;
+      }
+      return raw;
+    }
+
+    const eq = trimmed.indexOf('=');
+    if (eq === -1) return raw;
+    const existing = trimmed.slice(0, eq).trim();
+    if (existing === key) {
+      replaced = true;
+      return line;
+    }
+    return raw;
+  });
+
+  if (replaced) {
+    let out = next.join('\n');
+    if (!out.endsWith('\n')) out += '\n';
+    writeFileSync(filePath, out, 'utf8');
+    return 'updated';
+  }
+
+  let out = content;
+  if (out.length > 0 && !out.endsWith('\n')) out += '\n';
+  out += `${line}\n`;
+  writeFileSync(filePath, out, 'utf8');
+  return 'appended';
+}
+
+/**
  * Extract lines from example that are missing in target. Appends comment header + missing lines.
  * Never overwrites existing keys in target (active or commented templates).
  * Includes both active `KEY=` and commented `# KEY=` lines from the example.
