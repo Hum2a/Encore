@@ -17,6 +17,7 @@ Guest progress lived in IndexedDB (catalogue clears + in-progress boards). Sign-
 - Catalogue merge: union tokens; min `bestTimeMs`; earlier `completedAt`; union bonus by token.
 - Play-state merge per storage key: higher client `progressScore` wins; tie → newer `updatedAt`.
 - Account **Reset catalogue progress** deletes server catalogue rows and clears local catalogue cache only (not play-state, plays, or streaks).
+- Account **Sync progress** runs the same merge round-trip on demand (not only after login).
 
 ## Consequences
 

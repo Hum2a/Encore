@@ -41,6 +41,7 @@ export function AccountPage() {
   const [lbOptIn, setLbOptIn] = useState(false);
   const [entitlement, setEntitlement] = useState<BillingEntitlement | null>(null);
   const [billingBusy, setBillingBusy] = useState(false);
+  const [syncBusy, setSyncBusy] = useState(false);
 
   useEffect(() => {
     void getAuthUser()
@@ -522,14 +523,36 @@ export function AccountPage() {
         >
           <h2 className="account-card__title">Your data</h2>
           <p className="account-card__lede">
-            Export a copy of your account data, reset catalogue clears on this account, or request
-            deletion. See <Link to="/privacy">Privacy</Link> for how Encore handles analytics and
-            retention.
+            Sync catalogue clears and in-progress boards with your account, export a copy of your
+            data, reset catalogue clears, or request deletion. See{' '}
+            <Link to="/privacy">Privacy</Link> for how Encore handles analytics and retention.
           </p>
           <div className="account-card__actions account-card__actions--row">
             <button
               type="button"
               className="account-btn account-btn--primary encore-focus-ring"
+              disabled={syncBusy}
+              onClick={() => {
+                setErr(null);
+                setSyncBusy(true);
+                void (async () => {
+                  try {
+                    const { syncProgressWithServer } = await import('../lib/progress-sync.js');
+                    await syncProgressWithServer(user.id);
+                    setMsg('Progress synced with your account');
+                  } catch (ex) {
+                    setErr(ex instanceof Error ? ex.message : 'Sync failed');
+                  } finally {
+                    setSyncBusy(false);
+                  }
+                })();
+              }}
+            >
+              {syncBusy ? 'Syncing…' : 'Sync progress'}
+            </button>
+            <button
+              type="button"
+              className="account-btn encore-focus-ring"
               onClick={() =>
                 void accountFetch<Record<string, unknown>>('/export')
                   .then((data) => {
