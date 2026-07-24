@@ -45,7 +45,7 @@
 - Abuse controls: Turnstile on auth forms, login lockout (10/10m), HIBP password checks, generic public errors.
 - Account settings at `/account` (`/v1/account/*`): profile, password, email change, sessions/revoke-all, export, soft-delete.
 - Soft-delete + grace (`ACCOUNT_DELETE_GRACE_DAYS`); hard purge unlinks plays/streaks (`user_id = null`) and wipes identity/BA/email_events/analytics. Staff DSAR: `/v1/admin/users/:id/gdpr`.
-- BA sessions ~5m with rotation + web keepalive; sign-out rotates `encore_session`. Canonical host apex `encore.casa` (www → apex); staging crons off.
+- BA sessions ~24h with `updateAge` rotation + web keepalive (`/v1/auth/me` forwards `Set-Cookie`); sign-out rotates `encore_session`. Canonical host apex `encore.casa` (www → apex); staging crons off.
 - Auth UI and transactional emails use Encore branding only (no third-party puzzle IP).
 
 ### Roles (RBAC)

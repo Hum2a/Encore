@@ -1,0 +1,914 @@
+{
+  "gameId": "wend",
+  "version": "wend-v1",
+  "generatorVersion": 1,
+  "createdAt": "2026-07-23T23:24:40.980Z",
+  "counts": {
+    "easy": 40,
+    "medium": 40,
+    "hard": 20,
+    "total": 100
+  },
+  "puzzles": [
+    {
+      "id": 1,
+      "token": "wend-cat-v1-easy-0000",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0000",
+      "encoded": "AQQEUEtSQU1VQkRNUkFCWUxMRQQEQVJNWQRCRUxMBEJVTVAEREFSSwA",
+      "generatorVersion": 1,
+      "qualityScore": 91
+    },
+    {
+      "id": 2,
+      "token": "wend-cat-v1-easy-0001",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0001",
+      "encoded": "AQQERk9BRlRFS1JXT0tVR05VVAUERkFLRQNHTlUDT0ZUA1JVVANXT0sBDg8",
+      "generatorVersion": 1,
+      "qualityScore": 94.5
+    },
+    {
+      "id": 3,
+      "token": "wend-cat-v1-easy-0002",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0002",
+      "encoded": "AQQESk5JV1VDV1lHTEFIWEFMUwUEQ0xBVwNKVUcDTEFYA1NIWQNXSU4CAgYEBQ",
+      "generatorVersion": 1,
+      "qualityScore": 94.5
+    },
+    {
+      "id": 4,
+      "token": "wend-cat-v1-easy-0003",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0003",
+      "encoded": "AQQEVEVMWklCTElOQlpUTU9PTwUEQkVMTANNT0IDTklUA1pJVANaT08CCAwGCg",
+      "generatorVersion": 1,
+      "qualityScore": 94.5
+    },
+    {
+      "id": 5,
+      "token": "wend-cat-v1-easy-0004",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0004",
+      "encoded": "AQQESU5OUENIRUFBTExISEVOTwQFQ0hFQVAESEFMTARIT05FA0lOTgICAwYK",
+      "generatorVersion": 1,
+      "qualityScore": 91
+    },
+    {
+      "id": 6,
+      "token": "wend-cat-v1-easy-0005",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0005",
+      "encoded": "AQQEVUJUTUNFQVVBQ1BHVFNPVwUDQ0FUBENVQkUDR1VNA1NPVwNUQVACCg4MDQ",
+      "generatorVersion": 1,
+      "qualityScore": 94.5
+    },
+    {
+      "id": 7,
+      "token": "wend-cat-v1-easy-0006",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0006",
+      "encoded": "AQQERkVMS0RSRVRVRkFJQVJETQQFQURNSVQDRUxLBUZSQVVEA1JFRgIGBwQF",
+      "generatorVersion": 1,
+      "qualityScore": 91
+    },
+    {
+      "id": 8,
+      "token": "wend-cat-v1-easy-0007",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0007",
+      "encoded": "AQQEV0FMVVRYRk9VUERPT09TUAUERk9VTANPVVQDUE9EA1NPUANXQVgBAQI",
+      "generatorVersion": 1,
+      "qualityScore": 94.5
+    },
+    {
+      "id": 9,
+      "token": "wend-cat-v1-easy-0008",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0008",
+      "encoded": "AQQET1dPRFdMV0xBWUVJSk9URwUER0lMRANKQVcDT1dFA09XTANUT1kA",
+      "generatorVersion": 1,
+      "qualityScore": 94.5
+    },
+    {
+      "id": 10,
+      "token": "wend-cat-v1-easy-0009",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0009",
+      "encoded": "AQQETVVCTEdHSVVFRUtHTFdSWQUEQklLRQNHVU0DTEVHA0xVRwNXUlkBBAU",
+      "generatorVersion": 1,
+      "qualityScore": 94.5
+    },
+    {
+      "id": 11,
+      "token": "wend-cat-v1-easy-0010",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0010",
+      "encoded": "AQQEVU5OSU1FTFBSREVERVBSRQUDTEVEBE1FTlUDTklQA1JFRANSRVAA",
+      "generatorVersion": 1,
+      "qualityScore": 94.5
+    },
+    {
+      "id": 12,
+      "token": "wend-cat-v1-easy-0011",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0011",
+      "encoded": "AQQER1BPTUFFSEVQTlRYTEFCTwUDQk9YA0dBUARMQU5FA01PUANUSEUCBwsIDA",
+      "generatorVersion": 1,
+      "qualityScore": 94.5
+    },
+    {
+      "id": 13,
+      "token": "wend-cat-v1-easy-0012",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0012",
+      "encoded": "AQQETkVQT09XT0RBU1BUV0VBUwUERUFTVANPTkUDUE9EA1BPVwNTQVcBAQU",
+      "generatorVersion": 1,
+      "qualityScore": 94.5
+    },
+    {
+      "id": 14,
+      "token": "wend-cat-v1-easy-0013",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0013",
+      "encoded": "AQQEQktPUEFOV0dPWllJT0hBWgUEQkFOSwNIQVkDUE9XA1pJRwNaT08BCQo",
+      "generatorVersion": 1,
+      "qualityScore": 94.5
+    },
+    {
+      "id": 15,
+      "token": "wend-cat-v1-easy-0014",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0014",
+      "encoded": "AQQEV0xBV09STFJVVEVJQlRTRAUDTEFXBExFU1QDUklEA1JPVwNUVUIBAQU",
+      "generatorVersion": 1,
+      "qualityScore": 94.5
+    },
+    {
+      "id": 16,
+      "token": "wend-cat-v1-easy-0015",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0015",
+      "encoded": "AQQEUkVHVUdBVExMR01SRUVPTwQER0xFRQVHUkVBVANMVUcETU9PUgA",
+      "generatorVersion": 1,
+      "qualityScore": 91
+    },
+    {
+      "id": 17,
+      "token": "wend-cat-v1-easy-0016",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0016",
+      "encoded": "AQQET1NEWkRISUVDQklEUklMTAUEQ1JJQgNISUQDSUxMA1NPRANaRUQA",
+      "generatorVersion": 1,
+      "qualityScore": 94.5
+    },
+    {
+      "id": 18,
+      "token": "wend-cat-v1-easy-0017",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0017",
+      "encoded": "AQQERElOTFJBTk9OSUtDSlVSWQQFRFJBSU4DSU5OBEpVUlkETE9DSwEJDQ",
+      "generatorVersion": 1,
+      "qualityScore": 91
+    },
+    {
+      "id": 19,
+      "token": "wend-cat-v1-easy-0018",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0018",
+      "encoded": "AQQEQ1VNTk9TRE5SVEFJRFlSVAUEQ09SRANJTk4DU1VNA1RBRANUUlkCCw8FCQ",
+      "generatorVersion": 1,
+      "qualityScore": 94.5
+    },
+    {
+      "id": 20,
+      "token": "wend-cat-v1-easy-0019",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0019",
+      "encoded": "AQQEQU1SSURaWkRFQUpFQkxBRAQFQkxBREUESkFaWgRNQURFA1JJRAICBgcL",
+      "generatorVersion": 1,
+      "qualityScore": 91
+    },
+    {
+      "id": 21,
+      "token": "wend-cat-v1-easy-0020",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0020",
+      "encoded": "AQQEVkVPV0lHUEFMTkRUS0lFTAQFREVMVEEES0lORwRMSVZFA1BPVwA",
+      "generatorVersion": 1,
+      "qualityScore": 91
+    },
+    {
+      "id": 22,
+      "token": "wend-cat-v1-easy-0021",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0021",
+      "encoded": "AQQERENTSUVPSUROS1JFWU9PQgQEQk9PSwRERU5ZBURJU0NPA0lSRQICBgkK",
+      "generatorVersion": 1,
+      "qualityScore": 91
+    },
+    {
+      "id": 23,
+      "token": "wend-cat-v1-easy-0022",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0022",
+      "encoded": "AQQEVUdFTkhDU1dZTE9PVFBNRQQFQ0xPU0UFRU1QVFkDSFVHA09XTgIFBgoO",
+      "generatorVersion": 1,
+      "qualityScore": 91
+    },
+    {
+      "id": 24,
+      "token": "wend-cat-v1-easy-0023",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0023",
+      "encoded": "AQQERklFTE5JTURLUkZPREVLUgQFRklFTEQERk9SSwRNSU5LA1JFRAEKDg",
+      "generatorVersion": 1,
+      "qualityScore": 91
+    },
+    {
+      "id": 25,
+      "token": "wend-cat-v1-easy-0024",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0024",
+      "encoded": "AQQETktESU9OS1BXSUNCTEFPTAQFQkxPQ0sDRElQBEtOT1cETEFJTgA",
+      "generatorVersion": 1,
+      "qualityScore": 91
+    },
+    {
+      "id": 26,
+      "token": "wend-cat-v1-easy-0025",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0025",
+      "encoded": "AQQEQVBVUlpTR0RUVElVSUtMRQUERFVFTANJVFMDS0lUA1JVRwNaQVACCQ0BBQ",
+      "generatorVersion": 1,
+      "qualityScore": 94.5
+    },
+    {
+      "id": 27,
+      "token": "wend-cat-v1-easy-0026",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0026",
+      "encoded": "AQQEREdFTEFUV0FBU0tTTVNJSAUDSElTA0xFRwRNQVNLA1NBVwNUQUQA",
+      "generatorVersion": 1,
+      "qualityScore": 94.5
+    },
+    {
+      "id": 28,
+      "token": "wend-cat-v1-easy-0027",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0027",
+      "encoded": "AQQEQkdERU9SQUdYTklBSU5DSAQEQUdFRANCT1gFR1JBSU4ESU5DSAIEBQAB",
+      "generatorVersion": 1,
+      "qualityScore": 91
+    },
+    {
+      "id": 29,
+      "token": "wend-cat-v1-easy-0028",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0028",
+      "encoded": "AQQEV0lMSURUS0NJVENIRU1PRAQFRElUQ0gERE9NRQRMSUNLA1dJVAIEBQkN",
+      "generatorVersion": 1,
+      "qualityScore": 91
+    },
+    {
+      "id": 30,
+      "token": "wend-cat-v1-easy-0029",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0029",
+      "encoded": "AQQETE9DR0RBUlVNUFBSRUdJTgUEQ09MRANHRU0DUElOA1JBUANSVUcBAgM",
+      "generatorVersion": 1,
+      "qualityScore": 94.5
+    },
+    {
+      "id": 31,
+      "token": "wend-cat-v1-easy-0030",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0030",
+      "encoded": "AQQERkJEU0lBUlNOQ1JPREVFRgQFQ1JPU1MERFJBQgRGRUVEA0ZJTgILDwgJ",
+      "generatorVersion": 1,
+      "qualityScore": 91
+    },
+    {
+      "id": 32,
+      "token": "wend-cat-v1-easy-0031",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0031",
+      "encoded": "AQQES0tSRVNVTUpST1dOR0tFRwQFR1JPV04ESkVSSwNLRUcETVVTSwA",
+      "generatorVersion": 1,
+      "qualityScore": 91
+    },
+    {
+      "id": 33,
+      "token": "wend-cat-v1-easy-0032",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0032",
+      "encoded": "AQQERkxHUlRFTUlBQ1JFRUhPTAQFQ0hFQVQDRUxGBEdSSU0ETE9SRQA",
+      "generatorVersion": 1,
+      "qualityScore": 91
+    },
+    {
+      "id": 34,
+      "token": "wend-cat-v1-easy-0033",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0033",
+      "encoded": "AQQESU9PVUxNT1RBTURFU0tMWQUDTFlFBE1BU0sDTU9EA09JTANPVVQBBAg",
+      "generatorVersion": 1,
+      "qualityScore": 94.5
+    },
+    {
+      "id": 35,
+      "token": "wend-cat-v1-easy-0034",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0034",
+      "encoded": "AQQET0ZEQVJVUk1TTUlQRUFBRgQEREFNUARGQUlSBUZPUlVNA1NFQQA",
+      "generatorVersion": 1,
+      "qualityScore": 91
+    },
+    {
+      "id": 36,
+      "token": "wend-cat-v1-easy-0035",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0035",
+      "encoded": "AQQER09GQk5DTkVXSE1VT1JCUgQFQkVOQ0gFQlJPV04DRk9HA1JVTQIEBQkK",
+      "generatorVersion": 1,
+      "qualityScore": 91
+    },
+    {
+      "id": 37,
+      "token": "wend-cat-v1-easy-0036",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0036",
+      "encoded": "AQQESU5MREFHRU9NUkRHRk9FRgUDRE9HA0ZFRANGT1IDR0VMBE1BSU4BBgo",
+      "generatorVersion": 1,
+      "qualityScore": 94.5
+    },
+    {
+      "id": 38,
+      "token": "wend-cat-v1-easy-0037",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0037",
+      "encoded": "AQQERUNJR1RVQU5JVFNUS1JBQgQEQkFSSwRDVVRFBUdJQU5UA0lUUwIBAgoL",
+      "generatorVersion": 1,
+      "qualityScore": 91
+    },
+    {
+      "id": 39,
+      "token": "wend-cat-v1-easy-0038",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0038",
+      "encoded": "AQQETEVEUkVHTllYVEFGSVNYSQQFQU5HRUwDRFJZBUVYSVNUA0ZJWAA",
+      "generatorVersion": 1,
+      "qualityScore": 91
+    },
+    {
+      "id": 40,
+      "token": "wend-cat-v1-easy-0039",
+      "difficulty": "easy",
+      "seed": "wend-cat-v1-easy-0039",
+      "encoded": "AQQEUk9ZUkdURUlFWVNTVEJBQgUEQkFCWQNHRVQDUk9UA1NJUgNZRVMA",
+      "generatorVersion": 1,
+      "qualityScore": 94.5
+    },
+    {
+      "id": 41,
+      "token": "wend-cat-v1-medium-0000",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0000",
+      "encoded": "AQUFTVdPUkNPTkxBTVJGQ0NSSURTU09BTFJPVAYEQ0xBTQVDUk9TUwVDUk9XTgRESUFMBEZST00DUk9UBAsMFRYGCxAR",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 42,
+      "token": "wend-cat-v1-medium-0001",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0001",
+      "encoded": "AQUFVENJTEVQTFZBTE9FRUJJS1JNTEVCT09BSwYFQUxJVkUEQklMRQRCT09NBUNMRVJLBExBS0UDT1BUBAsMCAkNEgoP",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 43,
+      "token": "wend-cat-v1-medium-0002",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0002",
+      "encoded": "AQUFT0JBRUZPVFNWSU5MR0VMRU9OTUlaQUxCRAYFQkxBWkUEQk9PTgVGRUFTVARMSVZFBExPTkcDTUlEBAcIEBUXGBIX",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 44,
+      "token": "wend-cat-v1-medium-0003",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0003",
+      "encoded": "AQUFSVZBRlJERE5VQVhOVE9VT0lPQkRCTEVORAYEQVZJRAVCT1VORANCT1gFRlJBVUQESU5UTwRMRU5EAxESExgHDA",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 45,
+      "token": "wend-cat-v1-medium-0004",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0004",
+      "encoded": "AQUFQ0tBTEZVQkdXRU1SR09TVUFQTkxSREVGQQYEQlVDSwREUlVNBUZBTFNFBEZMQUcFR1JBUEUDTk9XAw8QFRYREg",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 46,
+      "token": "wend-cat-v1-medium-0005",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0005",
+      "encoded": "AQUFQUVERkFSTk5ZSUZVTUFMT05FWUNIRVNBSAYFQ0hBU0UEREVBUgRGQUlMBUZVTk5ZBEhPTkUDTUFZBBIXCg8QFQUG",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 47,
+      "token": "wend-cat-v1-medium-0006",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0006",
+      "encoded": "AQUFRVRISUFHSEVEUkFTQUdZUkNUSVJNQUtFTAYFQ1JBU0gFRElBUlkDR0VUBEdJUkwESEVBVARNQUtFARcY",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 48,
+      "token": "wend-cat-v1-medium-0007",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0007",
+      "encoded": "AQUFQUlPQlRGTlZBQVRURUtPT0xJQ0RZRkFHRQYFQUJPVkUEQUdFRAVGQUlOVAVGTElDSwNPQVQDVE9ZBBEWBwgIDRQV",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 49,
+      "token": "wend-cat-v1-medium-0008",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0008",
+      "encoded": "AQUFRlRTSU1MTldPUkFQTFBGTU9FRVNFREhDQQYEQ0FTRQRERU1PBEZMQVAFRlJPV04ESEVMUARNSVNUBAsQCwwCBwAB",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 50,
+      "token": "wend-cat-v1-medium-0009",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0009",
+      "encoded": "AQUFR09UQ1ZHRk5MSVlGT0FFT1JFSU1CT1JFSAYEQk9SRQVDTEFJTQVGT0dHWQRGT05UBEhFUk8DVklFAwYLEBUKDw",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 51,
+      "token": "wend-cat-v1-medium-0010",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0010",
+      "encoded": "AQUFTkRLRkxJT0NXQUZMSU1EUkVEVFJCQURGSQYFQlJFQUQFRFJJRlQERklORARGTEFXBExPQ0sDTUlEAQID",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 52,
+      "token": "wend-cat-v1-medium-0011",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0011",
+      "encoded": "AQUFRVJPQ0hMT0JFSUdIUkJMS0lVWkxFSFNFRAYFQlJVU0gFQ0hJTEwFR0xPQkUESElLRQNPUkUDWkVEBAMIExgNDhAV",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 53,
+      "token": "wend-cat-v1-medium-0012",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0012",
+      "encoded": "AQUFRUFUU0lFR1VFUlJBTk1BVFVEVUNBWElUSAYFQVJJU0UFQVVESVQFRUFHRVIETVVDSANOVVQDVEFYAhcYDA0",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 54,
+      "token": "wend-cat-v1-medium-0013",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0013",
+      "encoded": "AQUFRUdSQU5TT1JZVE9MR0hTTE9TWVBDQlNUSQYEQk9TUwVDTE9TRQVHTE9SWQVHUkFOVANTSFkDVElQAwoLFBUSEw",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 55,
+      "token": "wend-cat-v1-medium-0014",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0014",
+      "encoded": "AQUFQUxDUk9FVExOTURESUZGQUVQTk9SR1VJUgYFQ0xJRkYFREVBTFQEREVBUgRJUk9OBE1PUk4DUFVHAQUG",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 56,
+      "token": "wend-cat-v1-medium-0015",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0015",
+      "encoded": "AQUFRE9HRVJFVlJBVVRBRUlDVFlNTkxITUdOTwYEQ1VSRQRET1ZFBUdSQUlOBExPTkcETUVBVARNWVRIAQ4T",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 57,
+      "token": "wend-cat-v1-medium-0016",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0016",
+      "encoded": "AQUFT05DT1dPT0xPWU1DS0VBVU9GU1NSVEVFRgYFQ0xPQ0sFRVNTQVkERkVFVARGT1VSBE1PT04DV09PBAoPEBUUFRMY",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 58,
+      "token": "wend-cat-v1-medium-0017",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0017",
+      "encoded": "AQUFVENIT1RJTURTVUJSQUVORUlMTERGVElJRQYFQURNSVQFQlJJRUYFQ0hPU0UETElFRANMSVQDTlVUBBESEBUWFw4T",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 59,
+      "token": "wend-cat-v1-medium-0018",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0018",
+      "encoded": "AQUFT1NCQUtIRVlPRUxBREFGQ01FTUlSSUNMQQYEQkFLRQVDTEFJTQVDUklNRQRIT1NFBExBRFkDT0FGAgwNFRY",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 60,
+      "token": "wend-cat-v1-medium-0019",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0019",
+      "encoded": "AQUFT0xCVFNPREdJSU9MRlJNVVJCVEhTQUlBRQYEQklBUwVCTE9PRAVGTE9VUgRIRUFUBE1JU1QDUklHAQ8U",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 61,
+      "token": "wend-cat-v1-medium-0020",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0020",
+      "encoded": "AQUFQ0FERE9FTk9UVVRFTENHQUVMRUhORklTVAYEQ0FORQRET0xFBURPVUdIBUVMRUNUBEZJU1QDVEFOAwsQERYSEw",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 62,
+      "token": "wend-cat-v1-medium-0021",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0021",
+      "encoded": "AQUFRFVTTE1WRUtJRlJMSVZEVU9SRUxDV0NISQYFQ0hJTEQFQ1VSVkUERFVTSwRGSUxNBExJVkUDUk9XBAwRBAkSFwcM",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 63,
+      "token": "wend-cat-v1-medium-0022",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0022",
+      "encoded": "AQUFQU5ZSEVNT1BBQUFSREJETkFTT0JFUllETwYFQUhFQUQFQVJFTkEEQk9EWQREUk9QBE1BTlkDU09CBAwNBQoIDQoL",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 64,
+      "token": "wend-cat-v1-medium-0023",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0023",
+      "encoded": "AQUFUkVLQUJGUkdBWkdPRExFVU5VQVNUVFRZUwYFQkFLRVIERFVUWQVGUk9OVARHQVpFBExBU1MDVFVHAhcYDQ4",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 65,
+      "token": "wend-cat-v1-medium-0024",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0024",
+      "encoded": "AQUFRk1FRU1MQUhOSUxBU1NURUxMRUxHQ1BNQQYFQ0xBU0gFRkxBTUUETEFNUANMRUcETEVTVARNSU5FARIX",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 66,
+      "token": "wend-cat-v1-medium-0025",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0025",
+      "encoded": "AQUFTUVBQ0hMTFRMQ1VITkFUQUNJTUFUSk9QQwYDQ0FUBUNBVENIBUNMQU1QBEhVTEwESk9JTgRNRUFUBAsQFxgQEQME",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 67,
+      "token": "wend-cat-v1-medium-0026",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0026",
+      "encoded": "AQUFWUhERVRBQ09NSVJBT0xCR0VBV0VORU1BUgYFQVdBUkUFQkxPT0QERUFDSARHUkFZA01FTgRNSVRFAwABCgsCAw",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 68,
+      "token": "wend-cat-v1-medium-0027",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0027",
+      "encoded": "AQUFVElNSUhBU0FOQ0VURE5HS0pFSVJSRUtJTAYFQ0hJTkEDRUFUBUdSSU5EBEpFUksETElLRQRNSVNUBAABCxATGA8Q",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 69,
+      "token": "wend-cat-v1-medium-0028",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0028",
+      "encoded": "AQUFVFVPQVJBUkhTQ0NETVJBUk9NQ0hGR09PTAYEQ0FSRAVDSEFSTQVDUkFTSARGUk9HBExPT00DT1VUBAsMExgREhQV",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 70,
+      "token": "wend-cat-v1-medium-0029",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0029",
+      "encoded": "AQUFT0NLQllMRkVSVkVUTkVOUlNDSEVCVVJBRwYEQ1JBRwVFTlRFUgRFTlZZBUZMT0NLBEhFUkIDU1VCBBMYAQYVFgwN",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 71,
+      "token": "wend-cat-v1-medium-0030",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0030",
+      "encoded": "AQUFTkRFU0VFT1ZJTEZMR1JTRUJCT0VESVRPVAYEQk9PVAVERUJJVARFTFNFBEZFTkQFR0xPVkUDU0lSBBMYCxABAgoL",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 72,
+      "token": "wend-cat-v1-medium-0031",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0031",
+      "encoded": "AQUFRU1MQ0hFS0VTQVBSQVNSTURORVRBREtJVAYFQ0hBUlQEREFNUAVEUkFOSwRMRVNTBE1FRUsDVElFBAYHEBEVFgwN",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 73,
+      "token": "wend-cat-v1-medium-0032",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0032",
+      "encoded": "AQUFRURMQ0RFUk9ORURHVURQSUhVTUFUQ1NFRwYFQ0xPVUQDREVOBURJVENIA0dBUAVHUkVFRARNVVNFAQgN",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 74,
+      "token": "wend-cat-v1-medium-0033",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0033",
+      "encoded": "AQUFVU5QTEVIR1BBU1RJTURPTFREVEFFTUFCRQYFQURNSVQFQVBQTEUEQkVBVARIVU5HBE1FTFQDU09EAw0SBgsKCw",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 75,
+      "token": "wend-cat-v1-medium-0034",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0034",
+      "encoded": "AQUFQUZMQVBMT09FSENOVURTT0dSQUlQWUdSTgYFQUxPTkcEQ09QWQVGTE9VUgRHUkFEBEhFQVADU0lOAxESEBEKCw",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 76,
+      "token": "wend-cat-v1-medium-0035",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0035",
+      "encoded": "AQUFRklYS1dST0VEQUxWQUZIRUVHTkFETFdFVAYFQU5HRUwFRkFWT1IFRklYRUQESEFXSwNMRUQDV0VUBAwRDRIABQ4T",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 77,
+      "token": "wend-cat-v1-medium-0036",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0036",
+      "encoded": "AQUFRU5ET01NQUNPTUFSUk5FSVBZS0VOTExJTQYFQU1FTkQFQ0FSUlkETUVFSwRNSUxMBE1PT04DUElOAQoL",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 78,
+      "token": "wend-cat-v1-medium-0037",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0037",
+      "encoded": "AQUFRUtJTUlFUUxDTEFVVU9LTFROS1JNRU1PSQYFQ09VTlQFRVFVQUwDSVJLBExJS0UETUVNTwRNSUxLARAV",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 79,
+      "token": "wend-cat-v1-medium-0038",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0038",
+      "encoded": "AQUFR0FEUlRSSVJPRklEWUVNT0JDUklPS0tOSQYEQk9PSwVDUklNRQVEQUlSWQRGT1JUBEdSSUQDSU5LAg0SDA0",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 80,
+      "token": "wend-cat-v1-medium-0039",
+      "difficulty": "medium",
+      "seed": "wend-cat-v1-medium-0039",
+      "encoded": "AQUFQUxFQUhQUExQQURFRVJETklMT0ZBUkJPTAYFQVBQTEUFQlJBTkQFRkxPT1IDSEFEBExFQVADTElFAwwRFhcICQ",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 81,
+      "token": "wend-cat-v1-hard-0000",
+      "difficulty": "hard",
+      "seed": "wend-cat-v1-hard-0000",
+      "encoded": "AQYGSENMVUFIQU9VWVpaUkRCVERJTUxCRk9SVEVOTE9NQU1ERVRBCAVCTEVORAVDSEFSTQVESVpaWQVET1VCVAVGTE9PUgRIQVVMA01BVARNQVRFBQkPBAoBAhwiFBo",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 82,
+      "token": "wend-cat-v1-hard-0001",
+      "difficulty": "hard",
+      "seed": "wend-cat-v1-hard-0001",
+      "encoded": "AQYGTU5PU0RBRVRSU0RFQUxGT0VST1NTTUxCUlRPRFRBRkZJTkFMCAVCUkVBRAVERUxUQQVGSU5BTAVGUk9OVAVGUk9TVARNRUFMBE1PU1MDU09EBA4PHCINEwkK",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 83,
+      "token": "wend-cat-v1-hard-0002",
+      "difficulty": "hard",
+      "seed": "wend-cat-v1-hard-0002",
+      "encoded": "AQYGS0VFVVJDVURMRE9MTENFU1RFT0xVR09ERkFTSE9NVEZSQVVECAVDTEFTSAVDUlVFTARET0xFBERVS0UFRlJBVUQFR1VFU1QETE9GVARNT09EBRogBQsdIwYMEBY",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 84,
+      "token": "wend-cat-v1-hard-0003",
+      "difficulty": "hard",
+      "seed": "wend-cat-v1-hard-0003",
+      "encoded": "AQYGQkFNT0hDTE9XQ09VQUNOQ0NDUklBTElMRE1FS0NDRkxVV09SCAVCTE9XTgRDQVJEBUNMQUlNBUNMSUNLBENPTUEFQ09VQ0gEQ1JPVwRGTFVFBAcNFx0AAQME",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 85,
+      "token": "wend-cat-v1-hard-0004",
+      "difficulty": "hard",
+      "seed": "wend-cat-v1-hard-0004",
+      "encoded": "AQYGU1VQRUNOVExBRUhFTEFDQUNGSVVUVENIRUxFU1RXTkZEVUhFCAVBTElFTgVDQVRDSAVDSEVBUAREVVNUBUZFTkNFBUZMVVRFA0hFVwRMVVNUAxUbGBkZGg",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 86,
+      "token": "wend-cat-v1-hard-0005",
+      "difficulty": "hard",
+      "seed": "wend-cat-v1-hard-0005",
+      "encoded": "AQYGTExCVUlMQU5EREdESEFZSVVUR1JUUkJDUkVaQUxIRUVEVEFFCAVCTEFaRQVCVUlMRAVDSEVBVARERUVSBURJUlRZBUdSQU5EBEhBTEwDVFVHBRgZAQINDggJGR8",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 87,
+      "token": "wend-cat-v1-hard-0006",
+      "difficulty": "hard",
+      "seed": "wend-cat-v1-hard-0006",
+      "encoded": "AQYGUEVMRElORU5CUkFHUkRNT09SQkFWQlJJRU5JTUdOR0lEUklGCARBVklEBUJFR0lOBUJMRU5EBUJSSU5HBURSQUlOBEZJUk0FR1JPT00DUEVSBA0OEBYDBBYc",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 88,
+      "token": "wend-cat-v1-hard-0007",
+      "difficulty": "hard",
+      "seed": "wend-cat-v1-hard-0007",
+      "encoded": "AQYGS0lPQ0NIQk5VR0hBTUdJRkNJSU5SRklSTEVNVVZJQ0VLTExMCAVDSEFJUgVDSVZJTAVDTElNQgVDT1VHSARGSVJNBEZVTEwES0VFTgRLSU5HBAoLAAYaGwwN",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 89,
+      "token": "wend-cat-v1-hard-0008",
+      "difficulty": "hard",
+      "seed": "wend-cat-v1-hard-0008",
+      "encoded": "AQYGQUxUQVJNTVJFRUxPQUNMSFlDRUJBU0dLVEVDRVJJTUVPRExMCAVBTFRFUgRCRUFNBUNMQVNIBENPREUFRUFSTFkFR1JJTEwETUVFVARNT0NLAhIYDxA",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 90,
+      "token": "wend-cat-v1-hard-0009",
+      "difficulty": "hard",
+      "seed": "wend-cat-v1-hard-0009",
+      "encoded": "AQYGVEFFQkVFVFhFSURSU0lBU0NFWUlORExNVUxJVElDR0JEVUFLCAVBU0lERQVBVURJVARCRUFUBUJMSU5EBUNMSUNLBUVYSVNUA0dVWQRNRVJFAgMEFRY",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 91,
+      "token": "wend-cat-v1-hard-0010",
+      "difficulty": "hard",
+      "seed": "wend-cat-v1-hard-0010",
+      "encoded": "AQYGTFROT1JJRVJPREJOQkhTTEFLQlJVT05HT09CRURCTVlBQklSCAVBTE9ORwNCQVkEQkVMVARCT09NBUJSSURFBUJSSU5LBUJSVVNIBURPTk9SAxwdBw0MEg",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 92,
+      "token": "wend-cat-v1-hard-0011",
+      "difficulty": "hard",
+      "seed": "wend-cat-v1-hard-0011",
+      "encoded": "AQYGRkZDTEdEUkVMT0JFT1ZBWUVCV0VTU0dVTlJFRU9GRElDSENUCAVDSEVTUwRDTEFZBURFQlVHBERJQ0UFRkVWRVIFRlJPV04FR0xPQkUDT0ZUAwYHBwgWHA",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 93,
+      "token": "wend-cat-v1-hard-0012",
+      "difficulty": "hard",
+      "seed": "wend-cat-v1-hard-0012",
+      "encoded": "AQYGRUFFRVZPREdMV05NT0dST1NVTExFRk9DQVVTR1BDQ1RJUkFMCAVDQVVTRQRDTEFQBERPTEwFRUFHTEUFRk9DVVMER1JJVAVHUk9XTgRNT1ZFBQoLFRsICRYcFBU",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 94,
+      "token": "wend-cat-v1-hard-0013",
+      "difficulty": "hard",
+      "seed": "wend-cat-v1-hard-0013",
+      "encoded": "AQYGUk9TU1BFQ0lMRU9ERVhDRFJBTEFBTkdSRUVIT0VNVElMRVdPCAVDQU5PRQVDUk9TUwREUk9QBUVMSVRFBUVYSUxFBUdSQURFBEhFQUwDTU9XAyEiBAUJDw",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 95,
+      "token": "wend-cat-v1-hard-0014",
+      "difficulty": "hard",
+      "seed": "wend-cat-v1-hard-0014",
+      "encoded": "AQYGQ1VFSVRURVJWTEVFVkJFRUJSQVJNQUxGSU1GSUFJVERBVEZSCAVBRE1JVAVCTEFNRQVCUkFWRQVDVVJWRQVFTElURQRGQUlSA0ZJVARGUkVUBBARDxAKEAgO",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 96,
+      "token": "wend-cat-v1-hard-0015",
+      "difficulty": "hard",
+      "seed": "wend-cat-v1-hard-0015",
+      "encoded": "AQYGTEFNRUxGQkFFRUVNVExESUxVT1NUTkdMSEVMTENMQ0JFS0NJCARCRUxMBUJMQU1FBUNIT1NFBUNMSUNLBURFQUxUBEZMRUUER0xVTQRMSU5UAxcdFBoYGQ",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 97,
+      "token": "wend-cat-v1-hard-0016",
+      "difficulty": "hard",
+      "seed": "wend-cat-v1-hard-0016",
+      "encoded": "AQYGU1NFU1VFRVlBU0hFSENFRldMRkRORU9CTE9DT0xBUlVBTlNTCAVDQU5PRQVDSEVTUwVFTEJPVwVFU1NBWQRGRU5EBUZMT1VSA0hVRQRMQVNTBiEiFhwYHhMZCA4GBw",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 98,
+      "token": "wend-cat-v1-hard-0017",
+      "difficulty": "hard",
+      "seed": "wend-cat-v1-hard-0017",
+      "encoded": "AQYGTE9EQU1PSVBUQkFSTktITlJOSURDS0xBQ0NORUJIRVJFU1RDCAVBRE9QVARCQVJOBUJFTkNIBUNIQUxLBUNSRVNUBERJQ0UETElOSwRNT1JOAwkPHB0QFg",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 99,
+      "token": "wend-cat-v1-hard-0018",
+      "difficulty": "hard",
+      "seed": "wend-cat-v1-hard-0018",
+      "encoded": "AQYGWVJJQVNVRkxJREhSREVOVEZDT0xCQUVEU0VQQ0dFR1JJTklCCAVCRUdJTgVDQUJMRQVDUlVTSAVEQUlSWQRET1NFA0ZFRAVGTElOVARHUklQAhQaGR8",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    },
+    {
+      "id": 100,
+      "token": "wend-cat-v1-hard-0019",
+      "difficulty": "hard",
+      "seed": "wend-cat-v1-hard-0019",
+      "encoded": "AQYGT0ZOSUVIUEVES0NDVE9IQVJDSFVEVUZJTFJFTElWSURWUkFDCAVDQVJWRQVDSEVDSwVDSVZJTAVERVBUSAVGUkFVRARIT1VSBElORk8DTElEBhYcGBkODxYXEhMIDg",
+      "generatorVersion": 1,
+      "qualityScore": 100
+    }
+  ]
+}

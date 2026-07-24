@@ -14,10 +14,12 @@
   "scripts": {
     "build": "tsc -b",
     "clean": "node -e \"const fs=require('fs');if(fs.existsSync('dist'))fs.rmSync('dist',{recursive:true,force:true});if(fs.existsSync('tsconfig.tsbuildinfo'))fs.unlinkSync('tsconfig.tsbuildinfo')\"",
-    "typecheck": "tsc -b --pretty"
+    "typecheck": "tsc -b --pretty",
+    "test:unit": "vitest run"
   },
   "dependencies": {
     "@encore/engine-core": "*",
+    "@encore/game-wend": "*",
     "@encore/shared": "*"
   },
   "devDependencies": {

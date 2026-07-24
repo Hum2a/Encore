@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { listPlayerGames, type PlayerCatalogEntry } from '../games/registry.js';
 import { fetchAuthMeta, getAuthUser, signOut } from '../lib/auth.js';
 import { enterDelay } from '../lib/enter-delay.js';
-import { startSessionKeepalive } from '../lib/session-keepalive.js';
 import { canAccessAdminPanel, parseRole } from '@encore/shared';
 
 function ModeRail({ gameId }: { gameId: string }) {
@@ -70,11 +69,6 @@ export function Home() {
         setIsStaff(false);
       });
   }, []);
-
-  useEffect(() => {
-    if (!accountEmail) return;
-    return startSessionKeepalive();
-  }, [accountEmail]);
 
   return (
     <div className="home">

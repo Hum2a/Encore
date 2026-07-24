@@ -10,7 +10,7 @@ export {
   type CellRect,
 } from './input/pointer-path.js';
 export { usePointerInput, type UsePointerInputOptions } from './input/use-pointer-input.js';
-export { GridBoard, type GridBoardProps } from './board/grid-board.js';
+export { GridBoard, type GridBoardProps, type ColoredBoardPath } from './board/grid-board.js';
 export { AppShell, BottomBar, SidePanel } from './layout/app-shell.js';
 export {
   Timer,

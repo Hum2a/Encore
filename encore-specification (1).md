@@ -278,6 +278,6 @@ These stay in the template's toolbox; adding any is additive, not a rearchitectu
 1. **Styling** — **defaulted to Tailwind (app chrome/layout) + CSS custom-property design tokens (colourblind-safe)**; board overlay drawn in SVG/canvas regardless. Override if you'd prefer CSS Modules/vanilla.
 2. **Per-game final names** — confirmed in each game's spec.
 3. **License** — private v1; decide whether to open `engine-core` (then AGPL + canary).
-4. **Wend dictionaries** — openly-licensed source(s); answer-list vs validity-list split.
+4. **Wend dictionaries** — **closed:** SCOWL-derived answer vs validity lists vendored in `@encore/game-wend` (ADR 0007).
 5. **Accounts at launch** — Better Auth enabled or flagged-off for v1.
 6. **Leaderboards** — confirm out-of-scope v1.

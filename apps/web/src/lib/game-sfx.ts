@@ -1,6 +1,6 @@
 import type { ZipTone } from './game-prefs.js';
 
-export type SfxEvent = 'move' | 'illegal' | 'waypoint' | 'solve' | 'undo' | 'hint';
+export type SfxEvent = 'move' | 'illegal' | 'waypoint' | 'word' | 'solve' | 'undo' | 'hint';
 
 export interface SfxOptions {
   enabled: boolean;
@@ -24,6 +24,7 @@ const TONES: Record<ZipTone, ToneProfile> = {
       move: 420,
       illegal: 180,
       waypoint: 520,
+      word: 560,
       solve: [523, 659, 784],
       undo: 360,
       hint: 480,
@@ -37,6 +38,7 @@ const TONES: Record<ZipTone, ToneProfile> = {
       move: 660,
       illegal: 220,
       waypoint: 880,
+      word: 920,
       solve: [587, 740, 880],
       undo: 494,
       hint: 740,
@@ -50,6 +52,7 @@ const TONES: Record<ZipTone, ToneProfile> = {
       move: 740,
       illegal: 140,
       waypoint: 988,
+      word: 1100,
       solve: [523, 659, 784, 1046],
       undo: 392,
       hint: 880,

@@ -1,9 +1,26 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { adminApi } from '../../lib/admin-api.js';
+import {
+  AdminBarChart,
+  AdminFunnelChart,
+  AdminLineChart,
+  AdminPieChart,
+  AdminRetentionHeatmap,
+  type FunnelStep,
+} from './charts/index.js';
 import { AdminPage } from './shell.js';
 
 type Tab = 'live' | 'acquisition' | 'funnels' | 'games' | 'retention' | 'people' | 'ops';
+
+type TimeseriesDay = {
+  day: string;
+  events: number;
+  visitors: number;
+  pageViews: number;
+  playStarts: number;
+  playCompletes: number;
+};
 
 export function AdminProduct() {
   const [tab, setTab] = useState<Tab>('live');
@@ -18,7 +35,24 @@ export function AdminProduct() {
   const [visitors, setVisitors] = useState<Record<string, unknown>[]>([]);
   const [q, setQ] = useState('');
   const [digest, setDigest] = useState<Record<string, unknown> | null>(null);
+  const [timeseries, setTimeseries] = useState<TimeseriesDay[]>([]);
   const [opsMsg, setOpsMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void Promise.all([adminApi.productTimeseries(days), adminApi.productDigest(days)])
+      .then(([ts, dig]) => {
+        if (cancelled) return;
+        setTimeseries(ts.days);
+        setDigest(dig);
+      })
+      .catch((e: Error) => {
+        if (!cancelled) setErr(e.message);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [days]);
 
   useEffect(() => {
     setErr(null);
@@ -27,7 +61,15 @@ export function AdminProduct() {
         .productEvents({ limit: 80, staff: includeStaff })
         .then((r) => setEvents(r.events))
         .catch((e: Error) => setErr(e.message));
-    } else if (tab === 'acquisition') {
+      const id = window.setInterval(() => {
+        void adminApi
+          .productEvents({ limit: 80, staff: includeStaff })
+          .then((r) => setEvents(r.events))
+          .catch(() => undefined);
+      }, 15_000);
+      return () => window.clearInterval(id);
+    }
+    if (tab === 'acquisition') {
       void adminApi
         .productAcquisition(days)
         .then(setAcquisition)
@@ -52,13 +94,28 @@ export function AdminProduct() {
         .productVisitors(q)
         .then((r) => setVisitors(r.visitors))
         .catch((e: Error) => setErr(e.message));
-    } else if (tab === 'ops') {
-      void adminApi
-        .productDigest(7)
-        .then(setDigest)
-        .catch((e: Error) => setErr(e.message));
     }
+    return undefined;
   }, [tab, days, includeStaff, q]);
+
+  const eventNameCounts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const e of events) {
+      const name = String(e.name ?? 'unknown');
+      map.set(name, (map.get(name) ?? 0) + 1);
+    }
+    return [...map.entries()]
+      .map(([name, count]) => ({ name, count }))
+      .sort((a, b) => b.count - a.count);
+  }, [events]);
+
+  const funnelSteps = ((funnels?.steps as FunnelStep[]) ?? []).map((s) => ({
+    name: String(s.name),
+    events: Number(s.events ?? 0),
+    visitors: Number(s.visitors ?? 0),
+    conversionFromPrev: s.conversionFromPrev ?? null,
+    conversionFromFirst: s.conversionFromFirst ?? null,
+  }));
 
   const tabs: { id: Tab; label: string }[] = [
     { id: 'live', label: 'Live' },
@@ -69,6 +126,8 @@ export function AdminProduct() {
     { id: 'people', label: 'People' },
     { id: 'ops', label: 'Ops' },
   ];
+
+  const showOverview = tab !== 'live';
 
   return (
     <AdminPage title="Product analytics">
@@ -110,42 +169,127 @@ export function AdminProduct() {
       </div>
       {err && <p className="admin-page__error">{err}</p>}
 
+      {showOverview && digest && (
+        <div className="admin-kpi-grid">
+          <div className="admin-kpi">
+            <span>Events</span>
+            <strong>{String(digest.events ?? 0)}</strong>
+          </div>
+          <div className="admin-kpi">
+            <span>Visitors</span>
+            <strong>{String(digest.visitors ?? 0)}</strong>
+          </div>
+          <div className="admin-kpi">
+            <span>Completions</span>
+            <strong>{String(digest.completions ?? 0)}</strong>
+          </div>
+          <div className="admin-kpi">
+            <span>Abandons</span>
+            <strong>{String(digest.abandons ?? 0)}</strong>
+          </div>
+        </div>
+      )}
+
+      {showOverview && (
+        <div className="admin-chart-grid admin-chart-grid--wide">
+          <AdminLineChart
+            title="Traffic over time"
+            caption={`Last ${days} days · staff excluded`}
+            data={timeseries}
+            xKey="day"
+            area
+            series={[
+              { key: 'events', label: 'Events' },
+              { key: 'visitors', label: 'Visitors' },
+            ]}
+          />
+        </div>
+      )}
+
       {tab === 'live' && (
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th>When</th>
-              <th>Event</th>
-              <th>Path</th>
-              <th>Geo</th>
-              <th>Visitor</th>
-              <th>IP hash</th>
-            </tr>
-          </thead>
-          <tbody>
-            {events.map((e) => (
-              <tr key={String(e.id)}>
-                <td>{String(e.ts)}</td>
-                <td>
-                  {String(e.name)}
-                  {e.isStaff ? ' · staff' : ''}
-                </td>
-                <td>{String(e.path ?? '')}</td>
-                <td>{String(e.geoCountry ?? '')}</td>
-                <td>
-                  <Link to={`/admin/product/visitors/${String(e.visitorId)}`}>
-                    {String(e.visitorId).slice(0, 8)}
-                  </Link>
-                </td>
-                <td className="admin-mono">{String(e.ipHash ?? '').slice(0, 12)}</td>
+        <>
+          <div className="admin-chart-grid">
+            <AdminBarChart
+              title="Event mix (live feed)"
+              caption="Counts in the latest loaded events"
+              data={eventNameCounts}
+              categoryKey="name"
+              series={[{ key: 'count', label: 'Count' }]}
+              layout="horizontal"
+            />
+          </div>
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th>When</th>
+                <th>Event</th>
+                <th>Path</th>
+                <th>Geo</th>
+                <th>Visitor</th>
+                <th>IP hash</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {events.map((e) => (
+                <tr key={String(e.id)}>
+                  <td>{String(e.ts)}</td>
+                  <td>
+                    {String(e.name)}
+                    {e.isStaff ? ' · staff' : ''}
+                  </td>
+                  <td>{String(e.path ?? '')}</td>
+                  <td>{String(e.geoCountry ?? '')}</td>
+                  <td>
+                    <Link to={`/admin/product/visitors/${String(e.visitorId)}`}>
+                      {String(e.visitorId).slice(0, 8)}
+                    </Link>
+                  </td>
+                  <td className="admin-mono">{String(e.ipHash ?? '').slice(0, 12)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
       )}
 
       {tab === 'acquisition' && acquisition && (
         <>
+          <div className="admin-chart-grid">
+            <AdminBarChart
+              title="Top referrers"
+              data={((acquisition.byReferrer as Record<string, unknown>[]) ?? []).map((r) => ({
+                ...r,
+                referrer: String(r.referrer ?? '').slice(0, 40),
+              }))}
+              categoryKey="referrer"
+              series={[
+                { key: 'views', label: 'Views' },
+                { key: 'visitors', label: 'Visitors' },
+              ]}
+              layout="horizontal"
+              maxRows={10}
+            />
+            <AdminBarChart
+              title="Top countries"
+              data={(acquisition.byGeo as Record<string, unknown>[]) ?? []}
+              categoryKey="geo_country"
+              series={[{ key: 'visitors', label: 'Visitors' }]}
+              layout="horizontal"
+              maxRows={10}
+            />
+            <AdminPieChart
+              title="Device mix"
+              data={(acquisition.byDevice as Record<string, unknown>[]) ?? []}
+              nameKey="device_class"
+              valueKey="visitors"
+            />
+            <AdminPieChart
+              title="Share via"
+              data={(acquisition.byVia as Record<string, unknown>[]) ?? []}
+              nameKey="via"
+              valueKey="views"
+            />
+          </div>
           <h2>Referrers</h2>
           <SimpleTable
             rows={(acquisition.byReferrer as Record<string, unknown>[]) ?? []}
@@ -175,18 +319,65 @@ export function AdminProduct() {
       )}
 
       {tab === 'funnels' && funnels && (
-        <SimpleTable
-          rows={(funnels.steps as Record<string, unknown>[]) ?? []}
-          cols={['name', 'events', 'visitors']}
-        />
+        <>
+          <div className="admin-chart-grid admin-chart-grid--wide">
+            <AdminFunnelChart
+              title="Product funnel"
+              caption={`Last ${days} days · visitor counts per step`}
+              steps={funnelSteps}
+            />
+            <AdminLineChart
+              title="Play funnel over time"
+              caption="Starts vs completes by day"
+              data={timeseries}
+              xKey="day"
+              series={[
+                { key: 'playStarts', label: 'Starts' },
+                { key: 'playCompletes', label: 'Completes' },
+              ]}
+            />
+          </div>
+          <SimpleTable
+            rows={funnelSteps.map((s) => ({
+              name: s.name,
+              events: s.events,
+              visitors: s.visitors,
+              from_prev_pct: s.conversionFromPrev ?? '—',
+              from_first_pct: s.conversionFromFirst ?? '—',
+            }))}
+            cols={['name', 'events', 'visitors', 'from_prev_pct', 'from_first_pct']}
+          />
+        </>
       )}
 
       {tab === 'games' && (
-        <SimpleTable rows={games} cols={['game_id', 'name', 'events', 'visitors']} />
+        <>
+          <div className="admin-chart-grid">
+            <AdminBarChart
+              title="Events by game"
+              data={games}
+              categoryKey="game_id"
+              series={[
+                { key: 'events', label: 'Events' },
+                { key: 'visitors', label: 'Visitors' },
+              ]}
+            />
+          </div>
+          <SimpleTable rows={games} cols={['game_id', 'name', 'events', 'visitors']} />
+        </>
       )}
 
       {tab === 'retention' && (
-        <SimpleTable rows={retention} cols={['cohort', 'day_offset', 'visitors']} />
+        <>
+          <div className="admin-chart-grid admin-chart-grid--wide">
+            <AdminRetentionHeatmap
+              title="Retention cohorts"
+              caption="Visitors returning on day offset after first page.view"
+              cohorts={retention}
+            />
+          </div>
+          <SimpleTable rows={retention} cols={['cohort', 'day_offset', 'visitors']} />
+        </>
       )}
 
       {tab === 'people' && (
@@ -224,9 +415,21 @@ export function AdminProduct() {
 
       {tab === 'ops' && (
         <>
+          <div className="admin-chart-grid admin-chart-grid--wide">
+            <AdminLineChart
+              title="Completions vs abandons proxy"
+              caption="Play completes and total events (digest window)"
+              data={timeseries}
+              xKey="day"
+              series={[
+                { key: 'playCompletes', label: 'Completes' },
+                { key: 'pageViews', label: 'Page views' },
+              ]}
+            />
+          </div>
           {digest && (
             <ul className="admin-kpi-list">
-              <li>Visitors (7d): {String(digest.visitors)}</li>
+              <li>Visitors ({days}d): {String(digest.visitors)}</li>
               <li>Events: {String(digest.events)}</li>
               <li>Completions: {String(digest.completions)}</li>
               <li>Abandons: {String(digest.abandons)}</li>
@@ -258,13 +461,28 @@ export function AdminProduct() {
             >
               Cleanup dry-run
             </button>
-            <a
-              className="admin-shell__link"
-              href={`data:text/csv,${encodeURIComponent(eventsToCsv(events))}`}
-              download="encore-events.csv"
+            <button
+              type="button"
+              className="encore-focus-ring"
+              onClick={() => {
+                void adminApi
+                  .productEvents({ limit: 200, staff: includeStaff })
+                  .then((r) => {
+                    const csv = eventsToCsv(r.events);
+                    const blob = new Blob([csv], { type: 'text/csv' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'encore-events.csv';
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    setOpsMsg(`Exported ${r.events.length} live events`);
+                  })
+                  .catch((e: Error) => setErr(e.message));
+              }}
             >
-              Export current live CSV
-            </a>
+              Export live CSV
+            </button>
           </div>
           {opsMsg && <p className="admin-shell__muted">{opsMsg}</p>}
         </>

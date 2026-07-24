@@ -146,14 +146,89 @@ export async function getProductFunnels(pool: Pool, days: number) {
       [names, String(days)],
     );
     const map = Object.fromEntries(rows.map((r) => [String(r.name), r]));
+    const steps = names.map((name) => ({
+      name,
+      events: num(map[name]?.events),
+      visitors: num(map[name]?.visitors),
+    }));
+    const firstVisitors = steps[0]?.visitors ?? 0;
     return {
       days,
-      steps: names.map((name) => ({
-        name,
-        events: num(map[name]?.events),
-        visitors: num(map[name]?.visitors),
-      })),
+      steps: steps.map((step, i) => {
+        const prev = i === 0 ? null : steps[i - 1]!.visitors;
+        return {
+          ...step,
+          conversionFromPrev:
+            prev === null || prev === 0 ? null : Math.round((step.visitors / prev) * 1000) / 10,
+          conversionFromFirst:
+            firstVisitors === 0
+              ? null
+              : Math.round((step.visitors / firstVisitors) * 1000) / 10,
+        };
+      }),
     };
+  });
+}
+
+/** Day-bucketed product event series for admin charts. */
+export async function getProductTimeseries(pool: Pool, days: number) {
+  return withAdminDb(pool, async (q) => {
+    const windowDays = Math.min(Math.max(days, 1), 90);
+    const { rows } = await q(
+      `SELECT (ts AT TIME ZONE 'UTC')::date AS day,
+              COUNT(*)::int AS events,
+              COUNT(DISTINCT visitor_id)::int AS visitors,
+              COUNT(*) FILTER (WHERE name = 'page.view')::int AS page_views,
+              COUNT(*) FILTER (WHERE name = 'play.start')::int AS play_starts,
+              COUNT(*) FILTER (WHERE name = 'play.complete')::int AS play_completes
+       FROM analytics_events
+       WHERE ts > now() - ($1::text || ' days')::interval
+         AND is_staff = false
+       GROUP BY 1
+       ORDER BY 1 ASC`,
+      [String(windowDays)],
+    );
+
+    const byDay = new Map(
+      rows.map((r) => [
+        String(r.day).slice(0, 10),
+        {
+          day: String(r.day).slice(0, 10),
+          events: num(r.events),
+          visitors: num(r.visitors),
+          pageViews: num(r.page_views),
+          playStarts: num(r.play_starts),
+          playCompletes: num(r.play_completes),
+        },
+      ]),
+    );
+
+    const out: {
+      day: string;
+      events: number;
+      visitors: number;
+      pageViews: number;
+      playStarts: number;
+      playCompletes: number;
+    }[] = [];
+    const end = new Date();
+    end.setUTCHours(0, 0, 0, 0);
+    for (let i = windowDays - 1; i >= 0; i--) {
+      const d = new Date(end);
+      d.setUTCDate(end.getUTCDate() - i);
+      const key = d.toISOString().slice(0, 10);
+      out.push(
+        byDay.get(key) ?? {
+          day: key,
+          events: 0,
+          visitors: 0,
+          pageViews: 0,
+          playStarts: 0,
+          playCompletes: 0,
+        },
+      );
+    }
+    return { days: out };
   });
 }
 

@@ -107,4 +107,15 @@ export const adminApi = {
     }),
   productDigest: (days = 7) =>
     adminFetch<Record<string, unknown>>(`/product/digest?days=${days}`),
+  productTimeseries: (days = 14) =>
+    adminFetch<{
+      days: {
+        day: string;
+        events: number;
+        visitors: number;
+        pageViews: number;
+        playStarts: number;
+        playCompletes: number;
+      }[];
+    }>(`/product/timeseries?days=${days}`),
 };

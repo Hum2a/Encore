@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { ZipSettingsPanel } from '../games/zip-settings.js';
+import { WendSettingsPanel } from '../games/wend-settings.js';
 import { isKnownGame, listPlayerGames } from '../games/registry.js';
 
 export function GameSettingsPage() {
@@ -7,7 +8,7 @@ export function GameSettingsPage() {
   const entry = listPlayerGames().find((g) => g.id === game);
   const title = entry?.displayName ?? game;
 
-  if (!isKnownGame(game) && game !== 'patches' && game !== 'wend') {
+  if (!isKnownGame(game) && game !== 'patches') {
     return (
       <div className="zip-settings-page">
         <p className="p-8">Unknown game: {game}</p>
@@ -34,9 +35,11 @@ export function GameSettingsPage() {
       <main className="zip-settings-page__main">
         {game === 'zip' ? (
           <ZipSettingsPanel />
+        ) : game === 'wend' ? (
+          <WendSettingsPanel />
         ) : (
           <p className="zip-settings-page__soon" role="status">
-            Style settings for {title} are coming soon. Zip already has a full cosmetics panel.
+            Style settings for {title} are coming soon.
           </p>
         )}
       </main>

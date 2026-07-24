@@ -6,6 +6,7 @@
     { "path": "./packages/db" },
     { "path": "./packages/engine-core" },
     { "path": "./packages/game-zip" },
+    { "path": "./packages/game-wend" },
     { "path": "./packages/ui-kit" },
     { "path": "./tooling/pool-generator" },
     { "path": "./apps/web" },

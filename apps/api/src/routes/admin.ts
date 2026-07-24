@@ -35,6 +35,7 @@ import {
   getGameEngagement,
   getPlayPath,
   getProductFunnels,
+  getProductTimeseries,
   getRetentionCohorts,
   getVisitorTimeline,
   listAnalyticsEvents,
@@ -220,6 +221,11 @@ admin.get('/product/acquisition', async (c) => {
 admin.get('/product/funnels', async (c) => {
   const days = Math.min(Math.max(Number(c.req.query('days') ?? 14), 1), 90);
   return c.json(await getProductFunnels(c.get('db'), days));
+});
+
+admin.get('/product/timeseries', async (c) => {
+  const days = Math.min(Math.max(Number(c.req.query('days') ?? 14), 1), 90);
+  return c.json(await getProductTimeseries(c.get('db'), days));
 });
 
 admin.get('/product/retention', async (c) => {

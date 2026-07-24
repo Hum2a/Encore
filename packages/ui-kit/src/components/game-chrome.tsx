@@ -166,6 +166,10 @@ export interface VictorySheetProps {
   shareUrl?: string;
   showSaveProgress?: boolean;
   onSaveProgress?: (email: string) => Promise<void>;
+  /** When set, skip the magic-link form and confirm progress is on this account. */
+  signedInAs?: string | null;
+  /** Streaks only update on daily; non-daily shows an explanatory note. */
+  playMode?: 'daily' | 'practice' | 'archive';
   onClose: () => void;
   onPlayAgain?: () => void;
   onNext?: () => void;
@@ -184,6 +188,8 @@ export function VictorySheet({
   shareUrl,
   showSaveProgress = false,
   onSaveProgress,
+  signedInAs = null,
+  playMode = 'daily',
   onClose,
   onPlayAgain,
   onNext,
@@ -250,11 +256,11 @@ export function VictorySheet({
 
         <dl className="encore-sheet__stats">
           <div className="encore-sheet__stat">
-            <dt className="encore-sheet__stat-label">Streak</dt>
+            <dt className="encore-sheet__stat-label">Daily streak</dt>
             <dd className="encore-sheet__stat-value">{currentStreak}</dd>
           </div>
           <div className="encore-sheet__stat">
-            <dt className="encore-sheet__stat-label">Best streak</dt>
+            <dt className="encore-sheet__stat-label">Best daily</dt>
             <dd className="encore-sheet__stat-value">{maxStreak}</dd>
           </div>
           <div className="encore-sheet__stat">
@@ -269,7 +275,22 @@ export function VictorySheet({
           </div>
         </dl>
 
-        {showSaveProgress && onSaveProgress && (
+        {playMode !== 'daily' ? (
+          <p className="encore-sheet__lede" role="note">
+            Only Today&apos;s puzzle counts toward your streak.
+          </p>
+        ) : null}
+
+        {showSaveProgress && signedInAs ? (
+          <div className="encore-sheet__form" role="status">
+            <p className="encore-sheet__form-label">Progress saved</p>
+            <p className="encore-sheet__lede">
+              Signed in as <strong>{signedInAs}</strong> — your streaks and wins sync to this account.
+            </p>
+          </div>
+        ) : null}
+
+        {showSaveProgress && !signedInAs && onSaveProgress && (
           <form className="encore-sheet__form" onSubmit={(e) => void submitSave(e)}>
             <label htmlFor="victory-email">Save progress with email</label>
             {saveState === 'sent' ? (

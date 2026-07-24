@@ -27,8 +27,10 @@ import { requireDb, requireSession } from './middleware/session.js';
 import { rateLimitAuth, rateLimitPlays } from './middleware/rate-limit.js';
 import { startPlay, completePlay, failPlay, getPlayById } from './services/plays.js';
 import { getStats, getArchive } from './services/stats.js';
+import { fetchDailyPuzzle, fetchPracticePuzzle } from './services/puzzles.js';
 import { ClaimConflictError, claimSession } from './services/auth.js';
 import { createAuth } from './auth/auth.js';
+import { forwardSessionCookies } from './auth/forward-session-cookies.js';
 import { adminRoutes } from './routes/admin.js';
 import { accountRoutes } from './routes/account.js';
 import { syncBootstrapRole } from './services/roles.js';
@@ -267,6 +269,33 @@ app.get('/v1/archive/:game', async (c) => {
   return c.json(body);
 });
 
+/** Wend (and future pool games): resolve encoded puzzle from daily_index / puzzle_pool. */
+app.use('/v1/puzzles/*', requireDb, requireSession);
+app.get('/v1/puzzles/:game', async (c) => {
+  const gameId = c.req.param('game');
+  const difficulty = c.req.query('difficulty') ?? 'easy';
+  const mode = c.req.query('mode') ?? 'daily';
+  const date = c.req.query('date');
+  const token = c.req.query('token');
+  const db = c.get('db');
+  const sessionId = c.get('sessionId');
+  const userId = c.get('userId');
+
+  if (mode === 'practice' && token) {
+    const puzzle = await fetchPracticePuzzle(db, sessionId, userId, gameId, difficulty, token);
+    if (!puzzle) return c.json({ error: 'No pool puzzle' }, 404);
+    return c.json(puzzle);
+  }
+
+  if ((mode === 'daily' || mode === 'archive') && date) {
+    const puzzle = await fetchDailyPuzzle(db, sessionId, userId, gameId, date, difficulty);
+    if (!puzzle) return c.json({ error: 'No daily puzzle' }, 404);
+    return c.json(puzzle);
+  }
+
+  return c.json({ error: 'mode+date or mode=practice+token required' }, 400);
+});
+
 app.use('/v1/share/*', requireDb, requireSession);
 app.get('/v1/share/:playId', async (c) => {
   const db = c.get('db');
@@ -335,7 +364,7 @@ app.post('/v1/auth/claim', requireDb, requireSession, rateLimitAuth, async (c) =
   }
 });
 
-app.get('/v1/auth/me', requireDb, rateLimitAuth, async (c) => {
+app.get('/v1/auth/me', requireDb, async (c) => {
   const authMeta = {
     turnstileSiteKey: c.env.TURNSTILE_SITE_KEY ?? null,
     googleEnabled: Boolean(c.env.GOOGLE_CLIENT_ID?.trim() && c.env.GOOGLE_CLIENT_SECRET?.trim()),
@@ -345,7 +374,11 @@ app.get('/v1/auth/me', requireDb, rateLimitAuth, async (c) => {
   }
   const pool = c.get('db');
   const auth = createAuth(c.env, pool);
-  const session = await auth.api.getSession({ headers: c.req.raw.headers });
+  const { headers: sessionHeaders, response: session } = await auth.api.getSession({
+    headers: c.req.raw.headers,
+    returnHeaders: true,
+  });
+  forwardSessionCookies(c, sessionHeaders);
   if (!session) {
     return c.json({ user: null, accountsEnabled: true, ...authMeta });
   }

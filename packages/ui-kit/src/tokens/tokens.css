@@ -251,7 +251,9 @@
   border-top: 1px solid var(--encore-border);
 }
 
-.encore-sheet__form label {
+.encore-sheet__form label,
+.encore-sheet__form-label {
+  margin: 0;
   font-size: 0.875rem;
   font-weight: 600;
 }
