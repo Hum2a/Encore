@@ -91,6 +91,26 @@ describe('stitch play', () => {
     expect(result.state).toBe(before);
   });
 
+  it('rejects extending through a wall', () => {
+    const puzzle: StitchPuzzle = {
+      rows: 2,
+      cols: 2,
+      waypoints: [
+        { cell: 0, label: 1 },
+        { cell: 3, label: 2 },
+      ],
+      walls: [{ a: 0, b: 1 }],
+      version: 2,
+    };
+    const state = initPlay(puzzle);
+    const blocked = applyMove(state, { type: 'extend', to: 1 });
+    expect(blocked.valid).toBe(false);
+    expect(blocked.reason).toBe('walled');
+    expect(blocked.state.path).toEqual([0]);
+    expect(legalExtends(state)).not.toContain(1);
+    expect(legalExtends(state)).toContain(2);
+  });
+
   it('backtrack at start uses at-start reason', () => {
     const { puzzle } = stitchGameModule.generate({ seed: 'play-2', difficulty: 'easy' });
     const state = initPlay(puzzle);

@@ -114,6 +114,22 @@ export function StitchBoard({
 
   const headCell = playState.path[playState.path.length - 1]!;
 
+  const pathCoordsFromCells = useCallback(
+    (cells: readonly number[]) => cells.map((c) => coordFromCell(c, cols)),
+    [cols],
+  );
+
+  /** Orthogonal and not blocked by a wall - keeps drag overlay honest with engine rules. */
+  const isOpenAdjacent = useCallback(
+    (from: CellCoord, to: CellCoord) => {
+      if (Math.abs(from.row - to.row) + Math.abs(from.col - to.col) !== 1) return false;
+      return !hasWall(puzzle, cellFromCoord(from, cols), cellFromCoord(to, cols));
+    },
+    [cols, puzzle],
+  );
+
+  const setPathRef = useRef<(next: readonly CellCoord[]) => void>(() => {});
+
   const acceptExtend = useCallback(
     (to: number) => {
       const accepted = onMove({ type: 'extend', to });
@@ -139,7 +155,9 @@ export function StitchBoard({
       if (targetLen === currentLen + 1) {
         const coord = dragPath[targetLen - 1]!;
         const to = cellFromCoord(coord, cols);
-        acceptExtend(to);
+        if (!acceptExtend(to)) {
+          setPathRef.current(pathCoordsFromCells(localPathRef.current));
+        }
         return;
       }
       if (targetLen === currentLen - 1) {
@@ -147,17 +165,20 @@ export function StitchBoard({
         if (accepted !== false) {
           localPathRef.current = localPathRef.current.slice(0, -1);
           playSfx('undo');
+        } else {
+          setPathRef.current(pathCoordsFromCells(localPathRef.current));
         }
       }
     },
-    [acceptExtend, cols, onMove, playSfx],
+    [acceptExtend, cols, onMove, pathCoordsFromCells, playSfx],
   );
 
-  const { path, clearPath, pointerHandlers } = usePointerInput({
+  const { path, clearPath, setPath, pointerHandlers } = usePointerInput({
     getCellRects: () => rectsRef.current,
     seedPath,
     disabled: solved,
     snapTolerance: assistive ? 20 : 12,
+    isAdjacent: isOpenAdjacent,
     onDragEnterCell: (_cell, dragPath) => {
       unlockGameSfx();
       syncDragToState(dragPath);
@@ -171,7 +192,9 @@ export function StitchBoard({
         if (start && tapped !== start.cell && current.path.length === 1) {
           triggerShake();
         } else if (current.path.length >= 1) {
-          acceptExtend(tapped);
+          if (!acceptExtend(tapped)) {
+            setPath(pathCoordsFromCells(localPathRef.current));
+          }
         }
       } else {
         syncDragToState(dragPath);
@@ -179,6 +202,7 @@ export function StitchBoard({
       clearPath();
     },
   });
+  setPathRef.current = setPath;
 
   const overlayPath = path.length > 0 ? path : seedPath;
   const strokeWidth = assistive ? Math.max(pathWidth, 8) : pathWidth;
