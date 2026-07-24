@@ -146,7 +146,8 @@ async function seed() {
         updated_at = now()
     `;
 
-    for (const gameId of ['zip', 'wend']) {
+    for (const gameId of ['zip', 'wend', 'patches']) {
+      const gameBump = gameId === 'wend' ? 8_000 : gameId === 'patches' ? 5_500 : 0;
       // Today — easy (primary board people open)
       await client`
         INSERT INTO leaderboard_daily
@@ -156,7 +157,7 @@ async function seed() {
           ${today}::date,
           'easy',
           ${p.id}::uuid,
-          ${p.easyMs + (gameId === 'wend' ? 8_000 : 0)},
+          ${p.easyMs + gameBump},
           ${p.hints},
           NULL,
           now() - (${DEMO.indexOf(p)} * interval '90 seconds')
@@ -261,11 +262,25 @@ async function seed() {
         token: `wend-cat-v1-easy-${pad(i)}`,
       });
     }
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 24; i++) {
       catPuzzles.push({
         gameId: 'patches',
         version: 'patches-v1',
         token: `patches-cat-v1-easy-${pad(i)}`,
+      });
+    }
+    for (let i = 0; i < 6; i++) {
+      catPuzzles.push({
+        gameId: 'patches',
+        version: 'patches-v1',
+        token: `patches-cat-v1-medium-${pad(i)}`,
+      });
+    }
+    for (let i = 0; i < 3; i++) {
+      catPuzzles.push({
+        gameId: 'patches',
+        version: 'patches-v1',
+        token: `patches-cat-v1-hard-${pad(i)}`,
       });
     }
 
@@ -282,6 +297,7 @@ async function seed() {
           puzzleBump +
           idx * 1_100 +
           (puzzle.gameId === 'wend' ? 5_000 : 0) +
+          (puzzle.gameId === 'patches' ? 3_500 : 0) +
           (puzzle.token.includes('medium') ? 12_000 : 0) +
           (puzzle.token.includes('hard') ? 28_000 : 0);
         await client`
@@ -323,7 +339,7 @@ async function seed() {
       `;
     }
     console.log(
-      `[db:seed] catalogue: ${catPuzzles.length} puzzles × ${DEMO.length} players (zip easy #1–24 etc.)`,
+      `[db:seed] catalogue: ${catPuzzles.length} puzzles × ${DEMO.length} players (zip/wend/patches)`,
     );
   }
 
@@ -372,13 +388,15 @@ async function seed() {
   `;
 
   await client.end();
-  console.log(`[db:seed] stub daily_index + ${DEMO.length} leaderboard demo players (zip/wend)`);
-  console.log('[db:seed] Today: /zip/leaderboard');
-  console.log('[db:seed] Catalogue aggregate: /zip/leaderboard?board=catalogue_stats');
   console.log(
-    '[db:seed] Puzzle #1 ranks: /zip/leaderboard?board=catalogue&token=zip-cat-v2-easy-0000&catalogVersion=zip-v2',
+    `[db:seed] stub daily_index + ${DEMO.length} leaderboard demo players (zip/wend/patches)`,
   );
-  console.log('[db:seed] Or open /zip/catalogue → Ranks on #1 (Prev/Next through #24 are filled)');
+  console.log('[db:seed] Today: /zip/leaderboard · /wend/leaderboard · /patches/leaderboard');
+  console.log('[db:seed] Catalogue aggregate: /patches/leaderboard?board=catalogue_stats');
+  console.log(
+    '[db:seed] Puzzle #1 ranks: /patches/leaderboard?board=catalogue&token=patches-cat-v1-easy-0000&catalogVersion=patches-v1',
+  );
+  console.log('[db:seed] Or open /patches/catalogue → Ranks on #1 (Prev/Next through #24 are filled)');
 }
 
 seed().catch((err) => {
