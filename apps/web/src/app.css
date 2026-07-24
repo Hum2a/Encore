@@ -358,7 +358,8 @@ body {
 .account-page {
   max-width: 48rem;
   margin: 0 auto;
-  padding: 1.75rem 1.25rem 3rem;
+  padding: calc(1.25rem + var(--encore-safe-top, 0px)) 1.25rem
+    calc(2.5rem + var(--encore-safe-bottom, 0px));
   min-height: 100dvh;
   box-sizing: border-box;
   background:
@@ -398,7 +399,10 @@ body {
   text-decoration: none;
   background: none;
   border: none;
-  padding: 0.35rem 0.15rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.25rem;
   cursor: pointer;
   font-family: inherit;
 }
@@ -412,6 +416,12 @@ body {
   display: flex;
   align-items: center;
   gap: 1rem;
+  min-width: 0;
+}
+
+.account-page__identity-text {
+  min-width: 0;
+  flex: 1;
 }
 
 .account-page__avatar {
@@ -445,6 +455,8 @@ body {
   align-items: center;
   gap: 0.45rem;
   font-size: 0.95rem;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .account-page__badge {
@@ -476,8 +488,8 @@ body {
   border: 1px solid var(--encore-border);
   background: var(--encore-surface);
   position: sticky;
-  top: 0.75rem;
-  z-index: 5;
+  top: calc(0.5rem + var(--encore-safe-top, 0px));
+  z-index: 6;
 }
 
 .account-page__toast p {
@@ -503,7 +515,13 @@ body {
   line-height: 1;
   cursor: pointer;
   color: var(--encore-muted);
-  padding: 0 0.15rem;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
 }
 
 .account-page__nav {
@@ -516,6 +534,8 @@ body {
 .account-chip {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-height: 40px;
   padding: 0.4rem 0.75rem;
   border-radius: 999px;
   border: 1px solid var(--encore-border);
@@ -524,6 +544,7 @@ body {
   text-decoration: none;
   font-size: 0.8rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .account-chip:hover {
@@ -723,7 +744,128 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: 18rem;
+  max-width: min(18rem, 100%);
+}
+
+@media (max-width: 719px) {
+  .account-page {
+    padding: calc(0.85rem + var(--encore-safe-top, 0px)) 1rem
+      calc(2rem + var(--encore-safe-bottom, 0px));
+  }
+
+  .account-page__hero {
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .account-page__identity {
+    gap: 0.75rem;
+  }
+
+  .account-page__avatar {
+    width: 2.85rem;
+    height: 2.85rem;
+    font-size: 1.2rem;
+  }
+
+  .account-page__title {
+    font-size: clamp(1.45rem, 7vw, 1.85rem);
+  }
+
+  .account-page__nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.35rem;
+    margin: 0 -1rem 1rem;
+    padding: 0.35rem 1rem 0.55rem;
+    position: sticky;
+    top: var(--encore-safe-top, 0px);
+    z-index: 5;
+    background: color-mix(in srgb, var(--encore-bg, #f7f6f2) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid color-mix(in srgb, var(--encore-border) 70%, transparent);
+  }
+
+  .account-page__nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .account-chip {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0.45rem 0.85rem;
+  }
+
+  .account-card {
+    padding: 1rem 0.95rem 1.1rem;
+    scroll-margin-top: calc(4.25rem + var(--encore-safe-top, 0px));
+  }
+
+  .account-card__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .account-card__actions--row {
+    flex-direction: column;
+  }
+
+  .account-card__actions .account-btn,
+  .account-card__actions .account-card__btn,
+  .account-card__actions .account-card__link {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .account-card__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .account-session {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+  }
+
+  .account-session .account-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .account-session__ua {
+    max-width: 100%;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .account-page__toast {
+    position: relative;
+    top: auto;
+  }
+
+  .account-card__check {
+    align-items: flex-start;
+    gap: 0.65rem;
+    line-height: 1.35;
+  }
+
+  .account-card__check input {
+    width: 1.15rem;
+    height: 1.15rem;
+    min-height: 0;
+    margin-top: 0.1rem;
+    flex-shrink: 0;
+  }
 }
 
 .auth-tabs {
