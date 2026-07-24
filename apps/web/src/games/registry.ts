@@ -108,25 +108,62 @@ export async function loadGameModule(gameId: string): Promise<AnyGameModule> {
   return mod;
 }
 
+const CHUNK_RELOAD_KEY = 'encore:chunk-reload';
+
+function isDynamicImportFetchError(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err);
+  return /Failed to fetch dynamically imported module/i.test(msg);
+}
+
+/** One-shot full reload when a stale hashed chunk 404s after deploy. */
+function recoverStaleChunkOnce(): never {
+  try {
+    if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem(CHUNK_RELOAD_KEY) !== '1') {
+      sessionStorage.setItem(CHUNK_RELOAD_KEY, '1');
+      location.reload();
+    }
+  } catch {
+    /* private mode / blocked storage */
+  }
+  throw new Error('Failed to load game board (stale assets). Please refresh.');
+}
+
+async function importBoard<T>(loader: () => Promise<T>): Promise<T> {
+  try {
+    const mod = await loader();
+    try {
+      sessionStorage.removeItem(CHUNK_RELOAD_KEY);
+    } catch {
+      /* ignore */
+    }
+    return mod;
+  } catch (err) {
+    if (isDynamicImportFetchError(err)) {
+      recoverStaleChunkOnce();
+    }
+    throw err;
+  }
+}
+
 export async function loadGameBoard(gameId: string): Promise<ComponentType<GameBoardProps>> {
   ensureGamesRegistered();
   if (gameId === 'stub' && !isStubAllowed()) {
     throw new Error('Stub is not available in production');
   }
   if (gameId === 'stub') {
-    const mod = await import('./stub-board.js');
+    const mod = await importBoard(() => import('./stub-board.js'));
     return mod.StubBoard as ComponentType<GameBoardProps>;
   }
   if (gameId === 'stitch') {
-    const mod = await import('./stitch-board.js');
+    const mod = await importBoard(() => import('./stitch-board.js'));
     return mod.StitchBoard as ComponentType<GameBoardProps>;
   }
   if (gameId === 'weave') {
-    const mod = await import('./weave-board.js');
+    const mod = await importBoard(() => import('./weave-board.js'));
     return mod.WeaveBoard as ComponentType<GameBoardProps>;
   }
   if (gameId === 'quilt') {
-    const mod = await import('./quilt-board.js');
+    const mod = await importBoard(() => import('./quilt-board.js'));
     return mod.QuiltBoard as ComponentType<GameBoardProps>;
   }
   throw new Error(`Unknown game: ${gameId}`);

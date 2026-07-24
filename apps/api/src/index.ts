@@ -21,6 +21,7 @@ import type { ApiEnv, SessionVariables } from './env.js';
 import { accountsEnabled, webOrigin } from './env.js';
 import { signValue, verifySignedValue } from './lib/crypto.js';
 import { allowedOrigins, requireSigningSecrets, sessionSecret } from './lib/secrets.js';
+import { serveStaticAsset } from './lib/serve-static-asset.js';
 import { createDbPool, insertSession } from './db/client.js';
 import type { Pool } from '@neondatabase/serverless';
 import { requireDb, requireSession } from './middleware/session.js';
@@ -64,7 +65,10 @@ app.use('*', async (c, next) => {
 
 app.use('*', async (c, next) => {
   const secrets = requireSigningSecrets(c.env);
-  if (!secrets.ok && !c.req.path.startsWith('/v1/healthz')) {
+  const path = c.req.path;
+  const skipSecrets =
+    path.startsWith('/v1/healthz') || path.startsWith('/assets/');
+  if (!secrets.ok && !skipSecrets) {
     return c.json({ error: secrets.error }, 503);
   }
   return cors({
@@ -76,6 +80,9 @@ app.use('*', async (c, next) => {
 });
 
 app.use('*', securityHeaders);
+
+/** Hashed Vite chunks — never SPA-fallback to HTML (immutable CDN poison). */
+app.on(['GET', 'HEAD'], '/assets/*', (c) => serveStaticAsset(c.req.raw, c.env.ASSETS));
 
 async function issuePlaySessionCookie(
   c: { req: { url: string }; header: (...args: never[]) => unknown },

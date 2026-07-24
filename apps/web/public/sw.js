@@ -9,9 +9,10 @@
  * - Purges every Cache Storage entry on activate (including encore-shell-v1)
  * - Serves navigations network-first (never long-lived HTML)
  * - Never returns HTML for script/style/worker/asset requests
+ * - Rejects network responses that are HTML under /assets/* (SPA fallback poison)
  * - Falls back to a cached shell only for document navigations when offline
  */
-const CACHE = 'encore-shell-v3';
+const CACHE = 'encore-shell-v4';
 const SHELL = [
   '/',
   '/index.html',
@@ -33,7 +34,6 @@ self.addEventListener('activate', (event) => {
       const keys = await caches.keys();
       await Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)));
       await self.clients.claim();
-      // Force controlled pages onto fresh HTML after the v1 → v2 cutover.
       const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
       await Promise.all(
         clients.map((client) => {
@@ -57,6 +57,14 @@ function isAssetOrModuleRequest(request, url) {
   return dest === 'script' || dest === 'style' || dest === 'worker' || dest === 'audioworklet';
 }
 
+function assetUnavailable() {
+  return new Response('Asset unavailable', {
+    status: 404,
+    statusText: 'Not Found',
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
+  });
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -66,7 +74,20 @@ self.addEventListener('fetch', (event) => {
 
   // Hashed build output and module scripts: network only. Never HTML fallback.
   if (isAssetOrModuleRequest(request, url)) {
-    event.respondWith(fetch(request));
+    event.respondWith(
+      (async () => {
+        try {
+          const res = await fetch(request);
+          const ct = res.headers.get('content-type') || '';
+          if (!res.ok || ct.includes('text/html')) {
+            return assetUnavailable();
+          }
+          return res;
+        } catch {
+          return assetUnavailable();
+        }
+      })(),
+    );
     return;
   }
 
