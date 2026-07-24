@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type ComponentType } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import type { PlayerCatalogEntry } from './registry.js';
 
@@ -517,13 +518,18 @@ function TutorialSheet({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', onKey);
+    };
   }, [onClose]);
 
-  return (
+  return createPortal(
     <div
-      className="encore-sheet-backdrop"
+      className="encore-sheet-backdrop game-intro-sheet-backdrop"
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -570,7 +576,8 @@ function TutorialSheet({
           ) : null}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

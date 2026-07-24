@@ -1327,6 +1327,10 @@ body {
   color: var(--encore-accent);
 }
 
+.game-intro-sheet-backdrop {
+  z-index: 80;
+}
+
 .game-intro-sheet__familiar {
   font-style: italic;
 }
