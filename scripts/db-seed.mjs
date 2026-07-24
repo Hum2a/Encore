@@ -261,6 +261,13 @@ async function seed() {
         token: `wend-cat-v1-easy-${pad(i)}`,
       });
     }
+    for (let i = 0; i < 12; i++) {
+      catPuzzles.push({
+        gameId: 'patches',
+        version: 'patches-v1',
+        token: `patches-cat-v1-easy-${pad(i)}`,
+      });
+    }
 
     /** @type {Map<string, { clears: number; sumMs: number }>} */
     const statsByKey = new Map();

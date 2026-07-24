@@ -7,6 +7,7 @@ import {
   type WendPlayState,
   type WendPuzzle,
 } from '@encore/game-wend';
+import type { PatchesPlayState, PatchesPuzzle } from '@encore/game-patches';
 import {
   AppShell,
   BottomBar,
@@ -45,7 +46,7 @@ import {
   savePlayState,
 } from '../lib/play-state-db.js';
 import { findNextCataloguePlay, isCuratedCatalogueToken } from '../lib/catalogue.js';
-import { markCatalogueCompleted, ZIP_CATALOGUE_VERSION } from '../lib/catalogue-progress.js';
+import { catalogueVersionForGame, markCatalogueCompleted } from '../lib/catalogue-progress.js';
 import { getAuthUser, signInWithMagicLink, type AuthUser } from '../lib/auth.js';
 import { completePlay, startPlay } from '../lib/plays.js';
 import { fetchLeaderboardProfile, fetchMyLeaderboardEntry } from '../lib/leaderboard-api.js';
@@ -54,6 +55,8 @@ import { ensureSession } from '../lib/session.js';
 import { useDevTools } from '../lib/dev-mode.js';
 import { track, trackPlayPath } from '../lib/analytics.js';
 import {
+  patchesShellCssVars,
+  patchesShellDataAttrs,
   useGamePrefs,
   wendShellCssVars,
   wendShellDataAttrs,
@@ -78,7 +81,7 @@ function todayIso(): string {
 
 function defaultDifficulty(gameId: string, fromQuery: string | null): string {
   if (fromQuery) return fromQuery;
-  return gameId === 'zip' || gameId === 'wend' ? 'easy' : 'medium';
+  return gameId === 'zip' || gameId === 'wend' || gameId === 'patches' ? 'easy' : 'medium';
 }
 
 function canUndoGame(gameId: string, playState: unknown): boolean {
@@ -90,6 +93,9 @@ function canUndoGame(gameId: string, playState: unknown): boolean {
   }
   if (gameId === 'wend') {
     return ((playState as WendPlayState).activePath?.length ?? 0) > 0;
+  }
+  if (gameId === 'patches') {
+    return ((playState as PatchesPlayState).history?.length ?? 0) > 0;
   }
   return false;
 }
@@ -115,6 +121,17 @@ function isValidWendSaved(saved: PersistedState): boolean {
   if (typeof p.letters !== 'string' || p.letters.length !== p.rows * p.cols) return false;
   if (!Array.isArray(p.words) || p.words.length < 1) return false;
   if (!Array.isArray(s.activePath) || !Array.isArray(s.completed)) return false;
+  return true;
+}
+
+function isValidPatchesSaved(saved: PersistedState): boolean {
+  const p = saved.puzzle as PatchesPuzzle | null;
+  const s = saved.playState as PatchesPlayState | null;
+  if (!p || !s) return false;
+  if (typeof p.rows !== 'number' || typeof p.cols !== 'number') return false;
+  if (!Array.isArray(p.clues) || p.clues.length < 1) return false;
+  if (!Array.isArray(s.regions) || s.regions.length !== p.clues.length) return false;
+  if (!Array.isArray(s.history)) return false;
   return true;
 }
 
@@ -171,7 +188,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const date = mode === 'daily' ? todayIso() : routeDate;
   const isZip = game === 'zip';
   const isWend = game === 'wend';
-  const isPathShell = isZip || isWend;
+  const isPatches = game === 'patches';
+  const isPathShell = isZip || isWend || isPatches;
   const practiceToken = mode === 'practice' ? searchParams.get('token') : null;
   const practiceTokenRef = useRef<string | null>(practiceToken);
   practiceTokenRef.current = practiceToken;
@@ -306,7 +324,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
             ? isValidZipSaved(saved)
             : game === 'wend'
               ? isValidWendSaved(saved)
-              : Boolean(saved.puzzle && saved.playState);
+              : game === 'patches'
+                ? isValidPatchesSaved(saved)
+                : Boolean(saved.puzzle && saved.playState);
         if (ok) {
           setPuzzle(saved.puzzle);
           setPlayState(saved.playState);
@@ -464,7 +484,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       playStateRef.current = result.state;
       setPlayState(result.state);
       const m = move as { type?: string };
-      if (m.type === 'extend') {
+      if (m.type === 'extend' || m.type === 'setRect') {
         moveCountRef.current += 1;
       }
       if (game === 'zip' && playIdRef.current) {
@@ -495,11 +515,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
         });
         window.setTimeout(() => setCelebrating(false), 1200);
         const token = practiceTokenRef.current;
-        if (token && (game === 'zip' || game === 'wend')) {
-          const catVersion = game === 'wend' ? 'wend-v1' : ZIP_CATALOGUE_VERSION;
-          void markCatalogueCompleted(game, catVersion, token, elapsedRef.current).catch(
-            () => undefined,
-          );
+        if (token && (game === 'zip' || game === 'wend' || game === 'patches')) {
+          void markCatalogueCompleted(
+            game,
+            catalogueVersionForGame(game),
+            token,
+            elapsedRef.current,
+          ).catch(() => undefined);
         }
         if (playIdRef.current) {
           const pid = playIdRef.current;
@@ -548,8 +570,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
                               gameId: game,
                               board: 'catalogue',
                               token: curatedToken,
-                              catalogVersion:
-                                game === 'wend' ? 'wend-v1' : ZIP_CATALOGUE_VERSION,
+                              catalogVersion: catalogueVersionForGame(game),
                               difficulty:
                                 difficulty === 'easy' ||
                                 difficulty === 'medium' ||
@@ -631,13 +652,27 @@ export function GameHost({ mode }: { mode: GameMode }) {
           tone: zipPrefs.tone,
         });
       }
+      return;
+    }
+    if (game === 'patches') {
+      const result = mod.applyMove(current, { type: 'undo' });
+      if (result.valid) {
+        playStateRef.current = result.state;
+        setPlayState(result.state);
+        setRunning(true);
+        playGameSfx('undo', {
+          enabled: zipPrefs.soundsEnabled,
+          volume: zipPrefs.volume,
+          tone: zipPrefs.tone,
+        });
+      }
     }
   }, [game, zipPrefs.soundsEnabled, zipPrefs.tone, zipPrefs.volume]);
 
   const onReset = useCallback(() => {
     if (!puzzle || !gameModule) return;
     const next =
-      game === 'zip' || game === 'wend'
+      game === 'zip' || game === 'wend' || game === 'patches'
         ? gameModule.applyMove(gameModule.init(puzzle), { type: 'reset' }).state
         : gameModule.init(puzzle);
     playStateRef.current = next;
@@ -824,7 +859,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       </Link>
       {mode === 'practice' && practiceToken && isCuratedCatalogueToken(practiceToken) ? (
         <Link
-          to={`/${game}/leaderboard?board=catalogue&token=${encodeURIComponent(practiceToken)}&catalogVersion=${encodeURIComponent(game === 'wend' ? 'wend-v1' : ZIP_CATALOGUE_VERSION)}&difficulty=${encodeURIComponent(difficulty)}`}
+          to={`/${game}/leaderboard?board=catalogue&token=${encodeURIComponent(practiceToken)}&catalogVersion=${encodeURIComponent(catalogueVersionForGame(game))}&difficulty=${encodeURIComponent(difficulty)}`}
           className="play-nav__mode encore-focus-ring"
         >
           Ranks
@@ -858,7 +893,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
   if (loading || !BoardComponent || !gameModule || !puzzle || !playState) {
     return (
       <p className="p-8 encore-enter--soft" role="status">
-        {isZip ? 'Generating Zip…' : isWend ? 'Generating Wend…' : 'Loading puzzle…'}
+        {isZip
+          ? 'Generating Zip…'
+          : isWend
+            ? 'Generating Wend…'
+            : isPatches
+              ? 'Generating Patches…'
+              : 'Loading puzzle…'}
       </p>
     );
   }
@@ -866,10 +907,19 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const Board = BoardComponent;
 
   const showNext = isPathShell;
-  const shellName = isWend ? 'Wend' : 'Zip';
+  const shellName = isWend ? 'Wend' : isPatches ? 'Patches' : 'Zip';
+  /** Patches reuses Zip chrome class names; board styles are patches-specific. */
   const shellPrefix = isWend ? 'wend' : 'zip';
-  const shellCss = isWend ? wendShellCssVars(zipPrefs) : zipShellCssVars(zipPrefs);
-  const shellData = isWend ? wendShellDataAttrs(zipPrefs) : zipShellDataAttrs(zipPrefs);
+  const shellCss = isWend
+    ? wendShellCssVars(zipPrefs)
+    : isPatches
+      ? patchesShellCssVars(zipPrefs)
+      : zipShellCssVars(zipPrefs);
+  const shellData = isWend
+    ? wendShellDataAttrs(zipPrefs)
+    : isPatches
+      ? patchesShellDataAttrs(zipPrefs)
+      : zipShellDataAttrs(zipPrefs);
   const victory = (
     <VictorySheet
       open={victoryOpen}
@@ -886,9 +936,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       {...(leaderboardRank != null ? { leaderboardRank } : {})}
       {...(() => {
         const curatedToken =
-          mode === 'practice' &&
-          practiceToken &&
-          isCuratedCatalogueToken(practiceToken)
+          mode === 'practice' && practiceToken && isCuratedCatalogueToken(practiceToken)
             ? practiceToken
             : null;
         const onBoard = mode === 'daily' || Boolean(curatedToken);
@@ -900,9 +948,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
           };
         }
         if (leaderboardRank != null && curatedToken) {
-          const ver = game === 'wend' ? 'wend-v1' : ZIP_CATALOGUE_VERSION;
           return {
-            leaderboardCtaHref: `/${game}/leaderboard?board=catalogue&token=${encodeURIComponent(curatedToken)}&catalogVersion=${encodeURIComponent(ver)}`,
+            leaderboardCtaHref: `/${game}/leaderboard?board=catalogue&token=${encodeURIComponent(curatedToken)}&catalogVersion=${encodeURIComponent(catalogueVersionForGame(game))}`,
             leaderboardCtaLabel: 'View puzzle board',
           };
         }
@@ -978,7 +1025,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
         <main className={`${shellPrefix}-shell__main`}>
           <div className={`${shellPrefix}-shell__panel encore-enter encore-enter-delay-3`}>
-            {isZip && mode !== 'archive' ? (
+            {(isZip || isPatches) && mode !== 'archive' ? (
               <div className={`${shellPrefix}-shell__difficulty`}>
                 <DifficultyPicker
                   value={difficulty}
@@ -1069,6 +1116,12 @@ export function GameHost({ mode }: { mode: GameMode }) {
                   Trace orthogonal paths that spell each word in the bank. Every letter cell is used
                   exactly once. Walls block edges. Complete words in any order. Keyboard:{' '}
                   <kbd>U</kbd> undo, <kbd>H</kbd> hint.
+                </p>
+              ) : isPatches ? (
+                <p>
+                  Select a seed, then drag to the opposite corner to place its rectangle. Every cell
+                  must be covered exactly once. Labels show size and/or shape (□ square, ▭ wide, ▯
+                  tall). Long-press a seed to clear. Keyboard: <kbd>U</kbd> undo, <kbd>H</kbd> hint.
                 </p>
               ) : (
                 <p>

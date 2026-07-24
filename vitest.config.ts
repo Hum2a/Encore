@@ -8,6 +8,8 @@ export default defineConfig({
       'packages/db',
       'packages/engine-core',
       'packages/game-zip',
+      'packages/game-wend',
+      'packages/game-patches',
       'packages/ui-kit',
       'tooling/pool-generator',
       'apps/web',

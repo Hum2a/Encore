@@ -11,13 +11,13 @@ import {
   curatedClearedCount,
   endlessUnlocked,
   getCatalogueProgress,
-  ZIP_CATALOGUE_VERSION,
+  catalogueVersionForGame,
   type CatalogueBonusEntry,
   type CatalogueProgress,
 } from '../lib/catalogue-progress.js';
 
 function catalogueVersion(gameId: string): string {
-  return gameId === 'wend' ? 'wend-v1' : ZIP_CATALOGUE_VERSION;
+  return catalogueVersionForGame(gameId);
 }
 import { track } from '../lib/analytics.js';
 import { enterDelay } from '../lib/enter-delay.js';

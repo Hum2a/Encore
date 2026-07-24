@@ -3,7 +3,7 @@ import {
   endlessUnlocked,
   getCatalogueProgress,
   curatedClearedCount,
-  ZIP_CATALOGUE_VERSION,
+  catalogueVersionForGame,
   type CatalogueProgress,
 } from './catalogue-progress.js';
 
@@ -38,6 +38,7 @@ const cataloguePromise = new Map<string, Promise<CatalogueFile>>();
 const CATALOGUE_PATH: Record<string, string> = {
   zip: '/catalogues/zip-v2.json',
   wend: '/catalogues/wend-v1.json',
+  patches: '/catalogues/patches-v1.json',
 };
 
 export async function fetchZipCatalogue(): Promise<CatalogueFile> {
@@ -98,7 +99,7 @@ export async function findNextCataloguePlay(
   preferredDifficulty?: CatalogueDifficulty | null,
 ): Promise<NextCataloguePlay | null> {
   const catalog = await fetchGameCatalogue(gameId);
-  const version = gameId === 'wend' ? 'wend-v1' : ZIP_CATALOGUE_VERSION;
+  const version = catalogueVersionForGame(gameId);
   const progress = await getCatalogueProgress(gameId, version);
   const curated = catalog.puzzles;
   const curatedTokens = curated.map((p) => p.token);
@@ -151,7 +152,11 @@ export async function findNextCataloguePlay(
 }
 
 export function isCuratedCatalogueToken(token: string): boolean {
-  return token.startsWith('zip-cat-v2-') || token.startsWith('wend-cat-v1-');
+  return (
+    token.startsWith('zip-cat-v2-') ||
+    token.startsWith('wend-cat-v1-') ||
+    token.startsWith('patches-cat-v1-')
+  );
 }
 
 export type { CatalogueProgress };

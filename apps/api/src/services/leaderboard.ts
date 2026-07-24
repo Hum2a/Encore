@@ -6,12 +6,7 @@ import { type QueryFn, withAdminDb, withRls } from '../db/client.js';
 export const MIN_ELAPSED_MS = 3_000;
 
 export type LeaderboardBoard =
-  | 'daily'
-  | 'streak'
-  | 'week'
-  | 'alltime'
-  | 'catalogue'
-  | 'catalogue_stats';
+  'daily' | 'streak' | 'week' | 'alltime' | 'catalogue' | 'catalogue_stats';
 export type LeaderboardScope = 'global' | 'friends';
 export type StreakMetric = 'current' | 'max';
 
@@ -29,21 +24,23 @@ export interface LeaderboardEntry {
   isSelf?: boolean;
 }
 
-/** Parse `zip:practice:zip-cat-v2-…` / `wend:practice:wend-cat-v1-…` seeds. */
+/** Parse `zip|wend|patches:practice:…-cat-…` curated catalogue seeds. */
 export function parseCuratedCatalogueSeed(
   seed: string,
 ): { catalogVersion: string; token: string } | null {
-  const m = /^(zip|wend):practice:(.+)$/.exec(seed);
+  const m = /^(zip|wend|patches):practice:(.+)$/.exec(seed);
   if (!m) return null;
   const token = m[2]!;
   if (token.startsWith('zip-cat-v2-')) return { catalogVersion: 'zip-v2', token };
   if (token.startsWith('wend-cat-v1-')) return { catalogVersion: 'wend-v1', token };
+  if (token.startsWith('patches-cat-v1-')) return { catalogVersion: 'patches-v1', token };
   return null;
 }
 
 export function catalogVersionForToken(token: string): string | null {
   if (token.startsWith('zip-cat-v2-')) return 'zip-v2';
   if (token.startsWith('wend-cat-v1-')) return 'wend-v1';
+  if (token.startsWith('patches-cat-v1-')) return 'patches-v1';
   return null;
 }
 

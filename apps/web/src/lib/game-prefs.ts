@@ -5,19 +5,13 @@ import { track } from './analytics.js';
 export const ZIP_PREFS_EVENT = 'encore:game-prefs';
 export const GAME_PREFS_EVENT = ZIP_PREFS_EVENT;
 
-const PREFS_GAMES = new Set(['zip', 'wend']);
+const PREFS_GAMES = new Set(['zip', 'wend', 'patches']);
 
 const hexColor = z.string().regex(/^#[0-9a-fA-F]{6}$/);
 
 export const zipPathStyleSchema = z.enum(['solid', 'dashed', 'glow']);
 export const zipToneSchema = z.enum(['soft', 'bright', 'arcade']);
-export const zipPresetSchema = z.enum([
-  'default',
-  'highContrast',
-  'soft',
-  'neon',
-  'custom',
-]);
+export const zipPresetSchema = z.enum(['default', 'highContrast', 'soft', 'neon', 'custom']);
 
 export const zipPrefsSchema = z.object({
   preset: zipPresetSchema,
@@ -137,6 +131,8 @@ export function parseZipPrefs(raw: unknown): ZipPrefs {
 
 export type WendPrefs = ZipPrefs;
 export const WEND_PREFS_DEFAULTS = ZIP_PREFS_DEFAULTS;
+export type PatchesPrefs = ZipPrefs;
+export const PATCHES_PREFS_DEFAULTS = ZIP_PREFS_DEFAULTS;
 
 export function loadGamePrefs(gameId: string): ZipPrefs {
   if (!PREFS_GAMES.has(gameId)) return { ...ZIP_PREFS_DEFAULTS };
@@ -224,6 +220,26 @@ export function wendShellDataAttrs(prefs: ZipPrefs): Record<string, string> {
     'data-wend-path-pulse': prefs.pathPulse ? 'on' : 'off',
     'data-wend-shake': prefs.illegalShake ? 'on' : 'off',
     'data-wend-path-style': prefs.pathStyle,
+  };
+}
+
+/** CSS vars for Patches; reuses Zip shell chrome tokens. */
+export function patchesShellCssVars(prefs: ZipPrefs): CSSProperties {
+  return {
+    ...zipShellCssVars(prefs),
+    ['--patches-panel-bg' as string]: prefs.panelBg,
+    ['--patches-board-bg' as string]: prefs.boardBg,
+    ['--patches-seed' as string]: prefs.waypointFill,
+    ['--patches-accent' as string]: prefs.pathColor,
+  };
+}
+
+export function patchesShellDataAttrs(prefs: ZipPrefs): Record<string, string> {
+  return {
+    'data-patches-celebrate': prefs.celebration ? 'on' : 'off',
+    'data-patches-confetti': prefs.confetti ? 'on' : 'off',
+    'data-patches-shake': prefs.illegalShake ? 'on' : 'off',
+    ...zipShellDataAttrs(prefs),
   };
 }
 

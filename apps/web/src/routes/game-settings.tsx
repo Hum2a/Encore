@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { ZipSettingsPanel } from '../games/zip-settings.js';
 import { WendSettingsPanel } from '../games/wend-settings.js';
+import { PatchesSettingsPanel } from '../games/patches-settings.js';
 import { isKnownGame, listPlayerGames } from '../games/registry.js';
 
 export function GameSettingsPage() {
@@ -8,7 +9,7 @@ export function GameSettingsPage() {
   const entry = listPlayerGames().find((g) => g.id === game);
   const title = entry?.displayName ?? game;
 
-  if (!isKnownGame(game) && game !== 'patches') {
+  if (!isKnownGame(game)) {
     return (
       <div className="zip-settings-page">
         <p className="p-8">Unknown game: {game}</p>
@@ -37,6 +38,8 @@ export function GameSettingsPage() {
           <ZipSettingsPanel />
         ) : game === 'wend' ? (
           <WendSettingsPanel />
+        ) : game === 'patches' ? (
+          <PatchesSettingsPanel />
         ) : (
           <p className="zip-settings-page__soon" role="status">
             Style settings for {title} are coming soon.

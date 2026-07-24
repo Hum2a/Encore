@@ -16,6 +16,7 @@
     { "path": "../../packages/engine-core" },
     { "path": "../../packages/game-zip" },
     { "path": "../../packages/game-wend" },
+    { "path": "../../packages/game-patches" },
     { "path": "../../packages/ui-kit" }
   ]
 }

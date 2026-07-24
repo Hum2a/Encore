@@ -97,6 +97,7 @@
     "analytics:cleanup:prod": "node scripts/analytics-cleanup.mjs production",
     "zip:catalogue": "npm run build -w @encore/engine-core -w @encore/game-zip && node scripts/zip-catalogue.mjs",
     "wend:catalogue": "npm run build -w @encore/engine-core -w @encore/game-wend -w @encore/pool-generator && node scripts/wend-catalogue.mjs",
+    "patches:catalogue": "npm run build -w @encore/engine-core -w @encore/game-patches && node scripts/patches-catalogue.mjs",
     "pool:generate": "npm run build -w @encore/engine-core -w @encore/game-wend -w @encore/pool-generator && node scripts/pool-generate.mjs",
     "pool:validate": "npm run build -w @encore/pool-generator && node scripts/pool-validate.mjs"
   },
