@@ -138,6 +138,19 @@ export function CataloguePage() {
     });
   }, [catalog, filter, progress]);
 
+  /** Next uncleared curated puzzle in catalogue order (id ascending); resume in-progress first. */
+  const nextChronological = useMemo(() => {
+    if (!catalog || !progress) return null;
+    const pool =
+      filter === 'easy' || filter === 'medium' || filter === 'hard'
+        ? catalog.puzzles.filter((p) => p.difficulty === filter)
+        : catalog.puzzles;
+    const uncleared = pool.filter((p) => !progress.completed[p.token]);
+    if (uncleared.length === 0) return null;
+    const mid = uncleared.find((p) => inProgress[p.token]);
+    return mid ?? uncleared[0] ?? null;
+  }, [catalog, progress, filter, inProgress]);
+
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const pageItems = filtered.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
 
@@ -290,6 +303,36 @@ export function CataloguePage() {
         ))}
       </div>
 
+      {nextChronological ? (
+        <div className="catalogue__next-bar encore-enter encore-enter-delay-4">
+          <p className="catalogue__next-copy">
+            Next up{' '}
+            <span className="catalogue__next-id">#{nextChronological.id}</span>
+            <span className={`catalogue__diff catalogue__diff--${nextChronological.difficulty}`}>
+              {nextChronological.difficulty}
+            </span>
+            {inProgress[nextChronological.token] ? ' · in progress' : ''}
+          </p>
+          <Link
+            className="catalogue__next-play encore-focus-ring"
+            to={playHref(nextChronological.token, nextChronological.difficulty)}
+            onClick={() =>
+              track('catalogue.next', {
+                gameId: game,
+                token: nextChronological.token,
+                puzzleId: nextChronological.id,
+              })
+            }
+          >
+            {inProgress[nextChronological.token] ? 'Resume next' : 'Next puzzle'}
+          </Link>
+        </div>
+      ) : clearedAll ? (
+        <p className="catalogue__next-bar catalogue__next-bar--done encore-enter encore-enter-delay-4">
+          Catalogue cleared — generate more above, or replay any row.
+        </p>
+      ) : null}
+
       <ul className="catalogue__list">
         {pageItems.map((puzzle, index) => {
           const done = Boolean(progress.completed[puzzle.token]);
@@ -345,7 +388,7 @@ export function CataloguePage() {
             disabled={page === 0}
             onClick={() => setPage((p) => Math.max(0, p - 1))}
           >
-            Previous
+            Previous page
           </button>
           <span className="catalogue__page-label">
             Page {page + 1} / {pageCount}
@@ -356,7 +399,7 @@ export function CataloguePage() {
             disabled={page >= pageCount - 1}
             onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
           >
-            Next
+            Next page
           </button>
         </div>
       )}
