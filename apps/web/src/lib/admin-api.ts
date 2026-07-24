@@ -73,6 +73,27 @@ export const adminApi = {
       body: JSON.stringify({ to }),
     }),
   diagnostics: () => adminFetch<Record<string, unknown>>('/devtools/diagnostics'),
+  healthCatalog: () =>
+    adminFetch<{
+      checks: Array<{ id: string; label: string; live: boolean; description: string }>;
+    }>('/devtools/health'),
+  runHealthChecks: (ids?: string[]) =>
+    adminFetch<{
+      ok: true;
+      ranAt: string;
+      results: Array<{
+        id: string;
+        label: string;
+        status: 'pass' | 'warn' | 'fail' | 'skip';
+        ms: number;
+        detail?: string;
+        meta?: Record<string, unknown>;
+      }>;
+      summary: { pass: number; warn: number; fail: number; skip: number };
+    }>('/devtools/health', {
+      method: 'POST',
+      body: JSON.stringify(ids && ids.length ? { ids } : {}),
+    }),
   rlsProbe: () =>
     adminFetch<{ ok: true; passed: boolean; checks: Record<string, unknown> }>(
       '/devtools/tests/rls',

@@ -2763,6 +2763,12 @@ body {
   background: color-mix(in srgb, var(--encore-success) 8%, var(--encore-surface));
 }
 
+.admin-badge--fail {
+  color: var(--encore-danger);
+  border-color: color-mix(in srgb, var(--encore-danger) 35%, var(--encore-border));
+  background: color-mix(in srgb, var(--encore-danger) 8%, var(--encore-surface));
+}
+
 .admin-badge--warn {
   color: color-mix(in srgb, var(--encore-focus) 70%, var(--encore-ink));
   border-color: color-mix(in srgb, var(--encore-focus) 40%, var(--encore-border));

@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { canAssignRole, parseRole, roleSchema } from '@encore/shared';
+import { canAssignRole, healthRunRequestSchema, parseRole, roleSchema } from '@encore/shared';
 import type { ApiEnv, SessionVariables } from '../env.js';
 import { accountsEnabled } from '../env.js';
 import type { Pool } from '@neondatabase/serverless';
@@ -45,6 +45,11 @@ import {
 import { exportIdentityBundle, hardPurgeUser } from '../services/account.js';
 import { getEntitlement, giftCompPremium, revokeCompPremium } from '../services/billing.js';
 import { adminSetUserBeta } from '../services/beta.js';
+import {
+  listHealthCatalog,
+  runHealthChecks,
+  runNeonRlsProbe,
+} from '../services/devtools-health.js';
 import {
   adminForceOptOut,
   adminHideLeaderboardUser,
@@ -456,34 +461,45 @@ admin.get('/devtools/diagnostics', async (c) => {
   return c.json(await getDiagnostics(c.get('db'), c.env));
 });
 
+admin.get('/devtools/health', (c) => {
+  return c.json({ checks: listHealthCatalog() });
+});
+
+admin.post('/devtools/health', async (c) => {
+  if (!requireDeveloper(c)) {
+    return c.json({ error: 'Developer required', code: 'DEVELOPER_REQUIRED' }, 403);
+  }
+  const body = await c.req.json().catch(() => ({}));
+  const parsed = healthRunRequestSchema.safeParse(body);
+  if (!parsed.success) return c.json({ error: 'Invalid body' }, 400);
+  const report = await runHealthChecks(c.get('db'), c.env, parsed.data.ids);
+  const actorId = c.get('userId');
+  if (actorId) {
+    await withAdminDb(c.get('db'), async (q) => {
+      await writeAudit(q, actorId, 'devtools.health.run', 'diagnostics', undefined, {
+        summary: report.summary,
+        ids: report.results.map((r) => r.id),
+        ranAt: report.ranAt,
+      });
+    });
+  }
+  return c.json(report);
+});
+
 admin.post('/devtools/tests/rls', async (c) => {
   if (!requireDeveloper(c)) return c.json({ error: 'Developer required' }, 403);
-  const envName = c.env.ENVIRONMENT ?? 'development';
-  if (envName === 'production') {
-    return c.json({ error: 'Blocked in production', code: 'PROD_BLOCKED' }, 403);
-  }
-  // Worker cannot spawn vitest; return a live catalog probe instead.
-  const diag = await getDiagnostics(c.get('db'), c.env);
-  const passed = diag.poolOk && diag.forceRlsTables >= 18 && diag.encoreAppAuthDenied;
+  // Worker cannot spawn vitest; live catalog probe (allowed in all envs).
+  const probe = await runNeonRlsProbe(c.get('db'), c.env);
   const actorId = c.get('userId');
   if (actorId) {
     await withAdminDb(c.get('db'), async (q) => {
       await writeAudit(q, actorId, 'devtools.tests.rls', 'diagnostics', undefined, {
-        passed,
-        diag,
+        passed: probe.passed,
+        checks: probe.checks,
       });
     });
   }
-  return c.json({
-    ok: true,
-    passed,
-    checks: {
-      forceRlsTables: diag.forceRlsTables,
-      encoreAppAuthDenied: diag.encoreAppAuthDenied,
-      poolOk: diag.poolOk,
-    },
-    note: 'Full vitest RLS suite runs in CI via npm run test:rls; this endpoint probes live DB policy health.',
-  });
+  return c.json(probe);
 });
 
 /** Assignable roles for the current actor (UI helper). */

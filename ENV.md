@@ -252,6 +252,12 @@ Staging email smoke (three from-addresses):
 SMOKE_EMAIL=you@example.com npm run smoke:auth:email
 ```
 
+Admin **Devtools** (`/admin/devtools`) runs a developer-gated, non-destructive health suite against the Worker env (Neon, Resend domains, Turnstile siteverify, Stripe price when billing is on, HIBP, config). Each run is audit-logged (`devtools.health.run`), including production. That is separate from:
+
+- `npm run doctor` / `secrets:check*` (local presence only)
+- Email smoke (`POST /v1/admin/email/smoke` or `smoke:auth:email`) which **sends** real mail
+- Client `?devtools=1` cheat overlay on play pages (not RBAC)
+
 ### Resend domain (`encore.casa`)
 
 DNS (Cloudflare zone, DNS-only / not proxied):

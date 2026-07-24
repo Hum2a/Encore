@@ -16,7 +16,8 @@ Staff need cross-tenant visibility (users, plays, analytics) but play APIs corre
 - Staff data access uses `withAdminDb` (owner/service pool) — not `encore_app`.
 - Never expose `auth_account.password` or raw verification/session tokens in admin responses.
 - Every admin mutation writes `admin_audit`.
-- Capability matrix: admins and developers share ops; only developers grant `developer`, wipe pool, run email smoke / RLS probe.
+- Capability matrix: admins and developers share ops; only developers grant `developer`, wipe pool, run email smoke / RLS probe / Devtools health suite.
+- **Devtools health** (`GET|POST /v1/admin/devtools/health`): structured non-destructive probes (Neon, Resend domains, Turnstile siteverify, Stripe price when billing on, HIBP, config). Catalog is staff-readable; **runs are developer-only**, allowed in production, audited as `devtools.health.run`. Email smoke stays a separate side-effecting action (not part of the health suite).
 
 ## Consequences
 
