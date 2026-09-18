@@ -44,9 +44,18 @@ export function applyMove(state: GlyphPlayState, move: GlyphMove): MoveResult<Gl
     case 'type': {
       const letter = move.letter.toUpperCase();
       if (!/^[A-Z]$/.test(letter)) return reject(state, 'bad-letter');
-      if (state.draft.length >= state.puzzle.wordLength) return reject(state, 'full');
+      let draft = state.draft;
+      const lastGuess = state.guesses[state.guesses.length - 1];
+      if (draft.length >= state.puzzle.wordLength) {
+        // Torn persist / ref clobber can leave the last submitted word in draft.
+        if (lastGuess && draft === lastGuess) {
+          draft = '';
+        } else {
+          return reject(state, 'full');
+        }
+      }
       return {
-        state: { ...state, draft: `${state.draft}${letter}` },
+        state: { ...state, draft: `${draft}${letter}` },
         valid: true,
         solved: false,
       };

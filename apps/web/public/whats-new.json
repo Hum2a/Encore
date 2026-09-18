@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.2.1",
+    "date": "2026-09-18",
+    "added": [
+      "Glyph settings: color presets, hard mode, sound, and high-contrast patterns",
+      "Glyph guess counter and visible reject reasons"
+    ],
+    "fixed": ["Glyph accepts a second word after the first guess"]
+  },
+  {
     "version": "0.2.0",
     "date": "2026-09-18",
     "added": [

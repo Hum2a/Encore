@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   ZIP_PREFS_DEFAULTS,
+  glyphShellCssVars,
   loadGamePrefs,
   parseZipPrefs,
   mergeStitchPrefs,
@@ -67,5 +68,28 @@ describe('game-prefs', () => {
     const next = prefsForPreset('neon');
     saveGamePrefs('quilt', next);
     expect(loadGamePrefs('quilt')).toEqual(next);
+  });
+
+  it('defaults Glyph tile colors and exposes CSS vars', () => {
+    expect(ZIP_PREFS_DEFAULTS.correctFill).toBe('#047857');
+    expect(ZIP_PREFS_DEFAULTS.presentFill).toBe('#c2410c');
+    expect(ZIP_PREFS_DEFAULTS.absentFill).toBe('#3d4454');
+    const parsed = parseZipPrefs({ hardMode: true });
+    expect(parsed.correctFill).toBe('#047857');
+    expect(parsed.hardMode).toBe(true);
+    const neon = prefsForPreset('neon');
+    const vars = glyphShellCssVars(neon) as Record<string, string>;
+    expect(vars['--glyph-correct']).toBe(neon.correctFill);
+    expect(vars['--glyph-present']).toBe(neon.presentFill);
+    expect(vars['--glyph-absent']).toBe(neon.absentFill);
+  });
+
+  it('persists glyph prefs independently per variant', () => {
+    const next = prefsForPreset('highContrast');
+    saveGamePrefs('glyph', next);
+    saveGamePrefs('glyph-duo', prefsForPreset('soft'));
+    expect(loadGamePrefs('glyph')).toEqual(next);
+    expect(loadGamePrefs('glyph-duo').preset).toBe('soft');
+    expect(loadGamePrefs('glyph-trio')).toEqual(ZIP_PREFS_DEFAULTS);
   });
 });

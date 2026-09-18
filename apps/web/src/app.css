@@ -1943,6 +1943,15 @@ body {
   color: var(--encore-danger, #b91c1c);
 }
 
+.play-meta-tag--guess {
+  color: var(--encore-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.play-meta-tag--hard-mode {
+  color: var(--encore-danger, #b91c1c);
+}
+
 .encore-shell__coach {
   margin: 0.5rem 0 0;
   font-size: 0.875rem;
@@ -2174,6 +2183,11 @@ body {
   align-items: center;
   gap: 1rem;
   box-shadow: 0 1px 2px rgba(15, 18, 25, 0.04);
+}
+
+.encore-shell__panel--glyph {
+  overflow: visible;
+  width: min(100%, 36rem);
 }
 
 .encore-shell__actions {
@@ -5481,6 +5495,39 @@ a.admin-id-chip:hover {
   clip: rect(0, 0, 0, 0);
 }
 
+.glyph-reject {
+  margin: 0;
+  min-height: 1.25rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--encore-danger, #b91c1c);
+}
+
+.glyph-settings__preview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: min(100%, 16rem);
+  padding: 0.85rem;
+  border: 1px solid var(--encore-border);
+  border-radius: 0.5rem;
+}
+
+.glyph-settings__preview-row,
+.glyph-settings__preview-keys {
+  display: flex;
+  gap: 0.3rem;
+  justify-content: center;
+}
+
+.glyph-settings__hint {
+  margin: 0.55rem 0 0;
+  color: var(--encore-muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
 .glyph-boards {
   display: flex;
   flex-wrap: wrap;
@@ -5521,20 +5568,20 @@ a.admin-id-chip:hover {
 }
 
 .glyph-tile--correct {
-  background: var(--encore-success);
-  border-color: var(--encore-success);
+  background: var(--glyph-correct, var(--encore-success));
+  border-color: var(--glyph-correct, var(--encore-success));
   color: #fff;
 }
 
 .glyph-tile--present {
-  background: var(--encore-glyph-present);
-  border-color: var(--encore-glyph-present);
+  background: var(--glyph-present, var(--encore-glyph-present));
+  border-color: var(--glyph-present, var(--encore-glyph-present));
   color: #fff;
 }
 
 .glyph-tile--absent {
-  background: #3d4454;
-  border-color: #3d4454;
+  background: var(--glyph-absent, #3d4454);
+  border-color: var(--glyph-absent, #3d4454);
   color: #f4f6fb;
 }
 
@@ -5592,23 +5639,32 @@ a.admin-id-chip:hover {
 }
 
 .glyph-key--correct {
-  background: var(--encore-success);
+  background: var(--glyph-correct, var(--encore-success));
   color: #fff;
 }
 
 .glyph-key--present {
-  background: var(--encore-glyph-present);
+  background: var(--glyph-present, var(--encore-glyph-present));
   color: #fff;
 }
 
 .glyph-key--absent {
-  background: #3d4454;
+  background: var(--glyph-absent, #3d4454);
   color: #f4f6fb;
 }
 
 .glyph-key:disabled {
   cursor: default;
   opacity: 0.7;
+}
+
+.glyph-board--assistive .glyph-tile {
+  width: 3.1rem;
+  height: 3.1rem;
+}
+
+.glyph-board--assistive .glyph-key {
+  min-height: 52px;
 }
 
 @media (max-width: 640px) {
@@ -5618,14 +5674,33 @@ a.admin-id-chip:hover {
     font-size: 1.05rem;
   }
 
+  .glyph-board--assistive .glyph-tile {
+    width: 2.45rem;
+    height: 2.45rem;
+  }
+
   .glyph-boards--3 {
     gap: 0.55rem;
+  }
+
+  .glyph-keyboard {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    padding: 0.4rem 0 calc(0.4rem + var(--encore-safe-bottom));
+    background: var(--stitch-panel-bg, var(--encore-surface));
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .glyph-tile--flip {
     animation: glyph-flip 0.45s ease;
+    animation-delay: var(--glyph-flip-delay, 0ms);
+    animation-fill-mode: both;
+  }
+
+  .encore-shell[data-glyph-flip='off'] .glyph-tile--flip {
+    animation: none;
   }
 
   .glyph-row--shake,

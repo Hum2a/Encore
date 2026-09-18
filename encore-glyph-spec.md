@@ -23,11 +23,11 @@ One typed word is applied to every **unsolved** board. Solved boards lock. The p
 
 One package (`@encore/game-glyph`), three catalog `gameId`s. Formula: `maxGuesses = wordLength + boardCount` with `wordLength = 5`.
 
-| Preset | `gameId` | Display | Boards | Guesses |
-| --- | --- | --- | --- | --- |
-| classic | `glyph` | Glyph | 1 | 6 |
-| duo | `glyph-duo` | Glyph Duo | 2 | 7 |
-| trio | `glyph-trio` | Glyph Trio | 3 | 8 |
+| Preset  | `gameId`     | Display    | Boards | Guesses |
+| ------- | ------------ | ---------- | ------ | ------- |
+| classic | `glyph`      | Glyph      | 1      | 6       |
+| duo     | `glyph-duo`  | Glyph Duo  | 2      | 7       |
+| trio    | `glyph-trio` | Glyph Trio | 3      | 8       |
 
 Each id has its own daily seed, streak, catalogue, leaderboard, and play-state key.
 
@@ -136,3 +136,19 @@ Default band sizes: 80 easy, 80 medium, 40 hard per preset. Tokens: `{game}-cat-
 - Optional `guessHistogram` from completed `plays.moves`
 - Archive: failed dailies are played but not cleared (`completed: false`)
 - Leaderboards stay time-based in v1
+
+---
+
+## 9. Settings and play chrome
+
+Glyph / Duo / Trio share the Stitch settings layout (preview, presets, colors, play, effects, sound, accessibility). Prefs stay per `gameId` (`encore:{gameId}:prefs`).
+
+Tile colors default to Encore tokens (`--encore-success`, `--encore-glyph-present`, `#3d4454`) and can be customized. Presets remap those fills plus panel/board colors. High-contrast mode also turns on assistive hatch/bar patterns.
+
+Rejected submits stay visible next to the grid:
+
+- `short` - Need N letters
+- `unknown` - Not in word list
+- `hard` - Hard mode: reuse revealed letters
+
+Hard mode applies on a fresh puzzle or Reset, not mid-game remount. The play shell shows a guess counter and a Hard mode badge when the rule is on.

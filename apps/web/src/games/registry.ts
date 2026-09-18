@@ -202,6 +202,8 @@ export interface GameBoardProps {
   pathWidth?: number;
   pathStyle?: 'solid' | 'dashed' | 'glow';
   sfx?: { enabled: boolean; volume: number; tone: 'soft' | 'bright' | 'arcade' };
+  rejectReason?: string | null;
+  tileFlip?: boolean;
 }
 
 export function ensureGamesRegistered(): void {

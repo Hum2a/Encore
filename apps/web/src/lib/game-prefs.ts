@@ -35,6 +35,9 @@ export const zipPrefsSchema = z.object({
   assistive: z.boolean(),
   coachHints: z.boolean(),
   hardMode: z.boolean(),
+  correctFill: hexColor,
+  presentFill: hexColor,
+  absentFill: hexColor,
 });
 
 export type ZipPrefs = z.infer<typeof zipPrefsSchema>;
@@ -64,6 +67,9 @@ export const ZIP_PREFS_DEFAULTS: ZipPrefs = {
   assistive: false,
   coachHints: true,
   hardMode: false,
+  correctFill: '#047857',
+  presentFill: '#c2410c',
+  absentFill: '#3d4454',
 };
 
 /** Named presets (partial overrides merged onto defaults). */
@@ -80,6 +86,10 @@ export const ZIP_PRESETS: Record<ZipPresetId, Partial<ZipPrefs>> = {
     boardBg: '#ffffff',
     pathWidth: 8,
     pathStyle: 'solid',
+    assistive: true,
+    correctFill: '#064e3b',
+    presentFill: '#7c2d12',
+    absentFill: '#111827',
   },
   soft: {
     preset: 'soft',
@@ -95,6 +105,9 @@ export const ZIP_PRESETS: Record<ZipPresetId, Partial<ZipPrefs>> = {
     confetti: false,
     pathPulse: false,
     tone: 'soft',
+    correctFill: '#0f766e',
+    presentFill: '#9a3412',
+    absentFill: '#64748b',
   },
   neon: {
     preset: 'neon',
@@ -109,6 +122,9 @@ export const ZIP_PRESETS: Record<ZipPresetId, Partial<ZipPrefs>> = {
     pathStyle: 'glow',
     tone: 'arcade',
     soundsEnabled: true,
+    correctFill: '#34d399',
+    presentFill: '#fb923c',
+    absentFill: '#1e293b',
   },
 };
 
@@ -241,6 +257,26 @@ export function quiltShellDataAttrs(prefs: ZipPrefs): Record<string, string> {
     'data-quilt-celebrate': prefs.celebration ? 'on' : 'off',
     'data-quilt-confetti': prefs.confetti ? 'on' : 'off',
     'data-quilt-shake': prefs.illegalShake ? 'on' : 'off',
+    ...stitchShellDataAttrs(prefs),
+  };
+}
+
+/** CSS vars for Glyph tile marks; reuses Stitch panel/board tokens. */
+export function glyphShellCssVars(prefs: ZipPrefs): CSSProperties {
+  return {
+    ...stitchShellCssVars(prefs),
+    ['--glyph-correct' as string]: prefs.correctFill,
+    ['--glyph-present' as string]: prefs.presentFill,
+    ['--glyph-absent' as string]: prefs.absentFill,
+    ['--encore-glyph-present' as string]: prefs.presentFill,
+  };
+}
+
+export function glyphShellDataAttrs(prefs: ZipPrefs): Record<string, string> {
+  return {
+    'data-glyph-celebrate': prefs.celebration ? 'on' : 'off',
+    'data-glyph-flip': prefs.pathPulse ? 'on' : 'off',
+    'data-glyph-shake': prefs.illegalShake ? 'on' : 'off',
     ...stitchShellDataAttrs(prefs),
   };
 }

@@ -50,16 +50,9 @@ import {
   loadGameModule,
   type GameBoardProps,
 } from '../games/registry.js';
-import {
-  loadPlayState,
-  playStateKey,
-  savePlayState,
-} from '../lib/play-state-db.js';
+import { loadPlayState, playStateKey, savePlayState } from '../lib/play-state-db.js';
 import { computePlayProgressScore } from '../lib/progress-score.js';
-import {
-  clearPlayStateSynced,
-  schedulePlayStateUpload,
-} from '../lib/progress-sync.js';
+import { clearPlayStateSynced, schedulePlayStateUpload } from '../lib/progress-sync.js';
 import {
   curatedCataloguePuzzleId,
   findNextCataloguePlay,
@@ -74,6 +67,8 @@ import { ensureSession } from '../lib/session.js';
 import { useDevTools } from '../lib/dev-mode.js';
 import { track, trackPlayPath } from '../lib/analytics.js';
 import {
+  glyphShellCssVars,
+  glyphShellDataAttrs,
   quiltShellCssVars,
   quiltShellDataAttrs,
   useGamePrefs,
@@ -183,6 +178,14 @@ function isValidGlyphSaved(saved: PersistedState): boolean {
   return s.status === 'playing' || s.status === 'won' || s.status === 'lost';
 }
 
+function withGlyphHardMode(mod: AnyGameModule, state: unknown, enabled: boolean): unknown {
+  if (!enabled) return state;
+  const glyph = state as GlyphPlayState;
+  if ((glyph.guesses?.length ?? 0) > 0 || glyph.hardMode) return state;
+  const configured = mod.applyMove(state, { type: 'configure', hardMode: true });
+  return configured.valid ? configured.state : state;
+}
+
 function isValidLatticeSaved(saved: PersistedState): boolean {
   const p = saved.puzzle as LatticePuzzle | null;
   const s = saved.playState as LatticePlayState | null;
@@ -207,6 +210,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const [puzzle, setPuzzle] = useState<unknown>(null);
   const [hintsUsed, setHintsUsed] = useState(0);
   const [shakeToken, setShakeToken] = useState(0);
+  const [rejectReason, setRejectReason] = useState<string | null>(null);
   const [deadEndMsg, setDeadEndMsg] = useState<string | null>(null);
   const [replayPath, setReplayPath] = useState<number[] | null>(null);
   const { prefs: gamePrefs, updatePrefs: updateGamePrefs } = useGamePrefs(game);
@@ -245,8 +249,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
   /** Only persist under the key that currently owns puzzle/playState. */
   const activeStorageKeyRef = useRef<string | null>(null);
 
-  playStateRef.current = playState;
   gameModuleRef.current = gameModule;
+  const hardModeRef = useRef(gamePrefs.hardMode);
+  hardModeRef.current = gamePrefs.hardMode;
 
   const date = mode === 'daily' ? todayIso() : routeDate;
   const isStitch = game === 'stitch';
@@ -290,6 +295,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
     setCelebrating(false);
     setShowSolution(false);
     setRunning(true);
+    setRejectReason(null);
   }, [storageKey]);
 
   useEffect(() => {
@@ -422,9 +428,12 @@ export function GameHost({ mode }: { mode: GameMode }) {
                     ? isValidGlyphSaved(saved)
                     : Boolean(saved.puzzle && saved.playState);
         if (ok) {
+          const restored = isGlyph
+            ? withGlyphHardMode(mod, saved.playState, hardModeRef.current)
+            : saved.playState;
           setPuzzle(saved.puzzle);
-          setPlayState(saved.playState);
-          playStateRef.current = saved.playState;
+          setPlayState(restored);
+          playStateRef.current = restored;
           setDifficulty(saved.difficulty);
           setElapsedMs(saved.elapsedMs);
           elapsedRef.current = saved.elapsedMs;
@@ -475,9 +484,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
         if (cancelled) return;
         const p = result.puzzle;
         let state = mod.init(p);
-        if (isGlyph && gamePrefs.hardMode) {
-          const configured = mod.applyMove(state, { type: 'configure', hardMode: true });
-          if (configured.valid) state = configured.state;
+        if (isGlyph) {
+          state = withGlyphHardMode(mod, state, hardModeRef.current) as typeof state;
         }
         setPuzzle(p);
         setPlayState(state);
@@ -548,7 +556,6 @@ export function GameHost({ mode }: { mode: GameMode }) {
     practiceSeedParam,
     betaReady,
     catalogLocked,
-    gamePrefs.hardMode,
     isGlyph,
   ]);
 
@@ -590,6 +597,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       const current = playStateRef.current;
       if (!current || !mod) return false;
       const result = mod.applyMove(current, move);
+      const m = move as { type?: string };
       if (!result.valid) {
         vibrate([20, 40, 20], gamePrefs.haptics);
         if (gamePrefs.illegalShake) setShakeToken((t) => t + 1);
@@ -598,11 +606,32 @@ export function GameHost({ mode }: { mode: GameMode }) {
           volume: gamePrefs.volume,
           tone: gamePrefs.tone,
         });
+        if (
+          isGlyphGameId(game) &&
+          (result.reason === 'short' || result.reason === 'unknown' || result.reason === 'hard')
+        ) {
+          setRejectReason(result.reason);
+        }
         return false;
       }
       playStateRef.current = result.state;
       setPlayState(result.state);
-      const m = move as { type?: string };
+      if (isGlyphGameId(game)) {
+        setRejectReason(null);
+        if (m.type === 'type') {
+          playGameSfx('move', {
+            enabled: gamePrefs.soundsEnabled,
+            volume: gamePrefs.volume,
+            tone: gamePrefs.tone,
+          });
+        } else if (m.type === 'submit' && !result.solved) {
+          playGameSfx('word', {
+            enabled: gamePrefs.soundsEnabled,
+            volume: gamePrefs.volume,
+            tone: gamePrefs.tone,
+          });
+        }
+      }
       if (m.type === 'extend' || m.type === 'setRect' || m.type === 'submit') {
         moveCountRef.current += 1;
       }
@@ -832,7 +861,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
   const onReset = useCallback(() => {
     if (!puzzle || !gameModule) return;
-    const next =
+    let next =
       game === 'stitch' ||
       game === 'weave' ||
       game === 'quilt' ||
@@ -840,6 +869,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
       isGlyphGameId(game)
         ? gameModule.applyMove(gameModule.init(puzzle), { type: 'reset' }).state
         : gameModule.init(puzzle);
+    if (isGlyphGameId(game)) {
+      next = withGlyphHardMode(gameModule, next, gamePrefs.hardMode);
+    }
     playStateRef.current = next;
     setPlayState(next);
     setRunning(true);
@@ -847,7 +879,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
     elapsedRef.current = 0;
     setVictoryOpen(false);
     setCelebrating(false);
-  }, [puzzle, gameModule, game]);
+    setRejectReason(null);
+  }, [puzzle, gameModule, game, gamePrefs.hardMode]);
 
   const onPlayAgain = useCallback(async () => {
     setVictoryOpen(false);
@@ -989,7 +1022,18 @@ export function GameHost({ mode }: { mode: GameMode }) {
     const day = date ?? todayIso();
     const grid = difficulty === 'hard' ? '7×7' : difficulty === 'medium' ? '6×6' : '5×5';
     return `Encore Stitch · ${day}\n${grid} · ${m}:${s}${streak ? ` · streak ${streak}` : ''}${hintsUsed ? ` · ${hintsUsed} hint${hintsUsed === 1 ? '' : 's'}` : ''}`;
-  }, [isGlyph, playState, game, isStitch, solved, elapsedMs, stats?.currentStreak, date, difficulty, hintsUsed]);
+  }, [
+    isGlyph,
+    playState,
+    game,
+    isStitch,
+    solved,
+    elapsedMs,
+    stats?.currentStreak,
+    date,
+    difficulty,
+    hintsUsed,
+  ]);
 
   useEffect(() => {
     if (!isPathShell || isGlyph || solved) return;
@@ -1124,12 +1168,16 @@ export function GameHost({ mode }: { mode: GameMode }) {
     ? weaveShellCssVars(gamePrefs)
     : isQuilt
       ? quiltShellCssVars(gamePrefs)
-      : stitchShellCssVars(gamePrefs);
+      : isGlyph
+        ? glyphShellCssVars(gamePrefs)
+        : stitchShellCssVars(gamePrefs);
   const shellData = isWeave
     ? weaveShellDataAttrs(gamePrefs)
     : isQuilt
       ? quiltShellDataAttrs(gamePrefs)
-      : stitchShellDataAttrs(gamePrefs);
+      : isGlyph
+        ? glyphShellDataAttrs(gamePrefs)
+        : stitchShellDataAttrs(gamePrefs);
 
   const curatedPlay =
     mode === 'practice' && practiceToken && isCuratedCatalogueToken(practiceToken);
@@ -1257,7 +1305,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
         </header>
 
         <main className={`${shellPrefix}-shell__main`}>
-          <div className={`${shellPrefix}-shell__panel encore-enter encore-enter-delay-3`}>
+          <div
+            className={`${shellPrefix}-shell__panel${isGlyph ? ` ${shellPrefix}-shell__panel--glyph` : ''} encore-enter encore-enter-delay-3`}
+          >
             <div className={`${shellPrefix}-shell__meta`} role="status" aria-label="Puzzle details">
               <span className="play-meta-tag play-meta-tag--mode">{playModeLabel}</span>
               {cataloguePuzzleId != null ? (
@@ -1266,6 +1316,14 @@ export function GameHost({ mode }: { mode: GameMode }) {
               <span className={`play-meta-tag play-meta-tag--${playDiffLabel}`}>
                 {playDiffLabel}
               </span>
+              {glyphState ? (
+                <span className="play-meta-tag play-meta-tag--guess">
+                  {glyphState.guesses.length} / {glyphState.puzzle.maxGuesses}
+                </span>
+              ) : null}
+              {glyphState?.hardMode ? (
+                <span className="play-meta-tag play-meta-tag--hard-mode">Hard mode</span>
+              ) : null}
             </div>
             <Suspense fallback={<p role="status">Loading board…</p>}>
               <Board
@@ -1285,6 +1343,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 pathWidth={gamePrefs.pathWidth}
                 pathStyle={gamePrefs.pathStyle}
                 sfx={sfxOptions}
+                rejectReason={isGlyph ? rejectReason : null}
+                tileFlip={gamePrefs.pathPulse}
               />
             </Suspense>
 
@@ -1367,8 +1427,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 </p>
               ) : isLattice ? (
                 <p>
-                  Fill the 6×6 grid so every row, column, and 2×3 box contains digits 1–6 once. Tap a
-                  cell, then a digit. Toggle Notes for pencil marks. Keyboard: <kbd>U</kbd> undo,{' '}
+                  Fill the 6x6 grid so every row, column, and 2x3 box contains digits 1-6 once. Tap
+                  a cell, then a digit. Toggle Notes for pencil marks. Keyboard: <kbd>U</kbd> undo,{' '}
                   <kbd>H</kbd> hint.
                 </p>
               ) : (

@@ -5,7 +5,8 @@ import {
   type GlyphPlayState,
   type GlyphPuzzle,
 } from '@encore/game-glyph';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { glyphRejectCopy } from './glyph-copy.js';
 import type { GameBoardProps } from './registry.js';
 
 const ROWS: readonly (readonly string[])[] = [
@@ -14,6 +15,10 @@ const ROWS: readonly (readonly string[])[] = [
   ['ENTER', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', 'BACK'],
 ];
 
+const SHAKE_MS = 400;
+const FLIP_MS = 450;
+const FLIP_STAGGER_MS = 80;
+
 function isTypingTarget(el: EventTarget | null): boolean {
   if (!(el instanceof HTMLElement)) return false;
   return el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable;
@@ -21,10 +26,7 @@ function isTypingTarget(el: EventTarget | null): boolean {
 
 function tileClass(mark: GlyphMark | 'empty' | 'draft', assistive: boolean, flip: boolean): string {
   const base = `glyph-tile glyph-tile--${mark}`;
-  const extra = [
-    assistive ? 'glyph-tile--assistive' : '',
-    flip ? 'glyph-tile--flip' : '',
-  ]
+  const extra = [assistive ? 'glyph-tile--assistive' : '', flip ? 'glyph-tile--flip' : '']
     .filter(Boolean)
     .join(' ');
   return extra ? `${base} ${extra}` : base;
@@ -39,11 +41,16 @@ export function GlyphBoard({
   assistive = false,
   revealSolution = false,
   solution,
+  rejectReason = null,
+  tileFlip = true,
 }: GameBoardProps) {
   const p = puzzle as GlyphPuzzle;
   const s = playState as GlyphPlayState;
   const liveRef = useRef<HTMLParagraphElement>(null);
   const prevShake = useRef(shakeToken);
+  const prevGuessCount = useRef(s.guesses.length);
+  const [shaking, setShaking] = useState(false);
+  const [flippingRow, setFlippingRow] = useState<number | null>(null);
 
   const keys = useMemo(() => keyboardMarks(s.guesses, s.boards), [s.guesses, s.boards]);
   const lost = s.status === 'lost';
@@ -51,15 +58,38 @@ export function GlyphBoard({
     revealSolution || lost
       ? ((solution as { words?: string[] } | undefined)?.words ?? p.answers)
       : null;
+  const rejectText = rejectReason ? glyphRejectCopy(rejectReason, p.wordLength) : '';
 
   useEffect(() => {
-    if (shakeToken !== prevShake.current) {
-      prevShake.current = shakeToken;
-      if (liveRef.current) {
-        liveRef.current.textContent = 'That guess was not accepted.';
-      }
+    if (shakeToken === prevShake.current) return;
+    prevShake.current = shakeToken;
+    if (shakeToken === 0) return;
+    setShaking(true);
+    if (liveRef.current) {
+      liveRef.current.textContent = glyphRejectCopy(rejectReason, p.wordLength);
     }
-  }, [shakeToken]);
+    const timer = window.setTimeout(() => setShaking(false), SHAKE_MS);
+    return () => window.clearTimeout(timer);
+  }, [p.wordLength, rejectReason, shakeToken]);
+
+  useEffect(() => {
+    if (s.guesses.length > prevGuessCount.current) {
+      const row = s.guesses.length - 1;
+      prevGuessCount.current = s.guesses.length;
+      if (!tileFlip) {
+        setFlippingRow(null);
+        return;
+      }
+      setFlippingRow(row);
+      const timer = window.setTimeout(
+        () => setFlippingRow(null),
+        FLIP_MS + p.wordLength * FLIP_STAGGER_MS,
+      );
+      return () => window.clearTimeout(timer);
+    }
+    prevGuessCount.current = s.guesses.length;
+    return undefined;
+  }, [p.wordLength, s.guesses.length, tileFlip]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -84,15 +114,19 @@ export function GlyphBoard({
     return () => window.removeEventListener('keydown', onKey);
   }, [lost, onMove, solved]);
 
-  const send = (move: GlyphMove) => {
+  const send = (move: GlyphMove, event?: MouseEvent<HTMLButtonElement>) => {
     onMove(move);
+    event?.currentTarget.blur();
   };
 
   return (
     <div
-      className={`glyph-board${assistive ? ' glyph-board--assistive' : ''}${shakeToken ? ' glyph-board--shake' : ''}`}
+      className={`glyph-board${assistive ? ' glyph-board--assistive' : ''}${shaking ? ' glyph-board--shake' : ''}`}
     >
       <p ref={liveRef} className="glyph-live" aria-live="polite" />
+      <p className="glyph-reject" role="status">
+        {rejectText}
+      </p>
       <div className={`glyph-boards glyph-boards--${p.boardCount}`}>
         {s.boards.map((board, boardIdx) => (
           <div
@@ -106,15 +140,12 @@ export function GlyphBoard({
             {Array.from({ length: p.maxGuesses }, (_, row) => {
               const submitted = board.marks[row];
               const isDraft = !submitted && row === s.guesses.length && s.status === 'playing';
-              const letters = submitted
-                ? s.guesses[row] ?? ''
-                : isDraft
-                  ? s.draft
-                  : '';
+              const letters = submitted ? (s.guesses[row] ?? '') : isDraft ? s.draft : '';
+              const flipRow = Boolean(submitted) && flippingRow === row && tileFlip;
               return (
                 <div
                   key={row}
-                  className={`glyph-row${isDraft && shakeToken ? ' glyph-row--shake' : ''}`}
+                  className={`glyph-row${isDraft && shaking ? ' glyph-row--shake' : ''}`}
                 >
                   {Array.from({ length: p.wordLength }, (_, col) => {
                     const ch = letters[col] ?? '';
@@ -126,12 +157,13 @@ export function GlyphBoard({
                     return (
                       <span
                         key={col}
-                        className={tileClass(mark, assistive, Boolean(submitted))}
-                        aria-label={
-                          ch
-                            ? `${ch}, ${mark === 'draft' ? 'current' : mark}`
-                            : 'empty'
+                        className={tileClass(mark, assistive, flipRow)}
+                        style={
+                          flipRow
+                            ? { ['--glyph-flip-delay' as string]: `${col * FLIP_STAGGER_MS}ms` }
+                            : undefined
                         }
+                        aria-label={ch ? `${ch}, ${mark === 'draft' ? 'current' : mark}` : 'empty'}
                       >
                         {ch}
                       </span>
@@ -141,9 +173,7 @@ export function GlyphBoard({
               );
             })}
             {answers?.[boardIdx] && (lost || revealSolution) ? (
-              <p className="glyph-answer">
-                {answers[boardIdx]}
-              </p>
+              <p className="glyph-answer">{answers[boardIdx]}</p>
             ) : null}
           </div>
         ))}
@@ -159,7 +189,7 @@ export function GlyphBoard({
                     key={key}
                     type="button"
                     className="glyph-key glyph-key--wide encore-focus-ring"
-                    onClick={() => send({ type: 'submit' })}
+                    onClick={(event) => send({ type: 'submit' }, event)}
                     disabled={solved || lost}
                   >
                     Enter
@@ -172,7 +202,7 @@ export function GlyphBoard({
                     key={key}
                     type="button"
                     className="glyph-key glyph-key--wide encore-focus-ring"
-                    onClick={() => send({ type: 'backspace' })}
+                    onClick={(event) => send({ type: 'backspace' }, event)}
                     disabled={solved || lost}
                     aria-label="Backspace"
                   >
@@ -186,7 +216,7 @@ export function GlyphBoard({
                   key={key}
                   type="button"
                   className={`glyph-key${mark ? ` glyph-key--${mark}` : ''} encore-focus-ring`}
-                  onClick={() => send({ type: 'type', letter: key })}
+                  onClick={(event) => send({ type: 'type', letter: key }, event)}
                   disabled={solved || lost}
                 >
                   {key}

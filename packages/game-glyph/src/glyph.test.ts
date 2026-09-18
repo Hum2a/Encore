@@ -119,6 +119,19 @@ describe('play', () => {
     expect(unknown.state.guesses).toHaveLength(0);
   });
 
+  it('clears a leftover draft that still matches the last guess', () => {
+    let state = initPlay(puzzleOf(['CRANE']));
+    for (const ch of 'TRACE') {
+      state = applyMove(state, { type: 'type', letter: ch }).state;
+    }
+    state = applyMove(state, { type: 'submit' }).state;
+    expect(state.draft).toBe('');
+    state = { ...state, draft: 'TRACE' };
+    const next = applyMove(state, { type: 'type', letter: 'S' });
+    expect(next.valid).toBe(true);
+    expect(next.state.draft).toBe('S');
+  });
+
   it('wins on the matching guess', () => {
     let state = initPlay(puzzleOf(['CRANE']));
     for (const ch of 'CRANE') {
