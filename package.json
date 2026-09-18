@@ -84,6 +84,7 @@
     "rules:check": "node scripts/rules-check.mjs",
     "ignore:sync": "node scripts/ignore-sync.mjs",
     "ignore:check": "node scripts/ignore-check.mjs",
+    "git:clear-lock": "node scripts/git-clear-lock.mjs",
     "git:up-to-master": "node scripts/git-up-to-master.mjs",
     "git:up-to-master:dry": "node scripts/git-up-to-master.mjs --dry-run",
     "git:up-to-master:local": "node scripts/git-up-to-master.mjs --no-push",
