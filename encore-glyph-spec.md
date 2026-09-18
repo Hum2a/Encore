@@ -1,0 +1,138 @@
+# Encore - Glyph Game Specification
+
+> Implements the `GameModule` contract. **Own genre / own puzzles** - public-domain letter marking (Mastermind-style); no third-party names, lists, colours, or puzzle feeds. See [ADR 0003](docs/decisions/0003-own-generated-vs-mirror.md) and [ADR 0020](docs/decisions/0020-letter-guess-family.md).
+> **generatorVersion:** 1 · **Status:** beta (`catalog.glyph`)
+
+---
+
+## 1. What Glyph is
+
+The player types **5-letter** English words. Each guess is marked against one or more hidden answer words:
+
+- **correct** - letter in the right place
+- **present** - letter in the word, wrong place
+- **absent** - letter not remaining in the word
+
+One typed word is applied to every **unsolved** board. Solved boards lock. The player wins when every board is solved, and loses when the last row is used with any board still open.
+
+`hint()` is always `null`. This family has no engine hint.
+
+---
+
+## 2. Presets
+
+One package (`@encore/game-glyph`), three catalog `gameId`s. Formula: `maxGuesses = wordLength + boardCount` with `wordLength = 5`.
+
+| Preset | `gameId` | Display | Boards | Guesses |
+| --- | --- | --- | --- | --- |
+| classic | `glyph` | Glyph | 1 | 6 |
+| duo | `glyph-duo` | Glyph Duo | 2 | 7 |
+| trio | `glyph-trio` | Glyph Trio | 3 | 8 |
+
+Each id has its own daily seed, streak, catalogue, leaderboard, and play-state key.
+
+---
+
+## 3. Types (`packages/game-glyph`)
+
+```ts
+export type GlyphMark = 'correct' | 'present' | 'absent';
+
+export interface GlyphPuzzle {
+  version: number;
+  wordLength: number;
+  boardCount: number;
+  maxGuesses: number;
+  answers: readonly string[]; // uppercase, length === boardCount
+  guessListVersion: number;
+}
+
+export interface GlyphSolution {
+  words: readonly string[];
+}
+
+export type GlyphMove =
+  | { type: 'configure'; hardMode: boolean } // only before first submit
+  | { type: 'type'; letter: string }
+  | { type: 'backspace' }
+  | { type: 'submit' }
+  | { type: 'reset' };
+
+export interface GlyphPlayState {
+  puzzle: GlyphPuzzle;
+  hardMode: boolean;
+  draft: string;
+  guesses: readonly string[];
+  boards: readonly { marks: readonly GlyphMark[][]; solved: boolean }[];
+  status: 'playing' | 'won' | 'lost';
+}
+```
+
+Draft lives in the engine so physical keys, on-screen keys, and tests share one path.
+
+---
+
+## 4. Generation
+
+`generate({ seed, difficulty })` is pure via `makeRng(seed)`. No `Math.random` / `Date.now`.
+
+1. Split the 5-letter **answer** list into easy / medium / hard rarity bands (SCOWL size order).
+2. Draw `boardCount` distinct answers from the requested band.
+3. Uniqueness is by construction: `solve` returns those answers; `isUnique` is always true. No `makeUnique` loop.
+
+`gradeDifficulty` maps the first-answer band to a score. Trace is trivial (`forcedSteps: 1`).
+
+Changing lists or mark rules requires a new `generatorVersion`.
+
+---
+
+## 5. Dictionaries (IP-critical)
+
+Vendored SCOWL-derived lists in `packages/game-glyph/src/dictionary/`:
+
+- **answer** - common 5-letter words used as secrets
+- **validity** - larger guess list; answers are a subset
+- `LICENSE.txt` - SCOWL attribution
+
+Never use proprietary or scraped puzzle feeds. Tests require sorted unique `A-Z` length-5 words and `answers ⊆ validity`.
+
+---
+
+## 6. Play rules
+
+On `submit`:
+
+1. Reject if `draft.length !== wordLength` (`short`) - does not consume a row
+2. Reject if not in the validity set (`unknown`)
+3. Reject if hard mode and the draft misses a revealed green or present (`hard`)
+4. Apply the same guess to every **unsolved** board; lock solved boards
+5. Win when every board is solved
+6. Lose when `guesses.length === maxGuesses` and any board is unsolved
+
+Marking is two-pass: lock **correct** first, then assign **present** from remaining letter counts.
+
+Hard mode: later guesses must reuse every revealed correct letter in place and include every revealed present letter.
+
+`undo` in the host maps to `backspace` (draft only). Submitted rows are final. `{ type: 'reset' }` is allowed (Encore practice / daily convention).
+
+Engine contract: `MoveResult.failed` and optional `GameModule.isFailed`. Existing grid games omit both.
+
+---
+
+## 7. Catalogue
+
+```bash
+npm run glyph:catalogue
+```
+
+Default band sizes: 80 easy, 80 medium, 40 hard per preset. Tokens: `{game}-cat-v1-{difficulty}-{index}`.
+
+---
+
+## 8. Stats and streaks
+
+- Played = `completed + failed` (exclude abandoned `started`)
+- Daily lose resets `current_streak` to 0 (max unchanged)
+- Optional `guessHistogram` from completed `plays.moves`
+- Archive: failed dailies are played but not cleared (`completed: false`)
+- Leaderboards stay time-based in v1

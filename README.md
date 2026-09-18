@@ -2,7 +2,7 @@
 
 ![version](https://img.shields.io/badge/version-0.1.0-blue)
 
-Infinite practice + replay-any-day for daily grid logic puzzles (**Stitch**, **Quilt**, **Weave**).
+Infinite practice + replay-any-day for daily puzzles (**Stitch**, **Quilt**, **Weave**, **Glyph**).
 
 ## Quick start
 
@@ -57,7 +57,9 @@ encore/
 │   ├── analytics      First-party analytics helpers
 │   ├── game-stitch    Stitch path-fill
 │   ├── game-quilt     Quilt rectangle tiling
-│   └── game-weave     Weave word-path
+│   ├── game-weave     Weave word-path
+│   ├── game-lattice   Lattice digit grid
+│   └── game-glyph     Glyph letter-mark (classic / Duo / Trio)
 └── tooling/pool-generator   Weave pool generation
 ```
 

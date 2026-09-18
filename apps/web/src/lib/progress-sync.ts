@@ -5,6 +5,9 @@ import {
   catalogueVersionForGame,
   clearLocalCatalogueProgress,
   getCatalogueProgress,
+  GLYPH_CATALOGUE_VERSION,
+  GLYPH_DUO_CATALOGUE_VERSION,
+  GLYPH_TRIO_CATALOGUE_VERSION,
   LATTICE_CATALOGUE_VERSION,
   loadCatalogueProgressFromAccount,
   QUILT_CATALOGUE_VERSION,
@@ -41,6 +44,9 @@ const GAMES = [
   { gameId: 'weave', catalogVersion: WEAVE_CATALOGUE_VERSION },
   { gameId: 'quilt', catalogVersion: QUILT_CATALOGUE_VERSION },
   { gameId: 'lattice', catalogVersion: LATTICE_CATALOGUE_VERSION },
+  { gameId: 'glyph', catalogVersion: GLYPH_CATALOGUE_VERSION },
+  { gameId: 'glyph-duo', catalogVersion: GLYPH_DUO_CATALOGUE_VERSION },
+  { gameId: 'glyph-trio', catalogVersion: GLYPH_TRIO_CATALOGUE_VERSION },
 ] as const;
 
 const LAST_USER_KEY = 'encore:last-user-id';

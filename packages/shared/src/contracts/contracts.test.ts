@@ -54,6 +54,9 @@ describe('API contracts', () => {
       maxStreak: 5,
     };
     expect(statsResponseSchema.parse(payload)).toEqual(payload);
+    expect(
+      statsResponseSchema.parse({ ...payload, guessHistogram: [2, 4, 1] }).guessHistogram,
+    ).toEqual([2, 4, 1]);
   });
 
   it('parses archive response', () => {

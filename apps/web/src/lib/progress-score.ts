@@ -54,6 +54,12 @@ export function computePlayProgressScore(gameId: string, playState: unknown): nu
     return cells;
   }
 
+  if (gameId === 'glyph' || gameId === 'glyph-duo' || gameId === 'glyph-trio') {
+    const guesses = s.guesses;
+    const draft = typeof s.draft === 'string' ? s.draft.length : 0;
+    return (Array.isArray(guesses) ? guesses.length : 0) * 10 + draft;
+  }
+
   if (gameId === 'lattice') {
     const board = s.board;
     const notes = s.notes;

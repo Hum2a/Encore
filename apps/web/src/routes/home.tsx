@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom';
 import { HiOutlineCalendarDays, HiOutlineTrophy } from 'react-icons/hi2';
 import { LuDumbbell } from 'react-icons/lu';
 import {
+  CATALOG_FAMILIES,
   isCatalogEntryUnlocked,
-  listPlayerGames,
+  listPlayerGamesByFamily,
   loadGameModule,
   type PlayerCatalogEntry,
 } from '../games/registry.js';
@@ -266,7 +267,6 @@ function GameRow({
 }
 
 export function Home() {
-  const games = listPlayerGames();
   const [accountEmail, setAccountEmail] = useState<string | null>(null);
   const [isStaff, setIsStaff] = useState(false);
   const [isBetaTester, setIsBetaTester] = useState(false);
@@ -344,7 +344,7 @@ export function Home() {
       </div>
 
       <header className="home-hero">
-        <p className="home-hero__eyebrow encore-enter--soft">Daily grid logic</p>
+        <p className="home-hero__eyebrow encore-enter--soft">Daily puzzles</p>
         <h1 className="home-hero__brand encore-enter--brand">
           <img
             className="home-hero__wordmark"
@@ -381,16 +381,24 @@ export function Home() {
         <h2 id="games-heading" className="home-games__heading encore-enter encore-enter-delay-3">
           Select game
         </h2>
-        <ul className="home-games__list">
-          {games.map((entry, index) => (
-            <GameRow
-              key={entry.id}
-              entry={entry}
-              index={index}
-              unlocked={isCatalogEntryUnlocked(entry, isBetaTester)}
-            />
-          ))}
-        </ul>
+        {CATALOG_FAMILIES.map((family) => {
+          const entries = listPlayerGamesByFamily(family.id);
+          return (
+            <div key={family.id} className="home-games__family">
+              <h3 className="home-games__family-title">{family.title}</h3>
+              <ul className="home-games__list">
+                {entries.map((entry, index) => (
+                  <GameRow
+                    key={entry.id}
+                    entry={entry}
+                    index={index}
+                    unlocked={isCatalogEntryUnlocked(entry, isBetaTester)}
+                  />
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </section>
 
       <footer className="home-footer encore-enter encore-enter-delay-4">

@@ -24,6 +24,11 @@ export const BETA_FLAGS: readonly BetaFlagDef[] = [
     description: 'Lattice early access (6×6 digit grid)',
     status: 'beta',
   },
+  {
+    id: 'catalog.glyph',
+    description: 'Glyph letter-mark family (classic, Duo, Trio)',
+    status: 'beta',
+  },
 ];
 
 export const betaFlagIdSchema = z.string().min(1).max(128);

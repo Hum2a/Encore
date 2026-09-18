@@ -17,6 +17,8 @@ export interface MoveResult<PlayState> {
   readonly state: PlayState;
   readonly valid: boolean;
   readonly solved: boolean;
+  /** True when the player has no remaining legal path to a win (e.g. last miss). */
+  readonly failed?: boolean;
   /** Optional machine-readable reject reason (e.g. Stitch `walled` / `revisit`). */
   readonly reason?: string;
 }
@@ -55,6 +57,8 @@ export interface GameModule<Puzzle, Solution, Move, PlayState> {
   init(puzzle: Puzzle): PlayState;
   applyMove(state: PlayState, move: Move): MoveResult<PlayState>;
   isSolved(state: PlayState): boolean;
+  /** Optional lose check. Absent means the game cannot fail (grid-logic default). */
+  isFailed?(state: PlayState): boolean;
   hint(state: PlayState): Hint<Move> | null;
 
   encode(puzzle: Puzzle): string;

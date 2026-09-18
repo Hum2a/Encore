@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { nextStreakState } from './streak.js';
+import { nextStreakState, resetStreakOnFail } from './streak.js';
 
 describe('nextStreakState', () => {
   it('starts at 1 on first completion', () => {
@@ -29,5 +29,21 @@ describe('nextStreakState', () => {
   it('is idempotent for same-day completion', () => {
     const prev = { currentStreak: 3, maxStreak: 3, lastCompletedDate: '2026-07-07' };
     expect(nextStreakState(prev, '2026-07-07')).toEqual(prev);
+  });
+});
+
+describe('resetStreakOnFail', () => {
+  it('clears current streak and keeps max', () => {
+    const prev = { currentStreak: 5, maxStreak: 9, lastCompletedDate: '2026-07-06' };
+    expect(resetStreakOnFail(prev, '2026-07-07')).toEqual({
+      currentStreak: 0,
+      maxStreak: 9,
+      lastCompletedDate: '2026-07-06',
+    });
+  });
+
+  it('does not undo a same-day win', () => {
+    const prev = { currentStreak: 4, maxStreak: 4, lastCompletedDate: '2026-07-07' };
+    expect(resetStreakOnFail(prev, '2026-07-07')).toEqual(prev);
   });
 });

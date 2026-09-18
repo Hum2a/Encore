@@ -146,7 +146,7 @@ async function seed() {
         updated_at = now()
     `;
 
-    for (const gameId of ['stitch', 'weave', 'quilt']) {
+    for (const gameId of ['stitch', 'weave', 'quilt', 'glyph', 'glyph-duo', 'glyph-trio']) {
       const gameBump = gameId === 'weave' ? 8_000 : gameId === 'quilt' ? 5_500 : 0;
       // Today — easy (primary board people open)
       await client`

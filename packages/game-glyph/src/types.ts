@@ -1,0 +1,47 @@
+/** Glyph - letter-mark daily. Own IP; not third-party branded. */
+
+export const GENERATOR_VERSION = 1;
+export const MIN_DECODE_VERSION = 1;
+export const GUESS_LIST_VERSION = 1;
+export const WORD_LENGTH = 5;
+
+export type GlyphMark = 'correct' | 'present' | 'absent';
+
+export type GlyphStatus = 'playing' | 'won' | 'lost';
+
+export type InvalidReason = 'short' | 'unknown' | 'hard' | 'locked' | 'bad-letter' | 'full';
+
+export interface GlyphPuzzle {
+  readonly version: number;
+  readonly wordLength: number;
+  readonly boardCount: number;
+  readonly maxGuesses: number;
+  /** Uppercase secrets; length === boardCount. */
+  readonly answers: readonly string[];
+  readonly guessListVersion: number;
+}
+
+export interface GlyphSolution {
+  readonly words: readonly string[];
+}
+
+export type GlyphMove =
+  | { readonly type: 'configure'; readonly hardMode: boolean }
+  | { readonly type: 'type'; readonly letter: string }
+  | { readonly type: 'backspace' }
+  | { readonly type: 'submit' }
+  | { readonly type: 'reset' };
+
+export interface GlyphBoardState {
+  readonly marks: readonly (readonly GlyphMark[])[];
+  readonly solved: boolean;
+}
+
+export interface GlyphPlayState {
+  readonly puzzle: GlyphPuzzle;
+  readonly hardMode: boolean;
+  readonly draft: string;
+  readonly guesses: readonly string[];
+  readonly boards: readonly GlyphBoardState[];
+  readonly status: GlyphStatus;
+}

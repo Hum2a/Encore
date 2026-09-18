@@ -32,6 +32,16 @@ describe('computePlayProgressScore', () => {
     ).toBe(2 * 10 + 3);
   });
 
+  it('scores glyph by submitted guesses and draft', () => {
+    expect(
+      computePlayProgressScore('glyph', {
+        guesses: ['CRANE', 'SLATE'],
+        draft: 'AB',
+      }),
+    ).toBe(22);
+    expect(computePlayProgressScore('glyph-duo', { guesses: ['CRANE'], draft: '' })).toBe(10);
+  });
+
   it('returns 0 for unknown', () => {
     expect(computePlayProgressScore('stub', {})).toBe(0);
   });

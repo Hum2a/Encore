@@ -11,6 +11,7 @@ export default defineConfig({
       'packages/game-weave',
       'packages/game-quilt',
       'packages/game-lattice',
+      'packages/game-glyph',
       'packages/ui-kit',
       'tooling/pool-generator',
       'apps/web',

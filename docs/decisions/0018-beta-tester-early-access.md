@@ -17,7 +17,7 @@ Encore needs a way to let a small cohort try unfinished product surfaces before 
 - **Explicit grant only:** admin `PATCH /v1/admin/users/:id/beta` (audit `user.beta.set`), ops scripts `auth:grant-beta` / `auth:revoke-beta` (and env-scoped variants), and upgrade-only `BETA_TESTER_EMAILS` bootstrap on session resolve.
 - **DB guard:** trigger requires `app.allow_beta_change=on` so self-`UPDATE` under RLS cannot self-elevate (same posture as `users.role`).
 - **Product gates:** catalog entries may use `status: 'beta'` + `betaFlag`; helpers `hasBetaFlag` / `isCatalogEntryUnlocked` / `isCatalogGameAccessible` keep home and deep links consistent.
-- **Active flag:** `catalog.lattice` — Lattice (6×6 digit grid) early access. Grant via `auth:grant-beta`, admin beta toggle, or `BETA_TESTER_EMAILS`. Curated catalogue: `npm run lattice:catalogue` → `apps/web/public/catalogues/lattice-v1.json`.
+- **Active flags:** `catalog.lattice` (Lattice 6x6 digit grid) and `catalog.glyph` (Glyph / Duo / Trio letter-mark family). Grant via `auth:grant-beta`, admin beta toggle, or `BETA_TESTER_EMAILS`. Catalogues: `npm run lattice:catalogue`, `npm run glyph:catalogue`.
 
 ## Consequences
 

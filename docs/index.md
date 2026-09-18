@@ -17,7 +17,7 @@
 | [Specification](<../encore-specification%20(1).md>) | Product & technical spec (filename legacy)      |
 | [Build prompts](<../encore-build-prompts%20(1).md>) | Phased implementation prompts (filename legacy) |
 
-Game specs: [Stitch](../encore-stitch-spec.md), [Quilt](../encore-quilt-spec.md), [Weave](../encore-weave-spec.md).
+Game specs: [Stitch](../encore-stitch-spec.md), [Quilt](../encore-quilt-spec.md), [Weave](../encore-weave-spec.md), [Glyph](../encore-glyph-spec.md).
 
 ## Architecture decisions
 
@@ -39,7 +39,10 @@ See [decisions/](decisions/) for ADRs:
 - [0014 — Weave solution model](decisions/0014-wend-solution-model.md) (historical filename; see [0017](decisions/0017-game-renaming.md))
 - [0015 — Static What’s New](decisions/0015-static-whats-new.md)
 - [0016 — Encore Premium](decisions/0016-encore-premium.md)
-- [0017 — Game renaming (Stitch / Quilt / Weave)](decisions/0017-game-renaming.md)
+- [0017 - Game renaming (Stitch / Quilt / Weave)](decisions/0017-game-renaming.md)
+- [0018 - Beta tester early access](decisions/0018-beta-tester-early-access.md)
+- [0019 - Account progress sync](decisions/0019-account-progress-sync.md)
+- [0020 - Letter-guess family (Glyph)](decisions/0020-letter-guess-family.md)
 
 ## API reference
 

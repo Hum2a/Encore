@@ -165,6 +165,11 @@ export interface VictorySheetProps {
   maxStreak: number;
   wins: number;
   bestTimeMs: number | null;
+  outcome?: 'won' | 'lost';
+  guessesUsed?: number;
+  maxGuesses?: number;
+  answers?: readonly string[];
+  guessHistogram?: readonly number[];
   shareUrl?: string;
   showSaveProgress?: boolean;
   onSaveProgress?: (email: string) => Promise<void>;
@@ -192,6 +197,11 @@ export function VictorySheet({
   maxStreak,
   wins,
   bestTimeMs,
+  outcome = 'won',
+  guessesUsed,
+  maxGuesses,
+  answers,
+  guessHistogram,
   shareUrl,
   showSaveProgress = false,
   onSaveProgress,
@@ -252,16 +262,27 @@ export function VictorySheet({
       className="encore-sheet-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Puzzle solved"
+      aria-label={outcome === 'lost' ? 'Puzzle failed' : 'Puzzle solved'}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div className="encore-sheet encore-sheet--victory">
         <header className="encore-sheet__header">
-          <p className="encore-sheet__eyebrow">Solved</p>
-          <h2 className="encore-sheet__title">Nice work</h2>
-          <p className="encore-sheet__lede">Time {formatMs(elapsedMs)}</p>
+          <p className="encore-sheet__eyebrow">{outcome === 'lost' ? 'Out of rows' : 'Solved'}</p>
+          <h2 className="encore-sheet__title">
+            {outcome === 'lost' ? 'Next time' : 'Nice work'}
+          </h2>
+          <p className="encore-sheet__lede">
+            {guessesUsed != null && maxGuesses != null
+              ? `${outcome === 'lost' ? 'X' : guessesUsed}/${maxGuesses} · ${formatMs(elapsedMs)}`
+              : `Time ${formatMs(elapsedMs)}`}
+          </p>
+          {outcome === 'lost' && answers && answers.length > 0 ? (
+            <p className="encore-sheet__lede">
+              Answer{answers.length > 1 ? 's' : ''}: {answers.join(', ')}
+            </p>
+          ) : null}
         </header>
 
         <dl className="encore-sheet__stats">
@@ -284,6 +305,25 @@ export function VictorySheet({
             </dd>
           </div>
         </dl>
+
+        {guessHistogram && guessHistogram.length > 0 ? (
+          <ol className="encore-sheet__guess-dist" aria-label="Guess distribution">
+            {guessHistogram.map((count, i) => {
+              const max = Math.max(1, ...guessHistogram);
+              return (
+                <li key={i} className="encore-sheet__guess-dist-row">
+                  <span>{i + 1}</span>
+                  <span
+                    className="encore-sheet__guess-dist-bar"
+                    style={{ width: `${Math.max(12, (count / max) * 100)}%` }}
+                  >
+                    {count}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        ) : null}
 
         {playMode !== 'daily' ? (
           <p className="encore-sheet__lede" role="note">

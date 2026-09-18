@@ -4,7 +4,8 @@ import { BrandHomeLink } from '../components/brand-home-link.js';
 import { StitchSettingsPanel } from '../games/stitch-settings.js';
 import { WeaveSettingsPanel } from '../games/weave-settings.js';
 import { QuiltSettingsPanel } from '../games/quilt-settings.js';
-import { isKnownGame, listPlayerGames } from '../games/registry.js';
+import { GlyphSettingsPanel } from '../games/glyph-settings.js';
+import { isGlyphGameId, isKnownGame, listPlayerGames } from '../games/registry.js';
 import { useCatalogAccess } from '../lib/beta-access.js';
 
 export function GameSettingsPage() {
@@ -52,6 +53,8 @@ export function GameSettingsPage() {
           <WeaveSettingsPanel />
         ) : game === 'quilt' ? (
           <QuiltSettingsPanel />
+        ) : isGlyphGameId(game) ? (
+          <GlyphSettingsPanel gameId={game} />
         ) : (
           <p className="stitch-settings-page__soon" role="status">
             Style settings for {title} are coming soon.

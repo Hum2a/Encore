@@ -3,6 +3,11 @@ import { stitchGameModule } from '@encore/game-stitch';
 import { weaveGameModule } from '@encore/game-weave';
 import { quiltGameModule } from '@encore/game-quilt';
 import { latticeGameModule } from '@encore/game-lattice';
+import {
+  glyphDuoGameModule,
+  glyphGameModule,
+  glyphTrioGameModule,
+} from '@encore/game-glyph';
 
 const modules = {
   stub: stubGameModule,
@@ -10,6 +15,9 @@ const modules = {
   weave: weaveGameModule,
   quilt: quiltGameModule,
   lattice: latticeGameModule,
+  glyph: glyphGameModule,
+  'glyph-duo': glyphDuoGameModule,
+  'glyph-trio': glyphTrioGameModule,
 } as const;
 
 self.onmessage = (event: MessageEvent) => {

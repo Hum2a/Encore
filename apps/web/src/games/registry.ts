@@ -4,6 +4,12 @@ import { stitchGameModule } from '@encore/game-stitch';
 import { weaveGameModule } from '@encore/game-weave';
 import { quiltGameModule } from '@encore/game-quilt';
 import { latticeGameModule } from '@encore/game-lattice';
+import {
+  glyphDuoGameModule,
+  glyphGameModule,
+  glyphTrioGameModule,
+  isGlyphGameId,
+} from '@encore/game-glyph';
 import type { ComponentType } from 'react';
 
 let initialized = false;
@@ -14,13 +20,18 @@ const modules: Record<string, AnyGameModule> = {
   weave: weaveGameModule as AnyGameModule,
   quilt: quiltGameModule as AnyGameModule,
   lattice: latticeGameModule as AnyGameModule,
+  glyph: glyphGameModule as AnyGameModule,
+  'glyph-duo': glyphDuoGameModule as AnyGameModule,
+  'glyph-trio': glyphTrioGameModule as AnyGameModule,
 };
 
 export type CatalogStatus = 'live' | 'coming_soon' | 'beta';
+export type CatalogFamily = 'letter-guess' | 'grid-logic';
 
 export interface PlayerCatalogEntry {
   readonly id: string;
   readonly displayName: string;
+  readonly family: CatalogFamily;
   readonly genre: string;
   readonly blurb: string;
   readonly status: CatalogStatus;
@@ -28,11 +39,45 @@ export interface PlayerCatalogEntry {
   readonly betaFlag?: string;
 }
 
+export { isGlyphGameId };
+
+export function isGridLogicGame(gameId: string): boolean {
+  return !isGlyphGameId(gameId);
+}
+
 /** Player-facing catalog - Stub stays off this list for marketing/home UI. */
 export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
   {
+    id: 'glyph',
+    displayName: 'Glyph',
+    family: 'letter-guess',
+    genre: 'Letter mark',
+    blurb: 'Guess the hidden word. Marks tell you which letters land and which miss.',
+    status: 'beta',
+    betaFlag: 'catalog.glyph',
+  },
+  {
+    id: 'glyph-duo',
+    displayName: 'Glyph Duo',
+    family: 'letter-guess',
+    genre: 'Letter mark',
+    blurb: 'One guess marks two hidden words at once.',
+    status: 'beta',
+    betaFlag: 'catalog.glyph',
+  },
+  {
+    id: 'glyph-trio',
+    displayName: 'Glyph Trio',
+    family: 'letter-guess',
+    genre: 'Letter mark',
+    blurb: 'One guess marks three hidden words at once.',
+    status: 'beta',
+    betaFlag: 'catalog.glyph',
+  },
+  {
     id: 'stitch',
     displayName: 'Stitch',
+    family: 'grid-logic',
     genre: 'Path fill',
     blurb: 'One continuous line through numbered waypoints - fill every cell.',
     status: 'live',
@@ -40,6 +85,7 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
   {
     id: 'quilt',
     displayName: 'Quilt',
+    family: 'grid-logic',
     genre: 'Rectangle tiling',
     blurb: 'Carve the grid into rectangles that fit the clues.',
     status: 'live',
@@ -47,6 +93,7 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
   {
     id: 'weave',
     displayName: 'Weave',
+    family: 'grid-logic',
     genre: 'Word path',
     blurb: 'Trace paths that spell every word - cover the grid once.',
     status: 'live',
@@ -54,6 +101,7 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
   {
     id: 'lattice',
     displayName: 'Lattice',
+    family: 'grid-logic',
     genre: 'Number grid',
     blurb: 'Fill every row, column, and box with digits once - no repeats.',
     status: 'beta',
@@ -62,6 +110,7 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
   {
     id: 'polar',
     displayName: 'Polar',
+    family: 'grid-logic',
     genre: 'Binary tiles',
     blurb: 'Paint cells with two values - balance the grid and avoid runs of three.',
     status: 'coming_soon',
@@ -69,6 +118,7 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
   {
     id: 'crest',
     displayName: 'Crest',
+    family: 'grid-logic',
     genre: 'Placement',
     blurb: 'Place marks so none share a row, column, or diagonal.',
     status: 'coming_soon',
@@ -76,6 +126,7 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
   {
     id: 'rung',
     displayName: 'Rung',
+    family: 'grid-logic',
     genre: 'Word ladder',
     blurb: 'Climb the ladder - change one letter at a time to reach the top.',
     status: 'coming_soon',
@@ -83,11 +134,21 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
   {
     id: 'needle',
     displayName: 'Needle',
+    family: 'grid-logic',
     genre: 'Category guess',
     blurb: 'Use the clues to narrow in on the shared category.',
     status: 'coming_soon',
   },
 ];
+
+export const CATALOG_FAMILIES: readonly { id: CatalogFamily; title: string }[] = [
+  { id: 'letter-guess', title: 'Letter guess' },
+  { id: 'grid-logic', title: 'Grid logic' },
+];
+
+export function listPlayerGamesByFamily(family: CatalogFamily): readonly PlayerCatalogEntry[] {
+  return PLAYER_CATALOG.filter((g) => g.family === family);
+}
 
 export function listPlayerGames(): readonly PlayerCatalogEntry[] {
   return PLAYER_CATALOG;
@@ -150,6 +211,9 @@ export function ensureGamesRegistered(): void {
   registerGame(weaveGameModule as AnyGameModule);
   registerGame(quiltGameModule as AnyGameModule);
   registerGame(latticeGameModule as AnyGameModule);
+  registerGame(glyphGameModule as AnyGameModule);
+  registerGame(glyphDuoGameModule as AnyGameModule);
+  registerGame(glyphTrioGameModule as AnyGameModule);
   initialized = true;
 }
 
@@ -239,6 +303,10 @@ export async function loadGameBoard(gameId: string): Promise<ComponentType<GameB
   if (gameId === 'lattice') {
     const mod = await importBoard(() => import('./lattice-board.js'));
     return mod.LatticeBoard as ComponentType<GameBoardProps>;
+  }
+  if (isGlyphGameId(gameId)) {
+    const mod = await importBoard(() => import('./glyph-board.js'));
+    return mod.GlyphBoard as ComponentType<GameBoardProps>;
   }
   throw new Error(`Unknown game: ${gameId}`);
 }

@@ -1,5 +1,5 @@
 import { dailySeed, practiceSeed } from '@encore/engine-core';
-import { nextStreakState } from '@encore/db';
+import { nextStreakState, resetStreakOnFail } from '@encore/db';
 import type { Pool } from '@neondatabase/serverless';
 import type { PlayRecord } from '@encore/shared';
 import type { CompletePlayBody, FailPlayBody, StartPlayBody } from '@encore/shared';
@@ -150,6 +150,10 @@ export async function completePlay(
       }
     }
 
+    if (body.status === 'failed' && play.mode === 'daily' && play.date) {
+      await resetDailyStreak(q, sessionId, userId, String(play.game_id), String(play.date));
+    }
+
     return rowToPlay(play);
   });
 }
@@ -169,7 +173,11 @@ export async function failPlay(
       [body.playId, body.elapsedMs ?? null, sessionId],
     );
     if (!rows[0]) throw new Error('Play not found');
-    return rowToPlay(rows[0]);
+    const play = rows[0];
+    if (play.mode === 'daily' && play.date) {
+      await resetDailyStreak(q, sessionId, userId, String(play.game_id), String(play.date));
+    }
+    return rowToPlay(play);
   });
 }
 
@@ -213,6 +221,37 @@ async function updateStreak(
     );
   }
   return { currentStreak: next.currentStreak, maxStreak: next.maxStreak };
+}
+
+async function resetDailyStreak(
+  q: QueryFn,
+  sessionId: string,
+  userId: string | null,
+  gameId: string,
+  failedDate: string,
+): Promise<void> {
+  const { rows: existing } = await q(
+    `SELECT current_streak, max_streak, last_completed_date FROM streaks
+     WHERE session_id = $1 AND game_id = $2 LIMIT 1`,
+    [sessionId, gameId],
+  );
+  if (!existing[0]) return;
+
+  const prev = {
+    currentStreak: Number(existing[0].current_streak),
+    maxStreak: Number(existing[0].max_streak),
+    lastCompletedDate: existing[0].last_completed_date
+      ? String(existing[0].last_completed_date)
+      : null,
+  };
+  const next = resetStreakOnFail(prev, failedDate);
+  if (next.currentStreak === prev.currentStreak) return;
+
+  await q(
+    `UPDATE streaks SET current_streak = $3, user_id = COALESCE($4, user_id)
+     WHERE session_id = $1 AND game_id = $2`,
+    [sessionId, gameId, next.currentStreak, userId],
+  );
 }
 
 export async function getPlayById(

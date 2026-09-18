@@ -11,6 +11,9 @@ describe('catalogue helpers', () => {
     expect(isCuratedCatalogueToken('weave-cat-v1-easy-0000')).toBe(true);
     expect(isCuratedCatalogueToken('quilt-cat-v1-easy-0000')).toBe(true);
     expect(isCuratedCatalogueToken('lattice-cat-v1-easy-0000')).toBe(true);
+    expect(isCuratedCatalogueToken('glyph-cat-v1-easy-0000')).toBe(true);
+    expect(isCuratedCatalogueToken('glyph-duo-cat-v1-medium-0001')).toBe(true);
+    expect(isCuratedCatalogueToken('glyph-trio-cat-v1-hard-0000')).toBe(true);
     expect(isCuratedCatalogueToken(crypto.randomUUID())).toBe(false);
   });
 
@@ -19,6 +22,9 @@ describe('catalogue helpers', () => {
     expect(hasGameCatalogue('weave')).toBe(true);
     expect(hasGameCatalogue('quilt')).toBe(true);
     expect(hasGameCatalogue('lattice')).toBe(true);
+    expect(hasGameCatalogue('glyph')).toBe(true);
+    expect(hasGameCatalogue('glyph-duo')).toBe(true);
+    expect(hasGameCatalogue('glyph-trio')).toBe(true);
     expect(hasGameCatalogue('stub')).toBe(false);
   });
 
@@ -28,6 +34,9 @@ describe('catalogue helpers', () => {
     expect(curatedCataloguePuzzleId('quilt-cat-v1-medium-0000')).toBe(401);
     expect(curatedCataloguePuzzleId('weave-cat-v1-medium-0000')).toBe(41);
     expect(curatedCataloguePuzzleId('lattice-cat-v1-hard-0000')).toBe(801);
+    expect(curatedCataloguePuzzleId('glyph-cat-v1-easy-0000')).toBe(1);
+    expect(curatedCataloguePuzzleId('glyph-cat-v1-medium-0000')).toBe(81);
+    expect(curatedCataloguePuzzleId('glyph-duo-cat-v1-hard-0000')).toBe(161);
     expect(curatedCataloguePuzzleId(crypto.randomUUID())).toBeNull();
   });
 });

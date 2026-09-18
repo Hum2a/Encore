@@ -43,3 +43,18 @@ export function nextStreakState(prev: StreakState, completedDate: string): Strea
     lastCompletedDate: completedDate,
   };
 }
+
+/**
+ * Daily lose: current streak drops to 0. Max is unchanged.
+ * If today is already secured (`lastCompletedDate === failedDate`), leave the row as-is.
+ */
+export function resetStreakOnFail(prev: StreakState, failedDate?: string): StreakState {
+  if (failedDate && prev.lastCompletedDate === failedDate) {
+    return prev;
+  }
+  return {
+    currentStreak: 0,
+    maxStreak: prev.maxStreak,
+    lastCompletedDate: prev.lastCompletedDate,
+  };
+}

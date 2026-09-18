@@ -12,6 +12,9 @@ vi.mock('./catalogue-progress.js', () => ({
   WEAVE_CATALOGUE_VERSION: 'weave-v1',
   QUILT_CATALOGUE_VERSION: 'quilt-v1',
   LATTICE_CATALOGUE_VERSION: 'lattice-v1',
+  GLYPH_CATALOGUE_VERSION: 'glyph-v1',
+  GLYPH_DUO_CATALOGUE_VERSION: 'glyph-duo-v1',
+  GLYPH_TRIO_CATALOGUE_VERSION: 'glyph-trio-v1',
   catalogueVersionForGame: (g: string) => `${g}-v`,
   getCatalogueProgress,
   loadCatalogueProgressFromAccount,
@@ -89,6 +92,9 @@ describe('syncProgressWithServer', () => {
       'weave',
       'quilt',
       'lattice',
+      'glyph',
+      'glyph-duo',
+      'glyph-trio',
     ]);
 
     const snap = await syncProgressWithServer('user-1');
@@ -103,6 +109,9 @@ describe('syncProgressWithServer', () => {
       'weave',
       'quilt',
       'lattice',
+      'glyph',
+      'glyph-duo',
+      'glyph-trio',
     ]);
     expect(saveCatalogueProgressLocal).toHaveBeenCalledWith(
       'stitch',

@@ -5,7 +5,7 @@ import { track } from './analytics.js';
 export const ZIP_PREFS_EVENT = 'encore:game-prefs';
 export const GAME_PREFS_EVENT = ZIP_PREFS_EVENT;
 
-const PREFS_GAMES = new Set(['stitch', 'weave', 'quilt']);
+const PREFS_GAMES = new Set(['stitch', 'weave', 'quilt', 'glyph', 'glyph-duo', 'glyph-trio']);
 
 const hexColor = z.string().regex(/^#[0-9a-fA-F]{6}$/);
 
@@ -34,6 +34,7 @@ export const zipPrefsSchema = z.object({
   tone: zipToneSchema,
   assistive: z.boolean(),
   coachHints: z.boolean(),
+  hardMode: z.boolean(),
 });
 
 export type ZipPrefs = z.infer<typeof zipPrefsSchema>;
@@ -62,6 +63,7 @@ export const ZIP_PREFS_DEFAULTS: ZipPrefs = {
   tone: 'soft',
   assistive: false,
   coachHints: true,
+  hardMode: false,
 };
 
 /** Named presets (partial overrides merged onto defaults). */

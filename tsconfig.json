@@ -9,6 +9,7 @@
     { "path": "./packages/game-weave" },
     { "path": "./packages/game-quilt" },
     { "path": "./packages/game-lattice" },
+    { "path": "./packages/game-glyph" },
     { "path": "./packages/ui-kit" },
     { "path": "./tooling/pool-generator" },
     { "path": "./apps/web" },

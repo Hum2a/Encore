@@ -2,6 +2,39 @@ import type { Pool } from '@neondatabase/serverless';
 import type { ArchiveResponse, StatsResponse } from '@encore/shared';
 import { withRls } from '../db/client.js';
 
+/** Finished plays exclude abandoned `started` rows. */
+export function finishedPlayCounts(rows: readonly { status: unknown }[]): {
+  plays: number;
+  wins: number;
+} {
+  let plays = 0;
+  let wins = 0;
+  for (const row of rows) {
+    if (row.status === 'completed') {
+      plays += 1;
+      wins += 1;
+    } else if (row.status === 'failed') {
+      plays += 1;
+    }
+  }
+  return { plays, wins };
+}
+
+/** Guess counts from completed plays (`plays.moves`). */
+export function guessHistogramFromRows(
+  rows: readonly { status: unknown; moves?: unknown }[],
+): number[] {
+  const guessHistogram: number[] = [];
+  for (const row of rows) {
+    if (row.status !== 'completed' || row.moves == null) continue;
+    const n = Number(row.moves);
+    if (!Number.isInteger(n) || n < 1) continue;
+    while (guessHistogram.length < n) guessHistogram.push(0);
+    guessHistogram[n - 1] = (guessHistogram[n - 1] ?? 0) + 1;
+  }
+  return guessHistogram;
+}
+
 export async function getStats(
   pool: Pool,
   sessionId: string,
@@ -9,16 +42,17 @@ export async function getStats(
   gameId: string,
 ): Promise<StatsResponse> {
   return withRls(pool, sessionId, userId, async (q) => {
-    const { rows: playRows } = await q(`SELECT status, elapsed_ms FROM plays WHERE game_id = $1`, [
-      gameId,
-    ]);
+    const { rows: playRows } = await q(
+      `SELECT status, elapsed_ms, moves FROM plays WHERE game_id = $1`,
+      [gameId],
+    );
     const { rows: streakRows } = await q(
       `SELECT current_streak, max_streak FROM streaks WHERE game_id = $1 LIMIT 1`,
       [gameId],
     );
 
-    const plays = playRows.length;
-    const wins = playRows.filter((r) => r.status === 'completed').length;
+    const { plays, wins } = finishedPlayCounts(playRows);
+    const guessHistogram = guessHistogramFromRows(playRows);
     const completedTimes = playRows
       .filter((r) => r.status === 'completed' && r.elapsed_ms !== null)
       .map((r) => Number(r.elapsed_ms));
@@ -34,6 +68,7 @@ export async function getStats(
       bestTimeMs,
       currentStreak: streak ? Number(streak.current_streak) : 0,
       maxStreak: streak ? Number(streak.max_streak) : 0,
+      ...(guessHistogram.length > 0 ? { guessHistogram } : {}),
     };
   });
 }

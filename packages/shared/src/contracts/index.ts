@@ -92,6 +92,7 @@ export const statsResponseSchema = z.object({
   bestTimeMs: z.number().int().nonnegative().nullable(),
   currentStreak: z.number().int().nonnegative(),
   maxStreak: z.number().int().nonnegative(),
+  guessHistogram: z.array(z.number().int().nonnegative()).optional(),
 });
 export type StatsResponse = z.infer<typeof statsResponseSchema>;
 

@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.2.0",
+    "date": "2026-09-18",
+    "added": [
+      "Glyph, Glyph Duo, and Glyph Trio - letter-mark dailies (beta)",
+      "Home groupings: Letter guess and Grid logic"
+    ],
+    "changed": ["Hero copy now says Daily puzzles"]
+  },
+  {
     "version": "0.1.0",
     "date": "2026-07-24",
     "added": [

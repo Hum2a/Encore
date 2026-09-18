@@ -2,12 +2,14 @@ import { describe, expect, it } from 'vitest';
 import {
   isCatalogEntryUnlocked,
   listPlayerGames,
+  listPlayerGamesByFamily,
   type PlayerCatalogEntry,
 } from './registry.js';
 
 const live: PlayerCatalogEntry = {
   id: 'stitch',
   displayName: 'Stitch',
+  family: 'grid-logic',
   genre: 'Path fill',
   blurb: 'x',
   status: 'live',
@@ -16,6 +18,7 @@ const live: PlayerCatalogEntry = {
 const soon: PlayerCatalogEntry = {
   id: 'soon',
   displayName: 'Soon',
+  family: 'grid-logic',
   genre: 'x',
   blurb: 'x',
   status: 'coming_soon',
@@ -24,6 +27,7 @@ const soon: PlayerCatalogEntry = {
 const beta: PlayerCatalogEntry = {
   id: 'beta-game',
   displayName: 'Beta',
+  family: 'grid-logic',
   genre: 'x',
   blurb: 'x',
   status: 'beta',
@@ -49,6 +53,18 @@ describe('PLAYER_CATALOG coming soon scaffolding', () => {
     expect(lattice!.status).toBe('beta');
     expect(lattice!.betaFlag).toBe('catalog.lattice');
     expect(isCatalogEntryUnlocked(lattice!, false)).toBe(false);
+  });
+
+  it('groups Glyph variants under letter-guess', () => {
+    const letters = listPlayerGamesByFamily('letter-guess').map((g) => g.id);
+    expect(letters).toEqual(['glyph', 'glyph-duo', 'glyph-trio']);
+    for (const id of letters) {
+      const entry = listPlayerGames().find((g) => g.id === id);
+      expect(entry?.status).toBe('beta');
+      expect(entry?.betaFlag).toBe('catalog.glyph');
+      expect(isCatalogEntryUnlocked(entry!, false)).toBe(false);
+    }
+    expect(listPlayerGamesByFamily('grid-logic').some((g) => g.id === 'stitch')).toBe(true);
   });
 });
 

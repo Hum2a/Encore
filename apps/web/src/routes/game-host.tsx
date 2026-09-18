@@ -10,6 +10,13 @@ import {
 import type { QuiltPlayState, QuiltPuzzle } from '@encore/game-quilt';
 import type { LatticePlayState, LatticePuzzle } from '@encore/game-lattice';
 import {
+  glyphScoreLabel,
+  glyphShareGrid,
+  isGlyphGameId,
+  type GlyphPlayState,
+  type GlyphPuzzle,
+} from '@encore/game-glyph';
+import {
   AppShell,
   BottomBar,
   DifficultyPicker,
@@ -96,7 +103,8 @@ function defaultDifficulty(gameId: string, fromQuery: string | null): string {
   return gameId === 'stitch' ||
     gameId === 'weave' ||
     gameId === 'quilt' ||
-    gameId === 'lattice'
+    gameId === 'lattice' ||
+    isGlyphGameId(gameId)
     ? 'easy'
     : 'medium';
 }
@@ -116,6 +124,9 @@ function canUndoGame(gameId: string, playState: unknown): boolean {
   }
   if (gameId === 'lattice') {
     return ((playState as LatticePlayState).history?.length ?? 0) > 0;
+  }
+  if (isGlyphGameId(gameId)) {
+    return ((playState as GlyphPlayState).draft?.length ?? 0) > 0;
   }
   return false;
 }
@@ -153,6 +164,23 @@ function isValidPatchesSaved(saved: PersistedState): boolean {
   if (!Array.isArray(s.regions) || s.regions.length !== p.clues.length) return false;
   if (!Array.isArray(s.history)) return false;
   return true;
+}
+
+function glyphGameName(gameId: string): string {
+  if (gameId === 'glyph-duo') return 'Glyph Duo';
+  if (gameId === 'glyph-trio') return 'Glyph Trio';
+  return 'Glyph';
+}
+
+function isValidGlyphSaved(saved: PersistedState): boolean {
+  const p = saved.puzzle as GlyphPuzzle | null;
+  const s = saved.playState as GlyphPlayState | null;
+  if (!p || !s) return false;
+  if (typeof p.wordLength !== 'number' || typeof p.boardCount !== 'number') return false;
+  if (!Array.isArray(p.answers) || p.answers.length !== p.boardCount) return false;
+  if (!Array.isArray(s.guesses) || !Array.isArray(s.boards)) return false;
+  if (s.boards.length !== p.boardCount) return false;
+  return s.status === 'playing' || s.status === 'won' || s.status === 'lost';
 }
 
 function isValidLatticeSaved(saved: PersistedState): boolean {
@@ -225,7 +253,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const isWeave = game === 'weave';
   const isQuilt = game === 'quilt';
   const isLattice = game === 'lattice';
-  const isPathShell = isStitch || isWeave || isQuilt || isLattice;
+  const isGlyph = isGlyphGameId(game);
+  const isPathShell = isStitch || isWeave || isQuilt || isLattice || isGlyph;
   const practiceToken = mode === 'practice' ? searchParams.get('token') : null;
   const practiceTokenRef = useRef<string | null>(practiceToken);
   practiceTokenRef.current = practiceToken;
@@ -389,7 +418,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 ? isValidPatchesSaved(saved)
                 : game === 'lattice'
                   ? isValidLatticeSaved(saved)
-                  : Boolean(saved.puzzle && saved.playState);
+                  : isGlyph
+                    ? isValidGlyphSaved(saved)
+                    : Boolean(saved.puzzle && saved.playState);
         if (ok) {
           setPuzzle(saved.puzzle);
           setPlayState(saved.playState);
@@ -398,8 +429,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
           setElapsedMs(saved.elapsedMs);
           elapsedRef.current = saved.elapsedMs;
           const alreadySolved = mod.isSolved(saved.playState);
-          setRunning(!alreadySolved);
-          setVictoryOpen(alreadySolved);
+          const alreadyFailed = Boolean(mod.isFailed?.(saved.playState));
+          setRunning(!alreadySolved && !alreadyFailed);
+          setVictoryOpen(alreadySolved || alreadyFailed);
           setSolution(mod.solve(saved.puzzle, 1)[0] ?? null);
           activeStorageKeyRef.current = storageKey;
           setLoading(false);
@@ -442,7 +474,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
         });
         if (cancelled) return;
         const p = result.puzzle;
-        const state = mod.init(p);
+        let state = mod.init(p);
+        if (isGlyph && gamePrefs.hardMode) {
+          const configured = mod.applyMove(state, { type: 'configure', hardMode: true });
+          if (configured.valid) state = configured.state;
+        }
         setPuzzle(p);
         setPlayState(state);
         playStateRef.current = state;
@@ -512,6 +548,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
     practiceSeedParam,
     betaReady,
     catalogLocked,
+    gamePrefs.hardMode,
+    isGlyph,
   ]);
 
   useEffect(() => {
@@ -565,7 +603,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       playStateRef.current = result.state;
       setPlayState(result.state);
       const m = move as { type?: string };
-      if (m.type === 'extend' || m.type === 'setRect') {
+      if (m.type === 'extend' || m.type === 'setRect' || m.type === 'submit') {
         moveCountRef.current += 1;
       }
       if (game === 'stitch' && playIdRef.current) {
@@ -596,7 +634,14 @@ export function GameHost({ mode }: { mode: GameMode }) {
         });
         window.setTimeout(() => setCelebrating(false), 1200);
         const token = practiceTokenRef.current;
-        if (token && (game === 'stitch' || game === 'weave' || game === 'quilt')) {
+        if (
+          token &&
+          (game === 'stitch' ||
+            game === 'weave' ||
+            game === 'quilt' ||
+            game === 'lattice' ||
+            isGlyphGameId(game))
+        ) {
           void markCatalogueCompleted(
             game,
             catalogueVersionForGame(game),
@@ -684,6 +729,33 @@ export function GameHost({ mode }: { mode: GameMode }) {
             })
             .catch(() => undefined);
         }
+      } else if (result.failed) {
+        setRunning(false);
+        setVictoryOpen(true);
+        setDeadEndMsg(null);
+        if (playIdRef.current) {
+          const pid = playIdRef.current;
+          track('play.complete', {
+            playId: pid,
+            gameId: game,
+            mode,
+            elapsedMs: elapsedRef.current,
+            moves: moveCountRef.current,
+            hintsUsed: hintsUsedRef.current,
+          });
+          void completePlay({
+            playId: pid,
+            status: 'failed',
+            elapsedMs: elapsedRef.current,
+            moves: moveCountRef.current,
+            hintsUsed: hintsUsedRef.current,
+          })
+            .then(async () => {
+              const next = await fetchStats(game);
+              setStats(next);
+            })
+            .catch(() => undefined);
+        }
       } else if (game === 'stitch') {
         const stitch = result.state as StitchPlayState;
         if (gamePrefs.coachHints && legalExtends(stitch).length === 0 && stitch.path.length > 1) {
@@ -735,6 +807,14 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
       return;
     }
+    if (isGlyphGameId(game)) {
+      const result = mod.applyMove(current, { type: 'backspace' });
+      if (result.valid) {
+        playStateRef.current = result.state;
+        setPlayState(result.state);
+      }
+      return;
+    }
     if (game === 'quilt' || game === 'lattice') {
       const result = mod.applyMove(current, { type: 'undo' });
       if (result.valid) {
@@ -753,7 +833,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const onReset = useCallback(() => {
     if (!puzzle || !gameModule) return;
     const next =
-      game === 'stitch' || game === 'weave' || game === 'quilt' || game === 'lattice'
+      game === 'stitch' ||
+      game === 'weave' ||
+      game === 'quilt' ||
+      game === 'lattice' ||
+      isGlyphGameId(game)
         ? gameModule.applyMove(gameModule.init(puzzle), { type: 'reset' }).state
         : gameModule.init(puzzle);
     playStateRef.current = next;
@@ -792,7 +876,15 @@ export function GameHost({ mode }: { mode: GameMode }) {
   );
 
   const onNext = useCallback(async () => {
-    if ((game !== 'stitch' && game !== 'weave' && game !== 'quilt') || nextBusy) return;
+    if (
+      (game !== 'stitch' &&
+        game !== 'weave' &&
+        game !== 'quilt' &&
+        game !== 'lattice' &&
+        !isGlyphGameId(game)) ||
+      nextBusy
+    )
+      return;
     setNextBusy(true);
     try {
       const token = practiceTokenRef.current;
@@ -881,6 +973,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const solved = playState && gameModule ? gameModule.isSolved(playState) : false;
 
   const shareText = useMemo(() => {
+    if (isGlyph && playState) {
+      const glyph = playState as GlyphPlayState;
+      if (glyph.status === 'playing') return undefined;
+      const day = date ?? todayIso();
+      const hard = glyph.hardMode ? '*' : '';
+      return `Encore ${glyphGameName(game)} ${glyphScoreLabel(glyph)}${hard}\n${day}\n${glyphShareGrid(glyph)}`;
+    }
     if (!isStitch || !solved) return undefined;
     const ms = elapsedRef.current || elapsedMs;
     const total = Math.floor(ms / 1000);
@@ -890,10 +989,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
     const day = date ?? todayIso();
     const grid = difficulty === 'hard' ? '7×7' : difficulty === 'medium' ? '6×6' : '5×5';
     return `Encore Stitch · ${day}\n${grid} · ${m}:${s}${streak ? ` · streak ${streak}` : ''}${hintsUsed ? ` · ${hintsUsed} hint${hintsUsed === 1 ? '' : 's'}` : ''}`;
-  }, [isStitch, solved, elapsedMs, stats?.currentStreak, date, difficulty, hintsUsed]);
+  }, [isGlyph, playState, game, isStitch, solved, elapsedMs, stats?.currentStreak, date, difficulty, hintsUsed]);
 
   useEffect(() => {
-    if (!isPathShell || solved) return;
+    if (!isPathShell || isGlyph || solved) return;
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
@@ -907,7 +1006,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isPathShell, solved, onHint, onUndo]);
+  }, [isPathShell, isGlyph, solved, onHint, onUndo]);
 
   const modeNav = (
     <div
@@ -1000,21 +1099,25 @@ export function GameHost({ mode }: { mode: GameMode }) {
               ? 'Generating Quilt…'
               : isLattice
                 ? 'Generating Lattice…'
-                : 'Loading puzzle…'}
+                : isGlyph
+                  ? 'Generating Glyph…'
+                  : 'Loading puzzle…'}
       </p>
     );
   }
 
   const Board = BoardComponent;
 
-  const showNext = isStitch || isWeave || isQuilt || isLattice;
+  const showNext = isStitch || isWeave || isQuilt || isLattice || isGlyph;
   const shellName = isWeave
     ? 'Weave'
     : isQuilt
       ? 'Quilt'
       : isLattice
         ? 'Lattice'
-        : 'Stitch';
+        : isGlyph
+          ? glyphGameName(game)
+          : 'Stitch';
   /** Stitch/Quilt share encore-shell chrome; Weave has weave-shell. */
   const shellPrefix = isWeave ? 'weave' : 'encore';
   const shellCss = isWeave
@@ -1043,6 +1146,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const playDiffLabel =
     difficulty === 'easy' || difficulty === 'medium' || difficulty === 'hard' ? difficulty : 'easy';
 
+  const glyphState = isGlyph && playState ? (playState as GlyphPlayState) : null;
   const victory = (
     <VictorySheet
       open={victoryOpen}
@@ -1051,6 +1155,15 @@ export function GameHost({ mode }: { mode: GameMode }) {
       maxStreak={stats?.maxStreak ?? 0}
       wins={stats?.wins ?? 0}
       bestTimeMs={stats?.bestTimeMs ?? null}
+      {...(glyphState
+        ? {
+            outcome: glyphState.status === 'lost' ? ('lost' as const) : ('won' as const),
+            guessesUsed: glyphState.guesses.length,
+            maxGuesses: glyphState.puzzle.maxGuesses,
+            answers: glyphState.puzzle.answers,
+            ...(stats?.guessHistogram ? { guessHistogram: stats.guessHistogram } : {}),
+          }
+        : {})}
       shareUrl={shareUrl}
       playMode={mode}
       showSaveProgress={accountsEnabled}
@@ -1193,14 +1306,16 @@ export function GameHost({ mode }: { mode: GameMode }) {
               >
                 Undo
               </button>
-              <button
-                type="button"
-                className={`${shellPrefix}-action ${shellPrefix}-action--primary encore-focus-ring`}
-                onClick={onHint}
-                disabled={solved}
-              >
-                Hint
-              </button>
+              {isGlyph ? null : (
+                <button
+                  type="button"
+                  className={`${shellPrefix}-action ${shellPrefix}-action--primary encore-focus-ring`}
+                  onClick={onHint}
+                  disabled={solved}
+                >
+                  Hint
+                </button>
+              )}
             </div>
 
             <div className={`${shellPrefix}-shell__toggles`}>
@@ -1231,7 +1346,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
               onToggle={(e) => setHowtoOpen((e.target as HTMLDetailsElement).open)}
             >
               <summary>How to play</summary>
-              {isWeave ? (
+              {isGlyph ? (
+                <p>
+                  Type a five-letter word and press Enter. Teal is the right letter in the right
+                  place. Amber is in the word, wrong place. Grey is out. Duo and Trio apply one
+                  guess to every unsolved board. Keyboard: letters, Backspace, Enter.
+                </p>
+              ) : isWeave ? (
                 <p>
                   Trace orthogonal paths that spell each word in the bank. Every letter cell is used
                   exactly once. Walls block edges. Complete words in any order. Keyboard:{' '}

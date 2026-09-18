@@ -38,6 +38,9 @@ const CATALOGUE_PATH: Record<string, string> = {
   weave: '/catalogues/weave-v1.json',
   quilt: '/catalogues/quilt-v1.json',
   lattice: '/catalogues/lattice-v1.json',
+  glyph: '/catalogues/glyph-v1.json',
+  'glyph-duo': '/catalogues/glyph-duo-v1.json',
+  'glyph-trio': '/catalogues/glyph-trio-v1.json',
 };
 
 export function hasGameCatalogue(gameId: string): boolean {
@@ -164,7 +167,10 @@ export function isCuratedCatalogueToken(token: string): boolean {
     token.startsWith('stitch-cat-v2-') ||
     token.startsWith('weave-cat-v1-') ||
     token.startsWith('quilt-cat-v1-') ||
-    token.startsWith('lattice-cat-v1-')
+    token.startsWith('lattice-cat-v1-') ||
+    token.startsWith('glyph-cat-v1-') ||
+    token.startsWith('glyph-duo-cat-v1-') ||
+    token.startsWith('glyph-trio-cat-v1-')
   );
 }
 
@@ -174,12 +180,18 @@ const CATALOGUE_BAND_EASY: Record<string, number> = {
   quilt: 400,
   weave: 40,
   lattice: 400,
+  glyph: 80,
+  'glyph-duo': 80,
+  'glyph-trio': 80,
 };
 const CATALOGUE_BAND_MEDIUM: Record<string, number> = {
   stitch: 400,
   quilt: 400,
   weave: 40,
   lattice: 400,
+  glyph: 80,
+  'glyph-duo': 80,
+  'glyph-trio': 80,
 };
 
 /**
@@ -188,7 +200,7 @@ const CATALOGUE_BAND_MEDIUM: Record<string, number> = {
  */
 export function curatedCataloguePuzzleId(token: string): number | null {
   const m =
-    /^(stitch-cat-v2|weave-cat-v1|quilt-cat-v1|lattice-cat-v1)-(easy|medium|hard)-(\d{4})$/.exec(
+    /^(stitch-cat-v2|weave-cat-v1|quilt-cat-v1|lattice-cat-v1|glyph-cat-v1|glyph-duo-cat-v1|glyph-trio-cat-v1)-(easy|medium|hard)-(\d{4})$/.exec(
       token,
     );
   if (!m) return null;
@@ -202,7 +214,13 @@ export function curatedCataloguePuzzleId(token: string): number | null {
       ? 'weave'
       : prefix.startsWith('quilt')
         ? 'quilt'
-        : 'lattice';
+        : prefix.startsWith('glyph-trio')
+          ? 'glyph-trio'
+          : prefix.startsWith('glyph-duo')
+            ? 'glyph-duo'
+            : prefix.startsWith('glyph')
+              ? 'glyph'
+              : 'lattice';
   const easyN = CATALOGUE_BAND_EASY[gameId] ?? 400;
   const mediumN = CATALOGUE_BAND_MEDIUM[gameId] ?? 400;
   if (difficulty === 'easy') return index + 1;

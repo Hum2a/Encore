@@ -362,6 +362,54 @@ function RungDiagram({ size = 64 }: { size?: number }) {
   );
 }
 
+function GlyphDiagram({ size = 64 }: { size?: number }) {
+  const marks = ['C', 'R', 'A', 'N', 'E'];
+  const fills = [
+    'var(--encore-success)',
+    'var(--encore-glyph-present, #c2410c)',
+    'var(--encore-surface-elevated)',
+    'var(--encore-success)',
+    '#3d4454',
+  ];
+  const inks = ['#fff', '#fff', 'var(--encore-ink)', '#fff', '#f4f6fb'];
+  const tile = (size - 8) / 5;
+  return (
+    <svg
+      viewBox={`0 0 ${size} ${size}`}
+      width={size}
+      height={size}
+      aria-hidden
+      className="game-intro-diagram"
+    >
+      {marks.map((ch, i) => (
+        <g key={ch + i}>
+          <rect
+            x={4 + i * tile}
+            y={(size - tile) / 2}
+            width={tile - 2}
+            height={tile - 2}
+            rx={3}
+            fill={fills[i]}
+            stroke="var(--encore-border)"
+          />
+          <text
+            x={4 + i * tile + (tile - 2) / 2}
+            y={size / 2 + 1}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fontSize={tile * 0.45}
+            fontWeight={700}
+            fill={inks[i]}
+            fontFamily="var(--encore-font-ui)"
+          >
+            {ch}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 function NeedleDiagram({ size = 64 }: { size?: number }) {
   const chips = ['Oak', 'Pine', 'Maple', '?'];
   return (
@@ -411,7 +459,37 @@ function NeedleDiagram({ size = 64 }: { size?: number }) {
   );
 }
 
+const GLYPH_INTRO: GameIntro = {
+  familiar: 'Same idea as the daily letter-mark word games you have seen elsewhere.',
+  steps: [
+    'Type a five-letter word and press Enter.',
+    'Teal is the right letter in the right place. Amber is in the word, wrong place.',
+    'Use the marks to narrow the hidden word.',
+    'Solve before you run out of rows.',
+  ],
+  Diagram: GlyphDiagram,
+};
+
 const INTROS: Record<string, GameIntro> = {
+  glyph: GLYPH_INTRO,
+  'glyph-duo': {
+    ...GLYPH_INTRO,
+    steps: [
+      'One guess is marked on two hidden words at once.',
+      'Teal is the right letter in the right place. Amber is in the word, wrong place.',
+      'A solved board locks. Keep guessing for the rest.',
+      'Clear every board before the rows run out.',
+    ],
+  },
+  'glyph-trio': {
+    ...GLYPH_INTRO,
+    steps: [
+      'One guess is marked on three hidden words at once.',
+      'Teal is the right letter in the right place. Amber is in the word, wrong place.',
+      'A solved board locks. Keep guessing for the rest.',
+      'Clear every board before the rows run out.',
+    ],
+  },
   stitch: {
     familiar: 'Same idea as the numbered path-fill dailies you’ve seen elsewhere.',
     steps: [

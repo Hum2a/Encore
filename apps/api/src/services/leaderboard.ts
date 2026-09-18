@@ -24,17 +24,20 @@ export interface LeaderboardEntry {
   isSelf?: boolean;
 }
 
-/** Parse `stitch|weave|quilt|lattice:practice:…-cat-…` curated catalogue seeds. */
+/** Parse `stitch|weave|quilt|lattice|glyph*:practice:…-cat-…` curated catalogue seeds. */
 export function parseCuratedCatalogueSeed(
   seed: string,
 ): { catalogVersion: string; token: string } | null {
-  const m = /^(stitch|weave|quilt|lattice):practice:(.+)$/.exec(seed);
+  const m = /^(stitch|weave|quilt|lattice|glyph-duo|glyph-trio|glyph):practice:(.+)$/.exec(seed);
   if (!m) return null;
   const token = m[2]!;
   if (token.startsWith('stitch-cat-v2-')) return { catalogVersion: 'stitch-v2', token };
   if (token.startsWith('weave-cat-v1-')) return { catalogVersion: 'weave-v1', token };
   if (token.startsWith('quilt-cat-v1-')) return { catalogVersion: 'quilt-v1', token };
   if (token.startsWith('lattice-cat-v1-')) return { catalogVersion: 'lattice-v1', token };
+  if (token.startsWith('glyph-duo-cat-v1-')) return { catalogVersion: 'glyph-duo-v1', token };
+  if (token.startsWith('glyph-trio-cat-v1-')) return { catalogVersion: 'glyph-trio-v1', token };
+  if (token.startsWith('glyph-cat-v1-')) return { catalogVersion: 'glyph-v1', token };
   return null;
 }
 
@@ -43,6 +46,9 @@ export function catalogVersionForToken(token: string): string | null {
   if (token.startsWith('weave-cat-v1-')) return 'weave-v1';
   if (token.startsWith('quilt-cat-v1-')) return 'quilt-v1';
   if (token.startsWith('lattice-cat-v1-')) return 'lattice-v1';
+  if (token.startsWith('glyph-duo-cat-v1-')) return 'glyph-duo-v1';
+  if (token.startsWith('glyph-trio-cat-v1-')) return 'glyph-trio-v1';
+  if (token.startsWith('glyph-cat-v1-')) return 'glyph-v1';
   return null;
 }
 
@@ -348,7 +354,13 @@ export async function listLeaderboard(
               ? 'quilt-v1'
               : opts.gameId === 'lattice'
                 ? 'lattice-v1'
-                : null);
+                : opts.gameId === 'glyph'
+                  ? 'glyph-v1'
+                  : opts.gameId === 'glyph-duo'
+                    ? 'glyph-duo-v1'
+                    : opts.gameId === 'glyph-trio'
+                      ? 'glyph-trio-v1'
+                      : null);
       if (!catalogVersion) throw new Error('catalogVersion required for catalogue_stats board');
       const params: unknown[] = [opts.gameId, catalogVersion, limit];
       let friendClause = '';
