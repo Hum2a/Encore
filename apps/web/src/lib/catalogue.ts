@@ -4,7 +4,7 @@ import {
   catalogueVersionForGame,
   type CatalogueProgress,
 } from './catalogue-progress.js';
-import { parseGlyphCatalogueToken } from '@encore/game-glyph';
+import { GLYPH_GAME_IDS, glyphCatalogueVersion, parseGlyphCatalogueToken } from '@encore/game-glyph';
 
 export type CatalogueDifficulty = 'easy' | 'medium' | 'hard';
 
@@ -39,14 +39,9 @@ const CATALOGUE_PATH: Record<string, string> = {
   weave: '/catalogues/weave-v1.json',
   quilt: '/catalogues/quilt-v1.json',
   lattice: '/catalogues/lattice-v1.json',
-  glyph: '/catalogues/glyph-v2.json',
-  'glyph-duo': '/catalogues/glyph-duo-v2.json',
-  'glyph-trio': '/catalogues/glyph-trio-v2.json',
-  'glyph-quad': '/catalogues/glyph-quad-v2.json',
-  'glyph-quint': '/catalogues/glyph-quint-v2.json',
-  'glyph-hex': '/catalogues/glyph-hex-v2.json',
-  'glyph-sept': '/catalogues/glyph-sept-v2.json',
-  'glyph-octo': '/catalogues/glyph-octo-v2.json',
+  ...Object.fromEntries(
+    GLYPH_GAME_IDS.map((id) => [id, `/catalogues/${glyphCatalogueVersion(id)}.json`]),
+  ),
 };
 
 export function hasGameCatalogue(gameId: string): boolean {

@@ -160,7 +160,7 @@ export function AdminGlyph() {
                 checked={forceValidity}
                 onChange={(e) => setForceValidity(e.target.checked)}
               />
-              Allow a validity-only word (not on the answer list)
+              Allow a blocked word (not used as a normal secret)
             </label>
             <div className="encore-sheet__actions">
               <button

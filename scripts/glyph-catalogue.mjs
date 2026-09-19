@@ -12,7 +12,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { practiceSeed } from '@encore/engine-core';
-import { GLYPH_MODULES, GLYPH_PRESETS } from '@encore/game-glyph';
+import { GENERATOR_VERSION, GLYPH_MODULES, GLYPH_PRESETS } from '@encore/game-glyph';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -21,10 +21,10 @@ const PRESETS = Object.fromEntries(
     preset.id,
     {
       gameId: preset.gameId,
-      version: `${preset.gameId}-v2`,
-      tokenPrefix: `${preset.gameId}-cat-v2`,
+      version: `${preset.gameId}-v${GENERATOR_VERSION}`,
+      tokenPrefix: `${preset.gameId}-cat-v${GENERATOR_VERSION}`,
       module: GLYPH_MODULES[preset.gameId],
-      out: `apps/web/public/catalogues/${preset.gameId}-v2.json`,
+      out: `apps/web/public/catalogues/${preset.gameId}-v${GENERATOR_VERSION}.json`,
     },
   ]),
 );

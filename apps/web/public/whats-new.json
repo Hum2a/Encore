@@ -8,7 +8,8 @@
     ],
     "changed": [
       "Letter guess home is a compact tile grid",
-      "Family labels note Like Wordle and Like LinkedIn puzzles"
+      "Family labels note Like Wordle and Like LinkedIn puzzles",
+      "Glyph secrets use the full dictionary, not a smaller answer subset"
     ]
   },
   {

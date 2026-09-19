@@ -31,6 +31,7 @@ export { generatePuzzle, pickAnswers } from './generate.js';
 export { encode, decode } from './encode.js';
 export {
   ANSWER_WORDS,
+  ANSWER_DENYLIST,
   VALIDITY_WORDS,
   answersForDifficulty,
   bandForAnswer,

@@ -10,8 +10,8 @@ Glyph word lists are derived from:
    Mayzner Revisited" - http://norvig.com/mayzner.html - using the Google Books
    n-gram counts. Used here only to order 5-letter answers by commonness.
 
-Encore vendors a curated 5-letter subset (answer vs validity split). Generation
-reads the frozen TypeScript arrays, not the npm packages, so
+Encore vendors one 5-letter dictionary. Secrets are that list minus a denylist.
+Generation reads the frozen TypeScript array, not the npm packages, so
 `generate(seed, version)` stays byte-identical.
 
 Do not replace these lists with proprietary or scraped puzzle feeds.

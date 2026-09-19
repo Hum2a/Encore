@@ -1,9 +1,11 @@
+import { GENERATOR_VERSION } from './types.js';
+
 /** Curated Glyph catalogue tokens: `{gameId}-cat-v{n}-{difficulty}-{index}`. */
 
 const GLYPH_CAT_RE =
   /^(glyph(?:-(?:duo|trio|quad|quint|hex|sept|octo))?)-cat-v(\d+)(?:-(easy|medium|hard)-(\d{4}))?/;
 
-export function glyphCatalogueVersion(gameId: string, generatorMajor = 2): string {
+export function glyphCatalogueVersion(gameId: string, generatorMajor = GENERATOR_VERSION): string {
   return `${gameId}-v${generatorMajor}`;
 }
 

@@ -137,7 +137,7 @@ test.describe('Glyph classic', () => {
   });
 
   test('accepts a second word from the on-screen keyboard', async ({ page }) => {
-    const catalogue = await loadCatalogue(page, 'glyph-v2.json');
+    const catalogue = await loadCatalogue(page, 'glyph-v3.json');
     const first = catalogue.puzzles[0]!;
     const [answer] = answersFromEncoded(first.encoded);
     const misses = catalogue.puzzles
@@ -164,7 +164,7 @@ test.describe('Glyph classic', () => {
     await page.addInitScript(() => {
       localStorage.setItem('encore:glyph:prefs', JSON.stringify({ hardMode: true }));
     });
-    const catalogue = await loadCatalogue(page, 'glyph-v2.json');
+    const catalogue = await loadCatalogue(page, 'glyph-v3.json');
     const first = catalogue.puzzles[0]!;
     const [answer] = answersFromEncoded(first.encoded);
     const pool = catalogue.puzzles
@@ -186,7 +186,7 @@ test.describe('Glyph classic', () => {
   });
 
   test('solves a catalogue puzzle to the victory sheet', async ({ page }) => {
-    const catalogue = await loadCatalogue(page, 'glyph-v2.json');
+    const catalogue = await loadCatalogue(page, 'glyph-v3.json');
     const first = catalogue.puzzles[0]!;
     const [answer] = answersFromEncoded(first.encoded);
     expect(answer).toMatch(/^[A-Z]{5}$/);
@@ -201,7 +201,7 @@ test.describe('Glyph classic', () => {
   });
 
   test('shows the lose sheet after six misses', async ({ page }) => {
-    const catalogue = await loadCatalogue(page, 'glyph-v2.json');
+    const catalogue = await loadCatalogue(page, 'glyph-v3.json');
     const first = catalogue.puzzles[0]!;
     const [answer] = answersFromEncoded(first.encoded);
     const misses = catalogue.puzzles
@@ -230,7 +230,7 @@ test.describe('Glyph Duo and Trio', () => {
   });
 
   test('Duo applies one guess across two boards then solves', async ({ page }) => {
-    const catalogue = await loadCatalogue(page, 'glyph-duo-v2.json');
+    const catalogue = await loadCatalogue(page, 'glyph-duo-v3.json');
     const first = catalogue.puzzles[0]!;
     const answers = answersFromEncoded(first.encoded);
     expect(answers).toHaveLength(2);
@@ -253,7 +253,7 @@ test.describe('Glyph Duo and Trio', () => {
   });
 
   test('Trio loads three boards', async ({ page }) => {
-    const catalogue = await loadCatalogue(page, 'glyph-trio-v2.json');
+    const catalogue = await loadCatalogue(page, 'glyph-trio-v3.json');
     const first = catalogue.puzzles[0]!;
     await page.goto(`/glyph-trio/practice?token=${first.token}&difficulty=${first.difficulty}`);
     await waitForGlyphBoard(page, 3);
@@ -262,7 +262,7 @@ test.describe('Glyph Duo and Trio', () => {
   });
 
   test('Octo loads eight boards', async ({ page }) => {
-    const catalogue = await loadCatalogue(page, 'glyph-octo-v2.json');
+    const catalogue = await loadCatalogue(page, 'glyph-octo-v3.json');
     const first = catalogue.puzzles[0]!;
     await page.goto(`/glyph-octo/practice?token=${first.token}&difficulty=${first.difficulty}`);
     await waitForGlyphBoard(page, 8);
@@ -300,7 +300,7 @@ test.describe('Glyph settings', () => {
 
   test('pins the keyboard on a narrow viewport', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 700 });
-    const catalogue = await loadCatalogue(page, 'glyph-v2.json');
+    const catalogue = await loadCatalogue(page, 'glyph-v3.json');
     const first = catalogue.puzzles[0]!;
     await page.goto(`/glyph/practice?token=${first.token}&difficulty=${first.difficulty}`);
     await waitForGlyphBoard(page);

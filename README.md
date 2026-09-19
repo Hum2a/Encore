@@ -67,6 +67,8 @@ encore/
 
 Staging / production are a **single Worker** each (`encore-staging` / `encore-production`) on `staging.encore.casa` and `encore.casa` — SPA + `/v1` API, no Pages.
 
+Pushes to `master` (or `main`) deploy to staging automatically after CI is green (`.github/workflows/deploy.yml`). Production still deploys from a `v*` tag. Manual runs: Actions → Deploy.
+
 ```bash
 npm run deploy:staging
 npm run deploy:prod

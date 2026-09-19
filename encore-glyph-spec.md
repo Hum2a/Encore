@@ -95,8 +95,8 @@ Changing lists or mark rules requires a new `generatorVersion`.
 
 Vendored lists in `packages/game-glyph/src/dictionary/` (built by `npm run glyph:words`, not imported at runtime):
 
-- **validity** - 5-letter A-Z union of wordlist-english `english` + `american` + `british` sizes 10-70
-- **answer** - those words that appear in Norvig Google Books ranks, frequency order, minus a small denylist
+- **dictionary** - 5-letter A-Z union of wordlist-english `english` + `american` + `british` sizes 10-70, Norvig-frequency order
+- **secrets** - the same list minus a small denylist (slurs / offensive). Easy / medium / hard are 40 / 35 / 25 slices of that order
 - `LICENSE.txt` - SCOWL + Norvig attribution
 
 Never use proprietary or scraped puzzle feeds. Tests require unique `A-Z` length-5 words, `answers ⊆ validity`, and a hard band of at least 8 answers.
@@ -132,7 +132,7 @@ Engine contract: `MoveResult.failed` and optional `GameModule.isFailed`. Existin
 npm run glyph:catalogue
 ```
 
-Default band sizes: 80 easy, 80 medium, 40 hard per preset. Tokens: `{game}-cat-v2-{difficulty}-{index}`.
+Default band sizes: 80 easy, 80 medium, 40 hard per preset. Tokens: `{game}-cat-v{generatorVersion}-{difficulty}-{index}`.
 
 ---
 

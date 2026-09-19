@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ANSWER_WORDS, VALIDITY_WORDS, isValidGuess } from './dictionary/lists.js';
+import { ANSWER_DENYLIST, ANSWER_WORDS, VALIDITY_WORDS, isValidGuess } from './dictionary/lists.js';
 import { decode, encode } from './encode.js';
 import {
   createGlyphModule,
@@ -31,7 +31,7 @@ function puzzleOf(answers: readonly string[], extra?: Partial<GlyphPuzzle>): Gly
 describe('dictionary', () => {
   it('is unique A-Z length 5 with answers inside validity', () => {
     expect(ANSWER_WORDS.length).toBeGreaterThan(2000);
-    expect(VALIDITY_WORDS.length).toBeGreaterThan(ANSWER_WORDS.length);
+    expect(VALIDITY_WORDS.length).toBeGreaterThanOrEqual(ANSWER_WORDS.length);
     const seen = new Set<string>();
     for (const w of ANSWER_WORDS) {
       expect(w).toMatch(/^[A-Z]{5}$/);
@@ -39,11 +39,11 @@ describe('dictionary', () => {
       seen.add(w);
     }
     const valid = new Set(VALIDITY_WORDS);
-    let prevValid = '';
+    const seenValid = new Set<string>();
     for (const w of VALIDITY_WORDS) {
       expect(w).toMatch(/^[A-Z]{5}$/);
-      expect(w >= prevValid).toBe(true);
-      prevValid = w;
+      expect(seenValid.has(w)).toBe(false);
+      seenValid.add(w);
     }
     for (const w of ANSWER_WORDS) {
       expect(valid.has(w)).toBe(true);
@@ -57,18 +57,10 @@ describe('dictionary', () => {
     expect(ANSWER_WORDS.length - hardStart).toBeGreaterThanOrEqual(8);
   });
 
-  it('keeps slurs out of the answer list', () => {
+  it('uses the full dictionary as secrets minus the denylist', () => {
+    expect(ANSWER_WORDS).toEqual(VALIDITY_WORDS.filter((w) => !ANSWER_DENYLIST.has(w)));
     const answers = new Set(ANSWER_WORDS);
-    for (const slur of [
-      'BITCH',
-      'COONS',
-      'NIGGA',
-      'NIGER',
-      'PUBES',
-      'PUSSY',
-      'SLUTS',
-      'SPICS',
-    ] as const) {
+    for (const slur of ANSWER_DENYLIST) {
       expect(answers.has(slur)).toBe(false);
     }
   });
@@ -285,7 +277,7 @@ describe('validateGlyphOverride', () => {
     expect(result.ok).toBe(true);
     if (result.ok) {
       expect(result.answers).toEqual(['CRANE', 'SLATE']);
-      expect(result.encoded.startsWith('G2|5|2|7|2|')).toBe(true);
+      expect(result.encoded.startsWith('G3|5|2|7|2|')).toBe(true);
     }
   });
 
@@ -295,13 +287,13 @@ describe('validateGlyphOverride', () => {
     expect(validateGlyphOverride('glyph', ['XXXXX']).code).toBe('unknown');
   });
 
-  it('requires confirm for validity-only words', () => {
-    const validityOnly = VALIDITY_WORDS.find((w) => !ANSWER_WORDS.includes(w));
-    expect(validityOnly).toBeTruthy();
-    const blocked = validateGlyphOverride('glyph', [validityOnly!]);
+  it('requires confirm for denylisted words', () => {
+    const blockedWord = VALIDITY_WORDS.find((w) => !ANSWER_WORDS.includes(w));
+    expect(blockedWord).toBeTruthy();
+    const blocked = validateGlyphOverride('glyph', [blockedWord!]);
     expect(blocked.ok).toBe(false);
     if (!blocked.ok) expect(blocked.code).toBe('not-answer');
-    const forced = validateGlyphOverride('glyph', [validityOnly!], { allowValidityOnly: true });
+    const forced = validateGlyphOverride('glyph', [blockedWord!], { allowValidityOnly: true });
     expect(forced.ok).toBe(true);
   });
 });

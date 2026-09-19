@@ -14,6 +14,7 @@ describe('catalogue helpers', () => {
     expect(isCuratedCatalogueToken('glyph-cat-v1-easy-0000')).toBe(true);
     expect(isCuratedCatalogueToken('glyph-duo-cat-v1-medium-0001')).toBe(true);
     expect(isCuratedCatalogueToken('glyph-octo-cat-v2-easy-0000')).toBe(true);
+    expect(isCuratedCatalogueToken('glyph-octo-cat-v3-easy-0000')).toBe(true);
     expect(isCuratedCatalogueToken(crypto.randomUUID())).toBe(false);
   });
 

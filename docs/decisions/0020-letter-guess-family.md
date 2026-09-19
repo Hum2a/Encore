@@ -18,7 +18,7 @@ Third-party puzzle product names, official word lists, and trademarked greens/ye
 - **Glyph naming:** eight catalog ids, `maxGuesses = 5 + boardCount` (classic 6 through Octo 13). No `*dle` product names in UI, emails, meta, comments, or specs. Home family ledes may say **Like Wordle** / **Like LinkedIn puzzles** for orientation only - not as game titles, and without third-party logos, colours, or official lists.
 - **One package, eight modules:** `@encore/game-glyph` exports `createGlyphModule` plus eight `GameModule` instances. Separate ids so daily seed, streak, catalogue, and play-state stay independent.
 - **Engine fail path:** `MoveResult.failed` and optional `GameModule.isFailed`. Grid games stay unchanged. Daily fail resets `current_streak` to 0.
-- **Dictionaries and colours:** vendored SCOWL (wordlist-english) + Norvig frequency ranks, frozen at `generatorVersion` 2. UI uses `--encore-success` and `--encore-glyph-present`, not third-party greens/yellows. Share grids may use the common Unicode square convention.
+- **Dictionaries and colours:** vendored SCOWL (wordlist-english) + Norvig frequency ranks, frozen at `generatorVersion` 3. Secrets are the full 5-letter dictionary minus a denylist. UI uses `--encore-success` and `--encore-glyph-present`, not third-party greens/yellows. Share grids may use the common Unicode square convention.
 - **Launch gate:** one beta flag `catalog.glyph` unlocks all eight variants (same pattern as `catalog.lattice`).
 - **Staff dailies:** `glyph_daily_overrides` plus `/admin/glyph`. Players fetch `GET /v1/puzzles/:game` for an override encoded puzzle; 404 falls back to client `generate`. In-progress saves are never replaced.
 
