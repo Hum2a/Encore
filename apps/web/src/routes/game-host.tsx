@@ -98,6 +98,31 @@ interface PersistedState {
   seed?: string;
 }
 
+function persistedBoardState(
+  puzzle: unknown,
+  playState: unknown,
+  difficulty: string,
+  elapsedMs: number,
+  date: string | undefined,
+  mode: GameMode,
+  game: string,
+  practiceToken: string | null,
+): PersistedState {
+  const payload: PersistedState = {
+    puzzle,
+    playState,
+    difficulty,
+    elapsedMs,
+  };
+  if (date) payload.date = date;
+  if ((mode === 'daily' || mode === 'archive') && date) {
+    payload.seed = dailySeed(game, date, difficulty);
+  } else if (practiceToken) {
+    payload.seed = practiceToken;
+  }
+  return payload;
+}
+
 function todayIso(): string {
   return utcTodayIso();
 }
@@ -605,17 +630,16 @@ export function GameHost({ mode }: { mode: GameMode }) {
   useEffect(() => {
     if (loading || !puzzle || !playState) return;
     if (activeStorageKeyRef.current !== storageKey) return;
-    const payload: PersistedState = {
+    const payload = persistedBoardState(
       puzzle,
       playState,
       difficulty,
       elapsedMs,
-      ...(date ? { date } : {}),
-      seed:
-        (mode === 'daily' || mode === 'archive') && date
-          ? dailySeed(game, date, difficulty)
-          : practiceToken ?? undefined,
-    };
+      date,
+      mode,
+      game,
+      practiceToken,
+    );
     void savePlayState(storageKey, payload);
   }, [puzzle, playState, difficulty, elapsedMs, storageKey, loading, date, mode, game, practiceToken]);
 
@@ -625,17 +649,16 @@ export function GameHost({ mode }: { mode: GameMode }) {
     if (activeStorageKeyRef.current !== storageKey) return;
     schedulePlayStateUpload(
       storageKey,
-      {
+      persistedBoardState(
         puzzle,
         playState,
         difficulty,
-        elapsedMs: elapsedRef.current,
-        ...(date ? { date } : {}),
-        seed:
-          (mode === 'daily' || mode === 'archive') && date
-            ? dailySeed(game, date, difficulty)
-            : practiceToken ?? undefined,
-      },
+        elapsedRef.current,
+        date,
+        mode,
+        game,
+        practiceToken,
+      ),
       computePlayProgressScore(game, playState),
     );
   }, [puzzle, playState, difficulty, storageKey, loading, game, date, mode, practiceToken]);

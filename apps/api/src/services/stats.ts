@@ -3,7 +3,7 @@ import type { ArchiveResponse, StatsResponse } from '@encore/shared';
 import { withRls } from '../db/client.js';
 
 /** Finished plays exclude abandoned `started` rows. */
-export function finishedPlayCounts(rows: readonly { status: unknown }[]): {
+export function finishedPlayCounts(rows: readonly Record<string, unknown>[]): {
   plays: number;
   wins: number;
 } {
@@ -21,9 +21,7 @@ export function finishedPlayCounts(rows: readonly { status: unknown }[]): {
 }
 
 /** Guess counts from completed plays (`plays.moves`). */
-export function guessHistogramFromRows(
-  rows: readonly { status: unknown; moves?: unknown }[],
-): number[] {
+export function guessHistogramFromRows(rows: readonly Record<string, unknown>[]): number[] {
   const guessHistogram: number[] = [];
   for (const row of rows) {
     if (row.status !== 'completed' || row.moves == null) continue;
