@@ -99,12 +99,9 @@ Compact base64url: version, rows, cols, letters ASCII, word count + words, walls
 
 ## 7. Pool & modes
 
-Weave is the **pool exception** (ADR 0002 / 0007):
+Live daily / archive **play** uses `dailySeed(gameId, utcIsoDate, difficulty)` and client `generate`, same as Stitch. Daily saves are keyed by UTC date + difficulty.
 
-- Offline `pool:generate` writes `puzzle_pool` and pins `daily_index`.
-- Daily / archive prefer `daily_index` → encoded puzzle.
-- Practice: catalogue tokens or stable pool pick from `practiceSeed`.
-- Client may call `generate(seed)` when no pool row exists (dev / empty DB).
+`puzzle_pool` / `daily_index` remain ops tables (CLI `pool:generate`, admin Content). They are not fetched for player dailies. Practice uses catalogue tokens or `practiceSeed`.
 
 ---
 

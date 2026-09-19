@@ -8,6 +8,9 @@ export type PersistedPlayState = {
   playState: unknown;
   difficulty: string;
   elapsedMs: number;
+  /** UTC calendar day for daily/archive saves (`YYYY-MM-DD`). */
+  date?: string;
+  seed?: string;
 };
 
 function openDb(): Promise<IDBDatabase> {
@@ -53,6 +56,38 @@ export async function loadPlayState<T>(key: string): Promise<T | null> {
 
 export function playStateKey(gameId: string, mode: string): string {
   return `${gameId}:${mode}`;
+}
+
+export function utcTodayIso(now = new Date()): string {
+  return now.toISOString().slice(0, 10);
+}
+
+export function addUtcDays(iso: string, delta: number): string {
+  const d = new Date(`${iso}T00:00:00.000Z`);
+  d.setUTCDate(d.getUTCDate() + delta);
+  return utcTodayIso(d);
+}
+
+/** Daily IndexedDB / sync key: `{game}:daily:{YYYY-MM-DD}:{difficulty}`. */
+export function dailyPlayStateKey(gameId: string, isoDate: string, difficulty: string): string {
+  return playStateKey(gameId, `daily:${isoDate}:${difficulty}`);
+}
+
+/** Old slot `{game}:daily` with no date - never restore. */
+export function isLegacyUndatedDailyKey(key: string): boolean {
+  return /:daily$/.test(key);
+}
+
+export function isCurrentDatedSave(
+  saved: { date?: string; difficulty?: string },
+  isoDate: string | undefined,
+  difficulty: string,
+  opts?: { requireDate?: boolean },
+): boolean {
+  if (opts?.requireDate && !saved.date) return false;
+  if (saved.date && isoDate && saved.date !== isoDate) return false;
+  if (saved.difficulty && saved.difficulty !== difficulty) return false;
+  return true;
 }
 
 export async function clearPlayState(key: string): Promise<void> {

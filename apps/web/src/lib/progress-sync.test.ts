@@ -26,6 +26,7 @@ vi.mock('./play-state-db.js', () => ({
   listAllPlayStates,
   savePlayState,
   clearPlayState,
+  isLegacyUndatedDailyKey: (key: string) => /:daily$/.test(key),
 }));
 
 vi.mock('./session.js', () => ({
@@ -133,6 +134,54 @@ describe('syncProgressWithServer', () => {
       expect.objectContaining({ difficulty: 'easy' }),
     );
     expect(snap?.catalogue).toHaveLength(1);
+  });
+
+  it('does not upload legacy undated daily keys', async () => {
+    listAllPlayStates.mockResolvedValue([
+      {
+        key: 'stitch:daily',
+        value: { puzzle: {}, playState: {}, difficulty: 'easy', elapsedMs: 1 },
+      },
+      {
+        key: 'stitch:daily:2026-09-19:easy',
+        value: { puzzle: {}, playState: {}, difficulty: 'easy', elapsedMs: 2 },
+      },
+    ]);
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        ok: true,
+        catalogue: [],
+        playStates: [
+          {
+            storageKey: 'stitch:daily',
+            payload: { puzzle: {}, playState: {}, difficulty: 'easy', elapsedMs: 9 },
+            progressScore: 1,
+            updatedAt: '2026-01-01T00:00:00.000Z',
+          },
+          {
+            storageKey: 'stitch:daily:2026-09-19:easy',
+            payload: { puzzle: {}, playState: {}, difficulty: 'easy', elapsedMs: 2 },
+            progressScore: 1,
+            updatedAt: '2026-01-01T00:00:00.000Z',
+          },
+        ],
+      }),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const { syncProgressWithServer } = await import('./progress-sync.js');
+    await syncProgressWithServer('user-1');
+
+    const body = JSON.parse(String(fetchMock.mock.calls[0]![1].body));
+    expect(body.playStates.map((p: { storageKey: string }) => p.storageKey)).toEqual([
+      'stitch:daily:2026-09-19:easy',
+    ]);
+    expect(savePlayState).not.toHaveBeenCalledWith('stitch:daily', expect.anything());
+    expect(savePlayState).toHaveBeenCalledWith(
+      'stitch:daily:2026-09-19:easy',
+      expect.objectContaining({ elapsedMs: 2 }),
+    );
   });
 
   it('pullProgressFromServer GETs snapshot and writes IDB', async () => {

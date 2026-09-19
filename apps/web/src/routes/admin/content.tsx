@@ -52,8 +52,9 @@ export function AdminContent() {
         </tbody>
       </table>
       <p className="admin-shell__muted">
-        Long generation stays CLI: <code>npm run pool:generate</code> /{' '}
-        <code>stitch:catalogue</code>
+        Puzzle pool is ops leftover. Live dailies (including Weave) are seed-generated from{' '}
+        <code>dailySeed</code> - see Dailies. Long generation stays CLI:{' '}
+        <code>npm run pool:generate</code> / <code>stitch:catalogue</code>
       </p>
       <button
         type="button"

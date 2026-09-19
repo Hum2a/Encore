@@ -101,7 +101,7 @@ Vendored lists in `packages/game-glyph/src/dictionary/` (built by `npm run glyph
 
 Never use proprietary or scraped puzzle feeds. Tests require unique `A-Z` length-5 words, `answers ⊆ validity`, and a hard band of at least 8 answers.
 
-Staff can preview and override any daily on `/admin/glyph`. Overrides live in `glyph_daily_overrides`. Players honor an override via `GET /v1/puzzles/:game`; otherwise the client generates from `dailySeed`. In-progress saves are never replaced.
+Staff can preview every catalog daily on `/admin/dailies` (UTC calendar). Glyph overrides still live in `glyph_daily_overrides` and apply via `GET /v1/puzzles/:game`; 404 falls back to client `generate` from `dailySeed`. In-progress saves for that UTC date and difficulty are never replaced.
 
 ---
 

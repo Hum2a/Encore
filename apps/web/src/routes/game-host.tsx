@@ -1,6 +1,5 @@
 import type { StatsResponse } from '@encore/shared';
-import type { AnyGameModule } from '@encore/engine-core';
-import type { StubPlayState } from '@encore/engine-core';
+import { dailySeed, type AnyGameModule, type StubPlayState } from '@encore/engine-core';
 import { legalExtends, type StitchPlayState, type StitchPuzzle } from '@encore/game-stitch';
 import {
   legalExtends as wendLegalExtends,
@@ -51,7 +50,14 @@ import {
   loadGameModule,
   type GameBoardProps,
 } from '../games/registry.js';
-import { loadPlayState, playStateKey, savePlayState } from '../lib/play-state-db.js';
+import {
+  dailyPlayStateKey,
+  isCurrentDatedSave,
+  loadPlayState,
+  playStateKey,
+  savePlayState,
+  utcTodayIso,
+} from '../lib/play-state-db.js';
 import { computePlayProgressScore } from '../lib/progress-score.js';
 import { clearPlayStateSynced, schedulePlayStateUpload } from '../lib/progress-sync.js';
 import {
@@ -88,10 +94,12 @@ interface PersistedState {
   playState: unknown;
   difficulty: string;
   elapsedMs: number;
+  date?: string;
+  seed?: string;
 }
 
 function todayIso(): string {
-  return new Date().toISOString().slice(0, 10);
+  return utcTodayIso();
 }
 
 function defaultDifficulty(gameId: string, fromQuery: string | null): string {
@@ -283,12 +291,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
   practiceTokenRef.current = practiceToken;
 
   const storageKey = useMemo(() => {
-    if (mode === 'archive') return playStateKey(game, `archive:${date}`);
+    if (mode === 'archive' && date) return playStateKey(game, `archive:${date}`);
     if (mode === 'practice' && practiceToken) {
       return playStateKey(game, `practice:${practiceToken}`);
     }
+    if (mode === 'daily' && date) return dailyPlayStateKey(game, date, difficulty);
     return playStateKey(game, mode);
-  }, [game, mode, date, practiceToken]);
+  }, [game, mode, date, practiceToken, difficulty]);
 
   useEffect(() => {
     setDifficulty(defaultDifficulty(game, searchParams.get('difficulty')));
@@ -445,7 +454,12 @@ export function GameHost({ mode }: { mode: GameMode }) {
                   : isGlyph
                     ? isValidGlyphSaved(saved)
                     : Boolean(saved.puzzle && saved.playState);
-        if (ok) {
+        if (
+          ok &&
+          isCurrentDatedSave(saved, date, saved.difficulty || difficulty, {
+            requireDate: mode === 'daily',
+          })
+        ) {
           const restored = isGlyph
             ? withGlyphHardMode(mod, saved.playState, hardModeRef.current)
             : saved.playState;
@@ -591,9 +605,19 @@ export function GameHost({ mode }: { mode: GameMode }) {
   useEffect(() => {
     if (loading || !puzzle || !playState) return;
     if (activeStorageKeyRef.current !== storageKey) return;
-    const payload: PersistedState = { puzzle, playState, difficulty, elapsedMs };
+    const payload: PersistedState = {
+      puzzle,
+      playState,
+      difficulty,
+      elapsedMs,
+      ...(date ? { date } : {}),
+      seed:
+        (mode === 'daily' || mode === 'archive') && date
+          ? dailySeed(game, date, difficulty)
+          : practiceToken ?? undefined,
+    };
     void savePlayState(storageKey, payload);
-  }, [puzzle, playState, difficulty, elapsedMs, storageKey, loading]);
+  }, [puzzle, playState, difficulty, elapsedMs, storageKey, loading, date, mode, game, practiceToken]);
 
   // Server upload only on board/progress changes - not every timer tick (rate-limit safe).
   useEffect(() => {
@@ -606,10 +630,15 @@ export function GameHost({ mode }: { mode: GameMode }) {
         playState,
         difficulty,
         elapsedMs: elapsedRef.current,
+        ...(date ? { date } : {}),
+        seed:
+          (mode === 'daily' || mode === 'archive') && date
+            ? dailySeed(game, date, difficulty)
+            : practiceToken ?? undefined,
       },
       computePlayProgressScore(game, playState),
     );
-  }, [puzzle, playState, difficulty, storageKey, loading, game]);
+  }, [puzzle, playState, difficulty, storageKey, loading, game, date, mode, practiceToken]);
 
   const sfxOptions = useMemo(
     () => ({
@@ -1012,24 +1041,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
     }
   }, [applyMove, gamePrefs.coachHints, gamePrefs.soundsEnabled, gamePrefs.tone, gamePrefs.volume]);
 
-  const onDifficultyChange = useCallback(
-    async (next: string) => {
-      if (next === difficulty) return;
-      setDifficulty(next);
-      await clearPlayStateSynced(storageKey);
-      activeStorageKeyRef.current = null;
-      setPuzzle(null);
-      setPlayState(null);
-      playStateRef.current = null;
-      setElapsedMs(0);
-      elapsedRef.current = 0;
-      setHintsUsed(0);
-      hintsUsedRef.current = 0;
-      moveCountRef.current = 0;
-      setGenerationEpoch((e) => e + 1);
-    },
-    [difficulty, storageKey],
-  );
+  const onDifficultyChange = useCallback((next: string) => {
+    if (next === difficulty) return;
+    setDifficulty(next);
+  }, [difficulty]);
 
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
   const solved = playState && gameModule ? gameModule.isSolved(playState) : false;

@@ -16,6 +16,7 @@ import {
 } from './catalogue-progress.js';
 import {
   clearPlayState,
+  isLegacyUndatedDailyKey,
   listAllPlayStates,
   savePlayState,
   type PersistedPlayState,
@@ -128,6 +129,7 @@ async function applyProgressSnapshot(snapshot: ProgressSnapshot): Promise<void> 
     await saveCatalogueProgressLocal(entry.gameId, entry.catalogVersion, entry.progress);
   }
   for (const ps of snapshot.playStates) {
+    if (isLegacyUndatedDailyKey(ps.storageKey)) continue;
     if (!isPersistedPlayState(ps.payload)) continue;
     await savePlayState(ps.storageKey, ps.payload);
   }
@@ -196,6 +198,7 @@ export async function syncProgressWithServer(userId: string): Promise<ProgressSn
   const localPlays = await listAllPlayStates();
   const playStates = [];
   for (const { key, value } of localPlays) {
+    if (isLegacyUndatedDailyKey(key)) continue;
     if (!isPersistedPlayState(value)) continue;
     const gameId = key.split(':')[0] ?? '';
     playStates.push({

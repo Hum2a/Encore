@@ -260,4 +260,4 @@ Add an ADR docs/decisions/0006-zip-solution-model.md (historical filename; see A
 3. **Hint tiers** — forced-move + reveal + one-step backtrack **shipped**.
 4. **Minimality target** — waypoint **floor + buffer** (not strict minimal).
 5. **Difficulty gate** — **soft** (size/clue/wall targets); see ADR 0006.
-6. **Daily seed source** — always `dailySeed(...)`; `daily_index` is archive/history metadata, not a generation override.
+6. **Daily seed source** — always `dailySeed(...)`; `daily_index` is archive/history metadata, not a generation override. Daily play-state keys include the UTC date and difficulty.

@@ -13,7 +13,7 @@ import { AdminOnline } from './routes/admin/online.js';
 import { AdminPlays } from './routes/admin/plays.js';
 import { AdminAnalytics } from './routes/admin/analytics.js';
 import { AdminContent } from './routes/admin/content.js';
-import { AdminGlyph } from './routes/admin/glyph.js';
+import { AdminDailies } from './routes/admin/dailies.js';
 import { AdminEmail } from './routes/admin/email.js';
 import { AdminContact } from './routes/admin/contact.js';
 import { AdminDevtools } from './routes/admin/devtools.js';
@@ -60,7 +60,8 @@ export function App() {
         <Route path="product" element={<AdminProduct />} />
         <Route path="product/visitors/:id" element={<AdminVisitor />} />
         <Route path="content" element={<AdminContent />} />
-        <Route path="glyph" element={<AdminGlyph />} />
+        <Route path="dailies" element={<AdminDailies />} />
+        <Route path="glyph" element={<AdminDailies />} />
         <Route path="email" element={<AdminEmail />} />
         <Route path="contact" element={<AdminContact />} />
         <Route path="devtools" element={<AdminDevtools />} />

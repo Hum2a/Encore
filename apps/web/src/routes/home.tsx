@@ -19,14 +19,20 @@ import {
   getCatalogueProgress,
 } from '../lib/catalogue-progress.js';
 import { enterDelay } from '../lib/enter-delay.js';
-import { loadPlayState, playStateKey, type PersistedPlayState } from '../lib/play-state-db.js';
+import {
+  dailyPlayStateKey,
+  isCurrentDatedSave,
+  loadPlayState,
+  utcTodayIso,
+  type PersistedPlayState,
+} from '../lib/play-state-db.js';
 import { useProgressEpoch } from '../lib/use-progress-epoch.js';
 import { canAccessAdminPanel, parseRole } from '@encore/shared';
 import { getLastSeenWhatsNew, type WhatsNewEntry } from '../lib/whats-new.js';
 
 /** Match game-host / archive daily date (UTC calendar day). */
 function todayIso(): string {
-  return new Date().toISOString().slice(0, 10);
+  return utcTodayIso();
 }
 
 function formatTodayLabel(iso: string): { short: string; long: string } {
@@ -60,10 +66,13 @@ function TodayTile({ gameId }: { gameId: string }) {
       try {
         const [mod, saved] = await Promise.all([
           loadGameModule(gameId),
-          loadPlayState<PersistedPlayState>(playStateKey(gameId, 'daily')),
+          loadPlayState<PersistedPlayState>(dailyPlayStateKey(gameId, iso, 'easy')),
         ]);
         if (cancelled) return;
-        if (!saved?.playState) {
+        if (
+          !saved?.playState ||
+          !isCurrentDatedSave(saved, iso, saved.difficulty || 'easy', { requireDate: true })
+        ) {
           setCleared(false);
           return;
         }

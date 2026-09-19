@@ -126,7 +126,7 @@ npm run pool:validate
 npm run weave:catalogue
 ```
 
-Catalogue artifact: `apps/web/public/catalogues/weave-v1.json`. Daily/practice can also resolve via `GET /v1/puzzles/weave` from `daily_index` / `puzzle_pool` when Neon is populated (`--write-db` / `--pin-days` on pool:generate). Client generation remains available as a seed fallback.
+Catalogue artifact: `apps/web/public/catalogues/weave-v1.json`. Live daily/archive play uses `dailySeed` in the generate worker (same as Stitch). `GET /v1/puzzles/weave` and `puzzle_pool` / `daily_index` are unused on the player path.
 
 ### Stitch catalogue
 
@@ -251,7 +251,7 @@ Contact submissions are staff-only (`contact_submissions`, FORCE RLS, no `encore
 
 Password sign-in requires a verified email. Passwords: min 8 / max 128 + HIBP. Lockout: 10 failures / 10 minutes per email+IP. BA sessions expire in ~24 hours with `updateAge` rotation (5m); the web keepalive pings `/v1/auth/me` while the tab is visible and that endpoint forwards Better Auth `Set-Cookie` headers so the browser cookie jar stays warm. Canonical host is apex `encore.casa` (`www` → apex). Staging Worker crons are off. Anon play sessions (`encore_session` / `POST /v1/session`) stay separate from Better Auth sessions.
 
-Stitch dailies always use `dailySeed(gameId, date, difficulty)` in the generate worker. Rows in `daily_index` are optional archive/history metadata and do **not** override client generation.
+Stitch, Quilt, Weave, Lattice, and Glyph dailies use `dailySeed(gameId, date, difficulty)` in the generate worker. Play-state keys include that UTC date and difficulty. Glyph may honor `glyph_daily_overrides` via `GET /v1/puzzles/:game`. `daily_index` does **not** override client generation.
 
 In `ENVIRONMENT=development` without `RESEND_API_KEY`, auth links are logged to the Worker console (dev from may be `onboarding@resend.dev`). Staging/production must send from `@encore.casa` only.
 

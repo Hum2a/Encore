@@ -22,4 +22,7 @@ Encore puzzles must be byte-identical across devices, rebuilds, and time. Daily,
 
 - No puzzle storage for Stitch/Quilt; infinite practice is free.
 - Golden snapshot tests guard generator drift.
-- Weave is the exception: offline pool indexed by date, still deterministic per pool entry.
+
+## Addendum (2026-09-19)
+
+Live dailies for Stitch, Quilt, Weave, Lattice, and Glyph are `dailySeed(gameId, utcIsoDate, difficulty)` plus client `generate`. Weave's `puzzle_pool` / `daily_index` are not used on the play path. Glyph staff overrides remain in `glyph_daily_overrides`. Daily IndexedDB keys include the UTC date and difficulty so a leftover save cannot become tomorrow's board.

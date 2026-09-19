@@ -4,12 +4,14 @@
     "date": "2026-09-19",
     "added": [
       "Glyph Quad through Glyph Octo - up to eight boards at once (beta)",
-      "Larger Glyph word lists and a staff daily calendar with overrides"
+      "Larger Glyph word lists and a staff daily calendar with overrides",
+      "Admin Dailies calendar for every game"
     ],
     "changed": [
       "Letter guess home is a compact tile grid",
       "Family labels note Like Wordle and Like LinkedIn puzzles",
-      "Glyph secrets use the full dictionary, not a smaller answer subset"
+      "Glyph secrets use the full dictionary, not a smaller answer subset",
+      "Daily boards are keyed by UTC date so every player shares today's puzzle"
     ]
   },
   {
