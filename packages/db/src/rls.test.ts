@@ -16,6 +16,7 @@ const EXPECTED_TABLES = [
   'streaks',
   'puzzle_pool',
   'daily_index',
+  'glyph_daily_overrides',
   'auth_session',
   'auth_account',
   'auth_verification',
@@ -104,6 +105,8 @@ describe('RLS policy catalog', () => {
     expect(names).toContain('sessions:sessions_select');
     expect(names).toContain('streaks:streaks_tenant');
     expect(names).toContain('puzzle_pool:puzzle_pool_read');
+    expect(names).toContain('glyph_daily_overrides:glyph_daily_overrides_read');
+    expect(names).toContain('glyph_daily_overrides:glyph_daily_overrides_service');
     expect(names).toContain('users:users_update');
     expect(names).toContain('auth_account:auth_account_deny_app');
     expect(names).toContain('auth_session:auth_session_deny_app');
@@ -233,6 +236,32 @@ describe('RLS isolation (PGlite / encore_app)', () => {
     await asEncoreApp(client, sessionA, async () => {
       const rows = await client.query(`SELECT id FROM plays WHERE id = '${playId}'::uuid`);
       expect(rows.rows).toHaveLength(1);
+    });
+
+    await client.close();
+  });
+
+  it('lets encore_app read glyph_daily_overrides but not write them', async () => {
+    const client = await bootPgliteWithPolicies();
+    const sessionA = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+
+    await client.exec(`INSERT INTO sessions (id) VALUES ('${sessionA}'::uuid)`);
+    await client.exec(`
+      INSERT INTO glyph_daily_overrides (game_id, play_date, difficulty, answers, encoded)
+      VALUES ('glyph', '2026-09-19', 'easy', ARRAY['CRANE'], 'G2|5|1|6|2|CRANE')
+    `);
+
+    await asEncoreApp(client, sessionA, async () => {
+      const rows = await client.query(
+        `SELECT encoded FROM glyph_daily_overrides WHERE game_id = 'glyph'`,
+      );
+      expect(rows.rows).toHaveLength(1);
+      await expect(
+        client.exec(`
+          INSERT INTO glyph_daily_overrides (game_id, play_date, difficulty, answers, encoded)
+          VALUES ('glyph', '2026-09-20', 'easy', ARRAY['SLATE'], 'G2|5|1|6|2|SLATE')
+        `),
+      ).rejects.toThrow();
     });
 
     await client.close();

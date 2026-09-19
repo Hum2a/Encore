@@ -18,6 +18,7 @@
     "@encore/analytics": "*",
     "@encore/db": "*",
     "@encore/engine-core": "*",
+    "@encore/game-glyph": "*",
     "@encore/shared": "*",
     "@neondatabase/serverless": "^1.0.1",
     "better-auth": "^1.6.25",

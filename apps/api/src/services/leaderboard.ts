@@ -1,5 +1,6 @@
 import type { Pool } from '@neondatabase/serverless';
 import type { Difficulty } from '@encore/shared';
+import { glyphCatalogueVersion, parseGlyphCatalogueToken } from '@encore/game-glyph';
 import { type QueryFn, withAdminDb, withRls } from '../db/client.js';
 
 /** L1 floor: reject impossibly fast full-board clears. */
@@ -28,16 +29,17 @@ export interface LeaderboardEntry {
 export function parseCuratedCatalogueSeed(
   seed: string,
 ): { catalogVersion: string; token: string } | null {
-  const m = /^(stitch|weave|quilt|lattice|glyph-duo|glyph-trio|glyph):practice:(.+)$/.exec(seed);
+  const m = /^(stitch|weave|quilt|lattice|glyph(?:-(?:duo|trio|quad|quint|hex|sept|octo))?):practice:(.+)$/.exec(
+    seed,
+  );
   if (!m) return null;
   const token = m[2]!;
   if (token.startsWith('stitch-cat-v2-')) return { catalogVersion: 'stitch-v2', token };
   if (token.startsWith('weave-cat-v1-')) return { catalogVersion: 'weave-v1', token };
   if (token.startsWith('quilt-cat-v1-')) return { catalogVersion: 'quilt-v1', token };
   if (token.startsWith('lattice-cat-v1-')) return { catalogVersion: 'lattice-v1', token };
-  if (token.startsWith('glyph-duo-cat-v1-')) return { catalogVersion: 'glyph-duo-v1', token };
-  if (token.startsWith('glyph-trio-cat-v1-')) return { catalogVersion: 'glyph-trio-v1', token };
-  if (token.startsWith('glyph-cat-v1-')) return { catalogVersion: 'glyph-v1', token };
+  const glyph = parseGlyphCatalogueToken(token);
+  if (glyph) return { catalogVersion: glyph.catalogVersion, token };
   return null;
 }
 
@@ -46,10 +48,7 @@ export function catalogVersionForToken(token: string): string | null {
   if (token.startsWith('weave-cat-v1-')) return 'weave-v1';
   if (token.startsWith('quilt-cat-v1-')) return 'quilt-v1';
   if (token.startsWith('lattice-cat-v1-')) return 'lattice-v1';
-  if (token.startsWith('glyph-duo-cat-v1-')) return 'glyph-duo-v1';
-  if (token.startsWith('glyph-trio-cat-v1-')) return 'glyph-trio-v1';
-  if (token.startsWith('glyph-cat-v1-')) return 'glyph-v1';
-  return null;
+  return parseGlyphCatalogueToken(token)?.catalogVersion ?? null;
 }
 
 export async function getLeaderboardProfile(pool: Pool, userId: string) {
@@ -354,13 +353,9 @@ export async function listLeaderboard(
               ? 'quilt-v1'
               : opts.gameId === 'lattice'
                 ? 'lattice-v1'
-                : opts.gameId === 'glyph'
-                  ? 'glyph-v1'
-                  : opts.gameId === 'glyph-duo'
-                    ? 'glyph-duo-v1'
-                    : opts.gameId === 'glyph-trio'
-                      ? 'glyph-trio-v1'
-                      : null);
+                : opts.gameId.startsWith('glyph')
+                  ? glyphCatalogueVersion(opts.gameId)
+                  : null);
       if (!catalogVersion) throw new Error('catalogVersion required for catalogue_stats board');
       const params: unknown[] = [opts.gameId, catalogVersion, limit];
       let friendClause = '';

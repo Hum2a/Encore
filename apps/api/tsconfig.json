@@ -12,6 +12,7 @@
     { "path": "../../packages/shared" },
     { "path": "../../packages/analytics" },
     { "path": "../../packages/db" },
-    { "path": "../../packages/engine-core" }
+    { "path": "../../packages/engine-core" },
+    { "path": "../../packages/game-glyph" }
   ]
 }

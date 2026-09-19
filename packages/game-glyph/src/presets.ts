@@ -1,4 +1,12 @@
-export type GlyphPresetId = 'classic' | 'duo' | 'trio';
+export type GlyphPresetId =
+  | 'classic'
+  | 'duo'
+  | 'trio'
+  | 'quad'
+  | 'quint'
+  | 'hex'
+  | 'sept'
+  | 'octo';
 
 export interface GlyphPreset {
   readonly id: GlyphPresetId;
@@ -9,37 +17,37 @@ export interface GlyphPreset {
   readonly maxGuesses: number;
 }
 
+function preset(
+  id: GlyphPresetId,
+  gameId: string,
+  displayName: string,
+  boardCount: number,
+): GlyphPreset {
+  return {
+    id,
+    gameId,
+    displayName,
+    wordLength: 5,
+    boardCount,
+    maxGuesses: 5 + boardCount,
+  };
+}
+
 export const GLYPH_PRESETS: Record<GlyphPresetId, GlyphPreset> = {
-  classic: {
-    id: 'classic',
-    gameId: 'glyph',
-    displayName: 'Glyph',
-    wordLength: 5,
-    boardCount: 1,
-    maxGuesses: 6,
-  },
-  duo: {
-    id: 'duo',
-    gameId: 'glyph-duo',
-    displayName: 'Glyph Duo',
-    wordLength: 5,
-    boardCount: 2,
-    maxGuesses: 7,
-  },
-  trio: {
-    id: 'trio',
-    gameId: 'glyph-trio',
-    displayName: 'Glyph Trio',
-    wordLength: 5,
-    boardCount: 3,
-    maxGuesses: 8,
-  },
+  classic: preset('classic', 'glyph', 'Glyph', 1),
+  duo: preset('duo', 'glyph-duo', 'Glyph Duo', 2),
+  trio: preset('trio', 'glyph-trio', 'Glyph Trio', 3),
+  quad: preset('quad', 'glyph-quad', 'Glyph Quad', 4),
+  quint: preset('quint', 'glyph-quint', 'Glyph Quint', 5),
+  hex: preset('hex', 'glyph-hex', 'Glyph Hex', 6),
+  sept: preset('sept', 'glyph-sept', 'Glyph Sept', 7),
+  octo: preset('octo', 'glyph-octo', 'Glyph Octo', 8),
 };
 
 export const GLYPH_GAME_IDS = Object.values(GLYPH_PRESETS).map((p) => p.gameId);
 
 export function isGlyphGameId(gameId: string): boolean {
-  return GLYPH_GAME_IDS.includes(gameId);
+  return (GLYPH_GAME_IDS as readonly string[]).includes(gameId);
 }
 
 export function presetForGameId(gameId: string): GlyphPreset | undefined {

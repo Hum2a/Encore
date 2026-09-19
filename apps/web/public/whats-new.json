@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.2.2",
+    "date": "2026-09-19",
+    "added": [
+      "Glyph Quad through Glyph Octo - up to eight boards at once (beta)",
+      "Larger Glyph word lists and a staff daily calendar with overrides"
+    ],
+    "changed": [
+      "Letter guess home is a compact tile grid",
+      "Family labels note Like Wordle and Like LinkedIn puzzles"
+    ]
+  },
+  {
     "version": "0.2.1",
     "date": "2026-09-18",
     "added": [

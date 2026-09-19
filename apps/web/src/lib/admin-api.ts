@@ -182,4 +182,47 @@ export const adminApi = {
       method: 'PUT',
       body: JSON.stringify(body),
     }),
+  glyphCalendar: (game: string, difficulty: string, from?: string, to?: string) => {
+    const qs = new URLSearchParams({ game, difficulty });
+    if (from) qs.set('from', from);
+    if (to) qs.set('to', to);
+    return adminFetch<{
+      ok: true;
+      games: string[];
+      gameId: string;
+      difficulty: string;
+      from: string;
+      to: string;
+      days: Array<{
+        date: string;
+        seed: string;
+        answers: string[];
+        encoded: string;
+        override: {
+          answers: string[];
+          encoded: string;
+          note: string | null;
+          updatedAt: string;
+          updatedBy: string | null;
+        } | null;
+      }>;
+    }>(`/glyph/calendar?${qs}`);
+  },
+  glyphOverride: (body: {
+    gameId: string;
+    date: string;
+    difficulty: string;
+    answers: string[];
+    note?: string | null;
+    allowValidityOnly?: boolean;
+  }) =>
+    adminFetch<{ ok: true; encoded: string; answers: string[] }>('/glyph/daily', {
+      method: 'PUT',
+      body: JSON.stringify(body),
+    }),
+  glyphClearOverride: (game: string, date: string, difficulty: string) =>
+    adminFetch<{ ok: true }>(
+      `/glyph/daily?game=${encodeURIComponent(game)}&date=${encodeURIComponent(date)}&difficulty=${encodeURIComponent(difficulty)}`,
+      { method: 'DELETE' },
+    ),
 };

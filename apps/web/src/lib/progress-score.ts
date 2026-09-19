@@ -1,3 +1,5 @@
+import { isGlyphGameId } from '@encore/game-glyph';
+
 /** Client-side progressScore for play-state merge (higher = more progress). */
 
 function rectArea(rect: {
@@ -54,7 +56,7 @@ export function computePlayProgressScore(gameId: string, playState: unknown): nu
     return cells;
   }
 
-  if (gameId === 'glyph' || gameId === 'glyph-duo' || gameId === 'glyph-trio') {
+  if (isGlyphGameId(gameId)) {
     const guesses = s.guesses;
     const draft = typeof s.draft === 'string' ? s.draft.length : 0;
     return (Array.isArray(guesses) ? guesses.length : 0) * 10 + draft;

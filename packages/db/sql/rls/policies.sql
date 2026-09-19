@@ -19,6 +19,7 @@ GRANT encore_app TO CURRENT_USER;
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
   sessions, users, plays, streaks, puzzle_pool, daily_index
 TO encore_app;
+GRANT SELECT ON TABLE glyph_daily_overrides TO encore_app;
 
 REVOKE ALL PRIVILEGES ON TABLE auth_session, auth_account, auth_verification FROM encore_app;
 REVOKE ALL PRIVILEGES ON TABLE admin_audit, email_events, auth_login_attempts, two_factor, passkey FROM encore_app;
@@ -116,6 +117,17 @@ DROP POLICY IF EXISTS daily_index_read ON daily_index;
 CREATE POLICY daily_index_read ON daily_index FOR SELECT USING (
   NULLIF(current_setting('app.current_session', true), '') IS NOT NULL
 );
+
+ALTER TABLE glyph_daily_overrides ENABLE ROW LEVEL SECURITY;
+ALTER TABLE glyph_daily_overrides FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS glyph_daily_overrides_read ON glyph_daily_overrides;
+DROP POLICY IF EXISTS glyph_daily_overrides_service ON glyph_daily_overrides;
+CREATE POLICY glyph_daily_overrides_read ON glyph_daily_overrides FOR SELECT TO encore_app USING (
+  NULLIF(current_setting('app.current_session', true), '') IS NOT NULL
+);
+CREATE POLICY glyph_daily_overrides_service ON glyph_daily_overrides FOR ALL
+  USING (current_user IS DISTINCT FROM 'encore_app')
+  WITH CHECK (current_user IS DISTINCT FROM 'encore_app');
 
 -- ── Better Auth secrets: FORCE RLS + service allow; encore_app has NO GRANT ─
 -- Owner/service pool uses these policies under FORCE RLS. encore_app is blocked

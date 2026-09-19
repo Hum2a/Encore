@@ -41,5 +41,18 @@ export {
   glyphGameModule,
   glyphDuoGameModule,
   glyphTrioGameModule,
+  glyphQuadGameModule,
+  glyphQuintGameModule,
+  glyphHexGameModule,
+  glyphSeptGameModule,
+  glyphOctoGameModule,
+  GLYPH_MODULES,
 } from './glyph-game-module.js';
+export {
+  validateGlyphOverride,
+  normalizeGlyphWord,
+  type GlyphOverrideResult,
+  type GlyphOverrideErrorCode,
+} from './override.js';
+export { glyphCatalogueVersion, parseGlyphCatalogueToken } from './catalogue-token.js';
 export { glyphShareGrid, glyphScoreLabel } from './share.js';

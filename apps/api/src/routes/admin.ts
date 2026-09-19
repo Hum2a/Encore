@@ -76,6 +76,13 @@ import {
   sendVerificationEmail,
 } from '../services/email.js';
 import { webOrigin } from '../env.js';
+import {
+  clearGlyphOverride,
+  defaultGlyphCalendarRange,
+  listGlyphCalendar,
+  upsertGlyphOverride,
+} from '../services/glyph-dailies.js';
+import { GLYPH_GAME_IDS, isGlyphGameId } from '@encore/game-glyph';
 
 type AdminEnv = {
   Bindings: ApiEnv;
@@ -610,6 +617,75 @@ admin.patch('/contact/:id', async (c) => {
   const row = await updateContactStatus(c.get('db'), actorId, c.req.param('id'), parsed.data);
   if (!row) return c.json({ error: 'Not found' }, 404);
   return c.json({ ok: true as const, submission: row });
+});
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const DIFFS = new Set(['easy', 'medium', 'hard']);
+
+admin.get('/glyph/calendar', async (c) => {
+  const gameId = c.req.query('game') || 'glyph';
+  const difficulty = c.req.query('difficulty') || 'easy';
+  if (!isGlyphGameId(gameId) || !DIFFS.has(difficulty)) {
+    return c.json({ error: 'Invalid game or difficulty' }, 400);
+  }
+  const range = defaultGlyphCalendarRange();
+  const from = c.req.query('from') || range.from;
+  const to = c.req.query('to') || range.to;
+  if (!ISO_DATE.test(from) || !ISO_DATE.test(to) || from > to) {
+    return c.json({ error: 'Invalid date range' }, 400);
+  }
+  const data = await listGlyphCalendar(c.get('db'), gameId, difficulty, from, to);
+  return c.json({ ok: true as const, games: GLYPH_GAME_IDS, ...data });
+});
+
+admin.put('/glyph/daily', async (c) => {
+  const actorId = c.get('userId');
+  if (!actorId) return c.json({ error: 'Unauthorized' }, 401);
+  const body = (await c.req.json().catch(() => ({}))) as {
+    gameId?: string;
+    date?: string;
+    difficulty?: string;
+    answers?: string[];
+    note?: string | null;
+    allowValidityOnly?: boolean;
+  };
+  if (!body.gameId || !isGlyphGameId(body.gameId) || !body.date || !ISO_DATE.test(body.date)) {
+    return c.json({ error: 'Invalid game or date' }, 400);
+  }
+  if (!body.difficulty || !DIFFS.has(body.difficulty) || !Array.isArray(body.answers)) {
+    return c.json({ error: 'Invalid difficulty or answers' }, 400);
+  }
+  try {
+    const result = await upsertGlyphOverride(c.get('db'), actorId, {
+      gameId: body.gameId,
+      date: body.date,
+      difficulty: body.difficulty,
+      answers: body.answers,
+      note: body.note ?? null,
+      allowValidityOnly: Boolean(body.allowValidityOnly),
+    });
+    return c.json(result);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Override failed';
+    const code = (err as { code?: string }).code;
+    const status = code === 'unknown' || code === 'not-answer' || code === 'count' || code === 'unique' || code === 'shape'
+      ? 400
+      : 500;
+    return c.json({ error: message, code }, status);
+  }
+});
+
+admin.delete('/glyph/daily', async (c) => {
+  const actorId = c.get('userId');
+  if (!actorId) return c.json({ error: 'Unauthorized' }, 401);
+  const gameId = c.req.query('game') || '';
+  const date = c.req.query('date') || '';
+  const difficulty = c.req.query('difficulty') || '';
+  if (!isGlyphGameId(gameId) || !ISO_DATE.test(date) || !DIFFS.has(difficulty)) {
+    return c.json({ error: 'Invalid game, date, or difficulty' }, 400);
+  }
+  await clearGlyphOverride(c.get('db'), actorId, gameId, date, difficulty);
+  return c.json({ ok: true as const });
 });
 
 export { admin as adminRoutes };

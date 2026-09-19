@@ -21,7 +21,9 @@
     "@encore/engine-core": "*"
   },
   "devDependencies": {
+    "norvig-frequencies": "^0.0.0",
     "typescript": "^5.8.3",
-    "vitest": "^3.1.4"
+    "vitest": "^3.1.4",
+    "wordlist-english": "^1.2.1"
   }
 }

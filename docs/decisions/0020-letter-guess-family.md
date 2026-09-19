@@ -15,14 +15,19 @@ Third-party puzzle product names, official word lists, and trademarked greens/ye
 ## Decision
 
 - **Family split on the home page:** player catalog entries carry `family: 'letter-guess' | 'grid-logic'`. Home renders **Letter guess** then **Grid logic**. Hero eyebrow is **Daily puzzles**.
-- **Glyph naming:** classic `glyph` (5 letters, 1 board, 6 guesses), `glyph-duo` (2 boards, 7), `glyph-trio` (3 boards, 8). Formula `maxGuesses = wordLength + boardCount`. No `*dle` product names in UI, emails, meta, comments, or specs.
-- **One package, three modules:** `@encore/game-glyph` exports `createGlyphModule` plus three `GameModule` instances. Separate ids so daily seed, streak, catalogue, and play-state stay independent.
+- **Glyph naming:** eight catalog ids, `maxGuesses = 5 + boardCount` (classic 6 through Octo 13). No `*dle` product names in UI, emails, meta, comments, or specs. Home family ledes may say **Like Wordle** / **Like LinkedIn puzzles** for orientation only - not as game titles, and without third-party logos, colours, or official lists.
+- **One package, eight modules:** `@encore/game-glyph` exports `createGlyphModule` plus eight `GameModule` instances. Separate ids so daily seed, streak, catalogue, and play-state stay independent.
 - **Engine fail path:** `MoveResult.failed` and optional `GameModule.isFailed`. Grid games stay unchanged. Daily fail resets `current_streak` to 0.
-- **Dictionaries and colours:** SCOWL-derived answer / validity lists with attribution. UI uses `--encore-success` and `--encore-glyph-present`, not third-party greens/yellows. Share grids may use the common Unicode square convention.
-- **Launch gate:** one beta flag `catalog.glyph` unlocks all three variants (same pattern as `catalog.lattice`).
+- **Dictionaries and colours:** vendored SCOWL (wordlist-english) + Norvig frequency ranks, frozen at `generatorVersion` 2. UI uses `--encore-success` and `--encore-glyph-present`, not third-party greens/yellows. Share grids may use the common Unicode square convention.
+- **Launch gate:** one beta flag `catalog.glyph` unlocks all eight variants (same pattern as `catalog.lattice`).
+- **Staff dailies:** `glyph_daily_overrides` plus `/admin/glyph`. Players fetch `GET /v1/puzzles/:game` for an override encoded puzzle; 404 falls back to client `generate`. In-progress saves are never replaced.
 
 ## Consequences
 
 - Adding a later board-count preset is one row in `GLYPH_PRESETS`, one catalog entry, one `registerGame`, and a catalogue generate.
 - Stats treat `played` as completed + failed and may include a guess histogram.
 - Host input for this family is chrome keys + `window` keydown, not `usePointerInput` and not the OS software keyboard.
+
+## Addendum (2026-09-19)
+
+Product-owner exception to ADR 0003: analog category copy is allowed on the home family ledes (`Like Wordle`, `Like LinkedIn puzzles`). Titles stay Glyph / Glyph Duo / ... / Glyph Octo. No third-party logos, colours, official lists, or renaming our games.

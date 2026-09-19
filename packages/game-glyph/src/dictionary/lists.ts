@@ -7,7 +7,7 @@ const VALIDITY_SET = new Set(VALIDITY_WORDS);
 const EASY_END = Math.floor(ANSWER_WORDS.length * 0.4);
 const MEDIUM_END = Math.floor(ANSWER_WORDS.length * 0.75);
 
-/** Frequency-style bands: earlier SCOWL-common entries are easier. */
+/** Frequency-style bands: earlier Norvig-ranked entries are easier. */
 export function answersForDifficulty(difficulty: Difficulty): readonly string[] {
   if (difficulty === 'easy') return ANSWER_WORDS.slice(0, EASY_END);
   if (difficulty === 'hard') return ANSWER_WORDS.slice(MEDIUM_END);

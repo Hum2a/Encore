@@ -470,26 +470,30 @@ const GLYPH_INTRO: GameIntro = {
   Diagram: GlyphDiagram,
 };
 
+const BOARD_COUNT_WORDS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'] as const;
+
+function glyphMultiIntro(boardCount: number): GameIntro {
+  const word = BOARD_COUNT_WORDS[boardCount - 1] ?? String(boardCount);
+  return {
+    ...GLYPH_INTRO,
+    steps: [
+      `One guess is marked on ${word} hidden words at once.`,
+      'Teal is the right letter in the right place. Amber is in the word, wrong place.',
+      'A solved board locks. Keep guessing for the rest.',
+      'Clear every board before the rows run out.',
+    ],
+  };
+}
+
 const INTROS: Record<string, GameIntro> = {
   glyph: GLYPH_INTRO,
-  'glyph-duo': {
-    ...GLYPH_INTRO,
-    steps: [
-      'One guess is marked on two hidden words at once.',
-      'Teal is the right letter in the right place. Amber is in the word, wrong place.',
-      'A solved board locks. Keep guessing for the rest.',
-      'Clear every board before the rows run out.',
-    ],
-  },
-  'glyph-trio': {
-    ...GLYPH_INTRO,
-    steps: [
-      'One guess is marked on three hidden words at once.',
-      'Teal is the right letter in the right place. Amber is in the word, wrong place.',
-      'A solved board locks. Keep guessing for the rest.',
-      'Clear every board before the rows run out.',
-    ],
-  },
+  'glyph-duo': glyphMultiIntro(2),
+  'glyph-trio': glyphMultiIntro(3),
+  'glyph-quad': glyphMultiIntro(4),
+  'glyph-quint': glyphMultiIntro(5),
+  'glyph-hex': glyphMultiIntro(6),
+  'glyph-sept': glyphMultiIntro(7),
+  'glyph-octo': glyphMultiIntro(8),
   stitch: {
     familiar: 'Same idea as the numbered path-fill dailies you’ve seen elsewhere.',
     steps: [

@@ -1,8 +1,8 @@
 /** Glyph - letter-mark daily. Own IP; not third-party branded. */
 
-export const GENERATOR_VERSION = 1;
+export const GENERATOR_VERSION = 2;
 export const MIN_DECODE_VERSION = 1;
-export const GUESS_LIST_VERSION = 1;
+export const GUESS_LIST_VERSION = 2;
 export const WORD_LENGTH = 5;
 
 export type GlyphMark = 'correct' | 'present' | 'absent';

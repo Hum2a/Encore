@@ -1108,6 +1108,80 @@ body {
   color: var(--encore-muted);
 }
 
+.home-games__family-analog {
+  margin: 0 0 0.85rem;
+  color: var(--encore-muted);
+  font-size: 0.92rem;
+}
+
+.home-letter-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.home-letter-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  min-height: 7.5rem;
+  padding: 0.9rem 0.95rem;
+  border: 1px solid var(--encore-border);
+  border-radius: 1rem;
+  background: var(--encore-surface);
+  overflow: hidden;
+}
+
+.home-letter-tile__name {
+  margin: 0;
+  font-family: var(--encore-font-display);
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.home-letter-tile__meta {
+  margin: 0.2rem 0 0;
+  color: var(--encore-muted);
+  font-size: 0.82rem;
+}
+
+.home-letter-tile__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.home-letter-tile__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--encore-border);
+  background: var(--encore-surface-elevated);
+  color: var(--encore-ink);
+  font-size: 0.85rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.home-letter-tile--soon {
+  opacity: 0.72;
+}
+
+@media (max-width: 720px) {
+  .home-letter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .home-games__list {
   list-style: none;
   margin: 0;
@@ -3338,6 +3412,31 @@ body {
   margin-bottom: 1.5rem;
 }
 
+.admin-glyph__tab--active {
+  border-color: var(--encore-ink);
+  font-weight: 700;
+}
+
+.admin-glyph__sheet {
+  max-width: 28rem;
+}
+
+.admin-glyph__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0.55rem 0;
+  font-size: 0.9rem;
+}
+
+.admin-glyph__check {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.5rem 0 0.75rem;
+  font-size: 0.88rem;
+}
+
 .admin-toolbar input,
 .admin-toolbar select,
 .admin-page input,
@@ -5529,10 +5628,40 @@ a.admin-id-chip:hover {
 }
 
 .glyph-boards {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   justify-content: center;
-  gap: 1rem;
+  justify-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  --glyph-tile: 2.7rem;
+}
+
+.glyph-boards--1 {
+  grid-template-columns: max-content;
+}
+
+.glyph-boards--2,
+.glyph-boards--3 {
+  grid-template-columns: repeat(2, max-content);
+}
+
+.glyph-boards--3 {
+  --glyph-tile: 2.35rem;
+}
+
+.glyph-boards--4,
+.glyph-boards--5 {
+  grid-template-columns: repeat(4, max-content);
+  --glyph-tile: 2.05rem;
+  gap: 0.55rem;
+}
+
+.glyph-boards--6,
+.glyph-boards--7,
+.glyph-boards--8 {
+  grid-template-columns: repeat(4, max-content);
+  --glyph-tile: 1.65rem;
+  gap: 0.45rem;
 }
 
 .glyph-grid {
@@ -5551,12 +5680,12 @@ a.admin-id-chip:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.7rem;
-  height: 2.7rem;
+  width: var(--glyph-tile, 2.7rem);
+  height: var(--glyph-tile, 2.7rem);
   border: 2px solid var(--encore-border);
   border-radius: 0.35rem;
   font-family: var(--encore-font-ui);
-  font-size: 1.25rem;
+  font-size: calc(var(--glyph-tile, 2.7rem) * 0.46);
   font-weight: 700;
   text-transform: uppercase;
   color: var(--encore-ink);
@@ -5669,9 +5798,31 @@ a.admin-id-chip:hover {
 
 @media (max-width: 640px) {
   .glyph-tile {
-    width: 2.15rem;
-    height: 2.15rem;
-    font-size: 1.05rem;
+    width: var(--glyph-tile, 2.15rem);
+    height: var(--glyph-tile, 2.15rem);
+    font-size: calc(var(--glyph-tile, 2.15rem) * 0.48);
+  }
+
+  .glyph-boards--2,
+  .glyph-boards--3,
+  .glyph-boards--4,
+  .glyph-boards--5,
+  .glyph-boards--6,
+  .glyph-boards--7,
+  .glyph-boards--8 {
+    grid-template-columns: repeat(2, max-content);
+  }
+
+  .glyph-boards--4,
+  .glyph-boards--5 {
+    --glyph-tile: 1.85rem;
+  }
+
+  .glyph-boards--6,
+  .glyph-boards--7,
+  .glyph-boards--8 {
+    --glyph-tile: 1.45rem;
+    gap: 0.35rem;
   }
 
   .glyph-board--assistive .glyph-tile {

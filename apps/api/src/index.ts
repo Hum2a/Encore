@@ -30,6 +30,8 @@ import { securityHeaders } from './middleware/security-headers.js';
 import { startPlay, completePlay, failPlay, getPlayById } from './services/plays.js';
 import { getStats, getArchive } from './services/stats.js';
 import { fetchDailyPuzzle, fetchPracticePuzzle } from './services/puzzles.js';
+import { fetchGlyphOverride } from './services/glyph-dailies.js';
+import { isGlyphGameId } from '@encore/game-glyph';
 import { ClaimConflictError, claimSession } from './services/auth.js';
 import { createAuth } from './auth/auth.js';
 import { forwardSessionCookies } from './auth/forward-session-cookies.js';
@@ -303,6 +305,15 @@ app.get('/v1/puzzles/:game', async (c) => {
   const db = c.get('db');
   const sessionId = c.get('sessionId');
   const userId = c.get('userId');
+
+  if (isGlyphGameId(gameId)) {
+    if ((mode === 'daily' || mode === 'archive') && date) {
+      const puzzle = await fetchGlyphOverride(db, sessionId, userId, gameId, date, difficulty);
+      if (!puzzle) return c.json({ error: 'No daily puzzle' }, 404);
+      return c.json(puzzle);
+    }
+    return c.json({ error: 'mode+date required for Glyph dailies' }, 400);
+  }
 
   if (mode === 'practice' && token) {
     const puzzle = await fetchPracticePuzzle(db, sessionId, userId, gameId, difficulty, token);

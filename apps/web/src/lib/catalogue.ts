@@ -4,6 +4,7 @@ import {
   catalogueVersionForGame,
   type CatalogueProgress,
 } from './catalogue-progress.js';
+import { parseGlyphCatalogueToken } from '@encore/game-glyph';
 
 export type CatalogueDifficulty = 'easy' | 'medium' | 'hard';
 
@@ -38,9 +39,14 @@ const CATALOGUE_PATH: Record<string, string> = {
   weave: '/catalogues/weave-v1.json',
   quilt: '/catalogues/quilt-v1.json',
   lattice: '/catalogues/lattice-v1.json',
-  glyph: '/catalogues/glyph-v1.json',
-  'glyph-duo': '/catalogues/glyph-duo-v1.json',
-  'glyph-trio': '/catalogues/glyph-trio-v1.json',
+  glyph: '/catalogues/glyph-v2.json',
+  'glyph-duo': '/catalogues/glyph-duo-v2.json',
+  'glyph-trio': '/catalogues/glyph-trio-v2.json',
+  'glyph-quad': '/catalogues/glyph-quad-v2.json',
+  'glyph-quint': '/catalogues/glyph-quint-v2.json',
+  'glyph-hex': '/catalogues/glyph-hex-v2.json',
+  'glyph-sept': '/catalogues/glyph-sept-v2.json',
+  'glyph-octo': '/catalogues/glyph-octo-v2.json',
 };
 
 export function hasGameCatalogue(gameId: string): boolean {
@@ -168,9 +174,7 @@ export function isCuratedCatalogueToken(token: string): boolean {
     token.startsWith('weave-cat-v1-') ||
     token.startsWith('quilt-cat-v1-') ||
     token.startsWith('lattice-cat-v1-') ||
-    token.startsWith('glyph-cat-v1-') ||
-    token.startsWith('glyph-duo-cat-v1-') ||
-    token.startsWith('glyph-trio-cat-v1-')
+    Boolean(parseGlyphCatalogueToken(token))
   );
 }
 
@@ -183,6 +187,11 @@ const CATALOGUE_BAND_EASY: Record<string, number> = {
   glyph: 80,
   'glyph-duo': 80,
   'glyph-trio': 80,
+  'glyph-quad': 80,
+  'glyph-quint': 80,
+  'glyph-hex': 80,
+  'glyph-sept': 80,
+  'glyph-octo': 80,
 };
 const CATALOGUE_BAND_MEDIUM: Record<string, number> = {
   stitch: 400,
@@ -192,6 +201,11 @@ const CATALOGUE_BAND_MEDIUM: Record<string, number> = {
   glyph: 80,
   'glyph-duo': 80,
   'glyph-trio': 80,
+  'glyph-quad': 80,
+  'glyph-quint': 80,
+  'glyph-hex': 80,
+  'glyph-sept': 80,
+  'glyph-octo': 80,
 };
 
 /**
@@ -199,8 +213,16 @@ const CATALOGUE_BAND_MEDIUM: Record<string, number> = {
  * Returns null for non-curated / unparseable tokens.
  */
 export function curatedCataloguePuzzleId(token: string): number | null {
+  const glyph = parseGlyphCatalogueToken(token);
+  if (glyph?.difficulty != null && glyph.index != null) {
+    const easyN = CATALOGUE_BAND_EASY[glyph.gameId] ?? 80;
+    const mediumN = CATALOGUE_BAND_MEDIUM[glyph.gameId] ?? 80;
+    if (glyph.difficulty === 'easy') return glyph.index + 1;
+    if (glyph.difficulty === 'medium') return easyN + glyph.index + 1;
+    return easyN + mediumN + glyph.index + 1;
+  }
   const m =
-    /^(stitch-cat-v2|weave-cat-v1|quilt-cat-v1|lattice-cat-v1|glyph-cat-v1|glyph-duo-cat-v1|glyph-trio-cat-v1)-(easy|medium|hard)-(\d{4})$/.exec(
+    /^(stitch-cat-v2|weave-cat-v1|quilt-cat-v1|lattice-cat-v1)-(easy|medium|hard)-(\d{4})$/.exec(
       token,
     );
   if (!m) return null;
@@ -214,13 +236,7 @@ export function curatedCataloguePuzzleId(token: string): number | null {
       ? 'weave'
       : prefix.startsWith('quilt')
         ? 'quilt'
-        : prefix.startsWith('glyph-trio')
-          ? 'glyph-trio'
-          : prefix.startsWith('glyph-duo')
-            ? 'glyph-duo'
-            : prefix.startsWith('glyph')
-              ? 'glyph'
-              : 'lattice';
+        : 'lattice';
   const easyN = CATALOGUE_BAND_EASY[gameId] ?? 400;
   const mediumN = CATALOGUE_BAND_MEDIUM[gameId] ?? 400;
   if (difficulty === 'easy') return index + 1;

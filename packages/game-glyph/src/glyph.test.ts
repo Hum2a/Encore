@@ -5,12 +5,15 @@ import {
   createGlyphModule,
   glyphDuoGameModule,
   glyphGameModule,
+  glyphOctoGameModule,
   glyphTrioGameModule,
+  GLYPH_MODULES,
 } from './glyph-game-module.js';
 import { violatesHardMode } from './hard-mode.js';
 import { markGuess } from './mark.js';
+import { validateGlyphOverride } from './override.js';
 import { applyMove, initPlay, isFailed, isSolved } from './play.js';
-import { GLYPH_PRESETS } from './presets.js';
+import { GLYPH_GAME_IDS, GLYPH_PRESETS, isGlyphGameId } from './presets.js';
 import type { GlyphPuzzle } from './types.js';
 
 function puzzleOf(answers: readonly string[], extra?: Partial<GlyphPuzzle>): GlyphPuzzle {
@@ -26,24 +29,48 @@ function puzzleOf(answers: readonly string[], extra?: Partial<GlyphPuzzle>): Gly
 }
 
 describe('dictionary', () => {
-  it('is sorted unique A-Z length 5 with answers inside validity', () => {
-    expect(ANSWER_WORDS.length).toBeGreaterThan(400);
+  it('is unique A-Z length 5 with answers inside validity', () => {
+    expect(ANSWER_WORDS.length).toBeGreaterThan(2000);
     expect(VALIDITY_WORDS.length).toBeGreaterThan(ANSWER_WORDS.length);
     const seen = new Set<string>();
-    let prev = '';
     for (const w of ANSWER_WORDS) {
       expect(w).toMatch(/^[A-Z]{5}$/);
       expect(seen.has(w)).toBe(false);
-      expect(w >= prev).toBe(true);
       seen.add(w);
-      prev = w;
     }
     const valid = new Set(VALIDITY_WORDS);
+    let prevValid = '';
+    for (const w of VALIDITY_WORDS) {
+      expect(w).toMatch(/^[A-Z]{5}$/);
+      expect(w >= prevValid).toBe(true);
+      prevValid = w;
+    }
     for (const w of ANSWER_WORDS) {
       expect(valid.has(w)).toBe(true);
     }
     expect(isValidGuess('SPEED')).toBe(true);
     expect(isValidGuess('XXXXX')).toBe(false);
+  });
+
+  it('hard band has at least 8 answers for Octo', () => {
+    const hardStart = Math.floor(ANSWER_WORDS.length * 0.75);
+    expect(ANSWER_WORDS.length - hardStart).toBeGreaterThanOrEqual(8);
+  });
+
+  it('keeps slurs out of the answer list', () => {
+    const answers = new Set(ANSWER_WORDS);
+    for (const slur of [
+      'BITCH',
+      'COONS',
+      'NIGGA',
+      'NIGER',
+      'PUBES',
+      'PUSSY',
+      'SLUTS',
+      'SPICS',
+    ] as const) {
+      expect(answers.has(slur)).toBe(false);
+    }
   });
 });
 
@@ -192,13 +219,30 @@ describe('play', () => {
 });
 
 describe('modules', () => {
-  it('exposes three distinct preset modules', () => {
+  it('exposes eight distinct preset modules', () => {
+    expect(GLYPH_GAME_IDS).toEqual([
+      'glyph',
+      'glyph-duo',
+      'glyph-trio',
+      'glyph-quad',
+      'glyph-quint',
+      'glyph-hex',
+      'glyph-sept',
+      'glyph-octo',
+    ]);
+    for (const id of GLYPH_GAME_IDS) {
+      expect(isGlyphGameId(id)).toBe(true);
+      expect(GLYPH_MODULES[id as keyof typeof GLYPH_MODULES].id).toBe(id);
+    }
+    expect(isGlyphGameId('stitch')).toBe(false);
     expect(glyphGameModule.id).toBe('glyph');
     expect(glyphDuoGameModule.id).toBe('glyph-duo');
     expect(glyphTrioGameModule.id).toBe('glyph-trio');
     expect(GLYPH_PRESETS.classic.maxGuesses).toBe(6);
     expect(GLYPH_PRESETS.duo.maxGuesses).toBe(7);
     expect(GLYPH_PRESETS.trio.maxGuesses).toBe(8);
+    expect(GLYPH_PRESETS.octo.boardCount).toBe(8);
+    expect(GLYPH_PRESETS.octo.maxGuesses).toBe(13);
     expect(createGlyphModule('classic').displayName).toBe('Glyph');
   });
 
@@ -224,10 +268,40 @@ describe('modules', () => {
     expect(trio.puzzle.answers).toHaveLength(3);
     expect(new Set(duo.puzzle.answers).size).toBe(2);
     expect(new Set(trio.puzzle.answers).size).toBe(3);
+    const octo = glyphOctoGameModule.generate({ seed: 'glyph-hard-octo', difficulty: 'hard' });
+    expect(octo.puzzle.answers).toHaveLength(8);
+    expect(new Set(octo.puzzle.answers).size).toBe(8);
   });
 
   it('hint is null', () => {
     const { puzzle } = glyphGameModule.generate({ seed: 'hint', difficulty: 'easy' });
     expect(glyphGameModule.hint(glyphGameModule.init(puzzle))).toBeNull();
+  });
+});
+
+describe('validateGlyphOverride', () => {
+  it('accepts unique answer-list words matching board count', () => {
+    const result = validateGlyphOverride('glyph-duo', ['CRANE', 'SLATE']);
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.answers).toEqual(['CRANE', 'SLATE']);
+      expect(result.encoded.startsWith('G2|5|2|7|2|')).toBe(true);
+    }
+  });
+
+  it('rejects count, duplicates, and unknown words', () => {
+    expect(validateGlyphOverride('glyph', ['CRANE', 'SLATE']).ok).toBe(false);
+    expect(validateGlyphOverride('glyph-duo', ['CRANE', 'CRANE']).code).toBe('unique');
+    expect(validateGlyphOverride('glyph', ['XXXXX']).code).toBe('unknown');
+  });
+
+  it('requires confirm for validity-only words', () => {
+    const validityOnly = VALIDITY_WORDS.find((w) => !ANSWER_WORDS.includes(w));
+    expect(validityOnly).toBeTruthy();
+    const blocked = validateGlyphOverride('glyph', [validityOnly!]);
+    expect(blocked.ok).toBe(false);
+    if (!blocked.ok) expect(blocked.code).toBe('not-answer');
+    const forced = validateGlyphOverride('glyph', [validityOnly!], { allowValidityOnly: true });
+    expect(forced.ok).toBe(true);
   });
 });

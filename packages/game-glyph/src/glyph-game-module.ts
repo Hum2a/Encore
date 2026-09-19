@@ -84,3 +84,19 @@ export function createGlyphModule(
 export const glyphGameModule = createGlyphModule('classic');
 export const glyphDuoGameModule = createGlyphModule('duo');
 export const glyphTrioGameModule = createGlyphModule('trio');
+export const glyphQuadGameModule = createGlyphModule('quad');
+export const glyphQuintGameModule = createGlyphModule('quint');
+export const glyphHexGameModule = createGlyphModule('hex');
+export const glyphSeptGameModule = createGlyphModule('sept');
+export const glyphOctoGameModule = createGlyphModule('octo');
+
+export const GLYPH_MODULES = {
+  glyph: glyphGameModule,
+  'glyph-duo': glyphDuoGameModule,
+  'glyph-trio': glyphTrioGameModule,
+  'glyph-quad': glyphQuadGameModule,
+  'glyph-quint': glyphQuintGameModule,
+  'glyph-hex': glyphHexGameModule,
+  'glyph-sept': glyphSeptGameModule,
+  'glyph-octo': glyphOctoGameModule,
+} as const;

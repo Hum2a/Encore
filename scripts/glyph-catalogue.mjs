@@ -1,48 +1,33 @@
 #!/usr/bin/env node
 /**
- * Batch-generate Glyph practice catalogues (classic / Duo / Trio).
+ * Batch-generate Glyph practice catalogues (1-8 boards).
  *
  * Usage:
  *   npm run glyph:catalogue
  *   npm run glyph:catalogue -- --preset=classic
- *   npm run glyph:catalogue -- --preset=duo --easy=10 --medium=10 --hard=5
+ *   npm run glyph:catalogue -- --preset=octo --easy=10 --medium=10 --hard=5
  *   npm run glyph:catalogue -- --all
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { practiceSeed } from '@encore/engine-core';
-import {
-  glyphDuoGameModule,
-  glyphGameModule,
-  glyphTrioGameModule,
-} from '@encore/game-glyph';
+import { GLYPH_MODULES, GLYPH_PRESETS } from '@encore/game-glyph';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-const PRESETS = {
-  classic: {
-    gameId: 'glyph',
-    version: 'glyph-v1',
-    tokenPrefix: 'glyph-cat-v1',
-    module: glyphGameModule,
-    out: 'apps/web/public/catalogues/glyph-v1.json',
-  },
-  duo: {
-    gameId: 'glyph-duo',
-    version: 'glyph-duo-v1',
-    tokenPrefix: 'glyph-duo-cat-v1',
-    module: glyphDuoGameModule,
-    out: 'apps/web/public/catalogues/glyph-duo-v1.json',
-  },
-  trio: {
-    gameId: 'glyph-trio',
-    version: 'glyph-trio-v1',
-    tokenPrefix: 'glyph-trio-cat-v1',
-    module: glyphTrioGameModule,
-    out: 'apps/web/public/catalogues/glyph-trio-v1.json',
-  },
-};
+const PRESETS = Object.fromEntries(
+  Object.values(GLYPH_PRESETS).map((preset) => [
+    preset.id,
+    {
+      gameId: preset.gameId,
+      version: `${preset.gameId}-v2`,
+      tokenPrefix: `${preset.gameId}-cat-v2`,
+      module: GLYPH_MODULES[preset.gameId],
+      out: `apps/web/public/catalogues/${preset.gameId}-v2.json`,
+    },
+  ]),
+);
 
 function parseArgs(argv) {
   const out = {
@@ -102,7 +87,7 @@ function buildRow(preset, difficulty, index, id) {
 function writeCatalogue(presetKey, opts) {
   const preset = PRESETS[presetKey];
   if (!preset) {
-    throw new Error(`Unknown Glyph preset ${presetKey} (classic|duo|trio)`);
+    throw new Error(`Unknown Glyph preset ${presetKey} (${Object.keys(PRESETS).join('|')})`);
   }
   const outRel = opts.out && !opts.all ? opts.out : preset.out;
   const puzzles = [];

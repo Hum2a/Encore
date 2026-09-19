@@ -169,6 +169,24 @@ export const dailyIndex = pgTable(
   ],
 );
 
+/** Staff-authored Glyph dailies. Play path is SELECT-only; writes via owner/admin. */
+export const glyphDailyOverrides = pgTable(
+  'glyph_daily_overrides',
+  {
+    gameId: text('game_id').notNull(),
+    playDate: date('play_date', { mode: 'string' }).notNull(),
+    difficulty: difficultyEnum('difficulty').notNull(),
+    answers: text('answers').array().notNull(),
+    encoded: text('encoded').notNull(),
+    note: text('note'),
+    updatedBy: uuid('updated_by').references(() => users.id, { onDelete: 'set null' }),
+    updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'string' })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.gameId, t.playDate, t.difficulty] })],
+);
+
 export const schema = {
   users,
   sessions,
@@ -176,6 +194,7 @@ export const schema = {
   streaks,
   puzzlePool,
   dailyIndex,
+  glyphDailyOverrides,
   authSession,
   authAccount,
   authVerification,

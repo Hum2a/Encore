@@ -1,11 +1,16 @@
 import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { z } from 'zod';
+import { isGlyphGameId } from '@encore/game-glyph';
 import { track } from './analytics.js';
 
 export const ZIP_PREFS_EVENT = 'encore:game-prefs';
 export const GAME_PREFS_EVENT = ZIP_PREFS_EVENT;
 
-const PREFS_GAMES = new Set(['stitch', 'weave', 'quilt', 'glyph', 'glyph-duo', 'glyph-trio']);
+const PREFS_GAMES = new Set(['stitch', 'weave', 'quilt']);
+
+function supportsGamePrefs(gameId: string): boolean {
+  return PREFS_GAMES.has(gameId) || isGlyphGameId(gameId);
+}
 
 const hexColor = z.string().regex(/^#[0-9a-fA-F]{6}$/);
 
@@ -153,7 +158,7 @@ export type QuiltPrefs = ZipPrefs;
 export const QUILT_PREFS_DEFAULTS = ZIP_PREFS_DEFAULTS;
 
 export function loadGamePrefs(gameId: string): ZipPrefs {
-  if (!PREFS_GAMES.has(gameId)) return { ...ZIP_PREFS_DEFAULTS };
+  if (!supportsGamePrefs(gameId)) return { ...ZIP_PREFS_DEFAULTS };
   try {
     const raw = localStorage.getItem(storageKey(gameId));
     if (!raw) return { ...ZIP_PREFS_DEFAULTS };
@@ -164,7 +169,7 @@ export function loadGamePrefs(gameId: string): ZipPrefs {
 }
 
 export function saveGamePrefs(gameId: string, prefs: ZipPrefs): void {
-  if (!PREFS_GAMES.has(gameId)) return;
+  if (!supportsGamePrefs(gameId)) return;
   try {
     localStorage.setItem(storageKey(gameId), JSON.stringify(prefs));
   } catch {

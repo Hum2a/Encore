@@ -4,12 +4,7 @@ import { stitchGameModule } from '@encore/game-stitch';
 import { weaveGameModule } from '@encore/game-weave';
 import { quiltGameModule } from '@encore/game-quilt';
 import { latticeGameModule } from '@encore/game-lattice';
-import {
-  glyphDuoGameModule,
-  glyphGameModule,
-  glyphTrioGameModule,
-  isGlyphGameId,
-} from '@encore/game-glyph';
+import { GLYPH_MODULES, isGlyphGameId } from '@encore/game-glyph';
 import type { ComponentType } from 'react';
 
 let initialized = false;
@@ -20,9 +15,9 @@ const modules: Record<string, AnyGameModule> = {
   weave: weaveGameModule as AnyGameModule,
   quilt: quiltGameModule as AnyGameModule,
   lattice: latticeGameModule as AnyGameModule,
-  glyph: glyphGameModule as AnyGameModule,
-  'glyph-duo': glyphDuoGameModule as AnyGameModule,
-  'glyph-trio': glyphTrioGameModule as AnyGameModule,
+  ...(Object.fromEntries(
+    Object.entries(GLYPH_MODULES).map(([id, mod]) => [id, mod as AnyGameModule]),
+  ) as Record<string, AnyGameModule>),
 };
 
 export type CatalogStatus = 'live' | 'coming_soon' | 'beta';
@@ -71,6 +66,51 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     family: 'letter-guess',
     genre: 'Letter mark',
     blurb: 'One guess marks three hidden words at once.',
+    status: 'beta',
+    betaFlag: 'catalog.glyph',
+  },
+  {
+    id: 'glyph-quad',
+    displayName: 'Glyph Quad',
+    family: 'letter-guess',
+    genre: 'Letter mark',
+    blurb: 'One guess marks four hidden words at once.',
+    status: 'beta',
+    betaFlag: 'catalog.glyph',
+  },
+  {
+    id: 'glyph-quint',
+    displayName: 'Glyph Quint',
+    family: 'letter-guess',
+    genre: 'Letter mark',
+    blurb: 'One guess marks five hidden words at once.',
+    status: 'beta',
+    betaFlag: 'catalog.glyph',
+  },
+  {
+    id: 'glyph-hex',
+    displayName: 'Glyph Hex',
+    family: 'letter-guess',
+    genre: 'Letter mark',
+    blurb: 'One guess marks six hidden words at once.',
+    status: 'beta',
+    betaFlag: 'catalog.glyph',
+  },
+  {
+    id: 'glyph-sept',
+    displayName: 'Glyph Sept',
+    family: 'letter-guess',
+    genre: 'Letter mark',
+    blurb: 'One guess marks seven hidden words at once.',
+    status: 'beta',
+    betaFlag: 'catalog.glyph',
+  },
+  {
+    id: 'glyph-octo',
+    displayName: 'Glyph Octo',
+    family: 'letter-guess',
+    genre: 'Letter mark',
+    blurb: 'One guess marks eight hidden words at once.',
     status: 'beta',
     betaFlag: 'catalog.glyph',
   },
@@ -141,9 +181,9 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
   },
 ];
 
-export const CATALOG_FAMILIES: readonly { id: CatalogFamily; title: string }[] = [
-  { id: 'letter-guess', title: 'Letter guess' },
-  { id: 'grid-logic', title: 'Grid logic' },
+export const CATALOG_FAMILIES: readonly { id: CatalogFamily; title: string; analog: string }[] = [
+  { id: 'letter-guess', title: 'Letter guess', analog: 'Like Wordle' },
+  { id: 'grid-logic', title: 'Grid logic', analog: 'Like LinkedIn puzzles' },
 ];
 
 export function listPlayerGamesByFamily(family: CatalogFamily): readonly PlayerCatalogEntry[] {
@@ -213,9 +253,9 @@ export function ensureGamesRegistered(): void {
   registerGame(weaveGameModule as AnyGameModule);
   registerGame(quiltGameModule as AnyGameModule);
   registerGame(latticeGameModule as AnyGameModule);
-  registerGame(glyphGameModule as AnyGameModule);
-  registerGame(glyphDuoGameModule as AnyGameModule);
-  registerGame(glyphTrioGameModule as AnyGameModule);
+  for (const mod of Object.values(GLYPH_MODULES)) {
+    registerGame(mod as AnyGameModule);
+  }
   initialized = true;
 }
 

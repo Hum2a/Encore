@@ -1,3 +1,7 @@
+import {
+  glyphCatalogueVersion,
+  isGlyphGameId,
+} from '@encore/game-glyph';
 import { mergeCatalogueProgress } from '@encore/shared';
 
 const DB_NAME = 'encore';
@@ -9,17 +13,12 @@ export const STITCH_CATALOGUE_VERSION = 'stitch-v2';
 export const WEAVE_CATALOGUE_VERSION = 'weave-v1';
 export const QUILT_CATALOGUE_VERSION = 'quilt-v1';
 export const LATTICE_CATALOGUE_VERSION = 'lattice-v1';
-export const GLYPH_CATALOGUE_VERSION = 'glyph-v1';
-export const GLYPH_DUO_CATALOGUE_VERSION = 'glyph-duo-v1';
-export const GLYPH_TRIO_CATALOGUE_VERSION = 'glyph-trio-v1';
 
 export function catalogueVersionForGame(gameId: string): string {
   if (gameId === 'weave') return WEAVE_CATALOGUE_VERSION;
   if (gameId === 'quilt') return QUILT_CATALOGUE_VERSION;
   if (gameId === 'lattice') return LATTICE_CATALOGUE_VERSION;
-  if (gameId === 'glyph') return GLYPH_CATALOGUE_VERSION;
-  if (gameId === 'glyph-duo') return GLYPH_DUO_CATALOGUE_VERSION;
-  if (gameId === 'glyph-trio') return GLYPH_TRIO_CATALOGUE_VERSION;
+  if (isGlyphGameId(gameId)) return glyphCatalogueVersion(gameId);
   return STITCH_CATALOGUE_VERSION;
 }
 

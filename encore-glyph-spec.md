@@ -1,7 +1,7 @@
 # Encore - Glyph Game Specification
 
 > Implements the `GameModule` contract. **Own genre / own puzzles** - public-domain letter marking (Mastermind-style); no third-party names, lists, colours, or puzzle feeds. See [ADR 0003](docs/decisions/0003-own-generated-vs-mirror.md) and [ADR 0020](docs/decisions/0020-letter-guess-family.md).
-> **generatorVersion:** 1 · **Status:** beta (`catalog.glyph`)
+> **generatorVersion:** 2 · **Status:** beta (`catalog.glyph`)
 
 ---
 
@@ -21,13 +21,18 @@ One typed word is applied to every **unsolved** board. Solved boards lock. The p
 
 ## 2. Presets
 
-One package (`@encore/game-glyph`), three catalog `gameId`s. Formula: `maxGuesses = wordLength + boardCount` with `wordLength = 5`.
+One package (`@encore/game-glyph`), eight catalog `gameId`s. Formula: `maxGuesses = 5 + boardCount` with `wordLength = 5`.
 
-| Preset  | `gameId`     | Display    | Boards | Guesses |
-| ------- | ------------ | ---------- | ------ | ------- |
-| classic | `glyph`      | Glyph      | 1      | 6       |
-| duo     | `glyph-duo`  | Glyph Duo  | 2      | 7       |
-| trio    | `glyph-trio` | Glyph Trio | 3      | 8       |
+| Preset  | `gameId`      | Display     | Boards | Guesses |
+| ------- | ------------- | ----------- | ------ | ------- |
+| classic | `glyph`       | Glyph       | 1      | 6       |
+| duo     | `glyph-duo`   | Glyph Duo   | 2      | 7       |
+| trio    | `glyph-trio`  | Glyph Trio  | 3      | 8       |
+| quad    | `glyph-quad`  | Glyph Quad  | 4      | 9       |
+| quint   | `glyph-quint` | Glyph Quint | 5      | 10      |
+| hex     | `glyph-hex`   | Glyph Hex   | 6      | 11      |
+| sept    | `glyph-sept`  | Glyph Sept  | 7      | 12      |
+| octo    | `glyph-octo`  | Glyph Octo  | 8      | 13      |
 
 Each id has its own daily seed, streak, catalogue, leaderboard, and play-state key.
 
@@ -76,7 +81,7 @@ Draft lives in the engine so physical keys, on-screen keys, and tests share one 
 
 `generate({ seed, difficulty })` is pure via `makeRng(seed)`. No `Math.random` / `Date.now`.
 
-1. Split the 5-letter **answer** list into easy / medium / hard rarity bands (SCOWL size order).
+1. Split the 5-letter **answer** list into easy / medium / hard rarity bands (Norvig frequency order).
 2. Draw `boardCount` distinct answers from the requested band.
 3. Uniqueness is by construction: `solve` returns those answers; `isUnique` is always true. No `makeUnique` loop.
 
@@ -88,13 +93,15 @@ Changing lists or mark rules requires a new `generatorVersion`.
 
 ## 5. Dictionaries (IP-critical)
 
-Vendored SCOWL-derived lists in `packages/game-glyph/src/dictionary/`:
+Vendored lists in `packages/game-glyph/src/dictionary/` (built by `npm run glyph:words`, not imported at runtime):
 
-- **answer** - common 5-letter words used as secrets
-- **validity** - larger guess list; answers are a subset
-- `LICENSE.txt` - SCOWL attribution
+- **validity** - 5-letter A-Z union of wordlist-english `english` + `american` + `british` sizes 10-70
+- **answer** - those words that appear in Norvig Google Books ranks, frequency order, minus a small denylist
+- `LICENSE.txt` - SCOWL + Norvig attribution
 
-Never use proprietary or scraped puzzle feeds. Tests require sorted unique `A-Z` length-5 words and `answers ⊆ validity`.
+Never use proprietary or scraped puzzle feeds. Tests require unique `A-Z` length-5 words, `answers ⊆ validity`, and a hard band of at least 8 answers.
+
+Staff can preview and override any daily on `/admin/glyph`. Overrides live in `glyph_daily_overrides`. Players honor an override via `GET /v1/puzzles/:game`; otherwise the client generates from `dailySeed`. In-progress saves are never replaced.
 
 ---
 
@@ -125,7 +132,7 @@ Engine contract: `MoveResult.failed` and optional `GameModule.isFailed`. Existin
 npm run glyph:catalogue
 ```
 
-Default band sizes: 80 easy, 80 medium, 40 hard per preset. Tokens: `{game}-cat-v1-{difficulty}-{index}`.
+Default band sizes: 80 easy, 80 medium, 40 hard per preset. Tokens: `{game}-cat-v2-{difficulty}-{index}`.
 
 ---
 
@@ -141,7 +148,7 @@ Default band sizes: 80 easy, 80 medium, 40 hard per preset. Tokens: `{game}-cat-
 
 ## 9. Settings and play chrome
 
-Glyph / Duo / Trio share the Stitch settings layout (preview, presets, colors, play, effects, sound, accessibility). Prefs stay per `gameId` (`encore:{gameId}:prefs`).
+Glyph through Octo share the Stitch settings layout (preview, presets, colors, play, effects, sound, accessibility). Prefs stay per `gameId` (`encore:{gameId}:prefs`).
 
 Tile colors default to Encore tokens (`--encore-success`, `--encore-glyph-present`, `#3d4454`) and can be customized. Presets remap those fills plus panel/board colors. High-contrast mode also turns on assistive hatch/bar patterns.
 

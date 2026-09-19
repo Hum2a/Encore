@@ -23,9 +23,9 @@ describe('curated catalogue seed parsing', () => {
       catalogVersion: 'glyph-duo-v1',
       token: 'glyph-duo-cat-v1-medium-0003',
     });
-    expect(parseCuratedCatalogueSeed('glyph-trio:practice:glyph-trio-cat-v1-hard-0001')).toEqual({
-      catalogVersion: 'glyph-trio-v1',
-      token: 'glyph-trio-cat-v1-hard-0001',
+    expect(parseCuratedCatalogueSeed('glyph-octo:practice:glyph-octo-cat-v2-easy-0000')).toEqual({
+      catalogVersion: 'glyph-octo-v2',
+      token: 'glyph-octo-cat-v2-easy-0000',
     });
   });
 
@@ -38,7 +38,7 @@ describe('curated catalogue seed parsing', () => {
     expect(catalogVersionForToken('quilt-cat-v1-medium-0003')).toBe('quilt-v1');
     expect(catalogVersionForToken('glyph-cat-v1-easy-0000')).toBe('glyph-v1');
     expect(catalogVersionForToken('glyph-duo-cat-v1-easy-0000')).toBe('glyph-duo-v1');
-    expect(catalogVersionForToken('glyph-trio-cat-v1-easy-0000')).toBe('glyph-trio-v1');
+    expect(catalogVersionForToken('glyph-octo-cat-v2-easy-0000')).toBe('glyph-octo-v2');
     expect(catalogVersionForToken('nope')).toBeNull();
   });
 });

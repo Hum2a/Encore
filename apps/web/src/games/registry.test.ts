@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  CATALOG_FAMILIES,
   isCatalogEntryUnlocked,
   listPlayerGames,
   listPlayerGamesByFamily,
@@ -55,9 +56,23 @@ describe('PLAYER_CATALOG coming soon scaffolding', () => {
     expect(isCatalogEntryUnlocked(lattice!, false)).toBe(false);
   });
 
+  it('exposes family analog labels', () => {
+    expect(CATALOG_FAMILIES[0]?.analog).toBe('Like Wordle');
+    expect(CATALOG_FAMILIES[1]?.analog).toBe('Like LinkedIn puzzles');
+  });
+
   it('groups Glyph variants under letter-guess', () => {
     const letters = listPlayerGamesByFamily('letter-guess').map((g) => g.id);
-    expect(letters).toEqual(['glyph', 'glyph-duo', 'glyph-trio']);
+    expect(letters).toEqual([
+      'glyph',
+      'glyph-duo',
+      'glyph-trio',
+      'glyph-quad',
+      'glyph-quint',
+      'glyph-hex',
+      'glyph-sept',
+      'glyph-octo',
+    ]);
     for (const id of letters) {
       const entry = listPlayerGames().find((g) => g.id === id);
       expect(entry?.status).toBe('beta');

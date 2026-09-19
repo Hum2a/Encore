@@ -13,6 +13,7 @@ import {
   glyphScoreLabel,
   glyphShareGrid,
   isGlyphGameId,
+  presetForGameId,
   type GlyphPlayState,
   type GlyphPuzzle,
 } from '@encore/game-glyph';
@@ -63,7 +64,7 @@ import { fetchBetaAccess, getAuthUser, signInWithMagicLink, type AuthUser } from
 import { completePlay, startPlay } from '../lib/plays.js';
 import { fetchLeaderboardProfile, fetchMyLeaderboardEntry } from '../lib/leaderboard-api.js';
 import { fetchStats } from '../lib/stats.js';
-import { ensureSession } from '../lib/session.js';
+import { apiUrl, ensureSession } from '../lib/session.js';
 import { useDevTools } from '../lib/dev-mode.js';
 import { track, trackPlayPath } from '../lib/analytics.js';
 import {
@@ -162,9 +163,7 @@ function isValidPatchesSaved(saved: PersistedState): boolean {
 }
 
 function glyphGameName(gameId: string): string {
-  if (gameId === 'glyph-duo') return 'Glyph Duo';
-  if (gameId === 'glyph-trio') return 'Glyph Trio';
-  return 'Glyph';
+  return presetForGameId(gameId)?.displayName ?? 'Glyph';
 }
 
 function isValidGlyphSaved(saved: PersistedState): boolean {
@@ -184,6 +183,25 @@ function withGlyphHardMode(mod: AnyGameModule, state: unknown, enabled: boolean)
   if ((glyph.guesses?.length ?? 0) > 0 || glyph.hardMode) return state;
   const configured = mod.applyMove(state, { type: 'configure', hardMode: true });
   return configured.valid ? configured.state : state;
+}
+
+async function fetchGlyphDailyEncoded(
+  gameId: string,
+  mode: GameMode,
+  date: string,
+  difficulty: string,
+): Promise<string | null> {
+  try {
+    const qs = new URLSearchParams({ mode, date, difficulty });
+    const res = await fetch(`${apiUrl}/v1/puzzles/${encodeURIComponent(gameId)}?${qs}`, {
+      credentials: 'include',
+    });
+    if (!res.ok) return null;
+    const body = (await res.json()) as { encodedPuzzle?: string };
+    return typeof body.encodedPuzzle === 'string' ? body.encodedPuzzle : null;
+  } catch {
+    return null;
+  }
 }
 
 function isValidLatticeSaved(saved: PersistedState): boolean {
@@ -474,13 +492,24 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
       try {
         const token = practiceToken ?? practiceSeedParam ?? crypto.randomUUID();
-        const result = await client.generate({
-          seed: token,
-          difficulty,
-          mode,
-          gameId: game,
-          ...(date ? { date } : {}),
-        });
+        let generatedPuzzle: unknown | null = null;
+        let generatedSolution: unknown | null = null;
+        if (isGlyph && (mode === 'daily' || mode === 'archive') && date) {
+          const encoded = await fetchGlyphDailyEncoded(game, mode, date, difficulty);
+          if (encoded) {
+            generatedPuzzle = mod.decode(encoded);
+            generatedSolution = mod.solve(generatedPuzzle, 1)[0] ?? null;
+          }
+        }
+        const result = generatedPuzzle
+          ? { puzzle: generatedPuzzle, solution: generatedSolution }
+          : await client.generate({
+              seed: token,
+              difficulty,
+              mode,
+              gameId: game,
+              ...(date ? { date } : {}),
+            });
         if (cancelled) return;
         const p = result.puzzle;
         let state = mod.init(p);

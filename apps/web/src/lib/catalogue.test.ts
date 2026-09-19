@@ -13,7 +13,7 @@ describe('catalogue helpers', () => {
     expect(isCuratedCatalogueToken('lattice-cat-v1-easy-0000')).toBe(true);
     expect(isCuratedCatalogueToken('glyph-cat-v1-easy-0000')).toBe(true);
     expect(isCuratedCatalogueToken('glyph-duo-cat-v1-medium-0001')).toBe(true);
-    expect(isCuratedCatalogueToken('glyph-trio-cat-v1-hard-0000')).toBe(true);
+    expect(isCuratedCatalogueToken('glyph-octo-cat-v2-easy-0000')).toBe(true);
     expect(isCuratedCatalogueToken(crypto.randomUUID())).toBe(false);
   });
 
@@ -25,6 +25,7 @@ describe('catalogue helpers', () => {
     expect(hasGameCatalogue('glyph')).toBe(true);
     expect(hasGameCatalogue('glyph-duo')).toBe(true);
     expect(hasGameCatalogue('glyph-trio')).toBe(true);
+    expect(hasGameCatalogue('glyph-octo')).toBe(true);
     expect(hasGameCatalogue('stub')).toBe(false);
   });
 
