@@ -1,5 +1,10 @@
 [
   {
+    "version": "0.2.3",
+    "date": "2026-09-21",
+    "added": ["Polar, Crest, Rung, and Needle - closed beta grid-logic games"]
+  },
+  {
     "version": "0.2.2",
     "date": "2026-09-19",
     "added": [

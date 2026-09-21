@@ -42,6 +42,13 @@ describe('computePlayProgressScore', () => {
     expect(computePlayProgressScore('glyph-duo', { guesses: ['CRANE'], draft: '' })).toBe(10);
   });
 
+  it('scores polar, crest, rung, and needle boards', () => {
+    expect(computePlayProgressScore('polar', { board: [1, 0, 2] })).toBe(2);
+    expect(computePlayProgressScore('crest', { board: [1, 0, 1] })).toBe(2);
+    expect(computePlayProgressScore('rung', { words: ['COLD', 'CORD', '', 'WARM'] })).toBe(4);
+    expect(computePlayProgressScore('needle', { eliminated: [1, 2], picked: 0 })).toBe(12);
+  });
+
   it('returns 0 for unknown', () => {
     expect(computePlayProgressScore('stub', {})).toBe(0);
   });

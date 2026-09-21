@@ -3,6 +3,10 @@ import { stitchGameModule } from '@encore/game-stitch';
 import { weaveGameModule } from '@encore/game-weave';
 import { quiltGameModule } from '@encore/game-quilt';
 import { latticeGameModule } from '@encore/game-lattice';
+import { polarGameModule } from '@encore/game-polar';
+import { crestGameModule } from '@encore/game-crest';
+import { rungGameModule } from '@encore/game-rung';
+import { needleGameModule } from '@encore/game-needle';
 import { GLYPH_MODULES } from '@encore/game-glyph';
 
 const modules = {
@@ -11,6 +15,10 @@ const modules = {
   weave: weaveGameModule,
   quilt: quiltGameModule,
   lattice: latticeGameModule,
+  polar: polarGameModule,
+  crest: crestGameModule,
+  rung: rungGameModule,
+  needle: needleGameModule,
   ...GLYPH_MODULES,
 } as const;
 

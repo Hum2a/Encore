@@ -11,6 +11,10 @@ describe('catalogue helpers', () => {
     expect(isCuratedCatalogueToken('weave-cat-v1-easy-0000')).toBe(true);
     expect(isCuratedCatalogueToken('quilt-cat-v1-easy-0000')).toBe(true);
     expect(isCuratedCatalogueToken('lattice-cat-v1-easy-0000')).toBe(true);
+    expect(isCuratedCatalogueToken('polar-cat-v1-easy-0000')).toBe(true);
+    expect(isCuratedCatalogueToken('crest-cat-v1-medium-0001')).toBe(true);
+    expect(isCuratedCatalogueToken('rung-cat-v1-hard-0000')).toBe(true);
+    expect(isCuratedCatalogueToken('needle-cat-v1-easy-0003')).toBe(true);
     expect(isCuratedCatalogueToken('glyph-cat-v1-easy-0000')).toBe(true);
     expect(isCuratedCatalogueToken('glyph-duo-cat-v1-medium-0001')).toBe(true);
     expect(isCuratedCatalogueToken('glyph-octo-cat-v2-easy-0000')).toBe(true);
@@ -23,6 +27,10 @@ describe('catalogue helpers', () => {
     expect(hasGameCatalogue('weave')).toBe(true);
     expect(hasGameCatalogue('quilt')).toBe(true);
     expect(hasGameCatalogue('lattice')).toBe(true);
+    expect(hasGameCatalogue('polar')).toBe(true);
+    expect(hasGameCatalogue('crest')).toBe(true);
+    expect(hasGameCatalogue('rung')).toBe(true);
+    expect(hasGameCatalogue('needle')).toBe(true);
     expect(hasGameCatalogue('glyph')).toBe(true);
     expect(hasGameCatalogue('glyph-duo')).toBe(true);
     expect(hasGameCatalogue('glyph-trio')).toBe(true);
@@ -36,6 +44,8 @@ describe('catalogue helpers', () => {
     expect(curatedCataloguePuzzleId('quilt-cat-v1-medium-0000')).toBe(401);
     expect(curatedCataloguePuzzleId('weave-cat-v1-medium-0000')).toBe(41);
     expect(curatedCataloguePuzzleId('lattice-cat-v1-hard-0000')).toBe(801);
+    expect(curatedCataloguePuzzleId('polar-cat-v1-medium-0000')).toBe(41);
+    expect(curatedCataloguePuzzleId('needle-cat-v1-hard-0000')).toBe(81);
     expect(curatedCataloguePuzzleId('glyph-cat-v1-easy-0000')).toBe(1);
     expect(curatedCataloguePuzzleId('glyph-cat-v1-medium-0000')).toBe(81);
     expect(curatedCataloguePuzzleId('glyph-duo-cat-v1-hard-0000')).toBe(161);

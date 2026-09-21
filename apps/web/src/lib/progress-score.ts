@@ -2,12 +2,7 @@ import { isGlyphGameId } from '@encore/game-glyph';
 
 /** Client-side progressScore for play-state merge (higher = more progress). */
 
-function rectArea(rect: {
-  r0?: number;
-  c0?: number;
-  r1?: number;
-  c1?: number;
-}): number {
+function rectArea(rect: { r0?: number; c0?: number; r1?: number; c1?: number }): number {
   if (
     typeof rect.r0 !== 'number' ||
     typeof rect.c0 !== 'number' ||
@@ -35,7 +30,7 @@ export function computePlayProgressScore(gameId: string, playState: unknown): nu
     if (Array.isArray(completed)) {
       for (const w of completed) {
         if (w && typeof w === 'object' && Array.isArray((w as { path?: unknown }).path)) {
-          n += ((w as { path: unknown[] }).path).length;
+          n += (w as { path: unknown[] }).path.length;
         } else {
           n += 1;
         }
@@ -85,6 +80,34 @@ export function computePlayProgressScore(gameId: string, playState: unknown): nu
       }
     }
     return filled * 10 + noteMarks;
+  }
+
+  if (gameId === 'polar' || gameId === 'crest') {
+    const board = s.board;
+    if (!Array.isArray(board)) return 0;
+    let filled = 0;
+    for (const cell of board) {
+      if (typeof cell === 'number' && cell > 0) filled += 1;
+    }
+    return filled;
+  }
+
+  if (gameId === 'rung') {
+    const words = s.words;
+    if (!Array.isArray(words)) return 0;
+    let n = 0;
+    for (let i = 1; i < words.length - 1; i++) {
+      if (typeof words[i] === 'string' && words[i].length > 0) n += words[i].length;
+    }
+    return n;
+  }
+
+  if (gameId === 'needle') {
+    const eliminated = s.eliminated;
+    const picked = s.picked;
+    return (
+      (Array.isArray(eliminated) ? eliminated.length : 0) + (typeof picked === 'number' ? 10 : 0)
+    );
   }
 
   return 0;

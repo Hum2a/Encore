@@ -6,7 +6,11 @@ import {
   catalogueVersionForGame,
   clearLocalCatalogueProgress,
   getCatalogueProgress,
+  CREST_CATALOGUE_VERSION,
   LATTICE_CATALOGUE_VERSION,
+  NEEDLE_CATALOGUE_VERSION,
+  POLAR_CATALOGUE_VERSION,
+  RUNG_CATALOGUE_VERSION,
   loadCatalogueProgressFromAccount,
   QUILT_CATALOGUE_VERSION,
   saveCatalogueProgressLocal,
@@ -43,6 +47,10 @@ const GAMES = [
   { gameId: 'weave', catalogVersion: WEAVE_CATALOGUE_VERSION },
   { gameId: 'quilt', catalogVersion: QUILT_CATALOGUE_VERSION },
   { gameId: 'lattice', catalogVersion: LATTICE_CATALOGUE_VERSION },
+  { gameId: 'polar', catalogVersion: POLAR_CATALOGUE_VERSION },
+  { gameId: 'crest', catalogVersion: CREST_CATALOGUE_VERSION },
+  { gameId: 'rung', catalogVersion: RUNG_CATALOGUE_VERSION },
+  { gameId: 'needle', catalogVersion: NEEDLE_CATALOGUE_VERSION },
   ...GLYPH_GAME_IDS.map((gameId) => ({ gameId, catalogVersion: glyphCatalogueVersion(gameId) })),
 ] as const;
 

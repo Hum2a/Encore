@@ -43,6 +43,7 @@ See [decisions/](decisions/) for ADRs:
 - [0018 - Beta tester early access](decisions/0018-beta-tester-early-access.md)
 - [0019 - Account progress sync](decisions/0019-account-progress-sync.md)
 - [0020 - Letter-guess family (Glyph)](decisions/0020-letter-guess-family.md)
+- [0021 - Polar, Crest, Rung, and Needle](decisions/0021-polar-crest-rung-needle.md)
 
 ## API reference
 

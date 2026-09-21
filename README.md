@@ -59,6 +59,10 @@ encore/
 │   ├── game-quilt     Quilt rectangle tiling
 │   ├── game-weave     Weave word-path
 │   ├── game-lattice   Lattice digit grid
+│   ├── game-polar     Polar two-value grid
+│   ├── game-crest     Crest placement grid
+│   ├── game-rung      Rung word ladder
+│   ├── game-needle    Needle category guess
 │   └── game-glyph     Glyph letter-mark (classic / Duo / Trio)
 └── tooling/pool-generator   Weave pool generation
 ```

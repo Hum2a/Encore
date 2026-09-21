@@ -4,7 +4,11 @@ import {
   catalogueVersionForGame,
   type CatalogueProgress,
 } from './catalogue-progress.js';
-import { GLYPH_GAME_IDS, glyphCatalogueVersion, parseGlyphCatalogueToken } from '@encore/game-glyph';
+import {
+  GLYPH_GAME_IDS,
+  glyphCatalogueVersion,
+  parseGlyphCatalogueToken,
+} from '@encore/game-glyph';
 
 export type CatalogueDifficulty = 'easy' | 'medium' | 'hard';
 
@@ -39,6 +43,10 @@ const CATALOGUE_PATH: Record<string, string> = {
   weave: '/catalogues/weave-v1.json',
   quilt: '/catalogues/quilt-v1.json',
   lattice: '/catalogues/lattice-v1.json',
+  polar: '/catalogues/polar-v1.json',
+  crest: '/catalogues/crest-v1.json',
+  rung: '/catalogues/rung-v1.json',
+  needle: '/catalogues/needle-v1.json',
   ...Object.fromEntries(
     GLYPH_GAME_IDS.map((id) => [id, `/catalogues/${glyphCatalogueVersion(id)}.json`]),
   ),
@@ -169,6 +177,10 @@ export function isCuratedCatalogueToken(token: string): boolean {
     token.startsWith('weave-cat-v1-') ||
     token.startsWith('quilt-cat-v1-') ||
     token.startsWith('lattice-cat-v1-') ||
+    token.startsWith('polar-cat-v1-') ||
+    token.startsWith('crest-cat-v1-') ||
+    token.startsWith('rung-cat-v1-') ||
+    token.startsWith('needle-cat-v1-') ||
     Boolean(parseGlyphCatalogueToken(token))
   );
 }
@@ -179,6 +191,10 @@ const CATALOGUE_BAND_EASY: Record<string, number> = {
   quilt: 400,
   weave: 40,
   lattice: 400,
+  polar: 40,
+  crest: 40,
+  rung: 40,
+  needle: 40,
   glyph: 80,
   'glyph-duo': 80,
   'glyph-trio': 80,
@@ -193,6 +209,10 @@ const CATALOGUE_BAND_MEDIUM: Record<string, number> = {
   quilt: 400,
   weave: 40,
   lattice: 400,
+  polar: 40,
+  crest: 40,
+  rung: 40,
+  needle: 40,
   glyph: 80,
   'glyph-duo': 80,
   'glyph-trio': 80,
@@ -217,7 +237,7 @@ export function curatedCataloguePuzzleId(token: string): number | null {
     return easyN + mediumN + glyph.index + 1;
   }
   const m =
-    /^(stitch-cat-v2|weave-cat-v1|quilt-cat-v1|lattice-cat-v1)-(easy|medium|hard)-(\d{4})$/.exec(
+    /^(stitch-cat-v2|weave-cat-v1|quilt-cat-v1|lattice-cat-v1|polar-cat-v1|crest-cat-v1|rung-cat-v1|needle-cat-v1)-(easy|medium|hard)-(\d{4})$/.exec(
       token,
     );
   if (!m) return null;
@@ -231,7 +251,15 @@ export function curatedCataloguePuzzleId(token: string): number | null {
       ? 'weave'
       : prefix.startsWith('quilt')
         ? 'quilt'
-        : 'lattice';
+        : prefix.startsWith('polar')
+          ? 'polar'
+          : prefix.startsWith('crest')
+            ? 'crest'
+            : prefix.startsWith('rung')
+              ? 'rung'
+              : prefix.startsWith('needle')
+                ? 'needle'
+                : 'lattice';
   const easyN = CATALOGUE_BAND_EASY[gameId] ?? 400;
   const mediumN = CATALOGUE_BAND_MEDIUM[gameId] ?? 400;
   if (difficulty === 'easy') return index + 1;

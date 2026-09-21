@@ -4,6 +4,10 @@ import { stitchGameModule } from '@encore/game-stitch';
 import { weaveGameModule } from '@encore/game-weave';
 import { quiltGameModule } from '@encore/game-quilt';
 import { latticeGameModule } from '@encore/game-lattice';
+import { polarGameModule } from '@encore/game-polar';
+import { crestGameModule } from '@encore/game-crest';
+import { rungGameModule } from '@encore/game-rung';
+import { needleGameModule } from '@encore/game-needle';
 import { GLYPH_MODULES, isGlyphGameId } from '@encore/game-glyph';
 import type { ComponentType } from 'react';
 
@@ -15,6 +19,10 @@ const modules: Record<string, AnyGameModule> = {
   weave: weaveGameModule as AnyGameModule,
   quilt: quiltGameModule as AnyGameModule,
   lattice: latticeGameModule as AnyGameModule,
+  polar: polarGameModule as AnyGameModule,
+  crest: crestGameModule as AnyGameModule,
+  rung: rungGameModule as AnyGameModule,
+  needle: needleGameModule as AnyGameModule,
   ...(Object.fromEntries(
     Object.entries(GLYPH_MODULES).map(([id, mod]) => [id, mod as AnyGameModule]),
   ) as Record<string, AnyGameModule>),
@@ -153,7 +161,8 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     family: 'grid-logic',
     genre: 'Binary tiles',
     blurb: 'Paint cells with two values - balance the grid and avoid runs of three.',
-    status: 'coming_soon',
+    status: 'beta',
+    betaFlag: 'catalog.polar',
   },
   {
     id: 'crest',
@@ -161,7 +170,8 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     family: 'grid-logic',
     genre: 'Placement',
     blurb: 'Place marks so none share a row, column, or diagonal.',
-    status: 'coming_soon',
+    status: 'beta',
+    betaFlag: 'catalog.crest',
   },
   {
     id: 'rung',
@@ -169,7 +179,8 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     family: 'grid-logic',
     genre: 'Word ladder',
     blurb: 'Climb the ladder - change one letter at a time to reach the top.',
-    status: 'coming_soon',
+    status: 'beta',
+    betaFlag: 'catalog.rung',
   },
   {
     id: 'needle',
@@ -177,7 +188,8 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     family: 'grid-logic',
     genre: 'Category guess',
     blurb: 'Use the clues to narrow in on the shared category.',
-    status: 'coming_soon',
+    status: 'beta',
+    betaFlag: 'catalog.needle',
   },
 ];
 
@@ -253,6 +265,10 @@ export function ensureGamesRegistered(): void {
   registerGame(weaveGameModule as AnyGameModule);
   registerGame(quiltGameModule as AnyGameModule);
   registerGame(latticeGameModule as AnyGameModule);
+  registerGame(polarGameModule as AnyGameModule);
+  registerGame(crestGameModule as AnyGameModule);
+  registerGame(rungGameModule as AnyGameModule);
+  registerGame(needleGameModule as AnyGameModule);
   for (const mod of Object.values(GLYPH_MODULES)) {
     registerGame(mod as AnyGameModule);
   }
@@ -345,6 +361,22 @@ export async function loadGameBoard(gameId: string): Promise<ComponentType<GameB
   if (gameId === 'lattice') {
     const mod = await importBoard(() => import('./lattice-board.js'));
     return mod.LatticeBoard as ComponentType<GameBoardProps>;
+  }
+  if (gameId === 'polar') {
+    const mod = await importBoard(() => import('./polar-board.js'));
+    return mod.PolarBoard as ComponentType<GameBoardProps>;
+  }
+  if (gameId === 'crest') {
+    const mod = await importBoard(() => import('./crest-board.js'));
+    return mod.CrestBoard as ComponentType<GameBoardProps>;
+  }
+  if (gameId === 'rung') {
+    const mod = await importBoard(() => import('./rung-board.js'));
+    return mod.RungBoard as ComponentType<GameBoardProps>;
+  }
+  if (gameId === 'needle') {
+    const mod = await importBoard(() => import('./needle-board.js'));
+    return mod.NeedleBoard as ComponentType<GameBoardProps>;
   }
   if (isGlyphGameId(gameId)) {
     const mod = await importBoard(() => import('./glyph-board.js'));

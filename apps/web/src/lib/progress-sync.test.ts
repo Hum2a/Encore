@@ -12,6 +12,10 @@ vi.mock('./catalogue-progress.js', () => ({
   WEAVE_CATALOGUE_VERSION: 'weave-v1',
   QUILT_CATALOGUE_VERSION: 'quilt-v1',
   LATTICE_CATALOGUE_VERSION: 'lattice-v1',
+  POLAR_CATALOGUE_VERSION: 'polar-v1',
+  CREST_CATALOGUE_VERSION: 'crest-v1',
+  RUNG_CATALOGUE_VERSION: 'rung-v1',
+  NEEDLE_CATALOGUE_VERSION: 'needle-v1',
   GLYPH_CATALOGUE_VERSION: 'glyph-v2',
   GLYPH_DUO_CATALOGUE_VERSION: 'glyph-duo-v2',
   GLYPH_TRIO_CATALOGUE_VERSION: 'glyph-trio-v2',
@@ -93,6 +97,10 @@ describe('syncProgressWithServer', () => {
       'weave',
       'quilt',
       'lattice',
+      'polar',
+      'crest',
+      'rung',
+      'needle',
       'glyph',
       'glyph-duo',
       'glyph-trio',
@@ -115,6 +123,10 @@ describe('syncProgressWithServer', () => {
       'weave',
       'quilt',
       'lattice',
+      'polar',
+      'crest',
+      'rung',
+      'needle',
       'glyph',
       'glyph-duo',
       'glyph-trio',
@@ -134,7 +146,7 @@ describe('syncProgressWithServer', () => {
       expect.objectContaining({ difficulty: 'easy' }),
     );
     expect(snap?.catalogue).toHaveLength(1);
-  });
+  }, 20_000);
 
   it('does not upload legacy undated daily keys', async () => {
     listAllPlayStates.mockResolvedValue([

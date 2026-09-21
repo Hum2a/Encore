@@ -29,6 +29,26 @@ export const BETA_FLAGS: readonly BetaFlagDef[] = [
     description: 'Glyph letter-mark family (classic, Duo, Trio)',
     status: 'beta',
   },
+  {
+    id: 'catalog.polar',
+    description: 'Polar early access (balanced two-value grid)',
+    status: 'beta',
+  },
+  {
+    id: 'catalog.crest',
+    description: 'Crest early access (placement grid)',
+    status: 'beta',
+  },
+  {
+    id: 'catalog.rung',
+    description: 'Rung early access (word ladder)',
+    status: 'beta',
+  },
+  {
+    id: 'catalog.needle',
+    description: 'Needle early access (category guess)',
+    status: 'beta',
+  },
 ];
 
 export const betaFlagIdSchema = z.string().min(1).max(128);

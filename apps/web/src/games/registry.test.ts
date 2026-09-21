@@ -35,16 +35,18 @@ const beta: PlayerCatalogEntry = {
   betaFlag: 'catalog.example',
 };
 
-const COMING_SOON_IDS = ['polar', 'crest', 'rung', 'needle'] as const;
+const BETA_GRID_IDS = ['polar', 'crest', 'rung', 'needle'] as const;
 
 describe('PLAYER_CATALOG coming soon scaffolding', () => {
-  it('includes the coming-soon games', () => {
+  it('exposes Polar, Crest, Rung, and Needle as closed betas', () => {
     const byId = new Map(listPlayerGames().map((g) => [g.id, g]));
-    for (const id of COMING_SOON_IDS) {
+    for (const id of BETA_GRID_IDS) {
       const entry = byId.get(id);
       expect(entry, id).toBeDefined();
-      expect(entry!.status).toBe('coming_soon');
-      expect(isCatalogEntryUnlocked(entry!, true)).toBe(false);
+      expect(entry!.status).toBe('beta');
+      expect(entry!.betaFlag).toBe(`catalog.${id}`);
+      expect(isCatalogEntryUnlocked(entry!, false)).toBe(false);
+      expect(isCatalogEntryUnlocked(entry!, true)).toBe(true);
     }
   });
 
@@ -94,9 +96,7 @@ describe('isCatalogEntryUnlocked', () => {
   });
 
   it('unlocks beta only for testers with an active flag', () => {
-    const flags = [
-      { id: 'catalog.example', description: 'Example', status: 'beta' as const },
-    ];
+    const flags = [{ id: 'catalog.example', description: 'Example', status: 'beta' as const }];
     expect(isCatalogEntryUnlocked(beta, false, flags)).toBe(false);
     expect(isCatalogEntryUnlocked(beta, true, flags)).toBe(true);
     expect(isCatalogEntryUnlocked(beta, true, [])).toBe(false);

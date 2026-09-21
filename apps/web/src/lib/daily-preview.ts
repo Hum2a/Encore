@@ -19,5 +19,15 @@ export function summarizeDailyPuzzle(gameId: string, puzzle: unknown): string {
     const n = (p.givens as number[]).filter((g) => g > 0).length;
     return `6x6, ${n} givens`;
   }
+  if ((gameId === 'polar' || gameId === 'crest') && Array.isArray(p.givens)) {
+    const n = (p.givens as number[]).filter((g) => g > 0).length;
+    return `${Number(p.size)}x${Number(p.size)}, ${n} givens`;
+  }
+  if (gameId === 'rung' && typeof p.start === 'string' && typeof p.end === 'string') {
+    return `${p.start} to ${p.end}`;
+  }
+  if (gameId === 'needle' && Array.isArray(p.members)) {
+    return (p.members as string[]).join(', ');
+  }
   return 'Generated';
 }

@@ -8,6 +8,10 @@ import {
 } from '@encore/game-weave';
 import type { QuiltPlayState, QuiltPuzzle } from '@encore/game-quilt';
 import type { LatticePlayState, LatticePuzzle } from '@encore/game-lattice';
+import type { PolarPlayState, PolarPuzzle } from '@encore/game-polar';
+import type { CrestPlayState, CrestPuzzle } from '@encore/game-crest';
+import type { RungPlayState, RungPuzzle } from '@encore/game-rung';
+import type { NeedlePlayState, NeedlePuzzle } from '@encore/game-needle';
 import {
   glyphScoreLabel,
   glyphShareGrid,
@@ -133,9 +137,14 @@ function defaultDifficulty(gameId: string, fromQuery: string | null): string {
     gameId === 'weave' ||
     gameId === 'quilt' ||
     gameId === 'lattice' ||
+    isBetaGrid(gameId) ||
     isGlyphGameId(gameId)
     ? 'easy'
     : 'medium';
+}
+
+function isBetaGrid(gameId: string): boolean {
+  return gameId === 'polar' || gameId === 'crest' || gameId === 'rung' || gameId === 'needle';
 }
 
 function canUndoGame(gameId: string, playState: unknown): boolean {
@@ -151,8 +160,14 @@ function canUndoGame(gameId: string, playState: unknown): boolean {
   if (gameId === 'quilt') {
     return ((playState as QuiltPlayState).history?.length ?? 0) > 0;
   }
-  if (gameId === 'lattice') {
-    return ((playState as LatticePlayState).history?.length ?? 0) > 0;
+  if (
+    gameId === 'lattice' ||
+    gameId === 'polar' ||
+    gameId === 'crest' ||
+    gameId === 'rung' ||
+    gameId === 'needle'
+  ) {
+    return ((playState as { history?: unknown[] }).history?.length ?? 0) > 0;
   }
   if (isGlyphGameId(gameId)) {
     return ((playState as GlyphPlayState).draft?.length ?? 0) > 0;
@@ -237,6 +252,56 @@ async function fetchGlyphDailyEncoded(
   }
 }
 
+function isValidPolarSaved(saved: PersistedState): boolean {
+  const p = saved.puzzle as PolarPuzzle | null;
+  const s = saved.playState as PolarPlayState | null;
+  if (!p || !s) return false;
+  if (p.size !== 6 && p.size !== 8) return false;
+  const n = p.size * p.size;
+  if (!Array.isArray(p.givens) || p.givens.length !== n) return false;
+  if (!Array.isArray(s.board) || s.board.length !== n) return false;
+  if (!Array.isArray(s.solution) || s.solution.length !== n) return false;
+  if (!Array.isArray(s.history)) return false;
+  if (typeof p.version === 'number' && p.version < 1) return false;
+  return true;
+}
+
+function isValidCrestSaved(saved: PersistedState): boolean {
+  const p = saved.puzzle as CrestPuzzle | null;
+  const s = saved.playState as CrestPlayState | null;
+  if (!p || !s) return false;
+  if (p.size !== 5 && p.size !== 6 && p.size !== 8) return false;
+  const n = p.size * p.size;
+  if (!Array.isArray(p.givens) || p.givens.length !== n) return false;
+  if (!Array.isArray(s.board) || s.board.length !== n) return false;
+  if (!Array.isArray(s.history)) return false;
+  return true;
+}
+
+function isValidRungSaved(saved: PersistedState): boolean {
+  const p = saved.puzzle as RungPuzzle | null;
+  const s = saved.playState as RungPlayState | null;
+  if (!p || !s) return false;
+  if (p.length < 3 || p.length > 5) return false;
+  if (typeof p.start !== 'string' || typeof p.end !== 'string') return false;
+  if (!Array.isArray(s.words) || s.words.length !== p.length) return false;
+  if (!Array.isArray(s.solution) || s.solution.length !== p.length) return false;
+  if (!Array.isArray(s.history)) return false;
+  return true;
+}
+
+function isValidNeedleSaved(saved: PersistedState): boolean {
+  const p = saved.puzzle as NeedlePuzzle | null;
+  const s = saved.playState as NeedlePlayState | null;
+  if (!p || !s) return false;
+  if (!Array.isArray(p.members) || p.members.length < 3) return false;
+  if (!Array.isArray(p.choices) || p.choices.length < 2) return false;
+  if (!Array.isArray(s.eliminated)) return false;
+  if (typeof s.solutionIndex !== 'number') return false;
+  if (!Array.isArray(s.history)) return false;
+  return true;
+}
+
 function isValidLatticeSaved(saved: PersistedState): boolean {
   const p = saved.puzzle as LatticePuzzle | null;
   const s = saved.playState as LatticePlayState | null;
@@ -309,8 +374,21 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const isWeave = game === 'weave';
   const isQuilt = game === 'quilt';
   const isLattice = game === 'lattice';
+  const isPolar = game === 'polar';
+  const isCrest = game === 'crest';
+  const isRung = game === 'rung';
+  const isNeedle = game === 'needle';
   const isGlyph = isGlyphGameId(game);
-  const isPathShell = isStitch || isWeave || isQuilt || isLattice || isGlyph;
+  const isPathShell =
+    isStitch ||
+    isWeave ||
+    isQuilt ||
+    isLattice ||
+    isPolar ||
+    isCrest ||
+    isRung ||
+    isNeedle ||
+    isGlyph;
   const practiceToken = mode === 'practice' ? searchParams.get('token') : null;
   const practiceTokenRef = useRef<string | null>(practiceToken);
   practiceTokenRef.current = practiceToken;
@@ -476,9 +554,17 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 ? isValidPatchesSaved(saved)
                 : game === 'lattice'
                   ? isValidLatticeSaved(saved)
-                  : isGlyph
-                    ? isValidGlyphSaved(saved)
-                    : Boolean(saved.puzzle && saved.playState);
+                  : game === 'polar'
+                    ? isValidPolarSaved(saved)
+                    : game === 'crest'
+                      ? isValidCrestSaved(saved)
+                      : game === 'rung'
+                        ? isValidRungSaved(saved)
+                        : game === 'needle'
+                          ? isValidNeedleSaved(saved)
+                          : isGlyph
+                            ? isValidGlyphSaved(saved)
+                            : Boolean(saved.puzzle && saved.playState);
         if (
           ok &&
           isCurrentDatedSave(saved, date, saved.difficulty || difficulty, {
@@ -641,7 +727,18 @@ export function GameHost({ mode }: { mode: GameMode }) {
       practiceToken,
     );
     void savePlayState(storageKey, payload);
-  }, [puzzle, playState, difficulty, elapsedMs, storageKey, loading, date, mode, game, practiceToken]);
+  }, [
+    puzzle,
+    playState,
+    difficulty,
+    elapsedMs,
+    storageKey,
+    loading,
+    date,
+    mode,
+    game,
+    practiceToken,
+  ]);
 
   // Server upload only on board/progress changes - not every timer tick (rate-limit safe).
   useEffect(() => {
@@ -750,6 +847,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
             game === 'weave' ||
             game === 'quilt' ||
             game === 'lattice' ||
+            isBetaGrid(game) ||
             isGlyphGameId(game))
         ) {
           void markCatalogueCompleted(
@@ -925,7 +1023,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
       return;
     }
-    if (game === 'quilt' || game === 'lattice') {
+    if (game === 'quilt' || game === 'lattice' || isBetaGrid(game)) {
       const result = mod.applyMove(current, { type: 'undo' });
       if (result.valid) {
         playStateRef.current = result.state;
@@ -947,6 +1045,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       game === 'weave' ||
       game === 'quilt' ||
       game === 'lattice' ||
+      isBetaGrid(game) ||
       isGlyphGameId(game)
         ? gameModule.applyMove(gameModule.init(puzzle), { type: 'reset' }).state
         : gameModule.init(puzzle);
@@ -995,6 +1094,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
         game !== 'weave' &&
         game !== 'quilt' &&
         game !== 'lattice' &&
+        !isBetaGrid(game) &&
         !isGlyphGameId(game)) ||
       nextBusy
     )
@@ -1064,10 +1164,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
     }
   }, [applyMove, gamePrefs.coachHints, gamePrefs.soundsEnabled, gamePrefs.tone, gamePrefs.volume]);
 
-  const onDifficultyChange = useCallback((next: string) => {
-    if (next === difficulty) return;
-    setDifficulty(next);
-  }, [difficulty]);
+  const onDifficultyChange = useCallback(
+    (next: string) => {
+      if (next === difficulty) return;
+      setDifficulty(next);
+    },
+    [difficulty],
+  );
 
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
   const solved = playState && gameModule ? gameModule.isSolved(playState) : false;
@@ -1210,25 +1313,50 @@ export function GameHost({ mode }: { mode: GameMode }) {
               ? 'Generating Quilt…'
               : isLattice
                 ? 'Generating Lattice…'
-                : isGlyph
-                  ? 'Generating Glyph…'
-                  : 'Loading puzzle…'}
+                : isPolar
+                  ? 'Generating Polar…'
+                  : isCrest
+                    ? 'Generating Crest…'
+                    : isRung
+                      ? 'Generating Rung…'
+                      : isNeedle
+                        ? 'Generating Needle…'
+                        : isGlyph
+                          ? 'Generating Glyph…'
+                          : 'Loading puzzle…'}
       </p>
     );
   }
 
   const Board = BoardComponent;
 
-  const showNext = isStitch || isWeave || isQuilt || isLattice || isGlyph;
+  const showNext =
+    isStitch ||
+    isWeave ||
+    isQuilt ||
+    isLattice ||
+    isPolar ||
+    isCrest ||
+    isRung ||
+    isNeedle ||
+    isGlyph;
   const shellName = isWeave
     ? 'Weave'
     : isQuilt
       ? 'Quilt'
       : isLattice
         ? 'Lattice'
-        : isGlyph
-          ? glyphGameName(game)
-          : 'Stitch';
+        : isPolar
+          ? 'Polar'
+          : isCrest
+            ? 'Crest'
+            : isRung
+              ? 'Rung'
+              : isNeedle
+                ? 'Needle'
+                : isGlyph
+                  ? glyphGameName(game)
+                  : 'Stitch';
   /** Stitch/Quilt share encore-shell chrome; Weave has weave-shell. */
   const shellPrefix = isWeave ? 'weave' : 'encore';
   const shellCss = isWeave
@@ -1497,6 +1625,28 @@ export function GameHost({ mode }: { mode: GameMode }) {
                   Fill the 6x6 grid so every row, column, and 2x3 box contains digits 1-6 once. Tap
                   a cell, then a digit. Toggle Notes for pencil marks. Keyboard: <kbd>U</kbd> undo,{' '}
                   <kbd>H</kbd> hint.
+                </p>
+              ) : isPolar ? (
+                <p>
+                  Paint every cell ink or open. Each row and column stays balanced, and three
+                  identical tiles never sit in a line. Given tiles stay put. Keyboard: <kbd>U</kbd>{' '}
+                  undo, <kbd>H</kbd> hint.
+                </p>
+              ) : isCrest ? (
+                <p>
+                  Place marks so none share a row, column, or diagonal. Given marks are locked. Tap
+                  an empty cell to place or lift a mark. Keyboard: <kbd>U</kbd> undo, <kbd>H</kbd>{' '}
+                  hint.
+                </p>
+              ) : isRung ? (
+                <p>
+                  Change one letter at a time. Every rung must be a word. The bottom and top words
+                  stay fixed. Keyboard: <kbd>U</kbd> undo, <kbd>H</kbd> hint.
+                </p>
+              ) : isNeedle ? (
+                <p>
+                  Read the clue words and choose the one category they share. A wrong choice can be
+                  tried again. Keyboard: <kbd>U</kbd> undo, <kbd>H</kbd> hint.
                 </p>
               ) : (
                 <p>
