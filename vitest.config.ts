@@ -16,6 +16,7 @@ export default defineConfig({
       'packages/game-rung',
       'packages/game-needle',
       'packages/game-glyph',
+      'packages/game-kinship',
       'packages/ui-kit',
       'tooling/pool-generator',
       'apps/web',

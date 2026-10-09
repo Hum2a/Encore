@@ -2,7 +2,9 @@
 
 ![version](https://img.shields.io/badge/version-0.1.0-blue)
 
-Infinite practice + replay-any-day for daily puzzles (**Stitch**, **Quilt**, **Weave**, **Glyph**).
+Infinite practice + replay-any-day for daily puzzles (**Stitch**, **Quilt**, **Weave**, **Glyph**, **Kinship**).
+
+**Kinship** is a public animal taxonomy guessing game at `/kinship`, with daily, archive and practice play. Its 149-species catalogue uses a frozen, attributed GBIF classification snapshot. See the [complete build scope](docs/kinship-build-plan.md) and [game documentation](packages/game-kinship/README.md). No additional environment variables or database migrations are required.
 
 ## Quick start
 

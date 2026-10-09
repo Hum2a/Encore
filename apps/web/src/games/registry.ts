@@ -9,6 +9,7 @@ import { crestGameModule } from '@encore/game-crest';
 import { rungGameModule } from '@encore/game-rung';
 import { needleGameModule } from '@encore/game-needle';
 import { GLYPH_MODULES, isGlyphGameId } from '@encore/game-glyph';
+import { kinshipGameModule } from '@encore/game-kinship';
 import type { ComponentType } from 'react';
 
 let initialized = false;
@@ -23,13 +24,14 @@ const modules: Record<string, AnyGameModule> = {
   crest: crestGameModule as AnyGameModule,
   rung: rungGameModule as AnyGameModule,
   needle: needleGameModule as AnyGameModule,
+  kinship: kinshipGameModule as AnyGameModule,
   ...(Object.fromEntries(
     Object.entries(GLYPH_MODULES).map(([id, mod]) => [id, mod as AnyGameModule]),
   ) as Record<string, AnyGameModule>),
 };
 
 export type CatalogStatus = 'live' | 'coming_soon' | 'beta';
-export type CatalogFamily = 'letter-guess' | 'grid-logic';
+export type CatalogFamily = 'letter-guess' | 'grid-logic' | 'animal-guess';
 
 export interface PlayerCatalogEntry {
   readonly id: string;
@@ -45,11 +47,19 @@ export interface PlayerCatalogEntry {
 export { isGlyphGameId };
 
 export function isGridLogicGame(gameId: string): boolean {
-  return !isGlyphGameId(gameId);
+  return !isGlyphGameId(gameId) && gameId !== 'kinship';
 }
 
 /** Player-facing catalog - Stub stays off this list for marketing/home UI. */
 export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
+  {
+    id: 'kinship',
+    displayName: 'Kinship',
+    family: 'animal-guess',
+    genre: 'Animal taxonomy',
+    blurb: 'Find the mystery animal. Every guess reveals a shared branch of its family tree.',
+    status: 'live',
+  },
   {
     id: 'glyph',
     displayName: 'Glyph',
@@ -196,6 +206,7 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
 export const CATALOG_FAMILIES: readonly { id: CatalogFamily; title: string; analog: string }[] = [
   { id: 'letter-guess', title: 'Letter guess', analog: 'Like Wordle' },
   { id: 'grid-logic', title: 'Grid logic', analog: 'Like LinkedIn puzzles' },
+  { id: 'animal-guess', title: 'Animal guess', analog: 'Follow the family tree' },
 ];
 
 export function listPlayerGamesByFamily(family: CatalogFamily): readonly PlayerCatalogEntry[] {
@@ -269,6 +280,7 @@ export function ensureGamesRegistered(): void {
   registerGame(crestGameModule as AnyGameModule);
   registerGame(rungGameModule as AnyGameModule);
   registerGame(needleGameModule as AnyGameModule);
+  registerGame(kinshipGameModule as AnyGameModule);
   for (const mod of Object.values(GLYPH_MODULES)) {
     registerGame(mod as AnyGameModule);
   }
@@ -339,6 +351,10 @@ async function importBoard<T>(loader: () => Promise<T>): Promise<T> {
 
 export async function loadGameBoard(gameId: string): Promise<ComponentType<GameBoardProps>> {
   ensureGamesRegistered();
+  if (gameId === 'kinship') {
+    const mod = await importBoard(() => import('./kinship-board.js'));
+    return mod.KinshipBoard as ComponentType<GameBoardProps>;
+  }
   if (gameId === 'stub' && !isStubAllowed()) {
     throw new Error('Stub is not available in production');
   }

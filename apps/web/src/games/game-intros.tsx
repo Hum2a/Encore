@@ -40,6 +40,35 @@ function Cell({
   );
 }
 
+function KinshipDiagram({ size = 64 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden className="game-intro-diagram">
+      <path
+        d="M32 8V25M12 43V25H52V43M32 25V52"
+        fill="none"
+        stroke="var(--encore-accent)"
+        strokeWidth="2"
+      />
+      {[
+        [32, 8],
+        [12, 43],
+        [32, 52],
+        [52, 43],
+      ].map(([x, y], index) => (
+        <circle
+          key={index}
+          cx={x}
+          cy={y}
+          r="5"
+          fill={index === 2 ? 'var(--encore-accent)' : 'var(--encore-surface)'}
+          stroke="var(--encore-accent)"
+          strokeWidth="2"
+        />
+      ))}
+    </svg>
+  );
+}
+
 function StitchDiagram({ size = 64 }: { size?: number }) {
   const c = size / 4;
   const path = `M ${c * 0.5} ${c * 3.5} L ${c * 0.5} ${c * 1.5} L ${c * 1.5} ${c * 1.5} L ${c * 1.5} ${c * 0.5} L ${c * 2.5} ${c * 0.5} L ${c * 2.5} ${c * 2.5} L ${c * 3.5} ${c * 2.5}`;
@@ -53,7 +82,13 @@ function StitchDiagram({ size = 64 }: { size?: number }) {
     >
       {[0, 1, 2, 3].flatMap((r) =>
         [0, 1, 2, 3].map((col) => (
-          <Cell key={`${r}-${col}`} x={col * c} y={r * c} size={c - 1} fill="var(--encore-cell-open)" />
+          <Cell
+            key={`${r}-${col}`}
+            x={col * c}
+            y={r * c}
+            size={c - 1}
+            fill="var(--encore-cell-open)"
+          />
         )),
       )}
       <path
@@ -486,6 +521,16 @@ function glyphMultiIntro(boardCount: number): GameIntro {
 }
 
 const INTROS: Record<string, GameIntro> = {
+  kinship: {
+    familiar: 'A mystery species and a family tree to explore.',
+    steps: [
+      'Search for an animal by common or scientific name.',
+      'Each guess reveals the closest shared classification.',
+      'Follow the shared branch and narrow down to the species.',
+      'Find the mystery animal in 20 guesses. Hints are optional.',
+    ],
+    Diagram: KinshipDiagram,
+  },
   glyph: GLYPH_INTRO,
   'glyph-duo': glyphMultiIntro(2),
   'glyph-trio': glyphMultiIntro(3),
@@ -527,7 +572,7 @@ const INTROS: Record<string, GameIntro> = {
   lattice: {
     familiar: 'Same idea as the small digit grids you’ve seen elsewhere.',
     steps: [
-      'Fill the 6×6 board with digits 1–6.',
+      'Fill the 6×6 board with digits 1-6.',
       'Each row, column, and 2×3 box must contain each digit once.',
       'Tap a cell, then a digit - use Notes for pencil marks.',
       'Clear conflicts until the grid is complete.',

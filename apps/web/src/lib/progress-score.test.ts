@@ -2,6 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { computePlayProgressScore } from './progress-score.js';
 
 describe('computePlayProgressScore', () => {
+  it('scores Kinship guesses and hints and prioritizes terminal rounds', () => {
+    expect(
+      computePlayProgressScore('kinship', { guesses: [{}, {}], hints: ['1'], status: 'playing' }),
+    ).toBe(21);
+    expect(computePlayProgressScore('kinship', { guesses: [], hints: [], status: 'lost' })).toBe(
+      1000,
+    );
+  });
   it('scores stitch by path length', () => {
     expect(computePlayProgressScore('stitch', { path: [0, 1, 2] })).toBe(3);
   });

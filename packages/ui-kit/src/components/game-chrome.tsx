@@ -166,6 +166,7 @@ export interface VictorySheetProps {
   wins: number;
   bestTimeMs: number | null;
   outcome?: 'won' | 'lost';
+  failureLabel?: string;
   guessesUsed?: number;
   maxGuesses?: number;
   answers?: readonly string[];
@@ -198,6 +199,7 @@ export function VictorySheet({
   wins,
   bestTimeMs,
   outcome = 'won',
+  failureLabel = 'Out of rows',
   guessesUsed,
   maxGuesses,
   answers,
@@ -269,10 +271,8 @@ export function VictorySheet({
     >
       <div className="encore-sheet encore-sheet--victory">
         <header className="encore-sheet__header">
-          <p className="encore-sheet__eyebrow">{outcome === 'lost' ? 'Out of rows' : 'Solved'}</p>
-          <h2 className="encore-sheet__title">
-            {outcome === 'lost' ? 'Next time' : 'Nice work'}
-          </h2>
+          <p className="encore-sheet__eyebrow">{outcome === 'lost' ? failureLabel : 'Solved'}</p>
+          <h2 className="encore-sheet__title">{outcome === 'lost' ? 'Next time' : 'Nice work'}</h2>
           <p className="encore-sheet__lede">
             {guessesUsed != null && maxGuesses != null
               ? `${outcome === 'lost' ? 'X' : guessesUsed}/${maxGuesses} · ${formatMs(elapsedMs)}`

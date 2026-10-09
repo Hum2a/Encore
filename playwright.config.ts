@@ -64,7 +64,7 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: `npm run dev -w @encore/api -- --port ${API_PORT}`,
+      command: 'npm run dev -w @encore/api',
       url: `http://localhost:${API_PORT}/v1/healthz`,
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,

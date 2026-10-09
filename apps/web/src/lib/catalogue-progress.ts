@@ -16,6 +16,7 @@ export const RUNG_CATALOGUE_VERSION = 'rung-v1';
 export const NEEDLE_CATALOGUE_VERSION = 'needle-v1';
 
 export function catalogueVersionForGame(gameId: string): string {
+  if (gameId === 'kinship') return 'kinship-v1';
   if (gameId === 'weave') return WEAVE_CATALOGUE_VERSION;
   if (gameId === 'quilt') return QUILT_CATALOGUE_VERSION;
   if (gameId === 'lattice') return LATTICE_CATALOGUE_VERSION;

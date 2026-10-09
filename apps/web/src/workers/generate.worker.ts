@@ -8,6 +8,7 @@ import { crestGameModule } from '@encore/game-crest';
 import { rungGameModule } from '@encore/game-rung';
 import { needleGameModule } from '@encore/game-needle';
 import { GLYPH_MODULES } from '@encore/game-glyph';
+import { kinshipGameModule } from '@encore/game-kinship';
 
 const modules = {
   stub: stubGameModule,
@@ -19,6 +20,7 @@ const modules = {
   crest: crestGameModule,
   rung: rungGameModule,
   needle: needleGameModule,
+  kinship: kinshipGameModule,
   ...GLYPH_MODULES,
 } as const;
 

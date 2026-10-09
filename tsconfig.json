@@ -14,6 +14,7 @@
     { "path": "./packages/game-rung" },
     { "path": "./packages/game-needle" },
     { "path": "./packages/game-glyph" },
+    { "path": "./packages/game-kinship" },
     { "path": "./packages/ui-kit" },
     { "path": "./tooling/pool-generator" },
     { "path": "./apps/web" },

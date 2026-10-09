@@ -1,0 +1,4096 @@
+{
+  "version": 1,
+  "retrieved": "2026-10-09",
+  "source": "GBIF Backbone Taxonomy",
+  "sourceUrl": "https://doi.org/10.15468/39omei",
+  "datasetKey": "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+  "license": "CC BY 4.0",
+  "animals": [
+    {
+      "id": "5219404",
+      "name": "Lion",
+      "scientificName": "Panthera leo",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "732", "9703", "2435194", "5219404"]
+    },
+    {
+      "id": "5219416",
+      "name": "Tiger",
+      "scientificName": "Panthera tigris",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "732", "9703", "2435194", "5219416"]
+    },
+    {
+      "id": "5219436",
+      "name": "Leopard",
+      "scientificName": "Panthera pardus",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "732", "9703", "2435194", "5219436"]
+    },
+    {
+      "id": "5219426",
+      "name": "Jaguar",
+      "scientificName": "Panthera onca",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "732", "9703", "2435194", "5219426"]
+    },
+    {
+      "id": "2435238",
+      "name": "Snow leopard",
+      "scientificName": "Uncia uncia",
+      "difficulty": "medium",
+      "aliases": ["Panthera uncia"],
+      "lineage": ["1", "44", "359", "732", "9703", "2435237", "2435238"]
+    },
+    {
+      "id": "2435270",
+      "name": "Cheetah",
+      "scientificName": "Acinonyx jubatus",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "732", "9703", "2435269", "2435270"]
+    },
+    {
+      "id": "2435035",
+      "name": "Domestic cat",
+      "scientificName": "Felis catus",
+      "difficulty": "easy",
+      "aliases": ["cat"],
+      "lineage": ["1", "44", "359", "732", "9703", "2435022", "2435035"]
+    },
+    {
+      "id": "5219173",
+      "name": "Grey wolf",
+      "scientificName": "Canis lupus",
+      "difficulty": "easy",
+      "aliases": ["gray wolf", "wolf"],
+      "lineage": ["1", "44", "359", "732", "9701", "5219142", "5219173"]
+    },
+    {
+      "id": "5219153",
+      "name": "Coyote",
+      "scientificName": "Canis latrans",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "732", "9701", "5219142", "5219153"]
+    },
+    {
+      "id": "5219243",
+      "name": "Red fox",
+      "scientificName": "Vulpes vulpes",
+      "difficulty": "easy",
+      "aliases": ["fox"],
+      "lineage": ["1", "44", "359", "732", "9701", "5219234", "5219243"]
+    },
+    {
+      "id": "5219303",
+      "name": "Arctic fox",
+      "scientificName": "Vulpes lagopus",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "732", "9701", "5219234", "5219303"]
+    },
+    {
+      "id": "2433433",
+      "name": "Brown bear",
+      "scientificName": "Ursus arctos",
+      "difficulty": "easy",
+      "aliases": ["grizzly bear"],
+      "lineage": ["1", "44", "359", "732", "9681", "2433406", "2433433"]
+    },
+    {
+      "id": "2433451",
+      "name": "Polar bear",
+      "scientificName": "Ursus maritimus",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "732", "9681", "2433406", "2433451"]
+    },
+    {
+      "id": "2433399",
+      "name": "Giant panda",
+      "scientificName": "Ailuropoda melanoleuca",
+      "difficulty": "easy",
+      "aliases": ["panda"],
+      "lineage": ["1", "44", "359", "732", "9681", "2433398", "2433399"]
+    },
+    {
+      "id": "2433407",
+      "name": "American black bear",
+      "scientificName": "Ursus americanus",
+      "difficulty": "medium",
+      "aliases": ["black bear"],
+      "lineage": ["1", "44", "359", "732", "9681", "2433406", "2433407"]
+    },
+    {
+      "id": "5218786",
+      "name": "Raccoon",
+      "scientificName": "Procyon lotor",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "732", "5311", "2433592", "5218786"]
+    },
+    {
+      "id": "2433753",
+      "name": "European otter",
+      "scientificName": "Lutra lutra",
+      "difficulty": "medium",
+      "aliases": ["otter"],
+      "lineage": ["1", "44", "359", "732", "5307", "8226627", "2433753"]
+    },
+    {
+      "id": "2433670",
+      "name": "Sea otter",
+      "scientificName": "Enhydra lutris",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "732", "5307", "2433669", "2433670"]
+    },
+    {
+      "id": "2434126",
+      "name": "Meerkat",
+      "scientificName": "Suricata suricatta",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "732", "9678", "2434125", "2434126"]
+    },
+    {
+      "id": "5218781",
+      "name": "Spotted hyena",
+      "scientificName": "Crocuta crocuta",
+      "difficulty": "medium",
+      "aliases": ["hyena"],
+      "lineage": ["1", "44", "359", "732", "5306", "2433504", "5218781"]
+    },
+    {
+      "id": "2436436",
+      "name": "Human",
+      "scientificName": "Homo sapiens",
+      "difficulty": "easy",
+      "aliases": ["person"],
+      "lineage": ["1", "44", "359", "798", "5483", "2436435", "2436436"]
+    },
+    {
+      "id": "5219534",
+      "name": "Chimpanzee",
+      "scientificName": "Pan troglodytes",
+      "difficulty": "easy",
+      "aliases": ["chimp"],
+      "lineage": ["1", "44", "359", "798", "5483", "2436437", "5219534"]
+    },
+    {
+      "id": "5219533",
+      "name": "Bonobo",
+      "scientificName": "Pan paniscus",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "798", "5483", "2436437", "5219533"]
+    },
+    {
+      "id": "2436441",
+      "name": "Western gorilla",
+      "scientificName": "Gorilla gorilla",
+      "difficulty": "easy",
+      "aliases": ["gorilla"],
+      "lineage": ["1", "44", "359", "798", "5483", "2436440", "2436441"]
+    },
+    {
+      "id": "5219532",
+      "name": "Bornean orangutan",
+      "scientificName": "Pongo pygmaeus",
+      "difficulty": "medium",
+      "aliases": ["orangutan"],
+      "lineage": ["1", "44", "359", "798", "5483", "5219531", "5219532"]
+    },
+    {
+      "id": "2436412",
+      "name": "Ring-tailed lemur",
+      "scientificName": "Lemur catta",
+      "difficulty": "medium",
+      "aliases": ["lemur"],
+      "lineage": ["1", "44", "359", "798", "5485", "2436411", "2436412"]
+    },
+    {
+      "id": "5219556",
+      "name": "Mandrill",
+      "scientificName": "Mandrillus sphinx",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "798", "9622", "5219555", "5219556"]
+    },
+    {
+      "id": "2436604",
+      "name": "Rhesus macaque",
+      "scientificName": "Macaca mulatta",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "798", "9622", "2436602", "2436604"]
+    },
+    {
+      "id": "2435350",
+      "name": "African bush elephant",
+      "scientificName": "Loxodonta africana",
+      "difficulty": "easy",
+      "aliases": ["African elephant", "elephant"],
+      "lineage": ["1", "44", "359", "799", "9427", "2435348", "2435350"]
+    },
+    {
+      "id": "5219461",
+      "name": "Asian elephant",
+      "scientificName": "Elephas maximus",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "799", "9427", "2435351", "5219461"]
+    },
+    {
+      "id": "2441205",
+      "name": "Giraffe",
+      "scientificName": "Giraffa camelopardalis",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "731", "5299", "7716694", "2441205"]
+    },
+    {
+      "id": "2441247",
+      "name": "Hippopotamus",
+      "scientificName": "Hippopotamus amphibius",
+      "difficulty": "easy",
+      "aliases": ["hippo"],
+      "lineage": ["1", "44", "359", "731", "5300", "2441245", "2441247"]
+    },
+    {
+      "id": "2440880",
+      "name": "White rhinoceros",
+      "scientificName": "Ceratotherium simum",
+      "difficulty": "medium",
+      "aliases": ["white rhino", "rhino", "rhinoceros"],
+      "lineage": ["1", "44", "359", "795", "9415", "2440879", "2440880"]
+    },
+    {
+      "id": "5220111",
+      "name": "Black rhinoceros",
+      "scientificName": "Diceros bicornis",
+      "difficulty": "hard",
+      "aliases": ["black rhino", "rhino", "rhinoceros"],
+      "lineage": ["1", "44", "359", "795", "9415", "2440872", "5220111"]
+    },
+    {
+      "id": "2440892",
+      "name": "Plains zebra",
+      "scientificName": "Equus quagga",
+      "difficulty": "easy",
+      "aliases": ["zebra"],
+      "lineage": ["1", "44", "359", "795", "5479", "8652950", "2440892"]
+    },
+    {
+      "id": "2440886",
+      "name": "Horse",
+      "scientificName": "Equus caballus",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "795", "5479", "8652950", "2440886"]
+    },
+    {
+      "id": "2440891",
+      "name": "Donkey",
+      "scientificName": "Equus asinus",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "795", "5479", "8652950", "2440891"]
+    },
+    {
+      "id": "2441238",
+      "name": "Bactrian camel",
+      "scientificName": "Camelus bactrianus",
+      "difficulty": "medium",
+      "aliases": ["camel"],
+      "lineage": ["1", "44", "359", "731", "5716", "2441236", "2441238"]
+    },
+    {
+      "id": "9055455",
+      "name": "Dromedary",
+      "scientificName": "Camelus dromedarius",
+      "difficulty": "medium",
+      "aliases": ["dromedary camel", "camel"],
+      "lineage": ["1", "44", "359", "731", "5716", "2441236", "9055455"]
+    },
+    {
+      "id": "5220114",
+      "name": "Reindeer",
+      "scientificName": "Rangifer tarandus",
+      "difficulty": "easy",
+      "aliases": ["caribou"],
+      "lineage": ["1", "44", "359", "731", "5298", "2440913", "5220114"]
+    },
+    {
+      "id": "2440940",
+      "name": "Moose",
+      "scientificName": "Alces alces",
+      "difficulty": "easy",
+      "aliases": ["elk"],
+      "lineage": ["1", "44", "359", "731", "5298", "7816758", "2440940"]
+    },
+    {
+      "id": "2440958",
+      "name": "Red deer",
+      "scientificName": "Cervus elaphus",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "731", "5298", "2440948", "2440958"]
+    },
+    {
+      "id": "2441184",
+      "name": "European bison",
+      "scientificName": "Bison bonasus",
+      "difficulty": "hard",
+      "aliases": ["bison"],
+      "lineage": ["1", "44", "359", "731", "9614", "2441175", "2441184"]
+    },
+    {
+      "id": "2441176",
+      "name": "American bison",
+      "scientificName": "Bison bison",
+      "difficulty": "medium",
+      "aliases": ["bison"],
+      "lineage": ["1", "44", "359", "731", "9614", "2441175", "2441176"]
+    },
+    {
+      "id": "5219963",
+      "name": "Red kangaroo",
+      "scientificName": "Macropus rufus",
+      "difficulty": "easy",
+      "aliases": ["kangaroo", "Osphranter rufus"],
+      "lineage": ["1", "44", "359", "1452", "9372", "2440171", "5219963"]
+    },
+    {
+      "id": "2440012",
+      "name": "Koala",
+      "scientificName": "Phascolarctos cinereus",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "1452", "9373", "2440011", "2440012"]
+    },
+    {
+      "id": "2440301",
+      "name": "Common wombat",
+      "scientificName": "Vombatus ursinus",
+      "difficulty": "medium",
+      "aliases": ["wombat"],
+      "lineage": ["1", "44", "359", "1452", "9376", "2440300", "2440301"]
+    },
+    {
+      "id": "2435451",
+      "name": "Tasmanian devil",
+      "scientificName": "Sarcophilus harrisii",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "736", "5452", "2435450", "2435451"]
+    },
+    {
+      "id": "2433376",
+      "name": "Platypus",
+      "scientificName": "Ornithorhynchus anatinus",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "791", "5940", "2433375", "2433376"]
+    },
+    {
+      "id": "2433378",
+      "name": "Short-beaked echidna",
+      "scientificName": "Tachyglossus aculeatus",
+      "difficulty": "hard",
+      "aliases": ["echidna"],
+      "lineage": ["1", "44", "359", "791", "5941", "2433377", "2433378"]
+    },
+    {
+      "id": "2436940",
+      "name": "European rabbit",
+      "scientificName": "Oryctolagus cuniculus",
+      "difficulty": "easy",
+      "aliases": ["rabbit", "bunny"],
+      "lineage": ["1", "44", "359", "785", "9379", "2436939", "2436940"]
+    },
+    {
+      "id": "7952072",
+      "name": "Brown hare",
+      "scientificName": "Lepus europaeus",
+      "difficulty": "medium",
+      "aliases": ["hare"],
+      "lineage": ["1", "44", "359", "785", "9379", "2436691", "7952072"]
+    },
+    {
+      "id": "8211070",
+      "name": "Red squirrel",
+      "scientificName": "Sciurus vulgaris",
+      "difficulty": "easy",
+      "aliases": ["squirrel"],
+      "lineage": ["1", "44", "359", "1459", "9456", "2437489", "8211070"]
+    },
+    {
+      "id": "5786666",
+      "name": "Capybara",
+      "scientificName": "Hydrochoerus hydrochaeris",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "1459", "9432", "5429068", "5786666"]
+    },
+    {
+      "id": "2439838",
+      "name": "North American beaver",
+      "scientificName": "Castor canadensis",
+      "difficulty": "medium",
+      "aliases": ["beaver"],
+      "lineage": ["1", "44", "359", "1459", "5493", "3240758", "2439838"]
+    },
+    {
+      "id": "7429082",
+      "name": "House mouse",
+      "scientificName": "Mus musculus",
+      "difficulty": "easy",
+      "aliases": ["mouse"],
+      "lineage": ["1", "44", "359", "1459", "5510", "9800657", "7429082"]
+    },
+    {
+      "id": "2439261",
+      "name": "Brown rat",
+      "scientificName": "Rattus norvegicus",
+      "difficulty": "easy",
+      "aliases": ["rat"],
+      "lineage": ["1", "44", "359", "1459", "5510", "2439223", "2439261"]
+    },
+    {
+      "id": "5219616",
+      "name": "European hedgehog",
+      "scientificName": "Erinaceus europaeus",
+      "difficulty": "easy",
+      "aliases": ["hedgehog"],
+      "lineage": ["1", "44", "359", "829", "5722", "8216553", "5219616"]
+    },
+    {
+      "id": "2432406",
+      "name": "Little brown bat",
+      "scientificName": "Myotis lucifugus",
+      "difficulty": "hard",
+      "aliases": ["bat"],
+      "lineage": ["1", "44", "359", "734", "9368", "2432384", "2432406"]
+    },
+    {
+      "id": "2440735",
+      "name": "Blue whale",
+      "scientificName": "Balaenoptera musculus",
+      "difficulty": "easy",
+      "aliases": ["whale"],
+      "lineage": ["1", "44", "359", "733", "5313", "2440708", "2440735"]
+    },
+    {
+      "id": "5220086",
+      "name": "Humpback whale",
+      "scientificName": "Megaptera novaeangliae",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "733", "5313", "2440748", "5220086"]
+    },
+    {
+      "id": "2440483",
+      "name": "Orca",
+      "scientificName": "Orcinus orca",
+      "difficulty": "easy",
+      "aliases": ["killer whale"],
+      "lineage": ["1", "44", "359", "733", "5314", "2440482", "2440483"]
+    },
+    {
+      "id": "2440447",
+      "name": "Common bottlenose dolphin",
+      "scientificName": "Tursiops truncatus",
+      "difficulty": "easy",
+      "aliases": ["bottlenose dolphin", "dolphin"],
+      "lineage": ["1", "44", "359", "733", "5314", "2440446", "2440447"]
+    },
+    {
+      "id": "8123917",
+      "name": "Sperm whale",
+      "scientificName": "Physeter macrocephalus",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "733", "5446", "2440349", "8123917"]
+    },
+    {
+      "id": "2434793",
+      "name": "Harbour seal",
+      "scientificName": "Phoca vitulina",
+      "difficulty": "medium",
+      "aliases": ["harbor seal", "seal"],
+      "lineage": ["1", "44", "359", "732", "5310", "2433485", "2434793"]
+    },
+    {
+      "id": "5218819",
+      "name": "Walrus",
+      "scientificName": "Odobenus rosmarus",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": ["1", "44", "359", "732", "9680", "2433626", "5218819"]
+    },
+    {
+      "id": "2435296",
+      "name": "West Indian manatee",
+      "scientificName": "Trichechus manatus",
+      "difficulty": "hard",
+      "aliases": ["manatee"],
+      "lineage": ["1", "44", "359", "802", "9463", "2435291", "2435296"]
+    },
+    {
+      "id": "2481661",
+      "name": "Emperor penguin",
+      "scientificName": "Aptenodytes forsteri",
+      "difficulty": "easy",
+      "aliases": ["penguin"],
+      "lineage": ["1", "44", "212", "7190978", "5284", "2481659", "2481661"]
+    },
+    {
+      "id": "2481660",
+      "name": "King penguin",
+      "scientificName": "Aptenodytes patagonicus",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": ["1", "44", "212", "7190978", "5284", "2481659", "2481660"]
+    },
+    {
+      "id": "2495150",
+      "name": "Common ostrich",
+      "scientificName": "Struthio camelus",
+      "difficulty": "easy",
+      "aliases": ["ostrich"],
+      "lineage": ["1", "44", "212", "725", "9349", "2495148", "2495150"]
+    },
+    {
+      "id": "2495134",
+      "name": "Emu",
+      "scientificName": "Dromaius novaehollandiae",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": ["1", "44", "212", "8602104", "5239", "2495131", "2495134"]
+    },
+    {
+      "id": "2480446",
+      "name": "Bald eagle",
+      "scientificName": "Haliaeetus leucocephalus",
+      "difficulty": "easy",
+      "aliases": ["eagle"],
+      "lineage": ["1", "44", "212", "7191147", "2877", "2480444", "2480446"]
+    },
+    {
+      "id": "2480506",
+      "name": "Golden eagle",
+      "scientificName": "Aquila chrysaetos",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": ["1", "44", "212", "7191147", "2877", "2480498", "2480506"]
+    },
+    {
+      "id": "2481047",
+      "name": "Peregrine falcon",
+      "scientificName": "Falco peregrinus",
+      "difficulty": "medium",
+      "aliases": ["falcon"],
+      "lineage": ["1", "44", "212", "7191407", "5240", "2480996", "2481047"]
+    },
+    {
+      "id": "2497921",
+      "name": "Barn owl",
+      "scientificName": "Tyto alba",
+      "difficulty": "easy",
+      "aliases": ["owl"],
+      "lineage": ["1", "44", "212", "1450", "5292", "2497905", "2497921"]
+    },
+    {
+      "id": "5959143",
+      "name": "Snowy owl",
+      "scientificName": "Bubo scandiacus",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": ["1", "44", "212", "1450", "9348", "5959091", "5959143"]
+    },
+    {
+      "id": "2492462",
+      "name": "European robin",
+      "scientificName": "Erithacus rubecula",
+      "difficulty": "easy",
+      "aliases": ["robin"],
+      "lineage": ["1", "44", "212", "729", "9322", "2492460", "2492462"]
+    },
+    {
+      "id": "2482492",
+      "name": "Common raven",
+      "scientificName": "Corvus corax",
+      "difficulty": "medium",
+      "aliases": ["raven"],
+      "lineage": ["1", "44", "212", "729", "5235", "2482468", "2482492"]
+    },
+    {
+      "id": "9409796",
+      "name": "Carrion crow",
+      "scientificName": "Corvus corone",
+      "difficulty": "easy",
+      "aliases": ["crow"],
+      "lineage": ["1", "44", "212", "729", "5235", "2482468", "9409796"]
+    },
+    {
+      "id": "2482593",
+      "name": "Blue jay",
+      "scientificName": "Cyanocitta cristata",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": ["1", "44", "212", "729", "5235", "2482592", "2482593"]
+    },
+    {
+      "id": "5231190",
+      "name": "House sparrow",
+      "scientificName": "Passer domesticus",
+      "difficulty": "easy",
+      "aliases": ["sparrow"],
+      "lineage": ["1", "44", "212", "729", "5264", "2492321", "5231190"]
+    },
+    {
+      "id": "9761484",
+      "name": "Mallard",
+      "scientificName": "Anas platyrhynchos",
+      "difficulty": "easy",
+      "aliases": ["duck"],
+      "lineage": ["1", "44", "212", "1108", "2986", "2498056", "9761484"]
+    },
+    {
+      "id": "2498343",
+      "name": "Mute swan",
+      "scientificName": "Cygnus olor",
+      "difficulty": "medium",
+      "aliases": ["swan"],
+      "lineage": ["1", "44", "212", "1108", "2986", "8996942", "2498343"]
+    },
+    {
+      "id": "5232437",
+      "name": "Canada goose",
+      "scientificName": "Branta canadensis",
+      "difficulty": "medium",
+      "aliases": ["goose"],
+      "lineage": ["1", "44", "212", "1108", "2986", "2498190", "5232437"]
+    },
+    {
+      "id": "2495414",
+      "name": "Rock dove",
+      "scientificName": "Columba livia",
+      "difficulty": "easy",
+      "aliases": ["pigeon", "rock pigeon"],
+      "lineage": ["1", "44", "212", "1446", "5233", "2495404", "2495414"]
+    },
+    {
+      "id": "9451184",
+      "name": "Indian peafowl",
+      "scientificName": "Pavo cristatus",
+      "difficulty": "easy",
+      "aliases": ["peacock"],
+      "lineage": ["1", "44", "212", "723", "9331", "2473598", "9451184"]
+    },
+    {
+      "id": "4352332",
+      "name": "Greater flamingo",
+      "scientificName": "Phoenicopterus roseus",
+      "difficulty": "easy",
+      "aliases": ["flamingo"],
+      "lineage": ["1", "44", "212", "7191426", "5269", "2481102", "4352332"]
+    },
+    {
+      "id": "2481353",
+      "name": "Atlantic puffin",
+      "scientificName": "Fratercula arctica",
+      "difficulty": "medium",
+      "aliases": ["puffin"],
+      "lineage": ["1", "44", "212", "7192402", "2985", "2481352", "2481353"]
+    },
+    {
+      "id": "5229302",
+      "name": "Wandering albatross",
+      "scientificName": "Diomedea exulans",
+      "difficulty": "hard",
+      "aliases": ["albatross"],
+      "lineage": ["1", "44", "212", "7192755", "5238", "2481387", "5229302"]
+    },
+    {
+      "id": "2480181",
+      "name": "African grey parrot",
+      "scientificName": "Psittacus erithacus",
+      "difficulty": "medium",
+      "aliases": ["parrot", "gray parrot"],
+      "lineage": ["1", "44", "212", "1445", "9340", "2480180", "2480181"]
+    },
+    {
+      "id": "2478771",
+      "name": "Keel-billed toucan",
+      "scientificName": "Ramphastos sulfuratus",
+      "difficulty": "hard",
+      "aliases": ["toucan"],
+      "lineage": ["1", "44", "212", "724", "9343", "2478764", "2478771"]
+    },
+    {
+      "id": "5228514",
+      "name": "Ruby-throated hummingbird",
+      "scientificName": "Archilochus colubris",
+      "difficulty": "hard",
+      "aliases": ["hummingbird"],
+      "lineage": ["1", "44", "212", "1448", "5289", "2476402", "5228514"]
+    },
+    {
+      "id": "2441341",
+      "name": "Nile crocodile",
+      "scientificName": "Crocodylus niloticus",
+      "difficulty": "easy",
+      "aliases": ["crocodile"],
+      "lineage": ["1", "44", "11493978", "5685", "2441321", "2441341"]
+    },
+    {
+      "id": "2441370",
+      "name": "American alligator",
+      "scientificName": "Alligator mississippiensis",
+      "difficulty": "easy",
+      "aliases": ["alligator"],
+      "lineage": ["1", "44", "11493978", "3238603", "2441367", "2441370"]
+    },
+    {
+      "id": "2470854",
+      "name": "Komodo dragon",
+      "scientificName": "Varanus komodoensis",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": ["1", "44", "11592253", "5023", "2470872", "2470854"]
+    },
+    {
+      "id": "2459658",
+      "name": "Green iguana",
+      "scientificName": "Iguana iguana",
+      "difficulty": "medium",
+      "aliases": ["iguana"],
+      "lineage": ["1", "44", "11592253", "6935", "2459675", "2459658"]
+    },
+    {
+      "id": "5221283",
+      "name": "Leopard gecko",
+      "scientificName": "Eublepharis macularius",
+      "difficulty": "hard",
+      "aliases": ["gecko"],
+      "lineage": ["1", "44", "11592253", "4287502", "2445923", "5221283"]
+    },
+    {
+      "id": "2469850",
+      "name": "King cobra",
+      "scientificName": "Ophiophagus hannah",
+      "difficulty": "medium",
+      "aliases": ["cobra"],
+      "lineage": ["1", "44", "11592253", "9455", "2469849", "2469850"]
+    },
+    {
+      "id": "2464899",
+      "name": "Boa constrictor",
+      "scientificName": "Boa constrictor",
+      "difficulty": "medium",
+      "aliases": ["boa"],
+      "lineage": ["1", "44", "11592253", "2464897", "2444141", "2464899"]
+    },
+    {
+      "id": "2465380",
+      "name": "Ball python",
+      "scientificName": "Python regius",
+      "difficulty": "hard",
+      "aliases": ["royal python", "python"],
+      "lineage": ["1", "44", "11592253", "4287591", "2454645", "2465380"]
+    },
+    {
+      "id": "2442225",
+      "name": "Green sea turtle",
+      "scientificName": "Chelonia mydas",
+      "difficulty": "easy",
+      "aliases": ["sea turtle", "turtle"],
+      "lineage": ["1", "44", "11418114", "9413", "2441864", "2442225"]
+    },
+    {
+      "id": "9789983",
+      "name": "Leatherback sea turtle",
+      "scientificName": "Dermochelys coriacea",
+      "difficulty": "hard",
+      "aliases": ["leatherback turtle"],
+      "lineage": ["1", "44", "11418114", "5464", "2441865", "9789983"]
+    },
+    {
+      "id": "2426805",
+      "name": "Common frog",
+      "scientificName": "Rana temporaria",
+      "difficulty": "easy",
+      "aliases": ["frog"],
+      "lineage": ["1", "44", "131", "952", "6746", "2422253", "2426805"]
+    },
+    {
+      "id": "5217160",
+      "name": "Common toad",
+      "scientificName": "Bufo bufo",
+      "difficulty": "medium",
+      "aliases": ["toad"],
+      "lineage": ["1", "44", "131", "952", "6727", "7580221", "5217160"]
+    },
+    {
+      "id": "2431950",
+      "name": "Axolotl",
+      "scientificName": "Ambystoma mexicanum",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": ["1", "44", "131", "953", "3101", "2431549", "2431950"]
+    },
+    {
+      "id": "2431776",
+      "name": "Fire salamander",
+      "scientificName": "Salamandra salamandra",
+      "difficulty": "hard",
+      "aliases": ["salamander"],
+      "lineage": ["1", "44", "131", "953", "6750", "8024525", "2431776"]
+    },
+    {
+      "id": "2420694",
+      "name": "Great white shark",
+      "scientificName": "Carcharodon carcharias",
+      "difficulty": "easy",
+      "aliases": ["white shark", "shark"],
+      "lineage": ["1", "44", "121", "885", "5888", "2420693", "2420694"]
+    },
+    {
+      "id": "2417522",
+      "name": "Whale shark",
+      "scientificName": "Rhincodon typus",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": ["1", "44", "121", "769", "2198", "2417521", "2417522"]
+    },
+    {
+      "id": "7595433",
+      "name": "Atlantic salmon",
+      "scientificName": "Salmo salar",
+      "difficulty": "easy",
+      "aliases": ["salmon"],
+      "lineage": ["1", "44", "1313", "8615", "2347608", "7595433"]
+    },
+    {
+      "id": "5204019",
+      "name": "Rainbow trout",
+      "scientificName": "Oncorhynchus mykiss",
+      "difficulty": "medium",
+      "aliases": ["trout"],
+      "lineage": ["1", "44", "1313", "8615", "2351426", "5204019"]
+    },
+    {
+      "id": "4286942",
+      "name": "Goldfish",
+      "scientificName": "Carassius auratus",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": ["1", "44", "1153", "7336", "7396773", "4286942"]
+    },
+    {
+      "id": "4286975",
+      "name": "Common carp",
+      "scientificName": "Cyprinus carpio",
+      "difficulty": "medium",
+      "aliases": ["carp"],
+      "lineage": ["1", "44", "1153", "7336", "2347697", "4286975"]
+    },
+    {
+      "id": "8084280",
+      "name": "Atlantic cod",
+      "scientificName": "Gadus morhua",
+      "difficulty": "medium",
+      "aliases": ["cod"],
+      "lineage": ["1", "44", "549", "3701", "2335052", "8084280"]
+    },
+    {
+      "id": "2374013",
+      "name": "Yellowfin tuna",
+      "scientificName": "Thunnus albacares",
+      "difficulty": "hard",
+      "aliases": ["tuna"],
+      "lineage": ["1", "44", "587", "8596", "2373932", "2374013"]
+    },
+    {
+      "id": "5212106",
+      "name": "Common clownfish",
+      "scientificName": "Amphiprion ocellaris",
+      "difficulty": "easy",
+      "aliases": ["clownfish"],
+      "lineage": ["1", "44", "587", "4499", "2357171", "5212106"]
+    },
+    {
+      "id": "5201075",
+      "name": "Lined seahorse",
+      "scientificName": "Hippocampus erectus",
+      "difficulty": "hard",
+      "aliases": ["seahorse"],
+      "lineage": ["1", "44", "773", "5901", "8156547", "5201075"]
+    },
+    {
+      "id": "5212973",
+      "name": "European eel",
+      "scientificName": "Anguilla anguilla",
+      "difficulty": "hard",
+      "aliases": ["eel"],
+      "lineage": ["1", "44", "495", "2949", "2403092", "5212973"]
+    },
+    {
+      "id": "5213725",
+      "name": "Ocean sunfish",
+      "scientificName": "Mola mola",
+      "difficulty": "hard",
+      "aliases": ["sunfish"],
+      "lineage": ["1", "44", "772", "5897", "5207570", "5213725"]
+    },
+    {
+      "id": "2289671",
+      "name": "Common octopus",
+      "scientificName": "Octopus vulgaris",
+      "difficulty": "easy",
+      "aliases": ["octopus"],
+      "lineage": ["1", "52", "136", "459", "6835", "2289226", "2289671"]
+    },
+    {
+      "id": "2290849",
+      "name": "Common cuttlefish",
+      "scientificName": "Sepia officinalis",
+      "difficulty": "hard",
+      "aliases": ["cuttlefish"],
+      "lineage": ["1", "52", "136", "989", "6832", "2289099", "2290849"]
+    },
+    {
+      "id": "2290184",
+      "name": "Giant squid",
+      "scientificName": "Architeuthis dux",
+      "difficulty": "medium",
+      "aliases": ["squid"],
+      "lineage": ["1", "52", "136", "8403901", "3437", "2290178", "2290184"]
+    },
+    {
+      "id": "5858758",
+      "name": "Garden snail",
+      "scientificName": "Cornu aspersum",
+      "difficulty": "easy",
+      "aliases": ["snail"],
+      "lineage": ["1", "52", "225", "1456", "6540", "3246540", "5858758"]
+    },
+    {
+      "id": "8288896",
+      "name": "Blue mussel",
+      "scientificName": "Mytilus edulis",
+      "difficulty": "hard",
+      "aliases": ["mussel"],
+      "lineage": ["1", "52", "137", "9330464", "3476", "2285679", "8288896"]
+    },
+    {
+      "id": "7820753",
+      "name": "Pacific oyster",
+      "scientificName": "Magallana gigas",
+      "difficulty": "hard",
+      "aliases": ["oyster"],
+      "lineage": ["1", "52", "137", "9485611", "6871", "8418204", "7820753"]
+    },
+    {
+      "id": "1341976",
+      "name": "Western honey bee",
+      "scientificName": "Apis mellifera",
+      "difficulty": "easy",
+      "aliases": ["honeybee", "honey bee", "bee"],
+      "lineage": ["1", "54", "216", "1457", "4334", "1334757", "1341976"]
+    },
+    {
+      "id": "1340503",
+      "name": "Buff-tailed bumblebee",
+      "scientificName": "Bombus terrestris",
+      "difficulty": "medium",
+      "aliases": ["bumblebee"],
+      "lineage": ["1", "54", "216", "1457", "4334", "1340278", "1340503"]
+    },
+    {
+      "id": "5133088",
+      "name": "Monarch butterfly",
+      "scientificName": "Danaus plexippus",
+      "difficulty": "easy",
+      "aliases": ["monarch", "butterfly"],
+      "lineage": ["1", "54", "216", "797", "7017", "5133087", "5133088"]
+    },
+    {
+      "id": "5140214",
+      "name": "Common blue butterfly",
+      "scientificName": "Polyommatus icarus",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": ["1", "54", "216", "797", "5473", "1933268", "5140214"]
+    },
+    {
+      "id": "4990191",
+      "name": "Seven-spot ladybird",
+      "scientificName": "Coccinella septempunctata",
+      "difficulty": "easy",
+      "aliases": ["ladybird", "ladybug"],
+      "lineage": ["1", "54", "216", "1470", "7782", "1043502", "4990191"]
+    },
+    {
+      "id": "5743122",
+      "name": "Stag beetle",
+      "scientificName": "Lucanus cervus",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": ["1", "54", "216", "1470", "3263244", "3263258", "5743122"]
+    },
+    {
+      "id": "1076779",
+      "name": "Goliath beetle",
+      "scientificName": "Goliathus goliatus",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": ["1", "54", "216", "1470", "5840", "1076778", "1076779"]
+    },
+    {
+      "id": "1524843",
+      "name": "House fly",
+      "scientificName": "Musca domestica",
+      "difficulty": "easy",
+      "aliases": ["fly", "housefly"],
+      "lineage": ["1", "54", "216", "811", "5564", "1444063", "1524843"]
+    },
+    {
+      "id": "1652991",
+      "name": "Common mosquito",
+      "scientificName": "Culex pipiens",
+      "difficulty": "medium",
+      "aliases": ["mosquito"],
+      "lineage": ["1", "54", "216", "811", "3346", "1497010", "1652991"]
+    },
+    {
+      "id": "6258028",
+      "name": "European praying mantis",
+      "scientificName": "Mantis religiosa",
+      "difficulty": "medium",
+      "aliases": ["praying mantis", "mantis"],
+      "lineage": ["1", "54", "216", "788", "9383", "4394789", "6258028"]
+    },
+    {
+      "id": "1707320",
+      "name": "Desert locust",
+      "scientificName": "Schistocerca gregaria",
+      "difficulty": "hard",
+      "aliases": ["locust"],
+      "lineage": ["1", "54", "216", "1458", "9394", "1707218", "1707320"]
+    },
+    {
+      "id": "5035785",
+      "name": "Black garden ant",
+      "scientificName": "Lasius niger",
+      "difficulty": "medium",
+      "aliases": ["ant"],
+      "lineage": ["1", "54", "216", "1457", "4342", "1325751", "5035785"]
+    },
+    {
+      "id": "2160133",
+      "name": "Garden spider",
+      "scientificName": "Araneus diadematus",
+      "difficulty": "easy",
+      "aliases": ["spider", "cross spider"],
+      "lineage": ["1", "54", "367", "1496", "7359", "2159718", "2160133"]
+    },
+    {
+      "id": "2157949",
+      "name": "Southern black widow",
+      "scientificName": "Latrodectus mactans",
+      "difficulty": "hard",
+      "aliases": ["black widow"],
+      "lineage": ["1", "54", "367", "1496", "9583", "2157920", "2157949"]
+    },
+    {
+      "id": "6894611",
+      "name": "Emperor scorpion",
+      "scientificName": "Pandinus imperator",
+      "difficulty": "medium",
+      "aliases": ["scorpion"],
+      "lineage": ["1", "54", "367", "872", "4303016", "4656470", "6894611"]
+    },
+    {
+      "id": "5972004",
+      "name": "American lobster",
+      "scientificName": "Homarus americanus",
+      "difficulty": "medium",
+      "aliases": ["lobster"],
+      "lineage": ["1", "54", "229", "637", "4523", "5972002", "5972004"]
+    },
+    {
+      "id": "5972003",
+      "name": "European lobster",
+      "scientificName": "Homarus gammarus",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": ["1", "54", "229", "637", "4523", "5972002", "5972003"]
+    },
+    {
+      "id": "5178595",
+      "name": "European green crab",
+      "scientificName": "Carcinus maenas",
+      "difficulty": "medium",
+      "aliases": ["crab", "shore crab"],
+      "lineage": ["1", "54", "229", "637", "3254253", "2225691", "5178595"]
+    },
+    {
+      "id": "2228010",
+      "name": "Antarctic krill",
+      "scientificName": "Euphausia superba",
+      "difficulty": "hard",
+      "aliases": ["krill"],
+      "lineage": ["1", "54", "229", "868", "2073", "2228004", "2228010"]
+    },
+    {
+      "id": "4410657",
+      "name": "Common earthworm",
+      "scientificName": "Lumbricus terrestris",
+      "difficulty": "easy",
+      "aliases": ["earthworm", "worm"],
+      "lineage": ["1", "42", "255", "5958860", "6103", "9806438", "4410657"]
+    },
+    {
+      "id": "7765831",
+      "name": "Common starfish",
+      "scientificName": "Asterias rubens",
+      "difficulty": "medium",
+      "aliases": ["starfish", "sea star"],
+      "lineage": ["1", "50", "214", "1462", "6009", "2270462", "7765831"]
+    },
+    {
+      "id": "2278852",
+      "name": "Purple sea urchin",
+      "scientificName": "Strongylocentrotus purpuratus",
+      "difficulty": "hard",
+      "aliases": ["sea urchin"],
+      "lineage": ["1", "50", "221", "5964707", "9524", "2278847", "2278852"]
+    },
+    {
+      "id": "2264442",
+      "name": "Moon jellyfish",
+      "scientificName": "Aurelia aurita",
+      "difficulty": "medium",
+      "aliases": ["jellyfish", "moon jelly"],
+      "lineage": ["1", "43", "352", "711", "7311", "7626211", "2264442"]
+    },
+    {
+      "id": "2256559",
+      "name": "Beadlet anemone",
+      "scientificName": "Actinia equina",
+      "difficulty": "hard",
+      "aliases": ["sea anemone"],
+      "lineage": ["1", "43", "206", "705", "5688", "2255717", "2256559"]
+    },
+    {
+      "id": "5180237",
+      "name": "Venus' flower basket",
+      "scientificName": "Euplectella aspergillum",
+      "difficulty": "hard",
+      "aliases": ["glass sponge", "sponge"],
+      "lineage": ["1", "105", "146", "1113", "7543", "2236301", "5180237"]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "1",
+      "rank": "kingdom",
+      "name": "Animalia",
+      "parentId": null
+    },
+    {
+      "id": "44",
+      "rank": "phylum",
+      "name": "Chordata",
+      "parentId": "1"
+    },
+    {
+      "id": "359",
+      "rank": "class",
+      "name": "Mammalia",
+      "parentId": "44"
+    },
+    {
+      "id": "732",
+      "rank": "order",
+      "name": "Carnivora",
+      "parentId": "359"
+    },
+    {
+      "id": "9703",
+      "rank": "family",
+      "name": "Felidae",
+      "parentId": "732"
+    },
+    {
+      "id": "2435194",
+      "rank": "genus",
+      "name": "Panthera",
+      "parentId": "9703"
+    },
+    {
+      "id": "5219404",
+      "rank": "species",
+      "name": "Panthera leo",
+      "parentId": "2435194"
+    },
+    {
+      "id": "5219416",
+      "rank": "species",
+      "name": "Panthera tigris",
+      "parentId": "2435194"
+    },
+    {
+      "id": "5219436",
+      "rank": "species",
+      "name": "Panthera pardus",
+      "parentId": "2435194"
+    },
+    {
+      "id": "5219426",
+      "rank": "species",
+      "name": "Panthera onca",
+      "parentId": "2435194"
+    },
+    {
+      "id": "2435237",
+      "rank": "genus",
+      "name": "Uncia",
+      "parentId": "9703"
+    },
+    {
+      "id": "2435238",
+      "rank": "species",
+      "name": "Uncia uncia",
+      "parentId": "2435237"
+    },
+    {
+      "id": "2435269",
+      "rank": "genus",
+      "name": "Acinonyx",
+      "parentId": "9703"
+    },
+    {
+      "id": "2435270",
+      "rank": "species",
+      "name": "Acinonyx jubatus",
+      "parentId": "2435269"
+    },
+    {
+      "id": "2435022",
+      "rank": "genus",
+      "name": "Felis",
+      "parentId": "9703"
+    },
+    {
+      "id": "2435035",
+      "rank": "species",
+      "name": "Felis catus",
+      "parentId": "2435022"
+    },
+    {
+      "id": "9701",
+      "rank": "family",
+      "name": "Canidae",
+      "parentId": "732"
+    },
+    {
+      "id": "5219142",
+      "rank": "genus",
+      "name": "Canis",
+      "parentId": "9701"
+    },
+    {
+      "id": "5219173",
+      "rank": "species",
+      "name": "Canis lupus",
+      "parentId": "5219142"
+    },
+    {
+      "id": "5219153",
+      "rank": "species",
+      "name": "Canis latrans",
+      "parentId": "5219142"
+    },
+    {
+      "id": "5219234",
+      "rank": "genus",
+      "name": "Vulpes",
+      "parentId": "9701"
+    },
+    {
+      "id": "5219243",
+      "rank": "species",
+      "name": "Vulpes vulpes",
+      "parentId": "5219234"
+    },
+    {
+      "id": "5219303",
+      "rank": "species",
+      "name": "Vulpes lagopus",
+      "parentId": "5219234"
+    },
+    {
+      "id": "9681",
+      "rank": "family",
+      "name": "Ursidae",
+      "parentId": "732"
+    },
+    {
+      "id": "2433406",
+      "rank": "genus",
+      "name": "Ursus",
+      "parentId": "9681"
+    },
+    {
+      "id": "2433433",
+      "rank": "species",
+      "name": "Ursus arctos",
+      "parentId": "2433406"
+    },
+    {
+      "id": "2433451",
+      "rank": "species",
+      "name": "Ursus maritimus",
+      "parentId": "2433406"
+    },
+    {
+      "id": "2433398",
+      "rank": "genus",
+      "name": "Ailuropoda",
+      "parentId": "9681"
+    },
+    {
+      "id": "2433399",
+      "rank": "species",
+      "name": "Ailuropoda melanoleuca",
+      "parentId": "2433398"
+    },
+    {
+      "id": "2433407",
+      "rank": "species",
+      "name": "Ursus americanus",
+      "parentId": "2433406"
+    },
+    {
+      "id": "5311",
+      "rank": "family",
+      "name": "Procyonidae",
+      "parentId": "732"
+    },
+    {
+      "id": "2433592",
+      "rank": "genus",
+      "name": "Procyon",
+      "parentId": "5311"
+    },
+    {
+      "id": "5218786",
+      "rank": "species",
+      "name": "Procyon lotor",
+      "parentId": "2433592"
+    },
+    {
+      "id": "5307",
+      "rank": "family",
+      "name": "Mustelidae",
+      "parentId": "732"
+    },
+    {
+      "id": "8226627",
+      "rank": "genus",
+      "name": "Lutra",
+      "parentId": "5307"
+    },
+    {
+      "id": "2433753",
+      "rank": "species",
+      "name": "Lutra lutra",
+      "parentId": "8226627"
+    },
+    {
+      "id": "2433669",
+      "rank": "genus",
+      "name": "Enhydra",
+      "parentId": "5307"
+    },
+    {
+      "id": "2433670",
+      "rank": "species",
+      "name": "Enhydra lutris",
+      "parentId": "2433669"
+    },
+    {
+      "id": "9678",
+      "rank": "family",
+      "name": "Herpestidae",
+      "parentId": "732"
+    },
+    {
+      "id": "2434125",
+      "rank": "genus",
+      "name": "Suricata",
+      "parentId": "9678"
+    },
+    {
+      "id": "2434126",
+      "rank": "species",
+      "name": "Suricata suricatta",
+      "parentId": "2434125"
+    },
+    {
+      "id": "5306",
+      "rank": "family",
+      "name": "Hyaenidae",
+      "parentId": "732"
+    },
+    {
+      "id": "2433504",
+      "rank": "genus",
+      "name": "Crocuta",
+      "parentId": "5306"
+    },
+    {
+      "id": "5218781",
+      "rank": "species",
+      "name": "Crocuta crocuta",
+      "parentId": "2433504"
+    },
+    {
+      "id": "798",
+      "rank": "order",
+      "name": "Primates",
+      "parentId": "359"
+    },
+    {
+      "id": "5483",
+      "rank": "family",
+      "name": "Hominidae",
+      "parentId": "798"
+    },
+    {
+      "id": "2436435",
+      "rank": "genus",
+      "name": "Homo",
+      "parentId": "5483"
+    },
+    {
+      "id": "2436436",
+      "rank": "species",
+      "name": "Homo sapiens",
+      "parentId": "2436435"
+    },
+    {
+      "id": "2436437",
+      "rank": "genus",
+      "name": "Pan",
+      "parentId": "5483"
+    },
+    {
+      "id": "5219534",
+      "rank": "species",
+      "name": "Pan troglodytes",
+      "parentId": "2436437"
+    },
+    {
+      "id": "5219533",
+      "rank": "species",
+      "name": "Pan paniscus",
+      "parentId": "2436437"
+    },
+    {
+      "id": "2436440",
+      "rank": "genus",
+      "name": "Gorilla",
+      "parentId": "5483"
+    },
+    {
+      "id": "2436441",
+      "rank": "species",
+      "name": "Gorilla gorilla",
+      "parentId": "2436440"
+    },
+    {
+      "id": "5219531",
+      "rank": "genus",
+      "name": "Pongo",
+      "parentId": "5483"
+    },
+    {
+      "id": "5219532",
+      "rank": "species",
+      "name": "Pongo pygmaeus",
+      "parentId": "5219531"
+    },
+    {
+      "id": "5485",
+      "rank": "family",
+      "name": "Lemuridae",
+      "parentId": "798"
+    },
+    {
+      "id": "2436411",
+      "rank": "genus",
+      "name": "Lemur",
+      "parentId": "5485"
+    },
+    {
+      "id": "2436412",
+      "rank": "species",
+      "name": "Lemur catta",
+      "parentId": "2436411"
+    },
+    {
+      "id": "9622",
+      "rank": "family",
+      "name": "Cercopithecidae",
+      "parentId": "798"
+    },
+    {
+      "id": "5219555",
+      "rank": "genus",
+      "name": "Mandrillus",
+      "parentId": "9622"
+    },
+    {
+      "id": "5219556",
+      "rank": "species",
+      "name": "Mandrillus sphinx",
+      "parentId": "5219555"
+    },
+    {
+      "id": "2436602",
+      "rank": "genus",
+      "name": "Macaca",
+      "parentId": "9622"
+    },
+    {
+      "id": "2436604",
+      "rank": "species",
+      "name": "Macaca mulatta",
+      "parentId": "2436602"
+    },
+    {
+      "id": "799",
+      "rank": "order",
+      "name": "Proboscidea",
+      "parentId": "359"
+    },
+    {
+      "id": "9427",
+      "rank": "family",
+      "name": "Elephantidae",
+      "parentId": "799"
+    },
+    {
+      "id": "2435348",
+      "rank": "genus",
+      "name": "Loxodonta",
+      "parentId": "9427"
+    },
+    {
+      "id": "2435350",
+      "rank": "species",
+      "name": "Loxodonta africana",
+      "parentId": "2435348"
+    },
+    {
+      "id": "2435351",
+      "rank": "genus",
+      "name": "Elephas",
+      "parentId": "9427"
+    },
+    {
+      "id": "5219461",
+      "rank": "species",
+      "name": "Elephas maximus",
+      "parentId": "2435351"
+    },
+    {
+      "id": "731",
+      "rank": "order",
+      "name": "Artiodactyla",
+      "parentId": "359"
+    },
+    {
+      "id": "5299",
+      "rank": "family",
+      "name": "Giraffidae",
+      "parentId": "731"
+    },
+    {
+      "id": "7716694",
+      "rank": "genus",
+      "name": "Giraffa",
+      "parentId": "5299"
+    },
+    {
+      "id": "2441205",
+      "rank": "species",
+      "name": "Giraffa camelopardalis",
+      "parentId": "7716694"
+    },
+    {
+      "id": "5300",
+      "rank": "family",
+      "name": "Hippopotamidae",
+      "parentId": "731"
+    },
+    {
+      "id": "2441245",
+      "rank": "genus",
+      "name": "Hippopotamus",
+      "parentId": "5300"
+    },
+    {
+      "id": "2441247",
+      "rank": "species",
+      "name": "Hippopotamus amphibius",
+      "parentId": "2441245"
+    },
+    {
+      "id": "795",
+      "rank": "order",
+      "name": "Perissodactyla",
+      "parentId": "359"
+    },
+    {
+      "id": "9415",
+      "rank": "family",
+      "name": "Rhinocerotidae",
+      "parentId": "795"
+    },
+    {
+      "id": "2440879",
+      "rank": "genus",
+      "name": "Ceratotherium",
+      "parentId": "9415"
+    },
+    {
+      "id": "2440880",
+      "rank": "species",
+      "name": "Ceratotherium simum",
+      "parentId": "2440879"
+    },
+    {
+      "id": "2440872",
+      "rank": "genus",
+      "name": "Diceros",
+      "parentId": "9415"
+    },
+    {
+      "id": "5220111",
+      "rank": "species",
+      "name": "Diceros bicornis",
+      "parentId": "2440872"
+    },
+    {
+      "id": "5479",
+      "rank": "family",
+      "name": "Equidae",
+      "parentId": "795"
+    },
+    {
+      "id": "8652950",
+      "rank": "genus",
+      "name": "Equus",
+      "parentId": "5479"
+    },
+    {
+      "id": "2440892",
+      "rank": "species",
+      "name": "Equus quagga",
+      "parentId": "8652950"
+    },
+    {
+      "id": "2440886",
+      "rank": "species",
+      "name": "Equus caballus",
+      "parentId": "8652950"
+    },
+    {
+      "id": "2440891",
+      "rank": "species",
+      "name": "Equus asinus",
+      "parentId": "8652950"
+    },
+    {
+      "id": "5716",
+      "rank": "family",
+      "name": "Camelidae",
+      "parentId": "731"
+    },
+    {
+      "id": "2441236",
+      "rank": "genus",
+      "name": "Camelus",
+      "parentId": "5716"
+    },
+    {
+      "id": "2441238",
+      "rank": "species",
+      "name": "Camelus bactrianus",
+      "parentId": "2441236"
+    },
+    {
+      "id": "9055455",
+      "rank": "species",
+      "name": "Camelus dromedarius",
+      "parentId": "2441236"
+    },
+    {
+      "id": "5298",
+      "rank": "family",
+      "name": "Cervidae",
+      "parentId": "731"
+    },
+    {
+      "id": "2440913",
+      "rank": "genus",
+      "name": "Rangifer",
+      "parentId": "5298"
+    },
+    {
+      "id": "5220114",
+      "rank": "species",
+      "name": "Rangifer tarandus",
+      "parentId": "2440913"
+    },
+    {
+      "id": "7816758",
+      "rank": "genus",
+      "name": "Alces",
+      "parentId": "5298"
+    },
+    {
+      "id": "2440940",
+      "rank": "species",
+      "name": "Alces alces",
+      "parentId": "7816758"
+    },
+    {
+      "id": "2440948",
+      "rank": "genus",
+      "name": "Cervus",
+      "parentId": "5298"
+    },
+    {
+      "id": "2440958",
+      "rank": "species",
+      "name": "Cervus elaphus",
+      "parentId": "2440948"
+    },
+    {
+      "id": "9614",
+      "rank": "family",
+      "name": "Bovidae",
+      "parentId": "731"
+    },
+    {
+      "id": "2441175",
+      "rank": "genus",
+      "name": "Bison",
+      "parentId": "9614"
+    },
+    {
+      "id": "2441184",
+      "rank": "species",
+      "name": "Bison bonasus",
+      "parentId": "2441175"
+    },
+    {
+      "id": "2441176",
+      "rank": "species",
+      "name": "Bison bison",
+      "parentId": "2441175"
+    },
+    {
+      "id": "1452",
+      "rank": "order",
+      "name": "Diprotodontia",
+      "parentId": "359"
+    },
+    {
+      "id": "9372",
+      "rank": "family",
+      "name": "Macropodidae",
+      "parentId": "1452"
+    },
+    {
+      "id": "2440171",
+      "rank": "genus",
+      "name": "Macropus",
+      "parentId": "9372"
+    },
+    {
+      "id": "5219963",
+      "rank": "species",
+      "name": "Macropus rufus",
+      "parentId": "2440171"
+    },
+    {
+      "id": "9373",
+      "rank": "family",
+      "name": "Phascolarctidae",
+      "parentId": "1452"
+    },
+    {
+      "id": "2440011",
+      "rank": "genus",
+      "name": "Phascolarctos",
+      "parentId": "9373"
+    },
+    {
+      "id": "2440012",
+      "rank": "species",
+      "name": "Phascolarctos cinereus",
+      "parentId": "2440011"
+    },
+    {
+      "id": "9376",
+      "rank": "family",
+      "name": "Vombatidae",
+      "parentId": "1452"
+    },
+    {
+      "id": "2440300",
+      "rank": "genus",
+      "name": "Vombatus",
+      "parentId": "9376"
+    },
+    {
+      "id": "2440301",
+      "rank": "species",
+      "name": "Vombatus ursinus",
+      "parentId": "2440300"
+    },
+    {
+      "id": "736",
+      "rank": "order",
+      "name": "Dasyuromorphia",
+      "parentId": "359"
+    },
+    {
+      "id": "5452",
+      "rank": "family",
+      "name": "Dasyuridae",
+      "parentId": "736"
+    },
+    {
+      "id": "2435450",
+      "rank": "genus",
+      "name": "Sarcophilus",
+      "parentId": "5452"
+    },
+    {
+      "id": "2435451",
+      "rank": "species",
+      "name": "Sarcophilus harrisii",
+      "parentId": "2435450"
+    },
+    {
+      "id": "791",
+      "rank": "order",
+      "name": "Monotremata",
+      "parentId": "359"
+    },
+    {
+      "id": "5940",
+      "rank": "family",
+      "name": "Ornithorhynchidae",
+      "parentId": "791"
+    },
+    {
+      "id": "2433375",
+      "rank": "genus",
+      "name": "Ornithorhynchus",
+      "parentId": "5940"
+    },
+    {
+      "id": "2433376",
+      "rank": "species",
+      "name": "Ornithorhynchus anatinus",
+      "parentId": "2433375"
+    },
+    {
+      "id": "5941",
+      "rank": "family",
+      "name": "Tachyglossidae",
+      "parentId": "791"
+    },
+    {
+      "id": "2433377",
+      "rank": "genus",
+      "name": "Tachyglossus",
+      "parentId": "5941"
+    },
+    {
+      "id": "2433378",
+      "rank": "species",
+      "name": "Tachyglossus aculeatus",
+      "parentId": "2433377"
+    },
+    {
+      "id": "785",
+      "rank": "order",
+      "name": "Lagomorpha",
+      "parentId": "359"
+    },
+    {
+      "id": "9379",
+      "rank": "family",
+      "name": "Leporidae",
+      "parentId": "785"
+    },
+    {
+      "id": "2436939",
+      "rank": "genus",
+      "name": "Oryctolagus",
+      "parentId": "9379"
+    },
+    {
+      "id": "2436940",
+      "rank": "species",
+      "name": "Oryctolagus cuniculus",
+      "parentId": "2436939"
+    },
+    {
+      "id": "2436691",
+      "rank": "genus",
+      "name": "Lepus",
+      "parentId": "9379"
+    },
+    {
+      "id": "7952072",
+      "rank": "species",
+      "name": "Lepus europaeus",
+      "parentId": "2436691"
+    },
+    {
+      "id": "1459",
+      "rank": "order",
+      "name": "Rodentia",
+      "parentId": "359"
+    },
+    {
+      "id": "9456",
+      "rank": "family",
+      "name": "Sciuridae",
+      "parentId": "1459"
+    },
+    {
+      "id": "2437489",
+      "rank": "genus",
+      "name": "Sciurus",
+      "parentId": "9456"
+    },
+    {
+      "id": "8211070",
+      "rank": "species",
+      "name": "Sciurus vulgaris",
+      "parentId": "2437489"
+    },
+    {
+      "id": "9432",
+      "rank": "family",
+      "name": "Caviidae",
+      "parentId": "1459"
+    },
+    {
+      "id": "5429068",
+      "rank": "genus",
+      "name": "Hydrochoerus",
+      "parentId": "9432"
+    },
+    {
+      "id": "5786666",
+      "rank": "species",
+      "name": "Hydrochoerus hydrochaeris",
+      "parentId": "5429068"
+    },
+    {
+      "id": "5493",
+      "rank": "family",
+      "name": "Castoridae",
+      "parentId": "1459"
+    },
+    {
+      "id": "3240758",
+      "rank": "genus",
+      "name": "Castor",
+      "parentId": "5493"
+    },
+    {
+      "id": "2439838",
+      "rank": "species",
+      "name": "Castor canadensis",
+      "parentId": "3240758"
+    },
+    {
+      "id": "5510",
+      "rank": "family",
+      "name": "Muridae",
+      "parentId": "1459"
+    },
+    {
+      "id": "9800657",
+      "rank": "genus",
+      "name": "Mus",
+      "parentId": "5510"
+    },
+    {
+      "id": "7429082",
+      "rank": "species",
+      "name": "Mus musculus",
+      "parentId": "9800657"
+    },
+    {
+      "id": "2439223",
+      "rank": "genus",
+      "name": "Rattus",
+      "parentId": "5510"
+    },
+    {
+      "id": "2439261",
+      "rank": "species",
+      "name": "Rattus norvegicus",
+      "parentId": "2439223"
+    },
+    {
+      "id": "829",
+      "rank": "order",
+      "name": "Erinaceomorpha",
+      "parentId": "359"
+    },
+    {
+      "id": "5722",
+      "rank": "family",
+      "name": "Erinaceidae",
+      "parentId": "829"
+    },
+    {
+      "id": "8216553",
+      "rank": "genus",
+      "name": "Erinaceus",
+      "parentId": "5722"
+    },
+    {
+      "id": "5219616",
+      "rank": "species",
+      "name": "Erinaceus europaeus",
+      "parentId": "8216553"
+    },
+    {
+      "id": "734",
+      "rank": "order",
+      "name": "Chiroptera",
+      "parentId": "359"
+    },
+    {
+      "id": "9368",
+      "rank": "family",
+      "name": "Vespertilionidae",
+      "parentId": "734"
+    },
+    {
+      "id": "2432384",
+      "rank": "genus",
+      "name": "Myotis",
+      "parentId": "9368"
+    },
+    {
+      "id": "2432406",
+      "rank": "species",
+      "name": "Myotis lucifugus",
+      "parentId": "2432384"
+    },
+    {
+      "id": "733",
+      "rank": "order",
+      "name": "Cetacea",
+      "parentId": "359"
+    },
+    {
+      "id": "5313",
+      "rank": "family",
+      "name": "Balaenopteridae",
+      "parentId": "733"
+    },
+    {
+      "id": "2440708",
+      "rank": "genus",
+      "name": "Balaenoptera",
+      "parentId": "5313"
+    },
+    {
+      "id": "2440735",
+      "rank": "species",
+      "name": "Balaenoptera musculus",
+      "parentId": "2440708"
+    },
+    {
+      "id": "2440748",
+      "rank": "genus",
+      "name": "Megaptera",
+      "parentId": "5313"
+    },
+    {
+      "id": "5220086",
+      "rank": "species",
+      "name": "Megaptera novaeangliae",
+      "parentId": "2440748"
+    },
+    {
+      "id": "5314",
+      "rank": "family",
+      "name": "Delphinidae",
+      "parentId": "733"
+    },
+    {
+      "id": "2440482",
+      "rank": "genus",
+      "name": "Orcinus",
+      "parentId": "5314"
+    },
+    {
+      "id": "2440483",
+      "rank": "species",
+      "name": "Orcinus orca",
+      "parentId": "2440482"
+    },
+    {
+      "id": "2440446",
+      "rank": "genus",
+      "name": "Tursiops",
+      "parentId": "5314"
+    },
+    {
+      "id": "2440447",
+      "rank": "species",
+      "name": "Tursiops truncatus",
+      "parentId": "2440446"
+    },
+    {
+      "id": "5446",
+      "rank": "family",
+      "name": "Physeteridae",
+      "parentId": "733"
+    },
+    {
+      "id": "2440349",
+      "rank": "genus",
+      "name": "Physeter",
+      "parentId": "5446"
+    },
+    {
+      "id": "8123917",
+      "rank": "species",
+      "name": "Physeter macrocephalus",
+      "parentId": "2440349"
+    },
+    {
+      "id": "5310",
+      "rank": "family",
+      "name": "Phocidae",
+      "parentId": "732"
+    },
+    {
+      "id": "2433485",
+      "rank": "genus",
+      "name": "Phoca",
+      "parentId": "5310"
+    },
+    {
+      "id": "2434793",
+      "rank": "species",
+      "name": "Phoca vitulina",
+      "parentId": "2433485"
+    },
+    {
+      "id": "9680",
+      "rank": "family",
+      "name": "Odobenidae",
+      "parentId": "732"
+    },
+    {
+      "id": "2433626",
+      "rank": "genus",
+      "name": "Odobenus",
+      "parentId": "9680"
+    },
+    {
+      "id": "5218819",
+      "rank": "species",
+      "name": "Odobenus rosmarus",
+      "parentId": "2433626"
+    },
+    {
+      "id": "802",
+      "rank": "order",
+      "name": "Sirenia",
+      "parentId": "359"
+    },
+    {
+      "id": "9463",
+      "rank": "family",
+      "name": "Trichechidae",
+      "parentId": "802"
+    },
+    {
+      "id": "2435291",
+      "rank": "genus",
+      "name": "Trichechus",
+      "parentId": "9463"
+    },
+    {
+      "id": "2435296",
+      "rank": "species",
+      "name": "Trichechus manatus",
+      "parentId": "2435291"
+    },
+    {
+      "id": "212",
+      "rank": "class",
+      "name": "Aves",
+      "parentId": "44"
+    },
+    {
+      "id": "7190978",
+      "rank": "order",
+      "name": "Sphenisciformes",
+      "parentId": "212"
+    },
+    {
+      "id": "5284",
+      "rank": "family",
+      "name": "Spheniscidae",
+      "parentId": "7190978"
+    },
+    {
+      "id": "2481659",
+      "rank": "genus",
+      "name": "Aptenodytes",
+      "parentId": "5284"
+    },
+    {
+      "id": "2481661",
+      "rank": "species",
+      "name": "Aptenodytes forsteri",
+      "parentId": "2481659"
+    },
+    {
+      "id": "2481660",
+      "rank": "species",
+      "name": "Aptenodytes patagonicus",
+      "parentId": "2481659"
+    },
+    {
+      "id": "725",
+      "rank": "order",
+      "name": "Struthioniformes",
+      "parentId": "212"
+    },
+    {
+      "id": "9349",
+      "rank": "family",
+      "name": "Struthionidae",
+      "parentId": "725"
+    },
+    {
+      "id": "2495148",
+      "rank": "genus",
+      "name": "Struthio",
+      "parentId": "9349"
+    },
+    {
+      "id": "2495150",
+      "rank": "species",
+      "name": "Struthio camelus",
+      "parentId": "2495148"
+    },
+    {
+      "id": "8602104",
+      "rank": "order",
+      "name": "Casuariiformes",
+      "parentId": "212"
+    },
+    {
+      "id": "5239",
+      "rank": "family",
+      "name": "Dromaiidae",
+      "parentId": "8602104"
+    },
+    {
+      "id": "2495131",
+      "rank": "genus",
+      "name": "Dromaius",
+      "parentId": "5239"
+    },
+    {
+      "id": "2495134",
+      "rank": "species",
+      "name": "Dromaius novaehollandiae",
+      "parentId": "2495131"
+    },
+    {
+      "id": "7191147",
+      "rank": "order",
+      "name": "Accipitriformes",
+      "parentId": "212"
+    },
+    {
+      "id": "2877",
+      "rank": "family",
+      "name": "Accipitridae",
+      "parentId": "7191147"
+    },
+    {
+      "id": "2480444",
+      "rank": "genus",
+      "name": "Haliaeetus",
+      "parentId": "2877"
+    },
+    {
+      "id": "2480446",
+      "rank": "species",
+      "name": "Haliaeetus leucocephalus",
+      "parentId": "2480444"
+    },
+    {
+      "id": "2480498",
+      "rank": "genus",
+      "name": "Aquila",
+      "parentId": "2877"
+    },
+    {
+      "id": "2480506",
+      "rank": "species",
+      "name": "Aquila chrysaetos",
+      "parentId": "2480498"
+    },
+    {
+      "id": "7191407",
+      "rank": "order",
+      "name": "Falconiformes",
+      "parentId": "212"
+    },
+    {
+      "id": "5240",
+      "rank": "family",
+      "name": "Falconidae",
+      "parentId": "7191407"
+    },
+    {
+      "id": "2480996",
+      "rank": "genus",
+      "name": "Falco",
+      "parentId": "5240"
+    },
+    {
+      "id": "2481047",
+      "rank": "species",
+      "name": "Falco peregrinus",
+      "parentId": "2480996"
+    },
+    {
+      "id": "1450",
+      "rank": "order",
+      "name": "Strigiformes",
+      "parentId": "212"
+    },
+    {
+      "id": "5292",
+      "rank": "family",
+      "name": "Tytonidae",
+      "parentId": "1450"
+    },
+    {
+      "id": "2497905",
+      "rank": "genus",
+      "name": "Tyto",
+      "parentId": "5292"
+    },
+    {
+      "id": "2497921",
+      "rank": "species",
+      "name": "Tyto alba",
+      "parentId": "2497905"
+    },
+    {
+      "id": "9348",
+      "rank": "family",
+      "name": "Strigidae",
+      "parentId": "1450"
+    },
+    {
+      "id": "5959091",
+      "rank": "genus",
+      "name": "Bubo",
+      "parentId": "9348"
+    },
+    {
+      "id": "5959143",
+      "rank": "species",
+      "name": "Bubo scandiacus",
+      "parentId": "5959091"
+    },
+    {
+      "id": "729",
+      "rank": "order",
+      "name": "Passeriformes",
+      "parentId": "212"
+    },
+    {
+      "id": "9322",
+      "rank": "family",
+      "name": "Muscicapidae",
+      "parentId": "729"
+    },
+    {
+      "id": "2492460",
+      "rank": "genus",
+      "name": "Erithacus",
+      "parentId": "9322"
+    },
+    {
+      "id": "2492462",
+      "rank": "species",
+      "name": "Erithacus rubecula",
+      "parentId": "2492460"
+    },
+    {
+      "id": "5235",
+      "rank": "family",
+      "name": "Corvidae",
+      "parentId": "729"
+    },
+    {
+      "id": "2482468",
+      "rank": "genus",
+      "name": "Corvus",
+      "parentId": "5235"
+    },
+    {
+      "id": "2482492",
+      "rank": "species",
+      "name": "Corvus corax",
+      "parentId": "2482468"
+    },
+    {
+      "id": "9409796",
+      "rank": "species",
+      "name": "Corvus corone",
+      "parentId": "2482468"
+    },
+    {
+      "id": "2482592",
+      "rank": "genus",
+      "name": "Cyanocitta",
+      "parentId": "5235"
+    },
+    {
+      "id": "2482593",
+      "rank": "species",
+      "name": "Cyanocitta cristata",
+      "parentId": "2482592"
+    },
+    {
+      "id": "5264",
+      "rank": "family",
+      "name": "Passeridae",
+      "parentId": "729"
+    },
+    {
+      "id": "2492321",
+      "rank": "genus",
+      "name": "Passer",
+      "parentId": "5264"
+    },
+    {
+      "id": "5231190",
+      "rank": "species",
+      "name": "Passer domesticus",
+      "parentId": "2492321"
+    },
+    {
+      "id": "1108",
+      "rank": "order",
+      "name": "Anseriformes",
+      "parentId": "212"
+    },
+    {
+      "id": "2986",
+      "rank": "family",
+      "name": "Anatidae",
+      "parentId": "1108"
+    },
+    {
+      "id": "2498056",
+      "rank": "genus",
+      "name": "Anas",
+      "parentId": "2986"
+    },
+    {
+      "id": "9761484",
+      "rank": "species",
+      "name": "Anas platyrhynchos",
+      "parentId": "2498056"
+    },
+    {
+      "id": "8996942",
+      "rank": "genus",
+      "name": "Cygnus",
+      "parentId": "2986"
+    },
+    {
+      "id": "2498343",
+      "rank": "species",
+      "name": "Cygnus olor",
+      "parentId": "8996942"
+    },
+    {
+      "id": "2498190",
+      "rank": "genus",
+      "name": "Branta",
+      "parentId": "2986"
+    },
+    {
+      "id": "5232437",
+      "rank": "species",
+      "name": "Branta canadensis",
+      "parentId": "2498190"
+    },
+    {
+      "id": "1446",
+      "rank": "order",
+      "name": "Columbiformes",
+      "parentId": "212"
+    },
+    {
+      "id": "5233",
+      "rank": "family",
+      "name": "Columbidae",
+      "parentId": "1446"
+    },
+    {
+      "id": "2495404",
+      "rank": "genus",
+      "name": "Columba",
+      "parentId": "5233"
+    },
+    {
+      "id": "2495414",
+      "rank": "species",
+      "name": "Columba livia",
+      "parentId": "2495404"
+    },
+    {
+      "id": "723",
+      "rank": "order",
+      "name": "Galliformes",
+      "parentId": "212"
+    },
+    {
+      "id": "9331",
+      "rank": "family",
+      "name": "Phasianidae",
+      "parentId": "723"
+    },
+    {
+      "id": "2473598",
+      "rank": "genus",
+      "name": "Pavo",
+      "parentId": "9331"
+    },
+    {
+      "id": "9451184",
+      "rank": "species",
+      "name": "Pavo cristatus",
+      "parentId": "2473598"
+    },
+    {
+      "id": "7191426",
+      "rank": "order",
+      "name": "Phoenicopteriformes",
+      "parentId": "212"
+    },
+    {
+      "id": "5269",
+      "rank": "family",
+      "name": "Phoenicopteridae",
+      "parentId": "7191426"
+    },
+    {
+      "id": "2481102",
+      "rank": "genus",
+      "name": "Phoenicopterus",
+      "parentId": "5269"
+    },
+    {
+      "id": "4352332",
+      "rank": "species",
+      "name": "Phoenicopterus roseus",
+      "parentId": "2481102"
+    },
+    {
+      "id": "7192402",
+      "rank": "order",
+      "name": "Charadriiformes",
+      "parentId": "212"
+    },
+    {
+      "id": "2985",
+      "rank": "family",
+      "name": "Alcidae",
+      "parentId": "7192402"
+    },
+    {
+      "id": "2481352",
+      "rank": "genus",
+      "name": "Fratercula",
+      "parentId": "2985"
+    },
+    {
+      "id": "2481353",
+      "rank": "species",
+      "name": "Fratercula arctica",
+      "parentId": "2481352"
+    },
+    {
+      "id": "7192755",
+      "rank": "order",
+      "name": "Procellariiformes",
+      "parentId": "212"
+    },
+    {
+      "id": "5238",
+      "rank": "family",
+      "name": "Diomedeidae",
+      "parentId": "7192755"
+    },
+    {
+      "id": "2481387",
+      "rank": "genus",
+      "name": "Diomedea",
+      "parentId": "5238"
+    },
+    {
+      "id": "5229302",
+      "rank": "species",
+      "name": "Diomedea exulans",
+      "parentId": "2481387"
+    },
+    {
+      "id": "1445",
+      "rank": "order",
+      "name": "Psittaciformes",
+      "parentId": "212"
+    },
+    {
+      "id": "9340",
+      "rank": "family",
+      "name": "Psittacidae",
+      "parentId": "1445"
+    },
+    {
+      "id": "2480180",
+      "rank": "genus",
+      "name": "Psittacus",
+      "parentId": "9340"
+    },
+    {
+      "id": "2480181",
+      "rank": "species",
+      "name": "Psittacus erithacus",
+      "parentId": "2480180"
+    },
+    {
+      "id": "724",
+      "rank": "order",
+      "name": "Piciformes",
+      "parentId": "212"
+    },
+    {
+      "id": "9343",
+      "rank": "family",
+      "name": "Ramphastidae",
+      "parentId": "724"
+    },
+    {
+      "id": "2478764",
+      "rank": "genus",
+      "name": "Ramphastos",
+      "parentId": "9343"
+    },
+    {
+      "id": "2478771",
+      "rank": "species",
+      "name": "Ramphastos sulfuratus",
+      "parentId": "2478764"
+    },
+    {
+      "id": "1448",
+      "rank": "order",
+      "name": "Apodiformes",
+      "parentId": "212"
+    },
+    {
+      "id": "5289",
+      "rank": "family",
+      "name": "Trochilidae",
+      "parentId": "1448"
+    },
+    {
+      "id": "2476402",
+      "rank": "genus",
+      "name": "Archilochus",
+      "parentId": "5289"
+    },
+    {
+      "id": "5228514",
+      "rank": "species",
+      "name": "Archilochus colubris",
+      "parentId": "2476402"
+    },
+    {
+      "id": "11493978",
+      "rank": "class",
+      "name": "Crocodylia",
+      "parentId": "44"
+    },
+    {
+      "id": "5685",
+      "rank": "family",
+      "name": "Crocodylidae",
+      "parentId": "11493978"
+    },
+    {
+      "id": "2441321",
+      "rank": "genus",
+      "name": "Crocodylus",
+      "parentId": "5685"
+    },
+    {
+      "id": "2441341",
+      "rank": "species",
+      "name": "Crocodylus niloticus",
+      "parentId": "2441321"
+    },
+    {
+      "id": "3238603",
+      "rank": "family",
+      "name": "Alligatoridae",
+      "parentId": "11493978"
+    },
+    {
+      "id": "2441367",
+      "rank": "genus",
+      "name": "Alligator",
+      "parentId": "3238603"
+    },
+    {
+      "id": "2441370",
+      "rank": "species",
+      "name": "Alligator mississippiensis",
+      "parentId": "2441367"
+    },
+    {
+      "id": "11592253",
+      "rank": "class",
+      "name": "Squamata",
+      "parentId": "44"
+    },
+    {
+      "id": "5023",
+      "rank": "family",
+      "name": "Varanidae",
+      "parentId": "11592253"
+    },
+    {
+      "id": "2470872",
+      "rank": "genus",
+      "name": "Varanus",
+      "parentId": "5023"
+    },
+    {
+      "id": "2470854",
+      "rank": "species",
+      "name": "Varanus komodoensis",
+      "parentId": "2470872"
+    },
+    {
+      "id": "6935",
+      "rank": "family",
+      "name": "Iguanidae",
+      "parentId": "11592253"
+    },
+    {
+      "id": "2459675",
+      "rank": "genus",
+      "name": "Iguana",
+      "parentId": "6935"
+    },
+    {
+      "id": "2459658",
+      "rank": "species",
+      "name": "Iguana iguana",
+      "parentId": "2459675"
+    },
+    {
+      "id": "4287502",
+      "rank": "family",
+      "name": "Eublepharidae",
+      "parentId": "11592253"
+    },
+    {
+      "id": "2445923",
+      "rank": "genus",
+      "name": "Eublepharis",
+      "parentId": "4287502"
+    },
+    {
+      "id": "5221283",
+      "rank": "species",
+      "name": "Eublepharis macularius",
+      "parentId": "2445923"
+    },
+    {
+      "id": "9455",
+      "rank": "family",
+      "name": "Elapidae",
+      "parentId": "11592253"
+    },
+    {
+      "id": "2469849",
+      "rank": "genus",
+      "name": "Ophiophagus",
+      "parentId": "9455"
+    },
+    {
+      "id": "2469850",
+      "rank": "species",
+      "name": "Ophiophagus hannah",
+      "parentId": "2469849"
+    },
+    {
+      "id": "2464897",
+      "rank": "family",
+      "name": "Boidae",
+      "parentId": "11592253"
+    },
+    {
+      "id": "2444141",
+      "rank": "genus",
+      "name": "Boa",
+      "parentId": "2464897"
+    },
+    {
+      "id": "2464899",
+      "rank": "species",
+      "name": "Boa constrictor",
+      "parentId": "2444141"
+    },
+    {
+      "id": "4287591",
+      "rank": "family",
+      "name": "Pythonidae",
+      "parentId": "11592253"
+    },
+    {
+      "id": "2454645",
+      "rank": "genus",
+      "name": "Python",
+      "parentId": "4287591"
+    },
+    {
+      "id": "2465380",
+      "rank": "species",
+      "name": "Python regius",
+      "parentId": "2454645"
+    },
+    {
+      "id": "11418114",
+      "rank": "class",
+      "name": "Testudines",
+      "parentId": "44"
+    },
+    {
+      "id": "9413",
+      "rank": "family",
+      "name": "Cheloniidae",
+      "parentId": "11418114"
+    },
+    {
+      "id": "2441864",
+      "rank": "genus",
+      "name": "Chelonia",
+      "parentId": "9413"
+    },
+    {
+      "id": "2442225",
+      "rank": "species",
+      "name": "Chelonia mydas",
+      "parentId": "2441864"
+    },
+    {
+      "id": "5464",
+      "rank": "family",
+      "name": "Dermochelyidae",
+      "parentId": "11418114"
+    },
+    {
+      "id": "2441865",
+      "rank": "genus",
+      "name": "Dermochelys",
+      "parentId": "5464"
+    },
+    {
+      "id": "9789983",
+      "rank": "species",
+      "name": "Dermochelys coriacea",
+      "parentId": "2441865"
+    },
+    {
+      "id": "131",
+      "rank": "class",
+      "name": "Amphibia",
+      "parentId": "44"
+    },
+    {
+      "id": "952",
+      "rank": "order",
+      "name": "Anura",
+      "parentId": "131"
+    },
+    {
+      "id": "6746",
+      "rank": "family",
+      "name": "Ranidae",
+      "parentId": "952"
+    },
+    {
+      "id": "2422253",
+      "rank": "genus",
+      "name": "Rana",
+      "parentId": "6746"
+    },
+    {
+      "id": "2426805",
+      "rank": "species",
+      "name": "Rana temporaria",
+      "parentId": "2422253"
+    },
+    {
+      "id": "6727",
+      "rank": "family",
+      "name": "Bufonidae",
+      "parentId": "952"
+    },
+    {
+      "id": "7580221",
+      "rank": "genus",
+      "name": "Bufo",
+      "parentId": "6727"
+    },
+    {
+      "id": "5217160",
+      "rank": "species",
+      "name": "Bufo bufo",
+      "parentId": "7580221"
+    },
+    {
+      "id": "953",
+      "rank": "order",
+      "name": "Caudata",
+      "parentId": "131"
+    },
+    {
+      "id": "3101",
+      "rank": "family",
+      "name": "Ambystomatidae",
+      "parentId": "953"
+    },
+    {
+      "id": "2431549",
+      "rank": "genus",
+      "name": "Ambystoma",
+      "parentId": "3101"
+    },
+    {
+      "id": "2431950",
+      "rank": "species",
+      "name": "Ambystoma mexicanum",
+      "parentId": "2431549"
+    },
+    {
+      "id": "6750",
+      "rank": "family",
+      "name": "Salamandridae",
+      "parentId": "953"
+    },
+    {
+      "id": "8024525",
+      "rank": "genus",
+      "name": "Salamandra",
+      "parentId": "6750"
+    },
+    {
+      "id": "2431776",
+      "rank": "species",
+      "name": "Salamandra salamandra",
+      "parentId": "8024525"
+    },
+    {
+      "id": "121",
+      "rank": "class",
+      "name": "Elasmobranchii",
+      "parentId": "44"
+    },
+    {
+      "id": "885",
+      "rank": "order",
+      "name": "Lamniformes",
+      "parentId": "121"
+    },
+    {
+      "id": "5888",
+      "rank": "family",
+      "name": "Lamnidae",
+      "parentId": "885"
+    },
+    {
+      "id": "2420693",
+      "rank": "genus",
+      "name": "Carcharodon",
+      "parentId": "5888"
+    },
+    {
+      "id": "2420694",
+      "rank": "species",
+      "name": "Carcharodon carcharias",
+      "parentId": "2420693"
+    },
+    {
+      "id": "769",
+      "rank": "order",
+      "name": "Orectolobiformes",
+      "parentId": "121"
+    },
+    {
+      "id": "2198",
+      "rank": "family",
+      "name": "Rhincodontidae",
+      "parentId": "769"
+    },
+    {
+      "id": "2417521",
+      "rank": "genus",
+      "name": "Rhincodon",
+      "parentId": "2198"
+    },
+    {
+      "id": "2417522",
+      "rank": "species",
+      "name": "Rhincodon typus",
+      "parentId": "2417521"
+    },
+    {
+      "id": "1313",
+      "rank": "order",
+      "name": "Salmoniformes",
+      "parentId": "44"
+    },
+    {
+      "id": "8615",
+      "rank": "family",
+      "name": "Salmonidae",
+      "parentId": "1313"
+    },
+    {
+      "id": "2347608",
+      "rank": "genus",
+      "name": "Salmo",
+      "parentId": "8615"
+    },
+    {
+      "id": "7595433",
+      "rank": "species",
+      "name": "Salmo salar",
+      "parentId": "2347608"
+    },
+    {
+      "id": "2351426",
+      "rank": "genus",
+      "name": "Oncorhynchus",
+      "parentId": "8615"
+    },
+    {
+      "id": "5204019",
+      "rank": "species",
+      "name": "Oncorhynchus mykiss",
+      "parentId": "2351426"
+    },
+    {
+      "id": "1153",
+      "rank": "order",
+      "name": "Cypriniformes",
+      "parentId": "44"
+    },
+    {
+      "id": "7336",
+      "rank": "family",
+      "name": "Cyprinidae",
+      "parentId": "1153"
+    },
+    {
+      "id": "7396773",
+      "rank": "genus",
+      "name": "Carassius",
+      "parentId": "7336"
+    },
+    {
+      "id": "4286942",
+      "rank": "species",
+      "name": "Carassius auratus",
+      "parentId": "7396773"
+    },
+    {
+      "id": "2347697",
+      "rank": "genus",
+      "name": "Cyprinus",
+      "parentId": "7336"
+    },
+    {
+      "id": "4286975",
+      "rank": "species",
+      "name": "Cyprinus carpio",
+      "parentId": "2347697"
+    },
+    {
+      "id": "549",
+      "rank": "order",
+      "name": "Gadiformes",
+      "parentId": "44"
+    },
+    {
+      "id": "3701",
+      "rank": "family",
+      "name": "Gadidae",
+      "parentId": "549"
+    },
+    {
+      "id": "2335052",
+      "rank": "genus",
+      "name": "Gadus",
+      "parentId": "3701"
+    },
+    {
+      "id": "8084280",
+      "rank": "species",
+      "name": "Gadus morhua",
+      "parentId": "2335052"
+    },
+    {
+      "id": "587",
+      "rank": "order",
+      "name": "Perciformes",
+      "parentId": "44"
+    },
+    {
+      "id": "8596",
+      "rank": "family",
+      "name": "Scombridae",
+      "parentId": "587"
+    },
+    {
+      "id": "2373932",
+      "rank": "genus",
+      "name": "Thunnus",
+      "parentId": "8596"
+    },
+    {
+      "id": "2374013",
+      "rank": "species",
+      "name": "Thunnus albacares",
+      "parentId": "2373932"
+    },
+    {
+      "id": "4499",
+      "rank": "family",
+      "name": "Pomacentridae",
+      "parentId": "587"
+    },
+    {
+      "id": "2357171",
+      "rank": "genus",
+      "name": "Amphiprion",
+      "parentId": "4499"
+    },
+    {
+      "id": "5212106",
+      "rank": "species",
+      "name": "Amphiprion ocellaris",
+      "parentId": "2357171"
+    },
+    {
+      "id": "773",
+      "rank": "order",
+      "name": "Syngnathiformes",
+      "parentId": "44"
+    },
+    {
+      "id": "5901",
+      "rank": "family",
+      "name": "Syngnathidae",
+      "parentId": "773"
+    },
+    {
+      "id": "8156547",
+      "rank": "genus",
+      "name": "Hippocampus",
+      "parentId": "5901"
+    },
+    {
+      "id": "5201075",
+      "rank": "species",
+      "name": "Hippocampus erectus",
+      "parentId": "8156547"
+    },
+    {
+      "id": "495",
+      "rank": "order",
+      "name": "Anguilliformes",
+      "parentId": "44"
+    },
+    {
+      "id": "2949",
+      "rank": "family",
+      "name": "Anguillidae",
+      "parentId": "495"
+    },
+    {
+      "id": "2403092",
+      "rank": "genus",
+      "name": "Anguilla",
+      "parentId": "2949"
+    },
+    {
+      "id": "5212973",
+      "rank": "species",
+      "name": "Anguilla anguilla",
+      "parentId": "2403092"
+    },
+    {
+      "id": "772",
+      "rank": "order",
+      "name": "Tetraodontiformes",
+      "parentId": "44"
+    },
+    {
+      "id": "5897",
+      "rank": "family",
+      "name": "Molidae",
+      "parentId": "772"
+    },
+    {
+      "id": "5207570",
+      "rank": "genus",
+      "name": "Mola",
+      "parentId": "5897"
+    },
+    {
+      "id": "5213725",
+      "rank": "species",
+      "name": "Mola mola",
+      "parentId": "5207570"
+    },
+    {
+      "id": "52",
+      "rank": "phylum",
+      "name": "Mollusca",
+      "parentId": "1"
+    },
+    {
+      "id": "136",
+      "rank": "class",
+      "name": "Cephalopoda",
+      "parentId": "52"
+    },
+    {
+      "id": "459",
+      "rank": "order",
+      "name": "Octopoda",
+      "parentId": "136"
+    },
+    {
+      "id": "6835",
+      "rank": "family",
+      "name": "Octopodidae",
+      "parentId": "459"
+    },
+    {
+      "id": "2289226",
+      "rank": "genus",
+      "name": "Octopus",
+      "parentId": "6835"
+    },
+    {
+      "id": "2289671",
+      "rank": "species",
+      "name": "Octopus vulgaris",
+      "parentId": "2289226"
+    },
+    {
+      "id": "989",
+      "rank": "order",
+      "name": "Sepiida",
+      "parentId": "136"
+    },
+    {
+      "id": "6832",
+      "rank": "family",
+      "name": "Sepiidae",
+      "parentId": "989"
+    },
+    {
+      "id": "2289099",
+      "rank": "genus",
+      "name": "Sepia",
+      "parentId": "6832"
+    },
+    {
+      "id": "2290849",
+      "rank": "species",
+      "name": "Sepia officinalis",
+      "parentId": "2289099"
+    },
+    {
+      "id": "8403901",
+      "rank": "order",
+      "name": "Oegopsida",
+      "parentId": "136"
+    },
+    {
+      "id": "3437",
+      "rank": "family",
+      "name": "Architeuthidae",
+      "parentId": "8403901"
+    },
+    {
+      "id": "2290178",
+      "rank": "genus",
+      "name": "Architeuthis",
+      "parentId": "3437"
+    },
+    {
+      "id": "2290184",
+      "rank": "species",
+      "name": "Architeuthis dux",
+      "parentId": "2290178"
+    },
+    {
+      "id": "225",
+      "rank": "class",
+      "name": "Gastropoda",
+      "parentId": "52"
+    },
+    {
+      "id": "1456",
+      "rank": "order",
+      "name": "Stylommatophora",
+      "parentId": "225"
+    },
+    {
+      "id": "6540",
+      "rank": "family",
+      "name": "Helicidae",
+      "parentId": "1456"
+    },
+    {
+      "id": "3246540",
+      "rank": "genus",
+      "name": "Cornu",
+      "parentId": "6540"
+    },
+    {
+      "id": "5858758",
+      "rank": "species",
+      "name": "Cornu aspersum",
+      "parentId": "3246540"
+    },
+    {
+      "id": "137",
+      "rank": "class",
+      "name": "Bivalvia",
+      "parentId": "52"
+    },
+    {
+      "id": "9330464",
+      "rank": "order",
+      "name": "Mytilida",
+      "parentId": "137"
+    },
+    {
+      "id": "3476",
+      "rank": "family",
+      "name": "Mytilidae",
+      "parentId": "9330464"
+    },
+    {
+      "id": "2285679",
+      "rank": "genus",
+      "name": "Mytilus",
+      "parentId": "3476"
+    },
+    {
+      "id": "8288896",
+      "rank": "species",
+      "name": "Mytilus edulis",
+      "parentId": "2285679"
+    },
+    {
+      "id": "9485611",
+      "rank": "order",
+      "name": "Ostreida",
+      "parentId": "137"
+    },
+    {
+      "id": "6871",
+      "rank": "family",
+      "name": "Ostreidae",
+      "parentId": "9485611"
+    },
+    {
+      "id": "8418204",
+      "rank": "genus",
+      "name": "Magallana",
+      "parentId": "6871"
+    },
+    {
+      "id": "7820753",
+      "rank": "species",
+      "name": "Magallana gigas",
+      "parentId": "8418204"
+    },
+    {
+      "id": "54",
+      "rank": "phylum",
+      "name": "Arthropoda",
+      "parentId": "1"
+    },
+    {
+      "id": "216",
+      "rank": "class",
+      "name": "Insecta",
+      "parentId": "54"
+    },
+    {
+      "id": "1457",
+      "rank": "order",
+      "name": "Hymenoptera",
+      "parentId": "216"
+    },
+    {
+      "id": "4334",
+      "rank": "family",
+      "name": "Apidae",
+      "parentId": "1457"
+    },
+    {
+      "id": "1334757",
+      "rank": "genus",
+      "name": "Apis",
+      "parentId": "4334"
+    },
+    {
+      "id": "1341976",
+      "rank": "species",
+      "name": "Apis mellifera",
+      "parentId": "1334757"
+    },
+    {
+      "id": "1340278",
+      "rank": "genus",
+      "name": "Bombus",
+      "parentId": "4334"
+    },
+    {
+      "id": "1340503",
+      "rank": "species",
+      "name": "Bombus terrestris",
+      "parentId": "1340278"
+    },
+    {
+      "id": "797",
+      "rank": "order",
+      "name": "Lepidoptera",
+      "parentId": "216"
+    },
+    {
+      "id": "7017",
+      "rank": "family",
+      "name": "Nymphalidae",
+      "parentId": "797"
+    },
+    {
+      "id": "5133087",
+      "rank": "genus",
+      "name": "Danaus",
+      "parentId": "7017"
+    },
+    {
+      "id": "5133088",
+      "rank": "species",
+      "name": "Danaus plexippus",
+      "parentId": "5133087"
+    },
+    {
+      "id": "5473",
+      "rank": "family",
+      "name": "Lycaenidae",
+      "parentId": "797"
+    },
+    {
+      "id": "1933268",
+      "rank": "genus",
+      "name": "Polyommatus",
+      "parentId": "5473"
+    },
+    {
+      "id": "5140214",
+      "rank": "species",
+      "name": "Polyommatus icarus",
+      "parentId": "1933268"
+    },
+    {
+      "id": "1470",
+      "rank": "order",
+      "name": "Coleoptera",
+      "parentId": "216"
+    },
+    {
+      "id": "7782",
+      "rank": "family",
+      "name": "Coccinellidae",
+      "parentId": "1470"
+    },
+    {
+      "id": "1043502",
+      "rank": "genus",
+      "name": "Coccinella",
+      "parentId": "7782"
+    },
+    {
+      "id": "4990191",
+      "rank": "species",
+      "name": "Coccinella septempunctata",
+      "parentId": "1043502"
+    },
+    {
+      "id": "3263244",
+      "rank": "family",
+      "name": "Lucanidae",
+      "parentId": "1470"
+    },
+    {
+      "id": "3263258",
+      "rank": "genus",
+      "name": "Lucanus",
+      "parentId": "3263244"
+    },
+    {
+      "id": "5743122",
+      "rank": "species",
+      "name": "Lucanus cervus",
+      "parentId": "3263258"
+    },
+    {
+      "id": "5840",
+      "rank": "family",
+      "name": "Scarabaeidae",
+      "parentId": "1470"
+    },
+    {
+      "id": "1076778",
+      "rank": "genus",
+      "name": "Goliathus",
+      "parentId": "5840"
+    },
+    {
+      "id": "1076779",
+      "rank": "species",
+      "name": "Goliathus goliatus",
+      "parentId": "1076778"
+    },
+    {
+      "id": "811",
+      "rank": "order",
+      "name": "Diptera",
+      "parentId": "216"
+    },
+    {
+      "id": "5564",
+      "rank": "family",
+      "name": "Muscidae",
+      "parentId": "811"
+    },
+    {
+      "id": "1444063",
+      "rank": "genus",
+      "name": "Musca",
+      "parentId": "5564"
+    },
+    {
+      "id": "1524843",
+      "rank": "species",
+      "name": "Musca domestica",
+      "parentId": "1444063"
+    },
+    {
+      "id": "3346",
+      "rank": "family",
+      "name": "Culicidae",
+      "parentId": "811"
+    },
+    {
+      "id": "1497010",
+      "rank": "genus",
+      "name": "Culex",
+      "parentId": "3346"
+    },
+    {
+      "id": "1652991",
+      "rank": "species",
+      "name": "Culex pipiens",
+      "parentId": "1497010"
+    },
+    {
+      "id": "788",
+      "rank": "order",
+      "name": "Mantodea",
+      "parentId": "216"
+    },
+    {
+      "id": "9383",
+      "rank": "family",
+      "name": "Mantidae",
+      "parentId": "788"
+    },
+    {
+      "id": "4394789",
+      "rank": "genus",
+      "name": "Mantis",
+      "parentId": "9383"
+    },
+    {
+      "id": "6258028",
+      "rank": "species",
+      "name": "Mantis religiosa",
+      "parentId": "4394789"
+    },
+    {
+      "id": "1458",
+      "rank": "order",
+      "name": "Orthoptera",
+      "parentId": "216"
+    },
+    {
+      "id": "9394",
+      "rank": "family",
+      "name": "Acrididae",
+      "parentId": "1458"
+    },
+    {
+      "id": "1707218",
+      "rank": "genus",
+      "name": "Schistocerca",
+      "parentId": "9394"
+    },
+    {
+      "id": "1707320",
+      "rank": "species",
+      "name": "Schistocerca gregaria",
+      "parentId": "1707218"
+    },
+    {
+      "id": "4342",
+      "rank": "family",
+      "name": "Formicidae",
+      "parentId": "1457"
+    },
+    {
+      "id": "1325751",
+      "rank": "genus",
+      "name": "Lasius",
+      "parentId": "4342"
+    },
+    {
+      "id": "5035785",
+      "rank": "species",
+      "name": "Lasius niger",
+      "parentId": "1325751"
+    },
+    {
+      "id": "367",
+      "rank": "class",
+      "name": "Arachnida",
+      "parentId": "54"
+    },
+    {
+      "id": "1496",
+      "rank": "order",
+      "name": "Araneae",
+      "parentId": "367"
+    },
+    {
+      "id": "7359",
+      "rank": "family",
+      "name": "Araneidae",
+      "parentId": "1496"
+    },
+    {
+      "id": "2159718",
+      "rank": "genus",
+      "name": "Araneus",
+      "parentId": "7359"
+    },
+    {
+      "id": "2160133",
+      "rank": "species",
+      "name": "Araneus diadematus",
+      "parentId": "2159718"
+    },
+    {
+      "id": "9583",
+      "rank": "family",
+      "name": "Theridiidae",
+      "parentId": "1496"
+    },
+    {
+      "id": "2157920",
+      "rank": "genus",
+      "name": "Latrodectus",
+      "parentId": "9583"
+    },
+    {
+      "id": "2157949",
+      "rank": "species",
+      "name": "Latrodectus mactans",
+      "parentId": "2157920"
+    },
+    {
+      "id": "872",
+      "rank": "order",
+      "name": "Scorpiones",
+      "parentId": "367"
+    },
+    {
+      "id": "4303016",
+      "rank": "family",
+      "name": "Scorpionidae",
+      "parentId": "872"
+    },
+    {
+      "id": "4656470",
+      "rank": "genus",
+      "name": "Pandinus",
+      "parentId": "4303016"
+    },
+    {
+      "id": "6894611",
+      "rank": "species",
+      "name": "Pandinus imperator",
+      "parentId": "4656470"
+    },
+    {
+      "id": "229",
+      "rank": "class",
+      "name": "Malacostraca",
+      "parentId": "54"
+    },
+    {
+      "id": "637",
+      "rank": "order",
+      "name": "Decapoda",
+      "parentId": "229"
+    },
+    {
+      "id": "4523",
+      "rank": "family",
+      "name": "Nephropidae",
+      "parentId": "637"
+    },
+    {
+      "id": "5972002",
+      "rank": "genus",
+      "name": "Homarus",
+      "parentId": "4523"
+    },
+    {
+      "id": "5972004",
+      "rank": "species",
+      "name": "Homarus americanus",
+      "parentId": "5972002"
+    },
+    {
+      "id": "5972003",
+      "rank": "species",
+      "name": "Homarus gammarus",
+      "parentId": "5972002"
+    },
+    {
+      "id": "3254253",
+      "rank": "family",
+      "name": "Carcinidae",
+      "parentId": "637"
+    },
+    {
+      "id": "2225691",
+      "rank": "genus",
+      "name": "Carcinus",
+      "parentId": "3254253"
+    },
+    {
+      "id": "5178595",
+      "rank": "species",
+      "name": "Carcinus maenas",
+      "parentId": "2225691"
+    },
+    {
+      "id": "868",
+      "rank": "order",
+      "name": "Euphausiacea",
+      "parentId": "229"
+    },
+    {
+      "id": "2073",
+      "rank": "family",
+      "name": "Euphausiidae",
+      "parentId": "868"
+    },
+    {
+      "id": "2228004",
+      "rank": "genus",
+      "name": "Euphausia",
+      "parentId": "2073"
+    },
+    {
+      "id": "2228010",
+      "rank": "species",
+      "name": "Euphausia superba",
+      "parentId": "2228004"
+    },
+    {
+      "id": "42",
+      "rank": "phylum",
+      "name": "Annelida",
+      "parentId": "1"
+    },
+    {
+      "id": "255",
+      "rank": "class",
+      "name": "Clitellata",
+      "parentId": "42"
+    },
+    {
+      "id": "5958860",
+      "rank": "order",
+      "name": "Crassiclitellata",
+      "parentId": "255"
+    },
+    {
+      "id": "6103",
+      "rank": "family",
+      "name": "Lumbricidae",
+      "parentId": "5958860"
+    },
+    {
+      "id": "9806438",
+      "rank": "genus",
+      "name": "Lumbricus",
+      "parentId": "6103"
+    },
+    {
+      "id": "4410657",
+      "rank": "species",
+      "name": "Lumbricus terrestris",
+      "parentId": "9806438"
+    },
+    {
+      "id": "50",
+      "rank": "phylum",
+      "name": "Echinodermata",
+      "parentId": "1"
+    },
+    {
+      "id": "214",
+      "rank": "class",
+      "name": "Asteroidea",
+      "parentId": "50"
+    },
+    {
+      "id": "1462",
+      "rank": "order",
+      "name": "Forcipulatida",
+      "parentId": "214"
+    },
+    {
+      "id": "6009",
+      "rank": "family",
+      "name": "Asteriidae",
+      "parentId": "1462"
+    },
+    {
+      "id": "2270462",
+      "rank": "genus",
+      "name": "Asterias",
+      "parentId": "6009"
+    },
+    {
+      "id": "7765831",
+      "rank": "species",
+      "name": "Asterias rubens",
+      "parentId": "2270462"
+    },
+    {
+      "id": "221",
+      "rank": "class",
+      "name": "Echinoidea",
+      "parentId": "50"
+    },
+    {
+      "id": "5964707",
+      "rank": "order",
+      "name": "Camarodonta",
+      "parentId": "221"
+    },
+    {
+      "id": "9524",
+      "rank": "family",
+      "name": "Strongylocentrotidae",
+      "parentId": "5964707"
+    },
+    {
+      "id": "2278847",
+      "rank": "genus",
+      "name": "Strongylocentrotus",
+      "parentId": "9524"
+    },
+    {
+      "id": "2278852",
+      "rank": "species",
+      "name": "Strongylocentrotus purpuratus",
+      "parentId": "2278847"
+    },
+    {
+      "id": "43",
+      "rank": "phylum",
+      "name": "Cnidaria",
+      "parentId": "1"
+    },
+    {
+      "id": "352",
+      "rank": "class",
+      "name": "Scyphozoa",
+      "parentId": "43"
+    },
+    {
+      "id": "711",
+      "rank": "order",
+      "name": "Semaeostomeae",
+      "parentId": "352"
+    },
+    {
+      "id": "7311",
+      "rank": "family",
+      "name": "Ulmaridae",
+      "parentId": "711"
+    },
+    {
+      "id": "7626211",
+      "rank": "genus",
+      "name": "Aurelia",
+      "parentId": "7311"
+    },
+    {
+      "id": "2264442",
+      "rank": "species",
+      "name": "Aurelia aurita",
+      "parentId": "7626211"
+    },
+    {
+      "id": "206",
+      "rank": "class",
+      "name": "Anthozoa",
+      "parentId": "43"
+    },
+    {
+      "id": "705",
+      "rank": "order",
+      "name": "Actiniaria",
+      "parentId": "206"
+    },
+    {
+      "id": "5688",
+      "rank": "family",
+      "name": "Actiniidae",
+      "parentId": "705"
+    },
+    {
+      "id": "2255717",
+      "rank": "genus",
+      "name": "Actinia",
+      "parentId": "5688"
+    },
+    {
+      "id": "2256559",
+      "rank": "species",
+      "name": "Actinia equina",
+      "parentId": "2255717"
+    },
+    {
+      "id": "105",
+      "rank": "phylum",
+      "name": "Porifera",
+      "parentId": "1"
+    },
+    {
+      "id": "146",
+      "rank": "class",
+      "name": "Hexactinellida",
+      "parentId": "105"
+    },
+    {
+      "id": "1113",
+      "rank": "order",
+      "name": "Lyssacinosida",
+      "parentId": "146"
+    },
+    {
+      "id": "7543",
+      "rank": "family",
+      "name": "Euplectellidae",
+      "parentId": "1113"
+    },
+    {
+      "id": "2236301",
+      "rank": "genus",
+      "name": "Euplectella",
+      "parentId": "7543"
+    },
+    {
+      "id": "5180237",
+      "rank": "species",
+      "name": "Euplectella aspergillum",
+      "parentId": "2236301"
+    }
+  ]
+}

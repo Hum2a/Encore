@@ -4,6 +4,18 @@ import {
   hasGameCatalogue,
   isCuratedCatalogueToken,
 } from './catalogue.js';
+import { KINSHIP_BAND_COUNTS } from '@encore/game-kinship';
+
+it('integrates the Kinship catalogue with bounded sequential ids', () => {
+  expect(hasGameCatalogue('kinship')).toBe(true);
+  expect(isCuratedCatalogueToken('kinship-cat-v1-easy-0000')).toBe(true);
+  expect(curatedCataloguePuzzleId('kinship-cat-v1-easy-0000')).toBe(1);
+  expect(curatedCataloguePuzzleId('kinship-cat-v1-medium-0000')).toBe(KINSHIP_BAND_COUNTS.easy + 1);
+  expect(curatedCataloguePuzzleId('kinship-cat-v1-hard-0000')).toBe(
+    KINSHIP_BAND_COUNTS.easy + KINSHIP_BAND_COUNTS.medium + 1,
+  );
+  expect(curatedCataloguePuzzleId('kinship-cat-v1-hard-9999')).toBeNull();
+});
 
 describe('catalogue helpers', () => {
   it('detects curated tokens', () => {

@@ -2,6 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { catalogVersionForToken, parseCuratedCatalogueSeed } from './leaderboard.js';
 
 describe('curated catalogue seed parsing', () => {
+  it('recognizes only versioned Kinship catalogue seeds', () => {
+    expect(parseCuratedCatalogueSeed('kinship:practice:kinship-cat-v1-easy-0000')).toEqual({
+      catalogVersion: 'kinship-v1',
+      token: 'kinship-cat-v1-easy-0000',
+    });
+    expect(parseCuratedCatalogueSeed('kinship:practice:random')).toBeNull();
+    expect(parseCuratedCatalogueSeed('kinship:practice:kinship-cat-v2-easy-0000')).toBeNull();
+    expect(catalogVersionForToken('kinship-cat-v1-hard-0000')).toBe('kinship-v1');
+  });
   it('parses stitch / weave / quilt practice seeds', () => {
     expect(parseCuratedCatalogueSeed('stitch:practice:stitch-cat-v2-easy-0000')).toEqual({
       catalogVersion: 'stitch-v2',

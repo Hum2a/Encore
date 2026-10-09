@@ -10,6 +10,13 @@ import {
 const adj = (a: CellCoord, b: CellCoord) => Math.abs(a.row - b.row) + Math.abs(a.col - b.col) === 1;
 
 describe('pointer-path', () => {
+  it('hits the full bounds of rectangular controls without changing grid snapping', () => {
+    const rect = { row: 0, col: 0, x: 10, y: 20, size: 44, width: 240, height: 44 };
+    expect(nearestCell(249, 21, [rect], 0)).toEqual({ row: 0, col: 0 });
+    expect(nearestCell(9, 30, [rect], 0)).toBeNull();
+    expect(nearestCell(9, 30, [rect], 2)).toEqual({ row: 0, col: 0 });
+    expect(nearestCell(10, 20, [{ row: 1, col: 0, x: 10, y: 20, size: 44 }], 0)).toBeNull();
+  });
   it('backtracks when re-entering previous cell', () => {
     const path = [
       { row: 0, col: 0 },

@@ -17,6 +17,13 @@ function rectArea(rect: { r0?: number; c0?: number; r1?: number; c1?: number }):
 export function computePlayProgressScore(gameId: string, playState: unknown): number {
   if (!playState || typeof playState !== 'object') return 0;
   const s = playState as Record<string, unknown>;
+  if (gameId === 'kinship') {
+    return (
+      (Array.isArray(s.guesses) ? s.guesses.length : 0) * 10 +
+      (Array.isArray(s.hints) ? s.hints.length : 0) +
+      (s.status === 'won' || s.status === 'lost' ? 1000 : 0)
+    );
+  }
 
   if (gameId === 'stitch') {
     const path = s.path;

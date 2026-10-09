@@ -1,0 +1,149 @@
+Lion|Panthera leo|easy|
+Tiger|Panthera tigris|easy|
+Leopard|Panthera pardus|easy|
+Jaguar|Panthera onca|medium|
+Snow leopard|Panthera uncia|medium|
+Cheetah|Acinonyx jubatus|easy|
+Domestic cat|Felis catus|easy|cat
+Grey wolf|Canis lupus|easy|gray wolf,wolf
+Coyote|Canis latrans|medium|
+Red fox|Vulpes vulpes|easy|fox
+Arctic fox|Vulpes lagopus|medium|
+Brown bear|Ursus arctos|easy|grizzly bear
+Polar bear|Ursus maritimus|easy|
+Giant panda|Ailuropoda melanoleuca|easy|panda
+American black bear|Ursus americanus|medium|black bear
+Raccoon|Procyon lotor|easy|
+European otter|Lutra lutra|medium|otter
+Sea otter|Enhydra lutris|medium|
+Meerkat|Suricata suricatta|easy|
+Spotted hyena|Crocuta crocuta|medium|hyena
+Human|Homo sapiens|easy|person
+Chimpanzee|Pan troglodytes|easy|chimp
+Bonobo|Pan paniscus|medium|
+Western gorilla|Gorilla gorilla|easy|gorilla
+Bornean orangutan|Pongo pygmaeus|medium|orangutan
+Ring-tailed lemur|Lemur catta|medium|lemur
+Mandrill|Mandrillus sphinx|hard|
+Rhesus macaque|Macaca mulatta|hard|
+African bush elephant|Loxodonta africana|easy|African elephant,elephant
+Asian elephant|Elephas maximus|medium|
+Giraffe|Giraffa camelopardalis|easy|
+Hippopotamus|Hippopotamus amphibius|easy|hippo
+White rhinoceros|Ceratotherium simum|medium|white rhino,rhino,rhinoceros
+Black rhinoceros|Diceros bicornis|hard|black rhino,rhino,rhinoceros
+Plains zebra|Equus quagga|easy|zebra
+Horse|Equus caballus|easy|
+Donkey|Equus asinus|easy|
+Bactrian camel|Camelus bactrianus|medium|camel
+Dromedary|Camelus dromedarius|medium|dromedary camel,camel
+Reindeer|Rangifer tarandus|easy|caribou
+Moose|Alces alces|easy|elk
+Red deer|Cervus elaphus|medium|
+European bison|Bison bonasus|hard|bison
+American bison|Bison bison|medium|bison
+Red kangaroo|Osphranter rufus|easy|kangaroo
+Koala|Phascolarctos cinereus|easy|
+Common wombat|Vombatus ursinus|medium|wombat
+Tasmanian devil|Sarcophilus harrisii|medium|
+Platypus|Ornithorhynchus anatinus|easy|
+Short-beaked echidna|Tachyglossus aculeatus|hard|echidna
+European rabbit|Oryctolagus cuniculus|easy|rabbit,bunny
+Brown hare|Lepus europaeus|medium|hare
+Red squirrel|Sciurus vulgaris|easy|squirrel
+Capybara|Hydrochoerus hydrochaeris|medium|
+North American beaver|Castor canadensis|medium|beaver
+House mouse|Mus musculus|easy|mouse
+Brown rat|Rattus norvegicus|easy|rat
+European hedgehog|Erinaceus europaeus|easy|hedgehog
+Little brown bat|Myotis lucifugus|hard|bat
+Blue whale|Balaenoptera musculus|easy|whale
+Humpback whale|Megaptera novaeangliae|medium|
+Orca|Orcinus orca|easy|killer whale
+Common bottlenose dolphin|Tursiops truncatus|easy|bottlenose dolphin,dolphin
+Sperm whale|Physeter macrocephalus|medium|
+Harbour seal|Phoca vitulina|medium|harbor seal,seal
+Walrus|Odobenus rosmarus|medium|
+West Indian manatee|Trichechus manatus|hard|manatee
+Emperor penguin|Aptenodytes forsteri|easy|penguin
+King penguin|Aptenodytes patagonicus|medium|
+Common ostrich|Struthio camelus|easy|ostrich
+Emu|Dromaius novaehollandiae|medium|
+Bald eagle|Haliaeetus leucocephalus|easy|eagle
+Golden eagle|Aquila chrysaetos|medium|
+Peregrine falcon|Falco peregrinus|medium|falcon
+Barn owl|Tyto alba|easy|owl
+Snowy owl|Bubo scandiacus|medium|
+European robin|Erithacus rubecula|easy|robin
+Common raven|Corvus corax|medium|raven
+Carrion crow|Corvus corone|easy|crow
+Blue jay|Cyanocitta cristata|hard|
+House sparrow|Passer domesticus|easy|sparrow
+Mallard|Anas platyrhynchos|easy|duck
+Mute swan|Cygnus olor|medium|swan
+Canada goose|Branta canadensis|medium|goose
+Rock dove|Columba livia|easy|pigeon,rock pigeon
+Indian peafowl|Pavo cristatus|easy|peacock
+Greater flamingo|Phoenicopterus roseus|easy|flamingo
+Atlantic puffin|Fratercula arctica|medium|puffin
+Wandering albatross|Diomedea exulans|hard|albatross
+African grey parrot|Psittacus erithacus|medium|parrot,gray parrot
+Keel-billed toucan|Ramphastos sulfuratus|hard|toucan
+Ruby-throated hummingbird|Archilochus colubris|hard|hummingbird
+Nile crocodile|Crocodylus niloticus|easy|crocodile
+American alligator|Alligator mississippiensis|easy|alligator
+Komodo dragon|Varanus komodoensis|medium|
+Green iguana|Iguana iguana|medium|iguana
+Leopard gecko|Eublepharis macularius|hard|gecko
+King cobra|Ophiophagus hannah|medium|cobra
+Boa constrictor|Boa constrictor|medium|boa
+Ball python|Python regius|hard|royal python,python
+Green sea turtle|Chelonia mydas|easy|sea turtle,turtle
+Leatherback sea turtle|Dermochelys coriacea|hard|leatherback turtle
+Common frog|Rana temporaria|easy|frog
+Common toad|Bufo bufo|medium|toad
+Axolotl|Ambystoma mexicanum|medium|
+Fire salamander|Salamandra salamandra|hard|salamander
+Great white shark|Carcharodon carcharias|easy|white shark,shark
+Whale shark|Rhincodon typus|medium|
+Atlantic salmon|Salmo salar|easy|salmon
+Rainbow trout|Oncorhynchus mykiss|medium|trout
+Goldfish|Carassius auratus|easy|
+Common carp|Cyprinus carpio|medium|carp
+Atlantic cod|Gadus morhua|medium|cod
+Yellowfin tuna|Thunnus albacares|hard|tuna
+Common clownfish|Amphiprion ocellaris|easy|clownfish
+Lined seahorse|Hippocampus erectus|hard|seahorse
+European eel|Anguilla anguilla|hard|eel
+Ocean sunfish|Mola mola|hard|sunfish
+Common octopus|Octopus vulgaris|easy|octopus
+Common cuttlefish|Sepia officinalis|hard|cuttlefish
+Giant squid|Architeuthis dux|medium|squid
+Garden snail|Cornu aspersum|easy|snail
+Blue mussel|Mytilus edulis|hard|mussel
+Pacific oyster|Magallana gigas|hard|oyster
+Western honey bee|Apis mellifera|easy|honeybee,honey bee,bee
+Buff-tailed bumblebee|Bombus terrestris|medium|bumblebee
+Monarch butterfly|Danaus plexippus|easy|monarch,butterfly
+Common blue butterfly|Polyommatus icarus|hard|
+Seven-spot ladybird|Coccinella septempunctata|easy|ladybird,ladybug
+Stag beetle|Lucanus cervus|medium|
+Goliath beetle|Goliathus goliatus|hard|
+House fly|Musca domestica|easy|fly,housefly
+Common mosquito|Culex pipiens|medium|mosquito
+European praying mantis|Mantis religiosa|medium|praying mantis,mantis
+Desert locust|Schistocerca gregaria|hard|locust
+Black garden ant|Lasius niger|medium|ant
+Garden spider|Araneus diadematus|easy|spider,cross spider
+Southern black widow|Latrodectus mactans|hard|black widow
+Emperor scorpion|Pandinus imperator|medium|scorpion
+American lobster|Homarus americanus|medium|lobster
+European lobster|Homarus gammarus|hard|
+European green crab|Carcinus maenas|medium|crab,shore crab
+Antarctic krill|Euphausia superba|hard|krill
+Common earthworm|Lumbricus terrestris|easy|earthworm,worm
+Common starfish|Asterias rubens|medium|starfish,sea star
+Purple sea urchin|Strongylocentrotus purpuratus|hard|sea urchin
+Moon jellyfish|Aurelia aurita|medium|jellyfish,moon jelly
+Beadlet anemone|Actinia equina|hard|sea anemone
+Venus' flower basket|Euplectella aspergillum|hard|glass sponge,sponge

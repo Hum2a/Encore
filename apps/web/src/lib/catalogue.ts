@@ -9,6 +9,7 @@ import {
   glyphCatalogueVersion,
   parseGlyphCatalogueToken,
 } from '@encore/game-glyph';
+import { KINSHIP_BAND_COUNTS } from '@encore/game-kinship';
 
 export type CatalogueDifficulty = 'easy' | 'medium' | 'hard';
 
@@ -47,6 +48,7 @@ const CATALOGUE_PATH: Record<string, string> = {
   crest: '/catalogues/crest-v1.json',
   rung: '/catalogues/rung-v1.json',
   needle: '/catalogues/needle-v1.json',
+  kinship: '/catalogues/kinship-v1.json',
   ...Object.fromEntries(
     GLYPH_GAME_IDS.map((id) => [id, `/catalogues/${glyphCatalogueVersion(id)}.json`]),
   ),
@@ -181,6 +183,7 @@ export function isCuratedCatalogueToken(token: string): boolean {
     token.startsWith('crest-cat-v1-') ||
     token.startsWith('rung-cat-v1-') ||
     token.startsWith('needle-cat-v1-') ||
+    /^kinship-cat-v1-(easy|medium|hard)-\d{4}$/.test(token) ||
     Boolean(parseGlyphCatalogueToken(token))
   );
 }
@@ -228,6 +231,18 @@ const CATALOGUE_BAND_MEDIUM: Record<string, number> = {
  * Returns null for non-curated / unparseable tokens.
  */
 export function curatedCataloguePuzzleId(token: string): number | null {
+  const kinship = /^kinship-cat-v1-(easy|medium|hard)-(\d{4})$/.exec(token);
+  if (kinship) {
+    const difficulty = kinship[1] as CatalogueDifficulty;
+    const index = Number(kinship[2]);
+    if (index >= KINSHIP_BAND_COUNTS[difficulty]) return null;
+    return (
+      index +
+      1 +
+      (difficulty === 'easy' ? 0 : KINSHIP_BAND_COUNTS.easy) +
+      (difficulty === 'hard' ? KINSHIP_BAND_COUNTS.medium : 0)
+    );
+  }
   const glyph = parseGlyphCatalogueToken(token);
   if (glyph?.difficulty != null && glyph.index != null) {
     const easyN = CATALOGUE_BAND_EASY[glyph.gameId] ?? 80;

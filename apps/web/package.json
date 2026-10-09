@@ -23,6 +23,7 @@
     "@encore/game-rung": "*",
     "@encore/game-needle": "*",
     "@encore/game-glyph": "*",
+    "@encore/game-kinship": "*",
     "@encore/shared": "*",
     "@encore/ui-kit": "*",
     "better-auth": "^1.6.25",

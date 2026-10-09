@@ -93,6 +93,7 @@ describe('syncProgressWithServer', () => {
 
     const { syncProgressWithServer, PROGRESS_SYNC_GAMES } = await import('./progress-sync.js');
     expect(PROGRESS_SYNC_GAMES.map((g) => g.gameId)).toEqual([
+      'kinship',
       'stitch',
       'weave',
       'quilt',
@@ -119,6 +120,7 @@ describe('syncProgressWithServer', () => {
     );
     const body = JSON.parse(String(fetchMock.mock.calls[0]![1].body));
     expect(body.catalogue.map((c: { gameId: string }) => c.gameId)).toEqual([
+      'kinship',
       'stitch',
       'weave',
       'quilt',

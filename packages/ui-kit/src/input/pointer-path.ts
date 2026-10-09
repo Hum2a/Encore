@@ -57,6 +57,9 @@ export interface CellRect {
   readonly x: number;
   readonly y: number;
   readonly size: number;
+  /** Optional rectangular control bounds; grids keep their existing circular snap. */
+  readonly width?: number;
+  readonly height?: number;
 }
 
 /**
@@ -71,6 +74,15 @@ export function nearestCell(
   let best: { cell: CellCoord; dist: number } | null = null;
 
   for (const rect of rects) {
+    if (rect.width !== undefined && rect.height !== undefined) {
+      const dx = Math.max(rect.x - x, 0, x - (rect.x + rect.width));
+      const dy = Math.max(rect.y - y, 0, y - (rect.y + rect.height));
+      if (Math.hypot(dx, dy) <= tolerance) {
+        const dist = Math.hypot(x - (rect.x + rect.width / 2), y - (rect.y + rect.height / 2));
+        if (!best || dist < best.dist) best = { cell: { row: rect.row, col: rect.col }, dist };
+      }
+      continue;
+    }
     const cx = rect.x + rect.size / 2;
     const cy = rect.y + rect.size / 2;
     const dist = Math.hypot(x - cx, y - cy);

@@ -86,6 +86,11 @@ describe('PLAYER_CATALOG coming soon scaffolding', () => {
 });
 
 describe('isCatalogEntryUnlocked', () => {
+  it('makes Kinship publicly accessible in the animal-guess family', () => {
+    const kinship = listPlayerGamesByFamily('animal-guess')[0]!;
+    expect(kinship.id).toBe('kinship');
+    expect(isCatalogEntryUnlocked(kinship, false)).toBe(true);
+  });
   it('unlocks live for everyone', () => {
     expect(isCatalogEntryUnlocked(live, false)).toBe(true);
     expect(isCatalogEntryUnlocked(live, true)).toBe(true);

@@ -29,9 +29,12 @@ export interface LeaderboardEntry {
 export function parseCuratedCatalogueSeed(
   seed: string,
 ): { catalogVersion: string; token: string } | null {
-  const m = /^(stitch|weave|quilt|lattice|glyph(?:-(?:duo|trio|quad|quint|hex|sept|octo))?):practice:(.+)$/.exec(
-    seed,
-  );
+  const kinship = /^kinship:practice:(kinship-cat-v1-(?:easy|medium|hard)-\d{4})$/.exec(seed);
+  if (kinship) return { catalogVersion: 'kinship-v1', token: kinship[1]! };
+  const m =
+    /^(stitch|weave|quilt|lattice|glyph(?:-(?:duo|trio|quad|quint|hex|sept|octo))?):practice:(.+)$/.exec(
+      seed,
+    );
   if (!m) return null;
   const token = m[2]!;
   if (token.startsWith('stitch-cat-v2-')) return { catalogVersion: 'stitch-v2', token };
@@ -44,6 +47,7 @@ export function parseCuratedCatalogueSeed(
 }
 
 export function catalogVersionForToken(token: string): string | null {
+  if (/^kinship-cat-v1-(easy|medium|hard)-\d{4}$/.test(token)) return 'kinship-v1';
   if (token.startsWith('stitch-cat-v2-')) return 'stitch-v2';
   if (token.startsWith('weave-cat-v1-')) return 'weave-v1';
   if (token.startsWith('quilt-cat-v1-')) return 'quilt-v1';
@@ -345,17 +349,19 @@ export async function listLeaderboard(
     if (opts.board === 'catalogue_stats') {
       const catalogVersion =
         opts.catalogVersion?.trim() ||
-        (opts.gameId === 'weave'
-          ? 'weave-v1'
-          : opts.gameId === 'stitch'
-            ? 'stitch-v2'
-            : opts.gameId === 'quilt'
-              ? 'quilt-v1'
-              : opts.gameId === 'lattice'
-                ? 'lattice-v1'
-                : opts.gameId.startsWith('glyph')
-                  ? glyphCatalogueVersion(opts.gameId)
-                  : null);
+        (opts.gameId === 'kinship'
+          ? 'kinship-v1'
+          : opts.gameId === 'weave'
+            ? 'weave-v1'
+            : opts.gameId === 'stitch'
+              ? 'stitch-v2'
+              : opts.gameId === 'quilt'
+                ? 'quilt-v1'
+                : opts.gameId === 'lattice'
+                  ? 'lattice-v1'
+                  : opts.gameId.startsWith('glyph')
+                    ? glyphCatalogueVersion(opts.gameId)
+                    : null);
       if (!catalogVersion) throw new Error('catalogVersion required for catalogue_stats board');
       const params: unknown[] = [opts.gameId, catalogVersion, limit];
       let friendClause = '';

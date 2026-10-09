@@ -1,0 +1,276 @@
+.kinship-board {
+  width: min(100%, 46rem);
+  margin-inline: auto;
+  text-align: left;
+  color: var(--encore-text);
+}
+.kinship-settings {
+  display: grid;
+  gap: 0.75rem;
+}
+.kinship-settings label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+.kinship-settings input:focus-visible {
+  outline: 2px solid var(--encore-focus);
+  outline-offset: 2px;
+}
+.kinship-intro h2 {
+  font-family: var(--encore-font-display);
+  font-size: clamp(1.65rem, 5vw, 2.4rem);
+  line-height: 1.15;
+  margin: 0.35rem 0 0.75rem;
+}
+.kinship-intro > p:last-child,
+.kinship-search-help,
+.kinship-source {
+  color: var(--encore-muted);
+}
+.kinship-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  color: var(--encore-accent);
+}
+.kinship-search {
+  position: relative;
+  margin-top: 1.5rem;
+}
+.kinship-search label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+.kinship-search-row {
+  display: flex;
+  gap: 0.5rem;
+}
+.kinship-search-row input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.6rem 0.85rem;
+  font: inherit;
+  font-size: 1rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  color: var(--encore-text);
+  background: var(--encore-surface);
+}
+.kinship-button {
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--encore-border);
+  border-radius: 999px;
+  font: inherit;
+  color: var(--encore-text);
+  background: var(--encore-surface);
+  cursor: pointer;
+}
+.kinship-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.kinship-search-row .kinship-button,
+.kinship-button[aria-pressed='true'] {
+  background: var(--encore-accent);
+  color: var(--encore-surface);
+  border-color: var(--encore-accent);
+}
+.kinship-search-help {
+  font-size: 0.85rem;
+  margin: 0.5rem 0;
+}
+.kinship-suggestions {
+  list-style: none;
+  padding: 0.25rem;
+  margin: 0;
+  position: absolute;
+  inset-inline: 0;
+  z-index: 4;
+  max-height: 22rem;
+  overflow-y: auto;
+  background: var(--encore-surface);
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+}
+.kinship-suggestions[hidden] {
+  display: none;
+}
+.kinship-suggestions button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding: 0.65rem;
+  min-height: 48px;
+  width: 100%;
+  border: 0;
+  text-align: left;
+  font: inherit;
+  color: var(--encore-text);
+  background: var(--encore-surface);
+  cursor: pointer;
+}
+.kinship-suggestions button[aria-selected='true'],
+.kinship-suggestions button:hover {
+  background: var(--encore-bg);
+}
+.kinship-suggestions i,
+.kinship-suggestions small {
+  color: var(--encore-muted);
+  font-size: 0.85rem;
+}
+.kinship-feedback {
+  min-height: 2.5rem;
+  margin: 1rem 0;
+}
+.kinship-clue {
+  border-block: 1px solid var(--encore-border);
+  padding-block: 1rem;
+  display: grid;
+  gap: 0.2rem;
+}
+.kinship-clue > span,
+.kinship-clue > small {
+  color: var(--encore-muted);
+  font-size: 0.85rem;
+}
+.kinship-clue > strong {
+  font-family: var(--encore-font-display);
+  font-size: 1.5rem;
+}
+.kinship-view-controls {
+  display: flex;
+  gap: 0.5rem;
+  padding-block: 1rem;
+}
+.kinship-tree {
+  max-height: 32rem;
+  overflow: auto;
+  padding: 0.5rem 0.25rem;
+}
+.kinship-tree ul {
+  list-style: none;
+  padding-left: 1rem;
+  margin: 0;
+}
+.kinship-tree > ul {
+  padding-left: 0;
+}
+.kinship-tree li {
+  position: relative;
+  padding: 0.2rem 0 0.2rem 0.6rem;
+  border-left: 1px solid var(--encore-border);
+}
+.kinship-tree li::before {
+  content: '';
+  position: absolute;
+  width: 0.5rem;
+  left: 0;
+  top: 1.2rem;
+  border-top: 1px solid var(--encore-border);
+}
+.kinship-taxon {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--encore-radius);
+}
+.kinship-taxon small {
+  color: var(--encore-muted);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.kinship-taxon strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.kinship-taxon--shared {
+  border: 1px solid var(--encore-accent);
+}
+.kinship-taxon--shared small {
+  color: var(--encore-accent);
+}
+.kinship-mystery {
+  display: inline-block;
+  padding: 0.65rem;
+  font-weight: 600;
+  color: var(--encore-accent);
+  border: 1px dashed var(--encore-accent);
+  border-radius: var(--encore-radius);
+}
+.kinship-table-wrap {
+  overflow-x: auto;
+}
+.kinship-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.kinship-table caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 0.5rem;
+}
+.kinship-table th,
+.kinship-table td {
+  text-align: left;
+  border-bottom: 1px solid var(--encore-border);
+  padding: 0.65rem 0.4rem;
+}
+.kinship-table small {
+  display: block;
+  color: var(--encore-muted);
+}
+.kinship-give-up {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 1.2rem;
+}
+.kinship-give-up p {
+  width: 100%;
+  margin: 0;
+}
+.kinship-give-up small {
+  color: var(--encore-muted);
+}
+.kinship-source {
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.kinship-source a,
+.kinship-answer a {
+  text-decoration: underline;
+}
+.kinship-answer {
+  padding: 1rem 0;
+}
+.kinship-answer h3 {
+  font-family: var(--encore-font-display);
+  font-size: 1.75rem;
+  margin: 0;
+}
+.kinship-board--assistive .kinship-button,
+.kinship-board--assistive input {
+  min-height: 52px;
+}
+@media (max-width: 480px) {
+  .kinship-tree ul {
+    padding-left: 0.55rem;
+  }
+  .kinship-taxon {
+    padding-inline: 0.35rem;
+  }
+  .kinship-table {
+    font-size: 0.85rem;
+  }
+}

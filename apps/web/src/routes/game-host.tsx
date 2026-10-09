@@ -13,6 +13,12 @@ import type { CrestPlayState, CrestPuzzle } from '@encore/game-crest';
 import type { RungPlayState, RungPuzzle } from '@encore/game-rung';
 import type { NeedlePlayState, NeedlePuzzle } from '@encore/game-needle';
 import {
+  getAnimal,
+  kinshipShareText,
+  validateSavedPlay,
+  type KinshipPlayState,
+} from '@encore/game-kinship';
+import {
   glyphScoreLabel,
   glyphShareGrid,
   isGlyphGameId,
@@ -132,13 +138,16 @@ function todayIso(): string {
 }
 
 function defaultDifficulty(gameId: string, fromQuery: string | null): string {
+  if (gameId === 'kinship' && fromQuery && !['easy', 'medium', 'hard'].includes(fromQuery))
+    return 'easy';
   if (fromQuery) return fromQuery;
   return gameId === 'stitch' ||
     gameId === 'weave' ||
     gameId === 'quilt' ||
     gameId === 'lattice' ||
     isBetaGrid(gameId) ||
-    isGlyphGameId(gameId)
+    isGlyphGameId(gameId) ||
+    gameId === 'kinship'
     ? 'easy'
     : 'medium';
 }
@@ -317,7 +326,7 @@ function isValidLatticeSaved(saved: PersistedState): boolean {
 
 export function GameHost({ mode }: { mode: GameMode }) {
   const { game = 'stub', date: routeDate } = useParams();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const [difficulty, setDifficulty] = useState(() =>
     defaultDifficulty(game, searchParams.get('difficulty')),
@@ -378,6 +387,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const isCrest = game === 'crest';
   const isRung = game === 'rung';
   const isNeedle = game === 'needle';
+  const isKinship = game === 'kinship';
   const isGlyph = isGlyphGameId(game);
   const isPathShell =
     isStitch ||
@@ -388,12 +398,17 @@ export function GameHost({ mode }: { mode: GameMode }) {
     isCrest ||
     isRung ||
     isNeedle ||
-    isGlyph;
+    isGlyph ||
+    isKinship;
   const practiceToken = mode === 'practice' ? searchParams.get('token') : null;
   const practiceTokenRef = useRef<string | null>(practiceToken);
   practiceTokenRef.current = practiceToken;
 
   const storageKey = useMemo(() => {
+    if (game === 'kinship' && mode === 'archive' && date)
+      return playStateKey(game, `archive:${date}:${difficulty}`);
+    if (game === 'kinship' && mode === 'practice' && !practiceToken)
+      return playStateKey(game, `practice:${difficulty}`);
     if (mode === 'archive' && date) return playStateKey(game, `archive:${date}`);
     if (mode === 'practice' && practiceToken) {
       return playStateKey(game, `practice:${practiceToken}`);
@@ -564,7 +579,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
                           ? isValidNeedleSaved(saved)
                           : isGlyph
                             ? isValidGlyphSaved(saved)
-                            : Boolean(saved.puzzle && saved.playState);
+                            : game === 'kinship'
+                              ? validateSavedPlay(saved.puzzle, saved.playState)
+                              : Boolean(saved.puzzle && saved.playState);
         if (
           ok &&
           isCurrentDatedSave(saved, date, saved.difficulty || difficulty, {
@@ -577,6 +594,12 @@ export function GameHost({ mode }: { mode: GameMode }) {
           setPuzzle(saved.puzzle);
           setPlayState(restored);
           playStateRef.current = restored;
+          if (game === 'kinship') {
+            const kinship = restored as KinshipPlayState;
+            moveCountRef.current = kinship.guesses.length;
+            hintsUsedRef.current = kinship.hints.length;
+            setHintsUsed(kinship.hints.length);
+          }
           setDifficulty(saved.difficulty);
           setElapsedMs(saved.elapsedMs);
           elapsedRef.current = saved.elapsedMs;
@@ -794,6 +817,12 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
       playStateRef.current = result.state;
       setPlayState(result.state);
+      if (game === 'kinship') {
+        const kinship = result.state as KinshipPlayState;
+        moveCountRef.current = kinship.guesses.length;
+        hintsUsedRef.current = kinship.hints.length;
+        setHintsUsed(kinship.hints.length);
+      }
       if (isGlyphGameId(game)) {
         setRejectReason(null);
         if (m.type === 'type') {
@@ -848,7 +877,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
             game === 'quilt' ||
             game === 'lattice' ||
             isBetaGrid(game) ||
-            isGlyphGameId(game))
+            isGlyphGameId(game) ||
+            game === 'kinship')
         ) {
           void markCatalogueCompleted(
             game,
@@ -1060,6 +1090,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
     setVictoryOpen(false);
     setCelebrating(false);
     setRejectReason(null);
+    if (game === 'kinship') {
+      moveCountRef.current = 0;
+      hintsUsedRef.current = 0;
+      setHintsUsed(0);
+    }
   }, [puzzle, gameModule, game, gamePrefs.hardMode]);
 
   const onPlayAgain = useCallback(async () => {
@@ -1095,7 +1130,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
         game !== 'quilt' &&
         game !== 'lattice' &&
         !isBetaGrid(game) &&
-        !isGlyphGameId(game)) ||
+        !isGlyphGameId(game) &&
+        game !== 'kinship') ||
       nextBusy
     )
       return;
@@ -1107,6 +1143,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
           ? difficulty
           : 'medium'
       ) as 'easy' | 'medium' | 'hard';
+      if (game === 'kinship' && mode === 'practice' && token && !isCuratedCatalogueToken(token)) {
+        goToPractice(crypto.randomUUID(), diff);
+        return;
+      }
 
       const { fetchEntitlement } = await import('../lib/billing-api.js');
       const entitlement = await fetchEntitlement().catch(() => null);
@@ -1167,15 +1207,29 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const onDifficultyChange = useCallback(
     (next: string) => {
       if (next === difficulty) return;
+      if (game === 'kinship' && mode === 'practice' && practiceToken) {
+        navigate(`/kinship/practice?difficulty=${encodeURIComponent(next)}`);
+        return;
+      }
+      if (game === 'kinship') {
+        setSearchParams((previous) => {
+          const updated = new URLSearchParams(previous);
+          updated.set('difficulty', next);
+          return updated;
+        });
+        return;
+      }
       setDifficulty(next);
     },
-    [difficulty],
+    [difficulty, game, mode, practiceToken, navigate, setSearchParams],
   );
 
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
   const solved = playState && gameModule ? gameModule.isSolved(playState) : false;
 
   const shareText = useMemo(() => {
+    if (isKinship && playState)
+      return kinshipShareText(playState as KinshipPlayState, date ?? 'Practice');
     if (isGlyph && playState) {
       const glyph = playState as GlyphPlayState;
       if (glyph.status === 'playing') return undefined;
@@ -1194,6 +1248,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
     return `Encore Stitch · ${day}\n${grid} · ${m}:${s}${streak ? ` · streak ${streak}` : ''}${hintsUsed ? ` · ${hintsUsed} hint${hintsUsed === 1 ? '' : 's'}` : ''}`;
   }, [
     isGlyph,
+    isKinship,
     playState,
     game,
     isStitch,
@@ -1206,7 +1261,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   ]);
 
   useEffect(() => {
-    if (!isPathShell || isGlyph || solved) return;
+    if (!isPathShell || isGlyph || isKinship || solved) return;
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
@@ -1220,7 +1275,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isPathShell, isGlyph, solved, onHint, onUndo]);
+  }, [isPathShell, isGlyph, isKinship, solved, onHint, onUndo]);
 
   const modeNav = (
     <div
@@ -1339,24 +1394,27 @@ export function GameHost({ mode }: { mode: GameMode }) {
     isCrest ||
     isRung ||
     isNeedle ||
-    isGlyph;
-  const shellName = isWeave
-    ? 'Weave'
-    : isQuilt
-      ? 'Quilt'
-      : isLattice
-        ? 'Lattice'
-        : isPolar
-          ? 'Polar'
-          : isCrest
-            ? 'Crest'
-            : isRung
-              ? 'Rung'
-              : isNeedle
-                ? 'Needle'
-                : isGlyph
-                  ? glyphGameName(game)
-                  : 'Stitch';
+    isGlyph ||
+    isKinship;
+  const shellName = isKinship
+    ? 'Kinship'
+    : isWeave
+      ? 'Weave'
+      : isQuilt
+        ? 'Quilt'
+        : isLattice
+          ? 'Lattice'
+          : isPolar
+            ? 'Polar'
+            : isCrest
+              ? 'Crest'
+              : isRung
+                ? 'Rung'
+                : isNeedle
+                  ? 'Needle'
+                  : isGlyph
+                    ? glyphGameName(game)
+                    : 'Stitch';
   /** Stitch/Quilt share encore-shell chrome; Weave has weave-shell. */
   const shellPrefix = isWeave ? 'weave' : 'encore';
   const shellCss = isWeave
@@ -1390,6 +1448,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
     difficulty === 'easy' || difficulty === 'medium' || difficulty === 'hard' ? difficulty : 'easy';
 
   const glyphState = isGlyph && playState ? (playState as GlyphPlayState) : null;
+  const kinshipState = isKinship && playState ? (playState as KinshipPlayState) : null;
   const victory = (
     <VictorySheet
       open={victoryOpen}
@@ -1405,6 +1464,15 @@ export function GameHost({ mode }: { mode: GameMode }) {
             maxGuesses: glyphState.puzzle.maxGuesses,
             answers: glyphState.puzzle.answers,
             ...(stats?.guessHistogram ? { guessHistogram: stats.guessHistogram } : {}),
+          }
+        : {})}
+      {...(kinshipState
+        ? {
+            failureLabel: 'Round finished',
+            outcome: kinshipState.status === 'lost' ? ('lost' as const) : ('won' as const),
+            guessesUsed: kinshipState.guesses.length,
+            maxGuesses: kinshipState.puzzle.maxGuesses,
+            answers: [getAnimal(kinshipState.puzzle.targetId).name],
           }
         : {})}
       shareUrl={shareUrl}
@@ -1519,6 +1587,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
               {glyphState?.hardMode ? (
                 <span className="play-meta-tag play-meta-tag--hard-mode">Hard mode</span>
               ) : null}
+              {isKinship && (
+                <DifficultyPicker
+                  value={difficulty}
+                  options={[...gameModule.difficulties]}
+                  onChange={onDifficultyChange}
+                />
+              )}
             </div>
             <Suspense fallback={<p role="status">Loading board…</p>}>
               <Board
@@ -1558,6 +1633,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
                   onUndo();
                 }}
                 disabled={!canUndoGame(game, playState)}
+                hidden={isKinship}
               >
                 Undo
               </button>
@@ -1566,7 +1642,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
                   type="button"
                   className={`${shellPrefix}-action ${shellPrefix}-action--primary encore-focus-ring`}
                   onClick={onHint}
-                  disabled={solved}
+                  disabled={
+                    solved ||
+                    (isKinship &&
+                      (Boolean(gameModule.isFailed?.(playState)) || !gameModule.hint(playState)))
+                  }
                 >
                   Hint
                 </button>
@@ -1601,7 +1681,14 @@ export function GameHost({ mode }: { mode: GameMode }) {
               onToggle={(e) => setHowtoOpen((e.target as HTMLDetailsElement).open)}
             >
               <summary>How to play</summary>
-              {isGlyph ? (
+              {isKinship ? (
+                <p>
+                  Search for an animal and choose a species, then press Guess. Each guess reveals
+                  the closest shared classification. Follow the highlighted branch to find the
+                  animal in 20 guesses. Hints reveal the next group and are recorded in your result.
+                  Submitted guesses cannot be undone.
+                </p>
+              ) : isGlyph ? (
                 <p>
                   Type a five-letter word and press Enter. Teal is the right letter in the right
                   place. Amber is in the word, wrong place. Grey is out. Duo and Trio apply one
