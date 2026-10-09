@@ -12,7 +12,7 @@
  *   npm run github-actions:check -- --help         # show options
  */
 
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { execSync, spawnSync } from 'node:child_process';
 import { parse as parseYaml } from 'yaml';
@@ -20,15 +20,38 @@ import { fromRoot, root } from './lib/paths.mjs';
 
 const WORKFLOWS_DIR = fromRoot('.github', 'workflows');
 
+function ensureVitestRpcPatch() {
+  try {
+    const chunkPath = fromRoot('node_modules/vitest/dist/chunks/rpc.-pEldfrD.js');
+    if (existsSync(chunkPath)) {
+      const content = readFileSync(chunkPath, 'utf8');
+      if (content.includes('"onCancel"') && !content.includes('"onTaskUpdate"')) {
+        const patched = content.replace('"onCancel"', '"onCancel",\n\t\t\t"onTaskUpdate"');
+        writeFileSync(chunkPath, patched, 'utf8');
+      }
+    }
+  } catch {
+    // Non-fatal if not writable
+  }
+}
+
 // CLI arguments
 const args = process.argv.slice(2);
-const showHelp = args.includes('--help') || args.includes('-h');
-const checkOnly = args.includes('--check-only');
-const runFull = args.includes('--full') || args.includes('--all') || args.includes('--e2e');
-const autoFix = args.includes('--fix');
-const skipBuild = args.includes('--skip-build');
-const skipAudit = args.includes('--skip-audit');
-const skipCommits = args.includes('--skip-commits');
+
+function hasFlag(name) {
+  if (args.includes(`--${name}`) || args.includes(name)) return true;
+  const envKey = `npm_config_${name.replace(/-/g, '_')}`;
+  if (process.env[envKey] === 'true' || process.env[envKey] === '') return true;
+  return false;
+}
+
+const showHelp = hasFlag('help') || args.includes('-h');
+const checkOnly = hasFlag('check-only') || hasFlag('quick');
+const runFull = hasFlag('full') || hasFlag('all') || hasFlag('e2e');
+const autoFix = hasFlag('fix');
+const skipBuild = hasFlag('skip-build');
+const skipAudit = hasFlag('skip-audit');
+const skipCommits = hasFlag('skip-commits');
 
 if (showHelp) {
   console.log(`
@@ -303,6 +326,8 @@ function checkCommitMessages() {
 async function main() {
   const overallStart = Date.now();
 
+  ensureVitestRpcPatch();
+
   console.log('====================================================');
   console.log('   Encore - GitHub Actions Local Workflow Check   ');
   console.log('====================================================');
@@ -510,6 +535,10 @@ async function main() {
       );
       recordResult('test:e2e (Playwright)', 'skip', 0, 'Skipped by default; use --full to run');
     }
+  } else {
+    recordResult('test:contracts', 'skip', 0, 'Skipped (--check-only)');
+    recordResult('test:rls', 'skip', 0, 'Skipped (--check-only)');
+    recordResult('build', 'skip', 0, 'Skipped (--check-only)');
   }
 
   printSummary(overallStart);

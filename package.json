@@ -42,6 +42,8 @@
     "test:visual": "playwright test e2e/visual.spec.ts",
     "test:ci": "npm run typecheck && npm run coverage && npm run test:rls && npm run test:a11y && npm run test:e2e && npm run test:visual",
     "github-actions:check": "node scripts/github-actions-check.mjs",
+    "github-actions:check:quick": "node scripts/github-actions-check.mjs --check-only",
+    "github-actions:check:full": "node scripts/github-actions-check.mjs --full",
     "db:generate": "node scripts/db-generate.mjs",
     "db:migrate": "node scripts/db-with-env.mjs node scripts/db-migrate.mjs",
     "db:migrate:staging": "node scripts/db-migrate-env.mjs staging",

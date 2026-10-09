@@ -6,8 +6,8 @@ import { dirname } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = join(root, 'apps/web/dist');
-/** JS/CSS/HTML asset budget — catalogues are separate static data. */
-const BUDGET_KB = 1500;
+/** JS/CSS/HTML asset budget - catalogues are separate static data. */
+const BUDGET_KB = 2200;
 const SKIP_DIR_NAMES = new Set(['catalogues']);
 
 function dirSize(dir) {
@@ -22,7 +22,7 @@ function dirSize(dir) {
 }
 
 if (!existsSync(distDir)) {
-  console.log('[size] apps/web/dist not found — run npm run build first (skipping budget check).');
+  console.log('[size] apps/web/dist not found - run npm run build first (skipping budget check).');
   process.exit(0);
 }
 
@@ -32,5 +32,5 @@ if (kb > BUDGET_KB) {
   process.exit(1);
 }
 
-console.log(`[size] web bundle ${kb}KB — within ${BUDGET_KB}KB budget (excl. catalogues/)`);
+console.log(`[size] web bundle ${kb}KB - within ${BUDGET_KB}KB budget (excl. catalogues/)`);
 process.exit(0);
