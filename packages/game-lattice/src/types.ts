@@ -49,9 +49,4 @@ export type LatticePlayState = {
   readonly history: readonly LatticeSnapshot[];
 };
 
-export type InvalidReason =
-  | 'given'
-  | 'bad-cell'
-  | 'bad-digit'
-  | 'no-selection'
-  | 'empty-history';
+export type InvalidReason = 'given' | 'bad-cell' | 'bad-digit' | 'no-selection' | 'empty-history';

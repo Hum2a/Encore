@@ -582,10 +582,8 @@ export function AccountPage() {
                 }
                 void (async () => {
                   try {
-                    const {
-                      resetCatalogueProgressLocal,
-                      resetCatalogueProgressRemote,
-                    } = await import('../lib/progress-sync.js');
+                    const { resetCatalogueProgressLocal, resetCatalogueProgressRemote } =
+                      await import('../lib/progress-sync.js');
                     await resetCatalogueProgressRemote();
                     await resetCatalogueProgressLocal(user.id);
                     setMsg('Catalogue progress reset');

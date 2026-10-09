@@ -15,10 +15,7 @@ function payloadByteLength(payload: unknown): number {
   return new TextEncoder().encode(JSON.stringify(payload)).length;
 }
 
-export async function getProgressSnapshot(
-  pool: Pool,
-  userId: string,
-): Promise<ProgressSnapshot> {
+export async function getProgressSnapshot(pool: Pool, userId: string): Promise<ProgressSnapshot> {
   return withAdminDb(pool, async (q) => {
     const cat = await q(
       `SELECT game_id, catalog_version, progress, updated_at
@@ -156,23 +153,10 @@ export async function syncProgress(
   body: ProgressSyncRequest,
 ): Promise<ProgressSnapshot> {
   for (const entry of body.catalogue) {
-    await upsertCatalogueProgress(
-      pool,
-      userId,
-      entry.gameId,
-      entry.catalogVersion,
-      entry.progress,
-    );
+    await upsertCatalogueProgress(pool, userId, entry.gameId, entry.catalogVersion, entry.progress);
   }
   for (const ps of body.playStates) {
-    await upsertPlayState(
-      pool,
-      userId,
-      ps.storageKey,
-      ps.payload,
-      ps.progressScore,
-      ps.updatedAt,
-    );
+    await upsertPlayState(pool, userId, ps.storageKey, ps.payload, ps.progressScore, ps.updatedAt);
   }
   return getProgressSnapshot(pool, userId);
 }

@@ -1,12 +1,4 @@
-export type GlyphPresetId =
-  | 'classic'
-  | 'duo'
-  | 'trio'
-  | 'quad'
-  | 'quint'
-  | 'hex'
-  | 'sept'
-  | 'octo';
+export type GlyphPresetId = 'classic' | 'duo' | 'trio' | 'quad' | 'quint' | 'hex' | 'sept' | 'octo';
 
 export interface GlyphPreset {
   readonly id: GlyphPresetId;

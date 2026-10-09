@@ -7,14 +7,7 @@ export type {
   LatticeSnapshot,
   InvalidReason,
 } from './types.js';
-export {
-  SIZE,
-  BOX_H,
-  BOX_W,
-  CELL_COUNT,
-  GENERATOR_VERSION,
-  MIN_DECODE_VERSION,
-} from './types.js';
+export { SIZE, BOX_H, BOX_W, CELL_COUNT, GENERATOR_VERSION, MIN_DECODE_VERSION } from './types.js';
 
 export {
   toCell,

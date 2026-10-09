@@ -198,6 +198,9 @@ export async function clearGlyphOverride(
   return { ok: true as const };
 }
 
-export function defaultGlyphCalendarRange(today = isoDate(new Date())): { from: string; to: string } {
+export function defaultGlyphCalendarRange(today = isoDate(new Date())): {
+  from: string;
+  to: string;
+} {
   return { from: addUtcDays(today, -7), to: addUtcDays(today, 21) };
 }

@@ -66,7 +66,9 @@ function loadEnvFile(envName) {
   const env = normalizeEnvName(envName);
   const path = resolveDotEnvPath(env);
   if (!path || !existsSync(path)) {
-    throw new Error(`Missing env file for ${env} (expected .env${env === 'local' ? '' : '.' + env})`);
+    throw new Error(
+      `Missing env file for ${env} (expected .env${env === 'local' ? '' : '.' + env})`,
+    );
   }
   /** @type {Record<string, string>} */
   const out = {};
@@ -182,7 +184,10 @@ if (!targetUrl) {
 const source = parseDbUrl(sourceUrl);
 const target = parseDbUrl(targetUrl);
 
-if (source.masked === target.masked || (source.host === target.host && source.database === target.database)) {
+if (
+  source.masked === target.masked ||
+  (source.host === target.host && source.database === target.database)
+) {
   console.error('db:copy — source and target resolve to the same database. Aborting.');
   console.error(`            source ${source.masked}`);
   console.error(`            target ${target.masked}`);
@@ -190,7 +195,11 @@ if (source.masked === target.masked || (source.host === target.host && source.da
 }
 
 // Soft heuristic: staging URL must not look like the production hostname alone.
-if (/encore\.casa/i.test(target.host) && !/staging/i.test(target.host) && !/ep-|neon\.tech/i.test(target.host)) {
+if (
+  /encore\.casa/i.test(target.host) &&
+  !/staging/i.test(target.host) &&
+  !/ep-|neon\.tech/i.test(target.host)
+) {
   console.error('db:copy — target host does not look like staging. Aborting.');
   console.error(`            target ${target.masked}`);
   process.exit(1);
@@ -214,7 +223,9 @@ if (preview) {
     console.error('db:copy — preview counts failed:', err instanceof Error ? err.message : err);
     process.exit(1);
   }
-  console.log('db:copy — preview only; re-run with yes to wipe staging and restore from production.');
+  console.log(
+    'db:copy — preview only; re-run with yes to wipe staging and restore from production.',
+  );
   process.exit(0);
 }
 

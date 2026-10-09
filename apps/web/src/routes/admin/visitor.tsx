@@ -45,7 +45,9 @@ export function AdminVisitor() {
               ) : (
                 <span className="admin-badge">Guest</span>
               )}
-              {visitor.isStaff ? <span className="admin-badge admin-badge--warn">Staff</span> : null}
+              {visitor.isStaff ? (
+                <span className="admin-badge admin-badge--warn">Staff</span>
+              ) : null}
               {visitor.isReturning ? (
                 <span className="admin-badge admin-badge--ok">Returning</span>
               ) : (
@@ -79,24 +81,24 @@ export function AdminVisitor() {
           <section className="admin-panel">
             <div className="admin-panel__header">
               <h2 className="admin-panel__title">Profile</h2>
-              <p className="admin-panel__lede">Last-known device and network signals (hash only).</p>
+              <p className="admin-panel__lede">
+                Last-known device and network signals (hash only).
+              </p>
             </div>
             <dl className="admin-dl admin-dl--compact">
               <dt>OS / browser</dt>
-              <dd>
-                {[visitor.lastOs, visitor.lastBrowser].filter(Boolean).join(' · ') || '—'}
-              </dd>
+              <dd>{[visitor.lastOs, visitor.lastBrowser].filter(Boolean).join(' · ') || '-'}</dd>
               <dt>Language</dt>
-              <dd>{String(visitor.lastLanguage ?? '—')}</dd>
+              <dd>{String(visitor.lastLanguage ?? '-')}</dd>
               <dt>Screen</dt>
-              <dd className="admin-mono">{String(visitor.lastScreen ?? '—')}</dd>
+              <dd className="admin-mono">{String(visitor.lastScreen ?? '-')}</dd>
               <dt>Geo</dt>
-              <dd>{String(visitor.lastGeoCountry ?? '—')}</dd>
+              <dd>{String(visitor.lastGeoCountry ?? '-')}</dd>
               <dt>IP hash</dt>
               <dd className="admin-mono">
                 {visitor.lastIpHash
                   ? `${String(visitor.lastIpHash).slice(0, 16)}…`
-                  : '— (none in local/dev without CF)'}
+                  : '- (none in local/dev without CF)'}
               </dd>
               <dt>User</dt>
               <dd>
@@ -173,13 +175,13 @@ export function AdminVisitor() {
                     {d.deviceClass ? (
                       <span className="admin-badge">{String(d.deviceClass)}</span>
                     ) : (
-                      '—'
+                      '-'
                     )}
                   </td>
-                  <td>{String(d.os ?? '—')}</td>
-                  <td>{String(d.browser ?? '—')}</td>
-                  <td className="admin-mono">{String(d.screen ?? '—')}</td>
-                  <td>{String(d.language ?? '—')}</td>
+                  <td>{String(d.os ?? '-')}</td>
+                  <td>{String(d.browser ?? '-')}</td>
+                  <td className="admin-mono">{String(d.screen ?? '-')}</td>
+                  <td>{String(d.language ?? '-')}</td>
                   <td>
                     <time dateTime={String(d.lastSeenAt ?? '')} title={String(d.lastSeenAt ?? '')}>
                       {formatRelative(String(d.lastSeenAt ?? ''))}
@@ -261,7 +263,7 @@ export function AdminVisitor() {
 }
 
 function formatRelative(iso: string): string {
-  if (!iso) return '—';
+  if (!iso) return '-';
   const t = Date.parse(iso);
   if (!Number.isFinite(t)) return iso;
   const diffSec = Math.round((Date.now() - t) / 1000);

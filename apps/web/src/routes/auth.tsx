@@ -75,7 +75,8 @@ export function AuthSignIn() {
       <BrandHomeLink back className="auth-page__back encore-focus-ring encore-enter--soft" />
       <h1 className="auth-page__title encore-enter--brand">Sign in</h1>
       <p className="auth-page__lead encore-enter encore-enter-delay-1">
-        Guests can play anytime. Sign in to keep streaks, catalogue clears, and in-progress boards across devices.
+        Guests can play anytime. Sign in to keep streaks, catalogue clears, and in-progress boards
+        across devices.
       </p>
 
       {meta?.googleEnabled ? (

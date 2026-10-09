@@ -27,8 +27,7 @@ if ((action !== 'grant' && action !== 'revoke') || !email) {
 }
 
 const env = normalizeEnvName(envArg ?? 'local');
-const script =
-  action === 'revoke' ? 'scripts/auth-revoke-beta.mjs' : 'scripts/auth-grant-beta.mjs';
+const script = action === 'revoke' ? 'scripts/auth-revoke-beta.mjs' : 'scripts/auth-grant-beta.mjs';
 console.log(`[auth:${action}-beta] env=${env} email=${email}`);
 
 const result = spawnSync(process.execPath, [script, email], {

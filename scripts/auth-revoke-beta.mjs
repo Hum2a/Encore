@@ -14,13 +14,9 @@ if (!email) {
   process.exit(1);
 }
 
-const result = spawnSync(
-  process.execPath,
-  ['scripts/auth-grant-beta.mjs', email, 'revoke'],
-  {
-    stdio: 'inherit',
-    cwd: fromRoot(),
-    env: process.env,
-  },
-);
+const result = spawnSync(process.execPath, ['scripts/auth-grant-beta.mjs', email, 'revoke'], {
+  stdio: 'inherit',
+  cwd: fromRoot(),
+  env: process.env,
+});
 process.exit(result.status ?? 1);

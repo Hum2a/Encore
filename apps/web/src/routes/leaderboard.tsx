@@ -250,7 +250,7 @@ export function LeaderboardPage() {
       setLbProfile(profile);
       setLbName(profile.displayName);
       setLbOptIn(profile.optIn);
-      setLbMsg(profile.optIn ? 'You are on the boards' : 'Opted out — rankings removed');
+      setLbMsg(profile.optIn ? 'You are on the boards' : 'Opted out - rankings removed');
       setBoardReload((n) => n + 1);
     } catch (ex) {
       setLbErr(ex instanceof Error ? ex.message : 'Could not save');

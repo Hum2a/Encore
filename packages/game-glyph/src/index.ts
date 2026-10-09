@@ -8,12 +8,7 @@ export type {
   GlyphBoardState,
   GlyphPlayState,
 } from './types.js';
-export {
-  GENERATOR_VERSION,
-  MIN_DECODE_VERSION,
-  GUESS_LIST_VERSION,
-  WORD_LENGTH,
-} from './types.js';
+export { GENERATOR_VERSION, MIN_DECODE_VERSION, GUESS_LIST_VERSION, WORD_LENGTH } from './types.js';
 
 export {
   GLYPH_PRESETS,

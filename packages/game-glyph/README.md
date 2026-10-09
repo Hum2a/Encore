@@ -6,11 +6,11 @@ Encore **Glyph** - letter-mark dailies (classic / Duo / Trio). Own IP.
 
 Beta (`catalog.glyph`). Variants share one engine; each has its own `gameId`.
 
-| Preset | Id | Boards | Guesses |
-| --- | --- | --- | --- |
-| classic | `glyph` | 1 | 6 |
-| duo | `glyph-duo` | 2 | 7 |
-| trio | `glyph-trio` | 3 | 8 |
+| Preset  | Id           | Boards | Guesses |
+| ------- | ------------ | ------ | ------- |
+| classic | `glyph`      | 1      | 6       |
+| duo     | `glyph-duo`  | 2      | 7       |
+| trio    | `glyph-trio` | 3      | 8       |
 
 - **generatorVersion:** 1
 - Difficulty bands are answer rarity, not length

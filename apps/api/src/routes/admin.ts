@@ -184,12 +184,7 @@ admin.patch('/users/:id/beta', async (c) => {
   if (typeof body.isBetaTester !== 'boolean') {
     return c.json({ error: 'isBetaTester must be a boolean' }, 400);
   }
-  const result = await adminSetUserBeta(
-    c.get('db'),
-    actorId,
-    c.req.param('id'),
-    body.isBetaTester,
-  );
+  const result = await adminSetUserBeta(c.get('db'), actorId, c.req.param('id'), body.isBetaTester);
   if (!result.ok) return c.json({ error: result.error }, result.status as 404);
   return c.json({ ok: true, isBetaTester: result.isBetaTester });
 });
@@ -668,9 +663,14 @@ admin.put('/glyph/daily', async (c) => {
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Override failed';
     const code = (err as { code?: string }).code;
-    const status = code === 'unknown' || code === 'not-answer' || code === 'count' || code === 'unique' || code === 'shape'
-      ? 400
-      : 500;
+    const status =
+      code === 'unknown' ||
+      code === 'not-answer' ||
+      code === 'count' ||
+      code === 'unique' ||
+      code === 'shape'
+        ? 400
+        : 500;
     return c.json({ error: message, code }, status);
   }
 });

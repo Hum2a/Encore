@@ -86,10 +86,8 @@ function TodayTile({ gameId }: { gameId: string }) {
     };
   }, [gameId, progressEpoch]);
 
-  const status =
-    cleared === null ? '…' : cleared ? 'Cleared' : 'Open';
-  const statusWord =
-    cleared === null ? 'loading' : cleared ? 'cleared' : 'open';
+  const status = cleared === null ? '…' : cleared ? 'Cleared' : 'Open';
+  const statusWord = cleared === null ? 'loading' : cleared ? 'cleared' : 'open';
 
   return (
     <Link
@@ -101,9 +99,7 @@ function TodayTile({ gameId }: { gameId: string }) {
     >
       <span className="home-mode-tile__kicker">Today</span>
       <span className="home-mode-tile__date">{labels.short}</span>
-      <span
-        className={`home-mode-tile__badge${cleared ? ' home-mode-tile__badge--cleared' : ''}`}
-      >
+      <span className={`home-mode-tile__badge${cleared ? ' home-mode-tile__badge--cleared' : ''}`}>
         {status}
       </span>
     </Link>
@@ -147,10 +143,8 @@ function CatalogueTile({ gameId }: { gameId: string }) {
     };
   }, [gameId, progressEpoch]);
 
-  const ratio =
-    cleared !== null && total !== null && total > 0 ? Math.min(1, cleared / total) : 0;
-  const countLabel =
-    cleared === null || total === null ? '…' : `${cleared} / ${total}`;
+  const ratio = cleared !== null && total !== null && total > 0 ? Math.min(1, cleared / total) : 0;
+  const countLabel = cleared === null || total === null ? '…' : `${cleared} / ${total}`;
   const a11y =
     cleared === null || total === null
       ? 'Catalogue, loading progress'
@@ -170,15 +164,7 @@ function CatalogueTile({ gameId }: { gameId: string }) {
   );
 }
 
-function ModeIconTile({
-  to,
-  label,
-  icon,
-}: {
-  to: string;
-  label: string;
-  icon: ReactNode;
-}) {
+function ModeIconTile({ to, label, icon }: { to: string; label: string; icon: ReactNode }) {
   return (
     <Link className="home-mode-tile home-mode-tile--icon encore-focus-ring" to={to}>
       <span className="home-mode-tile__icon" aria-hidden="true">
@@ -198,11 +184,7 @@ function ModeRail({ gameId }: { gameId: string }) {
         {showCatalogue ? <CatalogueTile gameId={gameId} /> : null}
       </div>
       <div className="home-mode-rail__secondary">
-        <ModeIconTile
-          to={`/${gameId}/practice`}
-          label="Practice"
-          icon={<LuDumbbell size={18} />}
-        />
+        <ModeIconTile to={`/${gameId}/practice`} label="Practice" icon={<LuDumbbell size={18} />} />
         <ModeIconTile
           to={`/${gameId}/archive`}
           label="Archive"

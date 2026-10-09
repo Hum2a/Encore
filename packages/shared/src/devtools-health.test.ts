@@ -22,9 +22,7 @@ describe('devtools health helpers', () => {
   });
 
   it('accepts expected turnstile dummy errors', () => {
-    expect(
-      turnstileDummyProbeStatus(true, ['invalid-input-response']).status,
-    ).toBe('pass');
+    expect(turnstileDummyProbeStatus(true, ['invalid-input-response']).status).toBe('pass');
     expect(turnstileDummyProbeStatus(true, ['invalid-input-secret']).status).toBe('fail');
     expect(turnstileDummyProbeStatus(false, []).status).toBe('fail');
   });

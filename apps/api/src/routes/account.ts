@@ -24,10 +24,7 @@ import {
   upsertCatalogueProgress,
   upsertPlayState,
 } from '../services/progress.js';
-import {
-  catalogueProgressEntrySchema,
-  playStateRecordSchema,
-} from '@encore/shared';
+import { catalogueProgressEntrySchema, playStateRecordSchema } from '@encore/shared';
 
 type AccountEnv = {
   Bindings: ApiEnv;

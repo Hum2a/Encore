@@ -306,8 +306,7 @@ export function CataloguePage() {
       {nextChronological ? (
         <div className="catalogue__next-bar encore-enter encore-enter-delay-4">
           <p className="catalogue__next-copy">
-            Next up{' '}
-            <span className="catalogue__next-id">#{nextChronological.id}</span>
+            Next up <span className="catalogue__next-id">#{nextChronological.id}</span>
             <span className={`catalogue__diff catalogue__diff--${nextChronological.difficulty}`}>
               {nextChronological.difficulty}
             </span>
@@ -329,7 +328,7 @@ export function CataloguePage() {
         </div>
       ) : clearedAll ? (
         <p className="catalogue__next-bar catalogue__next-bar--done encore-enter encore-enter-delay-4">
-          Catalogue cleared — generate more above, or replay any row.
+          Catalogue cleared - generate more above, or replay any row.
         </p>
       ) : null}
 

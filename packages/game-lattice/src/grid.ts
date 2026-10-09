@@ -56,11 +56,7 @@ export function conflictCells(grid: readonly number[], cell: number): number[] {
   for (let i = 0; i < CELL_COUNT; i++) {
     if (i === cell || grid[i] !== digit) continue;
     const p = fromCell(i);
-    if (
-      p.row === row ||
-      p.col === col ||
-      boxIndex(p.row, p.col) === boxIndex(row, col)
-    ) {
+    if (p.row === row || p.col === col || boxIndex(p.row, p.col) === boxIndex(row, col)) {
       out.push(i);
     }
   }
@@ -91,7 +87,11 @@ export function toggleNoteBit(mask: number, digit: number): number {
   return mask ^ noteBit(digit);
 }
 
-export function clearNoteDigit(notes: readonly number[], digit: number, peers: readonly number[]): number[] {
+export function clearNoteDigit(
+  notes: readonly number[],
+  digit: number,
+  peers: readonly number[],
+): number[] {
   const bit = noteBit(digit);
   const next = [...notes];
   for (const i of peers) {

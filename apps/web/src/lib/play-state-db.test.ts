@@ -10,9 +10,7 @@ import {
 
 describe('daily play-state keys', () => {
   it('includes UTC date and difficulty', () => {
-    expect(dailyPlayStateKey('stitch', '2026-09-19', 'easy')).toBe(
-      'stitch:daily:2026-09-19:easy',
-    );
+    expect(dailyPlayStateKey('stitch', '2026-09-19', 'easy')).toBe('stitch:daily:2026-09-19:easy');
     expect(dailyPlayStateKey('glyph-duo', '2026-09-19', 'hard')).toBe(
       'glyph-duo:daily:2026-09-19:hard',
     );
@@ -42,9 +40,7 @@ describe('daily play-state keys', () => {
     expect(
       isCurrentDatedSave({ date: '2026-09-19', difficulty: 'easy' }, '2026-09-19', 'easy'),
     ).toBe(true);
-    expect(
-      isCurrentDatedSave({ difficulty: 'easy' }, '2026-09-19', 'easy'),
-    ).toBe(true);
+    expect(isCurrentDatedSave({ difficulty: 'easy' }, '2026-09-19', 'easy')).toBe(true);
   });
 
   it('shifts UTC calendar days', () => {

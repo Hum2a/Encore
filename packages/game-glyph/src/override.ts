@@ -5,7 +5,8 @@ import { GENERATOR_VERSION, GUESS_LIST_VERSION, type GlyphPuzzle } from './types
 
 const ANSWER_SET = new Set(ANSWER_WORDS);
 
-export type GlyphOverrideErrorCode = 'game' | 'count' | 'unique' | 'shape' | 'unknown' | 'not-answer';
+export type GlyphOverrideErrorCode =
+  'game' | 'count' | 'unique' | 'shape' | 'unknown' | 'not-answer';
 
 export type GlyphOverrideResult =
   | { ok: true; answers: string[]; encoded: string; puzzle: GlyphPuzzle }

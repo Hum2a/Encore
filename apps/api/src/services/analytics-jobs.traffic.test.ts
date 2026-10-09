@@ -9,9 +9,9 @@ import type { NewVisitorTrafficAlert } from './analytics-admin.js';
 describe('traffic alert email helpers', () => {
   it('resolves from-address to traffic@ by default', () => {
     expect(resolveTrafficEmailFrom({})).toBe('Encore Traffic <traffic@encore.casa>');
-    expect(resolveTrafficEmailFrom({ EMAIL_FROM_TRAFFIC: 'Encore Traffic <custom@encore.casa>' })).toBe(
-      'Encore Traffic <custom@encore.casa>',
-    );
+    expect(
+      resolveTrafficEmailFrom({ EMAIL_FROM_TRAFFIC: 'Encore Traffic <custom@encore.casa>' }),
+    ).toBe('Encore Traffic <custom@encore.casa>');
   });
 
   it('prefers TRAFFIC_ALERT_EMAIL over ANALYTICS_ALERT_EMAIL', () => {

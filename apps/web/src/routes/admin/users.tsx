@@ -203,13 +203,7 @@ export function AdminUsers() {
                     currentRole
                   )}
                 </td>
-                <td>
-                  {isBeta ? (
-                    <span className="admin-badge admin-badge--ok">beta</span>
-                  ) : (
-                    '-'
-                  )}
-                </td>
+                <td>{isBeta ? <span className="admin-badge admin-badge--ok">beta</span> : '-'}</td>
                 <td>{u.email_verified ? 'yes' : 'no'}</td>
                 <td>{String(u.created_at).slice(0, 10)}</td>
                 <td>

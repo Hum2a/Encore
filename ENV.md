@@ -156,7 +156,7 @@ Optional flags: `--easy=N --medium=N --hard=N --out=path --concurrency=N`.
 | `EMAIL_FROM_MAGIC`             | No               | Override; default `Encore <magic@encore.casa>`                                                     |
 | `EMAIL_FROM_VERIFY`            | No               | Override; default `Encore <verify@encore.casa>`                                                    |
 | `EMAIL_FROM_RESET`             | No               | Override; default `Encore <reset@encore.casa>`                                                     |
-| `EMAIL_FROM_TRAFFIC`           | No               | Override; default `Encore Traffic <traffic@encore.casa>` (hourly new-visitor digest)              |
+| `EMAIL_FROM_TRAFFIC`           | No               | Override; default `Encore Traffic <traffic@encore.casa>` (hourly new-visitor digest)               |
 | Contact From (fixed)           | —                | `enquiry@encore.casa` / `bugreport@encore.casa` (not env-editable; admin edits **To** lists in DB) |
 | `ADMIN_EMAILS`                 | No               | Comma-separated emails auto-elevated to `admin`                                                    |
 | `DEVELOPER_EMAILS`             | No               | Comma-separated emails auto-elevated to `developer`                                                |

@@ -626,7 +626,12 @@ export type NewVisitorTrafficAlert = {
   fire: boolean;
   newCount: number;
   since: string;
-  sample: { id: string; firstSeenAt: string; geoCountry: string | null; deviceClass: string | null }[];
+  sample: {
+    id: string;
+    firstSeenAt: string;
+    geoCountry: string | null;
+    deviceClass: string | null;
+  }[];
   topCountries: { country: string; count: number }[];
   topDevices: { device: string; count: number }[];
 };
@@ -645,8 +650,7 @@ export async function collectNewVisitorTrafficAlert(pool: Pool): Promise<NewVisi
         : stateRows[0]?.last_fired_at
           ? String(stateRows[0].last_fired_at)
           : null;
-    const since =
-      watermarkRaw ?? new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    const since = watermarkRaw ?? new Date(Date.now() - 60 * 60 * 1000).toISOString();
 
     const { rows: countRows } = await q(
       `SELECT COUNT(*)::int AS n

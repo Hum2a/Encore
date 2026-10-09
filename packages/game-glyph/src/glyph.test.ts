@@ -95,13 +95,7 @@ describe('markGuess', () => {
       'correct',
       'correct',
     ]);
-    expect(markGuess('GLYPH', 'CRANE')).toEqual([
-      'absent',
-      'absent',
-      'absent',
-      'absent',
-      'absent',
-    ]);
+    expect(markGuess('GLYPH', 'CRANE')).toEqual(['absent', 'absent', 'absent', 'absent', 'absent']);
   });
 });
 

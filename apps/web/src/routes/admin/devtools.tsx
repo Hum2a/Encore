@@ -169,8 +169,7 @@ export function AdminDevtools() {
         <div className="admin-panel__header">
           <h2 className="admin-panel__title">Actions</h2>
           <p className="admin-panel__lede">
-            Side-effecting ops. Full email event log lives on{' '}
-            <Link to="/admin/email">Email</Link>.
+            Side-effecting ops. Full email event log lives on <Link to="/admin/email">Email</Link>.
           </p>
         </div>
         <form
@@ -200,11 +199,7 @@ export function AdminDevtools() {
               onChange={(e) => setSmokeTo(e.target.value)}
             />
           </label>
-          <button
-            type="submit"
-            className="admin-btn encore-focus-ring"
-            disabled={busy !== null}
-          >
+          <button type="submit" className="admin-btn encore-focus-ring" disabled={busy !== null}>
             {busy === 'smoke' ? 'Sending…' : 'Send email smoke'}
           </button>
         </form>
@@ -213,7 +208,9 @@ export function AdminDevtools() {
       <section className="admin-panel">
         <details>
           <summary className="admin-panel__title">Raw diagnostics</summary>
-          <p className="admin-panel__lede">Static snapshot from GET diagnostics (staff-readable).</p>
+          <p className="admin-panel__lede">
+            Static snapshot from GET diagnostics (staff-readable).
+          </p>
           {diag ? (
             <pre className="admin-pre">{JSON.stringify(diag, null, 2)}</pre>
           ) : (

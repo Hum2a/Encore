@@ -78,7 +78,11 @@ export default tseslint.config(
     },
   },
   {
-    files: ['apps/api/src/**/*.{ts,tsx}', 'scripts/**/*.{js,mjs}'],
+    files: [
+      'apps/api/src/**/*.{ts,tsx}',
+      'scripts/**/*.{js,mjs}',
+      'packages/*/scripts/**/*.{js,mjs}',
+    ],
     languageOptions: {
       ecmaVersion: 2022,
       globals: globals.node,

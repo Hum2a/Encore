@@ -50,10 +50,7 @@ export function digGivens(
   };
 }
 
-export function addConstraint(
-  puzzle: LatticePuzzle,
-  solutions: LatticeSolution[],
-): LatticePuzzle {
+export function addConstraint(puzzle: LatticePuzzle, solutions: LatticeSolution[]): LatticePuzzle {
   const a = solutions[0]?.grid;
   const b = solutions[1]?.grid;
   if (!a || !b) return puzzle;

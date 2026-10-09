@@ -77,8 +77,10 @@ if (existsSync(docsIndexPath)) {
 const sharedChangelog = fromRoot('packages/shared/CHANGELOG.md');
 const rootChangelog = fromRoot('CHANGELOG.md');
 if (existsSync(sharedChangelog)) {
-  const sharedContent = readFileSync(sharedChangelog, 'utf8');
-  const rootContent = existsSync(rootChangelog) ? readFileSync(rootChangelog, 'utf8') : '';
+  const sharedContent = readFileSync(sharedChangelog, 'utf8').replace(/\r\n/g, '\n');
+  const rootContent = existsSync(rootChangelog)
+    ? readFileSync(rootChangelog, 'utf8').replace(/\r\n/g, '\n')
+    : '';
   const normalized = `# encore\n\n${sharedContent.replace(/^# @encore\/shared\n+/, '')}`;
   if (rootContent !== normalized) {
     if (!checkOnly) writeFileSync(rootChangelog, normalized, 'utf8');

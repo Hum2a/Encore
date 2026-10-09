@@ -68,8 +68,7 @@ app.use('*', async (c, next) => {
 app.use('*', async (c, next) => {
   const secrets = requireSigningSecrets(c.env);
   const path = c.req.path;
-  const skipSecrets =
-    path.startsWith('/v1/healthz') || path.startsWith('/assets/');
+  const skipSecrets = path.startsWith('/v1/healthz') || path.startsWith('/assets/');
   if (!secrets.ok && !skipSecrets) {
     return c.json({ error: secrets.error }, 503);
   }
@@ -429,12 +428,7 @@ app.get('/v1/auth/me', requireDb, async (c) => {
   }
   const role = await syncBootstrapRole(pool, c.env, session.user.id, session.user.email);
   const { syncBootstrapBeta } = await import('./services/beta.js');
-  const isBetaTester = await syncBootstrapBeta(
-    pool,
-    c.env,
-    session.user.id,
-    session.user.email,
-  );
+  const isBetaTester = await syncBootstrapBeta(pool, c.env, session.user.id, session.user.email);
   const user = authUserSchema.parse({
     id: session.user.id,
     email: session.user.email,

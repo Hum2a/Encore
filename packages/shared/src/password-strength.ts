@@ -27,11 +27,7 @@ function hasRepeatedRun(password: string): boolean {
 }
 
 function isSingleCharset(password: string): boolean {
-  return (
-    /^\d+$/.test(password) ||
-    /^[a-z]+$/i.test(password) ||
-    /^[^a-z0-9]+$/i.test(password)
-  );
+  return /^\d+$/.test(password) || /^[a-z]+$/i.test(password) || /^[^a-z0-9]+$/i.test(password);
 }
 
 /**

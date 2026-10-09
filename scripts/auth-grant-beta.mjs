@@ -21,9 +21,7 @@ if (!email) {
 }
 
 const encoreEnv = normalizeEnvName(process.env.ENCORE_ENV ?? 'local');
-console.log(
-  `[auth:grant-beta] env=${encoreEnv} isBetaTester=${grant} email=${email}`,
-);
+console.log(`[auth:grant-beta] env=${encoreEnv} isBetaTester=${grant} email=${email}`);
 const envPath = resolveDotEnvPath(encoreEnv);
 if (envPath && existsSync(envPath)) {
   for (const line of readFileSync(envPath, 'utf8').split(/\r?\n/)) {

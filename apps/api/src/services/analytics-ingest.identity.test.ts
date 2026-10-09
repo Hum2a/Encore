@@ -5,8 +5,7 @@ function resolveVisitorId(
   bodyVisitorId: string | undefined,
   cookieVisitorId: string | null | undefined,
 ): string | undefined {
-  const UUID_RE =
-    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   if (bodyVisitorId && UUID_RE.test(bodyVisitorId)) return bodyVisitorId;
   if (cookieVisitorId && UUID_RE.test(cookieVisitorId)) return cookieVisitorId;
   return undefined;

@@ -2,7 +2,12 @@ import type { Difficulty, GenerateOptions, Generated, Rng } from '@encore/engine
 import { makeRng } from '@encore/engine-core';
 import { answersForDifficulty } from './dictionary/lists.js';
 import type { GlyphPreset } from './presets.js';
-import { GENERATOR_VERSION, GUESS_LIST_VERSION, type GlyphPuzzle, type GlyphSolution } from './types.js';
+import {
+  GENERATOR_VERSION,
+  GUESS_LIST_VERSION,
+  type GlyphPuzzle,
+  type GlyphSolution,
+} from './types.js';
 
 export function pickAnswers(rng: Rng, difficulty: Difficulty, count: number): string[] {
   const pool = answersForDifficulty(difficulty);

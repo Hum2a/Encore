@@ -10,11 +10,12 @@ describe('serveStaticAsset', () => {
 
   it('returns 404 no-store when SPA fallback returns HTML', async () => {
     const assets = {
-      fetch: vi.fn(async () =>
-        new Response('<!doctype html>', {
-          status: 200,
-          headers: { 'Content-Type': 'text/html; charset=utf-8' },
-        }),
+      fetch: vi.fn(
+        async () =>
+          new Response('<!doctype html>', {
+            status: 200,
+            headers: { 'Content-Type': 'text/html; charset=utf-8' },
+          }),
       ),
     };
     const res = await serveStaticAsset(

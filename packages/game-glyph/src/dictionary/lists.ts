@@ -36,7 +36,9 @@ export const ANSWER_DENYLIST = new Set([
 ]);
 
 /** Secrets = full dictionary minus denylist, in VALIDITY_WORDS (Norvig) order. */
-export const ANSWER_WORDS: readonly string[] = VALIDITY_WORDS.filter((w) => !ANSWER_DENYLIST.has(w));
+export const ANSWER_WORDS: readonly string[] = VALIDITY_WORDS.filter(
+  (w) => !ANSWER_DENYLIST.has(w),
+);
 
 const EASY_END = Math.floor(ANSWER_WORDS.length * 0.4);
 const MEDIUM_END = Math.floor(ANSWER_WORDS.length * 0.75);

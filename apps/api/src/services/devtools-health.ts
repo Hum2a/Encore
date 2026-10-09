@@ -35,7 +35,9 @@ function databaseHostname(url: string | undefined): string | null {
   }
 }
 
-async function timed<T>(fn: (signal: AbortSignal) => Promise<T>): Promise<{ value: T; ms: number }> {
+async function timed<T>(
+  fn: (signal: AbortSignal) => Promise<T>,
+): Promise<{ value: T; ms: number }> {
   const started = Date.now();
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), CHECK_TIMEOUT_MS);
@@ -189,13 +191,7 @@ async function checkResendDomains(env: ApiEnv): Promise<HealthCheckResult> {
       return result(id, catalogLabel(id), 'fail', ms, `Resend auth failed (${value.res.status})`);
     }
     if (!value.res.ok) {
-      return result(
-        id,
-        catalogLabel(id),
-        'fail',
-        ms,
-        `Resend domains HTTP ${value.res.status}`,
-      );
+      return result(id, catalogLabel(id), 'fail', ms, `Resend domains HTTP ${value.res.status}`);
     }
     const domains = value.body.data ?? [];
     const names = domains.map((d) => d.name).filter(Boolean) as string[];
@@ -264,10 +260,7 @@ async function checkTurnstile(env: ApiEnv): Promise<HealthCheckResult> {
       };
       return { res, json };
     });
-    const mapped = turnstileDummyProbeStatus(
-      value.res.ok,
-      value.json['error-codes'] ?? [],
-    );
+    const mapped = turnstileDummyProbeStatus(value.res.ok, value.json['error-codes'] ?? []);
     return result(id, catalogLabel(id), mapped.status, ms, mapped.detail, {
       siteKeyConfigured: Boolean(site),
     });
@@ -292,11 +285,18 @@ async function checkStripePrice(env: ApiEnv): Promise<HealthCheckResult> {
   const priceId = env.STRIPE_PRICE_PREMIUM_MONTHLY?.trim();
   const webhook = env.STRIPE_WEBHOOK_SECRET?.trim();
   if (!key || !priceId || !webhook) {
-    return result(id, catalogLabel(id), 'fail', 0, 'Billing on but Stripe key/price/webhook missing', {
-      secretKey: secretLengthBand(env.STRIPE_SECRET_KEY),
-      priceConfigured: Boolean(priceId),
-      webhookConfigured: Boolean(webhook),
-    });
+    return result(
+      id,
+      catalogLabel(id),
+      'fail',
+      0,
+      'Billing on but Stripe key/price/webhook missing',
+      {
+        secretKey: secretLengthBand(env.STRIPE_SECRET_KEY),
+        priceConfigured: Boolean(priceId),
+        webhookConfigured: Boolean(webhook),
+      },
+    );
   }
   try {
     const { value, ms } = await timed(async (signal) => {
@@ -309,11 +309,18 @@ async function checkStripePrice(env: ApiEnv): Promise<HealthCheckResult> {
         }),
       ]);
     });
-    return result(id, catalogLabel(id), 'pass', ms, `Price ${value.id} (${value.active ? 'active' : 'inactive'})`, {
-      priceId: value.id,
-      active: value.active,
-      webhookConfigured: true,
-    });
+    return result(
+      id,
+      catalogLabel(id),
+      'pass',
+      ms,
+      `Price ${value.id} (${value.active ? 'active' : 'inactive'})`,
+      {
+        priceId: value.id,
+        active: value.active,
+        webhookConfigured: true,
+      },
+    );
   } catch (err) {
     const msg = err instanceof Error ? err.message : 'Stripe error';
     return result(id, catalogLabel(id), 'fail', 0, msg.slice(0, 200));

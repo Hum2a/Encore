@@ -119,10 +119,7 @@ export function AdminProduct() {
     conversionFromFirst: s.conversionFromFirst ?? null,
   }));
 
-  const visitorSpark = useMemo(
-    () => timeseries.map((d) => Number(d.visitors ?? 0)),
-    [timeseries],
-  );
+  const visitorSpark = useMemo(() => timeseries.map((d) => Number(d.visitors ?? 0)), [timeseries]);
   const eventsSpark = useMemo(() => timeseries.map((d) => Number(d.events ?? 0)), [timeseries]);
 
   const tabs: { id: Tab; label: string }[] = [
@@ -176,31 +173,11 @@ export function AdminProduct() {
               spark={visitorSpark}
             />
             <KpiCard label="Engaged (played)" value={String(digest.engagedVisitors ?? 0)} />
-            <KpiCard
-              label="Engagement"
-              value={`${engagementPct}%`}
-              tone="ok"
-            />
-            <KpiCard
-              label="Bots blocked"
-              value={String(digest.botRejects ?? 0)}
-              tone="warn"
-            />
-            <KpiCard
-              label="Events"
-              value={String(digest.events ?? 0)}
-              spark={eventsSpark}
-            />
-            <KpiCard
-              label="Completions"
-              value={String(digest.completions ?? 0)}
-              tone="ok"
-            />
-            <KpiCard
-              label="Abandons"
-              value={String(digest.abandons ?? 0)}
-              tone="warn"
-            />
+            <KpiCard label="Engagement" value={`${engagementPct}%`} tone="ok" />
+            <KpiCard label="Bots blocked" value={String(digest.botRejects ?? 0)} tone="warn" />
+            <KpiCard label="Events" value={String(digest.events ?? 0)} spark={eventsSpark} />
+            <KpiCard label="Completions" value={String(digest.completions ?? 0)} tone="ok" />
+            <KpiCard label="Abandons" value={String(digest.abandons ?? 0)} tone="warn" />
           </div>
           <p className="admin-shell__muted">
             Engagement = unique visitors with ≥1 play start in the last {days} days (staff
@@ -494,7 +471,8 @@ export function AdminProduct() {
                 <tbody>
                   {visitors.map((v) => {
                     const id = String(v.id);
-                    const email = v.email != null && String(v.email) !== '' ? String(v.email) : null;
+                    const email =
+                      v.email != null && String(v.email) !== '' ? String(v.email) : null;
                     const last = String(v.lastSeenAt ?? '');
                     const device = v.lastDeviceClass != null ? String(v.lastDeviceClass) : null;
                     const visits = Number(v.visitCount ?? 0);
@@ -510,9 +488,11 @@ export function AdminProduct() {
                         </td>
                         <td>
                           {device ? (
-                            <span className={`admin-badge${deviceBadgeClass(device)}`}>{device}</span>
+                            <span className={`admin-badge${deviceBadgeClass(device)}`}>
+                              {device}
+                            </span>
                           ) : (
-                            '—'
+                            '-'
                           )}
                           {os || browser ? (
                             <span className="admin-shell__muted">
@@ -521,7 +501,7 @@ export function AdminProduct() {
                             </span>
                           ) : null}
                         </td>
-                        <td>{visits > 0 ? visits : '—'}</td>
+                        <td>{visits > 0 ? visits : '-'}</td>
                         <td>
                           {email ? (
                             <span className="admin-badge admin-badge--ok">Signed in</span>
@@ -532,8 +512,8 @@ export function AdminProduct() {
                             <span className="admin-badge admin-badge--warn">staff</span>
                           ) : null}
                         </td>
-                        <td>{geo ?? '—'}</td>
-                        <td>{email ?? '—'}</td>
+                        <td>{geo ?? '-'}</td>
+                        <td>{email ?? '-'}</td>
                         <td>
                           <time dateTime={last} title={last}>
                             {formatRelative(last)}
@@ -590,26 +570,10 @@ export function AdminProduct() {
                   tone="ok"
                 />
                 <KpiCard label="Events" value={String(digest.events ?? 0)} />
-                <KpiCard
-                  label="Completions"
-                  value={String(digest.completions ?? 0)}
-                  tone="ok"
-                />
-                <KpiCard
-                  label="Abandons"
-                  value={String(digest.abandons ?? 0)}
-                  tone="warn"
-                />
-                <KpiCard
-                  label="Bots blocked"
-                  value={String(digest.botRejects ?? 0)}
-                  tone="warn"
-                />
-                <KpiCard
-                  label="Errors"
-                  value={String(digest.errors ?? 0)}
-                  tone="danger"
-                />
+                <KpiCard label="Completions" value={String(digest.completions ?? 0)} tone="ok" />
+                <KpiCard label="Abandons" value={String(digest.abandons ?? 0)} tone="warn" />
+                <KpiCard label="Bots blocked" value={String(digest.botRejects ?? 0)} tone="warn" />
+                <KpiCard label="Errors" value={String(digest.errors ?? 0)} tone="danger" />
               </div>
             </section>
           )}
@@ -796,11 +760,11 @@ function SimpleTable({
               const raw = r[c];
               if (pctCols.includes(c)) {
                 if (raw === '-' || raw == null || raw === '') {
-                  return <td key={c}>—</td>;
+                  return <td key={c}>-</td>;
                 }
                 const n = typeof raw === 'number' ? raw : Number(raw);
                 if (Number.isFinite(n)) {
-                  // API returns percent already (e.g. 45.5), not a 0–1 fraction.
+                  // API returns percent already (e.g. 45.5), not a 0-1 fraction.
                   const pct = Math.round(n);
                   const tone =
                     pct >= 50
@@ -847,7 +811,7 @@ function humanizeCol(key: string): string {
 }
 
 function formatRelative(iso: string): string {
-  if (!iso) return '—';
+  if (!iso) return '-';
   const t = Date.parse(iso);
   if (!Number.isFinite(t)) return iso;
   const diffSec = Math.round((Date.now() - t) / 1000);

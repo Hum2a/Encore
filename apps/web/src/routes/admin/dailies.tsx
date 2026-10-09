@@ -46,7 +46,9 @@ export function AdminDailies() {
   const catalog = useMemo(() => dailyCatalogGames(), []);
   const [searchParams, setSearchParams] = useSearchParams();
   const requested = searchParams.get('game');
-  const gameId = catalog.some((g) => g.id === requested) ? requested! : catalog[0]?.id ?? 'stitch';
+  const gameId = catalog.some((g) => g.id === requested)
+    ? requested!
+    : (catalog[0]?.id ?? 'stitch');
   const [difficulty, setDifficulty] = useState('easy');
   const [days, setDays] = useState<CalendarDay[]>([]);
   const [err, setErr] = useState<string | null>(null);
@@ -227,7 +229,11 @@ export function AdminDailies() {
                   </button>
                 ) : null}
                 {isGlyph ? (
-                  <button type="button" className="encore-focus-ring" onClick={() => openOverride(day)}>
+                  <button
+                    type="button"
+                    className="encore-focus-ring"
+                    onClick={() => openOverride(day)}
+                  >
                     {day.override ? 'Edit' : 'Override'}
                   </button>
                 ) : null}
@@ -254,7 +260,11 @@ export function AdminDailies() {
 
       {editing ? (
         <div className="encore-sheet-backdrop" role="presentation">
-          <div className="encore-sheet admin-glyph__sheet" role="dialog" aria-labelledby="glyph-override-title">
+          <div
+            className="encore-sheet admin-glyph__sheet"
+            role="dialog"
+            aria-labelledby="glyph-override-title"
+          >
             <h2 id="glyph-override-title">
               Override {titles[gameId] ?? gameId} {editing.date} ({difficulty})
             </h2>

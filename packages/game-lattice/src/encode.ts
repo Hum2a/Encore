@@ -1,4 +1,10 @@
-import { CELL_COUNT, GENERATOR_VERSION, MIN_DECODE_VERSION, SIZE, type LatticePuzzle } from './types.js';
+import {
+  CELL_COUNT,
+  GENERATOR_VERSION,
+  MIN_DECODE_VERSION,
+  SIZE,
+  type LatticePuzzle,
+} from './types.js';
 
 /** Compact: L1| then 36 chars 0-6 for givens. */
 export function encode(puzzle: LatticePuzzle): string {

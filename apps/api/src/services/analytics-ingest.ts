@@ -4,8 +4,7 @@ import { canAccessAdminPanel, parseRole } from '@encore/shared';
 import type { Pool } from '@neondatabase/serverless';
 import { withAdminDb, type QueryFn } from '../db/client.js';
 
-const UUID_RE =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 /** Gap after which a page.view starts a new visit. */
 const VISIT_GAP_MS = 30 * 60 * 1000;
@@ -105,10 +104,9 @@ export async function ingestAnalytics(
     let previousLastSeen: string | null = null;
 
     if (visitorId) {
-      const existing = await q(
-        `SELECT id, last_seen_at FROM analytics_visitors WHERE id = $1`,
-        [visitorId],
-      );
+      const existing = await q(`SELECT id, last_seen_at FROM analytics_visitors WHERE id = $1`, [
+        visitorId,
+      ]);
       if (!existing.rows.length) {
         await q(
           `INSERT INTO analytics_visitors (id, user_id, is_staff, visit_count)
