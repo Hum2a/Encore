@@ -251,4 +251,42 @@ describe('WeaveBoard UX improvements', () => {
     });
     container.remove();
   });
+
+  it('uses transparent active word palette color for cover instead of opaque black', async () => {
+    const root = createRoot(container);
+    await act(async () => {
+      root.render(
+        <WeaveBoard
+          puzzle={puzzle}
+          playState={activePlayState}
+          onMove={vi.fn()}
+          onUndo={vi.fn()}
+          solved={false}
+        />,
+      );
+    });
+
+    const board = container.querySelector<HTMLDivElement>('.weave-board');
+    expect(board).not.toBeNull();
+    // First word color is WEND_PATH_COLORS[0] = #c0267a
+    const boardStyle = board?.getAttribute('style');
+    expect(boardStyle).toContain('--weave-active-color: #c0267a');
+    expect(boardStyle).toContain('--encore-cell-trace: rgba(192, 38, 122, 0.42)');
+
+    // Head cell (cell 1) has the active color ring, not black
+    const headCell = container.querySelector<HTMLButtonElement>('[data-testid="weave-cell-0-1"]');
+    expect(headCell?.className).toContain('weave-cell--head');
+    const cellStyle = headCell?.getAttribute('style');
+    expect(cellStyle).toContain('inset 0 0 0 2.5px #c0267a');
+
+    // Head letter is visible inside the button
+    const letter = headCell?.querySelector('.weave-letter');
+    expect(letter).not.toBeNull();
+    expect(letter?.textContent).toBe('A');
+
+    await act(async () => {
+      root.unmount();
+    });
+    container.remove();
+  });
 });

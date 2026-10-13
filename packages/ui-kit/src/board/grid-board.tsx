@@ -23,6 +23,7 @@ export interface GridBoardProps {
     onPointerCancel: (e: React.PointerEvent) => void;
   };
   className?: string;
+  style?: CSSProperties;
   'aria-label'?: string;
   /** Optional thicker path stroke (default 4). */
   pathStrokeWidth?: number;
@@ -144,6 +145,7 @@ export function GridBoard({
   onRectsChange,
   pointerHandlers,
   className = '',
+  style,
   'aria-label': ariaLabel = 'Puzzle board',
   pathStrokeWidth = 4,
   pathStrokeStyle = 'solid',
@@ -397,7 +399,11 @@ export function GridBoard({
   );
 
   return (
-    <div ref={wrapRef} className={`encore-board-wrap ${className}`} style={wrapStyle}>
+    <div
+      ref={wrapRef}
+      className={`encore-board-wrap ${className}`}
+      style={{ ...wrapStyle, ...style }}
+    >
       {pathUnderContent ? (
         <div
           className="encore-board encore-board--surfaces"

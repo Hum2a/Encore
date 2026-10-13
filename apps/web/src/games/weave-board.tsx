@@ -65,6 +65,21 @@ function lightFill(hex: string): string {
   return `color-mix(in srgb, ${hex} 28%, white)`;
 }
 
+function hexToRgba(hex: string, alpha: number): string {
+  if (!hex.startsWith('#')) return hex;
+  const clean = hex.replace('#', '');
+  if (clean.length === 3) {
+    const r = parseInt(clean[0]! + clean[0]!, 16);
+    const g = parseInt(clean[1]! + clean[1]!, 16);
+    const b = parseInt(clean[2]! + clean[2]!, 16);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+  const r = parseInt(clean.substring(0, 2), 16);
+  const g = parseInt(clean.substring(2, 4), 16);
+  const b = parseInt(clean.substring(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
 /** Stable bank slots: puzzle words sorted by length (then alpha), LinkedIn-style. */
 function bankSlots(words: readonly string[]): { word: string; puzzleIndex: number }[] {
   return words
@@ -359,10 +374,16 @@ export function WeaveBoard({
 
   const overlayPath = path.length > 0 ? path : seedPath;
   const strokeWidth = assistive ? Math.max(pathWidth, 8) : pathWidth;
+  const activeColor = pathColor(playState.completed.length);
+  const activeTraceColor = hexToRgba(activeColor, 0.42);
 
   return (
     <div
       className={`weave-board ${shake ? 'encore-shake' : ''}${assistive ? ' weave-board--assistive' : ''}`}
+      style={{
+        ['--weave-active-color' as string]: activeColor,
+        ['--encore-cell-trace' as string]: activeTraceColor,
+      }}
     >
       <div className="weave-tray" role="region" aria-label="Current word tray">
         {currentSpelled.length > 0 ? (
@@ -426,6 +447,9 @@ export function WeaveBoard({
         pathStrokeStyle={pathStyle}
         coloredPaths={coloredPaths}
         pathUnderContent
+        style={{
+          ['--encore-cell-trace' as string]: activeTraceColor,
+        }}
         cellSurface={(row, col) => {
           const cell = cellFromCoord({ row, col }, cols);
           const meta = cellMeta.get(cell);
@@ -440,9 +464,11 @@ export function WeaveBoard({
             playState.activePath.length > 0 &&
             cell === playState.activePath[playState.activePath.length - 1];
           if (isHead) {
-            return `color-mix(in srgb, var(--weave-visited, #e8eef8) 70%, var(--weave-path, #0f1219))`;
+            return hexToRgba(activeColor, 0.32);
           }
-          if (onActive) return 'var(--weave-visited, #e8eef8)';
+          if (onActive) {
+            return hexToRgba(activeColor, 0.22);
+          }
           return 'var(--weave-board-bg, #fafaf9)';
         }}
         onRectsChange={(rects) => {
@@ -483,7 +509,7 @@ export function WeaveBoard({
             shadows.push('inset -3.5px 0 0 0 var(--weave-wall, var(--encore-ink))');
           }
           if (isHead) {
-            shadows.push('inset 0 0 0 2.5px var(--weave-head-ring, var(--encore-focus))');
+            shadows.push(`inset 0 0 0 2.5px ${activeColor}`);
           }
           if (isHighlighted) {
             shadows.push('inset 0 0 0 2.5px var(--weave-path, var(--encore-ink))');
