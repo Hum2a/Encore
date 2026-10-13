@@ -4357,36 +4357,226 @@ a.admin-id-chip:hover {
   cursor: pointer;
 }
 
-.weave-wordbank {
+/* Live active word tray */
+.weave-tray {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.85rem;
+  margin-bottom: 0.5rem;
+  width: 100%;
+  max-width: 24rem;
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface-2, rgba(244, 244, 245, 0.7));
+  border: 1px solid var(--encore-border);
+  padding: 0.35rem 0.65rem;
+  box-sizing: border-box;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.weave-tray__active {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 0.5rem;
+}
+
+.weave-tray__active--match {
+  animation: weave-tray-pulse 0.4s ease-out;
+}
+
+@keyframes weave-tray-pulse {
+  0% {
+    transform: scale(0.98);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.weave-tray__tiles {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.weave-tray__tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.85rem;
+  height: 1.85rem;
+  padding: 0 0.35rem;
+  border-radius: 0.375rem;
+  background: var(--encore-surface);
+  border: 1px solid var(--encore-border);
+  color: var(--encore-ink);
+  font-family: var(--font-fraunces, inherit);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.weave-tray__tile--head {
+  background: var(--weave-path, var(--encore-ink));
+  color: #ffffff;
+  border-color: var(--weave-path, var(--encore-ink));
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.weave-tray__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: auto;
+}
+
+.weave-tray__count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--encore-muted);
+  white-space: nowrap;
+}
+
+.weave-tray__active--match .weave-tray__count {
+  color: #16a34a;
+  font-weight: 700;
+}
+
+.weave-tray__clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--encore-border);
+  background: var(--encore-surface);
+  color: var(--encore-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.weave-tray__clear:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+
+.weave-tray__idle {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 0.45rem;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 0.15rem;
+  text-align: center;
+}
+
+.weave-tray__prompt {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--encore-ink);
+}
+
+.weave-tray__hint {
+  font-size: 0.725rem;
+  color: var(--encore-muted);
+}
+
+.weave-wordbank {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
   list-style: none;
   margin: 0.85rem 0 0;
   padding: 0;
   width: 100%;
+  max-width: 28rem;
 }
 
 .weave-wordbank__row {
   display: flex;
   align-items: center;
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  background: var(--encore-surface);
+  border: 1px solid var(--encore-border);
+  box-sizing: border-box;
+  min-height: 2rem;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.weave-wordbank__row--hidden {
+  gap: 0.4rem;
+  background: var(--encore-surface-2, rgba(244, 244, 245, 0.5));
+}
+
+.weave-wordbank__row--found {
+  padding: 0.15rem;
+  background: color-mix(in srgb, var(--weave-word-color, #64748b) 12%, white);
+  border-color: color-mix(in srgb, var(--weave-word-color, #64748b) 40%, transparent);
+}
+
+.weave-wordbank__btn {
+  display: flex;
+  align-items: center;
   gap: 0.45rem;
-  min-height: 1.75rem;
+  background: none;
+  border: none;
+  padding: 0.15rem 0.45rem;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  color: inherit;
+}
+
+.weave-wordbank__row--highlighted {
+  border-color: var(--weave-word-color, var(--encore-ink));
+  box-shadow: 0 0 0 2px var(--weave-word-color, var(--encore-ink));
+  transform: scale(1.04);
 }
 
 .weave-wordbank__placeholders,
 .weave-wordbank__tiles {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.28rem;
+  align-items: center;
+  gap: 0.22rem;
 }
 
 .weave-wordbank__ph {
-  width: 1.15rem;
-  height: 1.15rem;
-  border-radius: 0.28rem;
-  background: #d4d4d8;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 0.22rem;
+  background: var(--encore-border, #d4d4d8);
+}
+
+.weave-wordbank__len {
+  font-size: 0.725rem;
+  font-weight: 600;
+  color: var(--encore-muted);
+  margin-left: 0.15rem;
+  user-select: none;
 }
 
 .weave-wordbank__tile {
@@ -4396,9 +4586,9 @@ a.admin-id-chip:hover {
   min-width: 1.35rem;
   height: 1.35rem;
   padding: 0 0.2rem;
-  border-radius: 0.3rem;
-  background: color-mix(in srgb, var(--weave-word-color, #64748b) 55%, white);
-  color: var(--encore-ink);
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--weave-word-color, #64748b) 80%, white);
+  color: #ffffff;
   font-size: 0.8rem;
   font-weight: 700;
   line-height: 1;
@@ -4411,26 +4601,46 @@ a.admin-id-chip:hover {
   width: 1.15rem;
   height: 1.15rem;
   border-radius: 999px;
-  background: #16a34a;
+  background: var(--weave-word-color, #16a34a);
   color: #fff;
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.65rem;
+  font-weight: 800;
   flex-shrink: 0;
 }
 
 .weave-letter {
   font-weight: 700;
-  font-size: clamp(0.85rem, 3.2vw, 1.15rem);
+  font-size: clamp(0.95rem, 3.4vw, 1.25rem);
   color: var(--encore-ink);
   z-index: 2;
   position: relative;
-  text-shadow:
-    0 0 0.15rem #fff,
-    0 0 0.25rem #fff;
+  transition:
+    transform 0.1s ease,
+    color 0.1s ease;
+}
+
+.weave-cell--head .weave-letter {
+  color: #ffffff;
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  transform: scale(1.1);
+}
+
+.weave-cell--visited .weave-letter {
+  color: var(--encore-ink);
 }
 
 .weave-cell--used .weave-letter {
   opacity: 0.55;
+}
+
+.weave-cell--highlighted .weave-letter {
+  font-weight: 800;
+  transform: scale(1.1);
+}
+
+.weave-cell--dimmed .weave-letter {
+  opacity: 0.3;
 }
 
 .weave-cell__start {

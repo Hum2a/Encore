@@ -1,5 +1,5 @@
 import type { WeaveMove, WeavePlayState, WeavePuzzle, WeaveWordPath } from '@encore/game-weave';
-import { fromCell, letterAt, toCell } from '@encore/game-weave';
+import { fromCell, legalExtends, letterAt, remainingWords, toCell } from '@encore/game-weave';
 import {
   GridBoard,
   usePointerInput,
@@ -111,6 +111,7 @@ export function WeaveBoard({
   const { rows, cols } = puzzle;
   const rectsRef = useRef<CellRect[]>([]);
   const [shake, setShake] = useState(false);
+  const [highlightedColorIndex, setHighlightedColorIndex] = useState<number | null>(null);
   const playStateRef = useRef(playState);
   playStateRef.current = playState;
   const localPathRef = useRef(playState.activePath);
@@ -152,12 +153,17 @@ export function WeaveBoard({
 
   const coloredPaths: ColoredBoardPath[] = useMemo(
     () =>
-      playState.completed.map((entry, i) => ({
-        cells: entry.path.map((c) => coordFromCell(c, cols)),
-        color: pathColor(i),
-        arrows: true,
-      })),
-    [playState.completed, cols],
+      playState.completed.map((entry, i) => {
+        const baseColor = pathColor(i);
+        const isDimmed = highlightedColorIndex !== null && highlightedColorIndex !== i;
+        const color = isDimmed ? `color-mix(in srgb, ${baseColor} 25%, #94a3b8)` : baseColor;
+        return {
+          cells: entry.path.map((c) => coordFromCell(c, cols)),
+          color,
+          arrows: true,
+        };
+      }),
+    [playState.completed, cols, highlightedColorIndex],
   );
 
   const used = useMemo(() => {
@@ -167,6 +173,18 @@ export function WeaveBoard({
     }
     return s;
   }, [playState.completed]);
+
+  const remaining = useMemo(() => remainingWords(playState), [playState]);
+
+  const currentSpelled = useMemo(
+    () => playState.activePath.map((c) => letterAt(puzzle, c)).join(''),
+    [puzzle, playState.activePath],
+  );
+
+  const isMatch = useMemo(
+    () => currentSpelled.length > 0 && remaining.includes(currentSpelled),
+    [currentSpelled, remaining],
+  );
 
   const seedPath = useMemo(
     () => playState.activePath.map((c) => coordFromCell(c, cols)),
@@ -266,6 +284,79 @@ export function WeaveBoard({
     },
   });
 
+  // Global keyboard shortcuts for desktop typing and quick ergonomics
+  useEffect(() => {
+    if (solved) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (e.key === 'Backspace') {
+        const active = localPathRef.current;
+        if (active.length > 0) {
+          e.preventDefault();
+          unlockGameSfx();
+          const accepted = onMove({ type: 'backtrack' });
+          if (accepted !== false) {
+            localPathRef.current = localPathRef.current.slice(0, -1);
+            clearPath();
+            playGameSfx('undo', sfxRef.current ?? { enabled: false, volume: 0, tone: 'soft' });
+          }
+        }
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        if (localPathRef.current.length > 0) {
+          e.preventDefault();
+          unlockGameSfx();
+          onMove({ type: 'reset' });
+          localPathRef.current = [];
+          clearPath();
+          playGameSfx('undo', sfxRef.current ?? { enabled: false, volume: 0, tone: 'soft' });
+        } else if (highlightedColorIndex !== null) {
+          e.preventDefault();
+          setHighlightedColorIndex(null);
+        }
+        return;
+      }
+
+      if (/^[a-zA-Z]$/.test(e.key)) {
+        const keyUpper = e.key.toUpperCase();
+        const state = playStateRef.current;
+        const legal = legalExtends(state);
+        const matches = legal.filter((cell) => letterAt(puzzle, cell).toUpperCase() === keyUpper);
+
+        if (matches.length > 0) {
+          e.preventDefault();
+          unlockGameSfx();
+          const targetCell = matches[0]!;
+          const accepted = onMove({ type: 'extend', to: targetCell });
+          if (accepted !== false) {
+            localPathRef.current = playStateRef.current.activePath;
+            clearPath();
+            if (playStateRef.current.activePath.length > 0) {
+              playGameSfx('move', sfxRef.current ?? { enabled: false, volume: 0, tone: 'soft' });
+            }
+          }
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [solved, puzzle, onMove, clearPath, highlightedColorIndex]);
+
   const overlayPath = path.length > 0 ? path : seedPath;
   const strokeWidth = assistive ? Math.max(pathWidth, 8) : pathWidth;
 
@@ -273,6 +364,60 @@ export function WeaveBoard({
     <div
       className={`weave-board ${shake ? 'encore-shake' : ''}${assistive ? ' weave-board--assistive' : ''}`}
     >
+      <div className="weave-tray" role="region" aria-label="Current word tray">
+        {currentSpelled.length > 0 ? (
+          <div className={`weave-tray__active ${isMatch ? 'weave-tray__active--match' : ''}`}>
+            <div className="weave-tray__tiles" aria-label={`Spelling ${currentSpelled}`}>
+              {[...currentSpelled].map((letter, i) => (
+                <span
+                  key={`${letter}-${i}`}
+                  className={`weave-tray__tile ${i === currentSpelled.length - 1 ? 'weave-tray__tile--head' : ''}`}
+                >
+                  {letter}
+                </span>
+              ))}
+            </div>
+            <div className="weave-tray__meta">
+              <span className="weave-tray__count">
+                {currentSpelled.length} {currentSpelled.length === 1 ? 'letter' : 'letters'}
+                {isMatch ? ' · Match!' : ''}
+              </span>
+              <button
+                type="button"
+                className="weave-tray__clear encore-focus-ring"
+                onClick={() => {
+                  unlockGameSfx();
+                  onMove({ type: 'reset' });
+                  localPathRef.current = [];
+                  clearPath();
+                  playGameSfx(
+                    'undo',
+                    sfxRef.current ?? { enabled: false, volume: 0, tone: 'soft' },
+                  );
+                }}
+                aria-label="Clear active word path"
+                title="Clear active word"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="weave-tray__idle">
+            <span className="weave-tray__prompt">
+              {solved
+                ? 'All words woven!'
+                : `${remaining.length} ${remaining.length === 1 ? 'word' : 'words'} left`}
+            </span>
+            {!solved && (
+              <span className="weave-tray__hint">
+                Trace or type adjacent letters to weave words
+              </span>
+            )}
+          </div>
+        )}
+      </div>
+
       <GridBoard
         rows={rows}
         cols={cols}
@@ -284,7 +429,12 @@ export function WeaveBoard({
         cellSurface={(row, col) => {
           const cell = cellFromCoord({ row, col }, cols);
           const meta = cellMeta.get(cell);
-          if (meta) return lightFill(meta.color);
+          if (meta) {
+            if (highlightedColorIndex !== null && highlightedColorIndex !== meta.colorIndex) {
+              return `color-mix(in srgb, ${lightFill(meta.color)} 30%, #f4f4f5)`;
+            }
+            return lightFill(meta.color);
+          }
           const onActive = playState.activePath.includes(cell);
           const isHead =
             playState.activePath.length > 0 &&
@@ -308,14 +458,35 @@ export function WeaveBoard({
           const isHead =
             playState.activePath.length > 0 &&
             cell === playState.activePath[playState.activePath.length - 1];
+          const isHighlighted = meta !== undefined && highlightedColorIndex === meta.colorIndex;
+          const isDimmed =
+            meta !== undefined &&
+            highlightedColorIndex !== null &&
+            highlightedColorIndex !== meta.colorIndex;
+
+          const shadows: string[] = [];
           const wallClass: string[] = [];
-          for (const [n, edge] of [
-            [toCell(row - 1, col, cols), 'weave-cell--wall-t'],
-            [toCell(row + 1, col, cols), 'weave-cell--wall-b'],
-            [toCell(row, col - 1, cols), 'weave-cell--wall-l'],
-            [toCell(row, col + 1, cols), 'weave-cell--wall-r'],
-          ] as const) {
-            if (n >= 0 && n < rows * cols && hasWall(puzzle, cell, n)) wallClass.push(edge);
+          if (row > 0 && hasWall(puzzle, cell, toCell(row - 1, col, cols))) {
+            wallClass.push('weave-cell--wall-t');
+            shadows.push('inset 0 3.5px 0 0 var(--weave-wall, var(--encore-ink))');
+          }
+          if (row < rows - 1 && hasWall(puzzle, cell, toCell(row + 1, col, cols))) {
+            wallClass.push('weave-cell--wall-b');
+            shadows.push('inset 0 -3.5px 0 0 var(--weave-wall, var(--encore-ink))');
+          }
+          if (col > 0 && hasWall(puzzle, cell, toCell(row, col - 1, cols))) {
+            wallClass.push('weave-cell--wall-l');
+            shadows.push('inset 3.5px 0 0 0 var(--weave-wall, var(--encore-ink))');
+          }
+          if (col < cols - 1 && hasWall(puzzle, cell, toCell(row, col + 1, cols))) {
+            wallClass.push('weave-cell--wall-r');
+            shadows.push('inset -3.5px 0 0 0 var(--weave-wall, var(--encore-ink))');
+          }
+          if (isHead) {
+            shadows.push('inset 0 0 0 2.5px var(--weave-head-ring, var(--encore-focus))');
+          }
+          if (isHighlighted) {
+            shadows.push('inset 0 0 0 2.5px var(--weave-path, var(--encore-ink))');
           }
 
           return (
@@ -328,6 +499,12 @@ export function WeaveBoard({
               data-cell=""
               aria-label={`Letter ${letterAt(puzzle, cell)}, row ${row + 1}, column ${col + 1}`}
               disabled={solved}
+              style={shadows.length > 0 ? { boxShadow: shadows.join(', ') } : undefined}
+              onClick={() => {
+                if (highlightedColorIndex !== null) {
+                  setHighlightedColorIndex(null);
+                }
+              }}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
@@ -344,6 +521,8 @@ export function WeaveBoard({
                 onActive ? 'weave-cell--visited' : '',
                 isHead ? 'weave-cell--head' : '',
                 meta ? 'weave-cell--filled' : '',
+                isHighlighted ? 'weave-cell--highlighted' : '',
+                isDimmed ? 'weave-cell--dimmed' : '',
                 used.has(cell) && !meta ? 'weave-cell--used' : '',
                 ...wallClass,
               ]
@@ -366,23 +545,33 @@ export function WeaveBoard({
           const found = completedBySlot.get(slot.puzzleIndex);
           if (found) {
             const color = pathColor(found.colorIndex);
+            const isHighlighted = highlightedColorIndex === found.colorIndex;
             return (
               <li
                 key={`found-${slot.puzzleIndex}`}
-                className="weave-wordbank__row weave-wordbank__row--found"
+                className={`weave-wordbank__row weave-wordbank__row--found ${isHighlighted ? 'weave-wordbank__row--highlighted' : ''}`}
                 style={{ ['--weave-word-color' as string]: color }}
               >
-                <span className="weave-wordbank__tiles" aria-label={found.entry.word}>
-                  {[...found.entry.word].map((ch, i) => (
-                    <span key={`${ch}-${i}`} className="weave-wordbank__tile">
-                      {ch}
-                    </span>
-                  ))}
-                </span>
-                <span className="weave-wordbank__check" aria-hidden="true">
-                  ✓
-                </span>
-                <span className="sr-only"> completed</span>
+                <button
+                  type="button"
+                  className="weave-wordbank__btn encore-focus-ring"
+                  onClick={() => {
+                    setHighlightedColorIndex(isHighlighted ? null : found.colorIndex);
+                  }}
+                  aria-label={`${found.entry.word}, click to ${isHighlighted ? 'unhighlight' : 'highlight'} path on board`}
+                >
+                  <span className="weave-wordbank__tiles" aria-label={found.entry.word}>
+                    {[...found.entry.word].map((ch, i) => (
+                      <span key={`${ch}-${i}`} className="weave-wordbank__tile">
+                        {ch}
+                      </span>
+                    ))}
+                  </span>
+                  <span className="weave-wordbank__check" aria-hidden="true">
+                    ✓
+                  </span>
+                  <span className="sr-only"> completed</span>
+                </button>
               </li>
             );
           }
@@ -396,6 +585,9 @@ export function WeaveBoard({
                 {Array.from({ length: slot.word.length }, (_, i) => (
                   <span key={i} className="weave-wordbank__ph" />
                 ))}
+              </span>
+              <span className="weave-wordbank__len" aria-hidden="true">
+                {slot.word.length} letters
               </span>
             </li>
           );
