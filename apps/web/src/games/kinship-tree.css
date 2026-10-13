@@ -196,6 +196,7 @@
 .kinship-tree-node {
   cursor: pointer;
   outline: none;
+  pointer-events: all;
 }
 
 .kinship-card-bg {

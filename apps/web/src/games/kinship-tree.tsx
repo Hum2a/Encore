@@ -10,6 +10,239 @@ import {
 import { fetchTaxonSummary, getLocalFallbackSummary, type TaxonSummary } from './kinship-wiki';
 import './kinship-tree.css';
 
+export interface TaxonDetailModalProps {
+  node: {
+    id: string;
+    name: string;
+    commonName?: string | undefined;
+    scientificName?: string | undefined;
+    rank: string;
+    shared?: boolean | undefined;
+    guessed?: boolean | undefined;
+    isMystery?: boolean | undefined;
+    isTarget?: boolean | undefined;
+    guessIndex?: number | undefined;
+  };
+  onClose: () => void;
+}
+
+export function TaxonDetailModal({ node, onClose }: TaxonDetailModalProps) {
+  const idPrefix = useId();
+  const [summary, setSummary] = useState<TaxonSummary | null>(null);
+  const [isLoadingSummary, setIsLoadingSummary] = useState(false);
+
+  // Handle escape key to dismiss detail modal
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  // Fetch summary when inspected node changes
+  useEffect(() => {
+    if (node.isMystery) {
+      setSummary({
+        id: '__mystery__',
+        title: 'Mystery Animal',
+        description: 'Secret target species',
+        extract:
+          'This animal is hidden on the tree of life. Every guess you make reveals where your lineages diverge and which classifications you share. Keep guessing to narrow down its branch and reveal its identity!',
+        source: 'local',
+        rank: 'mystery',
+      });
+      setIsLoadingSummary(false);
+      return;
+    }
+
+    let active = true;
+    setIsLoadingSummary(true);
+
+    fetchTaxonSummary({
+      id: node.id,
+      query: node.scientificName || node.name,
+      fallbackQuery: node.commonName || node.name,
+      rank: node.rank,
+      scientificName: node.scientificName,
+    })
+      .then((data) => {
+        if (active) {
+          setSummary(data);
+          setIsLoadingSummary(false);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setSummary(
+            getLocalFallbackSummary(
+              node.id,
+              node.rank,
+              node.commonName || node.name,
+              node.scientificName,
+            ),
+          );
+          setIsLoadingSummary(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [node]);
+
+  return (
+    <div
+      className="encore-sheet-backdrop kinship-detail-backdrop"
+      onClick={onClose}
+      role="presentation"
+    >
+      <div
+        className="encore-sheet kinship-detail-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={`${idPrefix}-detail-title`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header: Rank pill badges + close button */}
+        <div className="kinship-detail-header">
+          <div className="kinship-detail-badge-wrap">
+            <span className={`kinship-rank-badge-pill kinship-rank-badge-pill--${node.rank}`}>
+              {node.isMystery ? 'TARGET' : node.rank.toUpperCase()}
+            </span>
+            {node.shared && !node.isMystery && !node.isTarget && (
+              <span className="kinship-status-badge-pill kinship-status-badge-pill--shared">
+                SHARED ANCESTRY
+              </span>
+            )}
+            {node.guessed && (
+              <span className="kinship-status-badge-pill kinship-status-badge-pill--guessed">
+                GUESS #{node.guessIndex}
+              </span>
+            )}
+            {node.isTarget && !node.isMystery && (
+              <span className="kinship-status-badge-pill kinship-status-badge-pill--target">
+                SOLVED TARGET
+              </span>
+            )}
+          </div>
+          <button
+            type="button"
+            className="kinship-detail-close-btn encore-focus-ring"
+            onClick={onClose}
+            aria-label="Close details popup"
+          >
+            ✕
+          </button>
+        </div>
+
+        {/* Title & Scientific Nomenclature */}
+        <div className="kinship-detail-titles">
+          <h3 id={`${idPrefix}-detail-title`} className="kinship-detail-title">
+            {node.commonName || node.name}
+          </h3>
+          {node.scientificName && (
+            <p className="kinship-detail-scientific">{node.scientificName}</p>
+          )}
+          {summary?.description && <p className="kinship-detail-subtitle">{summary.description}</p>}
+        </div>
+
+        {/* Media / Image Container */}
+        <div className="kinship-detail-media">
+          {isLoadingSummary ? (
+            <div
+              className="kinship-detail-skeleton"
+              aria-label="Loading animal image and details..."
+            >
+              <div className="kinship-skeleton-shimmer" />
+            </div>
+          ) : summary?.imageUrl ? (
+            <div className="kinship-detail-image-box">
+              <img
+                src={summary.imageUrl}
+                alt={node.commonName || node.name}
+                className="kinship-detail-image"
+                loading="lazy"
+              />
+            </div>
+          ) : node.isMystery ? (
+            <div className="kinship-detail-mystery-box">
+              <span className="kinship-detail-mystery-icon">?</span>
+              <span className="kinship-detail-mystery-sub">Identity Hidden</span>
+            </div>
+          ) : (
+            <div className="kinship-detail-placeholder-box">
+              <span className="kinship-detail-placeholder-icon">🌱</span>
+              <span className="kinship-detail-placeholder-sub">Taxonomic classification</span>
+            </div>
+          )}
+        </div>
+
+        {/* Scientific Description Extract */}
+        <div className="kinship-detail-body">
+          {isLoadingSummary ? (
+            <div className="kinship-detail-text-skeleton">
+              <div className="kinship-skeleton-line" />
+              <div className="kinship-skeleton-line kinship-skeleton-line--short" />
+            </div>
+          ) : (
+            <p className="kinship-detail-extract">
+              {summary?.extract || 'No scientific description available.'}
+            </p>
+          )}
+        </div>
+
+        {/* 2x2 Stats Summary Grid (matching encore-sheet__stats pattern) */}
+        <div className="encore-sheet__stats kinship-detail-stats">
+          <div className="encore-sheet__stat">
+            <span className="encore-sheet__stat-label">Taxonomic Rank</span>
+            <span className="encore-sheet__stat-value" style={{ textTransform: 'capitalize' }}>
+              {node.rank}
+            </span>
+          </div>
+          <div className="encore-sheet__stat">
+            <span className="encore-sheet__stat-label">Tree Role</span>
+            <span className="encore-sheet__stat-value">
+              {node.isMystery
+                ? 'Mystery'
+                : node.isTarget
+                  ? 'Target'
+                  : node.guessed
+                    ? `Guess #${node.guessIndex}`
+                    : node.shared
+                      ? 'Divergence'
+                      : 'Branch'}
+            </span>
+          </div>
+        </div>
+
+        {/* Footer Actions */}
+        <div className="kinship-detail-actions">
+          {summary?.wikiUrl && !node.isMystery && (
+            <a
+              href={summary.wikiUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="kinship-detail-wiki-link encore-focus-ring"
+            >
+              Read Wikipedia article ↗
+            </a>
+          )}
+          <button
+            type="button"
+            className="encore-shell-action kinship-button encore-focus-ring"
+            onClick={onClose}
+          >
+            {node.isMystery ? 'Keep Guessing' : 'Back to Tree'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 interface KinshipSvgTreeProps {
   state: KinshipPlayState;
 }
@@ -22,14 +255,19 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
 
   // Detail Modal State
   const [inspectNode, setInspectNode] = useState<KinshipTreeNode | null>(null);
-  const [summary, setSummary] = useState<TaxonSummary | null>(null);
-  const [isLoadingSummary, setIsLoadingSummary] = useState(false);
 
   // Pan & Zoom state
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [scale, setScale] = useState(1);
   const [isDragging, setIsDragging] = useState(false);
-  const dragStart = useRef({ x: 0, y: 0, panX: 0, panY: 0 });
+  const dragStart = useRef({
+    x: 0,
+    y: 0,
+    panX: 0,
+    panY: 0,
+    pointerId: -1,
+    moved: false,
+  });
 
   const treeRoot = useMemo(() => buildKinshipTree(state), [state]);
   const layout = useMemo(() => layoutKinshipTree(treeRoot, orientation), [treeRoot, orientation]);
@@ -83,94 +321,40 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
     fitView();
   }, [fitView]);
 
-  // Handle escape key to dismiss detail modal
-  useEffect(() => {
-    if (!inspectNode) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setInspectNode(null);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [inspectNode]);
-
-  // Fetch summary when inspected node changes
-  useEffect(() => {
-    if (!inspectNode) {
-      setSummary(null);
-      setIsLoadingSummary(false);
-      return;
-    }
-
-    if (inspectNode.isMystery) {
-      setSummary({
-        id: '__mystery__',
-        title: 'Mystery Animal',
-        description: 'Secret target species',
-        extract:
-          'This animal is hidden on the tree of life. Every guess you make reveals where your lineages diverge and which classifications you share. Keep guessing to narrow down its branch and reveal its identity!',
-        source: 'local',
-        rank: 'mystery',
-      });
-      setIsLoadingSummary(false);
-      return;
-    }
-
-    let active = true;
-    setIsLoadingSummary(true);
-
-    fetchTaxonSummary({
-      id: inspectNode.id,
-      query: inspectNode.scientificName || inspectNode.name,
-      fallbackQuery: inspectNode.commonName || inspectNode.name,
-      rank: inspectNode.rank,
-      scientificName: inspectNode.scientificName,
-    })
-      .then((data) => {
-        if (active) {
-          setSummary(data);
-          setIsLoadingSummary(false);
-        }
-      })
-      .catch(() => {
-        if (active) {
-          setSummary(
-            getLocalFallbackSummary(
-              inspectNode.id,
-              inspectNode.rank,
-              inspectNode.commonName || inspectNode.name,
-              inspectNode.scientificName,
-            ),
-          );
-          setIsLoadingSummary(false);
-        }
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [inspectNode]);
-
-  // Mouse / pointer drag handlers for pan
+  // Mouse / pointer drag handlers for pan (only capture when dragged > 5px)
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.button !== 0) return;
-    if ((e.target as HTMLElement).closest('button')) return;
+    if ((e.target as Element).closest('button')) return;
 
-    setIsDragging(true);
     dragStart.current = {
       x: e.clientX,
       y: e.clientY,
       panX: pan.x,
       panY: pan.y,
+      pointerId: e.pointerId,
+      moved: false,
     };
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   };
 
   const onPointerMove = (e: React.PointerEvent) => {
-    if (!isDragging) return;
+    if (dragStart.current.pointerId !== e.pointerId) return;
     const dx = e.clientX - dragStart.current.x;
     const dy = e.clientY - dragStart.current.y;
+
+    if (!dragStart.current.moved) {
+      if (Math.hypot(dx, dy) > 5) {
+        dragStart.current.moved = true;
+        setIsDragging(true);
+        try {
+          (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+        } catch {
+          // pointer capture safety
+        }
+      } else {
+        return;
+      }
+    }
+
     setPan({
       x: dragStart.current.panX + dx,
       y: dragStart.current.panY + dy,
@@ -178,13 +362,17 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
   };
 
   const onPointerUp = (e: React.PointerEvent) => {
-    if (isDragging) {
-      setIsDragging(false);
-      try {
-        (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
-      } catch {
-        // Pointer capture safety
+    if (dragStart.current.pointerId === e.pointerId) {
+      if (dragStart.current.moved) {
+        try {
+          (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
+        } catch {
+          // pointer capture safety
+        }
       }
+      dragStart.current.pointerId = -1;
+      dragStart.current.moved = false;
+      setIsDragging(false);
     }
   };
 
@@ -248,6 +436,11 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
       </li>
     );
   }
+
+  const handleSelectNode = (node: KinshipTreeNode) => {
+    setSelectedNodeId(node.id);
+    setInspectNode(node);
+  };
 
   return (
     <div
@@ -447,18 +640,24 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
                     key={node.id}
                     className={`kinship-tree-node ${cardClass}`}
                     transform={`translate(${node.x}, ${node.y})`}
-                    onClick={() => {
-                      setSelectedNodeId(node.id);
-                      setInspectNode(node);
-                    }}
+                    data-node-id={node.id}
                     tabIndex={0}
                     role="button"
                     aria-label={`Inspect ${node.commonName || node.name}, rank ${node.rank}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleSelectNode(node);
+                    }}
+                    onPointerUp={(e) => {
+                      if (!dragStart.current.moved) {
+                        e.stopPropagation();
+                        handleSelectNode(node);
+                      }
+                    }}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
-                        setSelectedNodeId(node.id);
-                        setInspectNode(node);
+                        handleSelectNode(node);
                       }
                     }}
                   >
@@ -614,158 +813,7 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
       </div>
 
       {/* Animal & Taxonomic Group Detail Popup Modal */}
-      {inspectNode && (
-        <div
-          className="encore-sheet-backdrop kinship-detail-backdrop"
-          onClick={() => setInspectNode(null)}
-          role="presentation"
-        >
-          <div
-            className="encore-sheet kinship-detail-sheet"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={`${idPrefix}-detail-title`}
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Header: Rank pill badges + close button */}
-            <div className="kinship-detail-header">
-              <div className="kinship-detail-badge-wrap">
-                <span
-                  className={`kinship-rank-badge-pill kinship-rank-badge-pill--${inspectNode.rank}`}
-                >
-                  {inspectNode.isMystery ? 'TARGET' : inspectNode.rank.toUpperCase()}
-                </span>
-                {inspectNode.shared && !inspectNode.isMystery && !inspectNode.isTarget && (
-                  <span className="kinship-status-badge-pill kinship-status-badge-pill--shared">
-                    SHARED ANCESTRY
-                  </span>
-                )}
-                {inspectNode.guessed && (
-                  <span className="kinship-status-badge-pill kinship-status-badge-pill--guessed">
-                    GUESS #{inspectNode.guessIndex}
-                  </span>
-                )}
-                {inspectNode.isTarget && !inspectNode.isMystery && (
-                  <span className="kinship-status-badge-pill kinship-status-badge-pill--target">
-                    SOLVED TARGET
-                  </span>
-                )}
-              </div>
-              <button
-                type="button"
-                className="kinship-detail-close-btn encore-focus-ring"
-                onClick={() => setInspectNode(null)}
-                aria-label="Close details popup"
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Title & Scientific Nomenclature */}
-            <div className="kinship-detail-titles">
-              <h3 id={`${idPrefix}-detail-title`} className="kinship-detail-title">
-                {inspectNode.commonName || inspectNode.name}
-              </h3>
-              {inspectNode.scientificName && (
-                <p className="kinship-detail-scientific">{inspectNode.scientificName}</p>
-              )}
-              {summary?.description && (
-                <p className="kinship-detail-subtitle">{summary.description}</p>
-              )}
-            </div>
-
-            {/* Media / Image Container */}
-            <div className="kinship-detail-media">
-              {isLoadingSummary ? (
-                <div
-                  className="kinship-detail-skeleton"
-                  aria-label="Loading animal image and details..."
-                >
-                  <div className="kinship-skeleton-shimmer" />
-                </div>
-              ) : summary?.imageUrl ? (
-                <div className="kinship-detail-image-box">
-                  <img
-                    src={summary.imageUrl}
-                    alt={inspectNode.commonName || inspectNode.name}
-                    className="kinship-detail-image"
-                    loading="lazy"
-                  />
-                </div>
-              ) : inspectNode.isMystery ? (
-                <div className="kinship-detail-mystery-box">
-                  <span className="kinship-detail-mystery-icon">?</span>
-                  <span className="kinship-detail-mystery-sub">Identity Hidden</span>
-                </div>
-              ) : (
-                <div className="kinship-detail-placeholder-box">
-                  <span className="kinship-detail-placeholder-icon">🌱</span>
-                  <span className="kinship-detail-placeholder-sub">Taxonomic classification</span>
-                </div>
-              )}
-            </div>
-
-            {/* Scientific Description Extract */}
-            <div className="kinship-detail-body">
-              {isLoadingSummary ? (
-                <div className="kinship-detail-text-skeleton">
-                  <div className="kinship-skeleton-line" />
-                  <div className="kinship-skeleton-line kinship-skeleton-line--short" />
-                </div>
-              ) : (
-                <p className="kinship-detail-extract">
-                  {summary?.extract || 'No scientific description available.'}
-                </p>
-              )}
-            </div>
-
-            {/* 2x2 Stats Summary Grid (matching encore-sheet__stats pattern) */}
-            <div className="encore-sheet__stats kinship-detail-stats">
-              <div className="encore-sheet__stat">
-                <span className="encore-sheet__stat-label">Taxonomic Rank</span>
-                <span className="encore-sheet__stat-value" style={{ textTransform: 'capitalize' }}>
-                  {inspectNode.rank}
-                </span>
-              </div>
-              <div className="encore-sheet__stat">
-                <span className="encore-sheet__stat-label">Tree Role</span>
-                <span className="encore-sheet__stat-value">
-                  {inspectNode.isMystery
-                    ? 'Mystery'
-                    : inspectNode.isTarget
-                      ? 'Target'
-                      : inspectNode.guessed
-                        ? `Guess #${inspectNode.guessIndex}`
-                        : inspectNode.shared
-                          ? 'Divergence'
-                          : 'Branch'}
-                </span>
-              </div>
-            </div>
-
-            {/* Footer Actions */}
-            <div className="kinship-detail-actions">
-              {summary?.wikiUrl && !inspectNode.isMystery && (
-                <a
-                  href={summary.wikiUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="kinship-detail-wiki-link encore-focus-ring"
-                >
-                  Read Wikipedia article ↗
-                </a>
-              )}
-              <button
-                type="button"
-                className="encore-shell-action kinship-button encore-focus-ring"
-                onClick={() => setInspectNode(null)}
-              >
-                {inspectNode.isMystery ? 'Keep Guessing' : 'Back to Tree'}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {inspectNode && <TaxonDetailModal node={inspectNode} onClose={() => setInspectNode(null)} />}
     </div>
   );
 }

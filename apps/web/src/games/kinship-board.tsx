@@ -15,7 +15,7 @@ import { usePointerInput } from '@encore/ui-kit';
 import { useId, useMemo, useRef, useState } from 'react';
 import './kinship-board.css';
 
-import { KinshipSvgTree } from './kinship-tree';
+import { KinshipSvgTree, TaxonDetailModal } from './kinship-tree';
 
 interface KinshipBoardProps {
   puzzle: KinshipPuzzle;
@@ -42,6 +42,7 @@ export function KinshipBoard({
   const [message, setMessage] = useState('');
   const [view, setView] = useState<'tree' | 'table'>('tree');
   const [confirmGiveUp, setConfirmGiveUp] = useState(false);
+  const [inspectedAnimalId, setInspectedAnimalId] = useState<string | null>(null);
   const guessedIds = useMemo(
     () => new Set(playState.guesses.map((guess) => guess.animalId)),
     [playState.guesses],
@@ -333,18 +334,25 @@ export function KinshipBoard({
                   const taxon = getTaxon(g.sharedTaxonId);
                   return (
                     <li key={g.animalId} className="kinship-history-feed__item">
-                      <span className="kinship-history-feed__num">#{idx + 1}</span>
-                      <div className="kinship-history-feed__info">
-                        <strong>{animal.name}</strong>
-                        <small>
-                          {g.correct ? 'Target species' : `${taxon.rank} ${taxon.name}`}
-                        </small>
-                      </div>
-                      <span
-                        className={`kinship-history-feed__status ${g.correct ? 'kinship-history-feed__status--won' : ''}`}
+                      <button
+                        type="button"
+                        className="kinship-history-feed__btn encore-focus-ring"
+                        onClick={() => setInspectedAnimalId(animal.id)}
+                        title={`Inspect details for ${animal.name}`}
                       >
-                        {g.correct ? 'Solved' : taxon.rank}
-                      </span>
+                        <span className="kinship-history-feed__num">#{idx + 1}</span>
+                        <div className="kinship-history-feed__info">
+                          <strong>{animal.name}</strong>
+                          <small>
+                            {g.correct ? 'Target species' : `${taxon.rank} ${taxon.name}`}
+                          </small>
+                        </div>
+                        <span
+                          className={`kinship-history-feed__status ${g.correct ? 'kinship-history-feed__status--won' : ''}`}
+                        >
+                          {g.correct ? 'Solved' : taxon.rank}
+                        </span>
+                      </button>
                     </li>
                   );
                 })}
@@ -435,19 +443,31 @@ export function KinshipBoard({
                   </tr>
                 </thead>
                 <tbody>
-                  {playState.guesses.map((guess, index) => (
-                    <tr key={guess.animalId}>
-                      <td>{index + 1}</td>
-                      <th scope="row">{getAnimal(guess.animalId).name}</th>
-                      <td>
-                        {getTaxon(guess.sharedTaxonId).name}
-                        <small>
-                          {getTaxon(guess.sharedTaxonId).rank}
-                          {guess.correct ? ' / found' : ''}
-                        </small>
-                      </td>
-                    </tr>
-                  ))}
+                  {playState.guesses.map((guess, index) => {
+                    const animal = getAnimal(guess.animalId);
+                    return (
+                      <tr key={guess.animalId}>
+                        <td>{index + 1}</td>
+                        <th scope="row">
+                          <button
+                            type="button"
+                            className="kinship-table-animal-btn encore-focus-ring"
+                            onClick={() => setInspectedAnimalId(animal.id)}
+                            title={`Inspect details for ${animal.name}`}
+                          >
+                            {animal.name}
+                          </button>
+                        </th>
+                        <td>
+                          {getTaxon(guess.sharedTaxonId).name}
+                          <small>
+                            {getTaxon(guess.sharedTaxonId).rank}
+                            {guess.correct ? ' / found' : ''}
+                          </small>
+                        </td>
+                      </tr>
+                    );
+                  })}
                   {!playState.guesses.length && (
                     <tr>
                       <td colSpan={3}>Your guesses will appear here.</td>
@@ -473,6 +493,21 @@ export function KinshipBoard({
           </p>
         </section>
       </div>
+
+      {inspectedAnimalId && (
+        <TaxonDetailModal
+          node={{
+            id: inspectedAnimalId,
+            name: getAnimal(inspectedAnimalId).name,
+            commonName: getAnimal(inspectedAnimalId).name,
+            scientificName: getAnimal(inspectedAnimalId).scientificName,
+            rank: 'species',
+            guessed: true,
+            isTarget: inspectedAnimalId === puzzle.targetId && playState.status !== 'playing',
+          }}
+          onClose={() => setInspectedAnimalId(null)}
+        />
+      )}
     </div>
   );
 }

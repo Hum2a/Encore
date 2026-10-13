@@ -176,4 +176,39 @@ describe('KinshipBoard already-guessed prevention', () => {
     });
     container.remove();
   });
+
+  it('opens animal detail modal when clicking an animal in previous guesses feed', async () => {
+    const onMove = vi.fn();
+    const root = createRoot(container);
+
+    await act(async () => {
+      root.render(
+        React.createElement(KinshipBoard, {
+          puzzle,
+          playState,
+          onMove,
+          solved: false,
+        }),
+      );
+    });
+
+    const guessItemBtn = container.querySelector<HTMLButtonElement>('.kinship-history-feed__btn');
+    expect(guessItemBtn).not.toBeNull();
+    expect(guessItemBtn?.textContent).toContain('Tiger');
+
+    await act(async () => {
+      guessItemBtn!.click();
+    });
+
+    // Detail modal should open
+    const modal = container.querySelector('.kinship-detail-sheet');
+    expect(modal).not.toBeNull();
+    expect(modal?.textContent).toContain('Tiger');
+    expect(modal?.textContent).toContain('Panthera tigris');
+
+    await act(async () => {
+      root.unmount();
+    });
+    container.remove();
+  });
 });
