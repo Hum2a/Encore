@@ -264,3 +264,66 @@ describe('kinship-tree layout and construction', () => {
     expect(felidae.children[1]?.guessed).toBe(false);
   });
 });
+
+describe('KinshipSvgTree component and modal interaction', () => {
+  it('renders taxonomic rank legend and node rank classes', async () => {
+    // @ts-expect-error React act flag for jsdom
+    globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = (await import('react-dom/client')).createRoot(container);
+    const { KinshipSvgTree } = await import('./kinship-tree');
+
+    const React = await import('react');
+    await React.act(async () => {
+      root.render(React.createElement(KinshipSvgTree, { state: mockState }));
+    });
+
+    // 1. Check taxonomic rank legend
+    const legend = container.querySelector('.kinship-tree-legend');
+    expect(legend).not.toBeNull();
+    const legendItems = container.querySelectorAll('.kinship-legend-item');
+    expect(legendItems.length).toBe(7);
+
+    // 2. Check rank-specific classes on node cards
+    const kingdomCard = container.querySelector('.kinship-node-card--rank-kingdom');
+    expect(kingdomCard).not.toBeNull();
+    const speciesCard = container.querySelector('.kinship-node-card--rank-species');
+    expect(speciesCard).not.toBeNull();
+    const accentBars = container.querySelectorAll('.kinship-card-accent-bar');
+    expect(accentBars.length).toBeGreaterThan(0);
+
+    // 3. Click on a species node to open the detail popup modal
+    const tigerNode = Array.from(
+      container.querySelectorAll<SVGGElement>('.kinship-tree-node'),
+    ).find((n) => n.textContent?.includes('Tiger'));
+    expect(tigerNode).toBeDefined();
+
+    await (
+      await import('react')
+    ).act(async () => {
+      tigerNode?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
+
+    // Modal should be open
+    const modal = container.querySelector('.kinship-detail-sheet');
+    expect(modal).not.toBeNull();
+    expect(modal?.textContent).toContain('Tiger');
+    expect(modal?.textContent).toContain('SPECIES');
+
+    // 4. Click the close button
+    const closeBtn = container.querySelector<HTMLButtonElement>('.kinship-detail-close-btn');
+    expect(closeBtn).not.toBeNull();
+
+    await (
+      await import('react')
+    ).act(async () => {
+      closeBtn?.click();
+    });
+
+    await React.act(async () => {
+      root.unmount();
+    });
+    container.remove();
+  });
+});

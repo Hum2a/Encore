@@ -1,3 +1,38 @@
+:root {
+  /* High-contrast taxonomic rank palette */
+  --rank-kingdom-color: #1e40af; /* Deep Indigo / Navy */
+  --rank-kingdom-bg: #eff6ff;
+  --rank-kingdom-border: #93c5fd;
+
+  --rank-phylum-color: #0284c7; /* Electric Cyan / Sky */
+  --rank-phylum-bg: #f0f9ff;
+  --rank-phylum-border: #7dd3fc;
+
+  --rank-class-color: #059669; /* Vivid Emerald Green */
+  --rank-class-bg: #ecfdf5;
+  --rank-class-border: #6ee7b7;
+
+  --rank-order-color: #d97706; /* Golden Amber / Ochre */
+  --rank-order-bg: #fffbeb;
+  --rank-order-border: #fcd34d;
+
+  --rank-family-color: #7c3aed; /* Royal Violet / Purple */
+  --rank-family-bg: #f5f3ff;
+  --rank-family-border: #c4b5fd;
+
+  --rank-genus-color: #e11d48; /* Crimson / Rose */
+  --rank-genus-bg: #fff1f2;
+  --rank-genus-border: #fda4af;
+
+  --rank-species-color: #0d9488; /* Dark Teal / Pine */
+  --rank-species-bg: #f0fdfa;
+  --rank-species-border: #5eead4;
+
+  --rank-mystery-color: #2563eb; /* Encore Brand Accent */
+  --rank-mystery-bg: #eff6ff;
+  --rank-mystery-border: #60a5fa;
+}
+
 .kinship-tree {
   position: relative;
   display: flex;
@@ -54,6 +89,87 @@
   padding-inline: 0.75rem;
 }
 
+/* ── Taxonomic Rank Hierarchy Legend ── */
+
+.kinship-tree-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.75rem;
+  background: var(--encore-surface-elevated);
+  border-bottom: 1px solid var(--encore-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-family: var(--encore-font-ui);
+}
+
+.kinship-tree-legend::-webkit-scrollbar {
+  display: none;
+}
+
+.kinship-legend-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--encore-muted);
+  white-space: nowrap;
+  margin-right: 0.25rem;
+}
+
+.kinship-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: var(--encore-surface);
+  border: 1px solid var(--encore-border);
+  white-space: nowrap;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--encore-text);
+  user-select: none;
+}
+
+.kinship-legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.kinship-legend-dot--kingdom {
+  background: var(--rank-kingdom-color);
+}
+.kinship-legend-dot--phylum {
+  background: var(--rank-phylum-color);
+}
+.kinship-legend-dot--class {
+  background: var(--rank-class-color);
+}
+.kinship-legend-dot--order {
+  background: var(--rank-order-color);
+}
+.kinship-legend-dot--family {
+  background: var(--rank-family-color);
+}
+.kinship-legend-dot--genus {
+  background: var(--rank-genus-color);
+}
+.kinship-legend-dot--species {
+  background: var(--rank-species-color);
+}
+
+.kinship-legend-arrow {
+  font-size: 0.65rem;
+  color: var(--encore-muted);
+  user-select: none;
+}
+
+/* ── SVG Canvas Area ── */
+
 .kinship-tree-canvas-container {
   position: relative;
   width: 100%;
@@ -85,20 +201,69 @@
 .kinship-card-bg {
   fill: var(--encore-surface);
   stroke: var(--encore-border);
-  stroke-width: 1px;
+  stroke-width: 1.25px;
   transition:
     stroke 0.2s ease,
-    stroke-width 0.2s ease;
+    stroke-width 0.2s ease,
+    filter 0.2s ease;
 }
 
+/* Left Accent Indicator Bar */
+.kinship-card-accent-bar {
+  pointer-events: none;
+}
+.kinship-card-accent-bar--kingdom {
+  fill: var(--rank-kingdom-color);
+}
+.kinship-card-accent-bar--phylum {
+  fill: var(--rank-phylum-color);
+}
+.kinship-card-accent-bar--class {
+  fill: var(--rank-class-color);
+}
+.kinship-card-accent-bar--order {
+  fill: var(--rank-order-color);
+}
+.kinship-card-accent-bar--family {
+  fill: var(--rank-family-color);
+}
+.kinship-card-accent-bar--genus {
+  fill: var(--rank-genus-color);
+}
+.kinship-card-accent-bar--species {
+  fill: var(--rank-species-color);
+}
+.kinship-card-accent-bar--mystery {
+  fill: var(--rank-mystery-color);
+}
+
+/* Distinct Card Border Tints by Category */
+.kinship-node-card--rank-kingdom .kinship-card-bg {
+  stroke: var(--rank-kingdom-border);
+}
+.kinship-node-card--rank-phylum .kinship-card-bg {
+  stroke: var(--rank-phylum-border);
+}
+.kinship-node-card--rank-class .kinship-card-bg {
+  stroke: var(--rank-class-border);
+}
+.kinship-node-card--rank-order .kinship-card-bg {
+  stroke: var(--rank-order-border);
+}
+.kinship-node-card--rank-family .kinship-card-bg {
+  stroke: var(--rank-family-border);
+}
+.kinship-node-card--rank-genus .kinship-card-bg {
+  stroke: var(--rank-genus-border);
+}
+.kinship-node-card--rank-species .kinship-card-bg {
+  stroke: var(--rank-species-border);
+}
+
+/* Status Highlights */
 .kinship-node-card--shared .kinship-card-bg {
   stroke: var(--encore-accent);
   stroke-width: 2px;
-}
-
-.kinship-node-card--guessed .kinship-card-bg {
-  stroke: var(--encore-border);
-  stroke-width: 1.5px;
 }
 
 .kinship-node-card--mystery .kinship-card-bg {
@@ -113,48 +278,68 @@
   stroke-width: 2.5px;
 }
 
-.kinship-node-card:hover .kinship-card-bg,
-.kinship-node-card--selected .kinship-card-bg {
-  stroke: var(--encore-accent);
+/* Hover and Selection */
+.kinship-node-card:hover .kinship-card-bg {
   stroke-width: 2px;
+  filter: drop-shadow(0 4px 10px rgba(15, 18, 25, 0.12));
 }
 
-/* ── Typography & Badges ── */
+.kinship-node-card--selected .kinship-card-bg {
+  stroke-width: 2.5px;
+  stroke: var(--encore-accent) !important;
+}
+
+.kinship-node-card--rank-kingdom:hover .kinship-card-bg {
+  stroke: var(--rank-kingdom-color);
+}
+.kinship-node-card--rank-phylum:hover .kinship-card-bg {
+  stroke: var(--rank-phylum-color);
+}
+.kinship-node-card--rank-class:hover .kinship-card-bg {
+  stroke: var(--rank-class-color);
+}
+.kinship-node-card--rank-order:hover .kinship-card-bg {
+  stroke: var(--rank-order-color);
+}
+.kinship-node-card--rank-family:hover .kinship-card-bg {
+  stroke: var(--rank-family-color);
+}
+.kinship-node-card--rank-genus:hover .kinship-card-bg {
+  stroke: var(--rank-genus-color);
+}
+.kinship-node-card--rank-species:hover .kinship-card-bg {
+  stroke: var(--rank-species-color);
+}
+
+/* ── Solid High-Contrast Rank Pill Badges ── */
 
 .kinship-rank-badge {
-  fill: var(--encore-surface-elevated);
+  pointer-events: none;
 }
 
 .kinship-rank-badge--kingdom {
-  fill: rgba(37, 99, 235, 0.12);
+  fill: var(--rank-kingdom-color);
 }
-
 .kinship-rank-badge--phylum {
-  fill: rgba(124, 58, 237, 0.12);
+  fill: var(--rank-phylum-color);
 }
-
 .kinship-rank-badge--class {
-  fill: rgba(14, 165, 233, 0.12);
+  fill: var(--rank-class-color);
 }
-
 .kinship-rank-badge--order {
-  fill: rgba(16, 185, 129, 0.12);
+  fill: var(--rank-order-color);
 }
-
 .kinship-rank-badge--family {
-  fill: rgba(245, 158, 11, 0.12);
+  fill: var(--rank-family-color);
 }
-
 .kinship-rank-badge--genus {
-  fill: rgba(249, 115, 22, 0.12);
+  fill: var(--rank-genus-color);
 }
-
 .kinship-rank-badge--species {
-  fill: rgba(4, 120, 87, 0.15);
+  fill: var(--rank-species-color);
 }
-
 .kinship-rank-badge--mystery {
-  fill: rgba(37, 99, 235, 0.2);
+  fill: var(--rank-mystery-color);
 }
 
 .kinship-rank-text {
@@ -162,10 +347,11 @@
   font-size: 8.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  fill: var(--encore-text);
+  fill: #ffffff;
   pointer-events: none;
 }
 
+/* Status Badges */
 .kinship-status-badge--shared {
   fill: var(--encore-accent);
 }
@@ -198,6 +384,7 @@
   pointer-events: none;
 }
 
+/* Card Typography */
 .kinship-node-title {
   font-family: var(--encore-font-display);
   font-size: 14px;
@@ -221,6 +408,31 @@
   pointer-events: none;
 }
 
+/* Info Icon Affordance on Card */
+.kinship-card-info-affordance {
+  opacity: 0.65;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.kinship-tree-node:hover .kinship-card-info-affordance {
+  opacity: 1;
+}
+
+.kinship-info-icon-bg {
+  fill: var(--encore-surface-elevated);
+  stroke: var(--encore-border);
+  stroke-width: 1px;
+}
+
+.kinship-info-icon-text {
+  font-family: var(--encore-font-ui);
+  font-size: 9px;
+  font-weight: 700;
+  fill: var(--encore-muted);
+}
+
+/* Mystery Target Emblem */
 .kinship-mystery-emblem {
   fill: var(--encore-accent);
 }
@@ -255,6 +467,320 @@
   animation: kinship-dash-pulse 1.8s linear infinite;
 }
 
+/* ── Detail Popup Modal (Encore Sheet) ── */
+
+.kinship-detail-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(15, 18, 25, 0.52);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1rem;
+  padding-bottom: calc(1rem + var(--encore-safe-bottom));
+}
+
+@media (min-width: 640px) {
+  .kinship-detail-backdrop {
+    align-items: center;
+  }
+}
+
+.kinship-detail-sheet {
+  width: min(100%, 28rem);
+  max-height: min(90dvh, 42rem);
+  overflow-y: auto;
+  border-radius: calc(var(--encore-radius) + 0.35rem);
+  border: 1px solid var(--encore-border);
+  background: var(--encore-surface);
+  color: var(--encore-ink);
+  padding: 1.35rem;
+  box-shadow:
+    0 1px 3px rgba(15, 18, 25, 0.08),
+    0 24px 48px rgba(15, 18, 25, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  animation: encore-sheet-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kinship-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.kinship-detail-badge-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.kinship-rank-badge-pill {
+  font-family: var(--encore-font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #ffffff;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+
+.kinship-rank-badge-pill--kingdom {
+  background: var(--rank-kingdom-color);
+}
+.kinship-rank-badge-pill--phylum {
+  background: var(--rank-phylum-color);
+}
+.kinship-rank-badge-pill--class {
+  background: var(--rank-class-color);
+}
+.kinship-rank-badge-pill--order {
+  background: var(--rank-order-color);
+}
+.kinship-rank-badge-pill--family {
+  background: var(--rank-family-color);
+}
+.kinship-rank-badge-pill--genus {
+  background: var(--rank-genus-color);
+}
+.kinship-rank-badge-pill--species {
+  background: var(--rank-species-color);
+}
+.kinship-rank-badge-pill--mystery {
+  background: var(--rank-mystery-color);
+}
+
+.kinship-status-badge-pill {
+  font-family: var(--encore-font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+
+.kinship-status-badge-pill--shared {
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--encore-accent);
+}
+
+.kinship-status-badge-pill--guessed {
+  background: var(--encore-surface-elevated);
+  color: var(--encore-muted);
+}
+
+.kinship-status-badge-pill--target {
+  background: rgba(4, 120, 87, 0.12);
+  color: var(--encore-success);
+}
+
+.kinship-detail-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--encore-border);
+  background: var(--encore-surface-elevated);
+  color: var(--encore-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.kinship-detail-close-btn:hover {
+  background: var(--encore-border);
+  color: var(--encore-ink);
+}
+
+/* Modal Title */
+.kinship-detail-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.kinship-detail-title {
+  margin: 0;
+  font-family: var(--encore-font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--encore-ink);
+}
+
+.kinship-detail-scientific {
+  margin: 0;
+  font-family: var(--encore-font-ui);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--encore-muted);
+}
+
+.kinship-detail-subtitle {
+  margin: 0.15rem 0 0;
+  font-family: var(--encore-font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--encore-text);
+  opacity: 0.8;
+}
+
+/* Media Box */
+.kinship-detail-media {
+  width: 100%;
+  height: 190px;
+  border-radius: var(--encore-radius);
+  overflow: hidden;
+  background: var(--encore-surface-elevated);
+  border: 1px solid var(--encore-border);
+  position: relative;
+}
+
+.kinship-detail-image-box {
+  width: 100%;
+  height: 100%;
+}
+
+.kinship-detail-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.kinship-detail-mystery-box,
+.kinship-detail-placeholder-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(238, 242, 248, 0.9));
+}
+
+.kinship-detail-mystery-icon {
+  font-family: var(--encore-font-ui);
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--encore-accent);
+}
+
+.kinship-detail-mystery-sub,
+.kinship-detail-placeholder-sub {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--encore-muted);
+}
+
+.kinship-detail-placeholder-icon {
+  font-size: 2.5rem;
+}
+
+/* Skeleton Loading */
+.kinship-detail-skeleton {
+  width: 100%;
+  height: 100%;
+  background: var(--encore-surface-elevated);
+  position: relative;
+  overflow: hidden;
+}
+
+.kinship-skeleton-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  animation: kinship-shimmer 1.5s infinite;
+}
+
+@keyframes kinship-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.kinship-detail-text-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-block: 0.5rem;
+}
+
+.kinship-skeleton-line {
+  height: 14px;
+  border-radius: 4px;
+  background: var(--encore-surface-elevated);
+  width: 100%;
+}
+
+.kinship-skeleton-line--short {
+  width: 65%;
+}
+
+/* Extract Body */
+.kinship-detail-body {
+  font-family: var(--encore-font-ui);
+}
+
+.kinship-detail-extract {
+  margin: 0;
+  font-size: 0.925rem;
+  line-height: 1.55;
+  color: var(--encore-text);
+}
+
+/* 2x2 Stats */
+.kinship-detail-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin: 0;
+}
+
+/* Actions */
+.kinship-detail-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+.kinship-detail-wiki-link {
+  font-family: var(--encore-font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--encore-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.kinship-detail-wiki-link:hover {
+  color: var(--encore-ink);
+}
+
+/* ── Keyframes & Animations ── */
+
 @keyframes kinship-pulse-border {
   0%,
   100% {
@@ -276,7 +802,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .kinship-node-card--mystery .kinship-card-bg,
-  .kinship-branch--mystery {
+  .kinship-branch--mystery,
+  .kinship-skeleton-shimmer {
     animation: none !important;
   }
 }
@@ -292,6 +819,12 @@
     font-size: 0.75rem;
     min-height: 30px;
     padding: 0.2rem 0.5rem;
+  }
+  .kinship-tree-legend {
+    padding: 0.35rem 0.5rem;
+  }
+  .kinship-detail-media {
+    height: 160px;
   }
 }
 

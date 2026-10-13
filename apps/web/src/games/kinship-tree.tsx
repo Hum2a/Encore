@@ -3,9 +3,11 @@ import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 
 import {
   buildKinshipTree,
   layoutKinshipTree,
+  RANK_ORDER,
   type KinshipTreeNode,
   type TreeOrientation,
 } from './kinship-tree-layout';
+import { fetchTaxonSummary, getLocalFallbackSummary, type TaxonSummary } from './kinship-wiki';
 import './kinship-tree.css';
 
 interface KinshipSvgTreeProps {
@@ -17,6 +19,11 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
   const idPrefix = useId();
   const [orientation, setOrientation] = useState<TreeOrientation>('vertical');
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+
+  // Detail Modal State
+  const [inspectNode, setInspectNode] = useState<KinshipTreeNode | null>(null);
+  const [summary, setSummary] = useState<TaxonSummary | null>(null);
+  const [isLoadingSummary, setIsLoadingSummary] = useState(false);
 
   // Pan & Zoom state
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -76,11 +83,78 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
     fitView();
   }, [fitView]);
 
+  // Handle escape key to dismiss detail modal
+  useEffect(() => {
+    if (!inspectNode) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setInspectNode(null);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [inspectNode]);
+
+  // Fetch summary when inspected node changes
+  useEffect(() => {
+    if (!inspectNode) {
+      setSummary(null);
+      setIsLoadingSummary(false);
+      return;
+    }
+
+    if (inspectNode.isMystery) {
+      setSummary({
+        id: '__mystery__',
+        title: 'Mystery Animal',
+        description: 'Secret target species',
+        extract:
+          'This animal is hidden on the tree of life. Every guess you make reveals where your lineages diverge and which classifications you share. Keep guessing to narrow down its branch and reveal its identity!',
+        source: 'local',
+        rank: 'mystery',
+      });
+      setIsLoadingSummary(false);
+      return;
+    }
+
+    let active = true;
+    setIsLoadingSummary(true);
+
+    fetchTaxonSummary({
+      id: inspectNode.id,
+      query: inspectNode.scientificName || inspectNode.name,
+      fallbackQuery: inspectNode.commonName || inspectNode.name,
+      rank: inspectNode.rank,
+      scientificName: inspectNode.scientificName,
+    })
+      .then((data) => {
+        if (active) {
+          setSummary(data);
+          setIsLoadingSummary(false);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setSummary(
+            getLocalFallbackSummary(
+              inspectNode.id,
+              inspectNode.rank,
+              inspectNode.commonName || inspectNode.name,
+              inspectNode.scientificName,
+            ),
+          );
+          setIsLoadingSummary(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [inspectNode]);
+
   // Mouse / pointer drag handlers for pan
   const onPointerDown = (e: React.PointerEvent) => {
-    // Only drag with primary button
     if (e.button !== 0) return;
-    // Don't drag if clicking a toolbar button
     if ((e.target as HTMLElement).closest('button')) return;
 
     setIsDragging(true);
@@ -109,7 +183,7 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
       try {
         (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId);
       } catch {
-        // Pointer capture release safety
+        // Pointer capture safety
       }
     }
   };
@@ -125,7 +199,6 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
     const zoomFactor = e.deltaY < 0 ? 1.15 : 0.87;
     const newScale = Math.min(2.5, Math.max(0.35, scale * zoomFactor));
 
-    // Keep point under cursor stable: (cursor - pan) / scale = constant
     const newPanX = cursorX - (cursorX - pan.x) * (newScale / scale);
     const newPanY = cursorY - (cursorY - pan.y) * (newScale / scale);
 
@@ -238,6 +311,29 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
         </div>
       </div>
 
+      {/* Taxonomic Rank Hierarchy Legend */}
+      <div className="kinship-tree-legend" role="list" aria-label="Taxonomic rank hierarchy key">
+        <span className="kinship-legend-label">Ranks:</span>
+        {RANK_ORDER.map((rank, index) => (
+          <React.Fragment key={rank}>
+            <div className={`kinship-legend-item kinship-legend-item--${rank}`} role="listitem">
+              <span
+                className={`kinship-legend-dot kinship-legend-dot--${rank}`}
+                aria-hidden="true"
+              />
+              <span className="kinship-legend-name">
+                {rank.charAt(0).toUpperCase() + rank.slice(1)}
+              </span>
+            </div>
+            {index < RANK_ORDER.length - 1 && (
+              <span className="kinship-legend-arrow" aria-hidden="true">
+                →
+              </span>
+            )}
+          </React.Fragment>
+        ))}
+      </div>
+
       {/* SVG Canvas Area */}
       <div
         ref={containerRef}
@@ -336,7 +432,7 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
                 const isSelected = selectedNodeId === node.id;
                 const isSpecies = node.rank === 'species';
 
-                let cardClass = 'kinship-node-card';
+                let cardClass = `kinship-node-card kinship-node-card--rank-${node.rank}`;
                 if (node.isMystery) cardClass += ' kinship-node-card--mystery';
                 else if (node.isTarget) cardClass += ' kinship-node-card--target';
                 else if (node.shared) cardClass += ' kinship-node-card--shared';
@@ -344,13 +440,27 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
 
                 if (isSelected) cardClass += ' kinship-node-card--selected';
 
+                const badgeWidth = node.isMystery ? 58 : Math.max(42, node.rank.length * 7.5 + 14);
+
                 return (
                   <g
                     key={node.id}
                     className={`kinship-tree-node ${cardClass}`}
                     transform={`translate(${node.x}, ${node.y})`}
-                    onClick={() => setSelectedNodeId(node.id)}
-                    tabIndex={-1}
+                    onClick={() => {
+                      setSelectedNodeId(node.id);
+                      setInspectNode(node);
+                    }}
+                    tabIndex={0}
+                    role="button"
+                    aria-label={`Inspect ${node.commonName || node.name}, rank ${node.rank}`}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedNodeId(node.id);
+                        setInspectNode(node);
+                      }
+                    }}
                   >
                     {/* Background card container */}
                     <rect
@@ -365,19 +475,29 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
                       }
                     />
 
+                    {/* Left Rank Accent Stripe */}
+                    <rect
+                      x="0"
+                      y="0"
+                      width="5"
+                      height={node.height}
+                      rx="2.5"
+                      className={`kinship-card-accent-bar kinship-card-accent-bar--${node.rank}`}
+                    />
+
                     {/* Rank Pill Badge */}
-                    <g transform="translate(10, 8)">
+                    <g transform="translate(12, 8)">
                       <rect
-                        width={node.isMystery ? 52 : Math.max(38, node.rank.length * 7 + 10)}
-                        height="16"
-                        rx="4"
+                        width={badgeWidth}
+                        height="18"
+                        rx="5"
                         className={`kinship-rank-badge kinship-rank-badge--${node.rank}`}
                       />
                       <text
-                        x={node.isMystery ? 26 : Math.max(38, node.rank.length * 7 + 10) / 2}
-                        y="11.5"
+                        x={badgeWidth / 2}
+                        y="12.5"
                         textAnchor="middle"
-                        className="kinship-rank-text"
+                        className={`kinship-rank-text kinship-rank-text--${node.rank}`}
                       >
                         {node.isMystery ? 'TARGET' : node.rank.toUpperCase()}
                       </text>
@@ -385,7 +505,7 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
 
                     {/* Status Pill (Shared, Guess #N, Target) */}
                     {node.shared && !node.isMystery && !node.isTarget && (
-                      <g transform={`translate(${node.width - 56}, 8)`}>
+                      <g transform={`translate(${node.width - 58}, 8)`}>
                         <rect
                           width="46"
                           height="16"
@@ -399,7 +519,7 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
                     )}
 
                     {node.guessed && (
-                      <g transform={`translate(${node.width - 64}, 8)`}>
+                      <g transform={`translate(${node.width - 66}, 8)`}>
                         <rect
                           width="54"
                           height="16"
@@ -413,7 +533,7 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
                     )}
 
                     {node.isTarget && (
-                      <g transform={`translate(${node.width - 56}, 8)`}>
+                      <g transform={`translate(${node.width - 58}, 8)`}>
                         <rect
                           width="46"
                           height="16"
@@ -430,23 +550,35 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
                     {isSpecies ? (
                       <>
                         <text
-                          x="10"
+                          x="12"
                           y="37"
                           className="kinship-node-title kinship-node-title--species"
                         >
                           {node.commonName || node.name}
                         </text>
                         {node.scientificName && (
-                          <text x="10" y="52" className="kinship-node-scientific">
+                          <text x="12" y="52" className="kinship-node-scientific">
                             {node.scientificName}
                           </text>
                         )}
                       </>
                     ) : (
-                      <text x="10" y="39" className="kinship-node-title kinship-node-title--taxon">
+                      <text x="12" y="39" className="kinship-node-title kinship-node-title--taxon">
                         {node.name}
                       </text>
                     )}
+
+                    {/* Info tap affordance */}
+                    <g
+                      className="kinship-card-info-affordance"
+                      transform={`translate(${node.width - 24}, ${node.height - 22})`}
+                      aria-hidden="true"
+                    >
+                      <circle cx="9" cy="9" r="8" className="kinship-info-icon-bg" />
+                      <text x="9" y="12.5" textAnchor="middle" className="kinship-info-icon-text">
+                        i
+                      </text>
+                    </g>
 
                     {/* Mystery Target Icon Emblem */}
                     {node.isMystery && (
@@ -480,6 +612,160 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
         <h4>Revealed Animal Classification Tree</h4>
         {treeRoot && <ul>{accessibleBranch(treeRoot)}</ul>}
       </div>
+
+      {/* Animal & Taxonomic Group Detail Popup Modal */}
+      {inspectNode && (
+        <div
+          className="encore-sheet-backdrop kinship-detail-backdrop"
+          onClick={() => setInspectNode(null)}
+          role="presentation"
+        >
+          <div
+            className="encore-sheet kinship-detail-sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={`${idPrefix}-detail-title`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header: Rank pill badges + close button */}
+            <div className="kinship-detail-header">
+              <div className="kinship-detail-badge-wrap">
+                <span
+                  className={`kinship-rank-badge-pill kinship-rank-badge-pill--${inspectNode.rank}`}
+                >
+                  {inspectNode.isMystery ? 'TARGET' : inspectNode.rank.toUpperCase()}
+                </span>
+                {inspectNode.shared && !inspectNode.isMystery && !inspectNode.isTarget && (
+                  <span className="kinship-status-badge-pill kinship-status-badge-pill--shared">
+                    SHARED ANCESTRY
+                  </span>
+                )}
+                {inspectNode.guessed && (
+                  <span className="kinship-status-badge-pill kinship-status-badge-pill--guessed">
+                    GUESS #{inspectNode.guessIndex}
+                  </span>
+                )}
+                {inspectNode.isTarget && !inspectNode.isMystery && (
+                  <span className="kinship-status-badge-pill kinship-status-badge-pill--target">
+                    SOLVED TARGET
+                  </span>
+                )}
+              </div>
+              <button
+                type="button"
+                className="kinship-detail-close-btn encore-focus-ring"
+                onClick={() => setInspectNode(null)}
+                aria-label="Close details popup"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Title & Scientific Nomenclature */}
+            <div className="kinship-detail-titles">
+              <h3 id={`${idPrefix}-detail-title`} className="kinship-detail-title">
+                {inspectNode.commonName || inspectNode.name}
+              </h3>
+              {inspectNode.scientificName && (
+                <p className="kinship-detail-scientific">{inspectNode.scientificName}</p>
+              )}
+              {summary?.description && (
+                <p className="kinship-detail-subtitle">{summary.description}</p>
+              )}
+            </div>
+
+            {/* Media / Image Container */}
+            <div className="kinship-detail-media">
+              {isLoadingSummary ? (
+                <div
+                  className="kinship-detail-skeleton"
+                  aria-label="Loading animal image and details..."
+                >
+                  <div className="kinship-skeleton-shimmer" />
+                </div>
+              ) : summary?.imageUrl ? (
+                <div className="kinship-detail-image-box">
+                  <img
+                    src={summary.imageUrl}
+                    alt={inspectNode.commonName || inspectNode.name}
+                    className="kinship-detail-image"
+                    loading="lazy"
+                  />
+                </div>
+              ) : inspectNode.isMystery ? (
+                <div className="kinship-detail-mystery-box">
+                  <span className="kinship-detail-mystery-icon">?</span>
+                  <span className="kinship-detail-mystery-sub">Identity Hidden</span>
+                </div>
+              ) : (
+                <div className="kinship-detail-placeholder-box">
+                  <span className="kinship-detail-placeholder-icon">🌱</span>
+                  <span className="kinship-detail-placeholder-sub">Taxonomic classification</span>
+                </div>
+              )}
+            </div>
+
+            {/* Scientific Description Extract */}
+            <div className="kinship-detail-body">
+              {isLoadingSummary ? (
+                <div className="kinship-detail-text-skeleton">
+                  <div className="kinship-skeleton-line" />
+                  <div className="kinship-skeleton-line kinship-skeleton-line--short" />
+                </div>
+              ) : (
+                <p className="kinship-detail-extract">
+                  {summary?.extract || 'No scientific description available.'}
+                </p>
+              )}
+            </div>
+
+            {/* 2x2 Stats Summary Grid (matching encore-sheet__stats pattern) */}
+            <div className="encore-sheet__stats kinship-detail-stats">
+              <div className="encore-sheet__stat">
+                <span className="encore-sheet__stat-label">Taxonomic Rank</span>
+                <span className="encore-sheet__stat-value" style={{ textTransform: 'capitalize' }}>
+                  {inspectNode.rank}
+                </span>
+              </div>
+              <div className="encore-sheet__stat">
+                <span className="encore-sheet__stat-label">Tree Role</span>
+                <span className="encore-sheet__stat-value">
+                  {inspectNode.isMystery
+                    ? 'Mystery'
+                    : inspectNode.isTarget
+                      ? 'Target'
+                      : inspectNode.guessed
+                        ? `Guess #${inspectNode.guessIndex}`
+                        : inspectNode.shared
+                          ? 'Divergence'
+                          : 'Branch'}
+                </span>
+              </div>
+            </div>
+
+            {/* Footer Actions */}
+            <div className="kinship-detail-actions">
+              {summary?.wikiUrl && !inspectNode.isMystery && (
+                <a
+                  href={summary.wikiUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="kinship-detail-wiki-link encore-focus-ring"
+                >
+                  Read Wikipedia article ↗
+                </a>
+              )}
+              <button
+                type="button"
+                className="encore-shell-action kinship-button encore-focus-ring"
+                onClick={() => setInspectNode(null)}
+              >
+                {inspectNode.isMystery ? 'Keep Guessing' : 'Back to Tree'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

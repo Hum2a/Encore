@@ -42,7 +42,23 @@ export function KinshipBoard({
   const [message, setMessage] = useState('');
   const [view, setView] = useState<'tree' | 'table'>('tree');
   const [confirmGiveUp, setConfirmGiveUp] = useState(false);
-  const suggestions = useMemo(() => (selectedId ? [] : searchAnimals(query)), [query, selectedId]);
+  const guessedIds = useMemo(
+    () => new Set(playState.guesses.map((guess) => guess.animalId)),
+    [playState.guesses],
+  );
+  const suggestions = useMemo(
+    () => (selectedId ? [] : searchAnimals(query).filter((animal) => !guessedIds.has(animal.id))),
+    [query, selectedId, guessedIds],
+  );
+  const resolvedAnimal = useMemo(() => {
+    if (selectedId) return getAnimal(selectedId);
+    return resolveAnimalName(query);
+  }, [selectedId, query]);
+  const isAlreadyGuessed = Boolean(resolvedAnimal && guessedIds.has(resolvedAnimal.id));
+  const guessedIndex = useMemo(() => {
+    if (!resolvedAnimal) return -1;
+    return playState.guesses.findIndex((g) => g.animalId === resolvedAnimal.id);
+  }, [resolvedAnimal, playState.guesses]);
   const playing = playState.status === 'playing';
   const known = revealedLineage(playState);
   const best = getTaxon(known[known.length - 1]!);
@@ -52,6 +68,7 @@ export function KinshipBoard({
     : 'Search for an animal to make your first guess.';
 
   function choose(animalId: string) {
+    if (guessedIds.has(animalId)) return;
     setSelectedId(animalId);
     setQuery(getAnimal(animalId).name);
     setActive(-1);
@@ -67,8 +84,11 @@ export function KinshipBoard({
       );
       return;
     }
-    if (playState.guesses.some((guess) => guess.animalId === animal.id)) {
-      setMessage('You have already guessed this animal. Try another species.');
+    if (guessedIds.has(animal.id)) {
+      const idx = playState.guesses.findIndex((guess) => guess.animalId === animal.id);
+      setMessage(
+        `You have already guessed ${animal.name} (Guess #${idx + 1}). Try another species.`,
+      );
       return;
     }
     if (onMove({ type: 'guess', animalId: animal.id }) === false) {
@@ -203,7 +223,12 @@ export function KinshipBoard({
                     } else if (event.key === 'Enter') {
                       event.preventDefault();
                       if (active >= 0 && suggestions[active]) choose(suggestions[active]!.id);
-                      else submit();
+                      else if (!isAlreadyGuessed) submit();
+                      else {
+                        setMessage(
+                          `You have already guessed ${resolvedAnimal?.name} (Guess #${guessedIndex + 1}). Try another species.`,
+                        );
+                      }
                     } else if (event.key === 'Escape') {
                       setQuery('');
                       setSelectedId(null);
@@ -214,15 +239,16 @@ export function KinshipBoard({
                 <button
                   type="button"
                   className="encore-shell-action kinship-button encore-focus-ring"
-                  disabled={!query.trim()}
+                  disabled={!query.trim() || isAlreadyGuessed}
+                  title={isAlreadyGuessed ? 'This animal has already been guessed' : undefined}
                   {...buttonProps('guess')}
                 >
                   Guess
                 </button>
               </div>
               <p id={`${id}-search-help`} className="kinship-search-help">
-                {ANIMALS.length} species. Common and scientific names welcome. Use arrow keys to
-                choose, then Enter.
+                {ANIMALS.length - playState.guesses.length} remaining species. Common and scientific
+                names welcome. Use arrow keys to choose, then Enter.
               </p>
               <ul
                 id={`${id}-suggestions`}
@@ -243,13 +269,16 @@ export function KinshipBoard({
                     >
                       <strong>{animal.name}</strong>
                       <i>{animal.scientificName}</i>
-                      {playState.guesses.some((guess) => guess.animalId === animal.id) && (
-                        <small>Already guessed</small>
-                      )}
                     </button>
                   </li>
                 ))}
               </ul>
+              {(message || isAlreadyGuessed) && (
+                <p className="kinship-message" role="alert">
+                  {message ||
+                    `You have already guessed ${resolvedAnimal?.name} (Guess #${guessedIndex + 1}). Try another species.`}
+                </p>
+              )}
             </div>
           ) : (
             <div className="kinship-answer" role="status">
