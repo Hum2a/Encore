@@ -7,15 +7,15 @@ import {
   revealedLineage,
   resolveAnimalName,
   searchAnimals,
-  visibleTree,
   type KinshipMove,
   type KinshipPlayState,
   type KinshipPuzzle,
-  type VisibleTaxon,
 } from '@encore/game-kinship';
 import { usePointerInput } from '@encore/ui-kit';
 import { useId, useMemo, useRef, useState } from 'react';
 import './kinship-board.css';
+
+import { KinshipSvgTree } from './kinship-tree';
 
 interface KinshipBoardProps {
   puzzle: KinshipPuzzle;
@@ -24,49 +24,6 @@ interface KinshipBoardProps {
   solved: boolean;
   assistive?: boolean;
   revealSolution?: boolean;
-}
-
-function TaxonomyTree({ state }: { state: KinshipPlayState }) {
-  const nodes = visibleTree(state);
-  const known = revealedLineage(state);
-  const tip = known[known.length - 1];
-  function branch(parent: string | null): React.ReactNode {
-    const children = nodes.filter((node) => node.parentId === parent);
-    if (!children.length) return null;
-    return (
-      <ul>
-        {children.map((node: VisibleTaxon) => (
-          <li key={node.id}>
-            <span className={`kinship-taxon${node.shared ? ' kinship-taxon--shared' : ''}`}>
-              <small>
-                {node.rank}
-                {node.shared ? ' / shared' : ''}
-              </small>
-              <strong>{node.rank === 'species' ? getAnimal(node.id).name : node.name}</strong>
-            </span>
-            {branch(node.id)}
-            {node.id === tip && state.status === 'playing' && (
-              <ul>
-                <li>
-                  <span className="kinship-mystery">Mystery animal</span>
-                </li>
-              </ul>
-            )}
-          </li>
-        ))}
-      </ul>
-    );
-  }
-  return (
-    <div
-      className="kinship-tree encore-focus-ring"
-      role="region"
-      aria-label="Revealed classification tree"
-      tabIndex={0}
-    >
-      {branch(null)}
-    </div>
-  );
 }
 
 export function KinshipBoard({
@@ -339,7 +296,7 @@ export function KinshipBoard({
         </button>
       </div>
       {view === 'tree' ? (
-        <TaxonomyTree state={playState} />
+        <KinshipSvgTree state={playState} />
       ) : (
         <div className="kinship-table-wrap">
           <table className="kinship-table">

@@ -149,63 +149,6 @@
   gap: 0.5rem;
   padding-block: 1rem;
 }
-.kinship-tree {
-  max-height: 32rem;
-  overflow: auto;
-  padding: 0.5rem 0.25rem;
-}
-.kinship-tree ul {
-  list-style: none;
-  padding-left: 1rem;
-  margin: 0;
-}
-.kinship-tree > ul {
-  padding-left: 0;
-}
-.kinship-tree li {
-  position: relative;
-  padding: 0.2rem 0 0.2rem 0.6rem;
-  border-left: 1px solid var(--encore-border);
-}
-.kinship-tree li::before {
-  content: '';
-  position: absolute;
-  width: 0.5rem;
-  left: 0;
-  top: 1.2rem;
-  border-top: 1px solid var(--encore-border);
-}
-.kinship-taxon {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  padding: 0.35rem 0.6rem;
-  border-radius: var(--encore-radius);
-}
-.kinship-taxon small {
-  color: var(--encore-muted);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.kinship-taxon strong {
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-.kinship-taxon--shared {
-  border: 1px solid var(--encore-accent);
-}
-.kinship-taxon--shared small {
-  color: var(--encore-accent);
-}
-.kinship-mystery {
-  display: inline-block;
-  padding: 0.65rem;
-  font-weight: 600;
-  color: var(--encore-accent);
-  border: 1px dashed var(--encore-accent);
-  border-radius: var(--encore-radius);
-}
 .kinship-table-wrap {
   overflow-x: auto;
 }
@@ -264,12 +207,6 @@
   min-height: 52px;
 }
 @media (max-width: 480px) {
-  .kinship-tree ul {
-    padding-left: 0.55rem;
-  }
-  .kinship-taxon {
-    padding-inline: 0.35rem;
-  }
   .kinship-table {
     font-size: 0.85rem;
   }

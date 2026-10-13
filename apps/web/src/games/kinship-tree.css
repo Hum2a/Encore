@@ -1,0 +1,291 @@
+.kinship-tree {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+  overflow: hidden;
+  margin-block: 1rem;
+}
+
+.kinship-tree-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--encore-bg);
+  border-bottom: 1px solid var(--encore-border);
+}
+
+.kinship-tree-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.kinship-tree-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--encore-font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--encore-text);
+  background: var(--encore-surface);
+  border: 1px solid var(--encore-border);
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  min-height: 32px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.kinship-tree-btn:hover {
+  background: var(--encore-surface-elevated);
+  border-color: var(--encore-accent);
+}
+
+.kinship-tree-btn--toggle {
+  font-size: 0.75rem;
+  padding-inline: 0.75rem;
+}
+
+.kinship-tree-canvas-container {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  background: var(--encore-surface);
+  overflow: hidden;
+}
+
+.kinship-tree-canvas-container.kinship-tree--dragging {
+  cursor: grabbing;
+}
+
+.kinship-tree-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── SVG Node Cards ── */
+
+.kinship-tree-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.kinship-card-bg {
+  fill: var(--encore-surface);
+  stroke: var(--encore-border);
+  stroke-width: 1px;
+  transition: stroke 0.2s ease, stroke-width 0.2s ease;
+}
+
+.kinship-node-card--shared .kinship-card-bg {
+  stroke: var(--encore-accent);
+  stroke-width: 2px;
+}
+
+.kinship-node-card--guessed .kinship-card-bg {
+  stroke: var(--encore-border);
+  stroke-width: 1.5px;
+}
+
+.kinship-node-card--mystery .kinship-card-bg {
+  stroke: var(--encore-accent);
+  stroke-dasharray: 5 4;
+  stroke-width: 2px;
+  animation: kinship-pulse-border 2.5s infinite ease-in-out;
+}
+
+.kinship-node-card--target .kinship-card-bg {
+  stroke: var(--encore-success);
+  stroke-width: 2.5px;
+}
+
+.kinship-node-card:hover .kinship-card-bg,
+.kinship-node-card--selected .kinship-card-bg {
+  stroke: var(--encore-accent);
+  stroke-width: 2px;
+}
+
+/* ── Typography & Badges ── */
+
+.kinship-rank-badge {
+  fill: var(--encore-surface-elevated);
+}
+
+.kinship-rank-badge--kingdom {
+  fill: rgba(37, 99, 235, 0.12);
+}
+
+.kinship-rank-badge--phylum {
+  fill: rgba(124, 58, 237, 0.12);
+}
+
+.kinship-rank-badge--class {
+  fill: rgba(14, 165, 233, 0.12);
+}
+
+.kinship-rank-badge--order {
+  fill: rgba(16, 185, 129, 0.12);
+}
+
+.kinship-rank-badge--family {
+  fill: rgba(245, 158, 11, 0.12);
+}
+
+.kinship-rank-badge--genus {
+  fill: rgba(249, 115, 22, 0.12);
+}
+
+.kinship-rank-badge--species {
+  fill: rgba(4, 120, 87, 0.15);
+}
+
+.kinship-rank-badge--mystery {
+  fill: rgba(37, 99, 235, 0.2);
+}
+
+.kinship-rank-text {
+  font-family: var(--encore-font-ui);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: var(--encore-text);
+  pointer-events: none;
+}
+
+.kinship-status-badge--shared {
+  fill: var(--encore-accent);
+}
+
+.kinship-status-badge--shared + .kinship-status-text {
+  fill: #ffffff;
+}
+
+.kinship-status-badge--guessed {
+  fill: var(--encore-surface-elevated);
+}
+
+.kinship-status-badge--guessed + .kinship-status-text {
+  fill: var(--encore-muted);
+}
+
+.kinship-status-badge--target {
+  fill: var(--encore-success);
+}
+
+.kinship-status-badge--target + .kinship-status-text {
+  fill: #ffffff;
+}
+
+.kinship-status-text {
+  font-family: var(--encore-font-ui);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+.kinship-node-title {
+  font-family: var(--encore-font-display);
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--encore-text);
+  pointer-events: none;
+}
+
+.kinship-node-title--species {
+  font-family: var(--encore-font-ui);
+  font-size: 13.5px;
+  font-weight: 700;
+  fill: var(--encore-ink);
+}
+
+.kinship-node-scientific {
+  font-family: var(--encore-font-ui);
+  font-size: 11px;
+  font-style: italic;
+  fill: var(--encore-muted);
+  pointer-events: none;
+}
+
+.kinship-mystery-emblem {
+  fill: var(--encore-accent);
+}
+
+.kinship-mystery-emblem-text {
+  font-family: var(--encore-font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  fill: #ffffff;
+  pointer-events: none;
+}
+
+/* ── Branch Connector Lines ── */
+
+.kinship-branch {
+  transition: stroke 0.2s ease, stroke-width 0.2s ease;
+}
+
+.kinship-branch--shared {
+  stroke-width: 3px;
+}
+
+.kinship-branch--diverged {
+  stroke: var(--encore-border);
+  stroke-width: 2px;
+}
+
+.kinship-branch--mystery {
+  stroke-width: 2.5px;
+  animation: kinship-dash-pulse 1.8s linear infinite;
+}
+
+@keyframes kinship-pulse-border {
+  0%, 100% {
+    stroke-opacity: 0.7;
+  }
+  50% {
+    stroke-opacity: 1;
+  }
+}
+
+@keyframes kinship-dash-pulse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 20;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinship-node-card--mystery .kinship-card-bg,
+  .kinship-branch--mystery {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .kinship-tree-canvas-container {
+    height: 400px;
+  }
+  .kinship-tree-toolbar {
+    padding: 0.35rem 0.5rem;
+  }
+  .kinship-tree-btn {
+    font-size: 0.75rem;
+    min-height: 30px;
+    padding: 0.2rem 0.5rem;
+  }
+}
