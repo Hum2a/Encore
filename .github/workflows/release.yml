@@ -41,6 +41,8 @@ jobs:
     name: Herald release board
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/v')
+    env:
+      RELEASE_BOARD_APPROVED_SECRET: ${{ secrets.RELEASE_BOARD_APPROVED }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -53,7 +55,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         continue-on-error: true
       - name: Publish What's New (when approved)
-        if: ${{ vars.RELEASE_BOARD_AUTO_APPROVE == 'true' || secrets.RELEASE_BOARD_APPROVED == '1' }}
+        if: vars.RELEASE_BOARD_AUTO_APPROVE == 'true' || vars.RELEASE_BOARD_APPROVED == '1' || env.RELEASE_BOARD_APPROVED_SECRET == '1'
         run: npm run release:board -- --approve
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

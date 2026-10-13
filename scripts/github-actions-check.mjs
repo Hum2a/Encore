@@ -214,6 +214,22 @@ function auditWorkflowFiles() {
         continue;
       }
 
+      // Validate that `secrets.` is never referenced in an `if:` conditional (disallowed by GitHub Actions)
+      const secretInIfRegex = /^\s*if:\s*.*?\bsecrets\.[a-zA-Z0-9_]+/m;
+      if (secretInIfRegex.test(content)) {
+        console.log(
+          `${FAIL_BADGE} ${relPath}: Uses secrets in an 'if:' conditional (forbidden by GitHub Actions)`,
+        );
+        recordResult(
+          relPath,
+          'fail',
+          Date.now() - started,
+          "Secrets not allowed in 'if:' conditionals",
+        );
+        allValid = false;
+        continue;
+      }
+
       const scriptSummary =
         referencedScripts.length > 0
           ? ` (${referencedScripts.length} npm script call(s) verified)`
