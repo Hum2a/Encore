@@ -66,8 +66,7 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     family: 'letter-guess',
     genre: 'Letter mark',
     blurb: 'Guess the hidden word. Marks tell you which letters land and which miss.',
-    status: 'beta',
-    betaFlag: 'catalog.glyph',
+    status: 'live',
   },
   {
     id: 'glyph-duo',
@@ -75,8 +74,7 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     family: 'letter-guess',
     genre: 'Letter mark',
     blurb: 'One guess marks two hidden words at once.',
-    status: 'beta',
-    betaFlag: 'catalog.glyph',
+    status: 'live',
   },
   {
     id: 'glyph-trio',
@@ -84,8 +82,7 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     family: 'letter-guess',
     genre: 'Letter mark',
     blurb: 'One guess marks three hidden words at once.',
-    status: 'beta',
-    betaFlag: 'catalog.glyph',
+    status: 'live',
   },
   {
     id: 'glyph-quad',
@@ -93,8 +90,7 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     family: 'letter-guess',
     genre: 'Letter mark',
     blurb: 'One guess marks four hidden words at once.',
-    status: 'beta',
-    betaFlag: 'catalog.glyph',
+    status: 'live',
   },
   {
     id: 'glyph-quint',
@@ -102,8 +98,7 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     family: 'letter-guess',
     genre: 'Letter mark',
     blurb: 'One guess marks five hidden words at once.',
-    status: 'beta',
-    betaFlag: 'catalog.glyph',
+    status: 'live',
   },
   {
     id: 'glyph-hex',
@@ -111,8 +106,7 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     family: 'letter-guess',
     genre: 'Letter mark',
     blurb: 'One guess marks six hidden words at once.',
-    status: 'beta',
-    betaFlag: 'catalog.glyph',
+    status: 'live',
   },
   {
     id: 'glyph-sept',
@@ -120,8 +114,7 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     family: 'letter-guess',
     genre: 'Letter mark',
     blurb: 'One guess marks seven hidden words at once.',
-    status: 'beta',
-    betaFlag: 'catalog.glyph',
+    status: 'live',
   },
   {
     id: 'glyph-octo',
@@ -129,8 +122,7 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     family: 'letter-guess',
     genre: 'Letter mark',
     blurb: 'One guess marks eight hidden words at once.',
-    status: 'beta',
-    betaFlag: 'catalog.glyph',
+    status: 'live',
   },
   {
     id: 'stitch',

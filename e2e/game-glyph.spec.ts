@@ -108,10 +108,11 @@ test.describe('Glyph home families', () => {
   });
 });
 
-test.describe('Glyph beta lock', () => {
-  test('locks daily for non-testers', async ({ page }) => {
+test.describe('Glyph public access', () => {
+  test('public daily access without beta lock', async ({ page }) => {
     await page.goto('/glyph');
-    await expect(page.getByText('This game is in closed beta.')).toBeVisible({ timeout: 30_000 });
+    await waitForGlyphBoard(page);
+    await expect(page.getByText('This game is in closed beta.')).toHaveCount(0);
   });
 });
 

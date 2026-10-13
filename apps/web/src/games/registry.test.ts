@@ -77,9 +77,9 @@ describe('PLAYER_CATALOG coming soon scaffolding', () => {
     ]);
     for (const id of letters) {
       const entry = listPlayerGames().find((g) => g.id === id);
-      expect(entry?.status).toBe('beta');
-      expect(entry?.betaFlag).toBe('catalog.glyph');
-      expect(isCatalogEntryUnlocked(entry!, false)).toBe(false);
+      expect(entry?.status).toBe('live');
+      expect(entry?.betaFlag).toBeUndefined();
+      expect(isCatalogEntryUnlocked(entry!, false)).toBe(true);
     }
     expect(listPlayerGamesByFamily('grid-logic').some((g) => g.id === 'stitch')).toBe(true);
   });

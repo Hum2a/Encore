@@ -4,7 +4,7 @@ Encore **Glyph** - letter-mark dailies (classic / Duo / Trio). Own IP.
 
 ## Status
 
-Beta (`catalog.glyph`). Variants share one engine; each has its own `gameId`.
+Live. Variants share one engine; each has its own `gameId`.
 
 | Preset  | Id           | Boards | Guesses |
 | ------- | ------------ | ------ | ------- |

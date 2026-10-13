@@ -27,7 +27,7 @@ export const BETA_FLAGS: readonly BetaFlagDef[] = [
   {
     id: 'catalog.glyph',
     description: 'Glyph letter-mark family (classic, Duo, Trio)',
-    status: 'beta',
+    status: 'public',
   },
   {
     id: 'catalog.polar',

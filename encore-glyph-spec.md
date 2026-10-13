@@ -1,7 +1,7 @@
 # Encore - Glyph Game Specification
 
 > Implements the `GameModule` contract. **Own genre / own puzzles** - public-domain letter marking (Mastermind-style); no third-party names, lists, colours, or puzzle feeds. See [ADR 0003](docs/decisions/0003-own-generated-vs-mirror.md) and [ADR 0020](docs/decisions/0020-letter-guess-family.md).
-> **generatorVersion:** 2 · **Status:** beta (`catalog.glyph`)
+> **generatorVersion:** 2 · **Status:** live
 
 ---
 

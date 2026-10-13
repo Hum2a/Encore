@@ -16,6 +16,8 @@ import {
   getTaxon,
   initPlay,
   kinshipGameModule as game,
+  kinshipScoreLabel,
+  kinshipShareGrid,
   kinshipShareText,
   nextHint,
   resolveAnimalName,
@@ -270,14 +272,44 @@ describe('play', () => {
   it('shares spoiler-free feedback and includes hint usage', () => {
     const initial = initPlay(puzzleFor('Lion'));
     expect(kinshipShareText(initial, 'Practice')).toBeUndefined();
-    const win = guess(
-      applyMove(guess(initial, 'Tiger').state, { type: 'hint' }).state,
-      'Lion',
-    ).state;
+    const withHint = applyMove(initial, { type: 'hint' }).state;
+    const win = guess(guess(withHint, 'Tiger').state, 'Lion').state;
+    expect(kinshipScoreLabel(win)).toBe('2/20');
+    expect(kinshipShareGrid(win)).toBe('🟥🎯');
+
     const text = kinshipShareText(win, '2026-10-09');
+    expect(text).toBeDefined();
     expect(text).toContain('2/20');
-    expect(text).toContain('genus > Found');
+    expect(text).toContain('Hints: 1');
+    expect(text).toContain('🟥🎯');
+    expect(text).toContain('Cladistic depth: Species (7/7)');
     expect(text).not.toContain('Lion');
     expect(text).not.toContain('Panthera');
+
+    const gaveUpAfterGuess = applyMove(guess(initial, 'Tiger').state, { type: 'give-up' }).state;
+    const gaveUpText = kinshipShareText(gaveUpAfterGuess, '2026-10-09');
+    expect(gaveUpText).toContain('X/20');
+    expect(gaveUpText).toContain('🟥');
+    expect(gaveUpText).toContain('Deepest rank: Genus (6/7)');
+
+    const gaveUpEmpty = applyMove(initial, { type: 'give-up' }).state;
+    expect(kinshipShareText(gaveUpEmpty, 'Practice')).toContain('Gave up');
+  });
+
+  it('maps each guess to a single color based on closeness in a scalable one-line grid', () => {
+    let state = initPlay(puzzleFor('Lion'));
+    state = guess(state, 'Monarch butterfly').state;
+    state = guess(state, 'Common frog').state;
+    state = guess(state, 'Human').state;
+    state = guess(state, 'Grey wolf').state;
+    state = guess(state, 'Domestic cat').state;
+    state = guess(state, 'Tiger').state;
+    state = guess(state, 'Lion').state;
+
+    expect(kinshipShareGrid(state)).toBe('🟦🟪🟩🟨🟧🟥🎯');
+    const text = kinshipShareText(state, '2026-10-13');
+    expect(text).toContain('7/20');
+    expect(text).toContain('🟦🟪🟩🟨🟧🟥🎯');
+    expect(text).toContain('Cladistic depth: Species (7/7)');
   });
 });
