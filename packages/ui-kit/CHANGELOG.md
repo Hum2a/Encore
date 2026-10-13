@@ -1,5 +1,12 @@
 # @encore/ui-kit
 
+## 0.2.0
+
+### Patch Changes
+
+- Updated dependencies [86e9a30]
+  - @encore/shared@0.2.0
+
 ## 0.1.0
 
 ### Minor Changes
