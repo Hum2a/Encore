@@ -1,10 +1,4 @@
-import {
-  getAnimal,
-  revealedLineage,
-  visibleTree,
-  type KinshipPlayState,
-  type TaxonRank,
-} from '@encore/game-kinship';
+import { getAnimal, getTaxon, type KinshipPlayState, type TaxonRank } from '@encore/game-kinship';
 
 export type TreeOrientation = 'vertical' | 'horizontal';
 
@@ -22,6 +16,7 @@ export interface KinshipTreeNode {
   parentId: string | null;
   children: KinshipTreeNode[];
   rankIndex: number;
+  depth: number;
   width: number;
   height: number;
   subtreeBreadth: number;
@@ -56,21 +51,45 @@ const CARD_HEIGHT_SPECIES = 62;
 
 const GAP_BREADTH_V = 28;
 const GAP_BREADTH_H = 24;
-const LEVEL_PITCH_V = 110;
-const LEVEL_PITCH_H = 220;
+const LEVEL_PITCH_V = 104;
+const LEVEL_PITCH_H = 210;
 const CANVAS_PADDING = 48;
 
 /**
- * Builds an n-ary tree of visible taxa plus the mystery animal placeholder.
+ * Builds a simplified phylogenetic cladogram tree where:
+ * 1. Only actual divergence taxa (shared groups of given guesses) and the root are shown on the spine.
+ * 2. Intermediate single-child taxa between the root and deepest revealed shared group are omitted.
+ * 3. Each guessed species connects directly to its most recent shared family/group.
+ * 4. The mystery animal (target) hangs off the deepest revealed shared group.
  */
 export function buildKinshipTree(state: KinshipPlayState): KinshipTreeNode | null {
-  const nodes = visibleTree(state);
-  if (!nodes.length) return null;
+  const target = getAnimal(state.puzzle.targetId);
 
-  const known = revealedLineage(state);
-  const tip = known[known.length - 1];
+  // 1. Spine candidates: only non-species taxa along the target animal's lineage
+  const candidateSpineIds = target.lineage.filter((id) => id !== target.id);
+  if (candidateSpineIds.length === 0) return null;
 
-  // Map guesses for index lookup (1-based)
+  const rootTaxonId = candidateSpineIds[0]!;
+
+  // 2. Collect divergence taxa IDs from guesses, hints, and root
+  const divergenceTaxaIds = new Set<string>();
+  divergenceTaxaIds.add(rootTaxonId);
+
+  for (const guess of state.guesses) {
+    if (guess.animalId !== target.id) {
+      divergenceTaxaIds.add(guess.sharedTaxonId);
+    }
+  }
+
+  for (const hintId of state.hints) {
+    divergenceTaxaIds.add(hintId);
+  }
+
+  // Filter candidate spine down to ONLY the kept divergence taxa, preserving biological order
+  const keptSpineIds = candidateSpineIds.filter((id) => divergenceTaxaIds.has(id));
+  const deepestSpineId = keptSpineIds[keptSpineIds.length - 1]!;
+
+  // 3. Map guesses for fast lookup (1-based index)
   const guessMap = new Map<string, number>();
   state.guesses.forEach((g, idx) => {
     if (!guessMap.has(g.animalId)) {
@@ -80,38 +99,28 @@ export function buildKinshipTree(state: KinshipPlayState): KinshipTreeNode | nul
 
   const nodeMap = new Map<string, KinshipTreeNode>();
 
-  for (const taxon of nodes) {
-    const isSpecies = taxon.rank === 'species';
-    let commonName: string | undefined;
-    let scientificName: string | undefined;
-    if (isSpecies) {
-      try {
-        const animal = getAnimal(taxon.id);
-        commonName = animal.name;
-        scientificName = animal.scientificName;
-      } catch {
-        commonName = taxon.name;
-      }
-    }
+  // 4. Create nodes for the shared spine
+  for (let i = 0; i < keptSpineIds.length; i++) {
+    const taxonId = keptSpineIds[i]!;
+    const taxon = getTaxon(taxonId);
+    const parentId = i > 0 ? keptSpineIds[i - 1]! : null;
 
     const rankIdx = RANK_ORDER.indexOf(taxon.rank);
-    const w = isSpecies ? CARD_WIDTH_SPECIES : CARD_WIDTH_TAXON;
-    const h = isSpecies ? CARD_HEIGHT_SPECIES : CARD_HEIGHT_TAXON;
+    const w = CARD_WIDTH_TAXON;
+    const h = CARD_HEIGHT_TAXON;
 
-    nodeMap.set(taxon.id, {
-      id: taxon.id,
+    nodeMap.set(taxonId, {
+      id: taxonId,
       name: taxon.name,
-      commonName,
-      scientificName,
       rank: taxon.rank,
-      shared: taxon.shared,
-      guessed: taxon.guessed,
+      shared: true,
+      guessed: false,
       isMystery: false,
-      isTarget: state.status !== 'playing' && taxon.id === state.puzzle.targetId,
-      guessIndex: guessMap.get(taxon.id),
-      parentId: taxon.parentId,
+      isTarget: false,
+      parentId,
       children: [],
       rankIndex: rankIdx >= 0 ? rankIdx : 0,
+      depth: i,
       width: w,
       height: h,
       subtreeBreadth: 0,
@@ -120,10 +129,45 @@ export function buildKinshipTree(state: KinshipPlayState): KinshipTreeNode | nul
     });
   }
 
-  // Add Mystery Animal placeholder if playing
-  if (state.status === 'playing' && tip && nodeMap.has(tip)) {
-    const parentNode = nodeMap.get(tip)!;
-    const parentRankIdx = RANK_ORDER.indexOf(parentNode.rank as TaxonRank);
+  // 5. Create nodes for guessed species (excluding target animal if won)
+  for (const guess of state.guesses) {
+    if (guess.animalId === target.id) continue;
+    if (nodeMap.has(guess.animalId)) continue;
+
+    const animal = getAnimal(guess.animalId);
+    const parentId = guess.sharedTaxonId;
+
+    const rankIdx = RANK_ORDER.indexOf('species');
+    const w = CARD_WIDTH_SPECIES;
+    const h = CARD_HEIGHT_SPECIES;
+
+    nodeMap.set(animal.id, {
+      id: animal.id,
+      name: animal.name,
+      commonName: animal.name,
+      scientificName: animal.scientificName,
+      rank: 'species',
+      shared: false,
+      guessed: true,
+      isMystery: false,
+      isTarget: false,
+      guessIndex: guessMap.get(animal.id),
+      parentId,
+      children: [],
+      rankIndex: rankIdx,
+      depth: 0,
+      width: w,
+      height: h,
+      subtreeBreadth: 0,
+      x: 0,
+      y: 0,
+    });
+  }
+
+  // 6. Handle mystery animal / revealed target answer
+  if (state.status === 'playing') {
+    const parentNode = nodeMap.get(deepestSpineId);
+    const parentRankIdx = parentNode ? RANK_ORDER.indexOf(parentNode.rank as TaxonRank) : 0;
     const mysteryRankIdx = Math.min(6, parentRankIdx + 1);
 
     const mysteryNode: KinshipTreeNode = {
@@ -135,9 +179,10 @@ export function buildKinshipTree(state: KinshipPlayState): KinshipTreeNode | nul
       guessed: false,
       isMystery: true,
       isTarget: false,
-      parentId: tip,
+      parentId: deepestSpineId,
       children: [],
       rankIndex: mysteryRankIdx,
+      depth: 0,
       width: CARD_WIDTH_SPECIES,
       height: CARD_HEIGHT_SPECIES,
       subtreeBreadth: 0,
@@ -145,27 +190,70 @@ export function buildKinshipTree(state: KinshipPlayState): KinshipTreeNode | nul
       y: 0,
     };
     nodeMap.set('__mystery__', mysteryNode);
+  } else {
+    // Game is over (won, lost, or gave up): reveal target animal card hanging off deepest spine group
+    const rankIdx = RANK_ORDER.indexOf('species');
+    const isGuessed = guessMap.has(target.id);
+    const targetNode: KinshipTreeNode = {
+      id: target.id,
+      name: target.name,
+      commonName: target.name,
+      scientificName: target.scientificName,
+      rank: 'species',
+      shared: true,
+      guessed: isGuessed,
+      isMystery: false,
+      isTarget: true,
+      guessIndex: guessMap.get(target.id),
+      parentId: deepestSpineId,
+      children: [],
+      rankIndex: rankIdx,
+      depth: 0,
+      width: CARD_WIDTH_SPECIES,
+      height: CARD_HEIGHT_SPECIES,
+      subtreeBreadth: 0,
+      x: 0,
+      y: 0,
+    };
+    nodeMap.set(target.id, targetNode);
   }
 
-  // Connect parents and children
-  let rootNode: KinshipTreeNode | null = null;
+  // 7. Link children to parents and assign recursive depth
+  const rootId = keptSpineIds[0]!;
+  const rootNode = nodeMap.get(rootId) || null;
+  if (!rootNode) return null;
+
   for (const node of nodeMap.values()) {
+    if (node.id === rootId) continue;
     if (node.parentId && nodeMap.has(node.parentId)) {
       const parent = nodeMap.get(node.parentId)!;
       parent.children.push(node);
-    } else if (!rootNode) {
-      rootNode = node;
     }
   }
 
-  // Sort children so shared/target branch is visually distinguished or central
-  for (const node of nodeMap.values()) {
+  function finalizeTree(node: KinshipTreeNode, depth: number) {
+    node.depth = depth;
+
+    // Sort children: diverged guesses first (by guessIndex), then continuation of spine / target / mystery
     node.children.sort((a, b) => {
+      if (a.isMystery && !b.isMystery) return 1;
+      if (!a.isMystery && b.isMystery) return -1;
+      if (a.isTarget && !b.isTarget) return 1;
+      if (!a.isTarget && b.isTarget) return -1;
       if (a.shared && !b.shared) return 1;
       if (!a.shared && b.shared) return -1;
+      if (a.guessIndex !== undefined && b.guessIndex !== undefined) {
+        return a.guessIndex - b.guessIndex;
+      }
       return a.name.localeCompare(b.name);
     });
+
+    for (const child of node.children) {
+      finalizeTree(child, depth + 1);
+    }
   }
+
+  finalizeTree(rootNode, 0);
 
   return rootNode;
 }
@@ -217,7 +305,7 @@ export function layoutKinshipTree(
     startBreadth: number,
     allocatedBreadth: number,
   ) {
-    const levelCoord = CANVAS_PADDING + node.rankIndex * levelPitch;
+    const levelCoord = CANVAS_PADDING + node.depth * levelPitch;
     const centerBreadth = startBreadth + allocatedBreadth / 2;
 
     if (isVertical) {

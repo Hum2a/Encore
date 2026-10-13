@@ -137,248 +137,313 @@ export function KinshipBoard({
       {...pointerHandlers}
       className={`kinship-board${assistive ? ' kinship-board--assistive' : ''}`}
     >
-      <div className="kinship-intro">
-        <p className="kinship-eyebrow">Explore the animal family tree</p>
-        <h2>
-          {playing
-            ? 'Who is hiding on this branch?'
-            : playState.status === 'won'
-              ? 'A family resemblance.'
-              : 'Meet the mystery animal.'}
-        </h2>
-        <p>
-          Every guess reveals your closest shared classification. Find the species in{' '}
-          {puzzle.maxGuesses} guesses.
-        </p>
-      </div>
-      {playing ? (
-        <div className="kinship-search">
-          <label htmlFor={`${id}-search`}>Animal name</label>
-          <div className="kinship-search-row">
-            <input
-              ref={input}
-              id={`${id}-search`}
-              className="encore-focus-ring"
-              type="text"
-              value={query}
-              autoComplete="off"
-              maxLength={100}
-              placeholder="Try lion, frog or Apis mellifera"
-              role="combobox"
-              aria-autocomplete="list"
-              aria-expanded={suggestions.length > 0}
-              aria-controls={`${id}-suggestions`}
-              aria-describedby={`${id}-search-help`}
-              {...(active >= 0 && suggestions[active]
-                ? { 'aria-activedescendant': `${id}-option-${active}` }
-                : {})}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setSelectedId(null);
-                setActive(-1);
-                setMessage('');
-              }}
-              onKeyDown={(event) => {
-                if (event.nativeEvent.isComposing) return;
-                if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-                  event.preventDefault();
-                  if (suggestions.length)
-                    setActive((previous) =>
-                      previous < 0
-                        ? event.key === 'ArrowDown'
-                          ? 0
-                          : suggestions.length - 1
-                        : (previous + (event.key === 'ArrowDown' ? 1 : -1) + suggestions.length) %
-                          suggestions.length,
-                    );
-                } else if (event.key === 'Enter') {
-                  event.preventDefault();
-                  if (active >= 0 && suggestions[active]) choose(suggestions[active]!.id);
-                  else submit();
-                } else if (event.key === 'Escape') {
-                  setQuery('');
-                  setSelectedId(null);
-                  setActive(-1);
-                }
-              }}
-            />
-            <button
-              type="button"
-              className="encore-shell-action kinship-button encore-focus-ring"
-              disabled={!query.trim()}
-              {...buttonProps('guess')}
-            >
-              Guess
-            </button>
+      <div className="kinship-board__layout">
+        {/* Controls, Search, Clue & History Sidebar */}
+        <aside
+          className="kinship-pane kinship-pane--controls"
+          aria-label="Game controls and clue panel"
+        >
+          <div className="kinship-intro">
+            <p className="kinship-eyebrow">Explore the animal family tree</p>
+            <h2>
+              {playing
+                ? 'Who is hiding on this branch?'
+                : playState.status === 'won'
+                  ? 'A family resemblance.'
+                  : 'Meet the mystery animal.'}
+            </h2>
+            <p>
+              Every guess reveals your closest shared classification. Find the species in{' '}
+              {puzzle.maxGuesses} guesses.
+            </p>
           </div>
-          <p id={`${id}-search-help`} className="kinship-search-help">
-            {ANIMALS.length} species. Common and scientific names welcome. Use arrow keys to choose,
-            then Enter.
-          </p>
-          <ul
-            id={`${id}-suggestions`}
-            role="listbox"
-            aria-label="Animal suggestions"
-            className="kinship-suggestions"
-            hidden={!suggestions.length}
-          >
-            {suggestions.map((animal, index) => (
-              <li key={animal.id} role="presentation">
+
+          {playing ? (
+            <div className="kinship-search">
+              <label htmlFor={`${id}-search`}>Animal name</label>
+              <div className="kinship-search-row">
+                <input
+                  ref={input}
+                  id={`${id}-search`}
+                  className="encore-focus-ring"
+                  type="text"
+                  value={query}
+                  autoComplete="off"
+                  maxLength={100}
+                  placeholder="Try lion, frog or Apis mellifera"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded={suggestions.length > 0}
+                  aria-controls={`${id}-suggestions`}
+                  aria-describedby={`${id}-search-help`}
+                  {...(active >= 0 && suggestions[active]
+                    ? { 'aria-activedescendant': `${id}-option-${active}` }
+                    : {})}
+                  onChange={(event) => {
+                    setQuery(event.target.value);
+                    setSelectedId(null);
+                    setActive(-1);
+                    setMessage('');
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.nativeEvent.isComposing) return;
+                    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                      event.preventDefault();
+                      if (suggestions.length)
+                        setActive((previous) =>
+                          previous < 0
+                            ? event.key === 'ArrowDown'
+                              ? 0
+                              : suggestions.length - 1
+                            : (previous +
+                                (event.key === 'ArrowDown' ? 1 : -1) +
+                                suggestions.length) %
+                              suggestions.length,
+                        );
+                    } else if (event.key === 'Enter') {
+                      event.preventDefault();
+                      if (active >= 0 && suggestions[active]) choose(suggestions[active]!.id);
+                      else submit();
+                    } else if (event.key === 'Escape') {
+                      setQuery('');
+                      setSelectedId(null);
+                      setActive(-1);
+                    }
+                  }}
+                />
                 <button
                   type="button"
-                  role="option"
-                  aria-selected={active === index}
-                  id={`${id}-option-${index}`}
-                  className="encore-focus-ring"
-                  {...buttonProps(`select:${animal.id}`)}
+                  className="encore-shell-action kinship-button encore-focus-ring"
+                  disabled={!query.trim()}
+                  {...buttonProps('guess')}
                 >
-                  <strong>{animal.name}</strong>
-                  <i>{animal.scientificName}</i>
-                  {playState.guesses.some((guess) => guess.animalId === animal.id) && (
-                    <small>Already guessed</small>
-                  )}
+                  Guess
                 </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : (
-        <div className="kinship-answer" role="status">
-          <h3>{getAnimal(puzzle.targetId).name}</h3>
-          <p>
-            <i>{getAnimal(puzzle.targetId).scientificName}</i>
-          </p>
-          <p>
-            {playState.status === 'won'
-              ? `Found in ${playState.guesses.length} guesses.`
-              : playState.gaveUp
-                ? 'You revealed the answer.'
-                : 'All guesses used.'}{' '}
-            Hints used: {playState.hints.length}.
-          </p>
-          <a
-            className="encore-focus-ring"
-            href={`https://www.gbif.org/species/${puzzle.targetId}`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Explore this species on GBIF
-          </a>
-        </div>
-      )}
-      <p className="kinship-feedback" id={`${id}-feedback`} role="status" aria-live="polite">
-        {message || resultMessage}
-      </p>
-      <div className="kinship-clue" role="status" aria-live="polite">
-        <span>Closest revealed group</span>
-        <strong>{best.name}</strong>
-        <small>
-          {best.rank} / {puzzle.maxGuesses - playState.guesses.length} guesses left /{' '}
-          {playState.hints.length} hints
-        </small>
-      </div>
-      <div className="kinship-view-controls" role="group" aria-label="Feedback view">
-        <button
-          type="button"
-          aria-pressed={view === 'tree'}
-          className="kinship-button encore-focus-ring"
-          {...buttonProps('tree')}
-        >
-          Tree
-        </button>
-        <button
-          type="button"
-          aria-pressed={view === 'table'}
-          className="kinship-button encore-focus-ring"
-          {...buttonProps('table')}
-        >
-          Table
-        </button>
-      </div>
-      {view === 'tree' ? (
-        <KinshipSvgTree state={playState} />
-      ) : (
-        <div className="kinship-table-wrap">
-          <table className="kinship-table">
-            <caption>Guess history</caption>
-            <thead>
-              <tr>
-                <th scope="col">Guess</th>
-                <th scope="col">Animal</th>
-                <th scope="col">Closest shared group</th>
-              </tr>
-            </thead>
-            <tbody>
-              {playState.guesses.map((guess, index) => (
-                <tr key={guess.animalId}>
-                  <td>{index + 1}</td>
-                  <th scope="row">{getAnimal(guess.animalId).name}</th>
-                  <td>
-                    {getTaxon(guess.sharedTaxonId).name}
-                    <small>
-                      {getTaxon(guess.sharedTaxonId).rank}
-                      {guess.correct ? ' / found' : ''}
-                    </small>
-                  </td>
-                </tr>
-              ))}
-              {!playState.guesses.length && (
-                <tr>
-                  <td colSpan={3}>Your guesses will appear here.</td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      )}
-      {playing && (
-        <div className="kinship-give-up">
-          {confirmGiveUp ? (
-            <>
-              <p>Reveal the animal and end this round?</p>
-              <button
-                type="button"
-                className="kinship-button encore-focus-ring"
-                {...buttonProps('confirm')}
+              </div>
+              <p id={`${id}-search-help`} className="kinship-search-help">
+                {ANIMALS.length} species. Common and scientific names welcome. Use arrow keys to
+                choose, then Enter.
+              </p>
+              <ul
+                id={`${id}-suggestions`}
+                role="listbox"
+                aria-label="Animal suggestions"
+                className="kinship-suggestions"
+                hidden={!suggestions.length}
               >
-                Reveal and finish
-              </button>
-              <button
-                type="button"
-                className="kinship-button encore-focus-ring"
-                {...buttonProps('cancel')}
-              >
-                Keep playing
-              </button>
-            </>
+                {suggestions.map((animal, index) => (
+                  <li key={animal.id} role="presentation">
+                    <button
+                      type="button"
+                      role="option"
+                      aria-selected={active === index}
+                      id={`${id}-option-${index}`}
+                      className="encore-focus-ring"
+                      {...buttonProps(`select:${animal.id}`)}
+                    >
+                      <strong>{animal.name}</strong>
+                      <i>{animal.scientificName}</i>
+                      {playState.guesses.some((guess) => guess.animalId === animal.id) && (
+                        <small>Already guessed</small>
+                      )}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ) : (
-            <button
-              type="button"
-              className="kinship-button encore-focus-ring"
-              {...buttonProps('give-up')}
+            <div className="kinship-answer" role="status">
+              <h3>{getAnimal(puzzle.targetId).name}</h3>
+              <p>
+                <i>{getAnimal(puzzle.targetId).scientificName}</i>
+              </p>
+              <p>
+                {playState.status === 'won'
+                  ? `Found in ${playState.guesses.length} guesses.`
+                  : playState.gaveUp
+                    ? 'You revealed the answer.'
+                    : 'All guesses used.'}{' '}
+                Hints used: {playState.hints.length}.
+              </p>
+              <a
+                className="encore-focus-ring"
+                href={`https://www.gbif.org/species/${puzzle.targetId}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Explore this species on GBIF
+              </a>
+            </div>
+          )}
+
+          <p className="kinship-feedback" id={`${id}-feedback`} role="status" aria-live="polite">
+            {message || resultMessage}
+          </p>
+
+          <div className="kinship-clue" role="status" aria-live="polite">
+            <span>Closest revealed group</span>
+            <strong>{best.name}</strong>
+            <small>
+              {best.rank} / {puzzle.maxGuesses - playState.guesses.length} guesses left /{' '}
+              {playState.hints.length} hints
+            </small>
+          </div>
+
+          {/* Previous Guesses Summary Trail */}
+          {playState.guesses.length > 0 && (
+            <div className="kinship-history-feed" aria-label="Previous guesses summary">
+              <div className="kinship-history-feed__header">
+                <span className="kinship-history-feed__title">Guesses Made</span>
+                <span className="kinship-history-feed__badge">
+                  {playState.guesses.length} / {puzzle.maxGuesses}
+                </span>
+              </div>
+              <ul className="kinship-history-feed__list">
+                {playState.guesses.map((g, idx) => {
+                  const animal = getAnimal(g.animalId);
+                  const taxon = getTaxon(g.sharedTaxonId);
+                  return (
+                    <li key={g.animalId} className="kinship-history-feed__item">
+                      <span className="kinship-history-feed__num">#{idx + 1}</span>
+                      <div className="kinship-history-feed__info">
+                        <strong>{animal.name}</strong>
+                        <small>
+                          {g.correct ? 'Target species' : `${taxon.rank} ${taxon.name}`}
+                        </small>
+                      </div>
+                      <span
+                        className={`kinship-history-feed__status ${g.correct ? 'kinship-history-feed__status--won' : ''}`}
+                      >
+                        {g.correct ? 'Solved' : taxon.rank}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+
+          {playing && (
+            <div className="kinship-give-up">
+              {confirmGiveUp ? (
+                <>
+                  <p>Reveal the animal and end this round?</p>
+                  <button
+                    type="button"
+                    className="kinship-button encore-focus-ring"
+                    {...buttonProps('confirm')}
+                  >
+                    Reveal and finish
+                  </button>
+                  <button
+                    type="button"
+                    className="kinship-button encore-focus-ring"
+                    {...buttonProps('cancel')}
+                  >
+                    Keep playing
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  className="kinship-button encore-focus-ring"
+                  {...buttonProps('give-up')}
+                >
+                  Give up
+                </button>
+              )}
+              {!nextHint(playState) && (
+                <small>All classification hints revealed. Find the exact species.</small>
+              )}
+            </div>
+          )}
+
+          {revealSolution && playing && <p>Developer answer: {getAnimal(puzzle.targetId).name}</p>}
+        </aside>
+
+        {/* Cladogram & Table View Stage */}
+        <section className="kinship-pane kinship-pane--stage" aria-label="Evolutionary tree view">
+          <div className="kinship-stage-header">
+            <div className="kinship-stage-title">
+              <h3>{view === 'tree' ? 'Phylogenetic Cladogram' : 'Guess History Table'}</h3>
+              <small>
+                {view === 'tree'
+                  ? 'Interactive evolutionary hierarchy showing shared divergences'
+                  : 'Tabular comparison of species and taxonomic classifications'}
+              </small>
+            </div>
+            <div className="kinship-view-controls" role="group" aria-label="Feedback view">
+              <button
+                type="button"
+                aria-pressed={view === 'tree'}
+                className="kinship-button encore-focus-ring"
+                {...buttonProps('tree')}
+              >
+                Tree
+              </button>
+              <button
+                type="button"
+                aria-pressed={view === 'table'}
+                className="kinship-button encore-focus-ring"
+                {...buttonProps('table')}
+              >
+                Table
+              </button>
+            </div>
+          </div>
+
+          {view === 'tree' ? (
+            <KinshipSvgTree state={playState} />
+          ) : (
+            <div className="kinship-table-wrap">
+              <table className="kinship-table">
+                <caption>Guess history</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Guess</th>
+                    <th scope="col">Animal</th>
+                    <th scope="col">Closest shared group</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {playState.guesses.map((guess, index) => (
+                    <tr key={guess.animalId}>
+                      <td>{index + 1}</td>
+                      <th scope="row">{getAnimal(guess.animalId).name}</th>
+                      <td>
+                        {getTaxon(guess.sharedTaxonId).name}
+                        <small>
+                          {getTaxon(guess.sharedTaxonId).rank}
+                          {guess.correct ? ' / found' : ''}
+                        </small>
+                      </td>
+                    </tr>
+                  ))}
+                  {!playState.guesses.length && (
+                    <tr>
+                      <td colSpan={3}>Your guesses will appear here.</td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          <p className="kinship-source">
+            Classifications:{' '}
+            <a
+              className="encore-focus-ring"
+              href={TAXONOMY_SOURCE.url}
+              target="_blank"
+              rel="noreferrer"
             >
-              Give up
-            </button>
-          )}
-          {!nextHint(playState) && (
-            <small>All classification hints revealed. Find the exact species.</small>
-          )}
-        </div>
-      )}
-      {revealSolution && playing && <p>Developer answer: {getAnimal(puzzle.targetId).name}</p>}
-      <p className="kinship-source">
-        Classifications:{' '}
-        <a
-          className="encore-focus-ring"
-          href={TAXONOMY_SOURCE.url}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {TAXONOMY_SOURCE.name}
-        </a>{' '}
-        ({TAXONOMY_SOURCE.license}). Frozen {TAXONOMY_SOURCE.retrieved}. Only available ranks are
-        shown; classifications can differ between sources.
-      </p>
+              {TAXONOMY_SOURCE.name}
+            </a>{' '}
+            ({TAXONOMY_SOURCE.license}). Frozen {TAXONOMY_SOURCE.retrieved}. Only available ranks
+            are shown; classifications can differ between sources.
+          </p>
+        </section>
+      </div>
     </div>
   );
 }

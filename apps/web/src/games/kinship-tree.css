@@ -86,7 +86,9 @@
   fill: var(--encore-surface);
   stroke: var(--encore-border);
   stroke-width: 1px;
-  transition: stroke 0.2s ease, stroke-width 0.2s ease;
+  transition:
+    stroke 0.2s ease,
+    stroke-width 0.2s ease;
 }
 
 .kinship-node-card--shared .kinship-card-bg {
@@ -234,7 +236,9 @@
 /* ── Branch Connector Lines ── */
 
 .kinship-branch {
-  transition: stroke 0.2s ease, stroke-width 0.2s ease;
+  transition:
+    stroke 0.2s ease,
+    stroke-width 0.2s ease;
 }
 
 .kinship-branch--shared {
@@ -252,7 +256,8 @@
 }
 
 @keyframes kinship-pulse-border {
-  0%, 100% {
+  0%,
+  100% {
     stroke-opacity: 0.7;
   }
   50% {
@@ -287,5 +292,11 @@
     font-size: 0.75rem;
     min-height: 30px;
     padding: 0.2rem 0.5rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .kinship-tree-canvas-container {
+    height: clamp(560px, 68vh, 760px);
   }
 }

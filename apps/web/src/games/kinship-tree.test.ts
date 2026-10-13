@@ -98,6 +98,105 @@ describe('kinship-tree layout and construction', () => {
     }
   });
 
+  it('condenses tree to most recent shared family for a single guess, pruning intermediate ranks', () => {
+    const singleGuessState: KinshipPlayState = {
+      puzzle: {
+        version: 1,
+        taxonomyVersion: 1,
+        targetId: '5219404', // Lion
+        difficulty: 'easy',
+        maxGuesses: 20,
+      },
+      guesses: [
+        {
+          animalId: '2435270', // Cheetah (shares Felidae)
+          sharedTaxonId: '9703', // Felidae
+          correct: false,
+        },
+      ],
+      hints: [],
+      status: 'playing',
+      gaveUp: false,
+    };
+
+    const root = buildKinshipTree(singleGuessState);
+    expect(root).not.toBeNull();
+    expect(root?.name).toBe('Animalia');
+
+    // Animalia connects directly to Felidae (skips Chordata, Mammalia, Carnivora)
+    expect(root?.children).toHaveLength(1);
+    const felidae = root!.children[0]!;
+    expect(felidae.name).toBe('Felidae');
+    expect(felidae.rank).toBe('family');
+
+    // Felidae has Cheetah (guess) and Mystery animal directly as children (skips Acinonyx)
+    expect(felidae.children).toHaveLength(2);
+    const [cheetah, mystery] = felidae.children;
+    expect(cheetah?.name).toBe('Cheetah');
+    expect(cheetah?.parentId).toBe('9703');
+    expect(cheetah?.guessed).toBe(true);
+    expect(cheetah?.guessIndex).toBe(1);
+
+    expect(mystery?.id).toBe('__mystery__');
+    expect(mystery?.parentId).toBe('9703');
+    expect(mystery?.isMystery).toBe(true);
+
+    // Verify pruned ranks are nowhere in the tree
+    const allNodeNames: string[] = [];
+    const collect = (n: typeof root) => {
+      if (!n) return;
+      allNodeNames.push(n.name);
+      n.children.forEach(collect);
+    };
+    collect(root);
+
+    expect(allNodeNames).toEqual(['Animalia', 'Felidae', 'Cheetah', 'Mystery animal']);
+    expect(allNodeNames).not.toContain('Chordata');
+    expect(allNodeNames).not.toContain('Mammalia');
+    expect(allNodeNames).not.toContain('Carnivora');
+    expect(allNodeNames).not.toContain('Acinonyx');
+  });
+
+  it('supports multiple guesses sharing the same family divergence point', () => {
+    const multiFamilyState: KinshipPlayState = {
+      puzzle: {
+        version: 1,
+        taxonomyVersion: 1,
+        targetId: '5219404', // Lion
+        difficulty: 'easy',
+        maxGuesses: 20,
+      },
+      guesses: [
+        {
+          animalId: '2435270', // Cheetah (Felidae)
+          sharedTaxonId: '9703',
+          correct: false,
+        },
+        {
+          animalId: '2435035', // Domestic cat (Felidae)
+          sharedTaxonId: '9703',
+          correct: false,
+        },
+      ],
+      hints: [],
+      status: 'playing',
+      gaveUp: false,
+    };
+
+    const root = buildKinshipTree(multiFamilyState);
+    expect(root?.children).toHaveLength(1);
+    const felidae = root!.children[0]!;
+    expect(felidae.name).toBe('Felidae');
+
+    // Cheetah, Domestic cat, and Mystery animal all hang directly under Felidae
+    expect(felidae.children).toHaveLength(3);
+    expect(felidae.children.map((c) => c.name)).toEqual([
+      'Cheetah',
+      'Domestic cat',
+      'Mystery animal',
+    ]);
+  });
+
   it('reveals target node when puzzle is won or ended', () => {
     const wonState: KinshipPlayState = {
       ...mockState,
@@ -130,5 +229,38 @@ describe('kinship-tree layout and construction', () => {
     expect(lion).not.toBeNull();
     expect(lion?.isTarget).toBe(true);
     expect(lion?.commonName).toBe('Lion');
+    expect(lion?.guessed).toBe(true);
+  });
+
+  it('reveals target node with answer status when given up', () => {
+    const gaveUpState: KinshipPlayState = {
+      puzzle: {
+        version: 1,
+        taxonomyVersion: 1,
+        targetId: '5219404', // Lion
+        difficulty: 'easy',
+        maxGuesses: 20,
+      },
+      guesses: [
+        {
+          animalId: '2435270', // Cheetah (Felidae)
+          sharedTaxonId: '9703',
+          correct: false,
+        },
+      ],
+      hints: [],
+      status: 'lost',
+      gaveUp: true,
+    };
+
+    const root = buildKinshipTree(gaveUpState);
+    expect(root).not.toBeNull();
+    const felidae = root!.children[0]!;
+    expect(felidae.name).toBe('Felidae');
+    expect(felidae.children).toHaveLength(2);
+    expect(felidae.children[0]?.name).toBe('Cheetah');
+    expect(felidae.children[1]?.name).toBe('Lion');
+    expect(felidae.children[1]?.isTarget).toBe(true);
+    expect(felidae.children[1]?.guessed).toBe(false);
   });
 });

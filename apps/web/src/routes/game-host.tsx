@@ -1569,7 +1569,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
         <main className={`${shellPrefix}-shell__main`}>
           <div
-            className={`${shellPrefix}-shell__panel${isGlyph ? ` ${shellPrefix}-shell__panel--glyph` : ''} encore-enter encore-enter-delay-3`}
+            className={`${shellPrefix}-shell__panel${isGlyph ? ` ${shellPrefix}-shell__panel--glyph` : ''}${isKinship ? ` ${shellPrefix}-shell__panel--kinship` : ''} encore-enter encore-enter-delay-3`}
           >
             <div className={`${shellPrefix}-shell__meta`} role="status" aria-label="Puzzle details">
               <span className="play-meta-tag play-meta-tag--mode">{playModeLabel}</span>

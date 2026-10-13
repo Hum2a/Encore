@@ -25,10 +25,7 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
   const dragStart = useRef({ x: 0, y: 0, panX: 0, panY: 0 });
 
   const treeRoot = useMemo(() => buildKinshipTree(state), [state]);
-  const layout = useMemo(
-    () => layoutKinshipTree(treeRoot, orientation),
-    [treeRoot, orientation],
-  );
+  const layout = useMemo(() => layoutKinshipTree(treeRoot, orientation), [treeRoot, orientation]);
 
   // Fit to screen helper
   const fitView = useCallback(() => {
@@ -55,8 +52,7 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
   const focusTarget = useCallback(() => {
     if (!containerRef.current) return;
     const targetNode =
-      layout.nodes.find((n) => n.isMystery || n.isTarget) ||
-      layout.nodes[layout.nodes.length - 1];
+      layout.nodes.find((n) => n.isMystery || n.isTarget) || layout.nodes[layout.nodes.length - 1];
     if (!targetNode) return;
 
     const rect = containerRef.current.getBoundingClientRect();
@@ -233,9 +229,7 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
           <button
             type="button"
             className="kinship-tree-btn kinship-tree-btn--toggle encore-focus-ring"
-            onClick={() =>
-              setOrientation((o) => (o === 'vertical' ? 'horizontal' : 'vertical'))
-            }
+            onClick={() => setOrientation((o) => (o === 'vertical' ? 'horizontal' : 'vertical'))}
             aria-label={`Switch to ${orientation === 'vertical' ? 'horizontal' : 'vertical'} orientation`}
             title="Toggle orientation"
           >
@@ -254,31 +248,15 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
         onPointerCancel={onPointerUp}
         onWheel={onWheel}
       >
-        <svg
-          className="kinship-tree-svg"
-          width="100%"
-          height="100%"
-          aria-hidden="true"
-        >
+        <svg className="kinship-tree-svg" width="100%" height="100%" aria-hidden="true">
           <defs>
             {/* Subtle editorial dot-grid pattern */}
-            <pattern
-              id={`${idPrefix}-grid`}
-              width="24"
-              height="24"
-              patternUnits="userSpaceOnUse"
-            >
+            <pattern id={`${idPrefix}-grid`} width="24" height="24" patternUnits="userSpaceOnUse">
               <circle cx="12" cy="12" r="1" fill="var(--encore-border)" opacity="0.6" />
             </pattern>
 
             {/* Gradient for shared evolutionary ancestry branches */}
-            <linearGradient
-              id={`${idPrefix}-shared-grad`}
-              x1="0%"
-              y1="0%"
-              x2="100%"
-              y2="100%"
-            >
+            <linearGradient id={`${idPrefix}-shared-grad`} x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="var(--encore-accent)" />
               <stop offset="100%" stopColor="#3b82f6" />
             </linearGradient>
@@ -414,12 +392,7 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
                           rx="4"
                           className="kinship-status-badge kinship-status-badge--shared"
                         />
-                        <text
-                          x="23"
-                          y="11.5"
-                          textAnchor="middle"
-                          className="kinship-status-text"
-                        >
+                        <text x="23" y="11.5" textAnchor="middle" className="kinship-status-text">
                           SHARED
                         </text>
                       </g>
@@ -433,12 +406,7 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
                           rx="4"
                           className="kinship-status-badge kinship-status-badge--guessed"
                         />
-                        <text
-                          x="27"
-                          y="11.5"
-                          textAnchor="middle"
-                          className="kinship-status-text"
-                        >
+                        <text x="27" y="11.5" textAnchor="middle" className="kinship-status-text">
                           GUESS #{node.guessIndex}
                         </text>
                       </g>
@@ -452,13 +420,8 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
                           rx="4"
                           className="kinship-status-badge kinship-status-badge--target"
                         />
-                        <text
-                          x="23"
-                          y="11.5"
-                          textAnchor="middle"
-                          className="kinship-status-text"
-                        >
-                          FOUND
+                        <text x="23" y="11.5" textAnchor="middle" className="kinship-status-text">
+                          {node.guessed ? 'FOUND' : 'ANSWER'}
                         </text>
                       </g>
                     )}
@@ -480,11 +443,7 @@ export function KinshipSvgTree({ state }: KinshipSvgTreeProps) {
                         )}
                       </>
                     ) : (
-                      <text
-                        x="10"
-                        y="39"
-                        className="kinship-node-title kinship-node-title--taxon"
-                      >
+                      <text x="10" y="39" className="kinship-node-title kinship-node-title--taxon">
                         {node.name}
                       </text>
                     )}
