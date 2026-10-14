@@ -1,0 +1,31 @@
+{
+  "kind": "challenge",
+  "id": "summit",
+  "version": 1,
+  "name": "Red at Mt. Silver",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "red",
+    "version": 1
+  },
+  "location": {
+    "id": "mt-silver",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-classic",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "random-n",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "daily",
+    "from": "2026-11-01"
+  },
+  "hash": "1cf1cf06057123"
+}

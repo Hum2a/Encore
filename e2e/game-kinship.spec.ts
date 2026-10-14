@@ -126,7 +126,7 @@ test.describe('Kinship', () => {
     await openBoard(page);
     await page.getByRole('button', { name: 'Hint', exact: true }).click();
     await expect(page.locator('.kinship-clue')).toContainText('Chordata');
-    await expect(page.locator('.kinship-clue')).toContainText('1 hints');
+    await expect(page.locator('.kinship-clue')).toContainText('1 hint');
     await submit(page, 'Human');
     await page.getByRole('button', { name: 'Give up', exact: true }).click();
     const completed = page.waitForRequest(
@@ -183,6 +183,86 @@ test.describe('Kinship', () => {
     expect(results.violations).toEqual([]);
   });
 
+  test('expanded species load, give feedback and restore without library requests', async ({
+    page,
+  }) => {
+    await openBoard(page);
+    const input = page.getByRole('combobox', { name: 'Animal name' });
+    await input.fill('Abacetus aeneocordatus');
+    const option = page.getByRole('option', { name: /Abacetus aeneocordatus/ });
+    await expect(option).toBeVisible({ timeout: 30000 });
+    await option.click();
+    await input.press('Enter');
+    await expect(page.locator('.kinship-feedback')).toContainText('shares kingdom Animalia');
+    await expect(page.locator('.kinship-tree')).toContainText('Abacetus aeneocordatus');
+    // A terminal save waits for persistence using the same result flow as other rounds.
+    await page.getByRole('button', { name: 'Give up', exact: true }).click();
+    await page.getByRole('button', { name: 'Reveal and finish', exact: true }).click();
+    await expect(page.getByRole('dialog', { name: 'Puzzle failed' })).toBeVisible();
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect
+      .poll(() =>
+        page.evaluate(async () => {
+          const db = await new Promise<IDBDatabase>((resolve) => {
+            const request = indexedDB.open('encore', 2);
+            request.onsuccess = () => resolve(request.result);
+          });
+          const status = await new Promise<string | undefined>((resolve) => {
+            const request = db
+              .transaction('play-state')
+              .objectStore('play-state')
+              .get('kinship:practice:kinship-cat-v1-easy-0000');
+            request.onsuccess = () =>
+              resolve(
+                request.result?.value?.playState?.status ?? request.result?.playState?.status,
+              );
+          });
+          db.close();
+          return status;
+        }),
+      )
+      .toBe('lost');
+    await page.route('**/catalogues/kinship-library/**', (route) => route.abort());
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('dialog', { name: 'Puzzle failed' })).toBeVisible();
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(page.locator('.kinship-tree')).toContainText('Abacetus aeneocordatus');
+  });
+  test('tree zoom, keyboard and drag pan keep feedback intact', async ({ page }) => {
+    await openBoard(page);
+    await submit(page, 'Common frog');
+    await submit(page, 'Tiger');
+    const world = page.locator('.kinship-tree__world');
+    const initial = await world.getAttribute('style');
+    await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
+    await expect(world).not.toHaveAttribute('style', initial!);
+    const zoomed = await world.getAttribute('style');
+    const canvas = page.locator('.kinship-tree__viewport');
+    await canvas.focus();
+    await canvas.press('ArrowLeft');
+    await expect(world).not.toHaveAttribute('style', zoomed!);
+    const beforeDrag = await world.getAttribute('style');
+    const box = await canvas.boundingBox();
+    await page.mouse.move(box!.x + 25, box!.y + 40);
+    await page.mouse.down();
+    await page.mouse.move(box!.x + 90, box!.y + 60, { steps: 5 });
+    await page.mouse.up();
+    await expect(world).not.toHaveAttribute('style', beforeDrag!);
+    await page.getByRole('button', { name: 'Fit tree', exact: true }).click();
+    await expect(page.locator('.kinship-clue')).toContainText('18 guesses left');
+    await expect(page.locator('.kinship-tree')).not.toContainText('Lion');
+  });
+  test('library failure preserves familiar guesses and consumes no turns', async ({ page }) => {
+    await page.route('**/catalogues/kinship-library/**', (route) =>
+      route.fulfill({ body: 'corrupt shard', contentType: 'application/octet-stream' }),
+    );
+    await openBoard(page);
+    await page.getByRole('combobox', { name: 'Animal name' }).fill('Abacetus');
+    await expect(page.getByRole('button', { name: 'Retry search', exact: true })).toBeVisible();
+    await expect(page.locator('.kinship-clue')).toContainText('20 guesses left');
+    await submit(page, 'Tiger');
+    await expect(page.locator('.kinship-clue')).toContainText('19 guesses left');
+  });
   test('catalogue Next follows the frozen species order', async ({ page }) => {
     await openBoard(page);
     await submit(page, 'Lion');

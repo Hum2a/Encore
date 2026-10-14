@@ -1,0 +1,39 @@
+{
+  "kind": "challenge",
+  "id": "summit-inverse",
+  "version": 1,
+  "name": "Inverse battle at Mt. Silver",
+  "blurb": "Weekly twist: the type chart is upside down. Super effective becomes not very effective.",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "red",
+    "version": 1
+  },
+  "location": {
+    "id": "mt-silver",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-classic",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "random-n",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [
+    {
+      "kind": "inverse"
+    }
+  ],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2026-11-02",
+    "days": 7,
+    "slot": 0,
+    "of": 5
+  },
+  "hash": "03a7f5756c29b1"
+}

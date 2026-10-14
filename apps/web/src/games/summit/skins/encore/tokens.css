@@ -1,0 +1,87 @@
+/*
+ * Summit "encore" skin: every --summit-* variable the slots read.
+ * Encore chrome (Fraunces / Source Sans 3, light surfaces) around a
+ * pixel-art stage. Type colours are our own palette.
+ */
+.summit-skin--encore {
+  --summit-font-ui: var(--encore-font-ui);
+  --summit-font-display: var(--encore-font-display);
+  --summit-ink: var(--encore-ink);
+  --summit-muted: var(--encore-muted);
+  --summit-surface: var(--encore-surface);
+  --summit-surface-raised: var(--encore-surface-elevated);
+  --summit-border: var(--encore-border);
+  --summit-accent: var(--encore-accent);
+  --summit-danger: var(--encore-danger);
+  --summit-radius: var(--encore-radius);
+  --summit-radius-pill: 999px;
+  --summit-gap: 0.75rem;
+  --summit-target: 44px;
+
+  /* Stage (overridden per location by inline palette vars) */
+  --summit-stage-sky: #1b2440;
+  --summit-stage-horizon: #46557a;
+  --summit-stage-ground: #e8eef5;
+  --summit-stage-accent: #c8423b;
+  --summit-stage-ink: #f4f6fa;
+  --summit-stage-ratio: 16 / 10;
+  --summit-sprite-scale: 2;
+
+  /* HP and status */
+  --summit-hp-track: #dfe5ee;
+  --summit-hp-high: #2f9e5a;
+  --summit-hp-mid: #d9a21b;
+  --summit-hp-low: #d1432f;
+  --summit-hp-box-bg: rgb(255 255 255 / 0.94);
+  --summit-status-par: #b8860b;
+  --summit-status-slp: #6b7280;
+  --summit-status-frz: #2b8bb8;
+  --summit-status-brn: #c2410c;
+  --summit-status-psn: #8b3fa8;
+  --summit-status-tox: #6d2a86;
+
+  /* Text box and menus */
+  --summit-text-bg: #ffffff;
+  --summit-text-ink: var(--encore-ink);
+  --summit-text-border: #1f2937;
+  --summit-menu-bg: var(--encore-surface);
+  --summit-menu-border: var(--encore-border);
+  --summit-pip-standing: #2f9e5a;
+  --summit-pip-down: #9aa3b2;
+  --summit-pip-unknown: #dfe5ee;
+
+  /* Motion */
+  --summit-motion-fast: 140ms;
+  --summit-motion-normal: 320ms;
+  --summit-hp-drain: 600ms;
+
+  /* Own 18-type palette (plus ??? for Curse); every shade has >= 4.5:1 contrast with white text */
+  --summit-type-normal: #787464;
+  --summit-type-fire: #bc5625;
+  --summit-type-water: #3875c0;
+  --summit-type-electric: #8d6f0f;
+  --summit-type-grass: #428131;
+  --summit-type-ice: #417d85;
+  --summit-type-fighting: #b0372e;
+  --summit-type-poison: #8e4aa0;
+  --summit-type-ground: #946e38;
+  --summit-type-flying: #6471a4;
+  --summit-type-psychic: #c74370;
+  --summit-type-bug: #6c7a1b;
+  --summit-type-rock: #867432;
+  --summit-type-ghost: #5f4f8f;
+  --summit-type-dragon: #5a3fcf;
+  --summit-type-dark: #4a3d36;
+  --summit-type-steel: #6b7380;
+  --summit-type-fairy: #a05d8a;
+  --summit-type-unknown: #5b7b73;
+  --summit-type-ink: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summit-skin--encore {
+    --summit-motion-fast: 0ms;
+    --summit-motion-normal: 0ms;
+    --summit-hp-drain: 0ms;
+  }
+}

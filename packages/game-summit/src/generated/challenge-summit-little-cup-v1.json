@@ -1,0 +1,35 @@
+{
+  "kind": "challenge",
+  "id": "summit-little-cup",
+  "version": 1,
+  "name": "Little Cup on Route 30",
+  "blurb": "Weekly twist: level 5 Pokémon that have not evolved yet, against a youngster who means it.",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "joey",
+    "version": 1
+  },
+  "location": {
+    "id": "route-30",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-little-cup",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "random-n",
+    "n": 6
+  },
+  "level": 5,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2026-11-02",
+    "days": 7,
+    "slot": 1,
+    "of": 5
+  },
+  "hash": "0254c2451feea8"
+}

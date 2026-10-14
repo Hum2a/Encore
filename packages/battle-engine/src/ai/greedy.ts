@@ -1,0 +1,27 @@
+import { expectedDamage, type AiProfile } from './registry.js';
+export const greedyAi: AiProfile = ({ needSwitch, switches, moves, rng }) => {
+  if (needSwitch) {
+    const best = [...switches].sort(
+      (a, b) =>
+        Math.max(0, ...b.moves.map(expectedDamage)) - Math.max(0, ...a.moves.map(expectedDamage)) ||
+        a.idx - b.idx,
+    )[0];
+    if (!best) throw new Error('AI has no legal switch');
+    return { type: 'switch', idx: best.idx };
+  }
+  const damaging = moves.filter((m) => !m.status);
+  const kos = damaging
+    .filter((m) => m.max >= m.targetHp)
+    .sort(
+      (a, b) => b.accuracy - a.accuracy || expectedDamage(b) - expectedDamage(a) || a.idx - b.idx,
+    );
+  if (kos[0]) return { type: 'move', idx: kos[0].idx };
+  const status = moves.filter((m) => m.status);
+  if (!damaging.some((m) => m.effectiveness > 1) && status.length && rng.next() < 0.12) {
+    return { type: 'move', idx: rng.pick(status).idx };
+  }
+  const best = [...damaging].sort(
+    (a, b) => expectedDamage(b) - expectedDamage(a) || a.idx - b.idx,
+  )[0];
+  return { type: 'move', idx: best?.idx ?? rng.pick(moves).idx };
+};

@@ -1,0 +1,155 @@
+import type { StitchPlayState, StitchPuzzle } from '@encore/game-stitch';
+import type { WeavePlayState, WeavePuzzle } from '@encore/game-weave';
+import type { QuiltPlayState, QuiltPuzzle } from '@encore/game-quilt';
+import type { LatticePlayState, LatticePuzzle } from '@encore/game-lattice';
+import type { PolarPlayState, PolarPuzzle } from '@encore/game-polar';
+import type { CrestPlayState, CrestPuzzle } from '@encore/game-crest';
+import type { RungPlayState, RungPuzzle } from '@encore/game-rung';
+import type { NeedlePlayState, NeedlePuzzle } from '@encore/game-needle';
+import { utcTodayIso } from '../../lib/play-state-db.js';
+import type { GameHostAdapter, PersistedState, ShareInput } from './types.js';
+
+function isValidZipSaved(saved: PersistedState): boolean {
+  const p = saved.puzzle as StitchPuzzle | null;
+  const s = saved.playState as StitchPlayState | null;
+  if (!p || !s) return false;
+  if (typeof p.rows !== 'number' || typeof p.cols !== 'number') return false;
+  if (!Array.isArray(p.waypoints) || p.waypoints.length < 1) return false;
+  if (!Array.isArray(s.path) || s.path.length < 1) return false;
+  if (p.rows * p.cols < 9) return false;
+  // Regenerate pre-end-on-K boards (generatorVersion < 2).
+  if (typeof p.version === 'number' && p.version < 2) return false;
+  return true;
+}
+
+function isValidWendSaved(saved: PersistedState): boolean {
+  const p = saved.puzzle as WeavePuzzle | null;
+  const s = saved.playState as WeavePlayState | null;
+  if (!p || !s) return false;
+  if (typeof p.rows !== 'number' || typeof p.cols !== 'number') return false;
+  if (typeof p.letters !== 'string' || p.letters.length !== p.rows * p.cols) return false;
+  if (!Array.isArray(p.words) || p.words.length < 1) return false;
+  if (!Array.isArray(s.activePath) || !Array.isArray(s.completed)) return false;
+  return true;
+}
+
+function isValidPatchesSaved(saved: PersistedState): boolean {
+  const p = saved.puzzle as QuiltPuzzle | null;
+  const s = saved.playState as QuiltPlayState | null;
+  if (!p || !s) return false;
+  if (typeof p.rows !== 'number' || typeof p.cols !== 'number') return false;
+  if (!Array.isArray(p.clues) || p.clues.length < 1) return false;
+  if (!Array.isArray(s.regions) || s.regions.length !== p.clues.length) return false;
+  if (!Array.isArray(s.history)) return false;
+  return true;
+}
+
+function isValidPolarSaved(saved: PersistedState): boolean {
+  const p = saved.puzzle as PolarPuzzle | null;
+  const s = saved.playState as PolarPlayState | null;
+  if (!p || !s) return false;
+  if (p.size !== 6 && p.size !== 8) return false;
+  const n = p.size * p.size;
+  if (!Array.isArray(p.givens) || p.givens.length !== n) return false;
+  if (!Array.isArray(s.board) || s.board.length !== n) return false;
+  if (!Array.isArray(s.solution) || s.solution.length !== n) return false;
+  if (!Array.isArray(s.history)) return false;
+  if (typeof p.version === 'number' && p.version < 1) return false;
+  return true;
+}
+
+function isValidCrestSaved(saved: PersistedState): boolean {
+  const p = saved.puzzle as CrestPuzzle | null;
+  const s = saved.playState as CrestPlayState | null;
+  if (!p || !s) return false;
+  if (p.size !== 5 && p.size !== 6 && p.size !== 8) return false;
+  const n = p.size * p.size;
+  if (!Array.isArray(p.givens) || p.givens.length !== n) return false;
+  if (!Array.isArray(s.board) || s.board.length !== n) return false;
+  if (!Array.isArray(s.history)) return false;
+  return true;
+}
+
+function isValidRungSaved(saved: PersistedState): boolean {
+  const p = saved.puzzle as RungPuzzle | null;
+  const s = saved.playState as RungPlayState | null;
+  if (!p || !s) return false;
+  if (p.length < 3 || p.length > 5) return false;
+  if (typeof p.start !== 'string' || typeof p.end !== 'string') return false;
+  if (!Array.isArray(s.words) || s.words.length !== p.length) return false;
+  if (!Array.isArray(s.solution) || s.solution.length !== p.length) return false;
+  if (!Array.isArray(s.history)) return false;
+  return true;
+}
+
+function isValidNeedleSaved(saved: PersistedState): boolean {
+  const p = saved.puzzle as NeedlePuzzle | null;
+  const s = saved.playState as NeedlePlayState | null;
+  if (!p || !s) return false;
+  if (!Array.isArray(p.members) || p.members.length < 3) return false;
+  if (!Array.isArray(p.choices) || p.choices.length < 2) return false;
+  if (!Array.isArray(s.eliminated)) return false;
+  if (typeof s.solutionIndex !== 'number') return false;
+  if (!Array.isArray(s.history)) return false;
+  return true;
+}
+
+function isValidLatticeSaved(saved: PersistedState): boolean {
+  const p = saved.puzzle as LatticePuzzle | null;
+  const s = saved.playState as LatticePlayState | null;
+  if (!p || !s) return false;
+  if (p.size !== 6) return false;
+  if (!Array.isArray(p.givens) || p.givens.length !== 36) return false;
+  if (!Array.isArray(s.board) || s.board.length !== 36) return false;
+  if (!Array.isArray(s.notes) || s.notes.length !== 36) return false;
+  if (!Array.isArray(s.solution) || s.solution.length !== 36) return false;
+  if (!Array.isArray(s.history)) return false;
+  return true;
+}
+
+function stitchShareText({
+  solved,
+  elapsedMs,
+  currentStreak,
+  date,
+  difficulty,
+  hintsUsed,
+}: ShareInput): string | undefined {
+  if (!solved) return undefined;
+  const total = Math.floor(elapsedMs / 1000);
+  const m = Math.floor(total / 60);
+  const s = (total % 60).toString().padStart(2, '0');
+  const day = date ?? utcTodayIso();
+  const grid = difficulty === 'hard' ? '7×7' : difficulty === 'medium' ? '6×6' : '5×5';
+  return `Encore Stitch · ${day}\n${grid} · ${m}:${s}${currentStreak ? ` · streak ${currentStreak}` : ''}${hintsUsed ? ` · ${hintsUsed} hint${hintsUsed === 1 ? '' : 's'}` : ''}`;
+}
+
+function gridAdapter(
+  validateSaved: (saved: PersistedState) => boolean,
+  extra: Partial<GameHostAdapter> = {},
+): GameHostAdapter {
+  return {
+    defaultDifficulty: (fromQuery) => fromQuery || 'easy',
+    validateSaved,
+    catalogue: true,
+    ...extra,
+  };
+}
+
+export const GRID_ADAPTERS: Record<string, GameHostAdapter> = {
+  stitch: gridAdapter(isValidZipSaved, { shareText: stitchShareText }),
+  weave: gridAdapter(isValidWendSaved),
+  quilt: gridAdapter(isValidPatchesSaved),
+  lattice: gridAdapter(isValidLatticeSaved),
+  polar: gridAdapter(isValidPolarSaved),
+  crest: gridAdapter(isValidCrestSaved),
+  rung: gridAdapter(isValidRungSaved),
+  needle: gridAdapter(isValidNeedleSaved),
+};
+
+/** The engine demo (dev only) and any game without its own adapter. */
+export const DEFAULT_ADAPTER: GameHostAdapter = {
+  defaultDifficulty: (fromQuery) => fromQuery || 'medium',
+  validateSaved: (saved) => Boolean(saved.puzzle && saved.playState),
+  catalogue: false,
+};

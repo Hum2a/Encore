@@ -45,6 +45,12 @@ const EXPECTED_TABLES = [
   'stripe_webhook_events',
   'user_catalogue_progress',
   'user_play_states',
+  'battle_results',
+  'leaderboard_battle_daily',
+  'leaderboard_battle_season',
+  'battle_daily_stats',
+  'summit_daily_overrides',
+  'user_badges',
 ] as const;
 
 async function bootPgliteWithPolicies() {
@@ -118,6 +124,15 @@ describe('RLS policy catalog', () => {
     expect(names).toContain('friendships:friendships_tenant');
     expect(names).toContain('contact_submissions:contact_submissions_deny_app');
     expect(names).toContain('contact_notify_emails:contact_notify_emails_deny_app');
+    expect(names).toContain('battle_results:battle_results_select');
+    expect(names).toContain('battle_results:battle_results_insert');
+    expect(names).toContain('leaderboard_battle_daily:leaderboard_battle_daily_select');
+    expect(names).toContain('leaderboard_battle_season:leaderboard_battle_season_write');
+    expect(names).toContain('battle_daily_stats:battle_daily_stats_read');
+    expect(names).toContain('summit_daily_overrides:summit_daily_overrides_read');
+    expect(names).toContain('summit_daily_overrides:summit_daily_overrides_service');
+    expect(names).toContain('user_badges:user_badges_select');
+    expect(names).toContain('user_badges:user_badges_insert');
 
     await client.close();
   });
@@ -260,6 +275,32 @@ describe('RLS isolation (PGlite / encore_app)', () => {
         client.exec(`
           INSERT INTO glyph_daily_overrides (game_id, play_date, difficulty, answers, encoded)
           VALUES ('glyph', '2026-09-20', 'easy', ARRAY['SLATE'], 'G2|5|1|6|2|SLATE')
+        `),
+      ).rejects.toThrow();
+    });
+
+    await client.close();
+  });
+
+  it('lets encore_app read summit_daily_overrides but not write them', async () => {
+    const client = await bootPgliteWithPolicies();
+    const sessionA = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+
+    await client.exec(`INSERT INTO sessions (id) VALUES ('${sessionA}'::uuid)`);
+    await client.exec(`
+      INSERT INTO summit_daily_overrides (game_id, play_date, encoded, note)
+      VALUES ('summit', '2026-11-03', 'S1|x', 'swap a weak team')
+    `);
+
+    await asEncoreApp(client, sessionA, async () => {
+      const rows = await client.query(
+        `SELECT encoded FROM summit_daily_overrides WHERE game_id = 'summit'`,
+      );
+      expect(rows.rows).toHaveLength(1);
+      await expect(
+        client.exec(`
+          INSERT INTO summit_daily_overrides (game_id, play_date, encoded)
+          VALUES ('summit', '2026-11-04', 'S1|y')
         `),
       ).rejects.toThrow();
     });
@@ -471,5 +512,209 @@ describe.skipIf(!databaseUrl)('RLS isolation (DATABASE_URL)', () => {
       await sql`DELETE FROM sessions WHERE id = ${sessionA}::uuid`;
       await sql.end();
     }
+  });
+});
+
+describe('Summit battle tables (PGlite / encore_app)', () => {
+  /** Runs `sql` expecting a denial, inside a savepoint so the transaction stays usable. */
+  async function expectDenied(client: PGlite, sql: string) {
+    await client.exec('SAVEPOINT denied');
+    await expect(client.exec(sql)).rejects.toThrow();
+    await client.exec('ROLLBACK TO SAVEPOINT denied');
+  }
+  const sessionA = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+  const sessionB = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+  const userA = '11111111-1111-4111-8111-111111111111';
+  const userB = '22222222-2222-4222-8222-222222222222';
+  const playA = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
+  const playB = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd';
+
+  async function seed() {
+    const client = await bootPgliteWithPolicies();
+    await client.exec(`
+      INSERT INTO users (id, email, name, role) VALUES
+        ('${userA}', 'a@example.com', '', 'user'),
+        ('${userB}', 'b@example.com', '', 'user');
+      INSERT INTO sessions (id, user_id) VALUES ('${sessionA}', '${userA}'), ('${sessionB}', '${userB}');
+      INSERT INTO plays (id, session_id, user_id, game_id, mode, difficulty, seed, status, date) VALUES
+        ('${playA}', '${sessionA}', '${userA}', 'summit', 'daily', 'medium', 's', 'completed', '2026-11-02'),
+        ('${playB}', '${sessionB}', '${userB}', 'summit', 'daily', 'medium', 's', 'failed', '2026-11-02');
+      INSERT INTO leaderboard_profiles (user_id, display_name, opt_in) VALUES
+        ('${userA}', 'Ash', true),
+        ('${userB}', 'Gary', false);
+    `);
+    return client;
+  }
+
+  const insertResult = (play: string, session: string, user: string, score: number) => `
+    INSERT INTO battle_results (play_id, session_id, user_id, game_id, challenge_version, date, mode,
+      outcome, mons_left, hp_permille, turns, red_kos, score, score_v, lead_set_id, team_set_ids, journal,
+      engine_version)
+    VALUES ('${play}', '${session}', '${user}', 'summit', 1, '2026-11-02', 'daily', 'won', 3,
+      410, 19, 6, ${score}, 1, 'snorlax', ARRAY['snorlax','gengar'], '{}'::jsonb, '@pkmn/sim@0.10.11')`;
+
+  it('keeps battle results to their own session and makes them final', async () => {
+    const client = await seed();
+    await asEncoreApp(
+      client,
+      sessionA,
+      async () => {
+        await client.exec(insertResult(playA, sessionA, userA, 736));
+        // Results are final: the play role cannot change them.
+        await expectDenied(
+          client,
+          `UPDATE battle_results SET score = 1000 WHERE play_id = '${playA}'`,
+        );
+      },
+      userA,
+    );
+    await asEncoreApp(
+      client,
+      sessionB,
+      async () => {
+        const rows = await client.query(`SELECT play_id FROM battle_results`);
+        expect(rows.rows).toHaveLength(0);
+        // Cannot write a result for another session.
+        await expectDenied(client, insertResult(playB, sessionA, userB, 900));
+      },
+      userB,
+    );
+    await client.close();
+  });
+
+  it('keeps badges to their owner: insert own, read own, never edit', async () => {
+    const client = await seed();
+    const badge = (user: string, id: string) =>
+      `INSERT INTO user_badges (user_id, badge_id, game_id) VALUES ('${user}', '${id}', 'summit')`;
+    await asEncoreApp(
+      client,
+      sessionA,
+      async () => {
+        await client.exec(badge(userA, 'first-win'));
+        await expectDenied(client, badge(userB, 'first-win'));
+        await expectDenied(
+          client,
+          `UPDATE user_badges SET earned_at = now() WHERE user_id = '${userA}'`,
+        );
+        await expectDenied(client, `DELETE FROM user_badges WHERE user_id = '${userA}'`);
+        const own = await client.query(`SELECT badge_id FROM user_badges`);
+        expect(own.rows).toEqual([{ badge_id: 'first-win' }]);
+      },
+      userA,
+    );
+    await asEncoreApp(
+      client,
+      sessionB,
+      async () => {
+        const rows = await client.query(`SELECT badge_id FROM user_badges`);
+        expect(rows.rows).toHaveLength(0);
+      },
+      userB,
+    );
+    await client.close();
+  });
+
+  it('counts an official battle into day stats once, only via the function', async () => {
+    const client = await seed();
+    await asEncoreApp(
+      client,
+      sessionA,
+      async () => {
+        await client.exec(insertResult(playA, sessionA, userA, 736));
+        await expectDenied(
+          client,
+          `INSERT INTO battle_daily_stats (game_id, date) VALUES ('summit', '2026-11-02')`,
+        );
+        await client.query(`SELECT record_battle_daily_stats($1)`, [playA]);
+        await client.query(`SELECT record_battle_daily_stats($1)`, [playA]);
+      },
+      userA,
+    );
+    // Another session cannot count someone else's battle.
+    await asEncoreApp(
+      client,
+      sessionB,
+      async () => {
+        await client.query(`SELECT record_battle_daily_stats($1)`, [playA]);
+        const stats = await client.query<{
+          plays: number;
+          wins: number;
+          score_buckets: number[];
+          lead_histogram: Record<string, number>;
+          lead_wins: Record<string, number>;
+          turns_total: string;
+        }>(
+          `SELECT plays, wins, score_buckets, lead_histogram, lead_wins, turns_total FROM battle_daily_stats`,
+        );
+        expect(stats.rows).toHaveLength(1);
+        expect(stats.rows[0]).toMatchObject({
+          plays: 1,
+          wins: 1,
+          lead_histogram: { snorlax: 1 },
+          lead_wins: { snorlax: 1 },
+        });
+        expect(Number(stats.rows[0]!.turns_total)).toBe(19);
+        expect(stats.rows[0]!.score_buckets[14]).toBe(1);
+      },
+      userB,
+    );
+    await client.close();
+  });
+
+  it('shows opted-in, non-hidden battle entries and lets only opted-in users write', async () => {
+    const client = await seed();
+    await asEncoreApp(
+      client,
+      sessionA,
+      async () => {
+        await client.exec(`
+          INSERT INTO leaderboard_battle_daily (game_id, date, user_id, score, turns, mons_left,
+            hp_permille, red_kos, outcome, play_id, completed_at)
+          VALUES ('summit', '2026-11-02', '${userA}', 736, 19, 3, 410, 6, 'won', '${playA}', now())
+        `);
+        await client.exec(`
+          INSERT INTO leaderboard_battle_season (game_id, month, user_id, points, days_played, wins)
+          VALUES ('summit', '2026-11', '${userA}', 736, 1, 1)
+        `);
+      },
+      userA,
+    );
+    await asEncoreApp(
+      client,
+      sessionB,
+      async () => {
+        // Gary has not opted in, so he cannot place himself on the board.
+        await expectDenied(
+          client,
+          `
+            INSERT INTO leaderboard_battle_daily (game_id, date, user_id, score, turns, mons_left,
+              hp_permille, red_kos, outcome, play_id, completed_at)
+            VALUES ('summit', '2026-11-02', '${userB}', 100, 9, 0, 0, 2, 'lost', '${playB}', now())
+          `,
+        );
+        // Nor write someone else's entry.
+        const touched = await client.query(
+          `UPDATE leaderboard_battle_daily SET score = 0 WHERE user_id = '${userA}' RETURNING score`,
+        );
+        expect(touched.rows).toHaveLength(0);
+        const visible = await client.query(`SELECT user_id FROM leaderboard_battle_daily`);
+        expect(visible.rows).toHaveLength(1);
+      },
+      userB,
+    );
+    // Staff hide (owner path) removes the entry from everyone else's view.
+    await client.exec(
+      `UPDATE leaderboard_battle_daily SET hidden = true WHERE user_id = '${userA}'`,
+    );
+    await asEncoreApp(
+      client,
+      sessionB,
+      async () => {
+        const visible = await client.query(`SELECT user_id FROM leaderboard_battle_daily`);
+        expect(visible.rows).toHaveLength(0);
+      },
+      userB,
+    );
+    await client.close();
   });
 });

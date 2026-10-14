@@ -1,5 +1,6 @@
 import { makeRng, type GameModule, type MoveResult } from '@encore/engine-core';
 import { ANIMALS, compareAnimals, getAnimal, revealedLineage } from './taxonomy.js';
+import { freezeLibraryWitness, libraryAnimal, verifyLibraryWitness } from './library.js';
 import {
   GENERATOR_VERSION,
   MAX_GUESSES,
@@ -60,10 +61,27 @@ export function applyMove(
     if (!id) return reject('no-hint');
     return { state: { ...state, hints: [...state.hints, id] }, valid: true, solved: false };
   }
-  if (move.type !== 'guess' || !ANIMALS.some((animal) => animal.id === move.animalId))
+  if (move.type !== 'guess') return reject('unknown');
+  const curated = ANIMALS.some((animal) => animal.id === move.animalId);
+  if (
+    !curated &&
+    (!verifyLibraryWitness(move.witness) || String(move.witness.record[0]) !== move.animalId)
+  )
     return reject('unknown');
   if (state.guesses.some((guess) => guess.animalId === move.animalId)) return reject('duplicate');
-  const feedback = compareAnimals(move.animalId, state.puzzle.targetId);
+  const feedback = curated
+    ? compareAnimals(move.animalId, state.puzzle.targetId)
+    : (() => {
+        const animal = libraryAnimal(move.witness!);
+        const target = getAnimal(state.puzzle.targetId);
+        const shared = animal.lineage.filter((id) => target.lineage.includes(id));
+        return {
+          animalId: animal.id,
+          sharedTaxonId: shared.at(-1)!,
+          correct: false,
+          witness: freezeLibraryWitness(move.witness!),
+        };
+      })();
   const guesses = [...state.guesses, feedback];
   const status = feedback.correct
     ? 'won'
@@ -113,11 +131,16 @@ export function validateSavedPlay(puzzle: unknown, value: unknown): value is Kin
     const replayGuess = (): boolean => {
       const guess = saved.guesses[guessIndex++];
       if (!guess || typeof guess !== 'object') return false;
-      const result = applyMove(state, { type: 'guess', animalId: guess.animalId });
+      const result = applyMove(state, {
+        type: 'guess',
+        animalId: guess.animalId,
+        ...(guess.witness ? { witness: guess.witness } : {}),
+      });
       if (!result.valid) return false;
       const feedback = result.state.guesses[result.state.guesses.length - 1]!;
       if (feedback.sharedTaxonId !== guess.sharedTaxonId || feedback.correct !== guess.correct)
         return false;
+      if (Boolean(feedback.witness) !== Boolean(guess.witness)) return false;
       state = result.state;
       return true;
     };

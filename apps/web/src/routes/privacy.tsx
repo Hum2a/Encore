@@ -27,6 +27,20 @@ export function PrivacyPage() {
           , or via staff tools when signed in as yourself through support.
         </p>
         <p>
+          Game progress is saved on this device in IndexedDB (the <code>encore</code> database:
+          boards, Summit battle journals and catalogue progress) and, when you are signed in, on
+          your account so it can resume on other devices. Preferences live in local storage (for
+          example <code>encore:summit-prefs</code> for Summit text speed, animations and skin).
+          Summit holds a browser lock (<code>encore:summit:&lt;game&gt;:&lt;date&gt;</code>, via the
+          Web Locks API) so only one tab plays an official battle at a time; it stores nothing and
+          ends when the tab closes. Finished Summit battles send their move journal with the result
+          so results can be checked. Summit also keeps your Hall of Fame teams (
+          <code>encore:summit-hall-of-fame</code>) and the badges you earn as a guest (
+          <code>encore:summit-badges</code>) in local storage. When you are signed in, badges are
+          awarded from your checked results and stored on your account; deleting your account
+          deletes them.
+        </p>
+        <p>
           General contact: use the{' '}
           <Link to="/contact" className="encore-focus-ring">
             Contact us

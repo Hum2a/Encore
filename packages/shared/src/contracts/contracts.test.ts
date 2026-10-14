@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 import {
   archiveResponseSchema,
   completePlayRequestSchema,
+  leaderboardBoardSchema,
+  leaderboardResponseSchema,
+  SUMMIT_SCORE_BUCKETS,
+  summitDayStatsSchema,
   healthResponseSchema,
   playRequestSchema,
   sessionResponseSchema,
@@ -41,6 +45,84 @@ describe('API contracts', () => {
       elapsedMs: 42_000,
     };
     expect(completePlayRequestSchema.parse(payload)).toEqual(payload);
+  });
+
+  it('accepts an optional Summit battle payload on complete and fail', () => {
+    const battle = {
+      journal: { v: 1, actions: [] },
+      outcome: 'lost' as const,
+      left: 0,
+      hpPermille: 0,
+      turns: 14,
+      redKos: 3,
+      forfeited: true,
+      switches: 2,
+      engineVersion: '@pkmn/sim@0.10.11',
+      contentVersion: 1,
+    };
+    const payload = {
+      playId: '550e8400-e29b-41d4-a716-446655440001',
+      status: 'failed' as const,
+      elapsedMs: 42_000,
+      battle,
+    };
+    expect(completePlayRequestSchema.parse(payload)).toEqual(payload);
+    expect(
+      playRequestSchema.parse({ action: 'fail', playId: payload.playId, battle }),
+    ).toMatchObject({ battle: { redKos: 3 } });
+    for (const bad of [{ left: 7 }, { hpPermille: 1001 }, { redKos: 7 }]) {
+      expect(() =>
+        completePlayRequestSchema.parse({ ...payload, battle: { ...battle, ...bad } }),
+      ).toThrow();
+    }
+    // A client score is not part of the contract (the server computes it).
+    expect(
+      completePlayRequestSchema.parse({ ...payload, battle: { ...battle, score: 999 } }).battle,
+    ).not.toHaveProperty('score');
+  });
+
+  it('parses Summit battle boards, entries and day stats', () => {
+    expect(leaderboardBoardSchema.parse('battle_season')).toBe('battle_season');
+    expect(
+      leaderboardResponseSchema.parse({
+        board: 'battle_season',
+        scope: 'global',
+        gameId: 'summit',
+        difficulty: 'medium',
+        date: '2026-11-02',
+        month: '2026-11',
+        entries: [
+          {
+            rank: 1,
+            userId: '550e8400-e29b-41d4-a716-446655440002',
+            displayName: 'Ash',
+            seasonPoints: 1700,
+            daysPlayed: 2,
+            wins: 2,
+          },
+        ],
+        viewerRank: null,
+      }).month,
+    ).toBe('2026-11');
+    const stats = {
+      gameId: 'summit',
+      date: '2026-11-02',
+      available: true,
+      closed: false,
+      plays: 3,
+      wins: 1,
+      scoreBuckets: Array.from({ length: SUMMIT_SCORE_BUCKETS }, () => 0),
+      leadHistogram: { snorlax: 2 },
+      leadWins: { snorlax: 1 },
+      avgTurns: 18.3,
+      viewer: { score: 736, outcome: 'won' as const, percentile: 66.7, rank: 1 },
+    };
+    expect(summitDayStatsSchema.parse(stats)).toEqual(stats);
+    const older: Partial<typeof stats> = { ...stats };
+    delete older.leadWins;
+    delete older.avgTurns;
+    expect(summitDayStatsSchema.parse(older)).toMatchObject({ leadWins: {}, avgTurns: null });
+    expect(() => summitDayStatsSchema.parse({ ...stats, scoreBuckets: [1] })).toThrow();
   });
 
   it('parses stats response', () => {

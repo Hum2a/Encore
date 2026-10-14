@@ -1,0 +1,81 @@
+import type { TextTable } from '../../../src/registry/schemas.js';
+
+/**
+ * Gen 3 move descriptions, Encore voice. Category in Gen 3 follows the
+ * move's type, which the UI shows next to each move. ASCII hyphens only.
+ */
+export default {
+  aerialace: 'A swift strike that never misses.',
+  agility: 'Raises Speed by 2 stages.',
+  bodyslam: 'A full-body tackle with a 30% chance to paralyse.',
+  brickbreak: 'A chop that also shatters Reflect and Light Screen on the target side.',
+  bulkup: 'Raises Attack and Defense by 1 stage each.',
+  calmmind: 'Raises Sp. Atk and Sp. Def by 1 stage each.',
+  confuseray: 'Confuses the target. Confused Pokémon may hurt themselves instead of moving.',
+  crosschop: 'A heavy chop with a high critical-hit ratio. 80% accurate.',
+  crunch: 'A biting attack with a 20% chance to lower Sp. Def by 1 stage.',
+  curse:
+    'Non-Ghost users raise Attack and Defense by 1 stage and lower Speed by 1. A Ghost user gives up half its HP to curse the target for 1/4 HP a turn.',
+  doubleedge: 'A reckless charge. The user takes 1/3 of the damage dealt as recoil.',
+  dragonbreath: 'A blast of breath with a 30% chance to paralyse.',
+  dragonclaw: 'A slash with sharp claws. No added effect.',
+  dragondance: 'Raises Attack and Speed by 1 stage each.',
+  drillpeck: 'A spinning peck. No added effect.',
+  earthquake: 'A ground-shaking attack. Flying types and Levitate users are not hit.',
+  explosion:
+    "The user faints. In Gen 3 the target's Defense is halved for this hit. If both sides are down to their last Pokémon, it can end in a draw.",
+  extremespeed: 'A blindingly fast charge that goes before most moves (+1 priority).',
+  fakeout:
+    'Goes first (+1 priority) and makes the target flinch. Only works on the first turn out.',
+  feintattack: 'A sneaky strike that never misses.',
+  fireblast: 'An intense blast of fire with a 10% chance to burn. 85% accurate.',
+  firepunch: 'A fiery punch with a 10% chance to burn.',
+  flamethrower: 'A stream of fire with a 10% chance to burn.',
+  focuspunch:
+    'Moves last (-3 priority). Fails if the user is hit by a damaging move before it strikes.',
+  gigadrain: 'Drains the target. The user recovers half of the damage dealt.',
+  haze: 'Resets every stat change on both sides of the field.',
+  hydropump: 'A powerful blast of water. 80% accurate.',
+  hypnosis: 'Puts the target to sleep. Only 60% accurate.',
+  icebeam: 'A freezing beam with a 10% chance to freeze.',
+  icepunch: 'An icy punch with a 10% chance to freeze.',
+  irontail: 'A hard tail swing with a 30% chance to lower Defense by 1 stage. 75% accurate.',
+  leafblade: 'A sharp leaf slash with a high critical-hit ratio.',
+  leechseed:
+    "Plants a seed that drains 1/8 of the target's max HP each turn to heal the user. Grass types are immune.",
+  lightscreen: "For 5 turns, special damage to the user's side is halved.",
+  machpunch: 'A quick punch that goes before most moves (+1 priority).',
+  megahorn: 'A brutal ramming attack. 85% accurate.',
+  meteormash: 'A comet-like punch with a 20% chance to raise Attack by 1 stage. 85% accurate.',
+  moonlight: 'Heals 1/2 of max HP. In sun it heals 2/3; in rain, sand or hail only 1/4.',
+  morningsun: 'Heals 1/2 of max HP. In sun it heals 2/3; in rain, sand or hail only 1/4.',
+  protect: 'Blocks every move aimed at the user this turn. Repeated use is likely to fail.',
+  psychic: 'A telekinetic attack with a 10% chance to lower Sp. Def by 1 stage.',
+  pursuit: 'If the target switches out this turn, it is hit first with doubled power.',
+  quickattack: 'A quick tackle that goes before most moves (+1 priority).',
+  raindance: 'Summons rain for 5 turns. Water moves get 1.5x stronger and Fire moves weaker.',
+  rapidspin: 'A spinning attack that frees the user from Spikes, Leech Seed and binding moves.',
+  recover: 'Heals 1/2 of max HP.',
+  reflect: "For 5 turns, physical damage to the user's side is halved.",
+  roar: 'Moves last (-6 priority) and forces the target to switch to a random teammate.',
+  rockslide: 'Hurls rocks with a 30% chance to make the target flinch. 90% accurate.',
+  seismictoss: "Deals damage equal to the user's level, whatever the type matchup.",
+  shadowball: 'A shadowy blob with a 20% chance to lower Sp. Def by 1 stage.',
+  silverwind: "A dusty gust with a 10% chance to raise all of the user's stats by 1 stage.",
+  skyuppercut: 'A soaring uppercut. 90% accurate.',
+  sleeppowder: 'Puts the target to sleep. 75% accurate.',
+  sludgebomb: 'A blob of sludge with a 30% chance to poison.',
+  softboiled: 'Heals 1/2 of max HP.',
+  spikes:
+    "Scatters spikes on the foe's side, up to 3 layers. Grounded foes lose HP each time they switch in.",
+  spore: 'Puts the target to sleep. 100% accurate.',
+  steelwing:
+    'A steel-hard wing strike with a 10% chance to raise Defense by 1 stage. 90% accurate.',
+  substitute: 'Spends 1/4 of max HP to make a decoy that takes hits until it breaks.',
+  surf: 'A big wave of water. No added effect in singles.',
+  swordsdance: 'Raises Attack by 2 stages.',
+  thunderbolt: 'A strong electric bolt with a 10% chance to paralyse.',
+  thunderpunch: 'An electric punch with a 10% chance to paralyse.',
+  thunderwave: 'Paralyses the target. Ground types are immune.',
+  toxic: 'Badly poisons the target. The damage grows every turn it stays in. 85% accurate.',
+} satisfies TextTable;

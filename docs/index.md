@@ -19,6 +19,10 @@
 
 Game specs: [Stitch](../encore-stitch-spec.md), [Quilt](../encore-quilt-spec.md), [Weave](../encore-weave-spec.md), [Glyph](../encore-glyph-spec.md).
 
+Summit (planned Pokémon battle family): [Product specification](../encore-summit-spec.md), [build plan v3](summit-build-plan.md), [build prompts](../encore-summit-build-prompts.md), and [Summit-only IP exception](decisions/0003-own-generated-vs-mirror.md#addendum-2026-10-13).
+
+Implemented foundation: [Battle engine API, worker protocol and tooling](../packages/battle-engine/README.md) and the [Summit content system](../packages/game-summit/README.md) (authoring format, `summit:content` compiler, freezing, coverage gate, `summit:import`, `summit:assets` sprite mirror).
+
 ## Architecture decisions
 
 See [decisions/](decisions/) for ADRs:
@@ -44,6 +48,7 @@ See [decisions/](decisions/) for ADRs:
 - [0019 - Account progress sync](decisions/0019-account-progress-sync.md)
 - [0020 - Letter-guess family (Glyph)](decisions/0020-letter-guess-family.md)
 - [0021 - Polar, Crest, Rung, and Needle](decisions/0021-polar-crest-rung-needle.md)
+- [0024 - Pokémon battle family (Summit)](decisions/0024-pokemon-battle-family.md)
 
 ## API reference
 

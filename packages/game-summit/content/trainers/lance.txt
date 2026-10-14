@@ -1,0 +1,53 @@
+Dragonite @ Leftovers
+Ability: Inner Focus
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Dragon Dance
+- Dragon Claw
+- Earthquake
+- Aerial Ace
+
+Gyarados @ Leftovers
+Ability: Intimidate
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Double-Edge
+- Earthquake
+- Hydro Pump
+
+Aerodactyl @ Choice Band
+Ability: Rock Head
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Rock Slide
+- Earthquake
+- Double-Edge
+- Aerial Ace
+
+Kingdra @ Leftovers
+Ability: Swift Swim
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Rain Dance
+- Hydro Pump
+- Ice Beam
+- Dragon Breath
+
+Flygon @ Leftovers
+Ability: Levitate
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Earthquake
+- Dragon Claw
+- Fire Blast
+- Steel Wing
+
+Salamence @ Leftovers
+Ability: Intimidate
+EVs: 4 HP / 252 Atk / 252 Spe
+Naive Nature
+- Dragon Dance
+- Dragon Claw
+- Earthquake
+- Fire Blast

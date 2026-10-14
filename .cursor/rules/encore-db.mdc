@@ -12,7 +12,7 @@ Use this map instead of re-indexing the whole schema. Source of truth: `packages
 
 | Path | Role | Tables |
 |------|------|--------|
-| Play | `withRls` → `encore_app` + `app.current_session` / `app.current_user` | `sessions`, `plays`, `streaks`, `puzzle_pool`, `daily_index`, `glyph_daily_overrides` (SELECT), self-scoped `users` |
+| Play | `withRls` → `encore_app` + `app.current_session` / `app.current_user` | `sessions`, `plays`, `streaks`, `puzzle_pool`, `daily_index`, `glyph_daily_overrides`, `summit_daily_overrides` (SELECT), self-scoped `users` |
 | Identity | Owner pool (Better Auth / role ops / admin `withAdminDb`) | `users`, `auth_*`, `admin_audit`, `email_events`, `contact_*` |
 | Billing | Webhook/owner writes; `encore_app` SELECT own only | `billing_customers`, `subscriptions`; `stripe_webhook_events` owner-only |
 | Analytics | Ingest via verified session + `withAdminDb`; RLS on `analytics_*` | `analytics_visitors`, `analytics_events`, `analytics_play_paths`, … |
@@ -166,10 +166,14 @@ erDiagram
 | `plays` / `streaks` | SELECT session **or** user; **WITH CHECK** session only |
 | `users` | SELECT/UPDATE **self** only (`users_service` for owner) |
 | `puzzle_pool` / `daily_index` | SELECT if session set; no writes |
-| `glyph_daily_overrides` | SELECT if session set; writes via owner/admin |
+| `glyph_daily_overrides` / `summit_daily_overrides` | SELECT if session set; writes via owner/admin (audited) |
 | `auth_*` | **Denied** (REVOKE + restrictive deny); owner via service policy |
 | `admin_audit` / `email_events` / `contact_submissions` / `contact_notify_emails` | **Denied** to `encore_app`; owner/admin path only |
 | `user_catalogue_progress` / `user_play_states` | ALL when `user_id = app.current_user` |
+| `battle_results` | SELECT own session or user; INSERT **WITH CHECK** session (and user if set); no UPDATE/DELETE |
+| `leaderboard_battle_daily` / `leaderboard_battle_season` | Like `leaderboard_daily`: SELECT self or opted-in non-hidden (daily also needs `hidden = false`); writes self + opted in |
+| `battle_daily_stats` | SELECT all; no writes for `encore_app` (only `record_battle_daily_stats(play_id)`, SECURITY DEFINER, own session, counted once) |
+| `user_badges` | SELECT and INSERT own rows (`user_id = app.current_user`); no UPDATE/DELETE (purge cascades through `users`) |
 
 Role column: trigger `users_guard_role` needs `app.allow_role_change=on`.
 Beta membership: trigger `users_guard_beta` needs `app.allow_beta_change=on`.

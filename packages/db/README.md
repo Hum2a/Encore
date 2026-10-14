@@ -4,7 +4,9 @@ Drizzle schema, migrations, and RLS policies for Encore (Neon Postgres).
 
 ## Tables
 
-`sessions` (play), `users` (`role`, `is_beta_tester`), `plays`, `streaks`, `puzzle_pool`, `daily_index`, `glyph_daily_overrides`, Better Auth `auth_*`, staff `admin_audit` / `email_events` / `contact_submissions` / `contact_notify_emails`, first-party `analytics_*`, signed-in `user_catalogue_progress` / `user_play_states`.
+`sessions` (play), `users` (`role`, `is_beta_tester`), `plays`, `streaks`, `puzzle_pool`, `daily_index`, `glyph_daily_overrides`, Better Auth `auth_*`, staff `admin_audit` / `email_events` / `contact_submissions` / `contact_notify_emails`, first-party `analytics_*`, signed-in `user_catalogue_progress` / `user_play_states`, leaderboards (`leaderboard_*`, `friendships`), and Summit battles: `battle_results` (every finished battle with its server-computed score and journal), `leaderboard_battle_daily` / `leaderboard_battle_season` and `battle_daily_stats` (migration `0016_summit_battle.sql`), plus staff `summit_daily_overrides` (migration `0017_summit_v11.sql`, which also adds `lead_wins` / `turns_total` to the day stats), and `user_badges` with `coached` flags on `battle_results` / `leaderboard_battle_daily` (migration `0018_summit_v12.sql`).
+
+Summit day stats are written only by `record_battle_daily_stats(play_id)` (SECURITY DEFINER): it counts the current session's own official battle once and the play role has no write grant on the stats table. Postgres reserves `left`, so the column is `mons_left` (the API field is `left`).
 
 ## Dual path + RLS
 

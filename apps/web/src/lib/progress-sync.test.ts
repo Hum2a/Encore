@@ -1,3 +1,4 @@
+import type { TurnRecord } from '@encore/battle-engine';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const saveCatalogueProgressLocal = vi.fn();
@@ -16,6 +17,7 @@ vi.mock('./catalogue-progress.js', () => ({
   CREST_CATALOGUE_VERSION: 'crest-v1',
   RUNG_CATALOGUE_VERSION: 'rung-v1',
   NEEDLE_CATALOGUE_VERSION: 'needle-v1',
+  SUMMIT_CATALOGUE_VERSION: 'summit-v1',
   GLYPH_CATALOGUE_VERSION: 'glyph-v2',
   GLYPH_DUO_CATALOGUE_VERSION: 'glyph-duo-v2',
   GLYPH_TRIO_CATALOGUE_VERSION: 'glyph-trio-v2',
@@ -102,6 +104,7 @@ describe('syncProgressWithServer', () => {
       'crest',
       'rung',
       'needle',
+      'summit',
       'glyph',
       'glyph-duo',
       'glyph-trio',
@@ -129,6 +132,7 @@ describe('syncProgressWithServer', () => {
       'crest',
       'rung',
       'needle',
+      'summit',
       'glyph',
       'glyph-duo',
       'glyph-trio',
@@ -244,5 +248,140 @@ describe('syncProgressWithServer', () => {
     const { pushCatalogueProgress } = await import('./progress-sync.js');
     await pushCatalogueProgress('stitch', 'stitch-v2', { completed: {}, bonus: [] });
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('Summit journal merge on sync', () => {
+  const KEY = 'summit:daily:2026-11-02:medium';
+
+  /** A structurally valid worker record (six healthy Pokémon a side). */
+  function craftRecord(options: {
+    turn: number;
+    action: { type: 'move'; idx: number };
+    logHash: number;
+  }): TurnRecord {
+    const side = Array.from({ length: 6 }, (_, slot) => ({
+      slot,
+      species: `mon${slot}`,
+      name: `mon${slot}`,
+      hp: 300,
+      maxhp: 300,
+      status: '',
+      fainted: false,
+      item: '',
+      ability: '',
+      boosts: {},
+    }));
+    return {
+      action: options.action,
+      logHash: options.logHash,
+      outcome: 'playing',
+      snapshot: {
+        p: side,
+        r: side,
+        pa: 0,
+        ra: 0,
+        turn: options.turn,
+        outcome: 'playing',
+        needSwitch: false,
+        canSwitch: true,
+        switches: [],
+        moves: [],
+      },
+    };
+  }
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    getCatalogueProgress.mockResolvedValue({ completed: {}, bonus: [] });
+    loadCatalogueProgressFromAccount.mockReturnValue(null);
+    vi.resetModules();
+  });
+
+  async function battleStates() {
+    const { summitGameModule } = await import('@encore/game-summit');
+    const puzzle = summitGameModule.generate({
+      seed: 'sync-merge',
+      difficulty: 'medium',
+      date: '2026-11-02',
+    }).puzzle;
+    const started = summitGameModule.applyMove(summitGameModule.init(puzzle), {
+      type: 'start',
+    }).state;
+    const turn = (state: typeof started, idx: number, hash: number) =>
+      summitGameModule.applyMove(state, {
+        type: 'turn',
+        record: craftRecord({
+          turn: state.turns.length + 1,
+          action: { type: 'move', idx },
+          logHash: hash,
+        }),
+      }).state;
+    const one = turn(started, 0, 11);
+    return { puzzle, started, one, two: turn(one, 1, 22), divergent: turn(started, 2, 99) };
+  }
+
+  const payload = (puzzle: unknown, playState: unknown) => ({
+    puzzle,
+    playState,
+    difficulty: 'medium',
+    elapsedMs: 5,
+    date: '2026-11-02',
+  });
+
+  function mockServer(serverPlayStates: unknown[]) {
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => ({
+      ok: true,
+      json: async () =>
+        init?.method === 'POST'
+          ? { ok: true, catalogue: [], playStates: [] }
+          : { catalogue: [], playStates: serverPlayStates },
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+    return fetchMock;
+  }
+
+  function uploadedKeys(fetchMock: ReturnType<typeof mockServer>): string[] {
+    const post = fetchMock.mock.calls.find(([, init]) => init?.method === 'POST')!;
+    return JSON.parse(String(post[1]!.body)).playStates.map(
+      (p: { storageKey: string }) => p.storageKey,
+    );
+  }
+
+  it('keeps the server copy of a divergent battle and flags a notice', async () => {
+    const { puzzle, one, divergent } = await battleStates();
+    listAllPlayStates.mockResolvedValue([{ key: KEY, value: payload(puzzle, divergent) }]);
+    const fetchMock = mockServer([
+      { storageKey: KEY, payload: payload(puzzle, one), progressScore: 1001 },
+    ]);
+    const { syncProgressWithServer, takeSummitSyncNotice } = await import('./progress-sync.js');
+    await syncProgressWithServer('user-1');
+    expect(uploadedKeys(fetchMock)).toEqual([]);
+    expect(savePlayState).toHaveBeenCalledWith(KEY, expect.objectContaining({ playState: one }));
+    expect(takeSummitSyncNotice(KEY)).toBe(true);
+    expect(takeSummitSyncNotice(KEY)).toBe(false);
+  });
+
+  it('uploads a local extension of the server journal', async () => {
+    const { puzzle, one, two } = await battleStates();
+    listAllPlayStates.mockResolvedValue([{ key: KEY, value: payload(puzzle, two) }]);
+    const fetchMock = mockServer([
+      { storageKey: KEY, payload: payload(puzzle, one), progressScore: 1001 },
+    ]);
+    const { syncProgressWithServer, takeSummitSyncNotice } = await import('./progress-sync.js');
+    await syncProgressWithServer('user-1');
+    expect(uploadedKeys(fetchMock)).toEqual([KEY]);
+    expect(takeSummitSyncNotice(KEY)).toBe(false);
+  });
+
+  it('uploads a guest in-progress battle after sign-in (claim)', async () => {
+    const { puzzle, one } = await battleStates();
+    listAllPlayStates.mockResolvedValue([{ key: KEY, value: payload(puzzle, one) }]);
+    const fetchMock = mockServer([]);
+    const { syncProgressWithServer } = await import('./progress-sync.js');
+    await syncProgressWithServer('user-1');
+    const post = fetchMock.mock.calls.find(([, init]) => init?.method === 'POST')!;
+    const [uploaded] = JSON.parse(String(post[1]!.body)).playStates;
+    expect(uploaded).toMatchObject({ storageKey: KEY, payload: { date: '2026-11-02' } });
   });
 });

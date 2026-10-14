@@ -1,0 +1,39 @@
+{
+  "kind": "challenge",
+  "id": "summit-random",
+  "version": 1,
+  "name": "Random rematch at Mt. Silver",
+  "blurb": "Weekly twist: Red leaves his usual team at home and brings six random Pokémon too.",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "red",
+    "version": 1
+  },
+  "location": {
+    "id": "mt-silver",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-classic",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "random-n",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [
+    {
+      "kind": "randomFoe"
+    }
+  ],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2026-11-02",
+    "days": 7,
+    "slot": 3,
+    "of": 5
+  },
+  "hash": "1ad103acf5ed5c"
+}

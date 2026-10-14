@@ -107,6 +107,12 @@ export async function exportIdentityBundle(pool: Pool, userId: string) {
       `SELECT game_id, current_streak, max_streak, last_completed_date FROM streaks WHERE user_id = $1`,
       [userId],
     );
+    const { rows: battles } = await q(
+      `SELECT play_id, game_id, date, mode, outcome, forfeited, mons_left AS left, turns, score,
+              completed_at
+       FROM battle_results WHERE user_id = $1 ORDER BY completed_at DESC LIMIT 5000`,
+      [userId],
+    );
     const email = users[0]?.email ? String(users[0].email) : '';
     const { rows: emails } = email
       ? await q(
@@ -125,6 +131,11 @@ export async function exportIdentityBundle(pool: Pool, userId: string) {
        FROM user_play_states WHERE user_id = $1`,
       [userId],
     );
+    const { rows: badges } = await q(
+      `SELECT badge_id, game_id, play_id, earned_at FROM user_badges WHERE user_id = $1
+       ORDER BY earned_at`,
+      [userId],
+    );
     return {
       user: users[0] ?? null,
       sessions: sessions.map((s) => ({
@@ -137,6 +148,7 @@ export async function exportIdentityBundle(pool: Pool, userId: string) {
       accounts,
       plays,
       streaks,
+      summitBattles: battles,
       emailEvents: emails,
       analytics,
       catalogueProgress: catalogue,
@@ -144,6 +156,12 @@ export async function exportIdentityBundle(pool: Pool, userId: string) {
         storageKey: r.storage_key,
         progressScore: r.progress_score,
         updatedAt: r.updated_at,
+      })),
+      summitBadges: badges.map((b) => ({
+        badgeId: b.badge_id,
+        gameId: b.game_id,
+        playId: b.play_id,
+        earnedAt: b.earned_at,
       })),
     };
   });
@@ -164,6 +182,7 @@ export async function hardPurgeUser(pool: Pool, userId: string, env?: ApiEnv): P
     const { rows } = await q(`SELECT email FROM users WHERE id = $1`, [userId]);
     const email = rows[0]?.email ? String(rows[0].email) : '';
     await q(`UPDATE plays SET user_id = NULL WHERE user_id = $1`, [userId]);
+    await q(`UPDATE battle_results SET user_id = NULL WHERE user_id = $1`, [userId]);
     await q(`UPDATE streaks SET user_id = NULL WHERE user_id = $1`, [userId]);
     await q(`UPDATE sessions SET user_id = NULL WHERE user_id = $1`, [userId]);
     await q(`DELETE FROM auth_session WHERE user_id = $1`, [userId]);

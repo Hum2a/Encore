@@ -3649,6 +3649,41 @@ body {
   max-width: 28rem;
 }
 
+.admin-summit__table td {
+  vertical-align: top;
+}
+
+.admin-summit__flag {
+  color: var(--encore-danger);
+  font-weight: 700;
+}
+
+.admin-summit__heading {
+  margin: 2rem 0 0.75rem;
+  font-family: var(--encore-font-display);
+  font-size: 1.2rem;
+}
+
+.admin-summit__source {
+  border: 0;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+
+.admin-summit__source legend {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.admin-page textarea {
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+  font-family: ui-monospace, monospace;
+  font-size: 0.82rem;
+}
+
 .admin-toolbar input,
 .admin-toolbar select,
 .admin-page input,

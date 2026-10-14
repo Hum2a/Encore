@@ -8,6 +8,8 @@ Infinite practice + replay-any-day for daily puzzles (**Stitch**, **Quilt**, **W
 
 ## Quick start
 
+Summit's reusable [battle engine](packages/battle-engine/README.md) is implemented for worker integration, with exact engine pins, replay checks and development timing via `npm run summit:engine:bench`. Its [content layer](packages/game-summit/README.md) (launch pool, Red, Mt. Silver and the `summit` challenge, frozen by `npm run summit:content`) is in place too. The Summit game module and renderer remain planned; see its [specification](encore-summit-spec.md) and [build plan](docs/summit-build-plan.md).
+
 ```bash
 npm run setup
 npm run dev

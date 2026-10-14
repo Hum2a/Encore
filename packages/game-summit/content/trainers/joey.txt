@@ -1,0 +1,59 @@
+Snubbull @ Leftovers
+Ability: Intimidate
+Level: 5
+EVs: 252 HP / 252 Atk
+Adamant Nature
+- Body Slam
+- Shadow Ball
+- Earthquake
+- Thunder Wave
+
+Gastly @ Leftovers
+Ability: Levitate
+Level: 5
+EVs: 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Thunderbolt
+- Psychic
+- Hypnosis
+
+Elekid @ Leftovers
+Ability: Static
+Level: 5
+EVs: 252 SpA / 252 Spe
+Hasty Nature
+- Thunderbolt
+- Ice Punch
+- Fire Punch
+- Cross Chop
+
+Chinchou @ Leftovers
+Ability: Volt Absorb
+Level: 5
+EVs: 252 HP / 252 SpA
+Modest Nature
+- Surf
+- Thunderbolt
+- Ice Beam
+- Thunder Wave
+
+Larvitar @ Leftovers
+Ability: Guts
+Level: 5
+EVs: 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Earthquake
+- Brick Break
+- Substitute
+
+Charmander @ Charcoal
+Ability: Blaze
+Level: 5
+EVs: 252 Atk / 252 Spe
+Hasty Nature
+- Flamethrower
+- Dragon Claw
+- Aerial Ace
+- Iron Tail

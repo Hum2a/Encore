@@ -30,6 +30,17 @@ export const ANALYTICS_EVENT_NAMES = [
   'share.copy',
   'error.client',
   'error.api',
+  'summit_engine_loaded',
+  'summit_lead_set',
+  'summit_battle_start',
+  'summit_battle_end',
+  'summit_replay_viewed',
+  'summit_report_viewed',
+  'summit_share_image',
+  'summit_coach_used',
+  'summit_replay_rejected',
+  'summit_worker_error',
+  'battle_unknown_protocol',
 ] as const;
 
 export type AnalyticsEventName = (typeof ANALYTICS_EVENT_NAMES)[number];

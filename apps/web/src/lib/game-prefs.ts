@@ -358,3 +358,89 @@ export function useGamePrefs(gameId: string): {
 
   return { prefs, setPrefs, updatePrefs, applyPreset, resetPrefs };
 }
+
+// ---------------------------------------------------------------------------
+// Summit (battle family): its own prefs, not the grid-game ZipPrefs.
+
+export const SUMMIT_PREFS_KEY = 'encore:summit-prefs';
+export const SUMMIT_PREFS_EVENT = 'encore:summit-prefs';
+
+export const summitPrefsSchema = z.object({
+  /** How long each battle message stays before auto-advancing. */
+  textSpeed: z.enum(['normal', 'fast']).default('normal'),
+  autoAdvance: z.boolean().default(true),
+  /** HP bar and sprite animations (always off under prefers-reduced-motion). */
+  animations: z.boolean().default(true),
+  /** Expected damage range % on the move info panel. */
+  damageRanges: z.boolean().default(true),
+  sound: z.boolean().default(false),
+  haptics: z.boolean().default(true),
+  skin: z
+    .string()
+    .regex(/^[a-z0-9-]+$/)
+    .default('encore'),
+});
+export type SummitPrefs = z.infer<typeof summitPrefsSchema>;
+export const SUMMIT_PREFS_DEFAULTS: SummitPrefs = summitPrefsSchema.parse({});
+
+/** Unknown or invalid fields fall back to defaults one by one. */
+export function parseSummitPrefs(raw: unknown): SummitPrefs {
+  const input = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  const out: Record<string, unknown> = { ...SUMMIT_PREFS_DEFAULTS };
+  for (const key of Object.keys(SUMMIT_PREFS_DEFAULTS) as Array<keyof SummitPrefs>) {
+    const field = summitPrefsSchema.shape[key].safeParse(input[key]);
+    if (field.success && input[key] !== undefined) out[key] = field.data;
+  }
+  return out as SummitPrefs;
+}
+
+export function loadSummitPrefs(): SummitPrefs {
+  try {
+    const raw = localStorage.getItem(SUMMIT_PREFS_KEY);
+    return raw ? parseSummitPrefs(JSON.parse(raw) as unknown) : { ...SUMMIT_PREFS_DEFAULTS };
+  } catch {
+    return { ...SUMMIT_PREFS_DEFAULTS };
+  }
+}
+
+export function saveSummitPrefs(prefs: SummitPrefs): void {
+  const parsed = parseSummitPrefs(prefs);
+  try {
+    localStorage.setItem(SUMMIT_PREFS_KEY, JSON.stringify(parsed));
+  } catch {
+    // ignore quota / private mode
+  }
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent(SUMMIT_PREFS_EVENT, { detail: parsed }));
+  }
+}
+
+export function useSummitPrefs(): {
+  prefs: SummitPrefs;
+  updatePrefs: (patch: Partial<SummitPrefs>) => void;
+} {
+  const [prefs, setPrefs] = useState(() => loadSummitPrefs());
+  useEffect(() => {
+    const refresh = () => setPrefs(loadSummitPrefs());
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === SUMMIT_PREFS_KEY) refresh();
+    };
+    window.addEventListener(SUMMIT_PREFS_EVENT, refresh);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener(SUMMIT_PREFS_EVENT, refresh);
+      window.removeEventListener('storage', onStorage);
+    };
+  }, []);
+  const updatePrefs = useCallback((patch: Partial<SummitPrefs>) => {
+    setPrefs((current) => {
+      const next = parseSummitPrefs({ ...current, ...patch });
+      saveSummitPrefs(next);
+      for (const key of Object.keys(patch)) {
+        track('settings.change', { gameId: 'summit', key, value: next[key as keyof SummitPrefs] });
+      }
+      return next;
+    });
+  }, []);
+  return { prefs, updatePrefs };
+}

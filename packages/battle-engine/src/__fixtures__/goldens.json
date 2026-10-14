@@ -1,0 +1,2973 @@
+{
+  "engineVersion": "@pkmn/sim@0.10.11",
+  "fixtures": [
+    {
+      "setup": {
+        "format": "gen3customgame",
+        "seed": [8601, 22496, 38742, 19189],
+        "p1": {
+          "name": "Player",
+          "lead": 0,
+          "team": [
+            {
+              "species": "Alakazam",
+              "ability": "Synchronize",
+              "moves": ["Psychic", "Fire Punch", "Thunder Punch", "Recover"]
+            },
+            {
+              "species": "Skarmory",
+              "ability": "Keen Eye",
+              "moves": ["Drill Peck", "Spikes", "Toxic", "Roar"]
+            },
+            {
+              "species": "Machamp",
+              "ability": "Guts",
+              "moves": ["Cross Chop", "Rock Slide", "Earthquake", "Bulk Up"]
+            }
+          ]
+        },
+        "p2": {
+          "name": "Opponent",
+          "team": [
+            {
+              "species": "Machamp",
+              "ability": "Guts",
+              "moves": ["Cross Chop", "Rock Slide", "Earthquake", "Bulk Up"]
+            },
+            {
+              "species": "Alakazam",
+              "ability": "Synchronize",
+              "moves": ["Psychic", "Fire Punch", "Thunder Punch", "Recover"]
+            },
+            {
+              "species": "Starmie",
+              "ability": "Natural Cure",
+              "moves": ["Surf", "Thunderbolt", "Ice Beam", "Recover"],
+              "item": "Leftovers"
+            }
+          ],
+          "ai": {
+            "profile": "random",
+            "seed": "4753:17779:51276:33581"
+          }
+        },
+        "engineVersion": "@pkmn/sim@0.10.11"
+      },
+      "records": [
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 5412608893862486
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 1512995164010419
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 3416225104833438
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 4759381547918169
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 5038277933302131
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 4762844950903339
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 1
+          },
+          "logHash": 3353035346581064
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 5875862587558092
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 2943526146490029
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 5207124844630696
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 3832299229693299
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 2
+          },
+          "logHash": 5859195189844779
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 6022402778040206
+        }
+      ],
+      "outcome": "won",
+      "turn": 11
+    },
+    {
+      "setup": {
+        "format": "gen3customgame",
+        "seed": [43766, 58173, 48537, 40726],
+        "p1": {
+          "name": "Player",
+          "lead": 1,
+          "team": [
+            {
+              "species": "Skarmory",
+              "ability": "Keen Eye",
+              "moves": ["Drill Peck", "Spikes", "Toxic", "Roar"]
+            },
+            {
+              "species": "Snorlax",
+              "ability": "Immunity",
+              "moves": ["Body Slam", "Earthquake", "Shadow Ball", "Curse"],
+              "item": "Leftovers"
+            },
+            {
+              "species": "Blastoise",
+              "ability": "Torrent",
+              "moves": ["Surf", "Ice Beam", "Earthquake", "Rapid Spin"]
+            }
+          ]
+        },
+        "p2": {
+          "name": "Opponent",
+          "team": [
+            {
+              "species": "Starmie",
+              "ability": "Natural Cure",
+              "moves": ["Surf", "Thunderbolt", "Ice Beam", "Recover"],
+              "item": "Leftovers"
+            },
+            {
+              "species": "Skarmory",
+              "ability": "Keen Eye",
+              "moves": ["Drill Peck", "Spikes", "Toxic", "Roar"]
+            },
+            {
+              "species": "Snorlax",
+              "ability": "Immunity",
+              "moves": ["Body Slam", "Earthquake", "Shadow Ball", "Curse"],
+              "item": "Leftovers"
+            }
+          ],
+          "ai": {
+            "profile": "greedy",
+            "seed": "25951:36620:38954:38806"
+          }
+        },
+        "engineVersion": "@pkmn/sim@0.10.11"
+      },
+      "records": [
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 7418961362698020
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 6453312864908673
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 1716323937456030
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 2553349541192469
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 7701411293658102
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 0
+          },
+          "logHash": 1585945979919678
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 7259271382436502
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 649681782700600
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 6819928541948130
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 6260004602126437
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 8524776587881841
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 3
+          },
+          "logHash": 5461600303949431
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 2014139231948947
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 7098338789458189
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 5056408275237670
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 0
+          },
+          "logHash": 6767169316181160
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 1115224914742852
+        }
+      ],
+      "outcome": "won",
+      "turn": 15
+    },
+    {
+      "setup": {
+        "format": "gen3customgame",
+        "seed": [4660, 17730, 21334, 7816],
+        "p1": {
+          "name": "Player",
+          "lead": 2,
+          "team": [
+            {
+              "species": "Tyranitar",
+              "ability": "Sand Stream",
+              "moves": ["Rock Slide", "Earthquake", "Crunch", "Dragon Dance"]
+            },
+            {
+              "species": "Machamp",
+              "ability": "Guts",
+              "moves": ["Cross Chop", "Rock Slide", "Earthquake", "Bulk Up"]
+            },
+            {
+              "species": "Gengar",
+              "ability": "Levitate",
+              "moves": ["Thunderbolt", "Ice Punch", "Psychic", "Hypnosis"]
+            }
+          ]
+        },
+        "p2": {
+          "name": "Opponent",
+          "team": [
+            {
+              "species": "Gengar",
+              "ability": "Levitate",
+              "moves": ["Thunderbolt", "Ice Punch", "Psychic", "Hypnosis"]
+            },
+            {
+              "species": "Tyranitar",
+              "ability": "Sand Stream",
+              "moves": ["Rock Slide", "Earthquake", "Crunch", "Dragon Dance"]
+            },
+            {
+              "species": "Blastoise",
+              "ability": "Torrent",
+              "moves": ["Surf", "Ice Beam", "Earthquake", "Rapid Spin"]
+            }
+          ],
+          "ai": {
+            "profile": "random",
+            "seed": "1580:45665:44072:25489"
+          }
+        },
+        "engineVersion": "@pkmn/sim@0.10.11"
+      },
+      "records": [
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 7007435631052648
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 1260770993504605
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 1159528838704
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 5682305660220458
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 2279287984359748
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 0
+          },
+          "logHash": 2346878405321043
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 7517542882376228
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 3101092003353362
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 2564680516330412
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 1
+          },
+          "logHash": 5845285308637329
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 5803755445451789
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 5131705285500945
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 2188237653073567
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 5419474340092341
+        }
+      ],
+      "outcome": "lost",
+      "turn": 12
+    },
+    {
+      "setup": {
+        "format": "gen3customgame",
+        "seed": [63698, 27954, 20200, 1645],
+        "p1": {
+          "name": "Player",
+          "lead": 0,
+          "team": [
+            {
+              "species": "Snorlax",
+              "ability": "Immunity",
+              "moves": ["Body Slam", "Earthquake", "Shadow Ball", "Curse"],
+              "item": "Leftovers"
+            },
+            {
+              "species": "Alakazam",
+              "ability": "Synchronize",
+              "moves": ["Psychic", "Fire Punch", "Thunder Punch", "Recover"]
+            },
+            {
+              "species": "Skarmory",
+              "ability": "Keen Eye",
+              "moves": ["Drill Peck", "Spikes", "Toxic", "Roar"]
+            }
+          ]
+        },
+        "p2": {
+          "name": "Opponent",
+          "team": [
+            {
+              "species": "Alakazam",
+              "ability": "Synchronize",
+              "moves": ["Psychic", "Fire Punch", "Thunder Punch", "Recover"]
+            },
+            {
+              "species": "Gengar",
+              "ability": "Levitate",
+              "moves": ["Thunderbolt", "Ice Punch", "Psychic", "Hypnosis"]
+            },
+            {
+              "species": "Tyranitar",
+              "ability": "Sand Stream",
+              "moves": ["Rock Slide", "Earthquake", "Crunch", "Dragon Dance"]
+            }
+          ],
+          "ai": {
+            "profile": "greedy",
+            "seed": "63057:62340:5754:33181"
+          }
+        },
+        "engineVersion": "@pkmn/sim@0.10.11"
+      },
+      "records": [
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 1597583700010919
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 850486697167335
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 1144534513495478
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 8684804488158078
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 1
+          },
+          "logHash": 5108283370177705
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 2106011965075367
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 1858103539394863
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 2
+          },
+          "logHash": 6175601120703764
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 838767214487000
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 5618385917184656
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 2685013350854717
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 5850254926336641
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 44063393727108
+        }
+      ],
+      "outcome": "lost",
+      "turn": 11
+    },
+    {
+      "setup": {
+        "format": "gen3customgame",
+        "seed": [42549, 53967, 10747, 41723],
+        "p1": {
+          "name": "Player",
+          "lead": 1,
+          "team": [
+            {
+              "species": "Machamp",
+              "ability": "Guts",
+              "moves": ["Cross Chop", "Rock Slide", "Earthquake", "Bulk Up"]
+            },
+            {
+              "species": "Skarmory",
+              "ability": "Keen Eye",
+              "moves": ["Drill Peck", "Spikes", "Toxic", "Roar"]
+            },
+            {
+              "species": "Snorlax",
+              "ability": "Immunity",
+              "moves": ["Body Slam", "Earthquake", "Shadow Ball", "Curse"],
+              "item": "Leftovers"
+            }
+          ]
+        },
+        "p2": {
+          "name": "Opponent",
+          "team": [
+            {
+              "species": "Tyranitar",
+              "ability": "Sand Stream",
+              "moves": ["Rock Slide", "Earthquake", "Crunch", "Dragon Dance"]
+            },
+            {
+              "species": "Machamp",
+              "ability": "Guts",
+              "moves": ["Cross Chop", "Rock Slide", "Earthquake", "Bulk Up"]
+            },
+            {
+              "species": "Blastoise",
+              "ability": "Torrent",
+              "moves": ["Surf", "Ice Beam", "Earthquake", "Rapid Spin"]
+            }
+          ],
+          "ai": {
+            "profile": "random",
+            "seed": "37457:4644:47412:41689"
+          }
+        },
+        "engineVersion": "@pkmn/sim@0.10.11"
+      },
+      "records": [
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 3620256818088425
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 2600280390449923
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 2382549356586686
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 5499216610410351
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 6922151080946347
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 3928511498962622
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 1938884429559617
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 0
+          },
+          "logHash": 7755658594512241
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 2513179059084281
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 2142493217637034
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 978913674761414
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 5479278493961037
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 8625055374411484
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 2212212244462843
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 2
+          },
+          "logHash": 7077073568410975
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 5074997608514310
+        }
+      ],
+      "outcome": "won",
+      "turn": 14
+    },
+    {
+      "setup": {
+        "format": "gen3customgame",
+        "seed": [26032, 51307, 52801, 14758],
+        "p1": {
+          "name": "Player",
+          "lead": 2,
+          "team": [
+            {
+              "species": "Machamp",
+              "ability": "Guts",
+              "moves": ["Cross Chop", "Rock Slide", "Earthquake", "Bulk Up"]
+            },
+            {
+              "species": "Alakazam",
+              "ability": "Synchronize",
+              "moves": ["Psychic", "Fire Punch", "Thunder Punch", "Recover"]
+            },
+            {
+              "species": "Tyranitar",
+              "ability": "Sand Stream",
+              "moves": ["Rock Slide", "Earthquake", "Crunch", "Dragon Dance"]
+            }
+          ]
+        },
+        "p2": {
+          "name": "Opponent",
+          "team": [
+            {
+              "species": "Tyranitar",
+              "ability": "Sand Stream",
+              "moves": ["Rock Slide", "Earthquake", "Crunch", "Dragon Dance"]
+            },
+            {
+              "species": "Gengar",
+              "ability": "Levitate",
+              "moves": ["Thunderbolt", "Ice Punch", "Psychic", "Hypnosis"]
+            },
+            {
+              "species": "Machamp",
+              "ability": "Guts",
+              "moves": ["Cross Chop", "Rock Slide", "Earthquake", "Bulk Up"]
+            }
+          ],
+          "ai": {
+            "profile": "greedy",
+            "seed": "9225:16579:53849:10084"
+          }
+        },
+        "engineVersion": "@pkmn/sim@0.10.11"
+      },
+      "records": [
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 7010598808301457
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 7474885368262050
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 0
+          },
+          "logHash": 6425574570148026
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 7788494406413857
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 4639447442872727
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 1
+          },
+          "logHash": 6896173322844330
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 2327319762503387
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 3258825209492796
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 1904757836446106
+        }
+      ],
+      "outcome": "lost",
+      "turn": 7
+    },
+    {
+      "setup": {
+        "format": "gen3customgame",
+        "seed": [35752, 18990, 8534, 17858],
+        "p1": {
+          "name": "Player",
+          "lead": 0,
+          "team": [
+            {
+              "species": "Gengar",
+              "ability": "Levitate",
+              "moves": ["Thunderbolt", "Ice Punch", "Psychic", "Hypnosis"]
+            },
+            {
+              "species": "Machamp",
+              "ability": "Guts",
+              "moves": ["Cross Chop", "Rock Slide", "Earthquake", "Bulk Up"]
+            },
+            {
+              "species": "Blastoise",
+              "ability": "Torrent",
+              "moves": ["Surf", "Ice Beam", "Earthquake", "Rapid Spin"]
+            }
+          ]
+        },
+        "p2": {
+          "name": "Opponent",
+          "team": [
+            {
+              "species": "Machamp",
+              "ability": "Guts",
+              "moves": ["Cross Chop", "Rock Slide", "Earthquake", "Bulk Up"]
+            },
+            {
+              "species": "Snorlax",
+              "ability": "Immunity",
+              "moves": ["Body Slam", "Earthquake", "Shadow Ball", "Curse"],
+              "item": "Leftovers"
+            },
+            {
+              "species": "Alakazam",
+              "ability": "Synchronize",
+              "moves": ["Psychic", "Fire Punch", "Thunder Punch", "Recover"]
+            }
+          ],
+          "ai": {
+            "profile": "random",
+            "seed": "56062:36690:31716:50209"
+          }
+        },
+        "engineVersion": "@pkmn/sim@0.10.11"
+      },
+      "records": [
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 5670227244760975
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 8937331396861495
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 5729537289412751
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 3688969857228711
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 2386014529612514
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 4562906083032294
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 1
+          },
+          "logHash": 1281131713265653
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 4159603285724018
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 2155308191916904
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 2114215405007541
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 7441865549697761
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 745130700767334
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 7029088077153292
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 3963502555409428
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 5820057106842721
+        }
+      ],
+      "outcome": "won",
+      "turn": 14
+    },
+    {
+      "setup": {
+        "format": "gen3customgame",
+        "seed": [52870, 5357, 52804, 45330],
+        "p1": {
+          "name": "Player",
+          "lead": 1,
+          "team": [
+            {
+              "species": "Starmie",
+              "ability": "Natural Cure",
+              "moves": ["Surf", "Thunderbolt", "Ice Beam", "Recover"],
+              "item": "Leftovers"
+            },
+            {
+              "species": "Tyranitar",
+              "ability": "Sand Stream",
+              "moves": ["Rock Slide", "Earthquake", "Crunch", "Dragon Dance"]
+            },
+            {
+              "species": "Snorlax",
+              "ability": "Immunity",
+              "moves": ["Body Slam", "Earthquake", "Shadow Ball", "Curse"],
+              "item": "Leftovers"
+            }
+          ]
+        },
+        "p2": {
+          "name": "Opponent",
+          "team": [
+            {
+              "species": "Snorlax",
+              "ability": "Immunity",
+              "moves": ["Body Slam", "Earthquake", "Shadow Ball", "Curse"],
+              "item": "Leftovers"
+            },
+            {
+              "species": "Skarmory",
+              "ability": "Keen Eye",
+              "moves": ["Drill Peck", "Spikes", "Toxic", "Roar"]
+            },
+            {
+              "species": "Starmie",
+              "ability": "Natural Cure",
+              "moves": ["Surf", "Thunderbolt", "Ice Beam", "Recover"],
+              "item": "Leftovers"
+            }
+          ],
+          "ai": {
+            "profile": "greedy",
+            "seed": "23961:21073:4419:52039"
+          }
+        },
+        "engineVersion": "@pkmn/sim@0.10.11"
+      },
+      "records": [
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 4783294660212999
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 2176183435574331
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 1190282625984472
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 1208831795657520
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 5832298918060027
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 0
+          },
+          "logHash": 474150381150722
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 3095360319858908
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 270334471827781
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 2
+          },
+          "logHash": 4321908482287328
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 5923898920166067
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 4772966228957456
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 3658224645657880
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 2747495037886343
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 4146787190594919
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 349158246441638
+        }
+      ],
+      "outcome": "lost",
+      "turn": 13
+    },
+    {
+      "setup": {
+        "format": "gen3customgame",
+        "seed": [62187, 31944, 20588, 32545],
+        "p1": {
+          "name": "Player",
+          "lead": 2,
+          "team": [
+            {
+              "species": "Snorlax",
+              "ability": "Immunity",
+              "moves": ["Body Slam", "Earthquake", "Shadow Ball", "Curse"],
+              "item": "Leftovers"
+            },
+            {
+              "species": "Machamp",
+              "ability": "Guts",
+              "moves": ["Cross Chop", "Rock Slide", "Earthquake", "Bulk Up"]
+            },
+            {
+              "species": "Blastoise",
+              "ability": "Torrent",
+              "moves": ["Surf", "Ice Beam", "Earthquake", "Rapid Spin"]
+            }
+          ]
+        },
+        "p2": {
+          "name": "Opponent",
+          "team": [
+            {
+              "species": "Starmie",
+              "ability": "Natural Cure",
+              "moves": ["Surf", "Thunderbolt", "Ice Beam", "Recover"],
+              "item": "Leftovers"
+            },
+            {
+              "species": "Skarmory",
+              "ability": "Keen Eye",
+              "moves": ["Drill Peck", "Spikes", "Toxic", "Roar"]
+            },
+            {
+              "species": "Gengar",
+              "ability": "Levitate",
+              "moves": ["Thunderbolt", "Ice Punch", "Psychic", "Hypnosis"]
+            }
+          ],
+          "ai": {
+            "profile": "random",
+            "seed": "3697:63831:45020:29886"
+          }
+        },
+        "engineVersion": "@pkmn/sim@0.10.11"
+      },
+      "records": [
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 5128523065240939
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 997032361144580
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 2544844316640846
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 3
+          },
+          "logHash": 2205973017328227
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 8225317455827935
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 5391366033303680
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 4966120514859570
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 3
+          },
+          "logHash": 7717218809959595
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 896022304394047
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 8748111946232790
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 6813947557185858
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 7034934912228378
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 4063702481233528
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 1546656084655405
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 8427006493176649
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 3823579110245942
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 6938943241190376
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 6427692914532527
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 1395433718633564
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 2882028480990099
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 4182368439041725
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 6387810138652971
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 2608345975871362
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 4353467446426334
+        }
+      ],
+      "outcome": "won",
+      "turn": 24
+    },
+    {
+      "setup": {
+        "format": "gen3customgame",
+        "seed": [11654, 21346, 51601, 23073],
+        "p1": {
+          "name": "Player",
+          "lead": 0,
+          "team": [
+            {
+              "species": "Gengar",
+              "ability": "Levitate",
+              "moves": ["Thunderbolt", "Ice Punch", "Psychic", "Hypnosis"]
+            },
+            {
+              "species": "Starmie",
+              "ability": "Natural Cure",
+              "moves": ["Surf", "Thunderbolt", "Ice Beam", "Recover"],
+              "item": "Leftovers"
+            },
+            {
+              "species": "Blastoise",
+              "ability": "Torrent",
+              "moves": ["Surf", "Ice Beam", "Earthquake", "Rapid Spin"]
+            }
+          ]
+        },
+        "p2": {
+          "name": "Opponent",
+          "team": [
+            {
+              "species": "Starmie",
+              "ability": "Natural Cure",
+              "moves": ["Surf", "Thunderbolt", "Ice Beam", "Recover"],
+              "item": "Leftovers"
+            },
+            {
+              "species": "Skarmory",
+              "ability": "Keen Eye",
+              "moves": ["Drill Peck", "Spikes", "Toxic", "Roar"]
+            },
+            {
+              "species": "Gengar",
+              "ability": "Levitate",
+              "moves": ["Thunderbolt", "Ice Punch", "Psychic", "Hypnosis"]
+            }
+          ],
+          "ai": {
+            "profile": "greedy",
+            "seed": "7854:2892:36715:32283"
+          }
+        },
+        "engineVersion": "@pkmn/sim@0.10.11"
+      },
+      "records": [
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 2182653340931771
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 8381037844171432
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 1
+          },
+          "logHash": 5836210289146120
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 4288110798932725
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 2461821408700999
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 2
+          },
+          "logHash": 3075495206559100
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 1655632147103016
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 3
+          },
+          "logHash": 916444342205955
+        }
+      ],
+      "outcome": "lost",
+      "turn": 6
+    },
+    {
+      "setup": {
+        "format": "gen3customgame",
+        "seed": [63586, 29516, 4439, 57247],
+        "p1": {
+          "name": "Player",
+          "lead": 1,
+          "team": [
+            {
+              "species": "Blastoise",
+              "ability": "Torrent",
+              "moves": ["Surf", "Ice Beam", "Earthquake", "Rapid Spin"]
+            },
+            {
+              "species": "Alakazam",
+              "ability": "Synchronize",
+              "moves": ["Psychic", "Fire Punch", "Thunder Punch", "Recover"]
+            },
+            {
+              "species": "Tyranitar",
+              "ability": "Sand Stream",
+              "moves": ["Rock Slide", "Earthquake", "Crunch", "Dragon Dance"]
+            }
+          ]
+        },
+        "p2": {
+          "name": "Opponent",
+          "team": [
+            {
+              "species": "Machamp",
+              "ability": "Guts",
+              "moves": ["Cross Chop", "Rock Slide", "Earthquake", "Bulk Up"]
+            },
+            {
+              "species": "Snorlax",
+              "ability": "Immunity",
+              "moves": ["Body Slam", "Earthquake", "Shadow Ball", "Curse"],
+              "item": "Leftovers"
+            },
+            {
+              "species": "Gengar",
+              "ability": "Levitate",
+              "moves": ["Thunderbolt", "Ice Punch", "Psychic", "Hypnosis"]
+            }
+          ],
+          "ai": {
+            "profile": "random",
+            "seed": "48848:6358:48583:31258"
+          }
+        },
+        "engineVersion": "@pkmn/sim@0.10.11"
+      },
+      "records": [
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 7587303825632103
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 3912247809702992
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 5624225299285487
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 5106460530972672
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 6804010792126791
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 0
+          },
+          "logHash": 656585551074086
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 6581434962590686
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 3
+          },
+          "logHash": 7810968391645693
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 7181451284580684
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 843200620471336
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 2
+          },
+          "logHash": 4048937898032185
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 2414938203378330
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 3711477021470432
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 1027162748860670
+        }
+      ],
+      "outcome": "won",
+      "turn": 12
+    },
+    {
+      "setup": {
+        "format": "gen3customgame",
+        "seed": [16602, 23038, 2367, 48659],
+        "p1": {
+          "name": "Player",
+          "lead": 2,
+          "team": [
+            {
+              "species": "Gengar",
+              "ability": "Levitate",
+              "moves": ["Thunderbolt", "Ice Punch", "Psychic", "Hypnosis"]
+            },
+            {
+              "species": "Starmie",
+              "ability": "Natural Cure",
+              "moves": ["Surf", "Thunderbolt", "Ice Beam", "Recover"],
+              "item": "Leftovers"
+            },
+            {
+              "species": "Snorlax",
+              "ability": "Immunity",
+              "moves": ["Body Slam", "Earthquake", "Shadow Ball", "Curse"],
+              "item": "Leftovers"
+            }
+          ]
+        },
+        "p2": {
+          "name": "Opponent",
+          "team": [
+            {
+              "species": "Tyranitar",
+              "ability": "Sand Stream",
+              "moves": ["Rock Slide", "Earthquake", "Crunch", "Dragon Dance"]
+            },
+            {
+              "species": "Alakazam",
+              "ability": "Synchronize",
+              "moves": ["Psychic", "Fire Punch", "Thunder Punch", "Recover"]
+            },
+            {
+              "species": "Gengar",
+              "ability": "Levitate",
+              "moves": ["Thunderbolt", "Ice Punch", "Psychic", "Hypnosis"]
+            }
+          ],
+          "ai": {
+            "profile": "greedy",
+            "seed": "14616:25564:43837:31416"
+          }
+        },
+        "engineVersion": "@pkmn/sim@0.10.11"
+      },
+      "records": [
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 5916011025063828
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 5036774540090465
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 1298689537385416
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 6338070559799675
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 8684804488158078
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 0
+          },
+          "logHash": 5316552064634050
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 2441380776842937
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 1
+          },
+          "logHash": 3800421670788943
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 180967772337765
+        }
+      ],
+      "outcome": "lost",
+      "turn": 7
+    },
+    {
+      "setup": {
+        "format": "gen3customgame",
+        "seed": [16852, 27619, 65087, 57206],
+        "p1": {
+          "name": "Player",
+          "lead": 0,
+          "team": [
+            {
+              "species": "Tyranitar",
+              "ability": "Sand Stream",
+              "moves": ["Rock Slide", "Earthquake", "Crunch", "Dragon Dance"]
+            },
+            {
+              "species": "Blastoise",
+              "ability": "Torrent",
+              "moves": ["Surf", "Ice Beam", "Earthquake", "Rapid Spin"]
+            },
+            {
+              "species": "Machamp",
+              "ability": "Guts",
+              "moves": ["Cross Chop", "Rock Slide", "Earthquake", "Bulk Up"]
+            }
+          ]
+        },
+        "p2": {
+          "name": "Opponent",
+          "team": [
+            {
+              "species": "Snorlax",
+              "ability": "Immunity",
+              "moves": ["Body Slam", "Earthquake", "Shadow Ball", "Curse"],
+              "item": "Leftovers"
+            },
+            {
+              "species": "Skarmory",
+              "ability": "Keen Eye",
+              "moves": ["Drill Peck", "Spikes", "Toxic", "Roar"]
+            },
+            {
+              "species": "Tyranitar",
+              "ability": "Sand Stream",
+              "moves": ["Rock Slide", "Earthquake", "Crunch", "Dragon Dance"]
+            }
+          ],
+          "ai": {
+            "profile": "random",
+            "seed": "33181:32649:49007:36369"
+          }
+        },
+        "engineVersion": "@pkmn/sim@0.10.11"
+      },
+      "records": [
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 7623527689023625
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 3299675654645114
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 8238155663244360
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 4862466544192155
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 2966869369570760
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 8880075284704839
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 7061282522139763
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 4043278434423830
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 3388185297021143
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 134465788601326
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 2967133850743271
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 8456711758095922
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 7927278605144828
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 0
+          },
+          "logHash": 7741413640497210
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 3409695271615931
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 2908737883092299
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 1
+          },
+          "logHash": 1510805507764346
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 6037188739931758
+        }
+      ],
+      "outcome": "lost",
+      "turn": 16
+    },
+    {
+      "setup": {
+        "format": "gen3customgame",
+        "seed": [42602, 15450, 7489, 30643],
+        "p1": {
+          "name": "Player",
+          "lead": 1,
+          "team": [
+            {
+              "species": "Snorlax",
+              "ability": "Immunity",
+              "moves": ["Body Slam", "Earthquake", "Shadow Ball", "Curse"],
+              "item": "Leftovers"
+            },
+            {
+              "species": "Skarmory",
+              "ability": "Keen Eye",
+              "moves": ["Drill Peck", "Spikes", "Toxic", "Roar"]
+            },
+            {
+              "species": "Alakazam",
+              "ability": "Synchronize",
+              "moves": ["Psychic", "Fire Punch", "Thunder Punch", "Recover"]
+            }
+          ]
+        },
+        "p2": {
+          "name": "Opponent",
+          "team": [
+            {
+              "species": "Alakazam",
+              "ability": "Synchronize",
+              "moves": ["Psychic", "Fire Punch", "Thunder Punch", "Recover"]
+            },
+            {
+              "species": "Blastoise",
+              "ability": "Torrent",
+              "moves": ["Surf", "Ice Beam", "Earthquake", "Rapid Spin"]
+            },
+            {
+              "species": "Gengar",
+              "ability": "Levitate",
+              "moves": ["Thunderbolt", "Ice Punch", "Psychic", "Hypnosis"]
+            }
+          ],
+          "ai": {
+            "profile": "greedy",
+            "seed": "58712:21076:24013:37372"
+          }
+        },
+        "engineVersion": "@pkmn/sim@0.10.11"
+      },
+      "records": [
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 8949055406394024
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 4196970585372045
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 0
+          },
+          "logHash": 3075476635384595
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 4955644572873083
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 1548251826436024
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 5112891294676492
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 1243068598109705
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 5792153094112246
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 542750238578263
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 4537103412343581
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 2
+          },
+          "logHash": 3363147816196432
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 5637670686405985
+        }
+      ],
+      "outcome": "won",
+      "turn": 10
+    },
+    {
+      "setup": {
+        "format": "gen3customgame",
+        "seed": [57783, 33696, 51395, 10092],
+        "p1": {
+          "name": "Player",
+          "lead": 2,
+          "team": [
+            {
+              "species": "Machamp",
+              "ability": "Guts",
+              "moves": ["Cross Chop", "Rock Slide", "Earthquake", "Bulk Up"]
+            },
+            {
+              "species": "Snorlax",
+              "ability": "Immunity",
+              "moves": ["Body Slam", "Earthquake", "Shadow Ball", "Curse"],
+              "item": "Leftovers"
+            },
+            {
+              "species": "Alakazam",
+              "ability": "Synchronize",
+              "moves": ["Psychic", "Fire Punch", "Thunder Punch", "Recover"]
+            }
+          ]
+        },
+        "p2": {
+          "name": "Opponent",
+          "team": [
+            {
+              "species": "Gengar",
+              "ability": "Levitate",
+              "moves": ["Thunderbolt", "Ice Punch", "Psychic", "Hypnosis"]
+            },
+            {
+              "species": "Machamp",
+              "ability": "Guts",
+              "moves": ["Cross Chop", "Rock Slide", "Earthquake", "Bulk Up"]
+            },
+            {
+              "species": "Starmie",
+              "ability": "Natural Cure",
+              "moves": ["Surf", "Thunderbolt", "Ice Beam", "Recover"],
+              "item": "Leftovers"
+            }
+          ],
+          "ai": {
+            "profile": "random",
+            "seed": "52349:42425:38520:19546"
+          }
+        },
+        "engineVersion": "@pkmn/sim@0.10.11"
+      },
+      "records": [
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 987226838595023
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 7270200754972684
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 5691986939462386
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 834436689229906
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 4980545206698936
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 8026912711098054
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 0
+          },
+          "logHash": 1281131713265653
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 2873068055352177
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 5705245253010616
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 7061090398772652
+        }
+      ],
+      "outcome": "won",
+      "turn": 9
+    },
+    {
+      "setup": {
+        "format": "gen3customgame",
+        "seed": [14015, 52299, 44402, 25446],
+        "p1": {
+          "name": "Player",
+          "lead": 0,
+          "team": [
+            {
+              "species": "Snorlax",
+              "ability": "Immunity",
+              "moves": ["Body Slam", "Earthquake", "Shadow Ball", "Curse"],
+              "item": "Leftovers"
+            },
+            {
+              "species": "Tyranitar",
+              "ability": "Sand Stream",
+              "moves": ["Rock Slide", "Earthquake", "Crunch", "Dragon Dance"]
+            },
+            {
+              "species": "Skarmory",
+              "ability": "Keen Eye",
+              "moves": ["Drill Peck", "Spikes", "Toxic", "Roar"]
+            }
+          ]
+        },
+        "p2": {
+          "name": "Opponent",
+          "team": [
+            {
+              "species": "Machamp",
+              "ability": "Guts",
+              "moves": ["Cross Chop", "Rock Slide", "Earthquake", "Bulk Up"]
+            },
+            {
+              "species": "Gengar",
+              "ability": "Levitate",
+              "moves": ["Thunderbolt", "Ice Punch", "Psychic", "Hypnosis"]
+            },
+            {
+              "species": "Alakazam",
+              "ability": "Synchronize",
+              "moves": ["Psychic", "Fire Punch", "Thunder Punch", "Recover"]
+            }
+          ],
+          "ai": {
+            "profile": "greedy",
+            "seed": "1518:10932:60015:23066"
+          }
+        },
+        "engineVersion": "@pkmn/sim@0.10.11"
+      },
+      "records": [
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 2074807988069509
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 3801169527893318
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 1
+          },
+          "logHash": 7749415121073159
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 3422428615434303
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 2
+          },
+          "logHash": 2409250917923392
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 6147174184500815
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 2879495829921468
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 406979373611121
+        }
+      ],
+      "outcome": "lost",
+      "turn": 6
+    },
+    {
+      "setup": {
+        "format": "gen3customgame",
+        "seed": [34973, 62553, 51392, 13773],
+        "p1": {
+          "name": "Player",
+          "lead": 1,
+          "team": [
+            {
+              "species": "Tyranitar",
+              "ability": "Sand Stream",
+              "moves": ["Rock Slide", "Earthquake", "Crunch", "Dragon Dance"]
+            },
+            {
+              "species": "Skarmory",
+              "ability": "Keen Eye",
+              "moves": ["Drill Peck", "Spikes", "Toxic", "Roar"]
+            },
+            {
+              "species": "Machamp",
+              "ability": "Guts",
+              "moves": ["Cross Chop", "Rock Slide", "Earthquake", "Bulk Up"]
+            }
+          ]
+        },
+        "p2": {
+          "name": "Opponent",
+          "team": [
+            {
+              "species": "Gengar",
+              "ability": "Levitate",
+              "moves": ["Thunderbolt", "Ice Punch", "Psychic", "Hypnosis"]
+            },
+            {
+              "species": "Skarmory",
+              "ability": "Keen Eye",
+              "moves": ["Drill Peck", "Spikes", "Toxic", "Roar"]
+            },
+            {
+              "species": "Tyranitar",
+              "ability": "Sand Stream",
+              "moves": ["Rock Slide", "Earthquake", "Crunch", "Dragon Dance"]
+            }
+          ],
+          "ai": {
+            "profile": "random",
+            "seed": "20692:41983:12276:46035"
+          }
+        },
+        "engineVersion": "@pkmn/sim@0.10.11"
+      },
+      "records": [
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 228696618616418
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 8195469929104499
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 5673420154888771
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 260765574988709
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 2579651171402242
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 0
+          },
+          "logHash": 1024648185799981
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 1411626730090673
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 2354652698663905
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 5337714003987824
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 7794152606562591
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 1270585506592337
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 715224015567988
+        }
+      ],
+      "outcome": "won",
+      "turn": 11
+    },
+    {
+      "setup": {
+        "format": "gen3customgame",
+        "seed": [57324, 7665, 21350, 15345],
+        "p1": {
+          "name": "Player",
+          "lead": 2,
+          "team": [
+            {
+              "species": "Snorlax",
+              "ability": "Immunity",
+              "moves": ["Body Slam", "Earthquake", "Shadow Ball", "Curse"],
+              "item": "Leftovers"
+            },
+            {
+              "species": "Alakazam",
+              "ability": "Synchronize",
+              "moves": ["Psychic", "Fire Punch", "Thunder Punch", "Recover"]
+            },
+            {
+              "species": "Blastoise",
+              "ability": "Torrent",
+              "moves": ["Surf", "Ice Beam", "Earthquake", "Rapid Spin"]
+            }
+          ]
+        },
+        "p2": {
+          "name": "Opponent",
+          "team": [
+            {
+              "species": "Tyranitar",
+              "ability": "Sand Stream",
+              "moves": ["Rock Slide", "Earthquake", "Crunch", "Dragon Dance"]
+            },
+            {
+              "species": "Skarmory",
+              "ability": "Keen Eye",
+              "moves": ["Drill Peck", "Spikes", "Toxic", "Roar"]
+            },
+            {
+              "species": "Starmie",
+              "ability": "Natural Cure",
+              "moves": ["Surf", "Thunderbolt", "Ice Beam", "Recover"],
+              "item": "Leftovers"
+            }
+          ],
+          "ai": {
+            "profile": "greedy",
+            "seed": "26367:58633:34954:58846"
+          }
+        },
+        "engineVersion": "@pkmn/sim@0.10.11"
+      },
+      "records": [
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 3919419656780501
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 497637312908408
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 6166607756946334
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 0
+          },
+          "logHash": 4383816070038425
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 8977619996530363
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 1
+          },
+          "logHash": 2523795563582629
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 3248457128545998
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 3202768397546618
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 2102229466375222
+        }
+      ],
+      "outcome": "lost",
+      "turn": 7
+    },
+    {
+      "setup": {
+        "format": "gen3customgame",
+        "seed": [61104, 32732, 40980, 28177],
+        "p1": {
+          "name": "Player",
+          "lead": 0,
+          "team": [
+            {
+              "species": "Tyranitar",
+              "ability": "Sand Stream",
+              "moves": ["Rock Slide", "Earthquake", "Crunch", "Dragon Dance"]
+            },
+            {
+              "species": "Blastoise",
+              "ability": "Torrent",
+              "moves": ["Surf", "Ice Beam", "Earthquake", "Rapid Spin"]
+            },
+            {
+              "species": "Snorlax",
+              "ability": "Immunity",
+              "moves": ["Body Slam", "Earthquake", "Shadow Ball", "Curse"],
+              "item": "Leftovers"
+            }
+          ]
+        },
+        "p2": {
+          "name": "Opponent",
+          "team": [
+            {
+              "species": "Alakazam",
+              "ability": "Synchronize",
+              "moves": ["Psychic", "Fire Punch", "Thunder Punch", "Recover"]
+            },
+            {
+              "species": "Skarmory",
+              "ability": "Keen Eye",
+              "moves": ["Drill Peck", "Spikes", "Toxic", "Roar"]
+            },
+            {
+              "species": "Blastoise",
+              "ability": "Torrent",
+              "moves": ["Surf", "Ice Beam", "Earthquake", "Rapid Spin"]
+            }
+          ],
+          "ai": {
+            "profile": "random",
+            "seed": "56734:1991:2100:31309"
+          }
+        },
+        "engineVersion": "@pkmn/sim@0.10.11"
+      },
+      "records": [
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 1591136907334762
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 5127451428967495
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 3972546760511206
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 4394687648747843
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 6260615074485831
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 5686801096532117
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 1305291681024937
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 1
+          },
+          "logHash": 3493767848264581
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 7358243979253317
+        }
+      ],
+      "outcome": "won",
+      "turn": 8
+    },
+    {
+      "setup": {
+        "format": "gen3customgame",
+        "seed": [46027, 54146, 30049, 17524],
+        "p1": {
+          "name": "Player",
+          "lead": 1,
+          "team": [
+            {
+              "species": "Skarmory",
+              "ability": "Keen Eye",
+              "moves": ["Drill Peck", "Spikes", "Toxic", "Roar"]
+            },
+            {
+              "species": "Alakazam",
+              "ability": "Synchronize",
+              "moves": ["Psychic", "Fire Punch", "Thunder Punch", "Recover"]
+            },
+            {
+              "species": "Tyranitar",
+              "ability": "Sand Stream",
+              "moves": ["Rock Slide", "Earthquake", "Crunch", "Dragon Dance"]
+            }
+          ]
+        },
+        "p2": {
+          "name": "Opponent",
+          "team": [
+            {
+              "species": "Starmie",
+              "ability": "Natural Cure",
+              "moves": ["Surf", "Thunderbolt", "Ice Beam", "Recover"],
+              "item": "Leftovers"
+            },
+            {
+              "species": "Blastoise",
+              "ability": "Torrent",
+              "moves": ["Surf", "Ice Beam", "Earthquake", "Rapid Spin"]
+            },
+            {
+              "species": "Snorlax",
+              "ability": "Immunity",
+              "moves": ["Body Slam", "Earthquake", "Shadow Ball", "Curse"],
+              "item": "Leftovers"
+            }
+          ],
+          "ai": {
+            "profile": "greedy",
+            "seed": "39928:42447:57534:24052"
+          }
+        },
+        "engineVersion": "@pkmn/sim@0.10.11"
+      },
+      "records": [
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 1746166046725826
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 7695346838365857
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 6022600443563270
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 8462826381082389
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 0
+          },
+          "logHash": 4687267574465820
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 5498797378733789
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 2785436571953427
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 6603513279987940
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 2556880108118347
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 4091477628018771
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 7165784030658609
+        },
+        {
+          "action": {
+            "type": "switch",
+            "idx": 2
+          },
+          "logHash": 8507064589209894
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 0
+          },
+          "logHash": 8937192995774288
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 1
+          },
+          "logHash": 6276059019793628
+        },
+        {
+          "action": {
+            "type": "move",
+            "idx": 2
+          },
+          "logHash": 2165266472797604
+        }
+      ],
+      "outcome": "lost",
+      "turn": 13
+    }
+  ]
+}

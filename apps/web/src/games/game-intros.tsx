@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type ComponentType } from 'react';
+import { latestChallenge } from '@encore/game-summit/challenges';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import type { PlayerCatalogEntry } from './registry.js';
@@ -63,6 +64,42 @@ function KinshipDiagram({ size = 64 }: { size?: number }) {
           fill={index === 2 ? 'var(--encore-accent)' : 'var(--encore-surface)'}
           stroke="var(--encore-accent)"
           strokeWidth="2"
+        />
+      ))}
+    </svg>
+  );
+}
+
+/** A peak with two battle platforms: your six below, the trainer's above. */
+function SummitDiagram({ size = 64 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden className="game-intro-diagram">
+      <path
+        d="M4 50 L24 22 L32 32 L42 16 L60 50 Z"
+        fill="var(--encore-surface)"
+        stroke="var(--encore-accent)"
+        strokeWidth="2"
+      />
+      <path d="M38 22 L42 16 L46 22 Z" fill="var(--encore-accent)" />
+      <ellipse
+        cx="44"
+        cy="30"
+        rx="8"
+        ry="2.5"
+        fill="none"
+        stroke="var(--encore-accent)"
+        strokeWidth="1.5"
+      />
+      <ellipse cx="20" cy="55" rx="10" ry="3" fill="var(--encore-accent)" opacity="0.35" />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <circle
+          key={i}
+          cx={10 + i * 8.8}
+          cy={60}
+          r="2"
+          fill={i < 4 ? 'var(--encore-accent)' : 'none'}
+          stroke="var(--encore-accent)"
+          strokeWidth="1"
         />
       ))}
     </svg>
@@ -531,6 +568,16 @@ const INTROS: Record<string, GameIntro> = {
     ],
     Diagram: KinshipDiagram,
   },
+  summit: {
+    familiar: 'A turn-based Pokémon battle with a daily team.',
+    steps: [
+      'Everyone gets the same six Pokémon today.',
+      'Pick a lead, then choose a move or a switch each turn.',
+      'Knock out all six of Red’s Pokémon to win.',
+      'One official battle a day. Practice is unlimited.',
+    ],
+    Diagram: SummitDiagram,
+  },
   glyph: GLYPH_INTRO,
   'glyph-duo': glyphMultiIntro(2),
   'glyph-trio': glyphMultiIntro(3),
@@ -621,8 +668,28 @@ const INTROS: Record<string, GameIntro> = {
   },
 };
 
+/** Intro for a non-flagship Summit challenge, from the generated manifest. */
+function summitChallengeIntro(gameId: string): GameIntro | undefined {
+  const info = latestChallenge(gameId);
+  if (!info || gameId === 'summit') return undefined;
+  const team =
+    info.strategy === 'draft'
+      ? `Draft your ${info.teamSize} from today’s offer.`
+      : `Everyone gets the same ${info.teamSize} Pokémon today.`;
+  return {
+    familiar: `A turn-based Pokémon battle against ${info.trainer.name}.`,
+    steps: [
+      team,
+      'Pick a lead, then choose a move or a switch each turn.',
+      `Knock out all of ${info.trainer.name}’s Pokémon to win.`,
+      'One official battle on each of its days. Practice is unlimited.',
+    ],
+    Diagram: SummitDiagram,
+  };
+}
+
 export function getGameIntro(gameId: string): GameIntro | undefined {
-  return INTROS[gameId];
+  return INTROS[gameId] ?? summitChallengeIntro(gameId);
 }
 
 function TutorialSheet({

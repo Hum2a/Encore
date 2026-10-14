@@ -3,6 +3,7 @@ import {
   date,
   index,
   integer,
+  smallint,
   pgEnum,
   pgTable,
   primaryKey,
@@ -121,6 +122,66 @@ export const leaderboardCatalogueStats = pgTable(
   (t) => [
     primaryKey({ columns: [t.gameId, t.catalogVersion, t.userId] }),
     index('leaderboard_catalogue_stats_clears_idx').on(t.gameId, t.catalogVersion, t.clears),
+  ],
+);
+
+/**
+ * Summit: first official battle per user and day (section 10.3). Ranked by
+ * score desc, turns asc, completed_at asc. `hidden` is a staff moderation flag.
+ */
+export const leaderboardBattleDaily = pgTable(
+  'leaderboard_battle_daily',
+  {
+    gameId: text('game_id').notNull(),
+    date: date('date', { mode: 'string' }).notNull(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    score: integer('score').notNull(),
+    turns: integer('turns').notNull(),
+    left: smallint('mons_left').notNull(),
+    hpPermille: smallint('hp_permille').notNull(),
+    redKos: smallint('red_kos').notNull(),
+    /** `won` | `lost` | `draw` (CHECK in SQL). */
+    outcome: text('outcome').notNull(),
+    playId: uuid('play_id').notNull(),
+    hidden: boolean('hidden').notNull().default(false),
+    /** The coach was used (0018); marked on the board. */
+    coached: boolean('coached').notNull().default(false),
+    completedAt: timestamp('completed_at', { withTimezone: true, mode: 'string' }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.gameId, t.date, t.userId] }),
+    // Rank order (score DESC in SQL).
+    index('leaderboard_battle_daily_rank_idx').on(
+      t.gameId,
+      t.date,
+      t.score,
+      t.turns,
+      t.completedAt,
+    ),
+  ],
+);
+
+/** Summit: calendar-month rollup of official battles (`month` = `yyyy-mm`). */
+export const leaderboardBattleSeason = pgTable(
+  'leaderboard_battle_season',
+  {
+    gameId: text('game_id').notNull(),
+    month: text('month').notNull(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    points: integer('points').notNull().default(0),
+    daysPlayed: integer('days_played').notNull().default(0),
+    wins: integer('wins').notNull().default(0),
+    updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'string' })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.gameId, t.month, t.userId] }),
+    index('leaderboard_battle_season_points_idx').on(t.gameId, t.month, t.points),
   ],
 );
 

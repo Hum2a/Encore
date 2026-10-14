@@ -6,12 +6,40 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 const deterministicNoRandom = {
-  files: ['packages/engine-core/**/*.{ts,tsx}', 'packages/game-*/**/*.{ts,tsx}'],
+  files: [
+    'packages/engine-core/**/*.{ts,tsx}',
+    'packages/game-*/**/*.{ts,tsx}',
+    'packages/battle-engine/**/*.{ts,tsx}',
+  ],
+  ignores: ['packages/*/build/**', 'packages/*/scripts/**'],
   rules: {
     'no-restricted-properties': [
       'error',
       { object: 'Math', property: 'random', message: 'Use makeRng from engine-core instead.' },
       { object: 'Date', property: 'now', message: 'Avoid Date.now in generation paths.' },
+    ],
+  },
+};
+
+/** Summit module code must never reach the simulator; offline tooling lives in src/node. */
+const summitNoSimulator = {
+  files: ['packages/game-summit/src/**/*.ts', 'packages/game-summit/content/**/*.ts'],
+  ignores: ['packages/game-summit/src/node/**', '**/*.test.ts'],
+  rules: {
+    'no-restricted-imports': [
+      'error',
+      {
+        paths: [
+          { name: '@pkmn/sim', message: 'Only the battle worker and src/node may use @pkmn/sim.' },
+        ],
+        patterns: [
+          {
+            group: ['@pkmn/sim/*', '@encore/battle-engine/runtime', '@encore/battle-engine/worker'],
+            message: 'Only the battle worker and src/node may use the simulator.',
+          },
+          { group: ['**/node/**', '**/node/index.js'], message: 'src/node is Node-only tooling.' },
+        ],
+      },
     ],
   },
 };
@@ -64,6 +92,7 @@ export default tseslint.config(
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
   deterministicNoRandom,
+  summitNoSimulator,
   noLongDashes,
   {
     files: ['apps/web/src/**/*.{ts,tsx}', 'packages/ui-kit/src/**/*.{ts,tsx}'],
@@ -94,7 +123,11 @@ export default tseslint.config(
       'tooling/*/src/**/*.{ts,tsx}',
       'apps/*/src/**/*.{ts,tsx}',
     ],
-    ignores: ['**/*.test.ts'],
+    ignores: [
+      '**/*.test.ts',
+      'packages/battle-engine/src/__fixtures__/**',
+      'packages/game-summit/src/__fixtures__/**',
+    ],
     languageOptions: {
       parserOptions: {
         projectService: true,
@@ -110,7 +143,11 @@ export default tseslint.config(
     },
   },
   {
-    files: ['**/*.test.ts'],
+    files: [
+      '**/*.test.ts',
+      'packages/battle-engine/src/__fixtures__/**/*.ts',
+      'packages/game-summit/src/__fixtures__/**/*.ts',
+    ],
     ...tseslint.configs.disableTypeChecked,
     languageOptions: {
       ecmaVersion: 2022,

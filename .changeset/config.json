@@ -6,6 +6,7 @@
     [
       "@encore/shared",
       "@encore/engine-core",
+      "@encore/battle-engine",
       "@encore/ui-kit",
       "@encore/db",
       "@encore/analytics",

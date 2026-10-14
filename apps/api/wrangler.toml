@@ -15,7 +15,8 @@ directory = "../web/dist"
 binding = "ASSETS"
 not_found_handling = "single-page-application"
 # /assets/* runs Worker first so missing hashed chunks return 404 (never SPA HTML + immutable cache poison).
-run_worker_first = ["/v1/*", "/api/auth/*", "/assets/*"]
+# /summit pages run the Worker for per-challenge meta (files under /summit/ pass through).
+run_worker_first = ["/v1/*", "/api/auth/*", "/assets/*", "/summit", "/summit/*"]
 
 # Default (local/dev) crons — staging overrides to empty.
 [triggers]

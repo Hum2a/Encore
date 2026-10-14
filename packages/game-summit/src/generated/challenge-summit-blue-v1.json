@@ -1,0 +1,35 @@
+{
+  "kind": "challenge",
+  "id": "summit-blue",
+  "version": 1,
+  "name": "Blue at Indigo Plateau",
+  "blurb": "Trainer of the week: Red's rival wants a rematch.",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "blue",
+    "version": 1
+  },
+  "location": {
+    "id": "indigo-plateau",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-classic",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2026-11-02",
+    "days": 7,
+    "slot": 3,
+    "of": 4
+  },
+  "hash": "009b6ab67de23d"
+}

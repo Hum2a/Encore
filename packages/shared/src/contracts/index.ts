@@ -31,12 +31,35 @@ export const startPlayRequestSchema = z.object({
 });
 export type StartPlayRequest = z.infer<typeof startPlayRequestSchema>;
 
+/**
+ * Summit battle result sent with a finished play (wins, losses, draws and
+ * give-ups). The journal is shape-checked and the score is recomputed on the
+ * server (`verifyBattleSubmission`); a client never sends a score.
+ */
+export const battleResultPayloadSchema = z.object({
+  /** `SummitJournal` (at most 10,000 actions; validated server-side). */
+  journal: z.unknown(),
+  outcome: z.enum(['won', 'lost', 'draw']),
+  left: z.number().int().min(0).max(6),
+  hpPermille: z.number().int().min(0).max(1000),
+  turns: z.number().int().min(0).max(501),
+  redKos: z.number().int().min(0).max(6),
+  forfeited: z.boolean(),
+  switches: z.number().int().nonnegative().max(10_000),
+  /** Switches that did not answer a faint (the no-switch badge; v1.2). */
+  voluntarySwitches: z.number().int().nonnegative().max(10_000).optional(),
+  engineVersion: z.string().min(1).max(64),
+  contentVersion: z.number().int().positive(),
+});
+export type BattleResultPayload = z.infer<typeof battleResultPayloadSchema>;
+
 export const completePlayRequestSchema = z.object({
   playId: z.string().uuid(),
   status: z.enum(['completed', 'failed']),
   elapsedMs: z.number().int().nonnegative(),
   moves: z.number().int().nonnegative().optional(),
   hintsUsed: z.number().int().nonnegative().optional(),
+  battle: battleResultPayloadSchema.optional(),
 });
 export type CompletePlayRequest = z.infer<typeof completePlayRequestSchema>;
 
@@ -54,6 +77,7 @@ export const failPlayBodySchema = z.object({
   action: z.literal('fail'),
   playId: z.string().uuid(),
   elapsedMs: z.number().int().nonnegative().optional(),
+  battle: battleResultPayloadSchema.optional(),
 });
 export type FailPlayBody = z.infer<typeof failPlayBodySchema>;
 
@@ -195,6 +219,12 @@ export const leaderboardBoardSchema = z.enum([
   'alltime',
   'catalogue',
   'catalogue_stats',
+  /** Summit: one official battle per day, by Battle Score. */
+  'battle_daily',
+  /** Summit: calendar-month sum of daily scores. */
+  'battle_season',
+  /** Summit: total wins, then average score. */
+  'battle_alltime',
 ]);
 export type LeaderboardBoard = z.infer<typeof leaderboardBoardSchema>;
 export const leaderboardScopeSchema = z.enum(['global', 'friends']);
@@ -212,6 +242,21 @@ export const leaderboardEntrySchema = z.object({
   bestTimeMs: z.number().int().nonnegative().nullable().optional(),
   /** Sum of per-puzzle best times (catalogue_stats). */
   bestTimeSumMs: z.number().int().nonnegative().optional(),
+  /** Summit battle boards. */
+  score: z.number().int().nonnegative().optional(),
+  turns: z.number().int().nonnegative().optional(),
+  left: z.number().int().min(0).max(6).optional(),
+  hpPermille: z.number().int().min(0).max(1000).optional(),
+  redKos: z.number().int().min(0).max(6).optional(),
+  outcome: z.enum(['won', 'lost', 'draw']).optional(),
+  playId: z.string().uuid().optional(),
+  /** Summit: the coach was used (marked on the board). */
+  coached: z.boolean().optional(),
+  wins: z.number().int().nonnegative().optional(),
+  daysPlayed: z.number().int().nonnegative().optional(),
+  seasonPoints: z.number().int().nonnegative().optional(),
+  avgScore: z.number().int().nonnegative().optional(),
+  bestScore: z.number().int().nonnegative().optional(),
   isSelf: z.boolean().optional(),
 });
 export type LeaderboardEntry = z.infer<typeof leaderboardEntrySchema>;
@@ -224,6 +269,11 @@ export const leaderboardResponseSchema = z.object({
   date: z.string().date(),
   catalogVersion: z.string().optional(),
   token: z.string().optional(),
+  /** `yyyy-mm` for `battle_season`. */
+  month: z
+    .string()
+    .regex(/^\d{4}-\d{2}$/)
+    .optional(),
   entries: z.array(leaderboardEntrySchema),
   viewerRank: z.number().int().positive().nullable(),
 });
@@ -237,3 +287,61 @@ export const leaderboardProfileSchema = z.object({
   hidden: z.boolean().optional(),
 });
 export type LeaderboardProfile = z.infer<typeof leaderboardProfileSchema>;
+
+/** Summit day stats (`GET /v1/summit/:game/stats/:date`): the percentile and Today's chart. */
+export const SUMMIT_SCORE_BUCKETS = 21;
+export const summitDayStatsSchema = z.object({
+  gameId: z.string(),
+  date: z.string().date(),
+  /** False until the caller has finished today's official battle or the day has closed. */
+  available: z.boolean(),
+  closed: z.boolean(),
+  plays: z.number().int().nonnegative(),
+  wins: z.number().int().nonnegative(),
+  /** Official battles per 50-point score bucket (0-49, 50-99, ..., 1000). */
+  scoreBuckets: z.array(z.number().int().nonnegative()).length(SUMMIT_SCORE_BUCKETS),
+  /** Official battles per lead set id. */
+  leadHistogram: z.record(z.string(), z.number().int().nonnegative()),
+  /** Official wins per lead set id (0017; empty before it). */
+  leadWins: z.record(z.string(), z.number().int().nonnegative()).default({}),
+  /** Mean final turn of official battles, or null with no plays. */
+  avgTurns: z.number().nonnegative().nullable().default(null),
+  /** The caller's own official result for the day, when there is one. */
+  viewer: z
+    .object({
+      score: z.number().int().nonnegative(),
+      outcome: z.enum(['won', 'lost', 'draw']),
+      /** Share of official battles that scored lower (0-100). */
+      percentile: z.number().min(0).max(100),
+      rank: z.number().int().positive().nullable(),
+    })
+    .nullable(),
+});
+export type SummitDayStats = z.infer<typeof summitDayStatsSchema>;
+
+/** A signed-in player's Summit badges (`GET /v1/summit/badges`). */
+export const summitBadgesSchema = z.object({
+  badges: z.array(
+    z.object({
+      id: z.string().min(1),
+      gameId: z.string().min(1),
+      earnedAt: z.string(),
+    }),
+  ),
+});
+export type SummitBadges = z.infer<typeof summitBadgesSchema>;
+
+/** A closed day's leaderboard battle (`GET /v1/summit/:game/replay/:playId`). */
+export const summitReplaySchema = z.object({
+  playId: z.string().uuid(),
+  gameId: z.string(),
+  date: z.string().date(),
+  displayName: z.string(),
+  outcome: z.enum(['won', 'lost', 'draw']),
+  score: z.number().int().nonnegative(),
+  turns: z.number().int().nonnegative(),
+  left: z.number().int().min(0).max(6),
+  /** `SummitJournal`; the client re-simulates it in the battle worker. */
+  journal: z.unknown(),
+});
+export type SummitReplay = z.infer<typeof summitReplaySchema>;

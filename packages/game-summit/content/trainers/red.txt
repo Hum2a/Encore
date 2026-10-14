@@ -1,0 +1,53 @@
+Pikachu @ Light Ball
+Ability: Static
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Iron Tail
+- Quick Attack
+- Thunder Wave
+
+Espeon @ Leftovers
+Ability: Synchronize
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psychic
+- Shadow Ball
+- Morning Sun
+- Reflect
+
+Snorlax @ Leftovers
+Ability: Immunity
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Body Slam
+- Earthquake
+- Shadow Ball
+- Curse
+
+Venusaur @ Leftovers
+Ability: Overgrow
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Giga Drain
+- Sludge Bomb
+- Earthquake
+- Sleep Powder
+
+Charizard @ Charcoal
+Ability: Blaze
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Flamethrower
+- Dragon Claw
+- Earthquake
+- Aerial Ace
+
+Blastoise @ Leftovers
+Ability: Torrent
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Surf
+- Ice Beam
+- Earthquake
+- Rapid Spin

@@ -225,4 +225,81 @@ export const adminApi = {
       `/glyph/daily?game=${encodeURIComponent(game)}&date=${encodeURIComponent(date)}&difficulty=${encodeURIComponent(difficulty)}`,
       { method: 'DELETE' },
     ),
+  summitCalendar: (game: string, from?: string, to?: string) => {
+    const qs = new URLSearchParams({ game });
+    if (from) qs.set('from', from);
+    if (to) qs.set('to', to);
+    return adminFetch<SummitCalendarResponse>(`/summit/calendar?${qs}`);
+  },
+  summitOverride: (body: {
+    gameId: string;
+    date: string;
+    attempt?: number;
+    encoded?: string;
+    note?: string | null;
+  }) =>
+    adminFetch<{ ok: true; encoded: string }>('/summit/daily', {
+      method: 'PUT',
+      body: JSON.stringify(body),
+    }),
+  summitClearOverride: (game: string, date: string) =>
+    adminFetch<{ ok: true }>(
+      `/summit/daily?game=${encodeURIComponent(game)}&date=${encodeURIComponent(date)}`,
+      { method: 'DELETE' },
+    ),
+  summitLeaderboard: (game: string, date: string) =>
+    adminFetch<{ ok: true; entries: SummitBattleEntry[] }>(
+      `/summit/leaderboard?game=${encodeURIComponent(game)}&date=${encodeURIComponent(date)}`,
+    ),
+  hideBattleEntry: (game: string, date: string, userId: string, hidden: boolean) =>
+    adminFetch<{ ok: true; hidden: boolean }>(
+      `/leaderboard/battle/${encodeURIComponent(game)}/${encodeURIComponent(date)}/${encodeURIComponent(userId)}/hide`,
+      { method: 'POST', body: JSON.stringify({ hidden }) },
+    ),
 };
+
+/** One generated (or overriding) Summit daily, as `/admin/summit` shows it. */
+export interface SummitDayInfo {
+  date: string;
+  challengeId: string;
+  contentVersion: number;
+  encoded: string;
+  balanceScore: number;
+  balancePassed: boolean;
+  failedChecks: string[];
+  winRate: number | null;
+  trainer: string;
+  lead: string;
+  team: string[];
+}
+
+export interface SummitCalendarDay extends SummitDayInfo {
+  attempt: number;
+  pinned: boolean;
+  editable: boolean;
+  override: {
+    preview: SummitDayInfo | null;
+    note: string | null;
+    updatedAt: string;
+    updatedBy: string | null;
+  } | null;
+}
+
+export interface SummitCalendarResponse {
+  ok: true;
+  gameId: string;
+  from: string;
+  to: string;
+  today: string;
+  days: SummitCalendarDay[];
+}
+
+export interface SummitBattleEntry {
+  userId: string;
+  displayName: string;
+  score: number;
+  turns: number;
+  outcome: string;
+  hidden: boolean;
+  playId: string;
+}

@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.3.0",
+    "date": "2026-10-14",
+    "added": [
+      "Summit (beta) - one Pokémon battle a day: everyone gets the same six against Red at Mt. Silver",
+      "Summit practice, an archive calendar, replays and a Battle Score leaderboard with Today, Season, Streaks and All-time boards"
+    ]
+  },
+  {
     "version": "0.2.3",
     "date": "2026-09-21",
     "added": ["Polar, Crest, Rung, and Needle - closed beta grid-logic games"]

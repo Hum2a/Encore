@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { playGameSfx } from './game-sfx.js';
+import { playBattleSfx, playGameSfx } from './game-sfx.js';
 
 describe('game-sfx', () => {
   afterEach(() => {
@@ -17,6 +17,19 @@ describe('game-sfx', () => {
     const AudioContextMock = vi.fn();
     vi.stubGlobal('AudioContext', AudioContextMock);
     playGameSfx('move', { enabled: true, volume: 0, tone: 'soft' });
+    expect(AudioContextMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('playBattleSfx', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('no-ops when the Summit sound pref is off', () => {
+    const AudioContextMock = vi.fn();
+    vi.stubGlobal('AudioContext', AudioContextMock);
+    playBattleSfx('crit', { enabled: false });
     expect(AudioContextMock).not.toHaveBeenCalled();
   });
 });

@@ -1,0 +1,599 @@
+{
+  "kind": "trainer",
+  "id": "blue",
+  "version": 1,
+  "name": "Blue",
+  "sprite": "blue-gen3",
+  "ruleset": "gen3",
+  "lead": {
+    "policy": "fixed",
+    "slot": 0
+  },
+  "ai": {
+    "profile": "heuristic",
+    "params": {
+      "mistake": 0
+    }
+  },
+  "lines": {
+    "intro": "Smell ya later? Not this time. I want a real battle.",
+    "outro": "Fine, you earned that one. Next time it is mine."
+  },
+  "team": [
+    {
+      "id": "pidgeot",
+      "species": "Pidgeot",
+      "speciesId": "pidgeot",
+      "types": [
+        "Normal",
+        "Flying"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "keeneye",
+        "name": "Keen Eye"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 83,
+        "atk": 80,
+        "def": 75,
+        "spa": 70,
+        "spd": 70,
+        "spe": 91
+      },
+      "bst": 469,
+      "stats": {
+        "hp": 308,
+        "atk": 259,
+        "def": 186,
+        "spa": 158,
+        "spd": 176,
+        "spe": 309
+      },
+      "moves": [
+        {
+          "id": "aerialace",
+          "name": "Aerial Ace",
+          "type": "Flying",
+          "category": "Physical",
+          "power": 60,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "quickattack",
+          "name": "Quick Attack",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 40,
+          "accuracy": 100,
+          "pp": 48,
+          "priority": 1
+        },
+        {
+          "id": "steelwing",
+          "name": "Steel Wing",
+          "type": "Steel",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 90,
+          "pp": 40,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "alakazam",
+      "species": "Alakazam",
+      "speciesId": "alakazam",
+      "types": [
+        "Psychic"
+      ],
+      "item": {
+        "id": "twistedspoon",
+        "name": "Twisted Spoon"
+      },
+      "ability": {
+        "id": "synchronize",
+        "name": "Synchronize"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 55,
+        "atk": 50,
+        "def": 45,
+        "spa": 135,
+        "spd": 85,
+        "spe": 120
+      },
+      "bst": 490,
+      "stats": {
+        "hp": 252,
+        "atk": 122,
+        "def": 126,
+        "spa": 369,
+        "spd": 206,
+        "spe": 372
+      },
+      "moves": [
+        {
+          "id": "psychic",
+          "name": "Psychic",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "firepunch",
+          "name": "Fire Punch",
+          "type": "Fire",
+          "category": "Special",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "thunderpunch",
+          "name": "Thunder Punch",
+          "type": "Electric",
+          "category": "Special",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "recover",
+          "name": "Recover",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "rhydon",
+      "species": "Rhydon",
+      "speciesId": "rhydon",
+      "types": [
+        "Ground",
+        "Rock"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "rockhead",
+        "name": "Rock Head"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 105,
+        "atk": 130,
+        "def": 120,
+        "spa": 45,
+        "spd": 45,
+        "spe": 40
+      },
+      "bst": 485,
+      "stats": {
+        "hp": 414,
+        "atk": 394,
+        "def": 277,
+        "spa": 113,
+        "spd": 126,
+        "spe": 116
+      },
+      "moves": [
+        {
+          "id": "earthquake",
+          "name": "Earthquake",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "rockslide",
+          "name": "Rock Slide",
+          "type": "Rock",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "megahorn",
+          "name": "Megahorn",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 85,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 48,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "exeggutor",
+      "species": "Exeggutor",
+      "speciesId": "exeggutor",
+      "types": [
+        "Grass",
+        "Psychic"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "chlorophyll",
+        "name": "Chlorophyll"
+      },
+      "nature": "Modest",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 4,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 95,
+        "atk": 95,
+        "def": 85,
+        "spa": 125,
+        "spd": 65,
+        "spe": 55
+      },
+      "bst": 520,
+      "stats": {
+        "hp": 394,
+        "atk": 203,
+        "def": 206,
+        "spa": 383,
+        "spd": 167,
+        "spe": 146
+      },
+      "moves": [
+        {
+          "id": "gigadrain",
+          "name": "Giga Drain",
+          "type": "Grass",
+          "category": "Special",
+          "power": 60,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "psychic",
+          "name": "Psychic",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "sleeppowder",
+          "name": "Sleep Powder",
+          "type": "Grass",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 75,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "explosion",
+          "name": "Explosion",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 250,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "arcanine",
+      "species": "Arcanine",
+      "speciesId": "arcanine",
+      "types": [
+        "Fire"
+      ],
+      "item": {
+        "id": "charcoal",
+        "name": "Charcoal"
+      },
+      "ability": {
+        "id": "intimidate",
+        "name": "Intimidate"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 90,
+        "atk": 110,
+        "def": 80,
+        "spa": 100,
+        "spd": 80,
+        "spe": 95
+      },
+      "bst": 555,
+      "stats": {
+        "hp": 322,
+        "atk": 350,
+        "def": 196,
+        "spa": 212,
+        "spd": 196,
+        "spe": 289
+      },
+      "moves": [
+        {
+          "id": "flamethrower",
+          "name": "Flamethrower",
+          "type": "Fire",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "extremespeed",
+          "name": "Extreme Speed",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 1
+        },
+        {
+          "id": "irontail",
+          "name": "Iron Tail",
+          "type": "Steel",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 75,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "roar",
+          "name": "Roar",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": -6
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "gyarados",
+      "species": "Gyarados",
+      "speciesId": "gyarados",
+      "types": [
+        "Water",
+        "Flying"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "intimidate",
+        "name": "Intimidate"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 95,
+        "atk": 125,
+        "def": 79,
+        "spa": 60,
+        "spd": 100,
+        "spe": 81
+      },
+      "bst": 540,
+      "stats": {
+        "hp": 332,
+        "atk": 383,
+        "def": 194,
+        "spa": 140,
+        "spd": 236,
+        "spe": 261
+      },
+      "moves": [
+        {
+          "id": "dragondance",
+          "name": "Dragon Dance",
+          "type": "Dragon",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "earthquake",
+          "name": "Earthquake",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "hydropump",
+          "name": "Hydro Pump",
+          "type": "Water",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    }
+  ],
+  "hash": "0f454ceada9951"
+}

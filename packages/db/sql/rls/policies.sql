@@ -492,3 +492,138 @@ CREATE POLICY user_play_states_service ON user_play_states FOR ALL
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE user_catalogue_progress, user_play_states TO encore_app;
 
+
+-- ── Summit battles (0016_summit_battle.sql) ─────────────────────────────────
+-- battle_results: own session/user rows; inserts only for the current session.
+-- No UPDATE/DELETE for the play role (results are final).
+ALTER TABLE battle_results ENABLE ROW LEVEL SECURITY;
+ALTER TABLE battle_results FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS battle_results_select ON battle_results;
+DROP POLICY IF EXISTS battle_results_insert ON battle_results;
+DROP POLICY IF EXISTS battle_results_service ON battle_results;
+CREATE POLICY battle_results_select ON battle_results FOR SELECT TO encore_app USING (
+  session_id = NULLIF(current_setting('app.current_session', true), '')::uuid
+  OR (
+    user_id IS NOT NULL
+    AND user_id = NULLIF(current_setting('app.current_user', true), '')::uuid
+  )
+);
+CREATE POLICY battle_results_insert ON battle_results FOR INSERT TO encore_app WITH CHECK (
+  session_id = NULLIF(current_setting('app.current_session', true), '')::uuid
+  AND (
+    user_id IS NULL
+    OR user_id = NULLIF(current_setting('app.current_user', true), '')::uuid
+  )
+);
+CREATE POLICY battle_results_service ON battle_results FOR ALL
+  USING (current_user IS DISTINCT FROM 'encore_app')
+  WITH CHECK (current_user IS DISTINCT FROM 'encore_app');
+
+-- leaderboard_battle_daily / _season mirror leaderboard_daily: public select of
+-- opted-in, non-hidden profiles (and non-hidden entries); writes for self only.
+ALTER TABLE leaderboard_battle_daily ENABLE ROW LEVEL SECURITY;
+ALTER TABLE leaderboard_battle_daily FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS leaderboard_battle_daily_select ON leaderboard_battle_daily;
+DROP POLICY IF EXISTS leaderboard_battle_daily_write ON leaderboard_battle_daily;
+DROP POLICY IF EXISTS leaderboard_battle_daily_service ON leaderboard_battle_daily;
+CREATE POLICY leaderboard_battle_daily_select ON leaderboard_battle_daily FOR SELECT TO encore_app USING (
+  user_id::text = current_setting('app.current_user', true)
+  OR (
+    hidden = false
+    AND EXISTS (
+      SELECT 1 FROM leaderboard_profiles p
+      WHERE p.user_id = leaderboard_battle_daily.user_id AND p.opt_in = true AND p.hidden = false
+    )
+  )
+);
+CREATE POLICY leaderboard_battle_daily_write ON leaderboard_battle_daily FOR ALL TO encore_app USING (
+  user_id::text = current_setting('app.current_user', true)
+) WITH CHECK (
+  user_id::text = current_setting('app.current_user', true)
+  AND hidden = false
+  AND EXISTS (
+    SELECT 1 FROM leaderboard_profiles p
+    WHERE p.user_id = leaderboard_battle_daily.user_id AND p.opt_in = true AND p.hidden = false
+  )
+);
+CREATE POLICY leaderboard_battle_daily_service ON leaderboard_battle_daily FOR ALL
+  USING (current_user IS DISTINCT FROM 'encore_app')
+  WITH CHECK (current_user IS DISTINCT FROM 'encore_app');
+
+ALTER TABLE leaderboard_battle_season ENABLE ROW LEVEL SECURITY;
+ALTER TABLE leaderboard_battle_season FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS leaderboard_battle_season_select ON leaderboard_battle_season;
+DROP POLICY IF EXISTS leaderboard_battle_season_write ON leaderboard_battle_season;
+DROP POLICY IF EXISTS leaderboard_battle_season_service ON leaderboard_battle_season;
+CREATE POLICY leaderboard_battle_season_select ON leaderboard_battle_season FOR SELECT TO encore_app USING (
+  user_id::text = current_setting('app.current_user', true)
+  OR EXISTS (
+    SELECT 1 FROM leaderboard_profiles p
+    WHERE p.user_id = leaderboard_battle_season.user_id AND p.opt_in = true AND p.hidden = false
+  )
+);
+CREATE POLICY leaderboard_battle_season_write ON leaderboard_battle_season FOR ALL TO encore_app USING (
+  user_id::text = current_setting('app.current_user', true)
+) WITH CHECK (
+  user_id::text = current_setting('app.current_user', true)
+  AND EXISTS (
+    SELECT 1 FROM leaderboard_profiles p
+    WHERE p.user_id = leaderboard_battle_season.user_id AND p.opt_in = true AND p.hidden = false
+  )
+);
+CREATE POLICY leaderboard_battle_season_service ON leaderboard_battle_season FOR ALL
+  USING (current_user IS DISTINCT FROM 'encore_app')
+  WITH CHECK (current_user IS DISTINCT FROM 'encore_app');
+
+-- battle_daily_stats: aggregates with no user data. Public read; the play role
+-- cannot write it, only count its own official battle through the function.
+ALTER TABLE battle_daily_stats ENABLE ROW LEVEL SECURITY;
+ALTER TABLE battle_daily_stats FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS battle_daily_stats_read ON battle_daily_stats;
+DROP POLICY IF EXISTS battle_daily_stats_service ON battle_daily_stats;
+CREATE POLICY battle_daily_stats_read ON battle_daily_stats FOR SELECT TO encore_app USING (true);
+CREATE POLICY battle_daily_stats_service ON battle_daily_stats FOR ALL
+  USING (current_user IS DISTINCT FROM 'encore_app')
+  WITH CHECK (current_user IS DISTINCT FROM 'encore_app');
+
+GRANT SELECT, INSERT ON battle_results TO encore_app;
+REVOKE UPDATE, DELETE ON battle_results FROM encore_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON leaderboard_battle_daily, leaderboard_battle_season TO encore_app;
+GRANT SELECT ON battle_daily_stats TO encore_app;
+REVOKE INSERT, UPDATE, DELETE ON battle_daily_stats FROM encore_app;
+REVOKE ALL ON FUNCTION record_battle_daily_stats(uuid) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION record_battle_daily_stats(uuid) TO encore_app;
+
+-- summit_daily_overrides (0017): staff-authored Summit dailies. The play path
+-- reads (GET /v1/puzzles/:game); writes go through the owner pool (admin, audited).
+ALTER TABLE summit_daily_overrides ENABLE ROW LEVEL SECURITY;
+ALTER TABLE summit_daily_overrides FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS summit_daily_overrides_read ON summit_daily_overrides;
+DROP POLICY IF EXISTS summit_daily_overrides_service ON summit_daily_overrides;
+CREATE POLICY summit_daily_overrides_read ON summit_daily_overrides FOR SELECT TO encore_app USING (
+  NULLIF(current_setting('app.current_session', true), '') IS NOT NULL
+);
+CREATE POLICY summit_daily_overrides_service ON summit_daily_overrides FOR ALL
+  USING (current_user IS DISTINCT FROM 'encore_app')
+  WITH CHECK (current_user IS DISTINCT FROM 'encore_app');
+GRANT SELECT ON summit_daily_overrides TO encore_app;
+REVOKE INSERT, UPDATE, DELETE ON summit_daily_overrides FROM encore_app;
+
+-- user_badges (0018): a signed-in player's own badges. The play path reads and
+-- inserts its own rows (awarded server-side from verified results); no UPDATE
+-- or DELETE (account purge cascades through users).
+ALTER TABLE user_badges ENABLE ROW LEVEL SECURITY;
+ALTER TABLE user_badges FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS user_badges_select ON user_badges;
+DROP POLICY IF EXISTS user_badges_insert ON user_badges;
+DROP POLICY IF EXISTS user_badges_service ON user_badges;
+CREATE POLICY user_badges_select ON user_badges FOR SELECT TO encore_app
+  USING (user_id = NULLIF(current_setting('app.current_user', true), '')::uuid);
+CREATE POLICY user_badges_insert ON user_badges FOR INSERT TO encore_app
+  WITH CHECK (user_id = NULLIF(current_setting('app.current_user', true), '')::uuid);
+CREATE POLICY user_badges_service ON user_badges FOR ALL
+  USING (current_user IS DISTINCT FROM 'encore_app')
+  WITH CHECK (current_user IS DISTINCT FROM 'encore_app');
+GRANT SELECT, INSERT ON user_badges TO encore_app;
+REVOKE UPDATE, DELETE ON user_badges FROM encore_app;
+

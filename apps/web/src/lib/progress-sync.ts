@@ -9,6 +9,7 @@ import {
   CREST_CATALOGUE_VERSION,
   LATTICE_CATALOGUE_VERSION,
   NEEDLE_CATALOGUE_VERSION,
+  SUMMIT_CATALOGUE_VERSION,
   POLAR_CATALOGUE_VERSION,
   RUNG_CATALOGUE_VERSION,
   loadCatalogueProgressFromAccount,
@@ -52,6 +53,7 @@ const GAMES = [
   { gameId: 'crest', catalogVersion: CREST_CATALOGUE_VERSION },
   { gameId: 'rung', catalogVersion: RUNG_CATALOGUE_VERSION },
   { gameId: 'needle', catalogVersion: NEEDLE_CATALOGUE_VERSION },
+  { gameId: 'summit', catalogVersion: SUMMIT_CATALOGUE_VERSION },
   ...GLYPH_GAME_IDS.map((gameId) => ({ gameId, catalogVersion: glyphCatalogueVersion(gameId) })),
 ] as const;
 
@@ -133,6 +135,68 @@ function isPersistedPlayState(value: unknown): value is PersistedPlayState {
   );
 }
 
+const isSummitKey = (key: string) => /^summit(-[a-z0-9-]+)?:/.test(key);
+
+/** Storage keys whose local Summit battle was replaced by the account copy. */
+const summitSyncNotices = new Set<string>();
+const summitNoticeListeners = new Set<() => void>();
+
+/**
+ * True (once) when a Summit save under `storageKey` diverged from the copy on
+ * the account, so the local attempt was dropped for the server's.
+ */
+export function takeSummitSyncNotice(storageKey: string): boolean {
+  return summitSyncNotices.delete(storageKey);
+}
+
+export function subscribeSummitSyncNotices(listener: () => void): () => void {
+  summitNoticeListeners.add(listener);
+  return () => {
+    summitNoticeListeners.delete(listener);
+  };
+}
+
+/**
+ * Section 11 journal merge for Summit saves: completed beats in-progress, an
+ * extension beats its prefix, and divergent journals keep the server copy.
+ * Returns the local keys that must not be uploaded (the server copy wins) and
+ * writes those server copies locally.
+ */
+async function mergeSummitSaves(
+  local: Array<{ key: string; value: PersistedPlayState }>,
+): Promise<Set<string>> {
+  const keep = new Set<string>();
+  if (local.length === 0) return keep;
+  const server = await progressFetch<ProgressSnapshot>('');
+  const serverByKey = new Map(server.playStates.map((ps) => [ps.storageKey, ps.payload]));
+  const { mergeJournals, toJournal } = await import('@encore/game-summit').then(
+    ({ mergeJournals, toJournal }) => ({ mergeJournals, toJournal }),
+  );
+  type State = Parameters<typeof toJournal>[0];
+  for (const { key, value } of local) {
+    const remote = serverByKey.get(key);
+    if (!remote || !isPersistedPlayState(remote)) continue;
+    let result: ReturnType<typeof mergeJournals>;
+    try {
+      result = mergeJournals(
+        toJournal(value.playState as State),
+        toJournal(remote.playState as State),
+      );
+    } catch {
+      continue;
+    }
+    if (result?.source !== 'server') continue;
+    keep.add(key);
+    await savePlayState(key, remote);
+    if (result.voidLocal) {
+      summitSyncNotices.add(key);
+      track('summit_replay_rejected', { reason: 'sync_divergent' });
+    }
+  }
+  if (keep.size > 0) for (const listener of summitNoticeListeners) listener();
+  return keep;
+}
+
 async function applyProgressSnapshot(snapshot: ProgressSnapshot): Promise<void> {
   for (const entry of snapshot.catalogue) {
     await saveCatalogueProgressLocal(entry.gameId, entry.catalogVersion, entry.progress);
@@ -205,10 +269,16 @@ export async function syncProgressWithServer(userId: string): Promise<ProgressSn
   }
 
   const localPlays = await listAllPlayStates();
+  const summitLocal = localPlays.filter(
+    (p): p is { key: string; value: PersistedPlayState } =>
+      isSummitKey(p.key) && isPersistedPlayState(p.value),
+  );
+  const serverWins = await mergeSummitSaves(summitLocal).catch(() => new Set<string>());
   const playStates = [];
   for (const { key, value } of localPlays) {
     if (isLegacyUndatedDailyKey(key)) continue;
     if (!isPersistedPlayState(value)) continue;
+    if (serverWins.has(key)) continue;
     const gameId = key.split(':')[0] ?? '';
     playStates.push({
       storageKey: key,

@@ -8,6 +8,8 @@ export interface SfxOptions {
   tone: ZipTone;
 }
 
+type Voice = Pick<ToneProfile, 'type' | 'attack' | 'decay'>;
+
 type ToneProfile = {
   type: OscillatorType;
   attack: number;
@@ -91,7 +93,7 @@ function beep(
   freq: number,
   when: number,
   volume: number,
-  profile: ToneProfile,
+  profile: Voice,
 ): void {
   const osc = audio.createOscillator();
   const gain = audio.createGain();
@@ -126,4 +128,44 @@ export function playGameSfx(event: SfxEvent, options: SfxOptions): void {
   } else {
     beep(audio, freqs, now, vol, profile);
   }
+}
+
+// ---------------------------------------------------------------------------
+// Summit (battle family): its own short synth cues, not the grid tones.
+
+export type BattleSfx =
+  'move' | 'crit' | 'super' | 'miss' | 'faint' | 'ko' | 'switch' | 'win' | 'loss';
+
+const BATTLE_VOICE: Voice = { type: 'triangle', attack: 0.004, decay: 0.12 };
+
+const BATTLE_FREQS: Record<BattleSfx, number[]> = {
+  move: [330],
+  crit: [880, 1175],
+  super: [622, 830],
+  miss: [262, 220],
+  faint: [392, 294, 196],
+  ko: [523, 784],
+  switch: [440, 554],
+  win: [523, 659, 784, 1046],
+  loss: [330, 262, 196],
+};
+
+/** Summit's battle cues; gated by the Summit `sound` pref. */
+export function playBattleSfx(
+  cue: BattleSfx,
+  options: { enabled: boolean; volume?: number },
+): void {
+  if (!options.enabled) return;
+  const audio = getCtx();
+  if (!audio) return;
+  if (!unlocked && audio.state === 'suspended') {
+    void audio.resume().then(() => {
+      unlocked = true;
+      playBattleSfx(cue, options);
+    });
+    return;
+  }
+  const vol = Math.min(1, Math.max(0, options.volume ?? 0.45)) * 0.2;
+  const now = audio.currentTime;
+  BATTLE_FREQS[cue].forEach((f, i) => beep(audio, f, now + i * 0.08, vol, BATTLE_VOICE));
 }

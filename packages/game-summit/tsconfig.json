@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": ".",
+    "noEmit": false,
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true
+  },
+  "include": ["src/**/*.ts", "src/**/*.json", "content/**/*.ts"],
+  "exclude": ["src/**/*.test.ts", "src/__fixtures__/**", "content/trainers/_drafts/**"],
+  "references": [{ "path": "../engine-core" }, { "path": "../battle-engine" }]
+}

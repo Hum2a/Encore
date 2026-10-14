@@ -1,0 +1,21 @@
+/*
+ * Summit "gen5-animated" skin: encore chrome with animated sprites
+ * (`gen5ani`, mirrored by `summit:assets --styles gen5ani`) and a darker
+ * battle frame. Animated sprites fall back to still ones under
+ * prefers-reduced-motion (see the Sprite slot).
+ */
+.summit-skin--gen5-animated {
+  --summit-surface-raised: #e9edf4;
+  --summit-accent: #1f5fae;
+  --summit-text-bg: #1d2533;
+  --summit-text-ink: #f4f6fa;
+  --summit-text-border: #3d4a63;
+  --summit-hp-box-bg: rgb(29 37 51 / 0.92);
+}
+.summit-skin--gen5-animated .summit-hpbox {
+  color: #f4f6fa;
+}
+.summit-skin--gen5-animated .summit-hpbox__level,
+.summit-skin--gen5-animated .summit-hpbox__readout {
+  color: #c9d2e0;
+}

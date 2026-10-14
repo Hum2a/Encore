@@ -1,0 +1,31 @@
+/**
+ * Dev-only harness for `e2e/summit-determinism.spec.ts` (section 14): the
+ * browser runs a journal through the real battle worker and returns each
+ * step's log hash, which must equal Node's. Nothing in the app imports this
+ * module, so it never reaches a production bundle.
+ */
+import { battleSetup, decodeSummit, summitContent } from '@encore/game-summit';
+import type { Action } from '@encore/battle-engine';
+import { takeBattleClient } from '../engine.js';
+
+export async function runJournal(
+  gameId: string,
+  encodedPuzzle: string,
+  lead: number,
+  actions: readonly Action[],
+): Promise<{ hashes: number[]; outcome: string; ms: number }> {
+  const puzzle = decodeSummit(summitContent, encodedPuzzle, gameId);
+  const started = performance.now();
+  const client = await takeBattleClient().client;
+  try {
+    let result = await client.init(battleSetup(puzzle, lead));
+    const hashes: number[] = [];
+    for (const action of actions) {
+      result = await client.choose(action);
+      hashes.push(result.record!.logHash);
+    }
+    return { hashes, outcome: result.state.outcome, ms: performance.now() - started };
+  } finally {
+    await client.dispose().catch(() => undefined);
+  }
+}

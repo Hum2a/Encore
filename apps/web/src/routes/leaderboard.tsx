@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import type {
   Difficulty,
@@ -13,6 +13,7 @@ import { catalogueVersionForGame } from '../lib/catalogue-progress.js';
 import { BetaLockedNotice } from '../components/beta-locked.js';
 import { getAuthUser } from '../lib/auth.js';
 import { useCatalogAccess } from '../lib/beta-access.js';
+import { isSummitGameId } from '../games/registry.js';
 import {
   acceptFriend,
   fetchLeaderboard,
@@ -24,6 +25,10 @@ import {
   updateLeaderboardProfile,
   type FriendRow,
 } from '../lib/leaderboard-api.js';
+
+const SummitLeaderboard = lazy(() =>
+  import('../games/summit/summit-leaderboard.js').then((m) => ({ default: m.SummitLeaderboard })),
+);
 
 const BOARDS: { id: LeaderboardBoard; label: string }[] = [
   { id: 'daily', label: 'Today' },
@@ -91,6 +96,23 @@ function EntryCells({ board, entry }: { board: LeaderboardBoard; entry: Leaderbo
 
 export function LeaderboardPage() {
   const { game = 'stitch' } = useParams();
+  if (isSummitGameId(game)) {
+    return (
+      <Suspense
+        fallback={
+          <p className="p-8 encore-enter--soft" role="status">
+            Loading…
+          </p>
+        }
+      >
+        <SummitLeaderboard game={game} />
+      </Suspense>
+    );
+  }
+  return <GridLeaderboardPage game={game} />;
+}
+
+function GridLeaderboardPage({ game }: { game: string }) {
   const catalogAccess = useCatalogAccess(game);
   const [searchParams, setSearchParams] = useSearchParams();
   const board = (searchParams.get('board') as LeaderboardBoard) || 'daily';

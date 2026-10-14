@@ -1,4 +1,10 @@
-import { useSearchParams } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import { Navigate, useParams, useSearchParams } from 'react-router-dom';
+import { BetaLockedNotice } from '../components/beta-locked.js';
+import { isSummitGameId } from '../games/registry.js';
+import { challengeTarget, parseChallenge } from '../lib/summit-challenge.js';
+import { utcTodayIso } from '../lib/play-state-db.js';
+import { useCatalogAccess } from '../lib/beta-access.js';
 import { ArchiveList } from './archive-list.js';
 import { GameHost } from './game-host.js';
 
@@ -18,4 +24,105 @@ export function ArchiveGame() {
 
 export function ArchiveByDate() {
   return <GameHost mode="archive" />;
+}
+
+const SummitReplayPage = lazy(() =>
+  import('../games/summit/replay-page.js').then((m) => ({ default: m.SummitReplayPage })),
+);
+
+/** `/:game/replay/:token`: shared Summit replays (other games have none). */
+export function SharedReplay() {
+  const { game = '', token = '' } = useParams();
+  const access = useCatalogAccess(game);
+  if (!isSummitGameId(game)) {
+    return <p className="p-8 encore-enter--soft">This game has no shared replays.</p>;
+  }
+  if (access === 'loading') {
+    return (
+      <p className="p-8 encore-enter--soft" role="status">
+        Loading…
+      </p>
+    );
+  }
+  if (access === 'locked') return <BetaLockedNotice />;
+  return (
+    <Suspense
+      fallback={
+        <p className="p-8 encore-enter--soft" role="status">
+          Loading replay…
+        </p>
+      }
+    >
+      <SummitReplayPage game={game} token={token} />
+    </Suspense>
+  );
+}
+
+const SummitHallOfFame = lazy(() =>
+  import('../games/summit/hall-of-fame.js').then((m) => ({ default: m.SummitHallOfFame })),
+);
+
+/** `/:game/hall-of-fame`: Summit's personal gallery of winning teams. */
+export function HallOfFame() {
+  const { game = '' } = useParams();
+  const access = useCatalogAccess(game);
+  if (!isSummitGameId(game)) return <Navigate to={`/${game}`} replace />;
+  if (access === 'loading') {
+    return (
+      <p className="p-8 encore-enter--soft" role="status">
+        Loading…
+      </p>
+    );
+  }
+  if (access === 'locked') return <BetaLockedNotice />;
+  return (
+    <Suspense
+      fallback={
+        <p className="p-8 encore-enter--soft" role="status">
+          Loading…
+        </p>
+      }
+    >
+      <SummitHallOfFame game={game} />
+    </Suspense>
+  );
+}
+
+const SummitSandbox = lazy(() =>
+  import('../games/summit/sandbox-page.js').then((m) => ({ default: m.SummitSandbox })),
+);
+
+/** `/:game/sandbox`: Summit free battles (never recorded; Premium when billing is on). */
+export function Sandbox() {
+  const { game = '' } = useParams();
+  const access = useCatalogAccess(game);
+  if (!isSummitGameId(game)) return <Navigate to={`/${game}`} replace />;
+  if (access === 'loading') {
+    return (
+      <p className="p-8 encore-enter--soft" role="status">
+        Loading…
+      </p>
+    );
+  }
+  if (access === 'locked') return <BetaLockedNotice />;
+  return (
+    <Suspense
+      fallback={
+        <p className="p-8 encore-enter--soft" role="status">
+          Loading…
+        </p>
+      }
+    >
+      <SummitSandbox game={game} />
+    </Suspense>
+  );
+}
+
+/** `/:game/challenge?beat=&day=`: send a challenge link to today's daily or the archive date. */
+export function ChallengeRedirect() {
+  const { game = '' } = useParams();
+  const [params] = useSearchParams();
+  const challenge = parseChallenge(params);
+  if (!isSummitGameId(game) || !challenge) return <Navigate to={`/${game}`} replace />;
+  return <Navigate to={challengeTarget(game, challenge, utcTodayIso())} replace />;
 }

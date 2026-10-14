@@ -1,31 +1,9 @@
 import type { StatsResponse } from '@encore/shared';
 import { dailySeed, type AnyGameModule, type StubPlayState } from '@encore/engine-core';
-import { legalExtends, type StitchPlayState, type StitchPuzzle } from '@encore/game-stitch';
-import {
-  legalExtends as wendLegalExtends,
-  type WeavePlayState,
-  type WeavePuzzle,
-} from '@encore/game-weave';
-import type { QuiltPlayState, QuiltPuzzle } from '@encore/game-quilt';
-import type { LatticePlayState, LatticePuzzle } from '@encore/game-lattice';
-import type { PolarPlayState, PolarPuzzle } from '@encore/game-polar';
-import type { CrestPlayState, CrestPuzzle } from '@encore/game-crest';
-import type { RungPlayState, RungPuzzle } from '@encore/game-rung';
-import type { NeedlePlayState, NeedlePuzzle } from '@encore/game-needle';
-import {
-  getAnimal,
-  kinshipShareText,
-  validateSavedPlay,
-  type KinshipPlayState,
-} from '@encore/game-kinship';
-import {
-  glyphScoreLabel,
-  glyphShareGrid,
-  isGlyphGameId,
-  presetForGameId,
-  type GlyphPlayState,
-  type GlyphPuzzle,
-} from '@encore/game-glyph';
+import { legalExtends, type StitchPlayState } from '@encore/game-stitch';
+import { legalExtends as wendLegalExtends, type WeavePlayState } from '@encore/game-weave';
+import type { QuiltPlayState } from '@encore/game-quilt';
+import { isGlyphGameId, type GlyphPlayState } from '@encore/game-glyph';
 import {
   AppShell,
   BottomBar,
@@ -59,6 +37,7 @@ import {
   loadGameBoard,
   loadGameModule,
   type GameBoardProps,
+  isSummitGameId,
 } from '../games/registry.js';
 import {
   dailyPlayStateKey,
@@ -80,7 +59,7 @@ import { fetchBetaAccess, getAuthUser, signInWithMagicLink, type AuthUser } from
 import { completePlay, startPlay } from '../lib/plays.js';
 import { fetchLeaderboardProfile, fetchMyLeaderboardEntry } from '../lib/leaderboard-api.js';
 import { fetchStats } from '../lib/stats.js';
-import { apiUrl, ensureSession } from '../lib/session.js';
+import { ensureSession } from '../lib/session.js';
 import { useDevTools } from '../lib/dev-mode.js';
 import { track, trackPlayPath } from '../lib/analytics.js';
 import {
@@ -96,17 +75,17 @@ import {
 } from '../lib/game-prefs.js';
 import { playGameSfx, unlockGameSfx } from '../lib/game-sfx.js';
 import GenerateWorker from '../workers/generate.worker?worker';
+import {
+  getHostAdapter,
+  glyphGameName,
+  loadHostAdapter,
+  type GameHostAdapter,
+  type GameMode,
+  type HostContext,
+  type PersistedState,
+} from './host-adapters/index.js';
 
-export type GameMode = 'daily' | 'practice' | 'archive';
-
-interface PersistedState {
-  puzzle: unknown;
-  playState: unknown;
-  difficulty: string;
-  elapsedMs: number;
-  date?: string;
-  seed?: string;
-}
+export type { GameMode } from './host-adapters/index.js';
 
 function persistedBoardState(
   puzzle: unknown,
@@ -135,21 +114,6 @@ function persistedBoardState(
 
 function todayIso(): string {
   return utcTodayIso();
-}
-
-function defaultDifficulty(gameId: string, fromQuery: string | null): string {
-  if (gameId === 'kinship' && fromQuery && !['easy', 'medium', 'hard'].includes(fromQuery))
-    return 'easy';
-  if (fromQuery) return fromQuery;
-  return gameId === 'stitch' ||
-    gameId === 'weave' ||
-    gameId === 'quilt' ||
-    gameId === 'lattice' ||
-    isBetaGrid(gameId) ||
-    isGlyphGameId(gameId) ||
-    gameId === 'kinship'
-    ? 'easy'
-    : 'medium';
 }
 
 function isBetaGrid(gameId: string): boolean {
@@ -184,152 +148,22 @@ function canUndoGame(gameId: string, playState: unknown): boolean {
   return false;
 }
 
-function isValidZipSaved(saved: PersistedState): boolean {
-  const p = saved.puzzle as StitchPuzzle | null;
-  const s = saved.playState as StitchPlayState | null;
-  if (!p || !s) return false;
-  if (typeof p.rows !== 'number' || typeof p.cols !== 'number') return false;
-  if (!Array.isArray(p.waypoints) || p.waypoints.length < 1) return false;
-  if (!Array.isArray(s.path) || s.path.length < 1) return false;
-  if (p.rows * p.cols < 9) return false;
-  // Regenerate pre-end-on-K boards (generatorVersion < 2).
-  if (typeof p.version === 'number' && p.version < 2) return false;
-  return true;
-}
-
-function isValidWendSaved(saved: PersistedState): boolean {
-  const p = saved.puzzle as WeavePuzzle | null;
-  const s = saved.playState as WeavePlayState | null;
-  if (!p || !s) return false;
-  if (typeof p.rows !== 'number' || typeof p.cols !== 'number') return false;
-  if (typeof p.letters !== 'string' || p.letters.length !== p.rows * p.cols) return false;
-  if (!Array.isArray(p.words) || p.words.length < 1) return false;
-  if (!Array.isArray(s.activePath) || !Array.isArray(s.completed)) return false;
-  return true;
-}
-
-function isValidPatchesSaved(saved: PersistedState): boolean {
-  const p = saved.puzzle as QuiltPuzzle | null;
-  const s = saved.playState as QuiltPlayState | null;
-  if (!p || !s) return false;
-  if (typeof p.rows !== 'number' || typeof p.cols !== 'number') return false;
-  if (!Array.isArray(p.clues) || p.clues.length < 1) return false;
-  if (!Array.isArray(s.regions) || s.regions.length !== p.clues.length) return false;
-  if (!Array.isArray(s.history)) return false;
-  return true;
-}
-
-function glyphGameName(gameId: string): string {
-  return presetForGameId(gameId)?.displayName ?? 'Glyph';
-}
-
-function isValidGlyphSaved(saved: PersistedState): boolean {
-  const p = saved.puzzle as GlyphPuzzle | null;
-  const s = saved.playState as GlyphPlayState | null;
-  if (!p || !s) return false;
-  if (typeof p.wordLength !== 'number' || typeof p.boardCount !== 'number') return false;
-  if (!Array.isArray(p.answers) || p.answers.length !== p.boardCount) return false;
-  if (!Array.isArray(s.guesses) || !Array.isArray(s.boards)) return false;
-  if (s.boards.length !== p.boardCount) return false;
-  return s.status === 'playing' || s.status === 'won' || s.status === 'lost';
-}
-
-function withGlyphHardMode(mod: AnyGameModule, state: unknown, enabled: boolean): unknown {
-  if (!enabled) return state;
-  const glyph = state as GlyphPlayState;
-  if ((glyph.guesses?.length ?? 0) > 0 || glyph.hardMode) return state;
-  const configured = mod.applyMove(state, { type: 'configure', hardMode: true });
-  return configured.valid ? configured.state : state;
-}
-
-async function fetchGlyphDailyEncoded(
-  gameId: string,
-  mode: GameMode,
-  date: string,
-  difficulty: string,
-): Promise<string | null> {
-  try {
-    const qs = new URLSearchParams({ mode, date, difficulty });
-    const res = await fetch(`${apiUrl}/v1/puzzles/${encodeURIComponent(gameId)}?${qs}`, {
-      credentials: 'include',
-    });
-    if (!res.ok) return null;
-    const body = (await res.json()) as { encodedPuzzle?: string };
-    return typeof body.encodedPuzzle === 'string' ? body.encodedPuzzle : null;
-  } catch {
-    return null;
-  }
-}
-
-function isValidPolarSaved(saved: PersistedState): boolean {
-  const p = saved.puzzle as PolarPuzzle | null;
-  const s = saved.playState as PolarPlayState | null;
-  if (!p || !s) return false;
-  if (p.size !== 6 && p.size !== 8) return false;
-  const n = p.size * p.size;
-  if (!Array.isArray(p.givens) || p.givens.length !== n) return false;
-  if (!Array.isArray(s.board) || s.board.length !== n) return false;
-  if (!Array.isArray(s.solution) || s.solution.length !== n) return false;
-  if (!Array.isArray(s.history)) return false;
-  if (typeof p.version === 'number' && p.version < 1) return false;
-  return true;
-}
-
-function isValidCrestSaved(saved: PersistedState): boolean {
-  const p = saved.puzzle as CrestPuzzle | null;
-  const s = saved.playState as CrestPlayState | null;
-  if (!p || !s) return false;
-  if (p.size !== 5 && p.size !== 6 && p.size !== 8) return false;
-  const n = p.size * p.size;
-  if (!Array.isArray(p.givens) || p.givens.length !== n) return false;
-  if (!Array.isArray(s.board) || s.board.length !== n) return false;
-  if (!Array.isArray(s.history)) return false;
-  return true;
-}
-
-function isValidRungSaved(saved: PersistedState): boolean {
-  const p = saved.puzzle as RungPuzzle | null;
-  const s = saved.playState as RungPlayState | null;
-  if (!p || !s) return false;
-  if (p.length < 3 || p.length > 5) return false;
-  if (typeof p.start !== 'string' || typeof p.end !== 'string') return false;
-  if (!Array.isArray(s.words) || s.words.length !== p.length) return false;
-  if (!Array.isArray(s.solution) || s.solution.length !== p.length) return false;
-  if (!Array.isArray(s.history)) return false;
-  return true;
-}
-
-function isValidNeedleSaved(saved: PersistedState): boolean {
-  const p = saved.puzzle as NeedlePuzzle | null;
-  const s = saved.playState as NeedlePlayState | null;
-  if (!p || !s) return false;
-  if (!Array.isArray(p.members) || p.members.length < 3) return false;
-  if (!Array.isArray(p.choices) || p.choices.length < 2) return false;
-  if (!Array.isArray(s.eliminated)) return false;
-  if (typeof s.solutionIndex !== 'number') return false;
-  if (!Array.isArray(s.history)) return false;
-  return true;
-}
-
-function isValidLatticeSaved(saved: PersistedState): boolean {
-  const p = saved.puzzle as LatticePuzzle | null;
-  const s = saved.playState as LatticePlayState | null;
-  if (!p || !s) return false;
-  if (p.size !== 6) return false;
-  if (!Array.isArray(p.givens) || p.givens.length !== 36) return false;
-  if (!Array.isArray(s.board) || s.board.length !== 36) return false;
-  if (!Array.isArray(s.notes) || s.notes.length !== 36) return false;
-  if (!Array.isArray(s.solution) || s.solution.length !== 36) return false;
-  if (!Array.isArray(s.history)) return false;
-  return true;
-}
-
 export function GameHost({ mode }: { mode: GameMode }) {
   const { game = 'stub', date: routeDate } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
+  const baseAdapter = useMemo(() => getHostAdapter(game), [game]);
+  const [loadedAdapter, setLoadedAdapter] = useState<{
+    game: string;
+    adapter: GameHostAdapter;
+  } | null>(null);
+  /** The adapter with its lazy hooks once the game module has loaded. */
+  const adapterReady = !baseAdapter.load || loadedAdapter?.game === game;
+  const adapter = loadedAdapter?.game === game ? loadedAdapter.adapter : baseAdapter;
+  const adapterRef = useRef(adapter);
+  adapterRef.current = adapter;
   const [difficulty, setDifficulty] = useState(() =>
-    defaultDifficulty(game, searchParams.get('difficulty')),
+    getHostAdapter(game).defaultDifficulty(searchParams.get('difficulty')),
   );
   const practiceSeedParam = searchParams.get('seed');
   const [puzzle, setPuzzle] = useState<unknown>(null);
@@ -373,12 +207,18 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const gameModuleRef = useRef<AnyGameModule | null>(null);
   /** Only persist under the key that currently owns puzzle/playState. */
   const activeStorageKeyRef = useRef<string | null>(null);
+  /** Pending `startPlay` for attempts that start after load (Summit's Start battle). */
+  const playStartRef = useRef<Promise<string | null> | null>(null);
+  /** Wall-clock start for games without a visible timer (`adapter.wallClock`). */
+  const wallStartRef = useRef<number | null>(null);
+  /** A daily keeps its start date for the whole attempt when the adapter pins it. */
+  const [pinnedToday, setPinnedToday] = useState(todayIso);
 
   gameModuleRef.current = gameModule;
   const hardModeRef = useRef(gamePrefs.hardMode);
   hardModeRef.current = gamePrefs.hardMode;
 
-  const date = mode === 'daily' ? todayIso() : routeDate;
+  const date = mode === 'daily' ? (baseAdapter.pinDailyDate ? pinnedToday : todayIso()) : routeDate;
   const isStitch = game === 'stitch';
   const isWeave = game === 'weave';
   const isQuilt = game === 'quilt';
@@ -404,27 +244,55 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const practiceTokenRef = useRef<string | null>(practiceToken);
   practiceTokenRef.current = practiceToken;
 
+  const hostContext = useMemo<HostContext>(
+    () => ({ gameId: game, mode, date, difficulty, practiceToken, searchParams }),
+    [game, mode, date, difficulty, practiceToken, searchParams],
+  );
+  const hostContextRef = useRef(hostContext);
+  hostContextRef.current = hostContext;
+  const blockedReason = baseAdapter.blockedReason?.(hostContext, todayIso()) ?? null;
+
   const storageKey = useMemo(() => {
-    if (game === 'kinship' && mode === 'archive' && date)
-      return playStateKey(game, `archive:${date}:${difficulty}`);
-    if (game === 'kinship' && mode === 'practice' && !practiceToken)
-      return playStateKey(game, `practice:${difficulty}`);
+    const custom = baseAdapter.storageKey?.(hostContext);
+    if (custom) return custom;
     if (mode === 'archive' && date) return playStateKey(game, `archive:${date}`);
     if (mode === 'practice' && practiceToken) {
       return playStateKey(game, `practice:${practiceToken}`);
     }
     if (mode === 'daily' && date) return dailyPlayStateKey(game, date, difficulty);
     return playStateKey(game, mode);
-  }, [game, mode, date, practiceToken, difficulty]);
+  }, [baseAdapter, hostContext, game, mode, date, practiceToken, difficulty]);
+
+  // Pinned dailies move to the new UTC day only when the adapter allows it.
+  useEffect(() => {
+    if (mode !== 'daily' || !baseAdapter.pinDailyDate) return;
+    const roll = () => {
+      const today = todayIso();
+      setPinnedToday((previous) =>
+        previous === today || !(adapterRef.current.canRollDate?.(playStateRef.current) ?? true)
+          ? previous
+          : today,
+      );
+    };
+    roll();
+    const timer = window.setInterval(roll, 30_000);
+    document.addEventListener('visibilitychange', roll);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', roll);
+    };
+  }, [mode, baseAdapter]);
 
   useEffect(() => {
-    setDifficulty(defaultDifficulty(game, searchParams.get('difficulty')));
-  }, [game, searchParams]);
+    setDifficulty(baseAdapter.defaultDifficulty(searchParams.get('difficulty')));
+  }, [baseAdapter, searchParams]);
 
   // Clear in-memory play as soon as the storage identity changes so the save
   // effect cannot write the previous puzzle/timer under the new key (catalogue Next).
   useEffect(() => {
     activeStorageKeyRef.current = null;
+    playStartRef.current = null;
+    wallStartRef.current = null;
     setPuzzle(null);
     setPlayState(null);
     playStateRef.current = null;
@@ -523,8 +391,12 @@ export function GameHost({ mode }: { mode: GameMode }) {
     if (!betaReady || catalogLocked) return;
     let cancelled = false;
     loadGameModule(game)
-      .then((mod) => {
-        if (!cancelled) setGameModule(mod);
+      .then(async (mod) => {
+        const full = await loadHostAdapter(game);
+        if (!cancelled) {
+          setLoadedAdapter({ game, adapter: full });
+          setGameModule(mod);
+        }
         return loadGameBoard(game);
       })
       .then((Board) => {
@@ -542,10 +414,12 @@ export function GameHost({ mode }: { mode: GameMode }) {
   }, [game, betaReady, catalogLocked]);
 
   useEffect(() => {
-    if (!betaReady || catalogLocked) return;
-    if (!BoardComponent || !gameModule || !isKnownGame(game)) return;
+    if (!betaReady || catalogLocked || blockedReason) return;
+    if (!BoardComponent || !gameModule || !adapterReady || !isKnownGame(game)) return;
 
     const mod = gameModule;
+    const host = adapterRef.current;
+    const ctx = hostContextRef.current;
     let cancelled = false;
     const client = new WebWorkerClient(new GenerateWorker());
     workerRef.current = client;
@@ -558,59 +432,52 @@ export function GameHost({ mode }: { mode: GameMode }) {
       setVictoryOpen(false);
       setCelebrating(false);
 
-      const saved = await loadPlayState<PersistedState>(storageKey);
+      let saved = await loadPlayState<PersistedState>(storageKey);
+      let adoptedFrom: string | null = null;
+      if (!saved && !cancelled) {
+        for (const key of host.fallbackKeys?.(ctx) ?? []) {
+          const candidate = await loadPlayState<PersistedState>(key);
+          if (candidate && (host.adoptFallback?.(candidate) ?? true)) {
+            saved = candidate;
+            adoptedFrom = key;
+            break;
+          }
+        }
+      }
       if (saved && !cancelled) {
-        const ok =
-          game === 'stitch'
-            ? isValidZipSaved(saved)
-            : game === 'weave'
-              ? isValidWendSaved(saved)
-              : game === 'quilt'
-                ? isValidPatchesSaved(saved)
-                : game === 'lattice'
-                  ? isValidLatticeSaved(saved)
-                  : game === 'polar'
-                    ? isValidPolarSaved(saved)
-                    : game === 'crest'
-                      ? isValidCrestSaved(saved)
-                      : game === 'rung'
-                        ? isValidRungSaved(saved)
-                        : game === 'needle'
-                          ? isValidNeedleSaved(saved)
-                          : isGlyph
-                            ? isValidGlyphSaved(saved)
-                            : game === 'kinship'
-                              ? validateSavedPlay(saved.puzzle, saved.playState)
-                              : Boolean(saved.puzzle && saved.playState);
+        const ok = host.validateSaved(saved);
         if (
           ok &&
           isCurrentDatedSave(saved, date, saved.difficulty || difficulty, {
             requireDate: mode === 'daily',
           })
         ) {
-          const restored = isGlyph
-            ? withGlyphHardMode(mod, saved.playState, hardModeRef.current)
+          const restored = host.prepareState
+            ? host.prepareState(mod, saved.playState, { hardMode: hardModeRef.current, mode })
             : saved.playState;
           setPuzzle(saved.puzzle);
           setPlayState(restored);
           playStateRef.current = restored;
-          if (game === 'kinship') {
-            const kinship = restored as KinshipPlayState;
-            moveCountRef.current = kinship.guesses.length;
-            hintsUsedRef.current = kinship.hints.length;
-            setHintsUsed(kinship.hints.length);
+          const counts = host.counters?.(restored);
+          if (counts) {
+            moveCountRef.current = counts.moves;
+            hintsUsedRef.current = counts.hints;
+            setHintsUsed(counts.hints);
           }
           setDifficulty(saved.difficulty);
           setElapsedMs(saved.elapsedMs);
           elapsedRef.current = saved.elapsedMs;
           const alreadySolved = mod.isSolved(saved.playState);
           const alreadyFailed = Boolean(mod.isFailed?.(saved.playState));
+          const started = host.playStarted?.(restored) ?? true;
           setRunning(!alreadySolved && !alreadyFailed);
-          setVictoryOpen(alreadySolved || alreadyFailed);
+          setVictoryOpen(!host.ownsResult && (alreadySolved || alreadyFailed));
           setSolution(mod.solve(saved.puzzle, 1)[0] ?? null);
           activeStorageKeyRef.current = storageKey;
+          if (adoptedFrom) void clearPlayStateSynced(adoptedFrom);
+          if (host.wallClock && started) wallStartRef.current = Date.now() - saved.elapsedMs;
           setLoading(false);
-          if (!alreadySolved && sessionReadyRef.current) {
+          if (!alreadySolved && started && sessionReadyRef.current) {
             try {
               const play = await startPlay({
                 gameId: game,
@@ -635,34 +502,36 @@ export function GameHost({ mode }: { mode: GameMode }) {
           }
           return;
         }
-        await clearPlayStateSynced(storageKey);
+        if (!adoptedFrom) await clearPlayStateSynced(storageKey);
       }
 
       try {
         const token = practiceToken ?? practiceSeedParam ?? crypto.randomUUID();
-        let generatedPuzzle: unknown | null = null;
-        let generatedSolution: unknown | null = null;
-        if (isGlyph && (mode === 'daily' || mode === 'archive') && date) {
-          const encoded = await fetchGlyphDailyEncoded(game, mode, date, difficulty);
-          if (encoded) {
-            generatedPuzzle = mod.decode(encoded);
-            generatedSolution = mod.solve(generatedPuzzle, 1)[0] ?? null;
-          }
-        }
-        const result = generatedPuzzle
-          ? { puzzle: generatedPuzzle, solution: generatedSolution }
-          : await client.generate({
-              seed: token,
-              difficulty,
-              mode,
-              gameId: game,
-              ...(date ? { date } : {}),
-            });
+        const custom = host.loadPuzzle
+          ? await host.loadPuzzle({
+              ...ctx,
+              mod,
+              token,
+              generate: (request) => client.generate({ ...request, gameId: game }),
+            })
+          : null;
+        const result =
+          custom ??
+          (await client.generate({
+            seed: token,
+            difficulty,
+            mode,
+            gameId: game,
+            ...(date ? { date } : {}),
+          }));
         if (cancelled) return;
         const p = result.puzzle;
         let state = mod.init(p);
-        if (isGlyph) {
-          state = withGlyphHardMode(mod, state, hardModeRef.current) as typeof state;
+        if (host.prepareState) {
+          state = host.prepareState(mod, state, {
+            hardMode: hardModeRef.current,
+            mode,
+          }) as typeof state;
         }
         setPuzzle(p);
         setPlayState(state);
@@ -688,7 +557,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
           url.searchParams.set('difficulty', difficulty);
           window.history.replaceState({}, '', url.toString());
         }
-        if (sessionReadyRef.current) {
+        if (sessionReadyRef.current && (host.playStarted?.(state) ?? true)) {
           try {
             const play = await startPlay({
               gameId: game,
@@ -733,7 +602,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
     practiceSeedParam,
     betaReady,
     catalogLocked,
-    isGlyph,
+    blockedReason,
+    adapterReady,
   ]);
 
   useEffect(() => {
@@ -797,6 +667,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       const mod = gameModuleRef.current;
       const current = playStateRef.current;
       if (!current || !mod) return false;
+      const host = adapterRef.current;
       const result = mod.applyMove(current, move);
       const m = move as { type?: string };
       if (!result.valid) {
@@ -807,41 +678,55 @@ export function GameHost({ mode }: { mode: GameMode }) {
           volume: gamePrefs.volume,
           tone: gamePrefs.tone,
         });
-        if (
-          isGlyphGameId(game) &&
-          (result.reason === 'short' || result.reason === 'unknown' || result.reason === 'hard')
-        ) {
-          setRejectReason(result.reason);
-        }
+        const reason = host.rejectReason?.(result.reason);
+        if (reason) setRejectReason(reason);
         return false;
       }
       playStateRef.current = result.state;
       setPlayState(result.state);
-      if (game === 'kinship') {
-        const kinship = result.state as KinshipPlayState;
-        moveCountRef.current = kinship.guesses.length;
-        hintsUsedRef.current = kinship.hints.length;
-        setHintsUsed(kinship.hints.length);
+      const counts = host.counters?.(result.state);
+      if (counts) {
+        moveCountRef.current = counts.moves;
+        hintsUsedRef.current = counts.hints;
+        setHintsUsed(counts.hints);
       }
-      if (isGlyphGameId(game)) {
-        setRejectReason(null);
-        if (m.type === 'type') {
-          playGameSfx('move', {
-            enabled: gamePrefs.soundsEnabled,
-            volume: gamePrefs.volume,
-            tone: gamePrefs.tone,
-          });
-        } else if (m.type === 'submit' && !result.solved) {
-          playGameSfx('word', {
-            enabled: gamePrefs.soundsEnabled,
-            volume: gamePrefs.volume,
-            tone: gamePrefs.tone,
-          });
-        }
+      if (host.rejectReason) setRejectReason(null);
+      const sfx = host.moveSfx?.(m, result.solved);
+      if (sfx) {
+        playGameSfx(sfx, {
+          enabled: gamePrefs.soundsEnabled,
+          volume: gamePrefs.volume,
+          tone: gamePrefs.tone,
+        });
       }
       if (m.type === 'extend' || m.type === 'setRect' || m.type === 'submit') {
         moveCountRef.current += 1;
       }
+      // Attempts that start after load (Summit's Start battle) are recorded now.
+      if (host.playStarted && !host.playStarted(current) && host.playStarted(result.state)) {
+        if (host.wallClock) wallStartRef.current = Date.now();
+        if (sessionReadyRef.current && !playIdRef.current) {
+          const seed = practiceTokenRef.current ?? crypto.randomUUID();
+          playStartRef.current = startPlay({
+            gameId: game,
+            mode,
+            difficulty: difficulty as 'easy' | 'medium' | 'hard',
+            ...(date ? { date } : {}),
+            seed,
+          })
+            .then((play) => {
+              playIdRef.current = play.id;
+              track('play.start', { playId: play.id, gameId: game, mode, difficulty });
+              return play.id;
+            })
+            .catch(() => null);
+        }
+      }
+      if (host.wallClock && wallStartRef.current !== null) {
+        elapsedRef.current = Math.max(0, Date.now() - wallStartRef.current);
+        setElapsedMs(elapsedRef.current);
+      }
+      const extras = result.solved || result.failed ? host.completionExtras?.(result.state) : null;
       if (game === 'stitch' && playIdRef.current) {
         const stitch = result.state as StitchPlayState;
         const cols = stitch.puzzle.cols;
@@ -855,8 +740,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
       if (result.solved) {
         setRunning(false);
-        if (gamePrefs.celebration) setCelebrating(true);
-        setVictoryOpen(true);
+        // Boards that own their result UI (Summit) show it themselves.
+        if (!host.ownsResult) {
+          if (gamePrefs.celebration) setCelebrating(true);
+          setVictoryOpen(true);
+        }
         setDeadEndMsg(null);
         if (game === 'stitch') {
           const stitch = result.state as StitchPlayState;
@@ -870,16 +758,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
         });
         window.setTimeout(() => setCelebrating(false), 1200);
         const token = practiceTokenRef.current;
-        if (
-          token &&
-          (game === 'stitch' ||
-            game === 'weave' ||
-            game === 'quilt' ||
-            game === 'lattice' ||
-            isBetaGrid(game) ||
-            isGlyphGameId(game) ||
-            game === 'kinship')
-        ) {
+        if (token && host.catalogue) {
           void markCatalogueCompleted(
             game,
             catalogueVersionForGame(game),
@@ -887,8 +766,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
             elapsedRef.current,
           ).catch(() => undefined);
         }
-        if (playIdRef.current) {
-          const pid = playIdRef.current;
+        void (playStartRef.current ?? Promise.resolve(playIdRef.current)).then((pid) => {
+          if (!pid) return;
           if (game === 'stitch') {
             const stitch = result.state as StitchPlayState;
             const cols = stitch.puzzle.cols;
@@ -909,9 +788,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
           void completePlay({
             playId: pid,
             status: 'completed',
-            elapsedMs: elapsedRef.current,
+            elapsedMs: Math.round(elapsedRef.current),
             moves: moveCountRef.current,
             hintsUsed: hintsUsedRef.current,
+            ...extras,
           })
             .then(async () => {
               const next = await fetchStats(game);
@@ -966,13 +846,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
               }
             })
             .catch(() => undefined);
-        }
+        });
       } else if (result.failed) {
         setRunning(false);
-        setVictoryOpen(true);
+        if (!host.ownsResult) setVictoryOpen(true);
         setDeadEndMsg(null);
-        if (playIdRef.current) {
-          const pid = playIdRef.current;
+        void (playStartRef.current ?? Promise.resolve(playIdRef.current)).then((pid) => {
+          if (!pid) return;
           track('play.complete', {
             playId: pid,
             gameId: game,
@@ -984,16 +864,17 @@ export function GameHost({ mode }: { mode: GameMode }) {
           void completePlay({
             playId: pid,
             status: 'failed',
-            elapsedMs: elapsedRef.current,
+            elapsedMs: Math.round(elapsedRef.current),
             moves: moveCountRef.current,
             hintsUsed: hintsUsedRef.current,
+            ...extras,
           })
             .then(async () => {
               const next = await fetchStats(game);
               setStats(next);
             })
             .catch(() => undefined);
-        }
+        });
       } else if (game === 'stitch') {
         const stitch = result.state as StitchPlayState;
         if (gamePrefs.coachHints && legalExtends(stitch).length === 0 && stitch.path.length > 1) {
@@ -1079,8 +960,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
       isGlyphGameId(game)
         ? gameModule.applyMove(gameModule.init(puzzle), { type: 'reset' }).state
         : gameModule.init(puzzle);
-    if (isGlyphGameId(game)) {
-      next = withGlyphHardMode(gameModule, next, gamePrefs.hardMode);
+    if (adapter.prepareState) {
+      next = adapter.prepareState(gameModule, next, { hardMode: gamePrefs.hardMode, mode });
     }
     playStateRef.current = next;
     setPlayState(next);
@@ -1090,12 +971,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
     setVictoryOpen(false);
     setCelebrating(false);
     setRejectReason(null);
-    if (game === 'kinship') {
-      moveCountRef.current = 0;
-      hintsUsedRef.current = 0;
-      setHintsUsed(0);
+    const counts = adapter.counters?.(next);
+    if (counts) {
+      moveCountRef.current = counts.moves;
+      hintsUsedRef.current = counts.hints;
+      setHintsUsed(counts.hints);
     }
-  }, [puzzle, gameModule, game, gamePrefs.hardMode]);
+  }, [puzzle, gameModule, game, gamePrefs.hardMode, adapter, mode]);
 
   const onPlayAgain = useCallback(async () => {
     setVictoryOpen(false);
@@ -1124,17 +1006,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   );
 
   const onNext = useCallback(async () => {
-    if (
-      (game !== 'stitch' &&
-        game !== 'weave' &&
-        game !== 'quilt' &&
-        game !== 'lattice' &&
-        !isBetaGrid(game) &&
-        !isGlyphGameId(game) &&
-        game !== 'kinship') ||
-      nextBusy
-    )
-      return;
+    if (!adapter.catalogue || nextBusy) return;
     setNextBusy(true);
     try {
       const token = practiceTokenRef.current;
@@ -1143,7 +1015,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
           ? difficulty
           : 'medium'
       ) as 'easy' | 'medium' | 'hard';
-      if (game === 'kinship' && mode === 'practice' && token && !isCuratedCatalogueToken(token)) {
+      if (adapter.nextIsRandomPractice?.(hostContext)) {
         goToPractice(crypto.randomUUID(), diff);
         return;
       }
@@ -1179,7 +1051,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
     } finally {
       setNextBusy(false);
     }
-  }, [difficulty, game, goToPractice, mode, navigate, nextBusy]);
+  }, [adapter, hostContext, difficulty, game, goToPractice, mode, navigate, nextBusy]);
 
   const onSaveProgress = useCallback(async (email: string) => {
     await signInWithMagicLink(email);
@@ -1207,11 +1079,12 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const onDifficultyChange = useCallback(
     (next: string) => {
       if (next === difficulty) return;
-      if (game === 'kinship' && mode === 'practice' && practiceToken) {
-        navigate(`/kinship/practice?difficulty=${encodeURIComponent(next)}`);
+      const handled = adapter.difficultyChange?.(next, hostContext) ?? null;
+      if (handled && handled !== 'query') {
+        navigate(handled.navigate);
         return;
       }
-      if (game === 'kinship') {
+      if (handled === 'query') {
         setSearchParams((previous) => {
           const updated = new URLSearchParams(previous);
           updated.set('difficulty', next);
@@ -1221,44 +1094,23 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
       setDifficulty(next);
     },
-    [difficulty, game, mode, practiceToken, navigate, setSearchParams],
+    [adapter, hostContext, difficulty, navigate, setSearchParams],
   );
 
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
   const solved = playState && gameModule ? gameModule.isSolved(playState) : false;
 
   const shareText = useMemo(() => {
-    if (isKinship && playState)
-      return kinshipShareText(playState as KinshipPlayState, date ?? 'Practice');
-    if (isGlyph && playState) {
-      const glyph = playState as GlyphPlayState;
-      if (glyph.status === 'playing') return undefined;
-      const day = date ?? todayIso();
-      const hard = glyph.hardMode ? '*' : '';
-      return `Encore ${glyphGameName(game)} ${glyphScoreLabel(glyph)}${hard}\n${day}\n${glyphShareGrid(glyph)}`;
-    }
-    if (!isStitch || !solved) return undefined;
-    const ms = elapsedRef.current || elapsedMs;
-    const total = Math.floor(ms / 1000);
-    const m = Math.floor(total / 60);
-    const s = (total % 60).toString().padStart(2, '0');
-    const streak = stats?.currentStreak ?? 0;
-    const day = date ?? todayIso();
-    const grid = difficulty === 'hard' ? '7×7' : difficulty === 'medium' ? '6×6' : '5×5';
-    return `Encore Stitch · ${day}\n${grid} · ${m}:${s}${streak ? ` · streak ${streak}` : ''}${hintsUsed ? ` · ${hintsUsed} hint${hintsUsed === 1 ? '' : 's'}` : ''}`;
-  }, [
-    isGlyph,
-    isKinship,
-    playState,
-    game,
-    isStitch,
-    solved,
-    elapsedMs,
-    stats?.currentStreak,
-    date,
-    difficulty,
-    hintsUsed,
-  ]);
+    if (!playState || !adapter.shareText) return undefined;
+    return adapter.shareText({
+      ...hostContext,
+      playState,
+      solved,
+      elapsedMs: elapsedRef.current || elapsedMs,
+      hintsUsed,
+      currentStreak: stats?.currentStreak ?? 0,
+    });
+  }, [adapter, hostContext, playState, solved, elapsedMs, stats?.currentStreak, hintsUsed]);
 
   useEffect(() => {
     if (!isPathShell || isGlyph || isKinship || solved) return;
@@ -1346,6 +1198,22 @@ export function GameHost({ mode }: { mode: GameMode }) {
     return <BetaLockedNotice />;
   }
 
+  if (blockedReason) {
+    return (
+      <div className="p-8 space-y-3 encore-enter--soft">
+        <p role="alert">{blockedReason}</p>
+        <p className="flex flex-wrap gap-4">
+          <Link to={`/${game}`} className="encore-focus-ring underline">
+            Play today
+          </Link>
+          <Link to={`/${game}/archive`} className="encore-focus-ring underline">
+            Back to the archive
+          </Link>
+        </p>
+      </div>
+    );
+  }
+
   if (error) {
     return (
       <div className="p-8 space-y-3 encore-enter--soft">
@@ -1385,17 +1253,51 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
   const Board = BoardComponent;
 
-  const showNext =
-    isStitch ||
-    isWeave ||
-    isQuilt ||
-    isLattice ||
-    isPolar ||
-    isCrest ||
-    isRung ||
-    isNeedle ||
-    isGlyph ||
-    isKinship;
+  if (isSummitGameId(game)) {
+    return (
+      <div className="encore-shell summit-shell">
+        <header className="encore-shell__header">
+          <div className="encore-shell__left">
+            <BrandHomeLink
+              back
+              className="encore-shell__back encore-focus-ring encore-enter--soft"
+            />
+            <h1 className="encore-shell__title encore-enter--brand">{gameModule.displayName}</h1>
+            {modeNav}
+          </div>
+          <div className="encore-shell__right encore-enter encore-enter-delay-2">
+            <StreakBadge count={stats?.currentStreak ?? 0} />
+            <Link
+              to={`/${game}/settings`}
+              className="encore-shell__settings encore-focus-ring"
+              aria-label={`${gameModule.displayName} settings`}
+            >
+              Settings
+            </Link>
+          </div>
+        </header>
+        <main className="encore-shell__main">
+          <div className="encore-shell__panel encore-shell__panel--summit encore-enter encore-enter-delay-3">
+            <Suspense fallback={<p role="status">Loading battle…</p>}>
+              <Board
+                puzzle={puzzle}
+                playState={playState}
+                onMove={applyMove}
+                onUndo={onUndo}
+                solved={solved}
+                gameId={game}
+                mode={mode}
+                date={date ?? null}
+                onPlayAgain={() => void onPlayAgain()}
+              />
+            </Suspense>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  const showNext = adapter.catalogue;
   const shellName = isKinship
     ? 'Kinship'
     : isWeave
@@ -1448,7 +1350,6 @@ export function GameHost({ mode }: { mode: GameMode }) {
     difficulty === 'easy' || difficulty === 'medium' || difficulty === 'hard' ? difficulty : 'easy';
 
   const glyphState = isGlyph && playState ? (playState as GlyphPlayState) : null;
-  const kinshipState = isKinship && playState ? (playState as KinshipPlayState) : null;
   const victory = (
     <VictorySheet
       open={victoryOpen}
@@ -1457,24 +1358,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       maxStreak={stats?.maxStreak ?? 0}
       wins={stats?.wins ?? 0}
       bestTimeMs={stats?.bestTimeMs ?? null}
-      {...(glyphState
-        ? {
-            outcome: glyphState.status === 'lost' ? ('lost' as const) : ('won' as const),
-            guessesUsed: glyphState.guesses.length,
-            maxGuesses: glyphState.puzzle.maxGuesses,
-            answers: glyphState.puzzle.answers,
-            ...(stats?.guessHistogram ? { guessHistogram: stats.guessHistogram } : {}),
-          }
-        : {})}
-      {...(kinshipState
-        ? {
-            failureLabel: 'Round finished',
-            outcome: kinshipState.status === 'lost' ? ('lost' as const) : ('won' as const),
-            guessesUsed: kinshipState.guesses.length,
-            maxGuesses: kinshipState.puzzle.maxGuesses,
-            answers: [getAnimal(kinshipState.puzzle.targetId).name],
-          }
-        : {})}
+      {...(adapter.resultProps ? adapter.resultProps(playState, stats) : {})}
       shareUrl={shareUrl}
       playMode={mode}
       showSaveProgress={accountsEnabled}

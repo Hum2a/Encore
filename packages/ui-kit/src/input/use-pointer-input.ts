@@ -13,6 +13,8 @@ export interface PointerInputHandlers {
   onDragEnterCell?: (cell: CellCoord, path: readonly CellCoord[]) => void;
   onCellRelease?: (cell: CellCoord, path: readonly CellCoord[], event: PointerEvent) => void;
   onLongPress?: (cell: CellCoord, event: PointerEvent) => void;
+  /** Continuous drag samples for canvas pan, drawn by the caller with animation frames. */
+  onDragMove?: (event: PointerEvent) => void;
 }
 
 export interface UsePointerInputOptions extends PointerInputHandlers {
@@ -30,6 +32,8 @@ export interface UsePointerInputOptions extends PointerInputHandlers {
    * (e.g. current game path) instead of starting empty.
    */
   seedPath?: readonly CellCoord[];
+  /** Canvas gestures can opt out of React path updates. */
+  trackPath?: boolean;
 }
 
 export interface UsePointerInputResult {
@@ -56,6 +60,8 @@ export function usePointerInput(options: UsePointerInputOptions): UsePointerInpu
     onCellRelease,
     onLongPress,
     seedPath,
+    onDragMove,
+    trackPath = true,
   } = options;
 
   const [path, setPath] = useState<readonly CellCoord[]>([]);
@@ -147,7 +153,8 @@ export function usePointerInput(options: UsePointerInputOptions): UsePointerInpu
           lastCell.current = cell;
         }
       }
-      setPath(next);
+      if (trackPath) setPath(next);
+      else pathRef.current = next;
       onDragEnterCell?.(cell, next);
       onCellPress?.(cell, e.nativeEvent);
 
@@ -167,6 +174,7 @@ export function usePointerInput(options: UsePointerInputOptions): UsePointerInpu
       onCellPress,
       onDragEnterCell,
       onLongPress,
+      trackPath,
     ],
   );
 
@@ -184,11 +192,12 @@ export function usePointerInput(options: UsePointerInputOptions): UsePointerInpu
           : [e.nativeEvent];
 
       for (const pe of events) {
+        onDragMove?.(pe);
         const cell = cellAt(pe.clientX, pe.clientY, board);
-        if (cell) applyCell(cell, board, true);
+        if (cell && trackPath) applyCell(cell, board, true);
       }
     },
-    [applyCell, cellAt, clearLongPress, disabled],
+    [applyCell, cellAt, clearLongPress, disabled, onDragMove, trackPath],
   );
 
   const finish = useCallback(

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { AuthSignIn } from './routes/auth.js';
 import { AuthForgot } from './routes/auth-forgot.js';
@@ -14,12 +15,22 @@ import { AdminPlays } from './routes/admin/plays.js';
 import { AdminAnalytics } from './routes/admin/analytics.js';
 import { AdminContent } from './routes/admin/content.js';
 import { AdminDailies } from './routes/admin/dailies.js';
+import { AdminSummit } from './routes/admin/summit.js';
 import { AdminEmail } from './routes/admin/email.js';
 import { AdminContact } from './routes/admin/contact.js';
 import { AdminDevtools } from './routes/admin/devtools.js';
 import { AdminAudit } from './routes/admin/audit.js';
 import { CataloguePage } from './routes/catalogue.js';
-import { ArchiveByDate, ArchiveGame, DailyGame, PracticeGame } from './routes/game-routes.js';
+import {
+  ArchiveByDate,
+  ArchiveGame,
+  DailyGame,
+  PracticeGame,
+  SharedReplay,
+  ChallengeRedirect,
+  HallOfFame,
+  Sandbox,
+} from './routes/game-routes.js';
 import { GameSettingsPage } from './routes/game-settings.js';
 import { Home } from './routes/home.js';
 import { PrivacyPage } from './routes/privacy.js';
@@ -32,6 +43,11 @@ import { AccountPage } from './routes/account.js';
 import { LeaderboardPage } from './routes/leaderboard.js';
 import { PremiumPage } from './routes/premium.js';
 import { LegacyGameRedirect, LEGACY_GAME_SLUGS } from './routes/legacy-game-redirect.js';
+
+/** Dev-only (like isStubAllowed): dead code, and no chunk, in production builds. */
+const SummitFixturesGallery = import.meta.env.DEV
+  ? lazy(() => import('./games/summit/dev/fixtures-gallery.js'))
+  : null;
 
 export function App() {
   return (
@@ -62,11 +78,22 @@ export function App() {
         <Route path="content" element={<AdminContent />} />
         <Route path="dailies" element={<AdminDailies />} />
         <Route path="glyph" element={<AdminDailies />} />
+        <Route path="summit" element={<AdminSummit />} />
         <Route path="email" element={<AdminEmail />} />
         <Route path="contact" element={<AdminContact />} />
         <Route path="devtools" element={<AdminDevtools />} />
         <Route path="audit" element={<AdminAudit />} />
       </Route>
+      {SummitFixturesGallery ? (
+        <Route
+          path="/summit/dev/fixtures"
+          element={
+            <Suspense fallback={null}>
+              <SummitFixturesGallery />
+            </Suspense>
+          }
+        />
+      ) : null}
       {LEGACY_GAME_SLUGS.map((slug) => (
         <Route key={slug} path={`/${slug}/*`} element={<LegacyGameRedirect />} />
       ))}
@@ -80,6 +107,10 @@ export function App() {
       <Route path="/:game/practice" element={<PracticeGame />} />
       <Route path="/:game/archive" element={<ArchiveGame />} />
       <Route path="/:game/d/:date" element={<ArchiveByDate />} />
+      <Route path="/:game/replay/:token" element={<SharedReplay />} />
+      <Route path="/:game/challenge" element={<ChallengeRedirect />} />
+      <Route path="/:game/hall-of-fame" element={<HallOfFame />} />
+      <Route path="/:game/sandbox" element={<Sandbox />} />
     </Routes>
   );
 }

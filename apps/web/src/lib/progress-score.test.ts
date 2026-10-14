@@ -1,5 +1,11 @@
+import {
+  summitGameModule,
+  summitProgressScore,
+  type SummitMove,
+  type SummitPlayState,
+} from '@encore/game-summit';
 import { describe, expect, it } from 'vitest';
-import { computePlayProgressScore } from './progress-score.js';
+import { computePlayProgressScore, summitProgressScoreLite } from './progress-score.js';
 
 describe('computePlayProgressScore', () => {
   it('scores Kinship guesses and hints and prioritizes terminal rounds', () => {
@@ -59,5 +65,19 @@ describe('computePlayProgressScore', () => {
 
   it('returns 0 for unknown', () => {
     expect(computePlayProgressScore('stub', {})).toBe(0);
+  });
+
+  it('scores Summit exactly like the package (finished > started > lead, then turns)', () => {
+    const puzzle = summitGameModule.generate({ seed: 'score-parity', difficulty: 'medium' }).puzzle;
+    const states: SummitPlayState[] = [summitGameModule.init(puzzle)];
+    const moves: SummitMove[] = [{ type: 'lead', idx: 2 }, { type: 'start' }, { type: 'forfeit' }];
+    for (const move of moves) {
+      states.push(summitGameModule.applyMove(states[states.length - 1]!, move).state);
+    }
+    for (const state of states) {
+      expect(summitProgressScoreLite(state)).toBe(summitProgressScore(state));
+      expect(computePlayProgressScore('summit', state)).toBe(summitProgressScore(state));
+    }
+    expect(computePlayProgressScore('summit', null)).toBe(0);
   });
 });

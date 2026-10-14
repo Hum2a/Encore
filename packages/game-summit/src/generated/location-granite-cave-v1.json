@@ -1,0 +1,17 @@
+{
+  "kind": "location",
+  "id": "granite-cave",
+  "version": 1,
+  "name": "Granite Cave",
+  "blurb": "A cave of old stone where a collector of rare rocks waits.",
+  "stage": "cave",
+  "palette": {
+    "sky": "#2a2620",
+    "horizon": "#4a4237",
+    "ground": "#8a7d68",
+    "accent": "#6fa8c9",
+    "ink": "#f3efe7"
+  },
+  "overlays": [],
+  "hash": "0bab5cde6913f7"
+}

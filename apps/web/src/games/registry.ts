@@ -10,6 +10,11 @@ import { rungGameModule } from '@encore/game-rung';
 import { needleGameModule } from '@encore/game-needle';
 import { GLYPH_MODULES, isGlyphGameId } from '@encore/game-glyph';
 import { kinshipGameModule } from '@encore/game-kinship';
+import {
+  FLAGSHIP_CHALLENGE_ID,
+  latestChallenge,
+  summitChallengeIds,
+} from '@encore/game-summit/challenges';
 import type { ComponentType } from 'react';
 
 let initialized = false;
@@ -30,8 +35,41 @@ const modules: Record<string, AnyGameModule> = {
   ) as Record<string, AnyGameModule>),
 };
 
+/** Summit challenge ids from the generated manifest (`summit` first). */
+const SUMMIT_IDS = summitChallengeIds();
+
+/**
+ * Summit challenges (`summit`, `summit-<name>`) load their module on demand:
+ * the content snapshot stays out of the main bundle. The list comes from
+ * frozen content, so a new challenge needs no app code.
+ */
+export function isSummitGameId(gameId: string): boolean {
+  return SUMMIT_IDS.includes(gameId);
+}
+
+// Destructure inside the import's own `.then` so Rollup can drop unused exports.
+// Keep `import().then(({ name }) => ...)` as written: Rollup only drops unused
+// exports of a dynamic import in this shape (a wrapper pulls in the whole barrel).
+const summitLoader = (id: string) => () =>
+  import('@encore/game-summit')
+    .then(
+      ({ createSummitModule, summitGameModule }) =>
+        (id === FLAGSHIP_CHALLENGE_ID
+          ? summitGameModule
+          : createSummitModule(id)) as unknown as AnyGameModule,
+    )
+    .catch((err: unknown) => {
+      if (isDynamicImportFetchError(err)) recoverStaleChunkOnce();
+      throw err;
+    });
+
+const LAZY_MODULES: Record<string, () => Promise<AnyGameModule>> = Object.fromEntries(
+  SUMMIT_IDS.map((id) => [id, summitLoader(id)]),
+);
+const lazyLoaded: Record<string, Promise<AnyGameModule>> = {};
+
 export type CatalogStatus = 'live' | 'coming_soon' | 'beta';
-export type CatalogFamily = 'letter-guess' | 'grid-logic' | 'animal-guess';
+export type CatalogFamily = 'letter-guess' | 'grid-logic' | 'animal-guess' | 'pokemon-battle';
 
 export interface PlayerCatalogEntry {
   readonly id: string;
@@ -47,7 +85,29 @@ export interface PlayerCatalogEntry {
 export { isGlyphGameId };
 
 export function isGridLogicGame(gameId: string): boolean {
-  return !isGlyphGameId(gameId) && gameId !== 'kinship';
+  return !isGlyphGameId(gameId) && gameId !== 'kinship' && !isSummitGameId(gameId);
+}
+
+/**
+ * One catalog entry per Summit challenge, from the generated manifest. All
+ * share the Summit early-access flag; the flagship keeps its own copy.
+ */
+export function summitCatalogEntries(ids: readonly string[] = SUMMIT_IDS): PlayerCatalogEntry[] {
+  return ids.map((id) => {
+    const info = latestChallenge(id);
+    return {
+      id,
+      displayName: id === FLAGSHIP_CHALLENGE_ID ? 'Summit' : `Summit: ${info?.trainer.name ?? id}`,
+      family: 'pokemon-battle',
+      genre: 'Pokémon battle',
+      blurb:
+        id === FLAGSHIP_CHALLENGE_ID
+          ? 'Six random Pokémon, one battle against Red at the top of Mt. Silver. Same team for everyone.'
+          : (info?.blurb ?? 'A Summit challenge.'),
+      status: 'beta',
+      betaFlag: 'catalog.summit',
+    };
+  });
 }
 
 /** Player-facing catalog - Stub stays off this list for marketing/home UI. */
@@ -124,6 +184,7 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     blurb: 'One guess marks eight hidden words at once.',
     status: 'live',
   },
+  ...summitCatalogEntries(),
   {
     id: 'stitch',
     displayName: 'Stitch',
@@ -199,6 +260,7 @@ export const CATALOG_FAMILIES: readonly { id: CatalogFamily; title: string; anal
   { id: 'letter-guess', title: 'Letter guess', analog: 'Like Wordle' },
   { id: 'grid-logic', title: 'Grid logic', analog: 'Like LinkedIn puzzles' },
   { id: 'animal-guess', title: 'Animal guess', analog: 'Follow the family tree' },
+  { id: 'pokemon-battle', title: 'Pokémon battle', analog: 'A fan-made battle daily' },
 ];
 
 export function listPlayerGamesByFamily(family: CatalogFamily): readonly PlayerCatalogEntry[] {
@@ -259,6 +321,12 @@ export interface GameBoardProps {
   sfx?: { enabled: boolean; volume: number; tone: 'soft' | 'bright' | 'arcade' };
   rejectReason?: string | null;
   tileFlip?: boolean;
+  /** Play context (used by Summit for locks, share text and links). */
+  gameId?: string;
+  mode?: 'daily' | 'practice' | 'archive';
+  date?: string | null;
+  /** Clear this save and start a fresh puzzle (Summit's "New practice battle"). */
+  onPlayAgain?: () => void;
 }
 
 export function ensureGamesRegistered(): void {
@@ -281,7 +349,7 @@ export function ensureGamesRegistered(): void {
 
 export function getRegisteredGameIds(): string[] {
   ensureGamesRegistered();
-  return Object.keys(modules);
+  return [...Object.keys(modules), ...Object.keys(LAZY_MODULES)];
 }
 
 /** Stub remains available in Vite dev for engine demos; blocked in production builds. */
@@ -291,13 +359,21 @@ export function isStubAllowed(): boolean {
 
 export function isKnownGame(gameId: string): boolean {
   if (gameId === 'stub' && !isStubAllowed()) return false;
-  return gameId in modules;
+  return gameId in modules || gameId in LAZY_MODULES;
 }
 
 export async function loadGameModule(gameId: string): Promise<AnyGameModule> {
   ensureGamesRegistered();
   if (gameId === 'stub' && !isStubAllowed()) {
     throw new Error('Stub is not available in production');
+  }
+  const lazy = LAZY_MODULES[gameId];
+  if (lazy) {
+    lazyLoaded[gameId] ??= importBoard(lazy).then((mod) => {
+      registerGame(mod);
+      return mod;
+    });
+    return lazyLoaded[gameId];
   }
   const mod = modules[gameId];
   if (!mod) throw new Error(`Unknown game: ${gameId}`);
@@ -311,27 +387,41 @@ function isDynamicImportFetchError(err: unknown): boolean {
   return /Failed to fetch dynamically imported module/i.test(msg);
 }
 
-/** One-shot full reload when a stale hashed chunk 404s after deploy. */
-function recoverStaleChunkOnce(): never {
+/**
+ * One-shot full reload when a stale hashed chunk 404s after deploy. Returns
+ * true when a reload was started (false if this session already tried one).
+ */
+export function reloadForStaleChunk(): boolean {
   try {
     if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem(CHUNK_RELOAD_KEY) !== '1') {
       sessionStorage.setItem(CHUNK_RELOAD_KEY, '1');
       location.reload();
+      return true;
     }
   } catch {
     /* private mode / blocked storage */
   }
+  return false;
+}
+
+/** A chunk loaded fine: allow the next stale-chunk reload. */
+export function clearStaleChunkFlag(): void {
+  try {
+    sessionStorage.removeItem(CHUNK_RELOAD_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
+function recoverStaleChunkOnce(): never {
+  reloadForStaleChunk();
   throw new Error('Failed to load game board (stale assets). Please refresh.');
 }
 
 async function importBoard<T>(loader: () => Promise<T>): Promise<T> {
   try {
     const mod = await loader();
-    try {
-      sessionStorage.removeItem(CHUNK_RELOAD_KEY);
-    } catch {
-      /* ignore */
-    }
+    clearStaleChunkFlag();
     return mod;
   } catch (err) {
     if (isDynamicImportFetchError(err)) {
@@ -343,6 +433,10 @@ async function importBoard<T>(loader: () => Promise<T>): Promise<T> {
 
 export async function loadGameBoard(gameId: string): Promise<ComponentType<GameBoardProps>> {
   ensureGamesRegistered();
+  if (isSummitGameId(gameId)) {
+    const mod = await importBoard(() => import('./summit/summit-board.js'));
+    return mod.SummitBoard as ComponentType<GameBoardProps>;
+  }
   if (gameId === 'kinship') {
     const mod = await importBoard(() => import('./kinship-board.js'));
     return mod.KinshipBoard as ComponentType<GameBoardProps>;

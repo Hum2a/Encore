@@ -1,0 +1,350 @@
+import {
+  battleScore,
+  createSummitModule,
+  puzzleContext,
+  resultFromState,
+  SANDBOX_CHALLENGE_ID,
+  SANDBOX_MODIFIERS,
+  sandboxCatalog,
+  sandboxContent,
+  sandboxProblem,
+  sandboxPuzzle,
+  type SandboxConfig,
+  type SummitMove,
+  type SummitPlayState,
+} from '@encore/game-summit';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useSummitPrefs } from '../../lib/game-prefs.js';
+import { BattlePanel } from './battle-panel.js';
+import { BattleReportSheet } from './battle-report.js';
+import { PreBattle } from './pre-battle.js';
+import { ReplayViewer } from './replay-viewer.js';
+import { SummitSkinProvider } from './slots/index.js';
+import { useSkin } from './slots/registry.js';
+import { useBattle } from './use-battle.js';
+import { sandboxAccess, type SandboxAccess } from './summit-helpers.js';
+import { useBattleFeedback } from './use-battle-feedback.js';
+
+type Pip = 'standing' | 'down' | 'unknown';
+
+const ref = (a: { id: string; version: number }) => `${a.id}@${a.version}`;
+
+function SandboxBattle({ config, onExit }: { config: SandboxConfig; onExit: () => void }) {
+  const { slots } = useSkin();
+  const { prefs } = useSummitPrefs();
+  const content = useMemo(() => sandboxContent(config), [config]);
+  const puzzle = useMemo(() => sandboxPuzzle(config), [config]);
+  const mod = useMemo(() => createSummitModule(SANDBOX_CHALLENGE_ID, content), [content]);
+  const context = useMemo(() => puzzleContext(content, puzzle), [content, puzzle]);
+  // Marked as practice so undo works; nothing here is ever saved or sent.
+  const [playState, setPlayState] = useState<SummitPlayState>(
+    () => mod.applyMove(mod.init(puzzle), { type: 'practice' }).state,
+  );
+  const stateRef = useRef(playState);
+  const onMove = useCallback(
+    (move: SummitMove) => {
+      const next = mod.applyMove(stateRef.current, move);
+      if (!next.valid) return false;
+      stateRef.current = next.state;
+      setPlayState(next.state);
+      return true;
+    },
+    [mod],
+  );
+  const battle = useBattle({
+    puzzle,
+    playState,
+    onMove,
+    trainerName: context.trainer.name,
+    queue: { textSpeed: prefs.textSpeed, autoAdvance: prefs.autoAdvance },
+    forecast: prefs.damageRanges,
+    content,
+  });
+  useBattleFeedback(battle.queue.state.current, battle.queue.playing, prefs);
+  const [resultOpen, setResultOpen] = useState(false);
+  const [replayOpen, setReplayOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
+  const onFinished = useCallback(() => setResultOpen(true), []);
+
+  if (playState.phase === 'lead') {
+    return (
+      <>
+        <PreBattle
+          gameId={SANDBOX_CHALLENGE_ID}
+          team={context.team}
+          trainer={context.trainer}
+          ruleset={context.challenge.ruleset}
+          lead={playState.lead}
+          practice
+          date={null}
+          disabled={battle.busy}
+          onLead={(slot) => onMove({ type: 'lead', idx: slot })}
+          onStart={() => void battle.start()}
+        />
+        <button
+          type="button"
+          className="summit-button summit-button--quiet encore-focus-ring"
+          onClick={onExit}
+        >
+          Back to the team builder
+        </button>
+      </>
+    );
+  }
+
+  const result = resultFromState(playState);
+  const last = playState.turns[playState.turns.length - 1]?.snapshot ?? battle.snapshot;
+  const pips = (side: 'p' | 'r'): Pip[] =>
+    (last?.[side] ?? []).map((mon) => (mon.fainted ? 'down' : 'standing'));
+  return (
+    <>
+      <BattlePanel
+        battle={battle}
+        playState={playState}
+        context={context}
+        practice
+        damageRanges={prefs.damageRanges}
+        onFinished={onFinished}
+      />
+      {playState.phase === 'over' && !resultOpen && !battle.queue.playing ? (
+        <button
+          type="button"
+          className="summit-button encore-focus-ring summit-panel__result"
+          onClick={() => setResultOpen(true)}
+        >
+          See result
+        </button>
+      ) : null}
+      <slots.ResultSheet
+        open={resultOpen && playState.phase === 'over'}
+        outcome={playState.outcome ?? 'lost'}
+        forfeited={playState.forfeited}
+        trainerName={context.trainer.name}
+        playerPips={pips('p')}
+        trainerPips={pips('r')}
+        left={result?.left ?? 0}
+        turns={result?.turns ?? last?.turn ?? 0}
+        score={result ? battleScore(result) : null}
+        streak={null}
+        practice
+        onReport={() => {
+          setResultOpen(false);
+          setReportOpen(true);
+        }}
+        onReplay={() => {
+          setResultOpen(false);
+          setReplayOpen(true);
+        }}
+        {...(battle.canUndo
+          ? {
+              onUndo: () => {
+                setResultOpen(false);
+                void battle.undo();
+              },
+            }
+          : {})}
+        onNewBattle={onExit}
+        onClose={() => setResultOpen(false)}
+      />
+      {replayOpen ? (
+        <ReplayViewer
+          playState={playState}
+          context={context}
+          content={content}
+          onClose={() => setReplayOpen(false)}
+        />
+      ) : null}
+      {reportOpen ? (
+        <BattleReportSheet
+          playState={playState}
+          context={context}
+          content={content}
+          onClose={() => setReportOpen(false)}
+        />
+      ) : null}
+    </>
+  );
+}
+
+function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void }) {
+  const { slots } = useSkin();
+  const catalog = useMemo(() => sandboxCatalog(), []);
+  const [poolRef, setPoolRef] = useState(() => ref(catalog.pools[0]!));
+  const pool = catalog.pools.find((p) => ref(p) === poolRef) ?? catalog.pools[0]!;
+  const trainers = catalog.trainers.filter((t) => t.ruleset === pool.ruleset);
+  const [trainerRef, setTrainerRef] = useState(() => (trainers[0] ? ref(trainers[0]) : ''));
+  const [picks, setPicks] = useState<string[]>([]);
+  const [modifiers, setModifiers] = useState<Set<string>>(new Set());
+
+  const config = (): SandboxConfig => ({
+    pool: poolRef,
+    setIds: picks,
+    trainer: trainerRef,
+    modifiers: SANDBOX_MODIFIERS.filter((m) => modifiers.has(m.kind)).map(
+      (m) => ({ kind: m.kind }) as SandboxConfig['modifiers'][number],
+    ),
+    lead: 0,
+    seed: crypto.randomUUID(),
+  });
+  const problem = sandboxProblem({ ...config(), seed: 'check' });
+
+  const toggle = (id: string) =>
+    setPicks((current) =>
+      current.includes(id)
+        ? current.filter((p) => p !== id)
+        : current.length < 6
+          ? [...current, id]
+          : current,
+    );
+
+  return (
+    <div className="summit-sandbox__builder">
+      <div className="summit-sandbox__options">
+        <label>
+          Pool
+          <select
+            className="encore-focus-ring"
+            value={poolRef}
+            onChange={(e) => {
+              setPoolRef(e.target.value);
+              setPicks([]);
+            }}
+          >
+            {catalog.pools.map((p) => (
+              <option key={ref(p)} value={ref(p)}>
+                {p.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Trainer
+          <select
+            className="encore-focus-ring"
+            value={trainerRef}
+            onChange={(e) => setTrainerRef(e.target.value)}
+          >
+            {trainers.map((t) => (
+              <option key={ref(t)} value={ref(t)}>
+                {t.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <fieldset className="summit-sandbox__rules">
+          <legend>Rules</legend>
+          {SANDBOX_MODIFIERS.map((m) => (
+            <label key={m.kind}>
+              <input
+                type="checkbox"
+                checked={modifiers.has(m.kind)}
+                onChange={(e) =>
+                  setModifiers((current) => {
+                    const next = new Set(current);
+                    if (e.target.checked) next.add(m.kind);
+                    else next.delete(m.kind);
+                    return next;
+                  })
+                }
+              />
+              {m.label}
+            </label>
+          ))}
+        </fieldset>
+      </div>
+      <h2 className="summit-section-title" id="summit-sandbox-picks">
+        Your team ({picks.length} of 6)
+      </h2>
+      <ul className="summit-sandbox__pool" aria-labelledby="summit-sandbox-picks">
+        {pool.sets.map((set) => {
+          const picked = picks.includes(set.id);
+          return (
+            <li key={set.id}>
+              <button
+                type="button"
+                className="summit-sandbox__set encore-focus-ring"
+                aria-pressed={picked}
+                disabled={!picked && picks.length >= 6}
+                onClick={() => toggle(set.id)}
+              >
+                <slots.Sprite species={set.species} decorative />
+                <span>{set.name ?? set.species}</span>
+                {picked ? (
+                  <span className="summit-sandbox__order">{picks.indexOf(set.id) + 1}</span>
+                ) : null}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="summit-sandbox__actions">
+        <button
+          type="button"
+          className="summit-button encore-focus-ring"
+          disabled={problem !== null}
+          onClick={() => onStart(config())}
+        >
+          Choose your lead
+        </button>
+        {problem && picks.length > 0 ? <p className="summit-sandbox__hint">{problem}</p> : null}
+      </div>
+    </div>
+  );
+}
+
+function SandboxInner({ game }: { game: string }) {
+  const [access, setAccess] = useState<SandboxAccess>('loading');
+  const [config, setConfig] = useState<SandboxConfig | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void import('../../lib/billing-api.js')
+      .then(({ fetchEntitlement }) => fetchEntitlement())
+      .then((e) => !cancelled && setAccess(sandboxAccess(e)))
+      .catch(() => !cancelled && setAccess('open'));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  return (
+    <main className="summit summit-sandbox">
+      <header className="summit-sandbox__header">
+        <h1 className="summit-hof__title">Free battle</h1>
+        <p className="summit-hof__lede">
+          Any team from a pool against any trainer. Nothing is recorded or ranked.
+        </p>
+        <Link to={`/${game}`} className="summit-button summit-button--quiet encore-focus-ring">
+          Back to today
+        </Link>
+      </header>
+      {access === 'loading' ? (
+        <p role="status">Loading…</p>
+      ) : access === 'locked' ? (
+        <section className="summit-notice">
+          <p>Free battles are part of Encore Premium.</p>
+          <Link to="/premium" className="summit-button encore-focus-ring">
+            See Premium
+          </Link>
+        </section>
+      ) : config ? (
+        <SandboxBattle key={config.seed} config={config} onExit={() => setConfig(null)} />
+      ) : (
+        <SandboxBuilder onStart={setConfig} />
+      )}
+    </main>
+  );
+}
+
+/** `/summit/sandbox`: Summit's free battle builder (S11). */
+export function SummitSandbox({ game }: { game: string }) {
+  const { prefs } = useSummitPrefs();
+  return (
+    <SummitSkinProvider skinId={prefs.skin}>
+      <div className={`summit-board${prefs.animations ? '' : ' summit-board--still'}`}>
+        <SandboxInner game={game} />
+      </div>
+    </SummitSkinProvider>
+  );
+}

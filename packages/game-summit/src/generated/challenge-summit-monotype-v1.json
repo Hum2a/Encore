@@ -1,0 +1,39 @@
+{
+  "kind": "challenge",
+  "id": "summit-monotype",
+  "version": 1,
+  "name": "Water week at Mt. Silver",
+  "blurb": "Weekly twist: six Water types against Red.",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "red",
+    "version": 1
+  },
+  "location": {
+    "id": "mt-silver",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-classic",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "themed",
+    "n": 6,
+    "theme": {
+      "kind": "type",
+      "type": "Water"
+    }
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2026-11-02",
+    "days": 7,
+    "slot": 2,
+    "of": 5
+  },
+  "hash": "1f103de361c4fc"
+}

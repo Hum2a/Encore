@@ -1,0 +1,351 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`mechanics fixtures (section 15) > describes every mechanic (reviewed snapshot) 1`] = `
+{
+  "accuracy-miss": [
+    "Mew used Hydro Pump!",
+    "Red's Blissey avoided the attack!",
+    "Mew used Megahorn!",
+  ],
+  "blaze": [
+    "Charizard lost 100 HP.",
+  ],
+  "boosting-moves": [
+    "Mew's Attack rose!",
+    "Mew's Speed rose!",
+    "Mew's Attack rose sharply!",
+    "Mew's Sp. Atk rose!",
+    "Mew's Sp. Def rose!",
+    "Mew's Speed rose sharply!",
+    "Mew's Attack won't go any higher!",
+  ],
+  "bulk-up-curse-haze": [
+    "Snorlax's Attack rose!",
+    "Snorlax's Defense rose!",
+    "Snorlax's Speed fell!",
+    "Snorlax used Haze!",
+    "Every stat change was eliminated!",
+  ],
+  "burn": [
+    "Machamp was burned!",
+    "Machamp is hurt by its burn.",
+  ],
+  "charcoal": [
+    "Arcanine used Flamethrower!",
+    "Red's Snorlax lost 26% of its health.",
+  ],
+  "chesto-rest": [
+    "Snorlax slept and became healthy!",
+    "",
+    "Snorlax ate its Chesto Berry!",
+    "Snorlax woke up!",
+  ],
+  "chlorophyll": [
+    "The sunlight turned harsh!",
+    "Exeggutor used Psychic!",
+    "Red's Starmie used Splash!",
+  ],
+  "choice-band": [
+    "Aerodactyl used Rock Slide!",
+    "Red's Snorlax lost 43% of its health.",
+  ],
+  "clear-body": [
+    "Red's Metagross's Clear Body keeps its stats from falling!",
+  ],
+  "confuse-ray": [
+    "Red's Blissey became confused!",
+    "Red's Blissey is confused!",
+    "It hurt itself in its confusion!",
+    "Red's Blissey snapped out of its confusion!",
+  ],
+  "crunch": [
+    "Mew used Crunch!",
+    "Red's Snorlax's Sp. Def fell!",
+  ],
+  "curse-ghost": [
+    "Gengar cut its own HP and laid a curse on Red's Blissey!",
+    "Gengar lost 130 HP.",
+    "Red's Blissey is afflicted by the curse.",
+  ],
+  "dragon-breath": [
+    "Mew used Dragon Breath!",
+    "Red's Snorlax is paralysed! It may be unable to move!",
+  ],
+  "effect-spore": [
+    "Red's Breloom's Effect Spore paralysed Snorlax!",
+  ],
+  "explosion-draw": [
+    "Steelix used Explosion!",
+    "Steelix fainted!",
+    "Red's Pikachu fainted!",
+    "Both sides are out of Pokémon. The battle is a draw.",
+  ],
+  "fake-out": [
+    "Red's Snorlax flinched and couldn't move!",
+    "Medicham used Fake Out!",
+    "But it failed!",
+  ],
+  "flash-fire": [
+    "Red's Charizard used Flamethrower!",
+    "The power of Houndoom's Fire moves rose!",
+    "Houndoom used Fire Blast!",
+    "Red's Charizard lost 46% of its health.",
+  ],
+  "focus-punch": [
+    "Breloom is tightening its focus!",
+    "Breloom lost its focus and couldn't move!",
+    "Breloom used Focus Punch!",
+  ],
+  "freeze": [
+    "Red's Snorlax was frozen solid!",
+    "Red's Snorlax is frozen solid!",
+    "Red's Snorlax thawed out!",
+  ],
+  "guts": [
+    "Machamp was badly poisoned!",
+  ],
+  "healing-moves": [
+    "Blissey used Soft-Boiled!",
+    "Blissey used Recover!",
+  ],
+  "hypnosis": [
+    "Red's Blissey fell asleep!",
+  ],
+  "immunity": [
+    "Red's Gengar used Toxic!",
+    "Snorlax's Immunity made it immune!",
+  ],
+  "inner-focus": [
+    "Red's Medicham used Fake Out!",
+    "Dragonite used Splash!",
+  ],
+  "intimidate": [
+    "Gyarados intimidates the foe!",
+    "Red's Machamp's Attack fell!",
+  ],
+  "iron-tail": [
+    "Mew used Iron Tail!",
+    "Red's Snorlax's Defense fell!",
+  ],
+  "keen-eye": [
+    "Red's Sandslash used Sand Attack!",
+    "Skarmory's Keen Eye keeps its accuracy from falling!",
+  ],
+  "leech-seed": [
+    "Red's Snorlax was seeded!",
+    "Leech Seed saps Red's Snorlax's health.",
+    "Red's Snorlax had its energy drained!",
+  ],
+  "leech-seed-grass": [
+    "Sceptile used Leech Seed!",
+    "It doesn't affect Red's Venusaur...",
+  ],
+  "leftovers": [
+    "Snorlax lost 100 HP.",
+    "Snorlax restored a little HP using its Leftovers.",
+  ],
+  "levitate": [
+    "Red's Rhydon used Earthquake!",
+    "It doesn't affect Gengar...",
+  ],
+  "light-ball": [
+    "Pikachu used Thunderbolt!",
+    "Pikachu used Quick Attack!",
+  ],
+  "light-screen": [
+    "Light Screen now guards your team against special moves.",
+    "Light Screen wore off for your team.",
+  ],
+  "magnet": [
+    "Jolteon used Thunderbolt!",
+    "Red's Snorlax lost 29% of its health.",
+  ],
+  "marvel-scale": [
+    "Milotic is paralysed! It may be unable to move!",
+  ],
+  "meteor-mash": [
+    "Mew used Meteor Mash!",
+    "Mew's Attack rose!",
+  ],
+  "miracle-seed": [
+    "Sceptile used Leaf Blade!",
+    "Red's Snorlax lost 20% of its health.",
+  ],
+  "moonlight-sand": [
+    "Umbreon used Moonlight!",
+  ],
+  "morning-sun": [
+    "Exeggutor used Morning Sun!",
+  ],
+  "natural-cure": [
+    "Starmie was badly poisoned!",
+    "Starmie's Natural Cure cured its status.",
+  ],
+  "never-miss": [
+    "Red's Gengar's evasiveness rose!",
+    "Mew used Aerial Ace!",
+    "Mew used Feint Attack!",
+  ],
+  "overgrow": [
+    "Venusaur lost 100 HP.",
+  ],
+  "paralysis": [
+    "Jolteon used Splash!",
+    "Jolteon is paralysed! It may be unable to move!",
+    "Red's Machamp used Thunder Wave!",
+    "Jolteon is already paralysed.",
+    "Jolteon is paralysed! It can't move!",
+  ],
+  "plain-attacks": [
+    "Mew used Cross Chop!",
+    "Mew used Drill Peck!",
+    "Mew used Earthquake!",
+    "Mew used Sky Uppercut!",
+    "Mewtwo used Dragon Claw!",
+    "Mewtwo used Thunder Punch!",
+    "Mewtwo used Fire Punch!",
+    "Mewtwo used Ice Punch!",
+  ],
+  "priority": [
+    "Snorlax used Quick Attack!",
+    "Snorlax used Extreme Speed!",
+    "Snorlax used Mach Punch!",
+  ],
+  "protect": [
+    "Snorlax braced itself!",
+    "Snorlax protected itself!",
+    "But it failed!",
+  ],
+  "psychic-drop": [
+    "Mew used Psychic!",
+    "Red's Snorlax's Sp. Def fell!",
+  ],
+  "pure-power": [
+    "Medicham used Brick Break!",
+    "Red's Snorlax lost 69% of its health.",
+  ],
+  "pursuit": [
+    "Gengar is caught as it tries to switch out!",
+    "Red's Tyranitar used Pursuit!",
+    "Gengar lost 233 HP.",
+    "Go, Snorlax!",
+  ],
+  "reflect-brick-break": [
+    "Reflect now guards Red's team against physical moves.",
+    "The Reflect was shattered!",
+  ],
+  "rest-sleep": [
+    "Snorlax slept and became healthy!",
+    "Snorlax is fast asleep.",
+    "Snorlax is fast asleep.",
+    "Snorlax woke up!",
+  ],
+  "rock-head": [
+    "Aerodactyl used Double-Edge!",
+    "Red's Snorlax lost 29% of its health.",
+  ],
+  "rock-slide-flinch": [
+    "Mew used Rock Slide!",
+    "Red's Snorlax flinched and couldn't move!",
+  ],
+  "sand-stream": [
+    "Tyranitar's Sand Stream whipped up a sandstorm!",
+    "The sandstorm rages.",
+    "Red's Snorlax is buffeted by the sandstorm.",
+    "Turn 7",
+  ],
+  "shadow-ball": [
+    "Mew used Shadow Ball!",
+    "Red's Starmie's Sp. Def fell!",
+  ],
+  "silver-wind": [
+    "Mew used Silver Wind!",
+    "Mew's Speed rose!",
+  ],
+  "sitrus-berry": [
+    "Snorlax ate its Sitrus Berry!",
+  ],
+  "sleep-powder": [
+    "Red's Blissey fell asleep!",
+  ],
+  "sludge-bomb": [
+    "Mew used Sludge Bomb!",
+    "Red's Snorlax was poisoned!",
+  ],
+  "spikes-roar-rapid-spin": [
+    "Spikes were scattered around Red's team.",
+    "Red's Blastoise was dragged out!",
+    "Red's Blastoise is hurt by the spikes.",
+    "Red's Blastoise blew away the spikes!",
+  ],
+  "spore-sleep": [
+    "Red's Blissey fell asleep!",
+    "Red's Blissey is fast asleep.",
+    "Red's Blissey woke up!",
+  ],
+  "static": [
+    "Red's Ampharos's Static paralysed Machamp!",
+  ],
+  "steel-wing": [
+    "Mew used Steel Wing!",
+    "Mew's Defense rose!",
+  ],
+  "struggle": [
+    "Mew used Struggle!",
+    "Mew is damaged by the recoil.",
+  ],
+  "sturdy": [
+    "Red's Dugtrio used Fissure!",
+    "Donphan's Sturdy blocked the one-hit KO!",
+  ],
+  "substitute": [
+    "Snorlax put up a substitute!",
+    "The substitute took the hit for Snorlax!",
+    "Snorlax's substitute faded!",
+  ],
+  "swarm": [
+    "Scizor lost 100 HP.",
+  ],
+  "swift-swim": [
+    "Red's Jolteon used Splash!",
+    "Kingdra used Rain Dance!",
+    "It started to rain!",
+    "Kingdra used Ice Beam!",
+    "Red's Jolteon used Splash!",
+  ],
+  "synchronize": [
+    "Espeon is paralysed! It may be unable to move!",
+    "Espeon's Synchronize paralysed Red's Jolteon!",
+  ],
+  "thunderbolt-par": [
+    "Mew used Thunderbolt!",
+    "Red's Snorlax is paralysed! It may be unable to move!",
+  ],
+  "torrent": [
+    "Blastoise lost 100 HP.",
+  ],
+  "toxic-escalation": [
+    "Red's Snorlax was badly poisoned!",
+    "Red's Snorlax is hurt by poison.",
+    "Red's Snorlax is hurt by poison.",
+    "Red's Snorlax is hurt by poison.",
+  ],
+  "trace": [
+    "Gardevoir traced Red's Gyarados's Intimidate!",
+  ],
+  "twisted-spoon": [
+    "Alakazam used Psychic!",
+    "Red's Snorlax lost 29% of its health.",
+  ],
+  "volt-absorb": [
+    "Jolteon put up a substitute!",
+    "Jolteon's Volt Absorb restored its HP.",
+    "Jolteon's Volt Absorb made it immune!",
+  ],
+  "water-absorb": [
+    "Lapras's Water Absorb made it immune!",
+    "Lapras put up a substitute!",
+    "Lapras's Water Absorb restored its HP.",
+  ],
+}
+`;

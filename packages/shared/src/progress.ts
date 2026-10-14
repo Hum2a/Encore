@@ -57,6 +57,9 @@ export const playStatePayloadSchema = z.object({
   playState: z.unknown(),
   difficulty: z.string().min(1),
   elapsedMs: nonNegInt,
+  /** UTC day for daily/archive saves; kept so another device can restore a dated save. */
+  date: z.string().date().optional(),
+  seed: z.string().min(1).max(256).optional(),
 });
 export type PlayStatePayload = z.infer<typeof playStatePayloadSchema>;
 

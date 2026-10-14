@@ -1,0 +1,124 @@
+import { STAT_IDS, statLabel, type CompiledSet } from '@encore/game-summit';
+import { Sprite } from './sprite.js';
+import { CategoryBadge, TypeBadge } from './type-badge.js';
+
+export interface TeamCardProps {
+  set: CompiledSet;
+  /** Own description text (`summitText.describe`). */
+  describe: (kind: 'species' | 'abilities' | 'items' | 'moves', id: string) => string | null;
+  spriteStyle?: string;
+  isLead?: boolean;
+  onSetLead?: () => void;
+  /** Trainer cards are read-only and labelled as such. */
+  owner?: string;
+  compact?: boolean;
+  /** Cosmetic shiny day: draw this one shiny. */
+  shiny?: boolean;
+}
+
+export function TeamCard({
+  set,
+  shiny,
+  describe,
+  spriteStyle,
+  isLead,
+  onSetLead,
+  owner,
+  compact,
+}: TeamCardProps) {
+  const title = set.name ?? set.species;
+  return (
+    <article
+      className={`summit-teamcard${isLead ? ' summit-teamcard--lead' : ''}${compact ? ' summit-teamcard--compact' : ''}`}
+      aria-label={owner ? `${owner}'s ${title}` : title}
+    >
+      <header className="summit-teamcard__head">
+        <Sprite
+          species={set.species}
+          style={spriteStyle}
+          shiny={Boolean(shiny)}
+          scale={1}
+          decorative
+        />
+        <div>
+          <h3 className="summit-teamcard__name">{title}</h3>
+          <div className="summit-teamcard__types">
+            {set.types.map((type) => (
+              <TypeBadge key={type} type={type} small />
+            ))}
+          </div>
+        </div>
+        {isLead ? <span className="summit-teamcard__lead-badge">Lead</span> : null}
+      </header>
+      <dl className="summit-teamcard__traits">
+        <div>
+          <dt>Ability</dt>
+          <dd>
+            <strong>{set.ability.name}</strong>
+            {compact ? null : <span>{describe('abilities', set.ability.id)}</span>}
+          </dd>
+        </div>
+        <div>
+          <dt>Item</dt>
+          <dd>
+            {set.item ? (
+              <>
+                <strong>{set.item.name}</strong>
+                {compact ? null : <span>{describe('items', set.item.id)}</span>}
+              </>
+            ) : (
+              'None'
+            )}
+          </dd>
+        </div>
+      </dl>
+      <table className="summit-teamcard__stats">
+        <caption className="summit-visually-hidden">Stats at level {set.level}</caption>
+        <thead>
+          <tr>
+            {STAT_IDS.map((stat) => (
+              <th key={stat} scope="col">
+                {statLabel(stat)}
+              </th>
+            ))}
+            <th scope="col">BST</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            {STAT_IDS.map((stat) => (
+              <td key={stat}>{set.stats[stat]}</td>
+            ))}
+            <td>{set.bst}</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul className="summit-teamcard__moves">
+        {set.moves.map((move) => (
+          <li key={move.id}>
+            <span className="summit-teamcard__move-name">{move.name}</span>
+            <TypeBadge type={move.type} small />
+            <CategoryBadge category={move.category} />
+            <span className="summit-teamcard__move-stats">
+              {move.power > 0 ? `${move.power} pow` : 'Status'} /{' '}
+              {move.accuracy === true ? 'never misses' : `${move.accuracy}%`} / {move.pp} PP
+            </span>
+            {compact ? null : (
+              <span className="summit-teamcard__move-desc">{describe('moves', move.id)}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+      {onSetLead ? (
+        <button
+          type="button"
+          className="summit-button summit-button--quiet encore-focus-ring"
+          aria-pressed={!!isLead}
+          onClick={onSetLead}
+        >
+          {isLead ? 'Leading' : 'Set as lead'}
+        </button>
+      ) : null}
+    </article>
+  );
+}

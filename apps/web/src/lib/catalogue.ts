@@ -49,6 +49,7 @@ const CATALOGUE_PATH: Record<string, string> = {
   rung: '/catalogues/rung-v1.json',
   needle: '/catalogues/needle-v1.json',
   kinship: '/catalogues/kinship-v1.json',
+  summit: '/catalogues/summit-v1.json',
   ...Object.fromEntries(
     GLYPH_GAME_IDS.map((id) => [id, `/catalogues/${glyphCatalogueVersion(id)}.json`]),
   ),
@@ -184,6 +185,7 @@ export function isCuratedCatalogueToken(token: string): boolean {
     token.startsWith('rung-cat-v1-') ||
     token.startsWith('needle-cat-v1-') ||
     /^kinship-cat-v1-(easy|medium|hard)-\d{4}$/.test(token) ||
+    /^summit-cat-v1-medium-\d{4}$/.test(token) ||
     Boolean(parseGlyphCatalogueToken(token))
   );
 }

@@ -1,0 +1,100 @@
+import {
+  hallOfFameEntry,
+  puzzleContext,
+  summitContent,
+  toJournal,
+  validateJournalShape,
+  type HallOfFameEntry,
+  type SummitPlayState,
+} from '@encore/game-summit';
+
+/** Wins recorded on this device (practice wins have no other home). */
+export const HALL_OF_FAME_KEY = 'encore:summit-hall-of-fame';
+export const HALL_OF_FAME_LIMIT = 300;
+
+function isEntry(value: unknown): value is HallOfFameEntry {
+  const e = value as Partial<HallOfFameEntry> | null;
+  return (
+    !!e &&
+    typeof e.id === 'string' &&
+    typeof e.mode === 'string' &&
+    typeof e.challengeId === 'string' &&
+    Array.isArray(e.teamSetIds) &&
+    typeof e.score === 'number' &&
+    typeof e.wonAt === 'string'
+  );
+}
+
+export function loadHallOfFame(): HallOfFameEntry[] {
+  try {
+    const raw = JSON.parse(localStorage.getItem(HALL_OF_FAME_KEY) ?? '[]') as unknown;
+    return Array.isArray(raw) ? raw.filter(isEntry) : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Newest first; one entry per win (by id); local copies win ties. */
+export function mergeHallOfFame(...lists: HallOfFameEntry[][]): HallOfFameEntry[] {
+  const byId = new Map<string, HallOfFameEntry>();
+  for (const list of lists) for (const e of list) if (!byId.has(e.id)) byId.set(e.id, e);
+  const when = (e: HallOfFameEntry) => e.day ?? e.wonAt.slice(0, 10);
+  return [...byId.values()].sort(
+    (a, b) => when(b).localeCompare(when(a)) || b.wonAt.localeCompare(a.wonAt),
+  );
+}
+
+export function recordHallOfFame(entry: HallOfFameEntry): void {
+  try {
+    const next = mergeHallOfFame([entry], loadHallOfFame()).slice(0, HALL_OF_FAME_LIMIT);
+    localStorage.setItem(HALL_OF_FAME_KEY, JSON.stringify(next));
+  } catch {
+    // private mode or full storage: the play history still has dailies
+  }
+}
+
+/**
+ * Won battles in the play-state store (`{game}:daily:...`, `{game}:archive:...`,
+ * practice slots). Signed-in players' dailies arrive here through progress
+ * sync, so other devices' wins show too.
+ */
+export function hallOfFameFromPlayStates(
+  rows: ReadonlyArray<{ key: string; value: unknown }>,
+  gameId: string,
+): HallOfFameEntry[] {
+  const out: HallOfFameEntry[] = [];
+  for (const { key, value } of rows) {
+    if (!key.startsWith(`${gameId}:`)) continue;
+    const saved = value as { playState?: unknown; date?: unknown } | null;
+    const state = saved?.playState as SummitPlayState | undefined;
+    if (!state || state.phase !== 'over' || state.outcome !== 'won' || !state.puzzle) continue;
+    const mode = key.split(':')[1] ?? 'daily';
+    const day = typeof saved?.date === 'string' ? saved.date : null;
+    try {
+      // Only well-formed journals; a hand-edited save never enters the gallery.
+      if (!Array.isArray(state.turns) || !validateJournalShape(toJournal(state)).ok) continue;
+      const entry = hallOfFameEntry(state, {
+        mode,
+        day: mode === 'practice' ? null : day,
+        wonAt: day ? `${day}T00:00:00.000Z` : new Date(0).toISOString(),
+      });
+      if (entry) out.push(entry);
+    } catch {
+      // unknown content version: skip
+    }
+  }
+  return out;
+}
+
+/** Species names for an entry's six (lead first), or null if its content is unknown. */
+export function entryTeam(
+  entry: HallOfFameEntry,
+): Array<{ species: string; lead: boolean }> | null {
+  try {
+    const { team } = puzzleContext(summitContent, entry);
+    const order = [entry.lead, ...team.map((_, i) => i).filter((i) => i !== entry.lead)];
+    return order.map((slot) => ({ species: team[slot]!.species, lead: slot === entry.lead }));
+  } catch {
+    return null;
+  }
+}

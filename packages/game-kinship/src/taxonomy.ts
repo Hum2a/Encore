@@ -106,10 +106,28 @@ export function visibleTree(state: KinshipPlayState): readonly VisibleTaxon[] {
   const shared = revealedLineage(state);
   const guessed = new Set(state.guesses.map((guess) => guess.animalId));
   const ids = new Set(shared);
-  for (const guess of state.guesses)
-    for (const id of getAnimal(guess.animalId).lineage) ids.add(id);
+  const external = new Map<string, Taxon>();
+  for (const guess of state.guesses) {
+    if (guess.witness) {
+      let parentId: string | null = null;
+      for (const [key, rank, name] of guess.witness.record[4]) {
+        const id = String(key);
+        ids.add(id);
+        if (!taxonById.has(id))
+          external.set(id, {
+            id,
+            name,
+            rank: ['kingdom', 'phylum', 'class', 'order', 'family', 'genus', 'species'][
+              rank
+            ] as Taxon['rank'],
+            parentId,
+          });
+        parentId = id;
+      }
+    } else for (const id of getAnimal(guess.animalId).lineage) ids.add(id);
+  }
   // Snapshot order makes layout stable between clients.
-  return TAXA.filter((taxon) => ids.has(taxon.id)).map((taxon) => ({
+  return [...TAXA.filter((taxon) => ids.has(taxon.id)), ...external.values()].map((taxon) => ({
     ...taxon,
     shared: shared.includes(taxon.id),
     guessed: guessed.has(taxon.id),

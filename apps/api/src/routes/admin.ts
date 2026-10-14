@@ -52,6 +52,7 @@ import {
 } from '../services/devtools-health.js';
 import {
   adminForceOptOut,
+  adminHideBattleEntry,
   adminHideLeaderboardUser,
   getLeaderboardProfile,
 } from '../services/leaderboard.js';
@@ -83,6 +84,15 @@ import {
   upsertGlyphOverride,
 } from '../services/glyph-dailies.js';
 import { GLYPH_GAME_IDS, isGlyphGameId } from '@encore/game-glyph';
+import {
+  SummitOverrideError,
+  clearSummitOverride,
+  defaultSummitRange,
+  listSummitBattleEntries,
+  listSummitCalendar,
+  upsertSummitOverride,
+} from '../services/summit-dailies.js';
+import { isSummitChallengeId } from '../services/puzzles.js';
 
 type AdminEnv = {
   Bindings: ApiEnv;
@@ -549,6 +559,23 @@ admin.post('/leaderboard/:userId/hide', async (c) => {
   return c.json({ ok: true, hidden });
 });
 
+admin.post('/leaderboard/battle/:game/:date/:userId/hide', async (c) => {
+  const actorId = c.get('userId');
+  if (!actorId) return c.json({ error: 'Unauthorized' }, 401);
+  const date = c.req.param('date');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return c.json({ error: 'Invalid date' }, 400);
+  const body = await c.req.json().catch(() => ({}));
+  const hidden = body.hidden !== false;
+  const result = await adminHideBattleEntry(
+    c.get('db'),
+    { actorId, gameId: c.req.param('game'), date, userId: c.req.param('userId'), hidden },
+    async (q, actor, action, targetType, targetId, meta) => {
+      await writeAudit(q, actor, action, targetType, targetId, meta);
+    },
+  );
+  return c.json({ ok: true, hidden, ...result });
+});
+
 admin.post('/leaderboard/:userId/opt-out', async (c) => {
   const actorId = c.get('userId');
   if (!actorId) return c.json({ error: 'Unauthorized' }, 401);
@@ -687,5 +714,99 @@ admin.delete('/glyph/daily', async (c) => {
   await clearGlyphOverride(c.get('db'), actorId, gameId, date, difficulty);
   return c.json({ ok: true as const });
 });
+
+const utcToday = () => new Date().toISOString().slice(0, 10);
+
+/** `/admin/summit`: the next 30 days (balance, simulated win rate, overrides). */
+admin.get('/summit/calendar', async (c) => {
+  const gameId = c.req.query('game') || 'summit';
+  if (!isSummitChallengeId(gameId)) return c.json({ error: 'Invalid game' }, 400);
+  const today = utcToday();
+  const range = defaultSummitRange(today);
+  const from = c.req.query('from') || range.from;
+  const to = c.req.query('to') || range.to;
+  if (!ISO_DATE.test(from) || !ISO_DATE.test(to) || from > to || to > addDaysIso(from, 60)) {
+    return c.json({ error: 'Invalid date range (at most 61 days)' }, 400);
+  }
+  try {
+    return c.json({
+      ok: true as const,
+      ...(await listSummitCalendar(c.get('db'), gameId, from, to, today)),
+    });
+  } catch (err) {
+    return c.json({ error: err instanceof Error ? err.message : 'Calendar failed' }, 400);
+  }
+});
+
+admin.put('/summit/daily', async (c) => {
+  const actorId = c.get('userId');
+  if (!actorId) return c.json({ error: 'Unauthorized' }, 401);
+  const body = (await c.req.json().catch(() => ({}))) as {
+    gameId?: string;
+    date?: string;
+    attempt?: number;
+    encoded?: string;
+    note?: string | null;
+  };
+  if (
+    !body.gameId ||
+    !isSummitChallengeId(body.gameId) ||
+    !body.date ||
+    !ISO_DATE.test(body.date)
+  ) {
+    return c.json({ error: 'Invalid game or date' }, 400);
+  }
+  try {
+    const result = await upsertSummitOverride(c.get('db'), actorId, {
+      gameId: body.gameId,
+      date: body.date,
+      today: utcToday(),
+      ...(typeof body.attempt === 'number' ? { attempt: body.attempt } : {}),
+      ...(typeof body.encoded === 'string' ? { encoded: body.encoded } : {}),
+      note: typeof body.note === 'string' ? body.note.slice(0, 500) : null,
+    });
+    return c.json(result);
+  } catch (err) {
+    if (err instanceof SummitOverrideError)
+      return c.json({ error: err.message, code: err.code }, 400);
+    throw err;
+  }
+});
+
+admin.delete('/summit/daily', async (c) => {
+  const actorId = c.get('userId');
+  if (!actorId) return c.json({ error: 'Unauthorized' }, 401);
+  const gameId = c.req.query('game') || '';
+  const date = c.req.query('date') || '';
+  if (!isSummitChallengeId(gameId) || !ISO_DATE.test(date)) {
+    return c.json({ error: 'Invalid game or date' }, 400);
+  }
+  try {
+    return c.json(await clearSummitOverride(c.get('db'), actorId, gameId, date, utcToday()));
+  } catch (err) {
+    if (err instanceof SummitOverrideError)
+      return c.json({ error: err.message, code: err.code }, 400);
+    throw err;
+  }
+});
+
+/** Moderation: a day's battle leaderboard, hidden entries included. */
+admin.get('/summit/leaderboard', async (c) => {
+  const gameId = c.req.query('game') || 'summit';
+  const date = c.req.query('date') || '';
+  if (!isSummitChallengeId(gameId) || !ISO_DATE.test(date)) {
+    return c.json({ error: 'Invalid game or date' }, 400);
+  }
+  return c.json({
+    ok: true as const,
+    entries: await listSummitBattleEntries(c.get('db'), gameId, date),
+  });
+});
+
+function addDaysIso(iso: string, delta: number): string {
+  const d = new Date(`${iso}T00:00:00.000Z`);
+  d.setUTCDate(d.getUTCDate() + delta);
+  return d.toISOString().slice(0, 10);
+}
 
 export { admin as adminRoutes };

@@ -1,0 +1,128 @@
+import type { HallOfFameEntry } from '@encore/game-summit';
+import { act } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+const hof = vi.hoisted(() => ({
+  hallOfFameEntry: vi.fn((_state: unknown, meta: { mode: string; day: string | null }) => ({
+    id: `id-${meta.mode}-${meta.day}`,
+    ...meta,
+  })),
+}));
+vi.mock('@encore/game-summit', async (original) => ({
+  ...(await original<typeof import('@encore/game-summit')>()),
+  hallOfFameEntry: hof.hallOfFameEntry,
+  toJournal: () => ({}),
+  validateJournalShape: () => ({ ok: true }),
+}));
+const db = vi.hoisted(() => ({ listAllPlayStates: vi.fn(async () => [] as unknown[]) }));
+vi.mock('../../lib/play-state-db.js', () => db);
+
+// In-memory storage: Node's own localStorage global can shadow jsdom's.
+const memory = new Map<string, string>();
+vi.stubGlobal('localStorage', {
+  getItem: (k: string) => memory.get(k) ?? null,
+  setItem: (k: string, v: string) => void memory.set(k, String(v)),
+  removeItem: (k: string) => void memory.delete(k),
+  clear: () => memory.clear(),
+});
+
+const store = await import('./hall-of-fame-store.js');
+const { SummitHallOfFame } = await import('./hall-of-fame.js');
+const { entryTeam } = store;
+const { summitGameModule } = await import('@encore/game-summit');
+
+// @ts-expect-error React act testing environment flag for jsdom
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+
+const { puzzle } = summitGameModule.generate({ seed: 'hof-web', difficulty: 'medium' });
+const entry = (id: string, day: string | null, wonAt: string): HallOfFameEntry => ({
+  id,
+  mode: day ? 'daily' : 'practice',
+  day,
+  challengeId: puzzle.challengeId,
+  contentVersion: puzzle.contentVersion,
+  teamSetIds: [...puzzle.teamSetIds],
+  lead: 1,
+  turns: 19,
+  left: 3,
+  score: 736,
+  wonAt,
+});
+
+beforeEach(() => localStorage.clear());
+afterEach(() => vi.clearAllMocks());
+
+describe('Hall of Fame store', () => {
+  it('records wins once, newest first', () => {
+    store.recordHallOfFame(entry('a', '2026-11-01', '2026-11-01T09:00:00Z'));
+    store.recordHallOfFame(entry('b', '2026-11-03', '2026-11-03T09:00:00Z'));
+    store.recordHallOfFame(entry('a', '2026-11-01', '2026-11-01T09:00:00Z'));
+    expect(store.loadHallOfFame().map((e) => e.id)).toEqual(['b', 'a']);
+  });
+
+  it('survives junk in storage', () => {
+    localStorage.setItem(store.HALL_OF_FAME_KEY, '{"nope":1}');
+    expect(store.loadHallOfFame()).toEqual([]);
+    localStorage.setItem(store.HALL_OF_FAME_KEY, '[{"id":1}]');
+    expect(store.loadHallOfFame()).toEqual([]);
+  });
+
+  it('finds won Summit battles in play history (synced dailies included)', () => {
+    const won = { phase: 'over', outcome: 'won', puzzle, turns: [] };
+    const rows = [
+      { key: 'summit:daily:2026-11-02:medium', value: { playState: won, date: '2026-11-02' } },
+      { key: 'summit:archive:2026-10-30', value: { playState: won, date: '2026-10-30' } },
+      { key: 'summit:practice', value: { playState: won } },
+      { key: 'summit:daily:2026-11-04:medium', value: { playState: { ...won, outcome: 'lost' } } },
+      { key: 'stitch:daily:2026-11-02:easy', value: { playState: won } },
+    ];
+    const found = store.hallOfFameFromPlayStates(rows, 'summit');
+    expect(found.map((e) => [e.mode, e.day])).toEqual([
+      ['daily', '2026-11-02'],
+      ['archive', '2026-10-30'],
+      ['practice', null],
+    ]);
+  });
+});
+
+describe('Hall of Fame page', () => {
+  let root: Root;
+  let container: HTMLDivElement;
+  beforeEach(() => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+  });
+  afterEach(() => {
+    act(() => root.unmount());
+    container.remove();
+  });
+
+  async function render() {
+    await act(async () => {
+      root.render(
+        <MemoryRouter>
+          <SummitHallOfFame game="summit" />
+        </MemoryRouter>,
+      );
+    });
+    await act(async () => {});
+  }
+
+  it('lists winning teams lead first', async () => {
+    store.recordHallOfFame(entry('a', '2026-11-01', '2026-11-01T09:00:00Z'));
+    await render();
+    const team = entryTeam(entry('a', null, ''))!;
+    expect(team[0]!.lead).toBe(true);
+    expect(container.querySelectorAll('.summit-hof__entry')).toHaveLength(1);
+    expect(container.textContent).toContain(`${team[0]!.species} (lead)`);
+    expect(container.textContent).toContain('Battle Score 736, 19 turns, 3 left');
+  });
+
+  it('invites a first win when empty', async () => {
+    await render();
+    expect(container.textContent).toContain('Win a battle');
+  });
+});

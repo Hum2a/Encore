@@ -35,6 +35,18 @@
 - Games never touch raw DOM events.
 - Board overlay renders via `requestAnimationFrame` - not React re-render per move.
 
+### Battle family (Summit)
+
+- **Runtime simulation only in the lazy battle worker:** pinned `@pkmn/sim` is never imported by the Summit `GameModule`, registries, web shell or generate worker. Full-engine Node content validation and offline balance tooling are separate from runtime play.
+- The `GameModule` is a **pure reducer over worker-produced `TurnRecord`s** (`action`, `logHash`, `snapshot`, `outcome`); it never simulates a turn.
+- **Journals are append-only.** Official attempts cannot restart, reroll or undo. Restored journals must be re-simulated and hash-checked by the worker; `replay_rejected` / `version_mismatch` void the attempt with a notice, no result and no streak change. A voided official attempt cannot be replayed.
+- **Published content versions are frozen:** pool, trainer and challenge changes append new versions with a UTC schedule cut-over; retain old snapshots for archive dates.
+- **No `Math.random` / `Date.now` in `packages/battle-engine` runtime code.** Use `makeRng` forks for team, battle and AI seeds; strip simulator `|t:|` timestamp lines before hashing. Node `build/` and `scripts/` tooling are excluded from the runtime lint scope.
+- **Fair day replaces solution uniqueness for Summit only:** identical date, challenge and pinned versions produce the same six, battle RNG and AI RNG; static pure balance checks reject unsuitable teams. `solve` / `isUnique` are trivial on valid puzzles, as with Kinship; simulated balance checks run offline.
+- **Input exception:** Summit uses native buttons and keyboard controls (arrows, Enter, `S`, Esc), following the Glyph/Kinship input precedent. These dispatch the same actions; this exception does not change grid-game `usePointerInput` rules.
+- **UTC day boundary; `medium` only at launch.** Engine upgrades ship at 00:00 UTC, bump `generatorVersion`, re-pin fixtures, void old-engine in-progress official battles with a notice, and retain completed result records.
+- **Separate engine budget (D9):** lazy `battle-engine-*` chunk has a 2.6 MB raw / 600 KB gzip limit, outside the planned 2,200 KB main bundle budget. See [ADR 0024](docs/decisions/0024-pokemon-battle-family.md).
+
 ### Auth (accounts)
 
 - Accounts only when `ENABLE_ACCOUNTS=true`. Identity is **Better Auth** (`/api/auth/*`); play identity remains the anon `encore_session` cookie + `sessions` table.
@@ -114,6 +126,8 @@ Encore's visual language is light, editorial grid-puzzle UI - not a generic dash
 ## IP & branding
 
 Own genres, own names, own puzzles. No third-party puzzle names, logos, colours, or content.
+
+**Summit-only product-owner exception (2026-10-13):** official Pokémon names, art and data are allowed for the Summit battle family on encore.casa. Summit keeps its own game name, curated pools, seeds, wording and presentation; do not copy another battle product's code, copy text, pool data or styling. Include a "not affiliated" notice in Summit About/Terms and retain engine and sprite credits. All other games retain ADR 0003's existing rules. See the [ADR 0003 addendum](docs/decisions/0003-own-generated-vs-mirror.md#addendum-2026-10-13).
 
 ## Phases
 

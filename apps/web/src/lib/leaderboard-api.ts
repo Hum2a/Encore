@@ -1,6 +1,12 @@
 import {
   leaderboardProfileSchema,
   leaderboardResponseSchema,
+  summitBadgesSchema,
+  summitDayStatsSchema,
+  summitReplaySchema,
+  type SummitBadges,
+  type SummitDayStats,
+  type SummitReplay,
   type Difficulty,
   type LeaderboardBoard,
   type LeaderboardProfile,
@@ -43,6 +49,8 @@ export async function fetchLeaderboard(opts: {
   streakMetric?: 'current' | 'max';
   token?: string;
   catalogVersion?: string;
+  /** `yyyy-mm` for `battle_season`. */
+  month?: string;
   limit?: number;
 }): Promise<LeaderboardResponse> {
   const qs = new URLSearchParams();
@@ -53,6 +61,7 @@ export async function fetchLeaderboard(opts: {
   if (opts.streakMetric) qs.set('streakMetric', opts.streakMetric);
   if (opts.token) qs.set('token', opts.token);
   if (opts.catalogVersion) qs.set('catalogVersion', opts.catalogVersion);
+  if (opts.month) qs.set('month', opts.month);
   if (opts.limit) qs.set('limit', String(opts.limit));
   const json = await lbFetch<unknown>(`/v1/leaderboard/${encodeURIComponent(opts.gameId)}?${qs}`);
   return leaderboardResponseSchema.parse(json);
@@ -120,4 +129,26 @@ export async function acceptFriend(id: string): Promise<void> {
 
 export async function removeFriend(id: string): Promise<void> {
   await lbFetch(`/v1/friends/${encodeURIComponent(id)}`, { method: 'DELETE' });
+}
+
+/** Summit day stats: today's figures appear once your official battle is done. */
+export async function fetchSummitDayStats(gameId: string, date: string): Promise<SummitDayStats> {
+  const json = await lbFetch<unknown>(
+    `/v1/summit/${encodeURIComponent(gameId)}/stats/${encodeURIComponent(date)}`,
+  );
+  return summitDayStatsSchema.parse(json);
+}
+
+/** A ranked battle from a closed day, for the replay viewer. */
+export async function fetchSummitReplay(gameId: string, playId: string): Promise<SummitReplay> {
+  const json = await lbFetch<unknown>(
+    `/v1/summit/${encodeURIComponent(gameId)}/replay/${encodeURIComponent(playId)}`,
+  );
+  return summitReplaySchema.parse(json);
+}
+
+/** A signed-in player's Summit badges (synced from their results); guests get none. */
+export async function fetchSummitBadges(): Promise<SummitBadges> {
+  const json = await lbFetch<unknown>('/v1/summit/badges');
+  return summitBadgesSchema.parse(json);
 }

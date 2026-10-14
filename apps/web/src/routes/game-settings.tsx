@@ -6,7 +6,8 @@ import { WeaveSettingsPanel } from '../games/weave-settings.js';
 import { QuiltSettingsPanel } from '../games/quilt-settings.js';
 import { GlyphSettingsPanel } from '../games/glyph-settings.js';
 import { KinshipSettingsPanel } from '../games/kinship-settings.js';
-import { isGlyphGameId, isKnownGame, listPlayerGames } from '../games/registry.js';
+import { SummitSettingsPanel } from '../games/summit-settings.js';
+import { isGlyphGameId, isKnownGame, isSummitGameId, listPlayerGames } from '../games/registry.js';
 import { useCatalogAccess } from '../lib/beta-access.js';
 
 export function GameSettingsPage() {
@@ -48,7 +49,9 @@ export function GameSettingsPage() {
       </header>
 
       <main className="stitch-settings-page__main encore-enter encore-enter-delay-2">
-        {game === 'kinship' ? (
+        {isSummitGameId(game) ? (
+          <SummitSettingsPanel />
+        ) : game === 'kinship' ? (
           <KinshipSettingsPanel />
         ) : game === 'stitch' ? (
           <StitchSettingsPanel />

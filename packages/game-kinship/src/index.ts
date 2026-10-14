@@ -2,3 +2,8 @@ export * from './types.js';
 export * from './taxonomy.js';
 export * from './kinship-game-module.js';
 export * from './share.js';
+export * from './library-types.js';
+export * from './library.js';
+export * from './library-search.js';
+export * from './library-client.js';
+export * from './tree-layout.js';

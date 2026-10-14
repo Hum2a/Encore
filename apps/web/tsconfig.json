@@ -9,11 +9,12 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["vite/client"]
   },
-  "include": ["src"],
+  "include": ["src", "src/**/*.json"],
   "references": [
     { "path": "../../packages/shared" },
     { "path": "../../packages/analytics" },
     { "path": "../../packages/engine-core" },
+    { "path": "../../packages/battle-engine" },
     { "path": "../../packages/game-stitch" },
     { "path": "../../packages/game-weave" },
     { "path": "../../packages/game-quilt" },
@@ -24,6 +25,7 @@
     { "path": "../../packages/game-needle" },
     { "path": "../../packages/game-glyph" },
     { "path": "../../packages/game-kinship" },
+    { "path": "../../packages/game-summit" },
     { "path": "../../packages/ui-kit" }
   ]
 }

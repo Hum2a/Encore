@@ -1,0 +1,910 @@
+{
+  "version": "summit-v1",
+  "gameId": "summit",
+  "counts": {
+    "medium": 100,
+    "total": 100
+  },
+  "puzzles": [
+    {
+      "id": 1,
+      "token": "summit-cat-v1-medium-0004",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0004",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|ampharos,crobat,alakazam,medicham,umbreon,flygon|0|39381,59503,42780,57446|61435:6477:26988:53225",
+      "balanceScore": 100
+    },
+    {
+      "id": 2,
+      "token": "summit-cat-v1-medium-0006",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0006",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|breloom,machamp,milotic,flygon,aggron,skarmory|0|41039,49190,32636,18233|23895:2159:45867:1864",
+      "balanceScore": 100
+    },
+    {
+      "id": 3,
+      "token": "summit-cat-v1-medium-0007",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0007",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|dragonite,milotic,ludicolo,ampharos,swampert,heracross|0|62605,50005,50463,37871|5744:29563:7409:53512",
+      "balanceScore": 100
+    },
+    {
+      "id": 4,
+      "token": "summit-cat-v1-medium-0008",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0008",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|houndoom,alakazam,donphan,breloom,starmie,gardevoir|0|54801,15134,56338,4725|39089:57852:9281:63583",
+      "balanceScore": 100
+    },
+    {
+      "id": 5,
+      "token": "summit-cat-v1-medium-0009",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0009",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|starmie,tyranitar,salamence,donphan,flygon,ludicolo|0|28008,55949,58349,42708|29697:18880:52199:61047",
+      "balanceScore": 100
+    },
+    {
+      "id": 6,
+      "token": "summit-cat-v1-medium-0010",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0010",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|exeggutor,aggron,breloom,kingdra,ampharos,scizor|0|48400,32458,43177,24254|30294:7156:30467:57864",
+      "balanceScore": 100
+    },
+    {
+      "id": 7,
+      "token": "summit-cat-v1-medium-0013",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0013",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|steelix,gardevoir,blaziken,houndoom,skarmory,kingdra|0|48623,53051,39893,25060|18695:57061:44139:30004",
+      "balanceScore": 100
+    },
+    {
+      "id": 8,
+      "token": "summit-cat-v1-medium-0014",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0014",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|steelix,salamence,heracross,lapras,milotic,scizor|0|36556,15860,18775,41396|42374:49466:23181:11534",
+      "balanceScore": 100
+    },
+    {
+      "id": 9,
+      "token": "summit-cat-v1-medium-0015",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0015",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|gardevoir,kingdra,sceptile,flygon,gyarados,lapras|0|44196,53935,17166,44866|49075:4204:28183:21111",
+      "balanceScore": 100
+    },
+    {
+      "id": 10,
+      "token": "summit-cat-v1-medium-0017",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0017",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|heracross,lapras,rhydon,arcanine,starmie,metagross|0|18079,59364,23694,38794|34133:38695:51108:63493",
+      "balanceScore": 100
+    },
+    {
+      "id": 11,
+      "token": "summit-cat-v1-medium-0018",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0018",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|exeggutor,gengar,skarmory,houndoom,tyranitar,donphan|0|11841,12996,12831,34494|38244:36094:19696:56469",
+      "balanceScore": 100
+    },
+    {
+      "id": 12,
+      "token": "summit-cat-v1-medium-0020",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0020",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|alakazam,blissey,milotic,donphan,jolteon,sceptile|0|2591,55399,61777,56162|19606:22333:49734:37894",
+      "balanceScore": 100
+    },
+    {
+      "id": 13,
+      "token": "summit-cat-v1-medium-0021",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0021",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|swampert,lapras,blaziken,jolteon,milotic,kingdra|0|11921,34424,51957,579|20257:32846:20343:15299",
+      "balanceScore": 100
+    },
+    {
+      "id": 14,
+      "token": "summit-cat-v1-medium-0023",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0023",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|medicham,aerodactyl,heracross,flygon,rhydon,tyranitar|0|32355,45998,34193,21786|19674:1079:1988:59723",
+      "balanceScore": 100
+    },
+    {
+      "id": 15,
+      "token": "summit-cat-v1-medium-0024",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0024",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|ampharos,aggron,blaziken,umbreon,ludicolo,medicham|0|41477,60052,51398,23110|25416:6901:61396:59826",
+      "balanceScore": 100
+    },
+    {
+      "id": 16,
+      "token": "summit-cat-v1-medium-0025",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0025",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|milotic,aerodactyl,aggron,umbreon,swampert,gardevoir|0|51637,16156,55030,29545|22104:36321:45760:54989",
+      "balanceScore": 100
+    },
+    {
+      "id": 17,
+      "token": "summit-cat-v1-medium-0027",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0027",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|breloom,machamp,gardevoir,scizor,steelix,alakazam|0|60676,35234,55125,33475|6450:9654:48399:38390",
+      "balanceScore": 100
+    },
+    {
+      "id": 18,
+      "token": "summit-cat-v1-medium-0029",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0029",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|aggron,gardevoir,milotic,rhydon,kingdra,ampharos|0|29871,3234,25244,18032|55524:28619:11724:44458",
+      "balanceScore": 100
+    },
+    {
+      "id": 19,
+      "token": "summit-cat-v1-medium-0031",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0031",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|houndoom,kingdra,swampert,dragonite,blissey,medicham|0|9969,31416,34241,14841|34592:27500:19324:57906",
+      "balanceScore": 100
+    },
+    {
+      "id": 20,
+      "token": "summit-cat-v1-medium-0032",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0032",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|blissey,gyarados,ludicolo,machamp,breloom,steelix|0|24740,1984,10101,17407|37518:8030:6738:64898",
+      "balanceScore": 100
+    },
+    {
+      "id": 21,
+      "token": "summit-cat-v1-medium-0034",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0034",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|lapras,umbreon,salamence,metagross,alakazam,blissey|0|15225,59117,10551,4029|24530:63987:12327:23705",
+      "balanceScore": 100
+    },
+    {
+      "id": 22,
+      "token": "summit-cat-v1-medium-0035",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0035",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|arcanine,gengar,alakazam,crobat,blaziken,flygon|0|41252,45013,27088,1894|17463:36637:40941:63392",
+      "balanceScore": 100
+    },
+    {
+      "id": 23,
+      "token": "summit-cat-v1-medium-0036",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0036",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|alakazam,kingdra,salamence,crobat,tyranitar,steelix|0|4852,56126,39648,22520|24878:17983:56415:2134",
+      "balanceScore": 100
+    },
+    {
+      "id": 24,
+      "token": "summit-cat-v1-medium-0038",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0038",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|skarmory,umbreon,steelix,donphan,tyranitar,heracross|0|60058,6053,24822,50060|63661:28514:7941:44127",
+      "balanceScore": 100
+    },
+    {
+      "id": 25,
+      "token": "summit-cat-v1-medium-0039",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0039",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|skarmory,umbreon,gengar,salamence,scizor,exeggutor|0|61174,28434,2659,49045|25863:25398:31880:53161",
+      "balanceScore": 100
+    },
+    {
+      "id": 26,
+      "token": "summit-cat-v1-medium-0040",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0040",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|steelix,skarmory,jolteon,salamence,medicham,tyranitar|0|44043,42137,2526,39247|15561:3811:14778:3329",
+      "balanceScore": 100
+    },
+    {
+      "id": 27,
+      "token": "summit-cat-v1-medium-0044",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0044",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|kingdra,alakazam,aerodactyl,skarmory,crobat,metagross|0|6252,38134,35947,42242|51396:3627:1745:37436",
+      "balanceScore": 100
+    },
+    {
+      "id": 28,
+      "token": "summit-cat-v1-medium-0045",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0045",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|jolteon,rhydon,blissey,gardevoir,tyranitar,alakazam|0|14818,3804,15966,14694|46715:21932:4139:40689",
+      "balanceScore": 100
+    },
+    {
+      "id": 29,
+      "token": "summit-cat-v1-medium-0047",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0047",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|scizor,lapras,starmie,blissey,swampert,skarmory|0|20786,18353,7794,49622|29958:1506:41429:35382",
+      "balanceScore": 100
+    },
+    {
+      "id": 30,
+      "token": "summit-cat-v1-medium-0048",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0048",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|houndoom,skarmory,medicham,salamence,aggron,sceptile|0|17609,16840,64673,43775|61240:15520:52324:21052",
+      "balanceScore": 100
+    },
+    {
+      "id": 31,
+      "token": "summit-cat-v1-medium-0049",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0049",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|lapras,exeggutor,milotic,swampert,steelix,crobat|0|61673,21808,50336,5875|50621:5555:25500:58884",
+      "balanceScore": 100
+    },
+    {
+      "id": 32,
+      "token": "summit-cat-v1-medium-0050",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0050",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|medicham,exeggutor,machamp,swampert,donphan,kingdra|0|38493,51743,37051,61267|28711:48809:37155:21678",
+      "balanceScore": 100
+    },
+    {
+      "id": 33,
+      "token": "summit-cat-v1-medium-0051",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0051",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|sceptile,gyarados,aggron,tyranitar,houndoom,milotic|0|6727,25104,58327,14989|28454:9888:65097:63585",
+      "balanceScore": 100
+    },
+    {
+      "id": 34,
+      "token": "summit-cat-v1-medium-0053",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0053",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|ludicolo,alakazam,heracross,blissey,aerodactyl,aggron|0|15129,35088,25431,43954|51783:3920:25855:36524",
+      "balanceScore": 100
+    },
+    {
+      "id": 35,
+      "token": "summit-cat-v1-medium-0054",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0054",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|rhydon,ludicolo,gardevoir,gyarados,exeggutor,donphan|0|36450,47200,38670,20394|46833:54872:17849:958",
+      "balanceScore": 100
+    },
+    {
+      "id": 36,
+      "token": "summit-cat-v1-medium-0055",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0055",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|heracross,ampharos,metagross,arcanine,donphan,salamence|0|58729,34175,28577,60433|27491:58018:51617:25081",
+      "balanceScore": 100
+    },
+    {
+      "id": 37,
+      "token": "summit-cat-v1-medium-0056",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0056",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|gengar,steelix,ampharos,machamp,umbreon,crobat|0|18991,18515,36266,56294|31206:23088:22933:7373",
+      "balanceScore": 100
+    },
+    {
+      "id": 38,
+      "token": "summit-cat-v1-medium-0060",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0060",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|dragonite,breloom,scizor,salamence,skarmory,blaziken|0|58198,47868,51081,64732|47526:5290:17774:65182",
+      "balanceScore": 100
+    },
+    {
+      "id": 39,
+      "token": "summit-cat-v1-medium-0061",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0061",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|steelix,breloom,kingdra,gyarados,flygon,milotic|0|33916,45182,30939,4852|61919:37463:47089:62355",
+      "balanceScore": 100
+    },
+    {
+      "id": 40,
+      "token": "summit-cat-v1-medium-0062",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0062",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|machamp,breloom,crobat,kingdra,dragonite,houndoom|0|15906,64168,37515,7587|5471:17692:62854:34721",
+      "balanceScore": 100
+    },
+    {
+      "id": 41,
+      "token": "summit-cat-v1-medium-0064",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0064",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|scizor,lapras,kingdra,ludicolo,aggron,heracross|0|31531,20336,58128,46038|26269:30996:30684:30081",
+      "balanceScore": 100
+    },
+    {
+      "id": 42,
+      "token": "summit-cat-v1-medium-0065",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0065",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|salamence,metagross,dragonite,gardevoir,ampharos,medicham|0|33521,60865,33210,2521|96:45157:43155:30070",
+      "balanceScore": 100
+    },
+    {
+      "id": 43,
+      "token": "summit-cat-v1-medium-0066",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0066",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|houndoom,donphan,crobat,dragonite,steelix,alakazam|0|13885,44079,60588,34344|46742:22103:55272:7890",
+      "balanceScore": 100
+    },
+    {
+      "id": 44,
+      "token": "summit-cat-v1-medium-0067",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0067",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|donphan,blaziken,houndoom,machamp,milotic,salamence|0|35789,2874,59582,22848|34821:38590:53410:49931",
+      "balanceScore": 100
+    },
+    {
+      "id": 45,
+      "token": "summit-cat-v1-medium-0068",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0068",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|dragonite,lapras,sceptile,umbreon,salamence,starmie|0|22359,41474,42894,14016|35206:43625:19100:19212",
+      "balanceScore": 100
+    },
+    {
+      "id": 46,
+      "token": "summit-cat-v1-medium-0070",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0070",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|skarmory,gyarados,umbreon,breloom,gardevoir,aggron|0|22799,8350,49005,32176|31334:40749:25728:44419",
+      "balanceScore": 100
+    },
+    {
+      "id": 47,
+      "token": "summit-cat-v1-medium-0072",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0072",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|flygon,scizor,gengar,medicham,salamence,ludicolo|0|34928,64129,37734,22613|11188:413:1225:13329",
+      "balanceScore": 100
+    },
+    {
+      "id": 48,
+      "token": "summit-cat-v1-medium-0073",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0073",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|rhydon,gyarados,arcanine,milotic,metagross,umbreon|0|32617,40536,47533,16625|14874:14843:41087:45398",
+      "balanceScore": 100
+    },
+    {
+      "id": 49,
+      "token": "summit-cat-v1-medium-0074",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0074",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|milotic,blaziken,metagross,heracross,dragonite,gyarados|0|18462,21836,44432,46089|38570:39490:48587:48843",
+      "balanceScore": 100
+    },
+    {
+      "id": 50,
+      "token": "summit-cat-v1-medium-0076",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0076",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|aggron,gardevoir,crobat,ampharos,umbreon,machamp|0|4017,39342,42343,47954|8308:63823:2754:21663",
+      "balanceScore": 100
+    },
+    {
+      "id": 51,
+      "token": "summit-cat-v1-medium-0077",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0077",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|medicham,scizor,blaziken,donphan,gyarados,skarmory|0|5477,53565,1018,30508|65223:18372:29107:58242",
+      "balanceScore": 100
+    },
+    {
+      "id": 52,
+      "token": "summit-cat-v1-medium-0078",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0078",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|salamence,skarmory,tyranitar,exeggutor,donphan,blissey|0|143,47983,38802,18874|63503:21506:5623:37000",
+      "balanceScore": 100
+    },
+    {
+      "id": 53,
+      "token": "summit-cat-v1-medium-0080",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0080",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|milotic,lapras,sceptile,tyranitar,exeggutor,steelix|0|24397,50520,20374,24346|63132:16316:46391:62594",
+      "balanceScore": 100
+    },
+    {
+      "id": 54,
+      "token": "summit-cat-v1-medium-0081",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0081",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|crobat,steelix,blissey,arcanine,jolteon,lapras|0|44175,48123,12344,46680|63498:54121:58866:63805",
+      "balanceScore": 100
+    },
+    {
+      "id": 55,
+      "token": "summit-cat-v1-medium-0082",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0082",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|houndoom,gengar,kingdra,blaziken,heracross,donphan|0|7367,1489,7291,49774|14707:49417:23891:20350",
+      "balanceScore": 100
+    },
+    {
+      "id": 56,
+      "token": "summit-cat-v1-medium-0084",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0084",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|rhydon,alakazam,tyranitar,flygon,salamence,houndoom|0|9561,47789,50030,39043|48654:20595:53264:38070",
+      "balanceScore": 100
+    },
+    {
+      "id": 57,
+      "token": "summit-cat-v1-medium-0085",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0085",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|dragonite,gardevoir,jolteon,flygon,aerodactyl,metagross|0|45917,62863,27561,52048|49242:22154:600:42058",
+      "balanceScore": 100
+    },
+    {
+      "id": 58,
+      "token": "summit-cat-v1-medium-0087",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0087",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|gyarados,dragonite,scizor,alakazam,salamence,donphan|0|47358,61289,20235,37451|10402:21277:11824:30666",
+      "balanceScore": 100
+    },
+    {
+      "id": 59,
+      "token": "summit-cat-v1-medium-0088",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0088",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|ludicolo,donphan,kingdra,swampert,starmie,scizor|0|64579,12384,15126,58903|55036:53324:53079:64736",
+      "balanceScore": 100
+    },
+    {
+      "id": 60,
+      "token": "summit-cat-v1-medium-0089",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0089",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|skarmory,machamp,exeggutor,ampharos,alakazam,ludicolo|0|30303,13975,40651,47300|25965:21837:18090:2086",
+      "balanceScore": 100
+    },
+    {
+      "id": 61,
+      "token": "summit-cat-v1-medium-0090",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0090",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|sceptile,salamence,blissey,alakazam,aerodactyl,houndoom|0|22348,26449,64043,53449|59084:11956:22416:43745",
+      "balanceScore": 100
+    },
+    {
+      "id": 62,
+      "token": "summit-cat-v1-medium-0091",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0091",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|aerodactyl,skarmory,scizor,blaziken,lapras,donphan|0|378,27973,2377,56714|50945:51337:51812:23874",
+      "balanceScore": 100
+    },
+    {
+      "id": 63,
+      "token": "summit-cat-v1-medium-0092",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0092",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|aerodactyl,swampert,sceptile,scizor,alakazam,salamence|0|61460,56840,54796,55709|58516:33734:2975:18583",
+      "balanceScore": 100
+    },
+    {
+      "id": 64,
+      "token": "summit-cat-v1-medium-0093",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0093",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|starmie,umbreon,salamence,medicham,tyranitar,blissey|0|48894,1794,16599,17898|32692:17172:49750:40905",
+      "balanceScore": 100
+    },
+    {
+      "id": 65,
+      "token": "summit-cat-v1-medium-0094",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0094",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|gyarados,aggron,heracross,arcanine,starmie,scizor|0|42166,55728,9243,43352|56241:47899:17787:38249",
+      "balanceScore": 100
+    },
+    {
+      "id": 66,
+      "token": "summit-cat-v1-medium-0095",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0095",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|blissey,machamp,scizor,aggron,medicham,arcanine|0|27739,17105,6509,1478|41137:18521:13055:55835",
+      "balanceScore": 100
+    },
+    {
+      "id": 67,
+      "token": "summit-cat-v1-medium-0096",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0096",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|sceptile,rhydon,gardevoir,exeggutor,gengar,blaziken|0|49758,30743,17396,1964|47788:39173:60845:27140",
+      "balanceScore": 100
+    },
+    {
+      "id": 68,
+      "token": "summit-cat-v1-medium-0097",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0097",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|steelix,swampert,aerodactyl,salamence,blissey,machamp|0|51026,40969,56779,4801|54584:12291:38161:2339",
+      "balanceScore": 100
+    },
+    {
+      "id": 69,
+      "token": "summit-cat-v1-medium-0098",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0098",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|blissey,sceptile,tyranitar,arcanine,ludicolo,blaziken|0|1689,3375,9814,58219|12922:58709:376:6684",
+      "balanceScore": 100
+    },
+    {
+      "id": 70,
+      "token": "summit-cat-v1-medium-0099",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0099",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|skarmory,machamp,rhydon,ludicolo,houndoom,gengar|0|22119,40179,46154,597|948:11191:56403:8407",
+      "balanceScore": 100
+    },
+    {
+      "id": 71,
+      "token": "summit-cat-v1-medium-0101",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0101",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|heracross,flygon,alakazam,swampert,scizor,aerodactyl|0|26319,1328,51196,34286|3185:20103:29527:11406",
+      "balanceScore": 100
+    },
+    {
+      "id": 72,
+      "token": "summit-cat-v1-medium-0102",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0102",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|crobat,aggron,swampert,steelix,ludicolo,exeggutor|0|7284,45354,47336,18100|40805:537:9792:41640",
+      "balanceScore": 100
+    },
+    {
+      "id": 73,
+      "token": "summit-cat-v1-medium-0103",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0103",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|tyranitar,medicham,blissey,milotic,aerodactyl,jolteon|0|35806,8665,46901,22764|19486:47135:1838:51111",
+      "balanceScore": 100
+    },
+    {
+      "id": 74,
+      "token": "summit-cat-v1-medium-0105",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0105",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|umbreon,dragonite,gengar,salamence,donphan,metagross|0|17473,35642,46505,48448|6176:32694:45470:34510",
+      "balanceScore": 100
+    },
+    {
+      "id": 75,
+      "token": "summit-cat-v1-medium-0109",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0109",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|aerodactyl,rhydon,gengar,steelix,flygon,ampharos|0|32762,26047,52111,16780|21588:34750:52790:27538",
+      "balanceScore": 100
+    },
+    {
+      "id": 76,
+      "token": "summit-cat-v1-medium-0111",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0111",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|gengar,aerodactyl,metagross,skarmory,blaziken,steelix|0|30105,36999,2061,26827|64159:20585:40574:30777",
+      "balanceScore": 100
+    },
+    {
+      "id": 77,
+      "token": "summit-cat-v1-medium-0112",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0112",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|metagross,flygon,ampharos,medicham,scizor,heracross|0|55030,55708,50232,23565|38311:9230:52217:44831",
+      "balanceScore": 100
+    },
+    {
+      "id": 78,
+      "token": "summit-cat-v1-medium-0113",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0113",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|alakazam,scizor,tyranitar,jolteon,dragonite,gengar|0|39966,19741,28122,40657|39272:38671:23823:46250",
+      "balanceScore": 100
+    },
+    {
+      "id": 79,
+      "token": "summit-cat-v1-medium-0114",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0114",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|aggron,jolteon,heracross,ampharos,machamp,medicham|0|22364,6990,23775,57933|54218:35539:43971:43761",
+      "balanceScore": 100
+    },
+    {
+      "id": 80,
+      "token": "summit-cat-v1-medium-0115",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0115",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|metagross,umbreon,breloom,ludicolo,crobat,gyarados|0|20176,3868,15925,7624|59499:22968:39086:48743",
+      "balanceScore": 100
+    },
+    {
+      "id": 81,
+      "token": "summit-cat-v1-medium-0117",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0117",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|machamp,jolteon,flygon,crobat,exeggutor,scizor|0|32206,14569,45396,16444|60475:7978:10742:9507",
+      "balanceScore": 100
+    },
+    {
+      "id": 82,
+      "token": "summit-cat-v1-medium-0118",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0118",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|milotic,tyranitar,houndoom,gyarados,scizor,machamp|0|3283,42301,37387,61029|15101:61646:27353:1400",
+      "balanceScore": 100
+    },
+    {
+      "id": 83,
+      "token": "summit-cat-v1-medium-0120",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0120",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|steelix,swampert,machamp,breloom,metagross,ludicolo|0|49297,27780,9971,43634|53627:53329:62283:9860",
+      "balanceScore": 100
+    },
+    {
+      "id": 84,
+      "token": "summit-cat-v1-medium-0121",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0121",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|umbreon,gardevoir,blaziken,houndoom,dragonite,donphan|0|27405,41374,48744,52359|10256:31927:57497:8045",
+      "balanceScore": 100
+    },
+    {
+      "id": 85,
+      "token": "summit-cat-v1-medium-0122",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0122",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|blaziken,dragonite,aerodactyl,aggron,blissey,flygon|0|579,22028,23525,11493|39552:25650:57041:10660",
+      "balanceScore": 100
+    },
+    {
+      "id": 86,
+      "token": "summit-cat-v1-medium-0123",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0123",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|gardevoir,jolteon,metagross,donphan,swampert,steelix|0|47777,63162,21147,10394|65162:58453:4932:26863",
+      "balanceScore": 100
+    },
+    {
+      "id": 87,
+      "token": "summit-cat-v1-medium-0124",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0124",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|steelix,milotic,medicham,umbreon,metagross,donphan|0|60604,47481,21046,35053|26298:49371:9727:64461",
+      "balanceScore": 100
+    },
+    {
+      "id": 88,
+      "token": "summit-cat-v1-medium-0125",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0125",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|kingdra,heracross,alakazam,starmie,sceptile,crobat|0|22848,53904,5000,17096|15456:21005:16020:2556",
+      "balanceScore": 100
+    },
+    {
+      "id": 89,
+      "token": "summit-cat-v1-medium-0126",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0126",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|ampharos,milotic,salamence,breloom,sceptile,skarmory|0|56738,61643,3641,56323|45468:1453:43024:17841",
+      "balanceScore": 100
+    },
+    {
+      "id": 90,
+      "token": "summit-cat-v1-medium-0127",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0127",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|kingdra,gengar,aggron,skarmory,machamp,blissey|0|31245,59125,8523,8913|21760:29937:54372:63926",
+      "balanceScore": 100
+    },
+    {
+      "id": 91,
+      "token": "summit-cat-v1-medium-0128",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0128",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|milotic,swampert,ludicolo,donphan,crobat,aerodactyl|0|55098,41945,6982,14482|50087:61789:52780:59231",
+      "balanceScore": 100
+    },
+    {
+      "id": 92,
+      "token": "summit-cat-v1-medium-0129",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0129",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|steelix,arcanine,milotic,alakazam,crobat,scizor|0|39910,54332,62375,61906|2721:4892:60655:27415",
+      "balanceScore": 100
+    },
+    {
+      "id": 93,
+      "token": "summit-cat-v1-medium-0130",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0130",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|dragonite,exeggutor,flygon,blissey,medicham,skarmory|0|21614,64868,46329,60504|5012:9619:2328:30890",
+      "balanceScore": 100
+    },
+    {
+      "id": 94,
+      "token": "summit-cat-v1-medium-0131",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0131",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|milotic,steelix,lapras,ludicolo,machamp,heracross|0|6358,10572,50786,27843|55010:60593:16955:12343",
+      "balanceScore": 100
+    },
+    {
+      "id": 95,
+      "token": "summit-cat-v1-medium-0132",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0132",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|aerodactyl,jolteon,ampharos,ludicolo,heracross,donphan|0|14019,15574,55570,54782|29704:394:57676:28157",
+      "balanceScore": 100
+    },
+    {
+      "id": 96,
+      "token": "summit-cat-v1-medium-0133",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0133",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|rhydon,milotic,jolteon,ludicolo,breloom,arcanine|0|53248,45178,32512,51943|39093:22673:37726:23905",
+      "balanceScore": 100
+    },
+    {
+      "id": 97,
+      "token": "summit-cat-v1-medium-0134",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0134",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|houndoom,milotic,heracross,arcanine,starmie,ampharos|0|16621,1857,51820,24715|36520:2442:12937:47066",
+      "balanceScore": 100
+    },
+    {
+      "id": 98,
+      "token": "summit-cat-v1-medium-0135",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0135",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|skarmory,starmie,exeggutor,gengar,heracross,flygon|0|48720,32304,7110,12197|21943:61117:4073:12353",
+      "balanceScore": 100
+    },
+    {
+      "id": 99,
+      "token": "summit-cat-v1-medium-0136",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0136",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|dragonite,jolteon,kingdra,blissey,flygon,ampharos|0|19412,17753,61203,24684|63060:55841:52737:18442",
+      "balanceScore": 100
+    },
+    {
+      "id": 100,
+      "token": "summit-cat-v1-medium-0137",
+      "difficulty": "medium",
+      "seed": "summit-cat-v1-medium-0137",
+      "generatorVersion": 1,
+      "encoded": "S1|summit|1|scizor,heracross,blaziken,swampert,machamp,houndoom|0|10044,62045,34768,40138|618:25618:42740:61298",
+      "balanceScore": 100
+    }
+  ]
+}

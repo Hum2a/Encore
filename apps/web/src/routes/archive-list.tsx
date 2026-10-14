@@ -1,11 +1,15 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { BrandHomeLink } from '../components/brand-home-link.js';
 import type { ArchiveEntry, Difficulty } from '@encore/shared';
 import { fetchArchive } from '../lib/archive.js';
 import { enterDelay } from '../lib/enter-delay.js';
 import { ensureSession } from '../lib/session.js';
-import { isKnownGame } from '../games/registry.js';
+import { isKnownGame, isSummitGameId } from '../games/registry.js';
+
+const SummitArchive = lazy(() =>
+  import('../games/summit/summit-archive.js').then((m) => ({ default: m.SummitArchive })),
+);
 
 function formatMs(ms: number | null): string {
   if (ms === null) return '-';
@@ -50,6 +54,23 @@ function heatLevel(completed: boolean, elapsedMs: number | null): number {
 
 export function ArchiveList() {
   const { game = 'stitch' } = useParams();
+  if (isSummitGameId(game) && isKnownGame(game)) {
+    return (
+      <Suspense
+        fallback={
+          <p className="p-8 encore-enter--soft" role="status">
+            Loading archive…
+          </p>
+        }
+      >
+        <SummitArchive game={game} />
+      </Suspense>
+    );
+  }
+  return <GridArchiveList game={game} />;
+}
+
+function GridArchiveList({ game }: { game: string }) {
   const navigate = useNavigate();
   const [entries, setEntries] = useState<ArchiveEntry[]>([]);
   const [loading, setLoading] = useState(true);

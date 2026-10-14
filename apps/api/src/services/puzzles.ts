@@ -1,6 +1,11 @@
 import type { Pool } from '@neondatabase/serverless';
 import { withRls } from '../db/client.js';
 
+/** Summit challenge game ids (`summit`, `summit-<name>`); kept local so the API needs no Summit package. */
+export function isSummitChallengeId(gameId: string): boolean {
+  return /^summit(-[a-z0-9]+)*$/.test(gameId);
+}
+
 export interface PuzzlePayload {
   gameId: string;
   difficulty: string;

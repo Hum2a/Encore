@@ -18,6 +18,16 @@ Catalogue seeds `kinship:practice:kinship-cat-v1-{difficulty}-{index}` visit eac
 
 ## Play and platform
 
+The guess library now covers every accepted animal species in GBIF's pinned 2023-08-28 bulk release, including scientific-only names and scientific synonyms. The original 149 familiar answers, their difficulty bands, daily outputs and catalogue ids remain immutable. The enlarged guess library is separate from generation.
+
+Full data is stored as versioned gzip assets under `apps/web/public/catalogues/kinship-library/gbif-2023-08-28-v1`. Scientific genera, epithets and aliases are searchable through small word-prefix indexes. The client loads the manifest, a matching search shard and a selected species shard on demand, verifies SHA-256 digests, and keeps a bounded memory cache. Familiar names remain available locally when these assets cannot be fetched.
+
+The game bundles only compact source metadata and one Merkle root. Wider-library guesses include an authenticated record and proofs through the species shard and the tree of shard roots. The engine verifies membership, recomputes feedback and copies immutable witness data into play state. Saved guesses therefore restore and validate without fetching library data. No live taxonomy requests occur during play.
+
+The tree renderer uses a compact layout of revealed branch points, curved connectors, animated node movement, colour gradients and automatic focus on the mystery branch. Drag pan and keyboard navigation use the shared input adapter. Zoom and Fit tree offer a closer view or an overview; the table remains an accessible alternative. Reduced motion disables animation. No engine-core changes are required.
+
+Maintain the complete library with `node scripts/kinship-library.mjs --input=<pinned-simple.txt.gz> --output=<NEW-directory> --manifest=<NEW-manifest.json> --root=<NEW-root.json>`. Obtain the source from [GBIF's release archive](https://hosted-datasets.gbif.org/datasets/backbone/2023-08-28/simple.txt.gz). This importer is pinned to that source format and edition. It refuses existing outputs. Future source editions need separate versions and retained verification roots. See [ADR 0023](../../docs/decisions/0023-kinship-complete-species-library.md).
+
 Search the entire animal catalogue at every difficulty. Ambiguous exact aliases must be disambiguated by selecting a species. Unknown and duplicate guesses cost no turns. Submitted guesses cannot be undone. A correct twentieth guess wins; twenty misses or giving up loses. Hints advance to the next unrevealed classification, stop before the species, and are counted separately. Share text reports outcome, difficulty, ranks and hints without species names.
 
 The shared host handles timers, IndexedDB, account merge sync, first-party analytics, statistics and results. Catalogue completion, existing Premium endless gates and catalogue leaderboards use Encore's existing tables and APIs; no schema or auth changes. In-progress and terminal saves are validated before restore. Kinship progress scoring makes terminal states win merge conflicts against unfinished attempts.

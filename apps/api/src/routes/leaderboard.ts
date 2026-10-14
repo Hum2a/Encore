@@ -38,6 +38,11 @@ leaderboard.get('/:game', async (c) => {
   const limit = Number(c.req.query('limit') ?? 50);
   const token = c.req.query('token') ?? undefined;
   const catalogVersion = c.req.query('catalogVersion') ?? undefined;
+  const monthQuery = c.req.query('month');
+  if (monthQuery !== undefined && !/^\d{4}-\d{2}$/.test(monthQuery)) {
+    return c.json({ error: 'Invalid month' }, 400);
+  }
+  const month = boardParsed.data === 'battle_season' ? (monthQuery ?? date.slice(0, 7)) : undefined;
 
   try {
     const result = await listLeaderboard(c.get('db'), c.get('sessionId'), c.get('userId'), {
@@ -49,6 +54,7 @@ leaderboard.get('/:game', async (c) => {
       streakMetric,
       ...(token ? { token } : {}),
       ...(catalogVersion ? { catalogVersion } : {}),
+      ...(month ? { month } : {}),
       limit,
     });
     return c.json({
@@ -59,6 +65,7 @@ leaderboard.get('/:game', async (c) => {
       date,
       ...(token ? { token } : {}),
       ...(catalogVersion ? { catalogVersion } : {}),
+      ...(month ? { month } : {}),
       entries: result.entries,
       viewerRank: result.viewerRank,
     });

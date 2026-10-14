@@ -24,6 +24,8 @@
       "@encore/shared/*": ["packages/shared/src/*"],
       "@encore/engine-core": ["packages/engine-core/src/index.ts"],
       "@encore/engine-core/*": ["packages/engine-core/src/*"],
+      "@encore/battle-engine": ["packages/battle-engine/src/index.ts"],
+      "@encore/battle-engine/*": ["packages/battle-engine/src/*"],
       "@encore/ui-kit": ["packages/ui-kit/src/index.ts"],
       "@encore/ui-kit/*": ["packages/ui-kit/src/*"],
       "@encore/db": ["packages/db/src/index.ts"],

@@ -7,7 +7,15 @@ import { type QueryFn, withAdminDb, withRls } from '../db/client.js';
 export const MIN_ELAPSED_MS = 3_000;
 
 export type LeaderboardBoard =
-  'daily' | 'streak' | 'week' | 'alltime' | 'catalogue' | 'catalogue_stats';
+  | 'daily'
+  | 'streak'
+  | 'week'
+  | 'alltime'
+  | 'catalogue'
+  | 'catalogue_stats'
+  | 'battle_daily'
+  | 'battle_season'
+  | 'battle_alltime';
 export type LeaderboardScope = 'global' | 'friends';
 export type StreakMetric = 'current' | 'max';
 
@@ -22,6 +30,18 @@ export interface LeaderboardEntry {
   clears?: number;
   bestTimeMs?: number | null;
   bestTimeSumMs?: number;
+  score?: number;
+  turns?: number;
+  left?: number;
+  hpPermille?: number;
+  redKos?: number;
+  outcome?: 'won' | 'lost' | 'draw';
+  playId?: string;
+  wins?: number;
+  daysPlayed?: number;
+  seasonPoints?: number;
+  avgScore?: number;
+  bestScore?: number;
   isSelf?: boolean;
 }
 
@@ -298,6 +318,8 @@ export async function listLeaderboard(
     streakMetric?: StreakMetric;
     catalogVersion?: string;
     token?: string;
+    /** `yyyy-mm` for `battle_season` (defaults to the month of `date`). */
+    month?: string;
     limit?: number;
   },
 ): Promise<{ entries: LeaderboardEntry[]; viewerRank: number | null; board: LeaderboardBoard }> {
@@ -425,6 +447,14 @@ export async function listLeaderboard(
       return { entries, viewerRank, board: opts.board };
     }
 
+    if (
+      opts.board === 'battle_daily' ||
+      opts.board === 'battle_season' ||
+      opts.board === 'battle_alltime'
+    ) {
+      return listBattleBoard(q, { ...opts, board: opts.board, limit, filterIds }, userId);
+    }
+
     if (opts.board === 'streak') {
       const metric = opts.streakMetric === 'max' ? 'max_streak' : 'current_streak';
       const params: unknown[] = [opts.gameId, limit];
@@ -492,6 +522,140 @@ export async function listLeaderboard(
     const viewerRank = userId ? (entries.find((e) => e.userId === userId)?.rank ?? null) : null;
     return { entries, viewerRank, board: opts.board };
   });
+}
+
+type BattleBoard = 'battle_daily' | 'battle_season' | 'battle_alltime';
+
+/** Summit boards (section 10.2). Ranks follow section 10.1; hidden entries never show. */
+async function listBattleBoard(
+  q: QueryFn,
+  opts: {
+    gameId: string;
+    board: BattleBoard;
+    date: string;
+    month?: string;
+    limit: number;
+    filterIds: string[] | null;
+  },
+  userId: string | null,
+): Promise<{ entries: LeaderboardEntry[]; viewerRank: number | null; board: LeaderboardBoard }> {
+  const visible = `p.opt_in = true AND p.hidden = false`;
+  const scoped = (column: string, params: unknown[]) => {
+    if (!opts.filterIds) return '';
+    params.push(opts.filterIds);
+    return `AND ${column} = ANY($${params.length}::uuid[])`;
+  };
+  /** Always include the viewer's own row (pinned in the UI), bound as a parameter. */
+  const self = (params: unknown[]) => {
+    if (!userId) return '';
+    params.push(userId);
+    return `OR user_id = $${params.length}::uuid`;
+  };
+  const rankOf = (entries: LeaderboardEntry[]) =>
+    userId ? (entries.find((e) => e.userId === userId)?.rank ?? null) : null;
+
+  if (opts.board === 'battle_daily') {
+    const params: unknown[] = [opts.gameId, opts.date];
+    const friendClause = scoped('d.user_id', params);
+    const { rows } = await q(
+      `WITH ranked AS (
+         SELECT d.user_id, p.display_name, d.score, d.turns, d.mons_left, d.hp_permille,
+                d.red_kos, d.outcome, d.play_id, d.coached,
+                ROW_NUMBER() OVER (ORDER BY d.score DESC, d.turns ASC, d.completed_at ASC) AS rank
+         FROM leaderboard_battle_daily d
+         JOIN leaderboard_profiles p ON p.user_id = d.user_id
+         WHERE d.game_id = $1 AND d.date = $2::date AND d.hidden = false AND ${visible}
+           ${friendClause}
+       )
+       SELECT * FROM ranked WHERE rank <= ${Number(opts.limit)}
+         ${self(params)}
+       ORDER BY rank`,
+      params,
+    );
+    const entries: LeaderboardEntry[] = rows.map((r) => ({
+      rank: Number(r.rank),
+      userId: String(r.user_id),
+      displayName: String(r.display_name),
+      score: Number(r.score),
+      turns: Number(r.turns),
+      left: Number(r.mons_left),
+      hpPermille: Number(r.hp_permille),
+      redKos: Number(r.red_kos),
+      outcome: String(r.outcome) as 'won' | 'lost' | 'draw',
+      playId: String(r.play_id),
+      ...(r.coached ? { coached: true } : {}),
+      isSelf: userId === String(r.user_id),
+    }));
+    return { entries, viewerRank: rankOf(entries), board: opts.board };
+  }
+
+  if (opts.board === 'battle_season') {
+    const month = opts.month ?? opts.date.slice(0, 7);
+    const params: unknown[] = [opts.gameId, month];
+    const friendClause = scoped('s.user_id', params);
+    const { rows } = await q(
+      `WITH ranked AS (
+         SELECT s.user_id, p.display_name, s.points, s.days_played, s.wins,
+                ROW_NUMBER() OVER (
+                  ORDER BY s.points DESC, s.wins DESC, s.days_played ASC, s.updated_at ASC
+                ) AS rank
+         FROM leaderboard_battle_season s
+         JOIN leaderboard_profiles p ON p.user_id = s.user_id
+         WHERE s.game_id = $1 AND s.month = $2 AND ${visible}
+           ${friendClause}
+       )
+       SELECT * FROM ranked WHERE rank <= ${Number(opts.limit)}
+         ${self(params)}
+       ORDER BY rank`,
+      params,
+    );
+    const entries: LeaderboardEntry[] = rows.map((r) => ({
+      rank: Number(r.rank),
+      userId: String(r.user_id),
+      displayName: String(r.display_name),
+      seasonPoints: Number(r.points),
+      daysPlayed: Number(r.days_played),
+      wins: Number(r.wins),
+      isSelf: userId === String(r.user_id),
+    }));
+    return { entries, viewerRank: rankOf(entries), board: opts.board };
+  }
+
+  // All-time: total wins, then average score (hidden days excluded).
+  const params: unknown[] = [opts.gameId];
+  const friendClause = scoped('d.user_id', params);
+  const { rows } = await q(
+    `WITH totals AS (
+       SELECT d.user_id, p.display_name,
+              COUNT(*) FILTER (WHERE d.outcome = 'won')::int AS wins,
+              COUNT(*)::int AS days,
+              ROUND(AVG(d.score))::int AS avg_score,
+              MAX(d.score)::int AS best_score
+       FROM leaderboard_battle_daily d
+       JOIN leaderboard_profiles p ON p.user_id = d.user_id
+       WHERE d.game_id = $1 AND d.hidden = false AND ${visible}
+         ${friendClause}
+       GROUP BY d.user_id, p.display_name
+     ), ranked AS (
+       SELECT *, ROW_NUMBER() OVER (ORDER BY wins DESC, avg_score DESC, best_score DESC) AS rank
+       FROM totals
+     )
+     SELECT * FROM ranked WHERE rank <= ${Number(opts.limit)}
+       ${self(params)}
+     ORDER BY rank`,
+    params,
+  );
+  const entries: LeaderboardEntry[] = rows.map((r) => ({
+    rank: Number(r.rank),
+    userId: String(r.user_id),
+    displayName: String(r.display_name),
+    wins: Number(r.wins),
+    daysPlayed: Number(r.days),
+    avgScore: Number(r.avg_score),
+    bestScore: Number(r.best_score),
+    isSelf: userId === String(r.user_id),
+  }));
+  return { entries, viewerRank: rankOf(entries), board: opts.board };
 }
 
 async function viewerDailyRank(
@@ -635,6 +799,61 @@ export async function adminHideLeaderboardUser(pool: Pool, targetUserId: string,
       hidden,
     ]);
     return { ok: true as const };
+  });
+}
+
+/**
+ * Staff moderation of one Summit daily entry. The season rollup moves with it,
+ * and the audit row is written in the same transaction.
+ */
+export async function adminHideBattleEntry(
+  pool: Pool,
+  opts: { actorId: string; gameId: string; date: string; userId: string; hidden: boolean },
+  writeAuditRow: (
+    q: QueryFn,
+    actorId: string,
+    action: string,
+    targetType: string,
+    targetId: string,
+    meta: Record<string, unknown>,
+  ) => Promise<void>,
+): Promise<{ changed: boolean }> {
+  return withAdminDb(pool, async (q) => {
+    const { rows } = await q(
+      `UPDATE leaderboard_battle_daily SET hidden = $4
+       WHERE game_id = $1 AND date = $2::date AND user_id = $3::uuid AND hidden <> $4
+       RETURNING score, outcome`,
+      [opts.gameId, opts.date, opts.userId, opts.hidden],
+    );
+    const row = rows[0];
+    if (row) {
+      const sign = opts.hidden ? -1 : 1;
+      await q(
+        `UPDATE leaderboard_battle_season SET
+           points = GREATEST(0, points + $4),
+           days_played = GREATEST(0, days_played + $5),
+           wins = GREATEST(0, wins + $6),
+           updated_at = now()
+         WHERE game_id = $1 AND month = $2 AND user_id = $3::uuid`,
+        [
+          opts.gameId,
+          opts.date.slice(0, 7),
+          opts.userId,
+          sign * Number(row.score),
+          sign,
+          row.outcome === 'won' ? sign : 0,
+        ],
+      );
+    }
+    await writeAuditRow(
+      q,
+      opts.actorId,
+      'leaderboard.battle.hide',
+      'leaderboard_battle_daily',
+      `${opts.gameId}:${opts.date}:${opts.userId}`,
+      { hidden: opts.hidden, changed: Boolean(row) },
+    );
+    return { changed: Boolean(row) };
   });
 }
 

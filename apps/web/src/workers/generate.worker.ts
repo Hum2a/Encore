@@ -9,6 +9,7 @@ import { rungGameModule } from '@encore/game-rung';
 import { needleGameModule } from '@encore/game-needle';
 import { GLYPH_MODULES } from '@encore/game-glyph';
 import { kinshipGameModule } from '@encore/game-kinship';
+import { SUMMIT_GENERATORS } from './summit-generators.js';
 
 const modules = {
   stub: stubGameModule,
@@ -24,7 +25,10 @@ const modules = {
   ...GLYPH_MODULES,
 } as const;
 
-self.onmessage = (event: MessageEvent) => {
+/** Summit challenges load on first use (see `summit-generators.ts`). */
+const lazyModules = SUMMIT_GENERATORS;
+
+self.onmessage = async (event: MessageEvent) => {
   const data = event.data as {
     type: string;
     id: string;
@@ -46,7 +50,9 @@ self.onmessage = (event: MessageEvent) => {
     });
     return;
   }
-  const mod = modules[gameId as keyof typeof modules];
+  const mod =
+    modules[gameId as keyof typeof modules] ??
+    (await lazyModules[gameId]?.().catch(() => undefined));
   if (!mod) {
     self.postMessage({
       type: 'error',

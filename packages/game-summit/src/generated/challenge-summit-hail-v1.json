@@ -1,0 +1,40 @@
+{
+  "kind": "challenge",
+  "id": "summit-hail",
+  "version": 1,
+  "name": "Hailstorm at Mt. Silver",
+  "blurb": "Weekly twist: the battle starts in hail. Ice types shrug it off.",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "red",
+    "version": 1
+  },
+  "location": {
+    "id": "mt-silver",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-classic",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "random-n",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [
+    {
+      "kind": "startingWeather",
+      "weather": "hail"
+    }
+  ],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2026-11-02",
+    "days": 7,
+    "slot": 4,
+    "of": 5
+  },
+  "hash": "036a800d3bf1c4"
+}

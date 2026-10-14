@@ -1,4 +1,5 @@
 import { dailySeed, practiceSeed } from '@encore/engine-core';
+import { awardStreakBadges } from './summit-badges.js';
 import { nextStreakState, resetStreakOnFail } from '@encore/db';
 import type { Pool } from '@neondatabase/serverless';
 import type { PlayRecord } from '@encore/shared';
@@ -11,6 +12,22 @@ import {
   publishDailyResult,
   publishStreakResult,
 } from './leaderboard.js';
+import {
+  isSummitPlay,
+  playDate,
+  publishBattleResult,
+  type BattlePlayRow,
+} from './summit-battles.js';
+
+function battlePlay(play: Record<string, unknown>): BattlePlayRow {
+  return {
+    id: String(play.id),
+    session_id: String(play.session_id),
+    game_id: String(play.game_id),
+    mode: play.mode as BattlePlayRow['mode'],
+    date: playDate(play.date),
+  };
+}
 
 function resolveSeed(body: StartPlayBody): string {
   if (body.mode === 'daily' && body.date) {
@@ -106,6 +123,17 @@ export async function completePlay(
     if (!rows[0]) throw new Error('Play not found');
 
     const play = rows[0];
+    const summit = isSummitPlay(play);
+    if (summit) {
+      // Server-verified battle result; a bad or missing payload rolls the completion back.
+      await publishBattleResult(q, {
+        play: battlePlay(play),
+        userId,
+        status: body.status,
+        battle: body.battle,
+        elapsedMs,
+      });
+    }
     if (body.status === 'completed' && play.mode === 'daily' && play.date) {
       const streak = await updateStreak(
         q,
@@ -115,15 +143,26 @@ export async function completePlay(
         String(play.date),
       );
       if (userId) {
-        await publishDailyResult(q, {
-          userId,
-          gameId: String(play.game_id),
-          date: String(play.date),
-          difficulty: String(play.difficulty),
-          elapsedMs,
-          hintsUsed,
-          playId: String(play.id),
-        });
+        // Summit ranks by Battle Score (leaderboard_battle_daily), not by time.
+        if (!summit) {
+          await publishDailyResult(q, {
+            userId,
+            gameId: String(play.game_id),
+            date: String(play.date),
+            difficulty: String(play.difficulty),
+            elapsedMs,
+            hintsUsed,
+            playId: String(play.id),
+          });
+        }
+        if (streak && summit) {
+          await awardStreakBadges(q, {
+            userId,
+            gameId: String(play.game_id),
+            playId: String(play.id),
+            currentStreak: streak.currentStreak,
+          });
+        }
         if (streak) {
           await publishStreakResult(q, {
             userId,
@@ -174,6 +213,15 @@ export async function failPlay(
     );
     if (!rows[0]) throw new Error('Play not found');
     const play = rows[0];
+    if (isSummitPlay(play)) {
+      await publishBattleResult(q, {
+        play: battlePlay(play),
+        userId,
+        status: 'failed',
+        battle: body.battle,
+        elapsedMs: Number(body.elapsedMs ?? 0),
+      });
+    }
     if (play.mode === 'daily' && play.date) {
       await resetDailyStreak(q, sessionId, userId, String(play.game_id), String(play.date));
     }
@@ -252,6 +300,15 @@ async function resetDailyStreak(
      WHERE session_id = $1 AND game_id = $2`,
     [sessionId, gameId, next.currentStreak, userId],
   );
+  // Keep the public Streaks board in step (it only changed on wins before).
+  if (userId) {
+    await publishStreakResult(q, {
+      userId,
+      gameId,
+      currentStreak: next.currentStreak,
+      maxStreak: prev.maxStreak,
+    });
+  }
 }
 
 export async function getPlayById(

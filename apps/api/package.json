@@ -19,6 +19,7 @@
     "@encore/db": "*",
     "@encore/engine-core": "*",
     "@encore/game-glyph": "*",
+    "@encore/game-summit": "*",
     "@encore/shared": "*",
     "@neondatabase/serverless": "^1.0.1",
     "better-auth": "^1.6.25",
@@ -28,6 +29,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250520.0",
+    "@electric-sql/pglite": "^0.3.16",
     "typescript": "^5.8.3",
     "vitest": "^3.1.4",
     "wrangler": "^4.20.0"

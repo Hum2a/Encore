@@ -1,0 +1,288 @@
+[
+  {
+    "id": "summit",
+    "version": 1,
+    "name": "Red at Mt. Silver",
+    "blurb": "The summit past the last league. Thin air, deep snow and one trainer who never speaks.",
+    "trainer": {
+      "id": "red",
+      "name": "Red",
+      "sprite": "red-gen3"
+    },
+    "location": {
+      "id": "mt-silver",
+      "name": "Mt. Silver"
+    },
+    "ruleset": "gen3",
+    "strategy": "random-n",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2026-11-01"
+    }
+  },
+  {
+    "id": "summit-blue",
+    "version": 1,
+    "name": "Blue at Indigo Plateau",
+    "blurb": "Trainer of the week: Red's rival wants a rematch.",
+    "trainer": {
+      "id": "blue",
+      "name": "Blue",
+      "sprite": "blue-gen3"
+    },
+    "location": {
+      "id": "indigo-plateau",
+      "name": "Indigo Plateau"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2026-11-02",
+      "days": 7,
+      "slot": 3,
+      "of": 4
+    }
+  },
+  {
+    "id": "summit-draft",
+    "version": 1,
+    "name": "Draft at Mt. Silver",
+    "blurb": "Daily draft: twelve Pokémon on offer, keep six, then climb to Red.",
+    "trainer": {
+      "id": "red",
+      "name": "Red",
+      "sprite": "red-gen3"
+    },
+    "location": {
+      "id": "mt-silver",
+      "name": "Mt. Silver"
+    },
+    "ruleset": "gen3",
+    "strategy": "draft",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2026-11-01"
+    }
+  },
+  {
+    "id": "summit-hail",
+    "version": 1,
+    "name": "Hailstorm at Mt. Silver",
+    "blurb": "Weekly twist: the battle starts in hail. Ice types shrug it off.",
+    "trainer": {
+      "id": "red",
+      "name": "Red",
+      "sprite": "red-gen3"
+    },
+    "location": {
+      "id": "mt-silver",
+      "name": "Mt. Silver"
+    },
+    "ruleset": "gen3",
+    "strategy": "random-n",
+    "teamSize": 6,
+    "modifiers": [
+      "startingWeather"
+    ],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2026-11-02",
+      "days": 7,
+      "slot": 4,
+      "of": 5
+    }
+  },
+  {
+    "id": "summit-inverse",
+    "version": 1,
+    "name": "Inverse battle at Mt. Silver",
+    "blurb": "Weekly twist: the type chart is upside down. Super effective becomes not very effective.",
+    "trainer": {
+      "id": "red",
+      "name": "Red",
+      "sprite": "red-gen3"
+    },
+    "location": {
+      "id": "mt-silver",
+      "name": "Mt. Silver"
+    },
+    "ruleset": "gen3",
+    "strategy": "random-n",
+    "teamSize": 6,
+    "modifiers": [
+      "inverse"
+    ],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2026-11-02",
+      "days": 7,
+      "slot": 0,
+      "of": 5
+    }
+  },
+  {
+    "id": "summit-lance",
+    "version": 1,
+    "name": "Lance at Dragon's Den",
+    "blurb": "Trainer of the week: six drawn by role against Lance and his dragons.",
+    "trainer": {
+      "id": "lance",
+      "name": "Lance",
+      "sprite": "lance-gen3"
+    },
+    "location": {
+      "id": "dragons-den",
+      "name": "Dragon's Den"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2026-11-02",
+      "days": 7,
+      "slot": 0,
+      "of": 4
+    }
+  },
+  {
+    "id": "summit-little-cup",
+    "version": 1,
+    "name": "Little Cup on Route 30",
+    "blurb": "Weekly twist: level 5 Pokémon that have not evolved yet, against a youngster who means it.",
+    "trainer": {
+      "id": "joey",
+      "name": "Youngster Joey",
+      "sprite": "youngster-gen3"
+    },
+    "location": {
+      "id": "route-30",
+      "name": "Route 30"
+    },
+    "ruleset": "gen3",
+    "strategy": "random-n",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2026-11-02",
+      "days": 7,
+      "slot": 1,
+      "of": 5
+    }
+  },
+  {
+    "id": "summit-monotype",
+    "version": 1,
+    "name": "Water week at Mt. Silver",
+    "blurb": "Weekly twist: six Water types against Red.",
+    "trainer": {
+      "id": "red",
+      "name": "Red",
+      "sprite": "red-gen3"
+    },
+    "location": {
+      "id": "mt-silver",
+      "name": "Mt. Silver"
+    },
+    "ruleset": "gen3",
+    "strategy": "themed",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2026-11-02",
+      "days": 7,
+      "slot": 2,
+      "of": 5
+    }
+  },
+  {
+    "id": "summit-random",
+    "version": 1,
+    "name": "Random rematch at Mt. Silver",
+    "blurb": "Weekly twist: Red leaves his usual team at home and brings six random Pokémon too.",
+    "trainer": {
+      "id": "red",
+      "name": "Red",
+      "sprite": "red-gen3"
+    },
+    "location": {
+      "id": "mt-silver",
+      "name": "Mt. Silver"
+    },
+    "ruleset": "gen3",
+    "strategy": "random-n",
+    "teamSize": 6,
+    "modifiers": [
+      "randomFoe"
+    ],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2026-11-02",
+      "days": 7,
+      "slot": 3,
+      "of": 5
+    }
+  },
+  {
+    "id": "summit-steven",
+    "version": 1,
+    "name": "Steven at Granite Cave",
+    "blurb": "Trainer of the week: break through Steven's wall of steel.",
+    "trainer": {
+      "id": "steven",
+      "name": "Steven",
+      "sprite": "steven"
+    },
+    "location": {
+      "id": "granite-cave",
+      "name": "Granite Cave"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2026-11-02",
+      "days": 7,
+      "slot": 1,
+      "of": 4
+    }
+  },
+  {
+    "id": "summit-wallace",
+    "version": 1,
+    "name": "Wallace at Sootopolis City",
+    "blurb": "Trainer of the week: survive Wallace's rain-fed water team.",
+    "trainer": {
+      "id": "wallace",
+      "name": "Wallace",
+      "sprite": "wallace"
+    },
+    "location": {
+      "id": "sootopolis",
+      "name": "Sootopolis City"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2026-11-02",
+      "days": 7,
+      "slot": 2,
+      "of": 4
+    }
+  }
+]

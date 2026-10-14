@@ -5,6 +5,8 @@
     { "path": "./packages/analytics" },
     { "path": "./packages/db" },
     { "path": "./packages/engine-core" },
+    { "path": "./packages/battle-engine" },
+    { "path": "./packages/game-summit" },
     { "path": "./packages/game-stitch" },
     { "path": "./packages/game-weave" },
     { "path": "./packages/game-quilt" },

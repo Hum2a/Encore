@@ -1,0 +1,23 @@
+{
+  "kind": "location",
+  "id": "dragons-den",
+  "version": 1,
+  "name": "Dragon's Den",
+  "blurb": "A shrine on a dark lake where dragon tamers are tested.",
+  "stage": "cave",
+  "palette": {
+    "sky": "#141c2b",
+    "horizon": "#2b3d55",
+    "ground": "#3d5a6e",
+    "accent": "#d1a23a",
+    "ink": "#eaf1f7"
+  },
+  "overlays": [
+    {
+      "kind": "fog",
+      "intensity": "light",
+      "reducedMotion": "static"
+    }
+  ],
+  "hash": "0eb6107ef774f6"
+}

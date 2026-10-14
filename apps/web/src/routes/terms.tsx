@@ -1,5 +1,10 @@
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { BrandHomeLink } from '../components/brand-home-link.js';
+
+const SummitCredits = lazy(() =>
+  import('../games/summit/summit-credits.js').then((m) => ({ default: m.SummitCredits })),
+);
 
 export function TermsPage() {
   return (
@@ -38,6 +43,9 @@ export function TermsPage() {
           </Link>{' '}
           page.
         </p>
+        <Suspense fallback={null}>
+          <SummitCredits />
+        </Suspense>
       </div>
     </div>
   );

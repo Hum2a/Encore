@@ -1,0 +1,253 @@
+import { glyphGameModule, type GlyphPlayState } from '@encore/game-glyph';
+import type { AnyGameModule } from '@encore/engine-core';
+import {
+  practiceToday,
+  summitGameModule,
+  type SummitPlayState,
+  type SummitPuzzle,
+} from '@encore/game-summit';
+import { practiceSeed } from '@encore/engine-core';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { getHostAdapter, loadHostAdapter, type HostContext, type PersistedState } from './index.js';
+
+function ctx(overrides: Partial<HostContext> = {}): HostContext {
+  return {
+    gameId: 'stitch',
+    mode: 'daily',
+    date: '2026-11-02',
+    difficulty: 'easy',
+    practiceToken: null,
+    searchParams: new URLSearchParams(),
+    ...overrides,
+  };
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe('getHostAdapter', () => {
+  it('maps every game family to its adapter', () => {
+    expect(getHostAdapter('kinship').counters).toBeTypeOf('function');
+    expect(getHostAdapter('glyph-duo').rejectReason).toBeTypeOf('function');
+    expect(getHostAdapter('summit').ownsResult).toBe(true);
+    expect(getHostAdapter('stitch').shareText).toBeTypeOf('function');
+    expect(getHostAdapter('needle').catalogue).toBe(true);
+    expect(getHostAdapter('stub').catalogue).toBe(false);
+  });
+
+  it('keeps each game default difficulty', () => {
+    expect(getHostAdapter('stitch').defaultDifficulty(null)).toBe('easy');
+    expect(getHostAdapter('stitch').defaultDifficulty('hard')).toBe('hard');
+    expect(getHostAdapter('glyph').defaultDifficulty(null)).toBe('easy');
+    expect(getHostAdapter('stub').defaultDifficulty(null)).toBe('medium');
+    expect(getHostAdapter('kinship').defaultDifficulty('expert')).toBe('easy');
+    expect(getHostAdapter('kinship').defaultDifficulty('hard')).toBe('hard');
+    expect(getHostAdapter('summit').defaultDifficulty('hard')).toBe('medium');
+  });
+});
+
+describe('Kinship adapter', () => {
+  const kinship = getHostAdapter('kinship');
+
+  it('keeps per-difficulty archive and practice keys', () => {
+    const base = { gameId: 'kinship', difficulty: 'hard' };
+    expect(kinship.storageKey!(ctx({ ...base, mode: 'archive' }))).toBe(
+      'kinship:archive:2026-11-02:hard',
+    );
+    expect(kinship.storageKey!(ctx({ ...base, mode: 'practice', date: undefined }))).toBe(
+      'kinship:practice:hard',
+    );
+    expect(kinship.storageKey!(ctx({ ...base, mode: 'daily' }))).toBeNull();
+  });
+
+  it('navigates difficulty changes and sends Next to random practice', () => {
+    const named = ctx({ gameId: 'kinship', mode: 'practice', practiceToken: 'abc' });
+    expect(kinship.difficultyChange!('hard', named)).toEqual({
+      navigate: '/kinship/practice?difficulty=hard',
+    });
+    expect(kinship.difficultyChange!('hard', ctx({ gameId: 'kinship' }))).toBe('query');
+    expect(kinship.nextIsRandomPractice!(named)).toBe(true);
+    expect(
+      kinship.nextIsRandomPractice!({ ...named, practiceToken: 'kinship-cat-v1-easy-0001' }),
+    ).toBe(false);
+  });
+
+  it('counts guesses and hints', () => {
+    expect(kinship.counters!({ guesses: [1, 2, 3], hints: ['a'] })).toEqual({
+      moves: 3,
+      hints: 1,
+    });
+  });
+});
+
+describe('Glyph adapter', () => {
+  const glyph = getHostAdapter('glyph');
+  const mod = glyphGameModule as unknown as AnyGameModule;
+  const { puzzle } = mod.generate({ seed: 'host-adapter', difficulty: 'easy' });
+
+  it('shows only typed rejection reasons and picks move sounds', () => {
+    expect(glyph.rejectReason!('short')).toBe('short');
+    expect(glyph.rejectReason!('over')).toBeNull();
+    expect(glyph.moveSfx!({ type: 'type' }, false)).toBe('move');
+    expect(glyph.moveSfx!({ type: 'submit' }, false)).toBe('word');
+    expect(glyph.moveSfx!({ type: 'submit' }, true)).toBeNull();
+  });
+
+  it('applies hard mode only before the first guess', () => {
+    const fresh = mod.init(puzzle);
+    const hard = glyph.prepareState!(mod, fresh, {
+      hardMode: true,
+      mode: 'daily',
+    }) as GlyphPlayState;
+    expect(hard.hardMode).toBe(true);
+    expect(glyph.prepareState!(mod, fresh, { hardMode: false, mode: 'daily' })).toBe(fresh);
+  });
+
+  it('validates saves and uses a staff override for dailies', async () => {
+    const state = mod.init(puzzle);
+    expect(
+      glyph.validateSaved({ puzzle, playState: state, difficulty: 'easy', elapsedMs: 0 }),
+    ).toBe(true);
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ encodedPuzzle: mod.encode(puzzle) }),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const loaded = await glyph.loadPuzzle!({
+      ...ctx({ gameId: 'glyph' }),
+      mod,
+      token: 't',
+      generate: vi.fn(),
+    });
+    expect(loaded?.puzzle).toEqual(puzzle);
+    expect(
+      await glyph.loadPuzzle!({
+        ...ctx({ gameId: 'glyph', mode: 'practice' }),
+        mod,
+        token: 't',
+        generate: vi.fn(),
+      }),
+    ).toBeNull();
+  });
+});
+
+describe('Stitch share text', () => {
+  it('is only offered once solved', () => {
+    const share = getHostAdapter('stitch').shareText!;
+    const input = {
+      ...ctx({ difficulty: 'medium' }),
+      playState: {},
+      elapsedMs: 75_000,
+      hintsUsed: 1,
+      currentStreak: 3,
+    };
+    expect(share({ ...input, solved: false })).toBeUndefined();
+    expect(share({ ...input, solved: true })).toBe(
+      'Encore Stitch · 2026-11-02\n6×6 · 1:15 · streak 3 · 1 hint',
+    );
+  });
+});
+
+describe('Summit adapter', () => {
+  const summit = getHostAdapter('summit');
+  const mod = summitGameModule as unknown as AnyGameModule;
+  const daily = summitGameModule.generate({
+    seed: 'host-daily',
+    difficulty: 'medium',
+    date: '2026-11-02',
+  }).puzzle;
+  const save = (playState: unknown, puzzle: unknown = daily): PersistedState => ({
+    puzzle,
+    playState,
+    difficulty: 'medium',
+    elapsedMs: 0,
+    date: '2026-11-02',
+  });
+
+  it('keys practice-today saves by day and resumes unfinished dailies from the archive', () => {
+    const today = ctx({
+      gameId: 'summit',
+      mode: 'practice',
+      searchParams: new URLSearchParams('today=2026-11-02'),
+    });
+    expect(summit.storageKey!(today)).toBe('summit:practice:today:2026-11-02');
+    expect(summit.storageKey!(ctx({ gameId: 'summit', mode: 'practice' }))).toBeNull();
+    expect(summit.fallbackKeys!(ctx({ gameId: 'summit', mode: 'archive' }))).toEqual([
+      'summit:daily:2026-11-02:medium',
+    ]);
+    const lead = summitGameModule.init(daily);
+    const over = summitGameModule.applyMove(
+      summitGameModule.applyMove(lead, { type: 'start' }).state,
+      { type: 'forfeit' },
+    ).state;
+    expect(summit.adoptFallback!(save(lead))).toBe(true);
+    expect(summit.adoptFallback!(save(over))).toBe(false);
+  });
+
+  it('blocks today and later in the archive', () => {
+    const archive = (date: string) => ctx({ gameId: 'summit', mode: 'archive', date });
+    expect(summit.blockedReason!(archive('2026-11-02'), '2026-11-02')).toMatch(/archive/);
+    expect(summit.blockedReason!(archive('2026-11-03'), '2026-11-02')).toMatch(/archive/);
+    expect(summit.blockedReason!(archive('2026-11-01'), '2026-11-02')).toBeNull();
+    expect(summit.blockedReason!(ctx({ gameId: 'summit' }), '2026-11-02')).toBeNull();
+  });
+
+  it('starts the play at Start battle and rolls the day only before it', () => {
+    const lead = summitGameModule.init(daily);
+    const battle = summitGameModule.applyMove(lead, { type: 'start' }).state;
+    expect(summit.playStarted!(lead)).toBe(false);
+    expect(summit.playStarted!(battle)).toBe(true);
+    expect(summit.canRollDate!(lead)).toBe(true);
+    expect(summit.canRollDate!(battle)).toBe(false);
+    expect(summit.counters!(battle)).toEqual({ moves: 0, hints: 0 });
+  });
+
+  it('validates saves against frozen content and the journal check', async () => {
+    const full = await loadHostAdapter('summit');
+    const lead = summitGameModule.init(daily);
+    expect(full.validateSaved(save(lead))).toBe(true);
+    expect(full.validateSaved(save({ ...lead, turns: 'nope' }))).toBe(false);
+    const foreign = { ...daily, teamSetIds: ['missingno', ...daily.teamSetIds.slice(1)] };
+    expect(full.validateSaved(save(summitGameModule.init(foreign as SummitPuzzle), foreign))).toBe(
+      false,
+    );
+  });
+
+  it('builds practice-today from the daily team on fresh seeds', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false }));
+    const full = await loadHostAdapter('summit');
+    const generate = vi.fn().mockResolvedValue({ puzzle: daily, solution: null });
+    const loaded = await full.loadPuzzle!({
+      ...ctx({
+        gameId: 'summit',
+        mode: 'practice',
+        date: undefined,
+        difficulty: 'medium',
+        searchParams: new URLSearchParams('today=2026-11-02'),
+      }),
+      mod,
+      token: 'tok',
+      generate,
+    });
+    expect(generate).toHaveBeenCalledWith({
+      seed: 'tok',
+      difficulty: 'medium',
+      mode: 'daily',
+      date: '2026-11-02',
+    });
+    expect(loaded?.puzzle).toEqual(practiceToday(daily, practiceSeed('summit', '2026-11-02:tok')));
+  });
+
+  it('sends the battle payload only for finished attempts', async () => {
+    const full = await loadHostAdapter('summit');
+    const battle = summitGameModule.applyMove(summitGameModule.init(daily), {
+      type: 'start',
+    }).state;
+    expect(full.completionExtras!(battle)).toBeNull();
+    const over = summitGameModule.applyMove(battle, { type: 'forfeit' }).state as SummitPlayState;
+    expect(full.completionExtras!(over)).toMatchObject({
+      battle: { outcome: 'lost', forfeited: true },
+    });
+  });
+});

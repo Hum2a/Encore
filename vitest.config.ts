@@ -10,6 +10,8 @@ export default defineConfig({
       'packages/analytics',
       'packages/db',
       'packages/engine-core',
+      'packages/battle-engine',
+      'packages/game-summit',
       'packages/game-stitch',
       'packages/game-weave',
       'packages/game-quilt',

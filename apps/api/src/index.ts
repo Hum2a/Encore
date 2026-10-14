@@ -22,14 +22,17 @@ import { accountsEnabled, webOrigin } from './env.js';
 import { signValue, verifySignedValue } from './lib/crypto.js';
 import { allowedOrigins, requireSigningSecrets, sessionSecret } from './lib/secrets.js';
 import { serveStaticAsset } from './lib/serve-static-asset.js';
+import { serveSummit } from './lib/summit-meta.js';
 import { createDbPool, insertSession } from './db/client.js';
 import type { Pool } from '@neondatabase/serverless';
 import { requireDb, requireSession } from './middleware/session.js';
 import { rateLimitAuth, rateLimitPlays } from './middleware/rate-limit.js';
 import { securityHeaders } from './middleware/security-headers.js';
 import { startPlay, completePlay, failPlay, getPlayById } from './services/plays.js';
+import { BattleRejected } from './services/summit-battles.js';
+import { fetchSummitOverride } from './services/summit-dailies.js';
 import { getStats, getArchive } from './services/stats.js';
-import { fetchDailyPuzzle, fetchPracticePuzzle } from './services/puzzles.js';
+import { fetchDailyPuzzle, fetchPracticePuzzle, isSummitChallengeId } from './services/puzzles.js';
 import { fetchGlyphOverride } from './services/glyph-dailies.js';
 import { isGlyphGameId } from '@encore/game-glyph';
 import { ClaimConflictError, claimSession } from './services/auth.js';
@@ -40,6 +43,7 @@ import { contactRoutes } from './routes/contact.js';
 import { accountRoutes } from './routes/account.js';
 import { billingRoutes } from './routes/billing.js';
 import { friendsRoutes, leaderboardRoutes } from './routes/leaderboard.js';
+import { summitRoutes } from './routes/summit.js';
 import { syncBootstrapRole } from './services/roles.js';
 import { ingestAnalytics, mergeVisitorToUser } from './services/analytics-ingest.js';
 import { runScheduledJobs } from './services/auth-jobs.js';
@@ -84,6 +88,9 @@ app.use('*', securityHeaders);
 
 /** Hashed Vite chunks — never SPA-fallback to HTML (immutable CDN poison). */
 app.on(['GET', 'HEAD'], '/assets/*', (c) => serveStaticAsset(c.req.raw, c.env.ASSETS));
+
+/** Summit pages get their own title and social card (crawlers do not run JS). */
+app.on(['GET', 'HEAD'], ['/summit', '/summit/*'], (c) => serveSummit(c.req.raw, c.env.ASSETS));
 
 async function issuePlaySessionCookie(
   c: { req: { url: string }; header: (...args: never[]) => unknown },
@@ -273,7 +280,7 @@ app.post('/v1/plays', async (c) => {
     return c.json(body);
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Play failed';
-    return c.json({ error: message }, 404);
+    return c.json({ error: message }, err instanceof BattleRejected ? 400 : 404);
   }
 });
 
@@ -312,6 +319,17 @@ app.get('/v1/puzzles/:game', async (c) => {
       return c.json(puzzle);
     }
     return c.json({ error: 'mode+date required for Glyph dailies' }, 400);
+  }
+
+  // Summit: a staff override (summit_daily_overrides); 404 means the client generates.
+  // Practice never comes from the pool (it rerolls seeds client-side).
+  if (isSummitChallengeId(gameId)) {
+    if ((mode === 'daily' || mode === 'archive') && date) {
+      const puzzle = await fetchSummitOverride(db, sessionId, userId, gameId, date);
+      if (!puzzle) return c.json({ error: 'No daily override' }, 404);
+      return c.json(puzzle);
+    }
+    return c.json({ error: 'mode+date required for Summit dailies' }, 400);
   }
 
   if (mode === 'practice' && token) {
@@ -450,6 +468,7 @@ app.route('/v1/billing', billingRoutes);
 app.route('/v1/contact', contactRoutes);
 app.route('/v1/leaderboard', leaderboardRoutes);
 app.route('/v1/friends', friendsRoutes);
+app.route('/v1/summit', summitRoutes);
 app.route('/v1/admin', adminRoutes);
 
 const worker = Object.assign(app, {

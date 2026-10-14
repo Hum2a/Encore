@@ -1,0 +1,36 @@
+/*
+ * Summit "gba-classic" skin: layered on the encore tokens (the skin class
+ * list is "summit-skin--encore summit-skin--gba-classic"), so it only
+ * overrides what changes. Handheld-era chrome: square corners, a framed
+ * text box, a monospace UI face and bold HP colours. Own palette.
+ */
+.summit-skin--gba-classic {
+  --summit-font-ui: ui-monospace, 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+  --summit-font-display: ui-monospace, 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+  --summit-radius: 3px;
+  --summit-radius-pill: 4px;
+  --summit-surface: #f7f7f2;
+  --summit-surface-raised: #ecebe2;
+  --summit-border: #3b4a63;
+  --summit-accent: #2f5d8c;
+
+  --summit-hp-track: #3a3f47;
+  --summit-hp-high: #2fbf3f;
+  --summit-hp-mid: #f2b400;
+  --summit-hp-low: #e8402c;
+  --summit-hp-box-bg: #f7f7f2;
+
+  --summit-text-bg: #f7f7f2;
+  --summit-text-ink: #2b2b2b;
+  --summit-text-border: #4a6f8f;
+  --summit-menu-bg: #f7f7f2;
+  --summit-menu-border: #3b4a63;
+  --summit-pip-standing: #2fbf3f;
+  --summit-pip-down: #6b6f78;
+}
+.summit-skin--gba-classic .summit-textbox,
+.summit-skin--gba-classic .summit-hpbox {
+  box-shadow:
+    inset 0 0 0 2px #f7f7f2,
+    inset 0 0 0 4px var(--summit-text-border);
+}

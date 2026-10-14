@@ -49,6 +49,11 @@ export const BETA_FLAGS: readonly BetaFlagDef[] = [
     description: 'Needle early access (category guess)',
     status: 'beta',
   },
+  {
+    id: 'catalog.summit',
+    description: 'Summit Pokémon battle daily',
+    status: 'beta',
+  },
 ];
 
 export const betaFlagIdSchema = z.string().min(1).max(128);

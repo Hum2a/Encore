@@ -1,0 +1,53 @@
+Skarmory @ Leftovers
+Ability: Keen Eye
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Spikes
+- Drill Peck
+- Toxic
+- Roar
+
+Claydol @ Leftovers
+Ability: Levitate
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Earthquake
+- Psychic
+- Reflect
+- Explosion
+
+Aggron @ Choice Band
+Ability: Rock Head
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Double-Edge
+- Earthquake
+- Rock Slide
+- Iron Tail
+
+Steelix @ Leftovers
+Ability: Rock Head
+EVs: 252 HP / 252 Atk / 4 Def
+Adamant Nature
+- Earthquake
+- Iron Tail
+- Explosion
+- Roar
+
+Scizor @ Leftovers
+Ability: Swarm
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Swords Dance
+- Steel Wing
+- Silver Wind
+- Quick Attack
+
+Metagross @ Leftovers
+Ability: Clear Body
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Meteor Mash
+- Earthquake
+- Explosion
+- Agility

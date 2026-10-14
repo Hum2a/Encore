@@ -53,6 +53,8 @@ This build includes all gameplay and existing Encore platform integration. It do
 
 ## Verification record: 9 October 2026
 
+The 11 October expansion adds the complete accepted Animalia guess library from the pinned GBIF bulk release, including scientific-only names and synonyms. Source assets are loaded on demand, with authenticated records retained in saves. Original v1 answers and catalogue ids remain unchanged. The redesigned diagram adds compact branch points, curved colour gradients, animated reflow, automatic mystery-branch focus, pan, zoom and keyboard controls. See ADR 0023 for the full library architecture and source/version boundaries.
+
 The production build succeeds across all 18 workspaces, and TypeScript checking passes. The full unit suite passed all 72 test files (325 passed, 3 skipped). A subsequent saved-hint validation regression also passes; the final Kinship engine suite has 28 passing tests. The dedicated RLS check passes all 11 tests. Rules and ignore drift checks pass, and new/touched code passes focused lint and formatting checks.
 
 All 16 Kinship browser tests pass on mobile and desktop, covering public access, scientific/common search, duplicate rejection, pointer hit targets, tree/table, hints, saved losses, result counts, catalogue/random Next navigation, difficulty URLs, spoiler boundaries and axe accessibility. Platform HTTP responses are mocked in these tests; they do not certify production account or database configuration.

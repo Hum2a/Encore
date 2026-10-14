@@ -61,6 +61,17 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
       },
     },
+    // Summit battle determinism across browser engines (section 14); only that spec.
+    {
+      name: 'firefox',
+      testMatch: /summit-determinism\.spec\.ts/,
+      use: { ...devices['Desktop Firefox'] },
+    },
+    {
+      name: 'webkit',
+      testMatch: /summit-determinism\.spec\.ts/,
+      use: { ...devices['Desktop Safari'] },
+    },
   ],
   webServer: [
     {

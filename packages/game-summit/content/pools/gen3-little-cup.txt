@@ -1,0 +1,141 @@
+# id: gen3-little-cup | ruleset: gen3 | version: 1 | name: Little Cup
+
+Abra @ Twisted Spoon
+Ability: Synchronize
+Level: 5
+EVs: 252 SpA / 252 Spe
+Timid Nature
+- Psychic
+- Shadow Ball
+- Fire Punch
+- Thunder Punch
+
+Gastly @ Leftovers
+Ability: Levitate
+Level: 5
+EVs: 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Thunderbolt
+- Psychic
+- Hypnosis
+
+Machop @ Leftovers
+Ability: Guts
+Level: 5
+EVs: 252 Atk / 252 Spe
+Adamant Nature
+- Brick Break
+- Earthquake
+- Bulk Up
+- Focus Punch
+
+Larvitar @ Leftovers
+Ability: Guts
+Level: 5
+EVs: 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Earthquake
+- Brick Break
+- Substitute
+
+Elekid @ Leftovers
+Ability: Static
+Level: 5
+EVs: 252 SpA / 252 Spe
+Hasty Nature
+- Thunderbolt
+- Ice Punch
+- Fire Punch
+- Cross Chop
+
+Chinchou @ Leftovers
+Ability: Volt Absorb
+Level: 5
+EVs: 252 HP / 252 SpA
+Modest Nature
+- Surf
+- Thunderbolt
+- Ice Beam
+- Thunder Wave
+
+Staryu @ Leftovers
+Ability: Natural Cure
+Level: 5
+EVs: 252 SpA / 252 Spe
+Timid Nature
+- Surf
+- Thunderbolt
+- Ice Beam
+- Toxic
+
+Houndour @ Charcoal
+Ability: Flash Fire
+Level: 5
+EVs: 252 SpA / 252 Spe
+Timid Nature
+- Flamethrower
+- Shadow Ball
+- Pursuit
+- Toxic
+
+Bulbasaur @ Leftovers
+Ability: Overgrow
+Level: 5
+EVs: 252 HP / 252 SpA
+Modest Nature
+- Giga Drain
+- Sludge Bomb
+- Swords Dance
+- Toxic
+
+Charmander @ Charcoal
+Ability: Blaze
+Level: 5
+EVs: 252 Atk / 252 Spe
+Hasty Nature
+- Flamethrower
+- Dragon Claw
+- Aerial Ace
+- Iron Tail
+
+Squirtle @ Leftovers
+Ability: Torrent
+Level: 5
+EVs: 252 HP / 252 Def
+Bold Nature
+- Surf
+- Ice Beam
+- Toxic
+- Haze
+
+Aron @ Leftovers
+Ability: Rock Head
+Level: 5
+EVs: 252 Atk / 252 Spe
+Adamant Nature
+- Double-Edge
+- Iron Tail
+- Earthquake
+- Rock Slide
+
+Snubbull @ Leftovers
+Ability: Intimidate
+Level: 5
+EVs: 252 HP / 252 Atk
+Adamant Nature
+- Body Slam
+- Shadow Ball
+- Earthquake
+- Thunder Wave
+
+Snorunt @ Leftovers
+Ability: Inner Focus
+Level: 5
+EVs: 252 SpA / 252 Spe
+Modest Nature
+- Ice Beam
+- Shadow Ball
+- Spikes
+- Toxic

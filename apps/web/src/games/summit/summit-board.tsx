@@ -1,0 +1,554 @@
+import {
+  SUMMIT_BADGES,
+  shinyDaySlot,
+  battlePuzzle,
+  battleScore,
+  voluntarySwitchCount,
+  coachAdvice,
+  getRuleset,
+  encodeReplayLink,
+  puzzleContext,
+  resultFromState,
+  summitContent,
+  hallOfFameEntry,
+  summitShareCard,
+  summitShareText,
+  type SummitMove,
+  type SummitPlayState,
+  type SummitPuzzle,
+} from '@encore/game-summit';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { SummitDayStats } from '@encore/shared';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { track } from '../../lib/analytics.js';
+import { challengeLink, challengeVerdict, parseChallenge } from '../../lib/summit-challenge.js';
+import { fetchSummitDayStats } from '../../lib/leaderboard-api.js';
+import { useSummitPrefs } from '../../lib/game-prefs.js';
+import { dailyPlayStateKey, playStateKey } from '../../lib/play-state-db.js';
+import { subscribeSummitSyncNotices, takeSummitSyncNotice } from '../../lib/progress-sync.js';
+import type { GameBoardProps } from '../registry.js';
+import { BattlePanel } from './battle-panel.js';
+import { CoachPanel } from './coach-panel.js';
+import { ShinySlotContext } from './shiny-context.js';
+import { DraftPicker } from './draft-picker.js';
+import { BattleReportSheet } from './battle-report.js';
+import { PreBattle } from './pre-battle.js';
+import { ReplayViewer } from './replay-viewer.js';
+import { SummitSkinProvider } from './slots/index.js';
+import { useSkin } from './slots/registry.js';
+import { topPercent } from './leaderboard-helpers.js';
+import { TodayStatsPanel } from './today-stats.js';
+import { lockMessage, SUMMIT_HOW_TO, summitBattleEndProps } from './summit-helpers.js';
+import { SummitHub } from './summit-hub.js';
+import { useBattle } from './use-battle.js';
+import { useBattleFeedback } from './use-battle-feedback.js';
+import { HallOfFameParade } from './hall-of-fame.js';
+import { loadHallOfFame, recordHallOfFame } from './hall-of-fame-store.js';
+import { recordLocalBadges } from './badges-store.js';
+
+type Pip = 'standing' | 'down' | 'unknown';
+
+/** Unknown protocol kinds already reported this session. */
+const reportedProtocolKinds = new Set<string>();
+
+/**
+ * Shows a notice when account sync replaced this battle with the copy from
+ * another device (divergent journals keep the server copy).
+ */
+function useSyncNotice(storageKey: string | null): boolean {
+  const [replaced, setReplaced] = useState(false);
+  useEffect(() => {
+    if (!storageKey) return;
+    const check = () => {
+      if (takeSummitSyncNotice(storageKey)) setReplaced(true);
+    };
+    check();
+    return subscribeSummitSyncNotices(check);
+  }, [storageKey]);
+  return replaced;
+}
+
+function SummitBoardInner(props: GameBoardProps) {
+  const puzzle = props.puzzle as SummitPuzzle;
+  const playState = props.playState as SummitPlayState;
+  const gameId = props.gameId ?? puzzle.challengeId;
+  const mode = props.mode ?? 'daily';
+  const date = props.date ?? null;
+  const practice = mode === 'practice';
+  const { slots } = useSkin();
+  const { prefs } = useSummitPrefs();
+  const navigate = useNavigate();
+  // Draft days fight with the kept sets; every other day this is the puzzle.
+  const fightPuzzle = useMemo(
+    () => battlePuzzle({ puzzle, ...(playState.drafted ? { drafted: playState.drafted } : {}) }),
+    [puzzle, playState.drafted],
+  );
+  const context = useMemo(() => puzzleContext(summitContent, fightPuzzle), [fightPuzzle]);
+  const offer = useMemo(
+    () => (playState.draftPick ? puzzleContext(summitContent, puzzle).team : null),
+    [puzzle, playState.draftPick],
+  );
+  const [drafting, setDrafting] = useState(false);
+  const setName = useCallback(
+    (id: string) => {
+      const set = context.pool.sets.find((s) => s.id === id);
+      return set ? (set.name ?? set.species) : id;
+    },
+    [context],
+  );
+  const onMove = props.onMove as (move: SummitMove) => boolean | void;
+
+  const battle = useBattle({
+    puzzle: fightPuzzle,
+    playState,
+    onMove,
+    trainerName: context.trainer.name,
+    queue: { textSpeed: prefs.textSpeed, autoAdvance: prefs.autoAdvance },
+    lockKey: mode === 'daily' && date ? `encore:summit:${gameId}:${date}` : null,
+    forecast: prefs.damageRanges,
+    onEngineLoaded: (ms) => track('summit_engine_loaded', { gameId, mode, ms }),
+    onError: (fault) => track('summit_worker_error', { gameId, mode, code: fault.code }),
+    onVoid: (code) => track('summit_replay_rejected', { gameId, mode, code }),
+    onUnknownProtocol: (kind) => {
+      if (reportedProtocolKinds.has(kind)) return;
+      reportedProtocolKinds.add(kind);
+      track('battle_unknown_protocol', { gameId, kind });
+    },
+  });
+
+  useBattleFeedback(battle.queue.state.current, battle.queue.playing, prefs);
+
+  // One battle_end per attempt that finishes while this board is open; wins
+  // also enter the Hall of Fame (and get the parade).
+  const phaseRef = useRef(playState.phase);
+  const [freshWin, setFreshWin] = useState(false);
+  const [newBadges, setNewBadges] = useState<string[]>([]);
+  useEffect(() => {
+    const previous = phaseRef.current;
+    phaseRef.current = playState.phase;
+    if (previous !== 'battle' || playState.phase !== 'over') return;
+    const props = summitBattleEndProps(playState);
+    if (props) track('summit_battle_end', { gameId, mode, ...props });
+    const entry = hallOfFameEntry(playState, {
+      mode,
+      day: practice ? null : date,
+      wonAt: new Date().toISOString(),
+    });
+    if (entry) {
+      recordHallOfFame(entry);
+      setFreshWin(true);
+    }
+    // Official results earn badges (the server awards signed-in players too).
+    const result = resultFromState(playState);
+    if (!practice && result) {
+      const won = loadHallOfFame()
+        .filter((e) => e.mode !== 'practice')
+        .map((e) => e.challengeId);
+      setNewBadges(
+        recordLocalBadges(
+          gameId,
+          {
+            ...result,
+            switches: voluntarySwitchCount(playState),
+            teamSize: battlePuzzle(playState).teamSetIds.length,
+          },
+          won,
+        ).map((b) => b.id),
+      );
+    }
+  }, [playState, gameId, mode, practice, date]);
+  const parade = useMemo(
+    () =>
+      [playState.lead, ...context.team.map((_, i) => i).filter((i) => i !== playState.lead)].map(
+        (slot) => ({ species: context.team[slot]!.species, lead: slot === playState.lead }),
+      ),
+    [context, playState.lead],
+  );
+
+  const syncKey =
+    mode === 'daily' && date
+      ? dailyPlayStateKey(gameId, date, 'medium')
+      : mode === 'archive' && date
+        ? playStateKey(gameId, `archive:${date}`)
+        : null;
+  const replacedBySync = useSyncNotice(syncKey);
+  const [searchParams] = useSearchParams();
+  // A friend's challenge applies to the same battle (that day's daily or archive date).
+  const challenge = useMemo(() => {
+    const parsed = parseChallenge(searchParams);
+    return parsed && !practice && parsed.day === date ? parsed : null;
+  }, [searchParams, practice, date]);
+
+  const [entered, setEntered] = useState(mode !== 'daily' || playState.phase !== 'lead');
+  const [resultOpen, setResultOpen] = useState(false);
+  const [replayOpen, setReplayOpen] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
+  const [copied, setCopied] = useState<string | null>(null);
+  const [dayStats, setDayStats] = useState<SummitDayStats | null>(null);
+
+  // Official dailies: percentile and rank once the result has been recorded.
+  const officialOver = mode === 'daily' && Boolean(date) && playState.phase === 'over';
+  useEffect(() => {
+    if (!officialOver || !resultOpen || !date || playState.outcome === 'void') return;
+    let cancelled = false;
+    const load = (retries: number) => {
+      void fetchSummitDayStats(gameId, date)
+        .then((stats) => {
+          if (cancelled) return;
+          if (!stats.viewer && retries > 0) {
+            window.setTimeout(() => load(retries - 1), 1500);
+            return;
+          }
+          setDayStats(stats);
+        })
+        .catch(() => undefined);
+    };
+    load(2);
+    return () => {
+      cancelled = true;
+    };
+  }, [officialOver, resultOpen, gameId, date, playState.outcome]);
+  const onFinished = useCallback(() => setResultOpen(true), []);
+
+  const result = resultFromState(playState);
+  const score = result ? battleScore(result) : null;
+  const last = playState.turns[playState.turns.length - 1]?.snapshot ?? battle.snapshot;
+  const pips = (side: 'p' | 'r'): Pip[] =>
+    (last?.[side] ?? []).map((mon) => (mon.fainted ? 'down' : 'standing'));
+
+  const shareReplay = async () => {
+    const token = encodeReplayLink(playState);
+    if (!token) {
+      setCopied('This battle is too long for a replay link.');
+      return;
+    }
+    const url = `${window.location.origin}/${gameId}/replay/${token}`;
+    const note = mode === 'daily' ? ' It opens for others after today ends (00:00 UTC).' : '';
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(`Replay link copied.${note}`);
+    } catch {
+      setCopied(url);
+    }
+  };
+
+  const share = async () => {
+    const text = summitShareText(playState, {
+      day: practice ? 'Practice' : (date ?? 'Archive'),
+      url: `${window.location.origin}/${gameId}`,
+    });
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied('Result copied. Paste it anywhere.');
+    } catch {
+      setCopied(text);
+    }
+  };
+
+  const shareImage = async () => {
+    const day = practice ? 'Practice' : (date ?? 'Archive');
+    // Today's official six stay hidden (tiles), like the text share.
+    const card = summitShareCard(playState, { day, revealTeam: mode !== 'daily' });
+    const text = summitShareText(playState, { day, url: `${window.location.origin}/${gameId}` });
+    if (!card || !text) return;
+    try {
+      const { renderShareCard, shareCardImage } = await import('./share-card.js');
+      const blob = await renderShareCard(card);
+      const outcome = await shareCardImage(blob, text, `summit-${day.toLowerCase()}.png`);
+      if (outcome === 'downloaded') setCopied('Result image saved.');
+      track('summit_share_image', { gameId, mode, outcome });
+    } catch {
+      setCopied('The image could not be made. Use Share for the text instead.');
+    }
+  };
+
+  const syncNotice = replacedBySync ? (
+    <div className="summit-notice" role="alert">
+      <p>This battle was continued on another device, so that copy was kept. Reload to see it.</p>
+      <button
+        type="button"
+        className="summit-button encore-focus-ring"
+        onClick={() => window.location.reload()}
+      >
+        Reload
+      </button>
+    </div>
+  ) : null;
+
+  const challengeBanner = challenge ? (
+    <p className="summit-notice summit-challenge" role="status">
+      Challenge: beat {challenge.from ? `${challenge.from}'s` : 'a friend\u2019s'} Battle Score of{' '}
+      <strong>{challenge.beat}</strong> on this battle.
+    </p>
+  ) : null;
+
+  const challengeFriend = async () => {
+    if (!score || !date) return;
+    const link = challengeLink(window.location.origin, gameId, date, score.score);
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopied('Challenge link copied. Send it to a friend.');
+    } catch {
+      setCopied(link);
+    }
+  };
+
+  if (playState.phase === 'lead' && !entered) {
+    return (
+      <>
+        {challengeBanner}
+        <SummitHub
+          gameId={gameId}
+          date={date}
+          trainer={context.trainer}
+          location={context.location}
+          playState={playState}
+          onEnter={() => setEntered(true)}
+          howTo={SUMMIT_HOW_TO}
+          {...(playState.draftPick ? { enterLabel: 'See today’s offer' } : {})}
+        />
+      </>
+    );
+  }
+
+  if (playState.phase === 'lead' && offer && (!playState.drafted || drafting)) {
+    return (
+      <>
+        {syncNotice}
+        {challengeBanner}
+        <DraftPicker
+          offer={offer}
+          pick={playState.draftPick!}
+          initial={playState.drafted ?? []}
+          disabled={battle.readOnly}
+          onConfirm={(picks) => {
+            if (onMove({ type: 'draft', picks }) !== false) setDrafting(false);
+          }}
+        />
+      </>
+    );
+  }
+
+  if (playState.phase === 'lead') {
+    return (
+      <>
+        {syncNotice}
+        {challengeBanner}
+        {offer ? (
+          <button
+            type="button"
+            className="summit-button summit-button--quiet encore-focus-ring"
+            disabled={battle.readOnly || battle.busy}
+            onClick={() => setDrafting(true)}
+          >
+            Change your draft
+          </button>
+        ) : null}
+        {battle.readOnly ? (
+          <p className="summit-notice" role="status">
+            {lockMessage(battle.lock)}
+          </p>
+        ) : null}
+        <PreBattle
+          gameId={gameId}
+          team={context.team}
+          trainer={context.trainer}
+          ruleset={context.challenge.ruleset}
+          lead={playState.lead}
+          practice={practice}
+          archive={mode === 'archive'}
+          date={date}
+          disabled={battle.readOnly || battle.busy}
+          onLead={(slot) => {
+            if (onMove({ type: 'lead', idx: slot }) !== false) {
+              track('summit_lead_set', { gameId, mode, slot });
+            }
+          }}
+          onStart={() => {
+            track('summit_battle_start', { gameId, mode, lead: playState.lead });
+            void battle.start();
+          }}
+          coach={
+            <CoachPanel
+              advice={
+                playState.coached
+                  ? coachAdvice(
+                      context.team,
+                      context.trainer,
+                      getRuleset(context.challenge.ruleset).generation,
+                      context.challenge.modifiers,
+                    )
+                  : null
+              }
+              practice={practice}
+              disabled={battle.readOnly || battle.busy}
+              onAsk={() => {
+                if (onMove({ type: 'coach' }) !== false)
+                  track('summit_coach_used', { gameId, mode });
+              }}
+              onLead={(slot) => onMove({ type: 'lead', idx: slot })}
+            />
+          }
+        />
+      </>
+    );
+  }
+
+  const outcome = playState.outcome ?? 'lost';
+  return (
+    <>
+      {syncNotice}
+      {challengeBanner}
+      <BattlePanel
+        battle={battle}
+        playState={playState}
+        context={context}
+        practice={practice}
+        damageRanges={prefs.damageRanges}
+        onFinished={onFinished}
+      />
+      {playState.phase === 'over' && !resultOpen && !battle.queue.playing ? (
+        <button
+          type="button"
+          className="summit-button encore-focus-ring summit-panel__result"
+          onClick={() => setResultOpen(true)}
+        >
+          See result
+        </button>
+      ) : null}
+      {copied ? (
+        <p className="summit-notice" role="status">
+          {copied}
+        </p>
+      ) : null}
+      <slots.ResultSheet
+        open={resultOpen && playState.phase === 'over'}
+        outcome={outcome}
+        forfeited={playState.forfeited}
+        trainerName={context.trainer.name}
+        playerPips={pips('p')}
+        trainerPips={pips('r')}
+        left={result?.left ?? 0}
+        turns={result?.turns ?? last?.turn ?? 0}
+        score={score}
+        streak={null}
+        rankSlot={
+          <>
+            {newBadges.length ? (
+              <p className="summit-result__badges" role="status">
+                New badge{newBadges.length === 1 ? '' : 's'}:{' '}
+                {newBadges
+                  .map((id) => SUMMIT_BADGES.find((badge) => badge.id === id)?.name ?? id)
+                  .join(', ')}
+              </p>
+            ) : null}
+            {playState.outcome === 'won' && !playState.forfeited ? (
+              <>
+                <HallOfFameParade team={parade} animate={freshWin && prefs.animations} />
+                <p className="summit-result__hof">
+                  <Link to={`/${gameId}/hall-of-fame`} className="encore-focus-ring">
+                    See your Hall of Fame
+                  </Link>
+                </p>
+              </>
+            ) : null}
+            {challenge && score ? (
+              <p className="summit-result__challenge">{challengeVerdict(challenge, score.score)}</p>
+            ) : null}
+            {dayStats?.viewer ? (
+              <p className="summit-result__percentile">
+                {topPercent(dayStats.viewer.percentile)} of {dayStats.plays} official battle
+                {dayStats.plays === 1 ? '' : 's'} today
+                {dayStats.viewer.rank ? `, rank ${dayStats.viewer.rank}` : ''}.{' '}
+                <Link to={`/${gameId}/leaderboard`} className="encore-focus-ring">
+                  See the board
+                </Link>
+              </p>
+            ) : null}
+            {dayStats ? <TodayStatsPanel stats={dayStats} nameOf={setName} /> : null}
+          </>
+        }
+        practice={practice}
+        onShare={() => void share()}
+        onShareReplay={() => void shareReplay()}
+        onShareImage={() => void shareImage()}
+        {...(!practice && date && score ? { onChallenge: () => void challengeFriend() } : {})}
+        onReport={() => {
+          setResultOpen(false);
+          setReportOpen(true);
+        }}
+        onReplay={() => {
+          setResultOpen(false);
+          setReplayOpen(true);
+          track('summit_replay_viewed', { gameId, mode });
+        }}
+        {...(!practice && date
+          ? { onPractice: () => navigate(`/${gameId}/practice?today=${date}`) }
+          : {})}
+        {...(practice && battle.canUndo
+          ? {
+              onUndo: () => {
+                setResultOpen(false);
+                void battle.undo();
+              },
+            }
+          : {})}
+        {...(practice && props.onPlayAgain
+          ? {
+              onNewBattle: () => {
+                setResultOpen(false);
+                props.onPlayAgain?.();
+                navigate(`/${gameId}/practice`, { replace: true });
+              },
+            }
+          : {})}
+        onClose={() => setResultOpen(false)}
+      />
+      {replayOpen ? (
+        <ReplayViewer
+          playState={playState}
+          context={context}
+          onClose={() => setReplayOpen(false)}
+          onRejected={() => track('summit_replay_rejected', { gameId, mode, code: 'replay' })}
+          onReport={() => {
+            setReplayOpen(false);
+            setReportOpen(true);
+          }}
+        />
+      ) : null}
+      {reportOpen ? (
+        <BattleReportSheet
+          playState={playState}
+          context={context}
+          onClose={() => setReportOpen(false)}
+        />
+      ) : null}
+    </>
+  );
+}
+
+/** The shiny-day slot for official days (daily and archive), never practice. */
+function shinyFor(props: GameBoardProps): number | null {
+  const puzzle = props.puzzle as SummitPuzzle | undefined;
+  const state = props.playState as SummitPlayState | undefined;
+  if (!puzzle || !state || props.mode === 'practice' || !props.date) return null;
+  return shinyDaySlot(puzzle.challengeId, props.date, battlePuzzle(state).teamSetIds.length);
+}
+
+/** Summit board (GameBoardProps). The host persists every move before the board animates it. */
+export function SummitBoard(props: GameBoardProps) {
+  const { prefs } = useSummitPrefs();
+  return (
+    <SummitSkinProvider skinId={prefs.skin}>
+      <div
+        className={`summit-board${prefs.animations ? '' : ' summit-board--still'}`}
+        data-mode={props.mode ?? 'daily'}
+      >
+        <ShinySlotContext.Provider value={shinyFor(props)}>
+          <SummitBoardInner {...props} />
+        </ShinySlotContext.Provider>
+      </div>
+    </SummitSkinProvider>
+  );
+}

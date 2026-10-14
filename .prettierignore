@@ -15,3 +15,9 @@ encore-build-prompts (1).md
 encore-specification (1).md
 docs/generated/
 apps/web/public/catalogues/
+packages/game-summit/src/generated/
+packages/battle-engine/src/__fixtures__/mechanics/goldens.json
+apps/web/public/summit/
+apps/web/src/games/summit/dev/ui-fixtures.json
+packages/game-summit/content/trainers/_drafts/
+docs/summit/balance/

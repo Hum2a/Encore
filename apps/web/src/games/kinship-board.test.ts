@@ -7,6 +7,26 @@ import { KinshipBoard } from './kinship-board';
 // @ts-expect-error React act testing environment flag for jsdom
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
+class ResizeObserverStub {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+globalThis.ResizeObserver ??= ResizeObserverStub as unknown as typeof ResizeObserver;
+window.matchMedia ??= (query: string) =>
+  ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addListener() {},
+    removeListener() {},
+    addEventListener() {},
+    removeEventListener() {},
+    dispatchEvent() {
+      return false;
+    },
+  }) as MediaQueryList;
+
 const puzzle: KinshipPuzzle = {
   version: 1,
   taxonomyVersion: 1,

@@ -5,6 +5,10 @@ on:
     branches: [main, master]
   push:
     branches: [main, master]
+  # Nightly: the full Summit battle fuzz (the other jobs skip scheduled runs).
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -14,6 +18,7 @@ jobs:
   check:
     name: check
     runs-on: ubuntu-latest
+    if: github.event_name != 'schedule'
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -70,6 +75,7 @@ jobs:
   env-merge:
     name: env merge tests
     runs-on: ubuntu-latest
+    if: github.event_name != 'schedule'
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -98,3 +104,54 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         continue-on-error: true
+
+  summit-fuzz:
+    name: summit fuzz
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # A 500-battle sample on every push and PR; the full 10,000 nightly.
+      - run: npm run summit:fuzz -- --battles ${{ github.event_name == 'schedule' && 10000 || 500 }}
+
+  summit-balance:
+    name: summit balance gate
+    # Nightly (and on demand): the next 90 days must stay inside the competent
+    # bot's win-rate band (section 14). Too slow for every push.
+    # One job per challenge (weekly ones only simulate their own days).
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        challenge:
+          - summit
+          - summit-draft
+          - summit-lance
+          - summit-steven
+          - summit-wallace
+          - summit-blue
+          - summit-inverse
+          - summit-little-cup
+          - summit-monotype
+          - summit-random
+          - summit-hail
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run summit:balance -- --challenge ${{ matrix.challenge }} --start "$(date -u +%F)" --days 90 --battles 40 --check --out balance-report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: summit-balance-report-${{ matrix.challenge }}
+          path: balance-report

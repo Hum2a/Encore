@@ -1,0 +1,40 @@
+{
+  "name": "@encore/battle-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "import": "./dist/runtime.js"
+    },
+    "./worker": {
+      "types": "./dist/worker.d.ts",
+      "import": "./dist/worker.js"
+    },
+    "./build": "./build/vite-plugin.ts"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --pretty",
+    "test:unit": "vitest run"
+  },
+  "dependencies": {
+    "@encore/engine-core": "*",
+    "@pkmn/sim": "0.10.11"
+  },
+  "devDependencies": {
+    "@pkmn/img": "0.3.4",
+    "@smogon/calc": "0.12.0",
+    "esbuild": "0.25.12",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4",
+    "vite": "^6.3.5"
+  }
+}

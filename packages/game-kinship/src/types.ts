@@ -1,4 +1,5 @@
 import type { Difficulty } from '@encore/engine-core';
+import type { LibraryWitness } from './library-types.js';
 
 export const GENERATOR_VERSION = 1;
 export const TAXONOMY_VERSION = 1;
@@ -30,7 +31,7 @@ export interface KinshipSolution {
   readonly animalId: string;
 }
 export type KinshipMove =
-  | { readonly type: 'guess'; readonly animalId: string }
+  | { readonly type: 'guess'; readonly animalId: string; readonly witness?: LibraryWitness }
   | { readonly type: 'hint' }
   | { readonly type: 'give-up' }
   | { readonly type: 'reset' };
@@ -38,6 +39,7 @@ export interface GuessFeedback {
   readonly animalId: string;
   readonly sharedTaxonId: string;
   readonly correct: boolean;
+  readonly witness?: LibraryWitness;
 }
 export interface KinshipPlayState {
   readonly puzzle: KinshipPuzzle;

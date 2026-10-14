@@ -62,4 +62,21 @@ describe('progress schema coercion', () => {
     expect(ps.progressScore).toBe(4);
     expect(ps.payload.elapsedMs).toBe(10);
   });
+
+  it('keeps the save date and seed so another device can restore a daily', () => {
+    const ps = playStateRecordSchema.parse({
+      storageKey: 'summit:daily:2026-11-01:medium',
+      payload: {
+        puzzle: {},
+        playState: {},
+        difficulty: 'medium',
+        elapsedMs: 0,
+        date: '2026-11-01',
+        seed: 'abc',
+      },
+      progressScore: 0,
+    });
+    expect(ps.payload.date).toBe('2026-11-01');
+    expect(ps.payload.seed).toBe('abc');
+  });
 });
