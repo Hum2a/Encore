@@ -20,8 +20,8 @@ Claim details live in [qol-backlog.md](qol-backlog.md).
 | ---- | ----------- | ------------------------------------------ |
 | 0    | DONE        | Prefs schema committed `42afdb4`           |
 | 1    | DONE        | All four streams merged                    |
-| 2    | IN PROGRESS | BattleDeep / Practice / Meta / SettingsSys |
-| 3    | TODO        | GauntletReplay / A11y / Rules / Delight    |
+| 2    | DONE        | BattleDeep / Practice / Meta / SettingsSys |
+| 3    | IN PROGRESS | GauntletReplay / A11y / Rules / Delight    |
 | 4    | TODO        | Integrate, tests, Whats new, morning brief |
 
 ## Stream log
@@ -36,3 +36,6 @@ Claim details live in [qol-backlog.md](qol-backlog.md).
 - Wave 2 agent ids: BattleDeep `da544563-8321-4a4c-93a9-d0732715a12f`, Practice `721d8c37-779f-40ab-81e2-81cc0a52191b`, Meta `564c7373-bf00-4057-b2c6-53df594cef03`, Settings `83380031-2023-4bfb-b7b2-ca07dce73bc4`.
 - 2026-10-16 (manager): Meta stream merged (`becba15` -> `a96a664`). D01-D04 D06 DONE.
 - 2026-10-16 (manager): Practice stream merged (`8d41fdb` -> `752b2f6`). X01-X04 X07 DONE.
+- 2026-10-16 (manager): BattleDeep merged (`0119744` -> `1cbc814`). B05 B08 B11-B14 (+ B06 panel wire) DONE.
+- 2026-10-16 (manager): Settings merged (`2f67fc3` -> `e0e605d`) after result-sheet conflict resolve. B03 B04 S02-S06 S08 M05 DONE. Wave 2 focused Vitest 16/16 green.
+- 2026-10-16 (manager): Launching Wave 3: GauntletReplay, A11yLayout, Rules, DelightRemain.

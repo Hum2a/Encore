@@ -46,31 +46,31 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | --- | -------------------------------------------------------------------------------------------- | ---- | ------ | --------------------------------------------------------------------- |
 | B01 | Number keys 1–4 choose moves; optional 5–6 / Shift+n for switch                              | S    | DONE   | Merged `328665d`                                                      |
 | B02 | Skip / hold-to-skip current message without changing global speed                            | S    | DONE   | Hold advance + Skip turn text                                         |
-| B03 | Make remembered text speed (incl. turbo) obvious in battle chrome                            | S    | TODO   | Pref already persists                                                 |
-| B04 | Soft prompt to enable sound after first win (or reconsider default)                          | S    | TODO   | Pref `soundPromptDismissed` landed Wave 0; UI Wave 2                  |
-| B05 | Type + STAB / effectiveness chip on the move button itself                                   | M    | TODO   | Not only in collapsible move details                                  |
-| B06 | Persist collapsed panel choices (log, coach, foe preview, move details)                      | S    | TODO   | Pref `collapseOpen` landed Wave 0; wire panels in later waves         |
+| B03 | Make remembered text speed (incl. turbo) obvious in battle chrome                            | S    | DONE   | Merged `e0e605d` - speed chip shows Turbo / 4×                        |
+| B04 | Soft prompt to enable sound after first win (or reconsider default)                          | S    | DONE   | Merged `e0e605d` - result sheet prompt                                |
+| B05 | Type + STAB / effectiveness chip on the move button itself                                   | M    | DONE   | Merged `1cbc814`                                                      |
+| B06 | Persist collapsed panel choices (log, coach, foe preview, move details)                      | S    | DONE   | Wired via `collapseOpen` in battle-panel / battle-screen              |
 | B07 | Inline “why can’t I switch?” when S / Pokémon is disabled                                    | S    | DONE   | switchDisabledHint                                                    |
-| B08 | Forced-switch UX: highlight fainted, focus first healthy, no Esc when forced                 | M    | TODO   | `slots/switch-sheet.tsx`                                              |
+| B08 | Forced-switch UX: highlight fainted, focus first healthy, no Esc when forced                 | M    | DONE   | Merged `1cbc814`                                                      |
 | B09 | Give-up confirm shows streak risk on official                                                | S    | DONE   | Official streak copy                                                  |
-| B10 | Dense-turn one-liner above the text box                                                      | M    | TODO   | Helps Gen 1–2 / Gen 9 message spam                                    |
-| B11 | Compact damage range under move name when forecast pref on                                   | S    | TODO   | Less expand/collapse                                                  |
-| B12 | Speed / outspeed callout after each switch-in                                                | M    | TODO   | Pre-battle strip already exists                                       |
-| B13 | Sticky status / weather / terrain / screens chip row                                         | M    | TODO   | Avoid stealing vertical space                                         |
-| B14 | Brief pause after faint before switch sheet (phones)                                         | S    | TODO   | Respect reduced motion                                                |
+| B10 | Dense-turn one-liner above the text box                                                      | M    | CLAIMED | Wave 3 DelightRemain                                                  |
+| B11 | Compact damage range under move name when forecast pref on                                   | S    | DONE   | Merged `1cbc814`                                                      |
+| B12 | Speed / outspeed callout after each switch-in                                                | M    | DONE   | Merged `1cbc814`                                                      |
+| B13 | Sticky status / weather / terrain / screens chip row                                         | M    | DONE   | Merged `1cbc814` - field chips row                                    |
+| B14 | Brief pause after faint before switch sheet (phones)                                         | S    | DONE   | Merged `1cbc814`                                                      |
 | B15 | Practice: undo last turn from battle chrome, not only result sheet                           | S    | DONE   | Undo turn in battle bar                                               |
 
 ### Pre-battle / lead / draft
 
 | Id  | Item                                                                 | Size | Status | Notes                                      |
 | --- | -------------------------------------------------------------------- | ---- | ------ | ------------------------------------------ |
-| P01 | Soft recommended-lead hint without spending the coach mark           | M    | TODO   | Type matchup or coach-lite                 |
-| P02 | One-tap “same lead as last win on this challenge” when legal         | S    | TODO   | Local HoF / last play                      |
+| P01 | Soft recommended-lead hint without spending the coach mark           | M    | CLAIMED | Wave 3 Rules                               |
+| P02 | One-tap “same lead as last win on this challenge” when legal         | S    | CLAIMED | Wave 3 Rules                               |
 | P03 | Draft: filter by type / role; sort by speed or BST                   | M    | DONE   | Merged `844cf66`                           |
 | P04 | Draft: undo last pick / clear all before lock                        | S    | DONE   | Undo / Clear all                           |
-| P05 | Draft: live defensive / coverage hole summary of the six             | M    | TODO   |                                            |
+| P05 | Draft: live defensive / coverage hole summary of the six             | M    | CLAIMED | Wave 3 Rules                               |
 | P06 | Foe preview open by default on first play of a challenge             | S    | DONE   | Prefs + once-key                           |
-| P07 | Stronger shiny-day banner + one-line “what shiny means here”         | S    | TODO   |                                            |
+| P07 | Stronger shiny-day banner + one-line “what shiny means here”         | S    | CLAIMED | Wave 3 Rules                               |
 | P08 | Start battle shows loading / ready on the button itself              | S    | DONE   | Loading engine / Ready badge               |
 | P09 | Prefetch engine on hub idle, not only hover                          | S    | DONE   | Idle prefetch + hub conflict resolved      |
 
@@ -81,12 +81,12 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | H01 | Today’s Summit dashboard: every live challenge + your status         | M    | DONE   | Merged `007f4a5`                           |
 | H02 | Primary CTA = Continue when an unfinished official exists            | S    | DONE   | Continue when lead progress                |
 | H03 | Tier picker also in Settings (and clearer hub copy)                  | S    | DONE   | SummitTierPicker in settings              |
-| H04 | Ruleset at a glance on hub (Gen, rain, inverse, LC, …)               | S    | TODO   |                                            |
+| H04 | Ruleset at a glance on hub (Gen, rain, inverse, LC, …)               | S    | CLAIMED | Wave 3 Rules                               |
 | H05 | “Also on today” sorts not-yet-played first                           | S    | DONE   | Dashboard sort order                       |
 | H06 | Catalogue: “Playable today” + “My unfinished” filters                | S    | DONE   | Merged `007f4a5`                           |
 | H07 | Catalogue remembers last filters                                     | S    | DONE   | localStorage key                           |
 | H08 | Home Pokémon cards show W / L / in-progress glyph                    | S    | DONE   | Archive-style glyphs                       |
-| H09 | Off-day page: Practice CTA + next official days                      | S    | TODO   |                                            |
+| H09 | Off-day page: Practice CTA + next official days                      | S    | CLAIMED | Wave 3 Rules                               |
 
 ### Results / share / social
 
@@ -94,19 +94,19 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | --- | -------------------------------------------------------------------- | ---- | ------ | ------------------------------------------ |
 | R01 | Result sheet: primary actions first; secondary under More            | M    | DONE   | Merged `d2b7aaa` / `915eebb`               |
 | R02 | One-tap copy result as plain text                                    | S    | DONE   | Copy result via onShare                    |
-| R03 | Share image: pick background / skin / shiny before export            | M    | TODO   |                                            |
-| R04 | Challenge-a-friend: editable beat score + link preview               | S    | TODO   |                                            |
-| R05 | After win: “Play another live challenge” carousel                    | S    | TODO   |                                            |
+| R03 | Share image: pick background / skin / shiny before export            | M    | CLAIMED | Wave 3 DelightRemain                       |
+| R04 | Challenge-a-friend: editable beat score + link preview               | S    | CLAIMED | Wave 3 DelightRemain                       |
+| R05 | After win: “Play another live challenge” carousel                    | S    | CLAIMED | Wave 3 DelightRemain                       |
 | R06 | HoF parade shows score / turns / flawless on the plaque              | S    | DONE   | Merged `d2b7aaa`                           |
 | R07 | Result “vs your best on this challenge”                              | S    | DONE   | Local HoF only for now                     |
-| R08 | Friends leaderboard empty state with how-friends works               | S    | TODO   |                                            |
+| R08 | Friends leaderboard empty state with how-friends works               | S    | CLAIMED | Wave 3 DelightRemain                       |
 
 ### Gauntlet / replay gaps
 
 | Id  | Item                                                                 | Size | Status | Notes                                                                 |
 | --- | -------------------------------------------------------------------- | ---- | ------ | --------------------------------------------------------------------- |
-| G01 | Gauntlet shareable replay (or staged replays)                        | L    | TODO   | `encodeReplayLink` returns null for gauntlet / cleared today          |
-| G02 | Long-battle replay fallback when URL token is too long               | M    | TODO   | “Too long for a replay link” path in `summit-board.tsx`               |
+| G01 | Gauntlet shareable replay (or staged replays)                        | L    | CLAIMED | Wave 3 GauntletReplay                                                  |
+| G02 | Long-battle replay fallback when URL token is too long               | M    | CLAIMED | Wave 3 GauntletReplay                                                  |
 
 ### Meta (Dex / HoF / badges)
 
@@ -128,20 +128,20 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | X03 | Archive: tier filter + clearer void vs unfinished legend             | S    | DONE   | Merged `752b2f6`                           |
 | X04 | Sandbox: save named teams locally                                    | M    | DONE   | Local only, never post                     |
 | X05 | Sandbox: Showdown paste import/export beyond Gen 3 custom            | L    | TODO   | Stretch / parked overnight                 |
-| X06 | Sandbox: fight today’s trainer with sandbox team (practice)          | M    | TODO   | Wave 3 delight remain                      |
+| X06 | Sandbox: fight today’s trainer with sandbox team (practice)          | M    | CLAIMED | Wave 3 DelightRemain                       |
 | X07 | Catalogue trials: cleared / best score on cards                      | S    | DONE   | Merged `752b2f6`                           |
 
 ### Mobile / a11y / performance
 
 | Id  | Item                                                                 | Size | Status | Notes                                      |
 | --- | -------------------------------------------------------------------- | ---- | ------ | ------------------------------------------ |
-| M01 | Battle log usable before 72rem (drawer / earlier breakpoint)         | M    | TODO   | Side log today only at `min-width: 72rem`  |
-| M02 | Larger move-grid touch targets on short phones; sticky action row    | S    | TODO   |                                            |
-| M03 | Reserve layout height while sprites / engine load                    | S    | TODO   |                                            |
-| M04 | Clearer stale-chunk / flaky network recovery copy                    | S    | TODO   | Beyond one-shot reload                     |
-| M05 | Settings: haptics + SFX test buttons                                 | S    | TODO   |                                            |
-| M06 | Colorblind-safe type / damage cues (pattern + hue)                   | M    | TODO   |                                            |
-| M07 | Screen-reader turn summary                                           | M    | TODO   |                                            |
+| M01 | Battle log usable before 72rem (drawer / earlier breakpoint)         | M    | CLAIMED | Wave 3 A11yLayout                          |
+| M02 | Larger move-grid touch targets on short phones; sticky action row    | S    | CLAIMED | Wave 3 A11yLayout                          |
+| M03 | Reserve layout height while sprites / engine load                    | S    | CLAIMED | Wave 3 A11yLayout                          |
+| M04 | Clearer stale-chunk / flaky network recovery copy                    | S    | CLAIMED | Wave 3 A11yLayout                          |
+| M05 | Settings: haptics + SFX test buttons                                 | S    | DONE   | Merged `e0e605d`                           |
+| M06 | Colorblind-safe type / damage cues (pattern + hue)                   | M    | CLAIMED | Wave 3 A11yLayout                          |
+| M07 | Screen-reader turn summary                                           | M    | CLAIMED | Wave 3 A11yLayout                          |
 | M08 | Real-device performance pass                                          | L    | TODO   | Also listed under forum owner item 11      |
 
 ### Settings / systems
@@ -149,31 +149,31 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | Id  | Item                                                                 | Size | Status | Notes                                      |
 | --- | -------------------------------------------------------------------- | ---- | ------ | ------------------------------------------ |
 | S01 | Bundled Encore battle track + volume / mute                          | L    | TODO   | PARKED overnight: volume hooks only; no asset |
-| S02 | Separate music vs SFX volumes                                        | S    | TODO   | Prefs `musicVolume`/`sfxVolume` Wave 0; UI Wave 2 |
-| S03 | Settings: reset prefs; export/import prefs JSON                      | S    | TODO   | Helpers in game-prefs Wave 0; settings UI Wave 2 |
-| S04 | One-time coach cost tip (don’t show again)                           | S    | TODO   | Pref `coachTipDismissed` Wave 0; UI Wave 2 |
-| S05 | Two-tab lock: “Take over this tab”                                   | M    | TODO   |                                            |
-| S06 | Voided attempt: clearer next steps                                   | S    | TODO   | Practice / report                          |
-| S07 | Player-visible “verified” badge when server verify is on             | M    | TODO   | Owner must enable verify first             |
-| S08 | First-time tier switch blurb (same six; AI / levels change)          | S    | TODO   | Pref `tierBlurbSeen` Wave 0; UI Wave 2     |
+| S02 | Separate music vs SFX volumes                                        | S    | DONE   | Merged `e0e605d`                           |
+| S03 | Settings: reset prefs; export/import prefs JSON                      | S    | DONE   | Merged `e0e605d`                           |
+| S04 | One-time coach cost tip (don’t show again)                           | S    | DONE   | Merged `e0e605d` / board wire              |
+| S05 | Two-tab lock: “Take over this tab”                                   | M    | DONE   | Merged `e0e605d` - battle-lock.ts          |
+| S06 | Voided attempt: clearer next steps                                   | S    | DONE   | Merged `e0e605d` + void steps list         |
+| S07 | Player-visible “verified” badge when server verify is on             | M    | CLAIMED | Wave 3 DelightRemain - gated UI only       |
+| S08 | First-time tier switch blurb (same six; AI / levels change)          | S    | DONE   | Merged `e0e605d`                           |
 
 ### Rules clarity
 
 | Id  | Item                                                                 | Size | Status | Notes                                      |
 | --- | -------------------------------------------------------------------- | ---- | ------ | ------------------------------------------ |
-| C01 | Inverse / LC / hail / rain / monotype rule cards on hub + pre-battle | S    | TODO   | 2–3 bullets each                           |
-| C02 | Gen 1–2 quirk callouts when they matter                              | M    | TODO   |                                            |
-| C03 | World Tour card: explicit no Mega / Z / Dyna / Tera                  | S    | TODO   |                                            |
-| C04 | Item / ability one-tap glossary from team card                       | M    | TODO   |                                            |
-| C05 | “Legal in this challenge” tooltips in sandbox and draft              | S    | TODO   |                                            |
+| C01 | Inverse / LC / hail / rain / monotype rule cards on hub + pre-battle | S    | CLAIMED | Wave 3 Rules                               |
+| C02 | Gen 1–2 quirk callouts when they matter                              | M    | CLAIMED | Wave 3 Rules                               |
+| C03 | World Tour card: explicit no Mega / Z / Dyna / Tera                  | S    | CLAIMED | Wave 3 Rules                               |
+| C04 | Item / ability one-tap glossary from team card                       | M    | CLAIMED | Wave 3 Rules                               |
+| C05 | “Legal in this challenge” tooltips in sandbox and draft              | S    | CLAIMED | Wave 3 Rules                               |
 
 ### Delight (optional)
 
 | Id  | Item                                                                 | Size | Status | Notes                                      |
 | --- | -------------------------------------------------------------------- | ---- | ------ | ------------------------------------------ |
-| Z01 | Optional typewriter-off even at 1×                                   | S    | TODO   | Pref `instantText` Wave 0; wire Wave 3     |
-| Z02 | Victory / defeat sting tied to sound pref                            | S    | TODO   |                                            |
-| Z03 | Lead crown / ball shake on switch-in                                 | S    | TODO   | Reduced motion off                         |
+| Z01 | Optional typewriter-off even at 1×                                   | S    | CLAIMED | Wave 3 DelightRemain                       |
+| Z02 | Victory / defeat sting tied to sound pref                            | S    | CLAIMED | Wave 3 DelightRemain                       |
+| Z03 | Lead crown / ball shake on switch-in                                 | S    | CLAIMED | Wave 3 DelightRemain                       |
 | Z04 | Ensure HoF confetti fires once per fresh win only                    | S    | DONE   | Once per ceremonyKey                       |
 | Z05 | Seasonal / shiny-week home treatment (no seed changes)               | M    | TODO   | Owner design                               |
 
@@ -192,3 +192,5 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 - 2026-10-15 (manager): Wave 1 Battle merged (`328665d`). B01 B02 B07 B09 B15 DONE. Wave 1 complete.
 - 2026-10-16 (manager): Wave 2 Meta merged (`a96a664`). D01-D04 D06 DONE.
 - 2026-10-16 (manager): Wave 2 Practice merged (`752b2f6`). X01-X04 X07 DONE.
+- 2026-10-16 (manager): Wave 2 BattleDeep merged (`1cbc814`). B05 B08 B11-B14 DONE. B06 wired with panels.
+- 2026-10-16 (manager): Wave 2 Settings merged (`e0e605d`). B03 B04 S02-S06 S08 M05 DONE. Wave 2 complete.
