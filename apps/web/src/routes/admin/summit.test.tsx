@@ -122,7 +122,13 @@ describe('AdminSummit', () => {
     await act(async () => button('Load entries').click());
     expect(container.textContent).toContain('Ash');
     await act(async () => button('Hide').click());
-    expect(api.hideBattleEntry).toHaveBeenCalledWith('summit', expect.any(String), 'u1', true);
+    expect(api.hideBattleEntry).toHaveBeenCalledWith(
+      'summit',
+      expect.any(String),
+      'u1',
+      true,
+      'medium',
+    );
   });
 
   it('formats and flags win rates', () => {

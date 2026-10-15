@@ -16,7 +16,13 @@ export interface BattleScreenProps {
   /** Trainer slots the player has seen (others show as unknown pips). */
   seen: ReadonlySet<number>;
   generation: number;
-  message: { text: string; announcement: string; assertive: boolean; pending: number };
+  message: {
+    text: string;
+    announcement: string;
+    assertive: boolean;
+    pending: number;
+    playing?: boolean;
+  };
   moves: readonly MoveView[];
   /** Menus are disabled while the engine works or messages play. */
   disabled: boolean;
@@ -138,6 +144,7 @@ export function BattleScreen(props: BattleScreenProps) {
         announcement={props.message.announcement}
         assertive={props.message.assertive}
         pending={props.message.pending}
+        playing={Boolean(props.message.playing)}
         {...(props.onAdvance ? { onAdvance: props.onAdvance } : {})}
       />
       <div className="summit-battle__controls">

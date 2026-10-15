@@ -10,6 +10,7 @@ import {
   resultFromState,
   summitContent,
   summitGameModule,
+  withTier,
   type SummitPlayState,
   type SummitPuzzle,
 } from '@encore/game-summit';
@@ -76,8 +77,12 @@ function record(turn: number, opts: { won?: boolean; lost?: boolean; rKos?: numb
   } as TurnRecord;
 }
 
-function battle(turns: number, end: { won?: boolean; lost?: boolean; rKos?: number }) {
-  let state: SummitPlayState = summitGameModule.applyMove(summitGameModule.init(official), {
+function battle(
+  turns: number,
+  end: { won?: boolean; lost?: boolean; rKos?: number },
+  puzzle: SummitPuzzle = official,
+) {
+  let state: SummitPlayState = summitGameModule.applyMove(summitGameModule.init(puzzle), {
     type: 'start',
   }).state;
   for (let t = 1; t <= turns; t++) {
@@ -112,14 +117,18 @@ function fakePool(client: PGlite): Pool {
 let client: PGlite;
 let playCount = 0;
 
-async function newPlay(who: keyof typeof SESSIONS, mode: 'daily' | 'practice' = 'daily') {
+async function newPlay(
+  who: keyof typeof SESSIONS,
+  mode: 'daily' | 'practice' = 'daily',
+  difficulty = 'medium',
+) {
   playCount += 1;
   const id = `eeeeeeee-eeee-4eee-8eee-${String(playCount).padStart(12, '0')}`;
   const user = who === 'guest' ? null : USERS[who];
   await client.query(
     `INSERT INTO plays (id, session_id, user_id, game_id, mode, difficulty, seed, status, date)
-     VALUES ($1, $2, $3, 'summit', $4, 'medium', 's', 'started', $5)`,
-    [id, SESSIONS[who], user, mode, mode === 'daily' ? DATE : null],
+     VALUES ($1, $2, $3, 'summit', $4, $6::difficulty, 's', 'started', $5)`,
+    [id, SESSIONS[who], user, mode, mode === 'daily' ? DATE : null, difficulty],
   );
   const row: BattlePlayRow = {
     id,
@@ -127,6 +136,7 @@ async function newPlay(who: keyof typeof SESSIONS, mode: 'daily' | 'practice' = 
     game_id: 'summit',
     mode,
     date: mode === 'daily' ? DATE : null,
+    difficulty,
   };
   return row;
 }
@@ -134,9 +144,14 @@ async function newPlay(who: keyof typeof SESSIONS, mode: 'daily' | 'practice' = 
 async function publish(
   who: keyof typeof SESSIONS,
   state: SummitPlayState,
-  opts: { mode?: 'daily' | 'practice'; tamper?: Record<string, unknown>; status?: string } = {},
+  opts: {
+    mode?: 'daily' | 'practice';
+    tamper?: Record<string, unknown>;
+    status?: string;
+    difficulty?: string;
+  } = {},
 ) {
-  const play = await newPlay(who, opts.mode);
+  const play = await newPlay(who, opts.mode, opts.difficulty);
   if (opts.mode === 'practice') play.date = null;
   const userId = who === 'guest' ? null : USERS[who];
   const payload = { ...battlePayload(state)!, ...(opts.tamper ?? {}) };
@@ -196,6 +211,30 @@ describe('publishBattleResult', () => {
     ).rows[0];
     expect(season).toEqual({ points: result.score, days_played: 1, wins: 1 });
     expect(await count(`SELECT plays AS n FROM battle_daily_stats`)).toBe(1);
+  });
+
+  it('keeps separate boards, seasons and stats per difficulty tier', async () => {
+    const medium = await publish('ash', win(10));
+    const hardState = battle(14, { won: true }, withTier(official, 'hard'));
+    const hard = await publish('ash', hardState, { difficulty: 'hard' });
+    expect(hard.ranked).toBe(true);
+    const rows = (
+      await client.query<{ difficulty: string; score: number }>(
+        `SELECT difficulty, score FROM leaderboard_battle_daily ORDER BY difficulty`,
+      )
+    ).rows;
+    expect(rows).toEqual([
+      { difficulty: 'hard', score: hard.score },
+      { difficulty: 'medium', score: medium.score },
+    ]);
+    expect(await count(`SELECT COUNT(*)::int AS n FROM leaderboard_battle_season`)).toBe(2);
+    expect(await count(`SELECT COUNT(*)::int AS n FROM battle_daily_stats`)).toBe(2);
+    expect(
+      await count(`SELECT COUNT(*)::int AS n FROM battle_results WHERE difficulty = 'hard'`),
+    ).toBe(1);
+    // A hard journal cannot be filed as a medium (or easy) play.
+    await expect(publish('misty', hardState)).rejects.toThrow(/tier/);
+    await expect(publish('misty', win(), { difficulty: 'easy' })).rejects.toThrow(/tier/);
   });
 
   it('ranks only the first official attempt per player and day', async () => {

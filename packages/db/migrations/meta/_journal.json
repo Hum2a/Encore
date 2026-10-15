@@ -134,6 +134,13 @@
       "when": 18,
       "tag": "0018_summit_v12",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 19,
+      "tag": "0019_summit_v2",
+      "breakpoints": true
     }
   ]
 }

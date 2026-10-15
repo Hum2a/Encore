@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   adminApi,
   type SummitBattleEntry,
+  type SummitVerifyIssue,
   type SummitCalendarDay,
   type SummitDayInfo,
 } from '../../lib/admin-api.js';
@@ -42,6 +43,8 @@ export function AdminSummit() {
   const [note, setNote] = useState('');
   const [modDate, setModDate] = useState(utcTodayIso());
   const [entries, setEntries] = useState<SummitBattleEntry[] | null>(null);
+  const [modTier, setModTier] = useState('medium');
+  const [issues, setIssues] = useState<SummitVerifyIssue[] | null>(null);
 
   async function loadDays() {
     setBusy(true);
@@ -59,7 +62,7 @@ export function AdminSummit() {
   async function loadEntries(date: string) {
     setErr(null);
     try {
-      setEntries((await adminApi.summitLeaderboard(gameId, date)).entries);
+      setEntries((await adminApi.summitLeaderboard(gameId, date, modTier)).entries);
     } catch (e) {
       setEntries(null);
       setErr(e instanceof Error ? e.message : 'Failed to load the leaderboard');
@@ -116,9 +119,30 @@ export function AdminSummit() {
       .finally(() => setBusy(false));
   }
 
+  function verifyDay(date: string) {
+    setErr(null);
+    void adminApi
+      .summitVerifyDay(date)
+      .then((r) => {
+        setMsg(
+          `Verified ${r.checked} battles for ${date}: ${r.passed} ok, ${r.mismatch} mismatch, ${r.error} error (${r.ms} ms)`,
+        );
+        void loadEntries(date);
+      })
+      .catch((e: Error) => setErr(e.message));
+  }
+
+  function loadIssues() {
+    setErr(null);
+    void adminApi
+      .summitVerifyIssues()
+      .then((r) => setIssues(r.issues))
+      .catch((e: Error) => setErr(e.message));
+  }
+
   function toggleHidden(entry: SummitBattleEntry) {
     void adminApi
-      .hideBattleEntry(gameId, modDate, entry.userId, !entry.hidden)
+      .hideBattleEntry(gameId, modDate, entry.userId, !entry.hidden, modTier)
       .then(() => loadEntries(modDate))
       .catch((e: Error) => setErr(e.message));
   }
@@ -212,12 +236,28 @@ export function AdminSummit() {
         <label>
           Day <input type="date" value={modDate} onChange={(e) => setModDate(e.target.value)} />
         </label>
+        <label>
+          Difficulty{' '}
+          <select value={modTier} onChange={(e) => setModTier(e.target.value)}>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
         <button
           type="button"
           className="encore-focus-ring"
           onClick={() => void loadEntries(modDate)}
         >
           Load entries
+        </button>
+        <button
+          type="button"
+          className="encore-focus-ring"
+          disabled={modDate >= utcTodayIso()}
+          onClick={() => verifyDay(modDate)}
+        >
+          Verify this day
         </button>
       </div>
       {entries ? (
@@ -232,6 +272,7 @@ export function AdminSummit() {
                 <th>Turns</th>
                 <th>Result</th>
                 <th>Status</th>
+                <th>Verified</th>
                 <th></th>
               </tr>
             </thead>
@@ -247,6 +288,9 @@ export function AdminSummit() {
                   <td>{entry.turns}</td>
                   <td>{entry.outcome}</td>
                   <td>{entry.hidden ? 'Hidden' : 'Shown'}</td>
+                  <td title={entry.verify?.note ?? undefined}>
+                    {entry.verify?.status ?? 'Not yet'}
+                  </td>
                   <td>
                     <button
                       type="button"
@@ -256,6 +300,61 @@ export function AdminSummit() {
                       {entry.hidden ? 'Unhide' : 'Hide'}
                     </button>
                   </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )
+      ) : null}
+
+      <h2 className="admin-summit__heading">Server verification</h2>
+      <p className="admin-shell__muted">
+        Ranked battles from closed days are re-simulated with the pinned engine (opt-in:{' '}
+        <code>SUMMIT_SERVER_VERIFY</code> or <code>npm run summit:verify</code>). Mismatches are
+        listed here for review; nothing is hidden automatically.
+      </p>
+      <div className="admin-toolbar">
+        <button type="button" className="encore-focus-ring" onClick={loadIssues}>
+          Load issues
+        </button>
+      </div>
+      {issues ? (
+        issues.length === 0 ? (
+          <p className="admin-shell__muted">No mismatches.</p>
+        ) : (
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Challenge</th>
+                <th>Player</th>
+                <th>Score</th>
+                <th>Verdict</th>
+                <th>Board</th>
+              </tr>
+            </thead>
+            <tbody>
+              {issues.map((issue) => (
+                <tr key={issue.playId}>
+                  <td>{issue.date}</td>
+                  <td>
+                    {issue.gameId} ({issue.difficulty})
+                  </td>
+                  <td>
+                    {issue.userId ? (
+                      <Link className="encore-focus-ring" to={`/admin/users/${issue.userId}`}>
+                        {issue.displayName || issue.userId}
+                      </Link>
+                    ) : (
+                      'Guest'
+                    )}
+                  </td>
+                  <td>{issue.score}</td>
+                  <td title={issue.note ?? undefined}>
+                    {issue.status}
+                    {issue.note ? `: ${issue.note}` : ''}
+                  </td>
+                  <td>{issue.hidden ? 'Hidden' : 'Shown'}</td>
                 </tr>
               ))}
             </tbody>

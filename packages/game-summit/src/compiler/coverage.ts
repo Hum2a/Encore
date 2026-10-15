@@ -7,20 +7,29 @@ export type CoverageKind = (typeof COVERAGE_KINDS)[number];
  * `src/mechanics-coverage.json`: every ability, item and move used by content
  * needs an entry. `pending` means no mechanics fixture yet (section 15);
  * S5 flips `pendingSeverity` to `error`.
+ *
+ * Coverage is per generation (v2): mechanics differ between generations, so
+ * a Gen 1 or Gen 4 move needs its own fixture in that ruleset. Gen 3 (the
+ * launch ruleset) keeps unprefixed keys (`move:thunderbolt`); other rulesets
+ * prefix theirs (`gen1/move:thunderbolt`).
  */
 export const coverageFileSchema = z
   .object({
     pendingSeverity: z.enum(['warning', 'error']),
     entries: z.record(
-      z.string().regex(/^(ability|item|move):[a-z0-9]+$/),
+      z.string().regex(/^(?:gen[1-9]\/)?(ability|item|move):[a-z0-9]+$/),
       z.enum(['pending', 'covered']),
     ),
   })
   .strict();
 export type CoverageFile = z.infer<typeof coverageFileSchema>;
 
-export function coverageKey(kind: CoverageKind, id: string): string {
-  return `${kind}:${id}`;
+/** The launch ruleset, whose coverage keys carry no prefix. */
+export const UNPREFIXED_COVERAGE_RULESET = 'gen3';
+
+export function coverageKey(kind: CoverageKind, id: string, ruleset = 'gen3'): string {
+  const key = `${kind}:${id}`;
+  return ruleset === UNPREFIXED_COVERAGE_RULESET ? key : `${ruleset}/${key}`;
 }
 
 export interface CoverageReport {

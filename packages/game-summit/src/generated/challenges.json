@@ -2,12 +2,22 @@
   {
     "id": "summit",
     "version": 1,
-    "name": "Red at Mt. Silver",
-    "blurb": "The summit past the last league. Thin air, deep snow and one trainer who never speaks.",
+    "name": "Red's Classic",
+    "blurb": "Six random Pokémon against Red's full team at the top of Mt. Silver.",
+    "series": "classic",
+    "tint": "#fde2e1",
     "trainer": {
       "id": "red",
       "name": "Red",
-      "sprite": "red-gen3"
+      "sprite": "red-gen3",
+      "team": [
+        "pikachu",
+        "espeon",
+        "snorlax",
+        "venusaur",
+        "charizard",
+        "blastoise"
+      ]
     },
     "location": {
       "id": "mt-silver",
@@ -27,10 +37,20 @@
     "version": 1,
     "name": "Blue at Indigo Plateau",
     "blurb": "Trainer of the week: Red's rival wants a rematch.",
+    "series": "trainer-of-the-week",
+    "tint": "#dde6fb",
     "trainer": {
       "id": "blue",
       "name": "Blue",
-      "sprite": "blue-gen3"
+      "sprite": "blue-gen3",
+      "team": [
+        "pidgeot",
+        "alakazam",
+        "rhydon",
+        "exeggutor",
+        "arcanine",
+        "gyarados"
+      ]
     },
     "location": {
       "id": "indigo-plateau",
@@ -51,12 +71,22 @@
   {
     "id": "summit-draft",
     "version": 1,
-    "name": "Draft at Mt. Silver",
+    "name": "Red's Draft",
     "blurb": "Daily draft: twelve Pokémon on offer, keep six, then climb to Red.",
+    "series": "draft",
+    "tint": "#fdeccc",
     "trainer": {
       "id": "red",
       "name": "Red",
-      "sprite": "red-gen3"
+      "sprite": "red-gen3",
+      "team": [
+        "pikachu",
+        "espeon",
+        "snorlax",
+        "venusaur",
+        "charizard",
+        "blastoise"
+      ]
     },
     "location": {
       "id": "mt-silver",
@@ -72,14 +102,106 @@
     }
   },
   {
+    "id": "summit-gauntlet",
+    "version": 1,
+    "name": "Indigo League Gauntlet",
+    "blurb": "The Elite Four, then the Champion, back to back. HP and PP carry over.",
+    "series": "gauntlet",
+    "tint": "#f6e7cf",
+    "trainer": {
+      "id": "blue",
+      "name": "Blue",
+      "sprite": "blue-gen3",
+      "team": [
+        "pidgeot",
+        "alakazam",
+        "rhydon",
+        "exeggutor",
+        "arcanine",
+        "gyarados"
+      ]
+    },
+    "location": {
+      "id": "indigo-plateau",
+      "name": "Indigo Plateau"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2026-11-07",
+      "weekdays": [
+        6,
+        0
+      ]
+    },
+    "gauntlet": [
+      {
+        "id": "lorelei",
+        "name": "Lorelei",
+        "sprite": "lorelei-gen3",
+        "team": [
+          "lapras",
+          "glalie",
+          "sneasel"
+        ]
+      },
+      {
+        "id": "bruno",
+        "name": "Bruno",
+        "sprite": "bruno-gen3",
+        "team": [
+          "machamp",
+          "hitmonchan",
+          "steelix"
+        ]
+      },
+      {
+        "id": "agatha",
+        "name": "Agatha",
+        "sprite": "agatha-gen3",
+        "team": [
+          "gengar",
+          "arbok",
+          "crobat"
+        ]
+      },
+      {
+        "id": "lance",
+        "name": "Lance",
+        "sprite": "lance-gen3",
+        "team": [
+          "dragonite",
+          "gyarados",
+          "aerodactyl",
+          "kingdra",
+          "flygon",
+          "salamence"
+        ]
+      }
+    ]
+  },
+  {
     "id": "summit-hail",
     "version": 1,
-    "name": "Hailstorm at Mt. Silver",
+    "name": "Red's Blizzard",
     "blurb": "Weekly twist: the battle starts in hail. Ice types shrug it off.",
+    "series": "weekly-twist",
+    "tint": "#e4f3fb",
     "trainer": {
       "id": "red",
       "name": "Red",
-      "sprite": "red-gen3"
+      "sprite": "red-gen3",
+      "team": [
+        "pikachu",
+        "espeon",
+        "snorlax",
+        "venusaur",
+        "charizard",
+        "blastoise"
+      ]
     },
     "location": {
       "id": "mt-silver",
@@ -102,12 +224,22 @@
   {
     "id": "summit-inverse",
     "version": 1,
-    "name": "Inverse battle at Mt. Silver",
+    "name": "Red's Inverse",
     "blurb": "Weekly twist: the type chart is upside down. Super effective becomes not very effective.",
+    "series": "weekly-twist",
+    "tint": "#e6f6dd",
     "trainer": {
       "id": "red",
       "name": "Red",
-      "sprite": "red-gen3"
+      "sprite": "red-gen3",
+      "team": [
+        "pikachu",
+        "espeon",
+        "snorlax",
+        "venusaur",
+        "charizard",
+        "blastoise"
+      ]
     },
     "location": {
       "id": "mt-silver",
@@ -128,14 +260,60 @@
     }
   },
   {
+    "id": "summit-kanto",
+    "version": 1,
+    "name": "Kanto Classic",
+    "blurb": "Gen 1 rules against Giovanni: no abilities, no items, one Special stat.",
+    "series": "throwback",
+    "tint": "#e4efd8",
+    "trainer": {
+      "id": "giovanni",
+      "name": "Giovanni",
+      "sprite": "giovanni-gen1",
+      "team": [
+        "persian",
+        "nidoking",
+        "nidoqueen",
+        "dugtrio",
+        "rhydon",
+        "kangaskhan"
+      ]
+    },
+    "location": {
+      "id": "viridian-gym",
+      "name": "Viridian Gym"
+    },
+    "ruleset": "gen1",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2026-11-05",
+      "weekdays": [
+        4
+      ]
+    }
+  },
+  {
     "id": "summit-lance",
     "version": 1,
     "name": "Lance at Dragon's Den",
     "blurb": "Trainer of the week: six drawn by role against Lance and his dragons.",
+    "series": "trainer-of-the-week",
+    "tint": "#dceefa",
     "trainer": {
       "id": "lance",
       "name": "Lance",
-      "sprite": "lance-gen3"
+      "sprite": "lance-gen3",
+      "team": [
+        "dragonite",
+        "gyarados",
+        "aerodactyl",
+        "kingdra",
+        "flygon",
+        "salamence"
+      ]
     },
     "location": {
       "id": "dragons-den",
@@ -158,10 +336,20 @@
     "version": 1,
     "name": "Little Cup on Route 30",
     "blurb": "Weekly twist: level 5 Pokémon that have not evolved yet, against a youngster who means it.",
+    "series": "weekly-twist",
+    "tint": "#fff5c9",
     "trainer": {
       "id": "joey",
       "name": "Youngster Joey",
-      "sprite": "youngster-gen3"
+      "sprite": "youngster-gen3",
+      "team": [
+        "snubbull",
+        "gastly",
+        "elekid",
+        "chinchou",
+        "larvitar",
+        "charmander"
+      ]
     },
     "location": {
       "id": "route-30",
@@ -182,12 +370,22 @@
   {
     "id": "summit-monotype",
     "version": 1,
-    "name": "Water week at Mt. Silver",
+    "name": "Red's Water Week",
     "blurb": "Weekly twist: six Water types against Red.",
+    "series": "weekly-twist",
+    "tint": "#d6ecfb",
     "trainer": {
       "id": "red",
       "name": "Red",
-      "sprite": "red-gen3"
+      "sprite": "red-gen3",
+      "team": [
+        "pikachu",
+        "espeon",
+        "snorlax",
+        "venusaur",
+        "charizard",
+        "blastoise"
+      ]
     },
     "location": {
       "id": "mt-silver",
@@ -208,12 +406,22 @@
   {
     "id": "summit-random",
     "version": 1,
-    "name": "Random rematch at Mt. Silver",
+    "name": "Red's Wildcard",
     "blurb": "Weekly twist: Red leaves his usual team at home and brings six random Pokémon too.",
+    "series": "weekly-twist",
+    "tint": "#f6e3f0",
     "trainer": {
       "id": "red",
       "name": "Red",
-      "sprite": "red-gen3"
+      "sprite": "red-gen3",
+      "team": [
+        "pikachu",
+        "espeon",
+        "snorlax",
+        "venusaur",
+        "charizard",
+        "blastoise"
+      ]
     },
     "location": {
       "id": "mt-silver",
@@ -234,14 +442,60 @@
     }
   },
   {
+    "id": "summit-sinnoh",
+    "version": 1,
+    "name": "Sinnoh League",
+    "blurb": "Gen 4 rules against Cynthia: every move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#ebe2f6",
+    "trainer": {
+      "id": "cynthia",
+      "name": "Cynthia",
+      "sprite": "cynthia-gen4",
+      "team": [
+        "spiritomb",
+        "roserade",
+        "togekiss",
+        "lucario",
+        "milotic",
+        "garchomp"
+      ]
+    },
+    "location": {
+      "id": "sinnoh-league",
+      "name": "Sinnoh League"
+    },
+    "ruleset": "gen4",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2026-11-03",
+      "weekdays": [
+        2
+      ]
+    }
+  },
+  {
     "id": "summit-steven",
     "version": 1,
     "name": "Steven at Granite Cave",
     "blurb": "Trainer of the week: break through Steven's wall of steel.",
+    "series": "trainer-of-the-week",
+    "tint": "#e3e7ee",
     "trainer": {
       "id": "steven",
       "name": "Steven",
-      "sprite": "steven"
+      "sprite": "steven",
+      "team": [
+        "skarmory",
+        "claydol",
+        "aggron",
+        "steelix",
+        "scizor",
+        "metagross"
+      ]
     },
     "location": {
       "id": "granite-cave",
@@ -264,10 +518,20 @@
     "version": 1,
     "name": "Wallace at Sootopolis City",
     "blurb": "Trainer of the week: survive Wallace's rain-fed water team.",
+    "series": "trainer-of-the-week",
+    "tint": "#d8f1f0",
     "trainer": {
       "id": "wallace",
       "name": "Wallace",
-      "sprite": "wallace"
+      "sprite": "wallace",
+      "team": [
+        "milotic",
+        "tentacruel",
+        "ludicolo",
+        "gyarados",
+        "kingdra",
+        "lapras"
+      ]
     },
     "location": {
       "id": "sootopolis",

@@ -2,10 +2,20 @@
   "engineVersion": "@pkmn/sim@0.10.11",
   "fixtures": {
     "intimidate": {
-      "seed": [19066, 62417, 38055, 26506],
+      "seed": [
+        19066,
+        62417,
+        38055,
+        26506
+      ],
       "aiSeed": "40103:16383:35481:33551",
-      "covers": ["ability:intimidate"],
-      "matched": ["|-ability|p1a: Gyarados|Intimidate|boost", "|-unboost|p2a: Machamp|atk|1"],
+      "covers": [
+        "ability:intimidate"
+      ],
+      "matched": [
+        "|-ability|p1a: Gyarados|Intimidate|boost",
+        "|-unboost|p2a: Machamp|atk|1"
+      ],
       "logHash": 8237085134919772,
       "steps": [
         [
@@ -38,10 +48,19 @@
       ]
     },
     "clear-body": {
-      "seed": [39834, 6608, 19502, 9559],
+      "seed": [
+        39834,
+        6608,
+        19502,
+        9559
+      ],
       "aiSeed": "32568:36765:40705:47171",
-      "covers": ["ability:clearbody"],
-      "matched": ["|-fail|p2a: Metagross|unboost|[from] ability: Clear Body|[of] p2a: Metagross"],
+      "covers": [
+        "ability:clearbody"
+      ],
+      "matched": [
+        "|-fail|p2a: Metagross|unboost|[from] ability: Clear Body|[of] p2a: Metagross"
+      ],
       "logHash": 4938870712295722,
       "steps": [
         [
@@ -74,9 +93,16 @@
       ]
     },
     "trace": {
-      "seed": [5155, 62319, 48129, 62473],
+      "seed": [
+        5155,
+        62319,
+        48129,
+        62473
+      ],
       "aiSeed": "25435:26654:9324:50279",
-      "covers": ["ability:trace"],
+      "covers": [
+        "ability:trace"
+      ],
       "matched": [
         "|-ability|p1a: Gardevoir|Intimidate|Trace|[from] ability: Trace|[of] p2a: Gyarados"
       ],
@@ -113,10 +139,20 @@
       ]
     },
     "levitate": {
-      "seed": [31831, 11803, 45324, 10700],
+      "seed": [
+        31831,
+        11803,
+        45324,
+        10700
+      ],
       "aiSeed": "43218:7210:43432:53547",
-      "covers": ["ability:levitate"],
-      "matched": ["|move|p2a: Rhydon|Earthquake|p1a: Gengar", "|-immune|p1a: Gengar"],
+      "covers": [
+        "ability:levitate"
+      ],
+      "matched": [
+        "|move|p2a: Rhydon|Earthquake|p1a: Gengar",
+        "|-immune|p1a: Gengar"
+      ],
       "logHash": 5257772924995905,
       "steps": [
         [
@@ -147,9 +183,18 @@
       ]
     },
     "volt-absorb": {
-      "seed": [16665, 8463, 20529, 29064],
+      "seed": [
+        16665,
+        8463,
+        20529,
+        29064
+      ],
       "aiSeed": "2805:30566:5919:28311",
-      "covers": ["ability:voltabsorb", "move:substitute", "move:thunderbolt"],
+      "covers": [
+        "ability:voltabsorb",
+        "move:substitute",
+        "move:thunderbolt"
+      ],
       "matched": [
         "|-start|p1a: Jolteon|Substitute",
         "|-heal|p1a: Jolteon|271/271|[from] ability: Volt Absorb|[of] p2a: Pikachu",
@@ -196,9 +241,17 @@
       ]
     },
     "water-absorb": {
-      "seed": [13482, 15342, 22347, 11079],
+      "seed": [
+        13482,
+        15342,
+        22347,
+        11079
+      ],
       "aiSeed": "48176:15617:63797:11421",
-      "covers": ["ability:waterabsorb", "move:surf"],
+      "covers": [
+        "ability:waterabsorb",
+        "move:surf"
+      ],
       "matched": [
         "|-immune|p1a: Lapras|[from] ability: Water Absorb",
         "|-start|p1a: Lapras|Substitute",
@@ -245,9 +298,18 @@
       ]
     },
     "flash-fire": {
-      "seed": [32893, 39480, 17682, 34473],
+      "seed": [
+        32893,
+        39480,
+        17682,
+        34473
+      ],
       "aiSeed": "48878:60397:64894:55313",
-      "covers": ["ability:flashfire", "move:flamethrower", "move:fireblast"],
+      "covers": [
+        "ability:flashfire",
+        "move:flamethrower",
+        "move:fireblast"
+      ],
       "matched": [
         "|move|p2a: Charizard|Flamethrower|p1a: Houndoom",
         "|-start|p1a: Houndoom|ability: Flash Fire",
@@ -289,9 +351,16 @@
       ]
     },
     "sand-stream": {
-      "seed": [35034, 60895, 49941, 39879],
+      "seed": [
+        35034,
+        60895,
+        49941,
+        39879
+      ],
       "aiSeed": "43577:638:5994:13826",
-      "covers": ["ability:sandstream"],
+      "covers": [
+        "ability:sandstream"
+      ],
       "matched": [
         "|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar",
         "|-weather|Sandstorm|[upkeep]",
@@ -403,9 +472,18 @@
       ]
     },
     "swift-swim": {
-      "seed": [7592, 21652, 55196, 57585],
+      "seed": [
+        7592,
+        21652,
+        55196,
+        57585
+      ],
       "aiSeed": "7159:12434:63587:6476",
-      "covers": ["ability:swiftswim", "move:raindance", "move:icebeam"],
+      "covers": [
+        "ability:swiftswim",
+        "move:raindance",
+        "move:icebeam"
+      ],
       "matched": [
         "|move|p2a: Jolteon|Splash|p2a: Jolteon",
         "|move|p1a: Kingdra|Rain Dance|p1a: Kingdra",
@@ -455,9 +533,17 @@
       ]
     },
     "chlorophyll": {
-      "seed": [23083, 62355, 2569, 56498],
+      "seed": [
+        23083,
+        62355,
+        2569,
+        56498
+      ],
       "aiSeed": "5067:26048:21438:6752",
-      "covers": ["ability:chlorophyll", "move:psychic"],
+      "covers": [
+        "ability:chlorophyll",
+        "move:psychic"
+      ],
       "matched": [
         "|-weather|SunnyDay",
         "|move|p1a: Exeggutor|Psychic|p2a: Starmie",
@@ -498,10 +584,20 @@
       ]
     },
     "static": {
-      "seed": [65081, 29302, 22445, 4405],
+      "seed": [
+        65081,
+        29302,
+        22445,
+        4405
+      ],
       "aiSeed": "58989:43681:49918:54489",
-      "covers": ["ability:static", "move:machpunch"],
-      "matched": ["|-status|p1a: Machamp|par|[from] ability: Static|[of] p2a: Ampharos"],
+      "covers": [
+        "ability:static",
+        "move:machpunch"
+      ],
+      "matched": [
+        "|-status|p1a: Machamp|par|[from] ability: Static|[of] p2a: Ampharos"
+      ],
       "logHash": 3415758984291840,
       "steps": [
         [
@@ -552,10 +648,20 @@
       ]
     },
     "effect-spore": {
-      "seed": [62242, 21275, 26547, 16845],
+      "seed": [
+        62242,
+        21275,
+        26547,
+        16845
+      ],
       "aiSeed": "6051:23072:53854:3782",
-      "covers": ["ability:effectspore", "move:quickattack"],
-      "matched": ["|-status|p1a: Snorlax|par|[from] ability: Effect Spore|[of] p2a: Breloom"],
+      "covers": [
+        "ability:effectspore",
+        "move:quickattack"
+      ],
+      "matched": [
+        "|-status|p1a: Snorlax|par|[from] ability: Effect Spore|[of] p2a: Breloom"
+      ],
       "logHash": 2965306852302124,
       "steps": [
         [
@@ -607,9 +713,17 @@
       ]
     },
     "synchronize": {
-      "seed": [5854, 22442, 59682, 14724],
+      "seed": [
+        5854,
+        22442,
+        59682,
+        14724
+      ],
       "aiSeed": "15943:57277:11553:44085",
-      "covers": ["ability:synchronize", "move:thunderwave"],
+      "covers": [
+        "ability:synchronize",
+        "move:thunderwave"
+      ],
       "matched": [
         "|-status|p1a: Espeon|par",
         "|-status|p2a: Jolteon|par|[from] ability: Synchronize|[of] p1a: Espeon"
@@ -645,9 +759,17 @@
       ]
     },
     "natural-cure": {
-      "seed": [34135, 14214, 28564, 48851],
+      "seed": [
+        34135,
+        14214,
+        28564,
+        48851
+      ],
       "aiSeed": "26255:26077:365:29630",
-      "covers": ["ability:naturalcure", "move:toxic"],
+      "covers": [
+        "ability:naturalcure",
+        "move:toxic"
+      ],
       "matched": [
         "|-status|p1a: Starmie|tox",
         "|-curestatus|p1a: Starmie|tox|[from] ability: Natural Cure|[silent]"
@@ -694,10 +816,20 @@
       ]
     },
     "marvel-scale": {
-      "seed": [8723, 30489, 47493, 1558],
+      "seed": [
+        8723,
+        30489,
+        47493,
+        1558
+      ],
       "aiSeed": "62592:37487:30971:19518",
-      "covers": ["ability:marvelscale", "move:bodyslam"],
-      "matched": ["|-status|p1a: Milotic|par"],
+      "covers": [
+        "ability:marvelscale",
+        "move:bodyslam"
+      ],
+      "matched": [
+        "|-status|p1a: Milotic|par"
+      ],
       "logHash": 4063543738676377,
       "steps": [
         [
@@ -748,10 +880,20 @@
       ]
     },
     "guts": {
-      "seed": [8681, 27776, 54506, 9488],
+      "seed": [
+        8681,
+        27776,
+        54506,
+        9488
+      ],
       "aiSeed": "36626:23855:29029:31730",
-      "covers": ["ability:guts", "move:rockslide"],
-      "matched": ["|-status|p1a: Machamp|tox"],
+      "covers": [
+        "ability:guts",
+        "move:rockslide"
+      ],
+      "matched": [
+        "|-status|p1a: Machamp|tox"
+      ],
       "logHash": 6987703578122975,
       "steps": [
         [
@@ -794,10 +936,21 @@
       ]
     },
     "pure-power": {
-      "seed": [24086, 1456, 53201, 32077],
+      "seed": [
+        24086,
+        1456,
+        53201,
+        32077
+      ],
       "aiSeed": "36580:31336:42391:8143",
-      "covers": ["ability:purepower", "move:brickbreak"],
-      "matched": ["|move|p1a: Medicham|Brick Break|p2a: Snorlax", "|-damage|p2a: Snorlax|145/461"],
+      "covers": [
+        "ability:purepower",
+        "move:brickbreak"
+      ],
+      "matched": [
+        "|move|p1a: Medicham|Brick Break|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|145/461"
+      ],
       "logHash": 3515154039379248,
       "variantHash": 8451484044076531,
       "steps": [
@@ -830,9 +983,17 @@
       ]
     },
     "rock-head": {
-      "seed": [309, 12411, 16731, 64969],
+      "seed": [
+        309,
+        12411,
+        16731,
+        64969
+      ],
       "aiSeed": "15689:40460:59652:41181",
-      "covers": ["ability:rockhead", "move:doubleedge"],
+      "covers": [
+        "ability:rockhead",
+        "move:doubleedge"
+      ],
       "matched": [
         "|move|p1a: Aerodactyl|Double-Edge|p2a: Snorlax",
         "|-damage|p2a: Snorlax|329/461"
@@ -869,9 +1030,16 @@
       ]
     },
     "inner-focus": {
-      "seed": [7826, 17736, 27197, 61360],
+      "seed": [
+        7826,
+        17736,
+        27197,
+        61360
+      ],
       "aiSeed": "5046:10788:4848:27460",
-      "covers": ["ability:innerfocus"],
+      "covers": [
+        "ability:innerfocus"
+      ],
       "matched": [
         "|move|p2a: Medicham|Fake Out|p1a: Dragonite",
         "|move|p1a: Dragonite|Splash|p1a: Dragonite"
@@ -909,9 +1077,16 @@
       ]
     },
     "keen-eye": {
-      "seed": [21366, 49943, 9090, 3886],
+      "seed": [
+        21366,
+        49943,
+        9090,
+        3886
+      ],
       "aiSeed": "6032:53130:36329:36623",
-      "covers": ["ability:keeneye"],
+      "covers": [
+        "ability:keeneye"
+      ],
       "matched": [
         "|move|p2a: Sandslash|Sand Attack|p1a: Skarmory",
         "|-fail|p1a: Skarmory|unboost|accuracy|[from] ability: Keen Eye|[of] p1a: Skarmory"
@@ -947,9 +1122,16 @@
       ]
     },
     "immunity": {
-      "seed": [43840, 31401, 33913, 38096],
+      "seed": [
+        43840,
+        31401,
+        33913,
+        38096
+      ],
       "aiSeed": "56155:29666:36226:51602",
-      "covers": ["ability:immunity"],
+      "covers": [
+        "ability:immunity"
+      ],
       "matched": [
         "|move|p2a: Gengar|Toxic|p1a: Snorlax|[miss]",
         "|-immune|p1a: Snorlax|[from] ability: Immunity"
@@ -1006,9 +1188,16 @@
       ]
     },
     "sturdy": {
-      "seed": [44092, 9858, 12564, 58130],
+      "seed": [
+        44092,
+        9858,
+        12564,
+        58130
+      ],
       "aiSeed": "34723:55851:64075:42167",
-      "covers": ["ability:sturdy"],
+      "covers": [
+        "ability:sturdy"
+      ],
       "matched": [
         "|move|p2a: Dugtrio|Fissure|p1a: Donphan",
         "|-immune|p1a: Donphan|[from] ability: Sturdy"
@@ -1063,10 +1252,19 @@
       ]
     },
     "torrent": {
-      "seed": [29559, 10302, 4797, 30470],
+      "seed": [
+        29559,
+        10302,
+        4797,
+        30470
+      ],
       "aiSeed": "4456:41219:53786:63950",
-      "covers": ["ability:torrent"],
-      "matched": ["|-damage|p1a: Blastoise|99/299"],
+      "covers": [
+        "ability:torrent"
+      ],
+      "matched": [
+        "|-damage|p1a: Blastoise|99/299"
+      ],
       "logHash": 5417892610503126,
       "steps": [
         [
@@ -1118,10 +1316,19 @@
       ]
     },
     "blaze": {
-      "seed": [27349, 49297, 46327, 49841],
+      "seed": [
+        27349,
+        49297,
+        46327,
+        49841
+      ],
       "aiSeed": "22886:10416:58154:15036",
-      "covers": ["ability:blaze"],
-      "matched": ["|-damage|p1a: Charizard|97/297"],
+      "covers": [
+        "ability:blaze"
+      ],
+      "matched": [
+        "|-damage|p1a: Charizard|97/297"
+      ],
       "logHash": 224663297582976,
       "steps": [
         [
@@ -1173,10 +1380,20 @@
       ]
     },
     "overgrow": {
-      "seed": [29455, 42188, 50455, 4285],
+      "seed": [
+        29455,
+        42188,
+        50455,
+        4285
+      ],
       "aiSeed": "13358:33655:46492:31004",
-      "covers": ["ability:overgrow", "move:leafblade"],
-      "matched": ["|-damage|p1a: Venusaur|1/301"],
+      "covers": [
+        "ability:overgrow",
+        "move:leafblade"
+      ],
+      "matched": [
+        "|-damage|p1a: Venusaur|1/301"
+      ],
       "logHash": 3975702737874007,
       "steps": [
         [
@@ -1238,10 +1455,19 @@
       ]
     },
     "swarm": {
-      "seed": [50740, 16411, 52780, 30554],
+      "seed": [
+        50740,
+        16411,
+        52780,
+        30554
+      ],
       "aiSeed": "5698:19848:10512:63677",
-      "covers": ["ability:swarm"],
-      "matched": ["|-damage|p1a: Scizor|81/281"],
+      "covers": [
+        "ability:swarm"
+      ],
+      "matched": [
+        "|-damage|p1a: Scizor|81/281"
+      ],
       "logHash": 5992297245860986,
       "steps": [
         [
@@ -1293,9 +1519,17 @@
       ]
     },
     "leftovers": {
-      "seed": [1956, 64581, 54330, 56584],
+      "seed": [
+        1956,
+        64581,
+        54330,
+        56584
+      ],
       "aiSeed": "45252:34782:19844:7471",
-      "covers": ["item:leftovers", "move:seismictoss"],
+      "covers": [
+        "item:leftovers",
+        "move:seismictoss"
+      ],
       "matched": [
         "|-damage|p1a: Snorlax|361/461",
         "|-heal|p1a: Snorlax|389/461|[from] item: Leftovers"
@@ -1331,10 +1565,20 @@
       ]
     },
     "choice-band": {
-      "seed": [36020, 39739, 29830, 7517],
+      "seed": [
+        36020,
+        39739,
+        29830,
+        7517
+      ],
       "aiSeed": "53536:7680:64580:697",
-      "covers": ["item:choiceband"],
-      "matched": ["|move|p1a: Aerodactyl|Rock Slide|p2a: Snorlax", "|-damage|p2a: Snorlax|263/461"],
+      "covers": [
+        "item:choiceband"
+      ],
+      "matched": [
+        "|move|p1a: Aerodactyl|Rock Slide|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|263/461"
+      ],
       "logHash": 5012656776844539,
       "variantHash": 5276932909431798,
       "steps": [
@@ -1366,9 +1610,16 @@
       ]
     },
     "light-ball": {
-      "seed": [121, 37080, 3379, 43754],
+      "seed": [
+        121,
+        37080,
+        3379,
+        43754
+      ],
       "aiSeed": "30454:8876:39388:57075",
-      "covers": ["item:lightball"],
+      "covers": [
+        "item:lightball"
+      ],
       "matched": [
         "|move|p1a: Pikachu|Thunderbolt|p2a: Snorlax",
         "|move|p1a: Pikachu|Quick Attack|p2a: Snorlax"
@@ -1414,10 +1665,20 @@
       ]
     },
     "charcoal": {
-      "seed": [34630, 42571, 1668, 58617],
+      "seed": [
+        34630,
+        42571,
+        1668,
+        58617
+      ],
       "aiSeed": "60221:19159:34169:32889",
-      "covers": ["item:charcoal"],
-      "matched": ["|move|p1a: Arcanine|Flamethrower|p2a: Snorlax", "|-damage|p2a: Snorlax|341/461"],
+      "covers": [
+        "item:charcoal"
+      ],
+      "matched": [
+        "|move|p1a: Arcanine|Flamethrower|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|341/461"
+      ],
       "logHash": 675816995395417,
       "variantHash": 8922538404190281,
       "steps": [
@@ -1451,10 +1712,20 @@
       ]
     },
     "magnet": {
-      "seed": [55280, 44419, 18990, 50170],
+      "seed": [
+        55280,
+        44419,
+        18990,
+        50170
+      ],
       "aiSeed": "10206:44747:28683:22519",
-      "covers": ["item:magnet"],
-      "matched": ["|move|p1a: Jolteon|Thunderbolt|p2a: Snorlax", "|-damage|p2a: Snorlax|328/461"],
+      "covers": [
+        "item:magnet"
+      ],
+      "matched": [
+        "|move|p1a: Jolteon|Thunderbolt|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|328/461"
+      ],
       "logHash": 4431040819670723,
       "variantHash": 3295490628262019,
       "steps": [
@@ -1486,10 +1757,20 @@
       ]
     },
     "miracle-seed": {
-      "seed": [23431, 62203, 62184, 443],
+      "seed": [
+        23431,
+        62203,
+        62184,
+        443
+      ],
       "aiSeed": "51821:10333:10492:58920",
-      "covers": ["item:miracleseed"],
-      "matched": ["|move|p1a: Sceptile|Leaf Blade|p2a: Snorlax", "|-damage|p2a: Snorlax|369/461"],
+      "covers": [
+        "item:miracleseed"
+      ],
+      "matched": [
+        "|move|p1a: Sceptile|Leaf Blade|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|369/461"
+      ],
       "logHash": 5537479574711567,
       "variantHash": 7952721631147968,
       "steps": [
@@ -1521,10 +1802,20 @@
       ]
     },
     "twisted-spoon": {
-      "seed": [22533, 203, 25156, 57421],
+      "seed": [
+        22533,
+        203,
+        25156,
+        57421
+      ],
       "aiSeed": "51826:15434:17027:55989",
-      "covers": ["item:twistedspoon"],
-      "matched": ["|move|p1a: Alakazam|Psychic|p2a: Snorlax", "|-damage|p2a: Snorlax|326/461"],
+      "covers": [
+        "item:twistedspoon"
+      ],
+      "matched": [
+        "|move|p1a: Alakazam|Psychic|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|326/461"
+      ],
       "logHash": 7894460126986913,
       "variantHash": 3056586115403609,
       "steps": [
@@ -1557,9 +1848,17 @@
       ]
     },
     "chesto-rest": {
-      "seed": [10934, 34555, 42986, 2997],
+      "seed": [
+        10934,
+        34555,
+        42986,
+        2997
+      ],
       "aiSeed": "42564:32402:38971:10043",
-      "covers": ["item:chestoberry", "move:rest"],
+      "covers": [
+        "item:chestoberry",
+        "move:rest"
+      ],
       "matched": [
         "|-status|p1a: Snorlax|slp|[from] move: Rest",
         "|-heal|p1a: Snorlax|461/461 slp|[silent]",
@@ -1599,9 +1898,16 @@
       ]
     },
     "rest-sleep": {
-      "seed": [11193, 51170, 38109, 34362],
+      "seed": [
+        11193,
+        51170,
+        38109,
+        34362
+      ],
       "aiSeed": "32256:54750:50792:15337",
-      "covers": ["move:rest"],
+      "covers": [
+        "move:rest"
+      ],
       "matched": [
         "|-status|p1a: Snorlax|slp|[from] move: Rest",
         "|cant|p1a: Snorlax|slp",
@@ -1668,10 +1974,19 @@
       ]
     },
     "sitrus-berry": {
-      "seed": [31095, 742, 62440, 19713],
+      "seed": [
+        31095,
+        742,
+        62440,
+        19713
+      ],
       "aiSeed": "53219:45152:49828:63091",
-      "covers": ["item:sitrusberry"],
-      "matched": ["|-enditem|p1a: Snorlax|Sitrus Berry|[eat]"],
+      "covers": [
+        "item:sitrusberry"
+      ],
+      "matched": [
+        "|-enditem|p1a: Snorlax|Sitrus Berry|[eat]"
+      ],
       "logHash": 1674033849849444,
       "steps": [
         [
@@ -1724,9 +2039,19 @@
       ]
     },
     "boosting-moves": {
-      "seed": [41687, 65123, 9190, 1167],
+      "seed": [
+        41687,
+        65123,
+        9190,
+        1167
+      ],
       "aiSeed": "58322:36017:26821:36418",
-      "covers": ["move:dragondance", "move:swordsdance", "move:calmmind", "move:agility"],
+      "covers": [
+        "move:dragondance",
+        "move:swordsdance",
+        "move:calmmind",
+        "move:agility"
+      ],
       "matched": [
         "|-boost|p1a: Mew|atk|1",
         "|-boost|p1a: Mew|spe|1",
@@ -1829,9 +2154,18 @@
       ]
     },
     "bulk-up-curse-haze": {
-      "seed": [54906, 56305, 65512, 25394],
+      "seed": [
+        54906,
+        56305,
+        65512,
+        25394
+      ],
       "aiSeed": "783:3643:3361:19634",
-      "covers": ["move:bulkup", "move:curse", "move:haze"],
+      "covers": [
+        "move:bulkup",
+        "move:curse",
+        "move:haze"
+      ],
       "matched": [
         "|-boost|p1a: Snorlax|atk|1",
         "|-boost|p1a: Snorlax|def|1",
@@ -1892,9 +2226,16 @@
       ]
     },
     "curse-ghost": {
-      "seed": [3250, 1180, 2242, 53318],
+      "seed": [
+        3250,
+        1180,
+        2242,
+        53318
+      ],
       "aiSeed": "49637:56983:5896:64238",
-      "covers": ["move:curse"],
+      "covers": [
+        "move:curse"
+      ],
       "matched": [
         "|-start|p2a: Blissey|Curse|[of] p1a: Gengar",
         "|-damage|p1a: Gengar|131/261",
@@ -1943,9 +2284,16 @@
       ]
     },
     "protect": {
-      "seed": [56962, 49983, 16417, 21234],
+      "seed": [
+        56962,
+        49983,
+        16417,
+        21234
+      ],
       "aiSeed": "45023:65163:26428:16124",
-      "covers": ["move:protect"],
+      "covers": [
+        "move:protect"
+      ],
       "matched": [
         "|-singleturn|p1a: Snorlax|Protect",
         "|-activate|p1a: Snorlax|Protect",
@@ -2004,9 +2352,16 @@
       ]
     },
     "substitute": {
-      "seed": [31585, 56801, 18993, 21127],
+      "seed": [
+        31585,
+        56801,
+        18993,
+        21127
+      ],
       "aiSeed": "30048:44129:1608:23959",
-      "covers": ["move:substitute"],
+      "covers": [
+        "move:substitute"
+      ],
       "matched": [
         "|-start|p1a: Snorlax|Substitute",
         "|-activate|p1a: Snorlax|Substitute|[damage]",
@@ -2063,10 +2418,21 @@
       ]
     },
     "reflect-brick-break": {
-      "seed": [31782, 47967, 684, 44126],
+      "seed": [
+        31782,
+        47967,
+        684,
+        44126
+      ],
       "aiSeed": "32806:37036:6300:60464",
-      "covers": ["move:reflect", "move:brickbreak"],
-      "matched": ["|-sidestart|p2: Opponent|Reflect", "|-sideend|p2: Opponent|Reflect"],
+      "covers": [
+        "move:reflect",
+        "move:brickbreak"
+      ],
+      "matched": [
+        "|-sidestart|p2: Opponent|Reflect",
+        "|-sideend|p2: Opponent|Reflect"
+      ],
       "logHash": 1362644261025418,
       "steps": [
         [
@@ -2108,9 +2474,16 @@
       ]
     },
     "light-screen": {
-      "seed": [26824, 64073, 53565, 49197],
+      "seed": [
+        26824,
+        64073,
+        53565,
+        49197
+      ],
       "aiSeed": "41134:55649:45347:25122",
-      "covers": ["move:lightscreen"],
+      "covers": [
+        "move:lightscreen"
+      ],
       "matched": [
         "|-sidestart|p1: Player|move: Light Screen",
         "|-sideend|p1: Player|move: Light Screen"
@@ -2196,9 +2569,18 @@
       ]
     },
     "spikes-roar-rapid-spin": {
-      "seed": [34415, 6093, 37424, 25677],
+      "seed": [
+        34415,
+        6093,
+        37424,
+        25677
+      ],
       "aiSeed": "62787:56340:50938:63840",
-      "covers": ["move:spikes", "move:roar", "move:rapidspin"],
+      "covers": [
+        "move:spikes",
+        "move:roar",
+        "move:rapidspin"
+      ],
       "matched": [
         "|-sidestart|p2: Opponent|Spikes",
         "|drag|p2a: Blastoise|Blastoise, M|299/299",
@@ -2258,9 +2640,16 @@
       ]
     },
     "pursuit": {
-      "seed": [43352, 16394, 46111, 2288],
+      "seed": [
+        43352,
+        16394,
+        46111,
+        2288
+      ],
       "aiSeed": "5326:6592:10571:64217",
-      "covers": ["move:pursuit"],
+      "covers": [
+        "move:pursuit"
+      ],
       "matched": [
         "|-activate|p1a: Gengar|move: Pursuit",
         "|move|p2a: Tyranitar|Pursuit|p1a: Gengar|[from] Pursuit",
@@ -2302,9 +2691,16 @@
       ]
     },
     "focus-punch": {
-      "seed": [3116, 13531, 58382, 27202],
+      "seed": [
+        3116,
+        13531,
+        58382,
+        27202
+      ],
       "aiSeed": "40493:62115:16508:48126",
-      "covers": ["move:focuspunch"],
+      "covers": [
+        "move:focuspunch"
+      ],
       "matched": [
         "|-singleturn|p1a: Breloom|move: Focus Punch",
         "|cant|p1a: Breloom|Focus Punch|Focus Punch",
@@ -2355,9 +2751,16 @@
       ]
     },
     "fake-out": {
-      "seed": [31731, 15711, 20098, 45350],
+      "seed": [
+        31731,
+        15711,
+        20098,
+        45350
+      ],
       "aiSeed": "53020:18463:3004:18905",
-      "covers": ["move:fakeout"],
+      "covers": [
+        "move:fakeout"
+      ],
       "matched": [
         "|cant|p2a: Snorlax|flinch",
         "|move|p1a: Medicham|Fake Out|p2a: Snorlax",
@@ -2402,9 +2805,17 @@
       ]
     },
     "leech-seed": {
-      "seed": [29109, 7101, 47267, 39461],
+      "seed": [
+        29109,
+        7101,
+        47267,
+        39461
+      ],
       "aiSeed": "27673:31261:61843:3733",
-      "covers": ["move:leechseed", "move:gigadrain"],
+      "covers": [
+        "move:leechseed",
+        "move:gigadrain"
+      ],
       "matched": [
         "|-start|p2a: Snorlax|move: Leech Seed",
         "|-damage|p2a: Snorlax|404/461|[from] Leech Seed|[of] p1a: Sceptile",
@@ -2455,10 +2866,20 @@
       ]
     },
     "leech-seed-grass": {
-      "seed": [14142, 40872, 18339, 31784],
+      "seed": [
+        14142,
+        40872,
+        18339,
+        31784
+      ],
       "aiSeed": "48676:27976:57388:11364",
-      "covers": ["move:leechseed"],
-      "matched": ["|move|p1a: Sceptile|Leech Seed|p2a: Venusaur", "|-immune|p2a: Venusaur"],
+      "covers": [
+        "move:leechseed"
+      ],
+      "matched": [
+        "|move|p1a: Sceptile|Leech Seed|p2a: Venusaur",
+        "|-immune|p2a: Venusaur"
+      ],
       "logHash": 8000817055918927,
       "steps": [
         [
@@ -2489,9 +2910,16 @@
       ]
     },
     "spore-sleep": {
-      "seed": [62452, 17024, 39218, 6748],
+      "seed": [
+        62452,
+        17024,
+        39218,
+        6748
+      ],
       "aiSeed": "56927:53342:11321:22498",
-      "covers": ["move:spore"],
+      "covers": [
+        "move:spore"
+      ],
       "matched": [
         "|-status|p2a: Blissey|slp|[from] move: Spore",
         "|cant|p2a: Blissey|slp",
@@ -2586,10 +3014,19 @@
       ]
     },
     "hypnosis": {
-      "seed": [28245, 32400, 62551, 1900],
+      "seed": [
+        28245,
+        32400,
+        62551,
+        1900
+      ],
       "aiSeed": "57460:27093:53740:30692",
-      "covers": ["move:hypnosis"],
-      "matched": ["|-status|p2a: Blissey|slp|[from] move: Hypnosis"],
+      "covers": [
+        "move:hypnosis"
+      ],
+      "matched": [
+        "|-status|p2a: Blissey|slp|[from] move: Hypnosis"
+      ],
       "logHash": 8538187526003019,
       "steps": [
         [
@@ -2619,10 +3056,19 @@
       ]
     },
     "sleep-powder": {
-      "seed": [59399, 30748, 16399, 52347],
+      "seed": [
+        59399,
+        30748,
+        16399,
+        52347
+      ],
       "aiSeed": "20283:33428:33586:7464",
-      "covers": ["move:sleeppowder"],
-      "matched": ["|-status|p2a: Blissey|slp|[from] move: Sleep Powder"],
+      "covers": [
+        "move:sleeppowder"
+      ],
+      "matched": [
+        "|-status|p2a: Blissey|slp|[from] move: Sleep Powder"
+      ],
       "logHash": 1409468193847270,
       "steps": [
         [
@@ -2652,9 +3098,16 @@
       ]
     },
     "confuse-ray": {
-      "seed": [48154, 44775, 26087, 17083],
+      "seed": [
+        48154,
+        44775,
+        26087,
+        17083
+      ],
       "aiSeed": "36443:21989:57602:21901",
-      "covers": ["move:confuseray"],
+      "covers": [
+        "move:confuseray"
+      ],
       "matched": [
         "|-start|p2a: Blissey|confusion",
         "|-activate|p2a: Blissey|confusion",
@@ -2743,9 +3196,16 @@
       ]
     },
     "paralysis": {
-      "seed": [49164, 15552, 1762, 140],
+      "seed": [
+        49164,
+        15552,
+        1762,
+        140
+      ],
       "aiSeed": "32905:47883:56695:60887",
-      "covers": ["move:thunderwave"],
+      "covers": [
+        "move:thunderwave"
+      ],
       "matched": [
         "|move|p1a: Jolteon|Splash|p1a: Jolteon",
         "|-status|p1a: Jolteon|par",
@@ -2815,9 +3275,16 @@
       ]
     },
     "toxic-escalation": {
-      "seed": [17533, 29867, 11402, 45355],
+      "seed": [
+        17533,
+        29867,
+        11402,
+        45355
+      ],
       "aiSeed": "57258:14338:28056:17068",
-      "covers": ["move:toxic"],
+      "covers": [
+        "move:toxic"
+      ],
       "matched": [
         "|-status|p2a: Snorlax|tox",
         "|-damage|p2a: Snorlax|433/461 tox|[from] psn",
@@ -2877,10 +3344,20 @@
       ]
     },
     "burn": {
-      "seed": [14756, 13324, 47339, 13043],
+      "seed": [
+        14756,
+        13324,
+        47339,
+        13043
+      ],
       "aiSeed": "20058:44756:42355:47011",
-      "covers": ["move:fireblast"],
-      "matched": ["|-status|p1a: Machamp|brn", "|-damage|p1a: Machamp|203/321 brn|[from] brn"],
+      "covers": [
+        "move:fireblast"
+      ],
+      "matched": [
+        "|-status|p1a: Machamp|brn",
+        "|-damage|p1a: Machamp|203/321 brn|[from] brn"
+      ],
       "logHash": 8714552284987051,
       "steps": [
         [
@@ -2925,9 +3402,16 @@
       ]
     },
     "freeze": {
-      "seed": [52238, 2838, 4269, 11685],
+      "seed": [
+        52238,
+        2838,
+        4269,
+        11685
+      ],
       "aiSeed": "64490:25193:41360:1484",
-      "covers": ["move:icebeam"],
+      "covers": [
+        "move:icebeam"
+      ],
       "matched": [
         "|-status|p2a: Snorlax|frz",
         "|cant|p2a: Snorlax|frz",
@@ -3023,9 +3507,16 @@
       ]
     },
     "explosion-draw": {
-      "seed": [26161, 50550, 30541, 59217],
+      "seed": [
+        26161,
+        50550,
+        30541,
+        59217
+      ],
       "aiSeed": "21073:9478:18832:11408",
-      "covers": ["move:explosion"],
+      "covers": [
+        "move:explosion"
+      ],
       "matched": [
         "|move|p1a: Steelix|Explosion|p2a: Pikachu",
         "|faint|p1a: Steelix",
@@ -3063,9 +3554,18 @@
       ]
     },
     "priority": {
-      "seed": [43510, 54751, 53452, 24843],
+      "seed": [
+        43510,
+        54751,
+        53452,
+        24843
+      ],
       "aiSeed": "19236:53855:18262:11370",
-      "covers": ["move:quickattack", "move:extremespeed", "move:machpunch"],
+      "covers": [
+        "move:quickattack",
+        "move:extremespeed",
+        "move:machpunch"
+      ],
       "matched": [
         "|move|p1a: Snorlax|Quick Attack|p2a: Jolteon",
         "|move|p1a: Snorlax|Extreme Speed|p2a: Jolteon",
@@ -3120,9 +3620,17 @@
       ]
     },
     "never-miss": {
-      "seed": [54546, 17305, 20556, 38865],
+      "seed": [
+        54546,
+        17305,
+        20556,
+        38865
+      ],
       "aiSeed": "53282:810:35592:2061",
-      "covers": ["move:aerialace", "move:feintattack"],
+      "covers": [
+        "move:aerialace",
+        "move:feintattack"
+      ],
       "matched": [
         "|-boost|p2a: Gengar|evasion|1",
         "|move|p1a: Mew|Aerial Ace|p2a: Gengar",
@@ -3179,9 +3687,17 @@
       ]
     },
     "accuracy-miss": {
-      "seed": [44654, 62223, 13581, 48196],
+      "seed": [
+        44654,
+        62223,
+        13581,
+        48196
+      ],
       "aiSeed": "20012:64584:43728:34588",
-      "covers": ["move:hydropump", "move:megahorn"],
+      "covers": [
+        "move:hydropump",
+        "move:megahorn"
+      ],
       "matched": [
         "|move|p1a: Mew|Hydro Pump|p2a: Blissey|[miss]",
         "|-miss|p1a: Mew|p2a: Blissey",
@@ -3227,9 +3743,16 @@
       ]
     },
     "struggle": {
-      "seed": [19741, 32813, 24666, 27806],
+      "seed": [
+        19741,
+        32813,
+        24666,
+        27806
+      ],
       "aiSeed": "49019:10791:22385:59222",
-      "covers": ["move:struggle"],
+      "covers": [
+        "move:struggle"
+      ],
       "matched": [
         "|move|p1a: Mew|Struggle|p2a: Blissey",
         "|-damage|p1a: Mew|25/26|[from] Recoil|[of] p2a: Blissey"
@@ -3353,9 +3876,17 @@
       ]
     },
     "healing-moves": {
-      "seed": [18121, 17542, 49796, 3516],
+      "seed": [
+        18121,
+        17542,
+        49796,
+        3516
+      ],
       "aiSeed": "29467:20232:25213:52525",
-      "covers": ["move:recover", "move:softboiled"],
+      "covers": [
+        "move:recover",
+        "move:softboiled"
+      ],
       "matched": [
         "|move|p1a: Blissey|Soft-Boiled|p1a: Blissey",
         "|move|p1a: Blissey|Recover|p1a: Blissey"
@@ -3470,10 +4001,19 @@
       ]
     },
     "moonlight-sand": {
-      "seed": [46077, 50799, 10071, 58276],
+      "seed": [
+        46077,
+        50799,
+        10071,
+        58276
+      ],
       "aiSeed": "62775:57136:7202:7807",
-      "covers": ["move:moonlight"],
-      "matched": ["|move|p1a: Umbreon|Moonlight|p1a: Umbreon"],
+      "covers": [
+        "move:moonlight"
+      ],
+      "matched": [
+        "|move|p1a: Umbreon|Moonlight|p1a: Umbreon"
+      ],
       "logHash": 4382231886050030,
       "steps": [
         [
@@ -3523,10 +4063,19 @@
       ]
     },
     "morning-sun": {
-      "seed": [50937, 1589, 2921, 10027],
+      "seed": [
+        50937,
+        1589,
+        2921,
+        10027
+      ],
       "aiSeed": "18797:1981:14189:34557",
-      "covers": ["move:morningsun"],
-      "matched": ["|move|p1a: Exeggutor|Morning Sun|p1a: Exeggutor"],
+      "covers": [
+        "move:morningsun"
+      ],
+      "matched": [
+        "|move|p1a: Exeggutor|Morning Sun|p1a: Exeggutor"
+      ],
       "logHash": 1807271205838973,
       "steps": [
         [
@@ -3581,10 +4130,20 @@
       ]
     },
     "dragon-breath": {
-      "seed": [46372, 61915, 13340, 42122],
+      "seed": [
+        46372,
+        61915,
+        13340,
+        42122
+      ],
       "aiSeed": "65137:50817:13122:33255",
-      "covers": ["move:dragonbreath"],
-      "matched": ["|move|p1a: Mew|Dragon Breath|p2a: Snorlax", "|-status|p2a: Snorlax|par"],
+      "covers": [
+        "move:dragonbreath"
+      ],
+      "matched": [
+        "|move|p1a: Mew|Dragon Breath|p2a: Snorlax",
+        "|-status|p2a: Snorlax|par"
+      ],
       "logHash": 2571095069900009,
       "steps": [
         [
@@ -3637,10 +4196,20 @@
       ]
     },
     "sludge-bomb": {
-      "seed": [2403, 45935, 14397, 37975],
+      "seed": [
+        2403,
+        45935,
+        14397,
+        37975
+      ],
       "aiSeed": "22141:62919:30749:5319",
-      "covers": ["move:sludgebomb"],
-      "matched": ["|move|p1a: Mew|Sludge Bomb|p2a: Snorlax", "|-status|p2a: Snorlax|psn"],
+      "covers": [
+        "move:sludgebomb"
+      ],
+      "matched": [
+        "|move|p1a: Mew|Sludge Bomb|p2a: Snorlax",
+        "|-status|p2a: Snorlax|psn"
+      ],
       "logHash": 5756681302301948,
       "steps": [
         [
@@ -3697,10 +4266,20 @@
       ]
     },
     "crunch": {
-      "seed": [33498, 57019, 54721, 65459],
+      "seed": [
+        33498,
+        57019,
+        54721,
+        65459
+      ],
       "aiSeed": "41011:46723:40351:35287",
-      "covers": ["move:crunch"],
-      "matched": ["|move|p1a: Mew|Crunch|p2a: Snorlax", "|-unboost|p2a: Snorlax|spd|1"],
+      "covers": [
+        "move:crunch"
+      ],
+      "matched": [
+        "|move|p1a: Mew|Crunch|p2a: Snorlax",
+        "|-unboost|p2a: Snorlax|spd|1"
+      ],
       "logHash": 1155305404285030,
       "steps": [
         [
@@ -3752,10 +4331,20 @@
       ]
     },
     "psychic-drop": {
-      "seed": [49130, 13384, 18984, 11470],
+      "seed": [
+        49130,
+        13384,
+        18984,
+        11470
+      ],
       "aiSeed": "13909:63219:56623:22344",
-      "covers": ["move:psychic"],
-      "matched": ["|move|p1a: Mew|Psychic|p2a: Snorlax", "|-unboost|p2a: Snorlax|spd|1"],
+      "covers": [
+        "move:psychic"
+      ],
+      "matched": [
+        "|move|p1a: Mew|Psychic|p2a: Snorlax",
+        "|-unboost|p2a: Snorlax|spd|1"
+      ],
       "logHash": 4232151411415913,
       "steps": [
         [
@@ -3807,10 +4396,20 @@
       ]
     },
     "iron-tail": {
-      "seed": [64442, 42918, 59267, 41443],
+      "seed": [
+        64442,
+        42918,
+        59267,
+        41443
+      ],
       "aiSeed": "1498:56215:42561:33035",
-      "covers": ["move:irontail"],
-      "matched": ["|move|p1a: Mew|Iron Tail|p2a: Snorlax", "|-unboost|p2a: Snorlax|def|1"],
+      "covers": [
+        "move:irontail"
+      ],
+      "matched": [
+        "|move|p1a: Mew|Iron Tail|p2a: Snorlax",
+        "|-unboost|p2a: Snorlax|def|1"
+      ],
       "logHash": 7440114929013586,
       "steps": [
         [
@@ -3862,10 +4461,20 @@
       ]
     },
     "steel-wing": {
-      "seed": [1020, 58172, 57741, 50009],
+      "seed": [
+        1020,
+        58172,
+        57741,
+        50009
+      ],
       "aiSeed": "42372:50879:54634:35323",
-      "covers": ["move:steelwing"],
-      "matched": ["|move|p1a: Mew|Steel Wing|p2a: Snorlax", "|-boost|p1a: Mew|def|1"],
+      "covers": [
+        "move:steelwing"
+      ],
+      "matched": [
+        "|move|p1a: Mew|Steel Wing|p2a: Snorlax",
+        "|-boost|p1a: Mew|def|1"
+      ],
       "logHash": 8883241606661892,
       "steps": [
         [
@@ -3917,10 +4526,20 @@
       ]
     },
     "meteor-mash": {
-      "seed": [65271, 23796, 64656, 34153],
+      "seed": [
+        65271,
+        23796,
+        64656,
+        34153
+      ],
       "aiSeed": "18536:19238:29941:53143",
-      "covers": ["move:meteormash"],
-      "matched": ["|move|p1a: Mew|Meteor Mash|p2a: Snorlax", "|-boost|p1a: Mew|atk|1"],
+      "covers": [
+        "move:meteormash"
+      ],
+      "matched": [
+        "|move|p1a: Mew|Meteor Mash|p2a: Snorlax",
+        "|-boost|p1a: Mew|atk|1"
+      ],
       "logHash": 2980026352968774,
       "steps": [
         [
@@ -3973,10 +4592,20 @@
       ]
     },
     "silver-wind": {
-      "seed": [1868, 41389, 39985, 3165],
+      "seed": [
+        1868,
+        41389,
+        39985,
+        3165
+      ],
       "aiSeed": "11693:46469:15761:8651",
-      "covers": ["move:silverwind"],
-      "matched": ["|move|p1a: Mew|Silver Wind|p2a: Snorlax", "|-boost|p1a: Mew|spe|1"],
+      "covers": [
+        "move:silverwind"
+      ],
+      "matched": [
+        "|move|p1a: Mew|Silver Wind|p2a: Snorlax",
+        "|-boost|p1a: Mew|spe|1"
+      ],
       "logHash": 6270076030974917,
       "steps": [
         [
@@ -4032,10 +4661,20 @@
       ]
     },
     "rock-slide-flinch": {
-      "seed": [36314, 45413, 63249, 14701],
+      "seed": [
+        36314,
+        45413,
+        63249,
+        14701
+      ],
       "aiSeed": "27245:60757:16170:11640",
-      "covers": ["move:rockslide"],
-      "matched": ["|move|p1a: Mew|Rock Slide|p2a: Snorlax", "|cant|p2a: Snorlax|flinch"],
+      "covers": [
+        "move:rockslide"
+      ],
+      "matched": [
+        "|move|p1a: Mew|Rock Slide|p2a: Snorlax",
+        "|cant|p2a: Snorlax|flinch"
+      ],
       "logHash": 44213348308484,
       "steps": [
         [
@@ -4086,10 +4725,20 @@
       ]
     },
     "thunderbolt-par": {
-      "seed": [62803, 55232, 25708, 63495],
+      "seed": [
+        62803,
+        55232,
+        25708,
+        63495
+      ],
       "aiSeed": "51052:25712:48988:55185",
-      "covers": ["move:thunderbolt"],
-      "matched": ["|move|p1a: Mew|Thunderbolt|p2a: Snorlax", "|-status|p2a: Snorlax|par"],
+      "covers": [
+        "move:thunderbolt"
+      ],
+      "matched": [
+        "|move|p1a: Mew|Thunderbolt|p2a: Snorlax",
+        "|-status|p2a: Snorlax|par"
+      ],
       "logHash": 6839958830790444,
       "steps": [
         [
@@ -4140,10 +4789,20 @@
       ]
     },
     "shadow-ball": {
-      "seed": [58423, 34511, 64859, 12684],
+      "seed": [
+        58423,
+        34511,
+        64859,
+        12684
+      ],
       "aiSeed": "43188:15657:62687:32197",
-      "covers": ["move:shadowball"],
-      "matched": ["|move|p1a: Mew|Shadow Ball|p2a: Starmie", "|-unboost|p2a: Starmie|spd|1"],
+      "covers": [
+        "move:shadowball"
+      ],
+      "matched": [
+        "|move|p1a: Mew|Shadow Ball|p2a: Starmie",
+        "|-unboost|p2a: Starmie|spd|1"
+      ],
       "logHash": 5466453382974207,
       "steps": [
         [
@@ -4200,7 +4859,12 @@
       ]
     },
     "plain-attacks": {
-      "seed": [38839, 60739, 40721, 28385],
+      "seed": [
+        38839,
+        60739,
+        40721,
+        28385
+      ],
       "aiSeed": "34799:25897:20347:37273",
       "covers": [
         "move:crosschop",
@@ -4333,6 +4997,4261 @@
           "|",
           "|upkeep",
           "|turn|10"
+        ]
+      ]
+    },
+    "gen1-bodyslam": {
+      "seed": [
+        61421,
+        2612,
+        40945,
+        24035
+      ],
+      "aiSeed": "51356:21440:16560:55171",
+      "covers": [
+        "gen1/move:bodyslam"
+      ],
+      "matched": [
+        "|move|p1a: Tauros|Body Slam|p2a: Starmie",
+        "|-damage|p2a: Starmie|142/260",
+        "|-status|p2a: Starmie|par"
+      ],
+      "logHash": 4105482229962812,
+      "variantHash": 8377658679512850,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Tauros|Tauros, M|290/290",
+          "|switch|p2a: Starmie|Starmie, M|260/260",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Starmie|Splash|p2a: Starmie",
+          "|-nothing",
+          "|move|p1a: Tauros|Body Slam|p2a: Starmie",
+          "|-damage|p2a: Starmie|142/260",
+          "|-status|p2a: Starmie|par",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-hyperbeam": {
+      "seed": [
+        50416,
+        60617,
+        51163,
+        22330
+      ],
+      "aiSeed": "40120:38870:24087:30337",
+      "covers": [
+        "gen1/move:hyperbeam"
+      ],
+      "matched": [
+        "|move|p1a: Tauros|Hyper Beam|p2a: Rattata",
+        "|faint|p2a: Rattata",
+        "|move|p1a: Tauros|Hyper Beam|p2a: Snorlax",
+        "|-mustrecharge|p1a: Tauros",
+        "|cant|p1a: Tauros|recharge"
+      ],
+      "logHash": 1900425278620176,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|2",
+          "|start",
+          "|switch|p1a: Tauros|Tauros, M|290/290",
+          "|switch|p2a: Rattata|Rattata, M|200/200",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Tauros|Hyper Beam|p2a: Rattata",
+          "|-damage|p2a: Rattata|0 fnt",
+          "|faint|p2a: Rattata",
+          "|",
+          "|switch|p2a: Snorlax|Snorlax, M|460/460",
+          "|turn|2"
+        ],
+        [
+          "|",
+          "|move|p1a: Tauros|Hyper Beam|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|219/460",
+          "|-mustrecharge|p1a: Tauros",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|3"
+        ],
+        [
+          "|",
+          "|cant|p1a: Tauros|recharge",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|4"
+        ]
+      ]
+    },
+    "gen1-slash": {
+      "seed": [
+        19976,
+        9081,
+        58881,
+        25318
+      ],
+      "aiSeed": "57049:27211:5144:43092",
+      "covers": [
+        "gen1/move:slash"
+      ],
+      "matched": [
+        "|move|p1a: Persian|Slash|p2a: Snorlax",
+        "|-crit|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|295/460"
+      ],
+      "logHash": 5768726316545458,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Persian|Persian, M|270/270",
+          "|switch|p2a: Snorlax|Snorlax, M|460/460",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Persian|Slash|p2a: Snorlax",
+          "|-crit|p2a: Snorlax",
+          "|debug|Negating (sp)atk boost/penalty.",
+          "|debug|Negating (sp)def boost/penalty.",
+          "|-damage|p2a: Snorlax|295/460",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-selfdestruct": {
+      "seed": [
+        47620,
+        9617,
+        35025,
+        21726
+      ],
+      "aiSeed": "58488:38481:3967:60292",
+      "covers": [
+        "gen1/move:selfdestruct"
+      ],
+      "matched": [
+        "|move|p1a: Snorlax|Self-Destruct|p2a: Tauros",
+        "|-damage|p2a: Tauros|0 fnt",
+        "|faint|p1a: Snorlax"
+      ],
+      "logHash": 8575445988689503,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|2",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Snorlax|Snorlax, M|460/460",
+          "|switch|p2a: Tauros|Tauros, M|290/290",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Tauros|Splash|p2a: Tauros",
+          "|-nothing",
+          "|move|p1a: Snorlax|Self-Destruct|p2a: Tauros",
+          "|-damage|p2a: Tauros|0 fnt",
+          "|faint|p2a: Tauros",
+          "|faint|p1a: Snorlax",
+          "|",
+          "|win|Player"
+        ]
+      ]
+    },
+    "gen1-explosion": {
+      "seed": [
+        21164,
+        35638,
+        26680,
+        23729
+      ],
+      "aiSeed": "61427:62370:18153:59138",
+      "covers": [
+        "gen1/move:explosion"
+      ],
+      "matched": [
+        "|move|p1a: Golem|Explosion|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|56/460",
+        "|faint|p1a: Golem"
+      ],
+      "logHash": 3074781773481835,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|2",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Golem|Golem, M|300/300",
+          "|switch|p2a: Snorlax|Snorlax, M|460/460",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Golem|Explosion|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|56/460",
+          "|faint|p1a: Golem"
+        ]
+      ]
+    },
+    "gen1-doublekick": {
+      "seed": [
+        20441,
+        65312,
+        48998,
+        17742
+      ],
+      "aiSeed": "45560:32882:37761:10237",
+      "covers": [
+        "gen1/move:doublekick"
+      ],
+      "matched": [
+        "|move|p1a: Jolteon|Double Kick|p2a: Snorlax",
+        "|-hitcount|p2a: Snorlax|2"
+      ],
+      "logHash": 8677550387912530,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Jolteon|Jolteon, M|270/270",
+          "|switch|p2a: Snorlax|Snorlax, M|460/460",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Jolteon|Double Kick|p2a: Snorlax",
+          "|-supereffective|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|413/460",
+          "|-damage|p2a: Snorlax|366/460",
+          "|-hitcount|p2a: Snorlax|2",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-drillpeck": {
+      "seed": [
+        48260,
+        64632,
+        49402,
+        10395
+      ],
+      "aiSeed": "36659:6605:45467:30051",
+      "covers": [
+        "gen1/move:drillpeck"
+      ],
+      "matched": [
+        "|move|p1a: Dodrio|Drill Peck|p2a: Exeggutor",
+        "|-supereffective|p2a: Exeggutor",
+        "|-damage|p2a: Exeggutor|97/330"
+      ],
+      "logHash": 188450157480734,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Dodrio|Dodrio, M|260/260",
+          "|switch|p2a: Exeggutor|Exeggutor, M|330/330",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Dodrio|Drill Peck|p2a: Exeggutor",
+          "|-supereffective|p2a: Exeggutor",
+          "|-damage|p2a: Exeggutor|97/330",
+          "|move|p2a: Exeggutor|Splash|p2a: Exeggutor",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-earthquake": {
+      "seed": [
+        26095,
+        54539,
+        8357,
+        64062
+      ],
+      "aiSeed": "20348:58508:62224:58958",
+      "covers": [
+        "gen1/move:earthquake"
+      ],
+      "matched": [
+        "|move|p1a: Rhydon|Earthquake|p2a: Zapdos",
+        "|-immune|p2a: Zapdos"
+      ],
+      "logHash": 3214655008584653,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Rhydon|Rhydon, M|350/350",
+          "|switch|p2a: Zapdos|Zapdos, M|320/320",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Zapdos|Splash|p2a: Zapdos",
+          "|-nothing",
+          "|move|p1a: Rhydon|Earthquake|p2a: Zapdos",
+          "|-immune|p2a: Zapdos",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-rockslide": {
+      "seed": [
+        15814,
+        23570,
+        5127,
+        8880
+      ],
+      "aiSeed": "61284:61581:45624:33903",
+      "covers": [
+        "gen1/move:rockslide"
+      ],
+      "matched": [
+        "|move|p1a: Golem|Rock Slide|p2a: Charizard",
+        "|-supereffective|p2a: Charizard",
+        "|-damage|p2a: Charizard|0 fnt"
+      ],
+      "logHash": 726417696744928,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Golem|Golem, M|300/300",
+          "|switch|p2a: Charizard|Charizard, M|296/296",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Charizard|Splash|p2a: Charizard",
+          "|-nothing",
+          "|move|p1a: Golem|Rock Slide|p2a: Charizard",
+          "|-crit|p2a: Charizard",
+          "|debug|Negating (sp)atk boost/penalty.",
+          "|debug|Negating (sp)def boost/penalty.",
+          "|-supereffective|p2a: Charizard",
+          "|-damage|p2a: Charizard|0 fnt",
+          "|faint|p2a: Charizard",
+          "|",
+          "|win|Player"
+        ]
+      ]
+    },
+    "gen1-surf": {
+      "seed": [
+        28259,
+        32194,
+        3983,
+        2242
+      ],
+      "aiSeed": "7381:45256:4254:6746",
+      "covers": [
+        "gen1/move:surf"
+      ],
+      "matched": [
+        "|move|p1a: Slowbro|Surf|p2a: Golem",
+        "|-supereffective|p2a: Golem",
+        "|-damage|p2a: Golem|0 fnt"
+      ],
+      "logHash": 6321779110776063,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Slowbro|Slowbro, M|330/330",
+          "|switch|p2a: Golem|Golem, M|300/300",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Golem|Splash|p2a: Golem",
+          "|-nothing",
+          "|move|p1a: Slowbro|Surf|p2a: Golem",
+          "|-supereffective|p2a: Golem",
+          "|-damage|p2a: Golem|0 fnt",
+          "|faint|p2a: Golem",
+          "|",
+          "|win|Player"
+        ]
+      ]
+    },
+    "gen1-bubblebeam": {
+      "seed": [
+        8967,
+        28512,
+        49758,
+        20552
+      ],
+      "aiSeed": "15854:36617:47814:18352",
+      "covers": [
+        "gen1/move:bubblebeam"
+      ],
+      "matched": [
+        "|move|p1a: Persian|Bubble Beam|p2a: Golem",
+        "|-supereffective|p2a: Golem",
+        "|-damage|p2a: Golem|48/300",
+        "|-unboost|p2a: Golem|spe|1"
+      ],
+      "logHash": 5219963228217494,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Persian|Persian, M|270/270",
+          "|switch|p2a: Golem|Golem, M|300/300",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Persian|Bubble Beam|p2a: Golem",
+          "|-supereffective|p2a: Golem",
+          "|-damage|p2a: Golem|48/300",
+          "|-unboost|p2a: Golem|spe|1",
+          "|move|p2a: Golem|Splash|p2a: Golem",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-psychic": {
+      "seed": [
+        54567,
+        45024,
+        33877,
+        20941
+      ],
+      "aiSeed": "11417:1749:22228:48148",
+      "covers": [
+        "gen1/move:psychic"
+      ],
+      "matched": [
+        "|move|p1a: Alakazam|Psychic|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|272/460",
+        "|-unboost|p2a: Snorlax|spa|1",
+        "|-unboost|p2a: Snorlax|spd|1"
+      ],
+      "logHash": 2101604472629325,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Alakazam|Alakazam, M|250/250",
+          "|switch|p2a: Snorlax|Snorlax, M|460/460",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Alakazam|Psychic|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|272/460",
+          "|-unboost|p2a: Snorlax|spa|1",
+          "|-unboost|p2a: Snorlax|spd|1",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-blizzard": {
+      "seed": [
+        62007,
+        38580,
+        14896,
+        37929
+      ],
+      "aiSeed": "48251:47956:40271:14052",
+      "covers": [
+        "gen1/move:blizzard"
+      ],
+      "matched": [
+        "|move|p1a: Lapras|Blizzard|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|253/460",
+        "|-status|p2a: Snorlax|frz"
+      ],
+      "logHash": 7385752331172322,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Lapras|Lapras, M|400/400",
+          "|switch|p2a: Snorlax|Snorlax, M|460/460",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Lapras|Blizzard|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|253/460",
+          "|-status|p2a: Snorlax|frz",
+          "|cant|p2a: Snorlax|frz",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-icebeam": {
+      "seed": [
+        50077,
+        8212,
+        55303,
+        22401
+      ],
+      "aiSeed": "56672:53700:47370:8221",
+      "covers": [
+        "gen1/move:icebeam"
+      ],
+      "matched": [
+        "|move|p1a: Chansey|Ice Beam|p2a: Dragonite",
+        "|-supereffective|p2a: Dragonite",
+        "|-damage|p2a: Dragonite|0 fnt"
+      ],
+      "logHash": 1353394933721570,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Chansey|Chansey, M|640/640",
+          "|switch|p2a: Dragonite|Dragonite, M|322/322",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Dragonite|Splash|p2a: Dragonite",
+          "|-nothing",
+          "|move|p1a: Chansey|Ice Beam|p2a: Dragonite",
+          "|-crit|p2a: Dragonite",
+          "|debug|Negating (sp)atk boost/penalty.",
+          "|debug|Negating (sp)def boost/penalty.",
+          "|-supereffective|p2a: Dragonite",
+          "|-damage|p2a: Dragonite|0 fnt",
+          "|faint|p2a: Dragonite",
+          "|",
+          "|win|Player"
+        ]
+      ]
+    },
+    "gen1-thunderbolt": {
+      "seed": [
+        11377,
+        43249,
+        13364,
+        49946
+      ],
+      "aiSeed": "48784:51040:20637:10111",
+      "covers": [
+        "gen1/move:thunderbolt"
+      ],
+      "matched": [
+        "|move|p1a: Jolteon|Thunderbolt|p2a: Slowbro",
+        "|-supereffective|p2a: Slowbro",
+        "|-damage|p2a: Slowbro|45/330"
+      ],
+      "logHash": 7564353711634392,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Jolteon|Jolteon, M|270/270",
+          "|switch|p2a: Slowbro|Slowbro, M|330/330",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Jolteon|Thunderbolt|p2a: Slowbro",
+          "|-supereffective|p2a: Slowbro",
+          "|-damage|p2a: Slowbro|45/330",
+          "|move|p2a: Slowbro|Splash|p2a: Slowbro",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-fireblast": {
+      "seed": [
+        36880,
+        27604,
+        31360,
+        38340
+      ],
+      "aiSeed": "29145:39629:33135:10676",
+      "covers": [
+        "gen1/move:fireblast"
+      ],
+      "matched": [
+        "|move|p1a: Charizard|Fire Blast|p2a: Venusaur",
+        "|-supereffective|p2a: Venusaur",
+        "|-damage|p2a: Venusaur|45/300",
+        "|-status|p2a: Venusaur|brn"
+      ],
+      "logHash": 1485704237063840,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Charizard|Charizard, M|296/296",
+          "|switch|p2a: Venusaur|Venusaur, M|300/300",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Charizard|Fire Blast|p2a: Venusaur",
+          "|-supereffective|p2a: Venusaur",
+          "|-damage|p2a: Venusaur|45/300",
+          "|-status|p2a: Venusaur|brn",
+          "|move|p2a: Venusaur|Splash|p2a: Venusaur",
+          "|-nothing",
+          "|-damage|p2a: Venusaur|27/300 brn|[from] brn",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-razorleaf": {
+      "seed": [
+        8912,
+        64146,
+        2105,
+        19803
+      ],
+      "aiSeed": "3009:655:38140:5687",
+      "covers": [
+        "gen1/move:razorleaf"
+      ],
+      "matched": [
+        "|move|p1a: Venusaur|Razor Leaf|p2a: Golem",
+        "|-crit|p2a: Golem",
+        "|-supereffective|p2a: Golem"
+      ],
+      "logHash": 8359472154159225,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Venusaur|Venusaur, M|300/300",
+          "|switch|p2a: Golem|Golem, M|300/300",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Venusaur|Razor Leaf|p2a: Golem",
+          "|-crit|p2a: Golem",
+          "|debug|Negating (sp)atk boost/penalty.",
+          "|debug|Negating (sp)def boost/penalty.",
+          "|-supereffective|p2a: Golem",
+          "|-damage|p2a: Golem|0 fnt",
+          "|faint|p2a: Golem",
+          "|",
+          "|win|Player"
+        ]
+      ]
+    },
+    "gen1-seismictoss": {
+      "seed": [
+        36087,
+        38352,
+        7701,
+        48507
+      ],
+      "aiSeed": "14818:62851:20973:56055",
+      "covers": [
+        "gen1/move:seismictoss"
+      ],
+      "matched": [
+        "|move|p1a: Alakazam|Seismic Toss|p2a: Chansey",
+        "|-damage|p2a: Chansey|540/640"
+      ],
+      "logHash": 4356541320773058,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Alakazam|Alakazam, M|250/250",
+          "|switch|p2a: Chansey|Chansey, M|640/640",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Alakazam|Seismic Toss|p2a: Chansey",
+          "|-damage|p2a: Chansey|540/640",
+          "|move|p2a: Chansey|Splash|p2a: Chansey",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-nightshade": {
+      "seed": [
+        27806,
+        10510,
+        13777,
+        51547
+      ],
+      "aiSeed": "33629:41775:915:24327",
+      "covers": [
+        "gen1/move:nightshade"
+      ],
+      "matched": [
+        "|move|p1a: Gengar|Night Shade|p2a: Chansey",
+        "|-damage|p2a: Chansey|540/640"
+      ],
+      "logHash": 3246755991738529,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Gengar|Gengar, M|260/260",
+          "|switch|p2a: Chansey|Chansey, M|640/640",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Gengar|Night Shade|p2a: Chansey",
+          "|-damage|p2a: Chansey|540/640",
+          "|move|p2a: Chansey|Splash|p2a: Chansey",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-thunderwave": {
+      "seed": [
+        43560,
+        34605,
+        8596,
+        56891
+      ],
+      "aiSeed": "15957:64390:8387:37216",
+      "covers": [
+        "gen1/move:thunderwave"
+      ],
+      "matched": [
+        "|move|p1a: Jolteon|Thunder Wave|p2a: Snorlax",
+        "|-status|p2a: Snorlax|par"
+      ],
+      "logHash": 6822280907979631,
+      "variantHash": 6673375532714692,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Jolteon|Jolteon, M|270/270",
+          "|switch|p2a: Snorlax|Snorlax, M|460/460",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Jolteon|Thunder Wave|p2a: Snorlax",
+          "|-status|p2a: Snorlax|par",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-stunspore": {
+      "seed": [
+        65191,
+        59714,
+        28059,
+        33731
+      ],
+      "aiSeed": "22165:45142:40112:23526",
+      "covers": [
+        "gen1/move:stunspore"
+      ],
+      "matched": [
+        "|move|p1a: Exeggutor|Stun Spore|p2a: Tauros",
+        "|-status|p2a: Tauros|par"
+      ],
+      "logHash": 4088186714321418,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Exeggutor|Exeggutor, M|330/330",
+          "|switch|p2a: Tauros|Tauros, M|290/290",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Tauros|Splash|p2a: Tauros",
+          "|-nothing",
+          "|move|p1a: Exeggutor|Stun Spore|p2a: Tauros",
+          "|-status|p2a: Tauros|par",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-sleeppowder": {
+      "seed": [
+        33442,
+        29556,
+        13683,
+        9435
+      ],
+      "aiSeed": "14371:40995:39187:57158",
+      "covers": [
+        "gen1/move:sleeppowder"
+      ],
+      "matched": [
+        "|move|p1a: Venusaur|Sleep Powder|p2a: Tauros",
+        "|-status|p2a: Tauros|slp|[from] move: Sleep Powder"
+      ],
+      "logHash": 1882125692165871,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Venusaur|Venusaur, M|300/300",
+          "|switch|p2a: Tauros|Tauros, M|290/290",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Tauros|Splash|p2a: Tauros",
+          "|-nothing",
+          "|move|p1a: Venusaur|Sleep Powder|p2a: Tauros",
+          "|-status|p2a: Tauros|slp|[from] move: Sleep Powder",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-lovelykiss": {
+      "seed": [
+        52135,
+        60574,
+        47063,
+        38934
+      ],
+      "aiSeed": "37699:9556:22602:51540",
+      "covers": [
+        "gen1/move:lovelykiss"
+      ],
+      "matched": [
+        "|move|p1a: Jynx|Lovely Kiss|p2a: Tauros",
+        "|-status|p2a: Tauros|slp|[from] move: Lovely Kiss"
+      ],
+      "logHash": 3861840246707967,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Jynx|Jynx, M|270/270",
+          "|switch|p2a: Tauros|Tauros, M|290/290",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Tauros|Splash|p2a: Tauros",
+          "|-nothing",
+          "|move|p1a: Jynx|Lovely Kiss|p2a: Tauros",
+          "|-status|p2a: Tauros|slp|[from] move: Lovely Kiss",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-hypnosis": {
+      "seed": [
+        14168,
+        35882,
+        30321,
+        33009
+      ],
+      "aiSeed": "3101:18066:20824:57372",
+      "covers": [
+        "gen1/move:hypnosis"
+      ],
+      "matched": [
+        "|move|p1a: Hypno|Hypnosis|p2a: Tauros",
+        "|-status|p2a: Tauros|slp|[from] move: Hypnosis"
+      ],
+      "logHash": 3298261043534330,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Hypno|Hypno, M|310/310",
+          "|switch|p2a: Tauros|Tauros, M|290/290",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Tauros|Splash|p2a: Tauros",
+          "|-nothing",
+          "|move|p1a: Hypno|Hypnosis|p2a: Tauros",
+          "|-status|p2a: Tauros|slp|[from] move: Hypnosis",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-confuseray": {
+      "seed": [
+        29200,
+        33093,
+        9403,
+        20772
+      ],
+      "aiSeed": "1220:50373:5913:5204",
+      "covers": [
+        "gen1/move:confuseray"
+      ],
+      "matched": [
+        "|move|p1a: Lapras|Confuse Ray|p2a: Tauros",
+        "|-start|p2a: Tauros|confusion"
+      ],
+      "logHash": 7087029757477743,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Lapras|Lapras, M|400/400",
+          "|switch|p2a: Tauros|Tauros, M|290/290",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Tauros|Splash|p2a: Tauros",
+          "|-nothing",
+          "|move|p1a: Lapras|Confuse Ray|p2a: Tauros",
+          "|-start|p2a: Tauros|confusion",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-agility": {
+      "seed": [
+        25774,
+        53106,
+        12301,
+        26918
+      ],
+      "aiSeed": "41516:47499:40653:52841",
+      "covers": [
+        "gen1/move:agility"
+      ],
+      "matched": [
+        "|move|p1a: Zapdos|Agility|p1a: Zapdos",
+        "|-boost|p1a: Zapdos|spe|2"
+      ],
+      "logHash": 172764869334185,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Zapdos|Zapdos, M|320/320",
+          "|switch|p2a: Snorlax|Snorlax, M|460/460",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Zapdos|Agility|p1a: Zapdos",
+          "|-boost|p1a: Zapdos|spe|2",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-swordsdance": {
+      "seed": [
+        36072,
+        2633,
+        5439,
+        56837
+      ],
+      "aiSeed": "21027:55509:19266:48403",
+      "covers": [
+        "gen1/move:swordsdance"
+      ],
+      "matched": [
+        "|move|p1a: Venusaur|Swords Dance|p1a: Venusaur",
+        "|-boost|p1a: Venusaur|atk|2"
+      ],
+      "logHash": 4880022792432555,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Venusaur|Venusaur, M|300/300",
+          "|switch|p2a: Snorlax|Snorlax, M|460/460",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Venusaur|Swords Dance|p1a: Venusaur",
+          "|-boost|p1a: Venusaur|atk|2",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-amnesia": {
+      "seed": [
+        25749,
+        46573,
+        30898,
+        21035
+      ],
+      "aiSeed": "11589:21473:43807:50850",
+      "covers": [
+        "gen1/move:amnesia"
+      ],
+      "matched": [
+        "|move|p1a: Slowbro|Amnesia|p1a: Slowbro",
+        "|-boost|p1a: Slowbro|spa|2",
+        "|-boost|p1a: Slowbro|spd|2"
+      ],
+      "logHash": 4599582606541183,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Slowbro|Slowbro, M|330/330",
+          "|switch|p2a: Snorlax|Snorlax, M|460/460",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|move|p1a: Slowbro|Amnesia|p1a: Slowbro",
+          "|-boost|p1a: Slowbro|spa|2",
+          "|-boost|p1a: Slowbro|spd|2",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-substitute": {
+      "seed": [
+        1925,
+        16250,
+        1269,
+        36317
+      ],
+      "aiSeed": "8520:27800:54542:52253",
+      "covers": [
+        "gen1/move:substitute"
+      ],
+      "matched": [
+        "|move|p1a: Rhydon|Substitute|p1a: Rhydon",
+        "|-start|p1a: Rhydon|Substitute"
+      ],
+      "logHash": 5284851605408500,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Rhydon|Rhydon, M|350/350",
+          "|switch|p2a: Tauros|Tauros, M|290/290",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Tauros|Splash|p2a: Tauros",
+          "|-nothing",
+          "|move|p1a: Rhydon|Substitute|p1a: Rhydon",
+          "|-start|p1a: Rhydon|Substitute",
+          "|-damage|p1a: Rhydon|263/350",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-softboiled": {
+      "seed": [
+        37535,
+        65195,
+        46870,
+        14697
+      ],
+      "aiSeed": "10424:2628:30606:33409",
+      "covers": [
+        "gen1/move:softboiled"
+      ],
+      "matched": [
+        "|move|p2a: Tauros|Body Slam|p1a: Chansey",
+        "|move|p1a: Chansey|Soft-Boiled|p1a: Chansey",
+        "|-heal|p1a: Chansey|441/640"
+      ],
+      "logHash": 6691715477875102,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Chansey|Chansey, M|640/640",
+          "|switch|p2a: Tauros|Tauros, M|290/290",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Tauros|Body Slam|p1a: Chansey",
+          "|-damage|p1a: Chansey|121/640",
+          "|move|p1a: Chansey|Soft-Boiled|p1a: Chansey",
+          "|-heal|p1a: Chansey|441/640",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen1-recover": {
+      "seed": [
+        61248,
+        43300,
+        24034,
+        12279
+      ],
+      "aiSeed": "2208:44145:51436:20594",
+      "covers": [
+        "gen1/move:recover"
+      ],
+      "matched": [
+        "|move|p1a: Alakazam|Recover|p1a: Alakazam",
+        "|-fail|p1a: Alakazam",
+        "|move|p1a: Alakazam|Recover|p1a: Alakazam",
+        "|-heal|p1a: Alakazam|194/250"
+      ],
+      "logHash": 8958885034493785,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Alakazam|Alakazam, M|250/250",
+          "|switch|p2a: Tauros|Tauros, M|290/290",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Alakazam|Recover|p1a: Alakazam",
+          "|-fail|p1a: Alakazam",
+          "|move|p2a: Tauros|Body Slam|p1a: Alakazam",
+          "|-damage|p1a: Alakazam|69/250",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ],
+        [
+          "|",
+          "|move|p1a: Alakazam|Recover|p1a: Alakazam",
+          "|-heal|p1a: Alakazam|194/250",
+          "|move|p2a: Tauros|Body Slam|p1a: Alakazam",
+          "|-damage|p1a: Alakazam|7/250",
+          "|",
+          "|upkeep",
+          "|turn|3"
+        ]
+      ]
+    },
+    "gen1-rest": {
+      "seed": [
+        30515,
+        33393,
+        43388,
+        17023
+      ],
+      "aiSeed": "64566:44708:1175:3813",
+      "covers": [
+        "gen1/move:rest"
+      ],
+      "matched": [
+        "|move|p2a: Tauros|Body Slam|p1a: Jynx",
+        "|-status|p1a: Jynx|slp|[from] move: Rest",
+        "|-heal|p1a: Jynx|270/270 slp|[silent]",
+        "|cant|p1a: Jynx|slp"
+      ],
+      "logHash": 7078147490798658,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|1",
+          "|tier|[Gen 1] Custom Game",
+          "|rule|HP Percentage Mod: HP is shown in percentages",
+          "|rule|Desync Clause Mod: Desyncs changed to move failure.",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Jynx|Jynx, M|270/270",
+          "|switch|p2a: Tauros|Tauros, M|290/290",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Tauros|Body Slam|p1a: Jynx",
+          "|-damage|p1a: Jynx|65/270",
+          "|move|p1a: Jynx|Rest|p1a: Jynx",
+          "|-status|p1a: Jynx|slp|[from] move: Rest",
+          "|-heal|p1a: Jynx|270/270 slp|[silent]",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ],
+        [
+          "|",
+          "|move|p2a: Tauros|Body Slam|p1a: Jynx",
+          "|-damage|p1a: Jynx|57/270 slp",
+          "|cant|p1a: Jynx|slp",
+          "|",
+          "|upkeep",
+          "|turn|3"
+        ]
+      ]
+    },
+    "gen4-shadowball": {
+      "seed": [
+        57381,
+        31979,
+        62859,
+        54651
+      ],
+      "aiSeed": "18864:33972:9584:36183",
+      "covers": [
+        "gen4/move:shadowball"
+      ],
+      "matched": [
+        "|move|p1a: Gengar|Shadow Ball|p2a: Swampert",
+        "|-damage|p2a: Swampert|203/341"
+      ],
+      "logHash": 5150950126057525,
+      "variantHash": 7641249171143846,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Gengar|Gengar, M|261/261",
+          "|switch|p2a: Swampert|Swampert, M|341/341",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Gengar|Shadow Ball|p2a: Swampert",
+          "|-damage|p2a: Swampert|203/341",
+          "|move|p2a: Swampert|Splash|p2a: Swampert",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-intimidate": {
+      "seed": [
+        20882,
+        9682,
+        49382,
+        49777
+      ],
+      "aiSeed": "23580:24416:47263:43776",
+      "covers": [
+        "gen4/ability:intimidate",
+        "gen4/ability:clearbody",
+        "gen4/move:waterfall"
+      ],
+      "matched": [
+        "|-ability|p1a: Gyarados|Intimidate|boost",
+        "|-fail|p2a: Metagross|unboost|[from] ability: Clear Body|[of] p2a: Metagross",
+        "|move|p1a: Gyarados|Waterfall|p2a: Metagross",
+        "|-damage|p2a: Metagross|205/301",
+        "|cant|p2a: Metagross|flinch"
+      ],
+      "logHash": 7017313974086500,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Gyarados|Gyarados, M|331/331",
+          "|switch|p2a: Metagross|Metagross, M|301/301",
+          "|-ability|p1a: Gyarados|Intimidate|boost",
+          "|-fail|p2a: Metagross|unboost|[from] ability: Clear Body|[of] p2a: Metagross",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Gyarados|Waterfall|p2a: Metagross",
+          "|-damage|p2a: Metagross|205/301",
+          "|cant|p2a: Metagross|flinch",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-levitate": {
+      "seed": [
+        41310,
+        420,
+        41787,
+        31348
+      ],
+      "aiSeed": "27784:6767:54854:46282",
+      "covers": [
+        "gen4/ability:levitate",
+        "gen4/move:earthquake"
+      ],
+      "matched": [
+        "|move|p2a: Swampert|Earthquake|p1a: Gengar",
+        "|-immune|p1a: Gengar|[from] ability: Levitate"
+      ],
+      "logHash": 6153988252900405,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Gengar|Gengar, M|261/261",
+          "|switch|p2a: Swampert|Swampert, M|341/341",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Gengar|Splash|p1a: Gengar",
+          "|-nothing",
+          "|move|p2a: Swampert|Earthquake|p1a: Gengar",
+          "|-immune|p1a: Gengar|[from] ability: Levitate",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-natural-cure": {
+      "seed": [
+        6122,
+        64494,
+        49056,
+        13610
+      ],
+      "aiSeed": "1172:17824:20977:37208",
+      "covers": [
+        "gen4/ability:naturalcure",
+        "gen4/move:thunderwave"
+      ],
+      "matched": [
+        "|-status|p1a: Starmie|par",
+        "|-curestatus|p1a: Starmie|par|[from] ability: Natural Cure|[silent]"
+      ],
+      "logHash": 4565296291871607,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|2",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Starmie|Starmie, M|261/261",
+          "|switch|p2a: Jolteon|Jolteon, M|271/271",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Jolteon|Thunder Wave|p1a: Starmie",
+          "|-status|p1a: Starmie|par",
+          "|move|p1a: Starmie|Splash|p1a: Starmie",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ],
+        [
+          "|",
+          "|-curestatus|p1a: Starmie|par|[from] ability: Natural Cure|[silent]",
+          "|switch|p1a: Blissey|Blissey, M|651/651",
+          "|move|p2a: Jolteon|Thunder Wave|p1a: Blissey",
+          "|-status|p1a: Blissey|par",
+          "|",
+          "|upkeep",
+          "|turn|3"
+        ]
+      ]
+    },
+    "gen4-pressure": {
+      "seed": [
+        15399,
+        9188,
+        63469,
+        34695
+      ],
+      "aiSeed": "49528:61142:9631:49679",
+      "covers": [
+        "gen4/ability:pressure",
+        "gen4/move:iceshard"
+      ],
+      "matched": [
+        "|-ability|p1a: Weavile|Pressure",
+        "|move|p1a: Weavile|Ice Shard|p2a: Jolteon"
+      ],
+      "logHash": 1371787228487329,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Weavile|Weavile, M|281/281",
+          "|switch|p2a: Jolteon|Jolteon, M|271/271",
+          "|-ability|p1a: Weavile|Pressure",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Weavile|Ice Shard|p2a: Jolteon",
+          "|-damage|p2a: Jolteon|192/271",
+          "|move|p2a: Jolteon|Splash|p2a: Jolteon",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-sand-stream": {
+      "seed": [
+        49842,
+        50103,
+        52060,
+        61902
+      ],
+      "aiSeed": "314:18291:15331:47990",
+      "covers": [
+        "gen4/ability:sandstream",
+        "gen4/move:crunch"
+      ],
+      "matched": [
+        "|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar",
+        "|move|p1a: Tyranitar|Crunch|p2a: Blissey",
+        "|-unboost|p2a: Blissey|def|1",
+        "|-weather|Sandstorm|[upkeep]",
+        "|-damage|p2a: Blissey|95/651|[from] Sandstorm"
+      ],
+      "logHash": 8103822068193116,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Tyranitar|Tyranitar, M|341/341",
+          "|switch|p2a: Blissey|Blissey, M|651/651",
+          "|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Tyranitar|Crunch|p2a: Blissey",
+          "|-damage|p2a: Blissey|135/651",
+          "|-unboost|p2a: Blissey|def|1",
+          "|move|p2a: Blissey|Splash|p2a: Blissey",
+          "|-nothing",
+          "|",
+          "|-weather|Sandstorm|[upkeep]",
+          "|debug|natural status immunity",
+          "|debug|weather immunity",
+          "|-damage|p2a: Blissey|95/651|[from] Sandstorm",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-sand-veil": {
+      "seed": [
+        1756,
+        34071,
+        58746,
+        44616
+      ],
+      "aiSeed": "21414:21367:46843:446",
+      "covers": [
+        "gen4/ability:sandveil"
+      ],
+      "matched": [
+        "|move|p1a: Tyranitar|Crunch|p2a: Garchomp",
+        "|-miss|p1a: Tyranitar|p2a: Garchomp"
+      ],
+      "logHash": 2780202680935323,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Tyranitar|Tyranitar, M|341/341",
+          "|switch|p2a: Garchomp|Garchomp, M|357/357",
+          "|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Garchomp|Splash|p2a: Garchomp",
+          "|-nothing",
+          "|move|p1a: Tyranitar|Crunch|p2a: Garchomp",
+          "|debug|Sand Veil - decreasing accuracy",
+          "|-damage|p2a: Garchomp|228/357",
+          "|",
+          "|-weather|Sandstorm|[upkeep]",
+          "|debug|natural status immunity",
+          "|debug|weather immunity",
+          "|debug|natural status immunity",
+          "|debug|weather immunity",
+          "|upkeep",
+          "|turn|2"
+        ],
+        [
+          "|",
+          "|move|p2a: Garchomp|Splash|p2a: Garchomp",
+          "|-nothing",
+          "|move|p1a: Tyranitar|Crunch|p2a: Garchomp",
+          "|debug|Sand Veil - decreasing accuracy",
+          "|-damage|p2a: Garchomp|96/357",
+          "|",
+          "|-weather|Sandstorm|[upkeep]",
+          "|debug|natural status immunity",
+          "|debug|weather immunity",
+          "|debug|natural status immunity",
+          "|debug|weather immunity",
+          "|upkeep",
+          "|turn|3"
+        ],
+        [
+          "|",
+          "|move|p2a: Garchomp|Splash|p2a: Garchomp",
+          "|-nothing",
+          "|move|p1a: Tyranitar|Crunch|p2a: Garchomp|[miss]",
+          "|debug|Sand Veil - decreasing accuracy",
+          "|-miss|p1a: Tyranitar|p2a: Garchomp",
+          "|",
+          "|-weather|Sandstorm|[upkeep]",
+          "|debug|natural status immunity",
+          "|debug|weather immunity",
+          "|debug|natural status immunity",
+          "|debug|weather immunity",
+          "|upkeep",
+          "|turn|4"
+        ]
+      ]
+    },
+    "gen4-snow-warning": {
+      "seed": [
+        51567,
+        44021,
+        35234,
+        49160
+      ],
+      "aiSeed": "39019:34892:32438:23401",
+      "covers": [
+        "gen4/ability:snowwarning",
+        "gen4/move:blizzard"
+      ],
+      "matched": [
+        "|-weather|Hail|[from] ability: Snow Warning|[of] p1a: Abomasnow",
+        "|move|p1a: Abomasnow|Blizzard|p2a: Blissey",
+        "|-damage|p2a: Blissey|543/651"
+      ],
+      "logHash": 6938864671379871,
+      "variantHash": 4826325550769443,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Abomasnow|Abomasnow, M|321/321",
+          "|switch|p2a: Blissey|Blissey, M|651/651",
+          "|-weather|Hail|[from] ability: Snow Warning|[of] p1a: Abomasnow",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Abomasnow|Blizzard|p2a: Blissey",
+          "|-damage|p2a: Blissey|543/651",
+          "|move|p2a: Blissey|Splash|p2a: Blissey",
+          "|-nothing",
+          "|",
+          "|-weather|Hail|[upkeep]",
+          "|debug|natural status immunity",
+          "|debug|weather immunity",
+          "|-damage|p2a: Blissey|503/651|[from] Hail",
+          "|upkeep",
+          "|turn|2"
+        ],
+        [
+          "|",
+          "|move|p1a: Abomasnow|Blizzard|p2a: Blissey",
+          "|-damage|p2a: Blissey|406/651",
+          "|move|p2a: Blissey|Splash|p2a: Blissey",
+          "|-nothing",
+          "|",
+          "|-weather|Hail|[upkeep]",
+          "|debug|natural status immunity",
+          "|debug|weather immunity",
+          "|-damage|p2a: Blissey|366/651|[from] Hail",
+          "|upkeep",
+          "|turn|3"
+        ],
+        [
+          "|",
+          "|move|p1a: Abomasnow|Blizzard|p2a: Blissey",
+          "|-damage|p2a: Blissey|273/651",
+          "|move|p2a: Blissey|Splash|p2a: Blissey",
+          "|-nothing",
+          "|",
+          "|-weather|Hail|[upkeep]",
+          "|debug|natural status immunity",
+          "|debug|weather immunity",
+          "|-damage|p2a: Blissey|233/651|[from] Hail",
+          "|upkeep",
+          "|turn|4"
+        ]
+      ]
+    },
+    "gen4-motor-drive": {
+      "seed": [
+        58602,
+        56378,
+        29464,
+        64983
+      ],
+      "aiSeed": "47567:37901:39175:51996",
+      "covers": [
+        "gen4/ability:motordrive",
+        "gen4/move:icepunch"
+      ],
+      "matched": [
+        "|move|p2a: Jolteon|Thunderbolt|p1a: Electivire",
+        "|-ability|p1a: Electivire|Motor Drive|boost",
+        "|-boost|p1a: Electivire|spe|1",
+        "|move|p1a: Electivire|Ice Punch|p2a: Jolteon"
+      ],
+      "logHash": 5592125359702385,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Electivire|Electivire, M|291/291",
+          "|switch|p2a: Jolteon|Jolteon, M|271/271",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Jolteon|Thunderbolt|p1a: Electivire",
+          "|-ability|p1a: Electivire|Motor Drive|boost",
+          "|-boost|p1a: Electivire|spe|1",
+          "|move|p1a: Electivire|Ice Punch|p2a: Jolteon",
+          "|-damage|p2a: Jolteon|169/271",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-poison-heal": {
+      "seed": [
+        61053,
+        2676,
+        6861,
+        64639
+      ],
+      "aiSeed": "62195:26191:17903:41055",
+      "covers": [
+        "gen4/ability:poisonheal",
+        "gen4/item:toxicorb",
+        "gen4/move:seedbomb"
+      ],
+      "matched": [
+        "|move|p1a: Breloom|Seed Bomb|p2a: Snorlax",
+        "|-status|p1a: Breloom|tox|[from] item: Toxic Orb",
+        "|-heal|p1a: Breloom|93/261 tox|[from] ability: Poison Heal"
+      ],
+      "logHash": 2339709414517225,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Breloom|Breloom, M|261/261",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Breloom|Seed Bomb|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|301/461",
+          "|move|p2a: Snorlax|Seismic Toss|p1a: Breloom",
+          "|-damage|p1a: Breloom|161/261",
+          "|",
+          "|-status|p1a: Breloom|tox|[from] item: Toxic Orb",
+          "|upkeep",
+          "|turn|2"
+        ],
+        [
+          "|",
+          "|move|p1a: Breloom|Seed Bomb|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|141/461",
+          "|move|p2a: Snorlax|Seismic Toss|p1a: Breloom",
+          "|-damage|p1a: Breloom|61/261 tox",
+          "|",
+          "|-heal|p1a: Breloom|93/261 tox|[from] ability: Poison Heal",
+          "|debug|damage event failed",
+          "|upkeep",
+          "|turn|3"
+        ]
+      ]
+    },
+    "gen4-technician": {
+      "seed": [
+        44559,
+        25710,
+        65315,
+        18281
+      ],
+      "aiSeed": "34204:54443:36935:54119",
+      "covers": [
+        "gen4/ability:technician",
+        "gen4/move:bulletpunch"
+      ],
+      "matched": [
+        "|move|p1a: Scizor|Bullet Punch|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|332/461"
+      ],
+      "logHash": 450639187302024,
+      "variantHash": 3865301853175591,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Scizor|Scizor, M|281/281",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Scizor|Bullet Punch|p2a: Snorlax",
+          "|debug|Base Power: 40",
+          "|debug|Technician boost",
+          "|-damage|p2a: Snorlax|332/461",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-serene-grace": {
+      "seed": [
+        1259,
+        43982,
+        61594,
+        29894
+      ],
+      "aiSeed": "18007:31078:49864:24001",
+      "covers": [
+        "gen4/ability:serenegrace",
+        "gen4/move:airslash"
+      ],
+      "matched": [
+        "|move|p1a: Togekiss|Air Slash|p2a: Blissey",
+        "|cant|p2a: Blissey|flinch"
+      ],
+      "logHash": 8664876781132242,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Togekiss|Togekiss, M|311/311",
+          "|switch|p2a: Blissey|Blissey, M|651/651",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|debug|doubling secondary chance",
+          "|move|p1a: Togekiss|Air Slash|p2a: Blissey",
+          "|-damage|p2a: Blissey|573/651",
+          "|cant|p2a: Blissey|flinch",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-adaptability": {
+      "seed": [
+        53050,
+        11702,
+        51324,
+        5922
+      ],
+      "aiSeed": "39926:34620:30986:27739",
+      "covers": [
+        "gen4/ability:adaptability",
+        "gen4/move:triattack"
+      ],
+      "matched": [
+        "|move|p1a: Porygon-Z|Tri Attack|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|303/461"
+      ],
+      "logHash": 8861218736352481,
+      "variantHash": 3064389655174883,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Porygon-Z|Porygon-Z, M|311/311",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Porygon-Z|Tri Attack|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|303/461",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-super-luck": {
+      "seed": [
+        8744,
+        24111,
+        25193,
+        20195
+      ],
+      "aiSeed": "2425:39745:53171:55381",
+      "covers": [
+        "gen4/ability:superluck",
+        "gen4/move:nightslash"
+      ],
+      "matched": [
+        "|move|p1a: Honchkrow|Night Slash|p2a: Snorlax",
+        "|-crit|p2a: Snorlax"
+      ],
+      "logHash": 7178759822275718,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Honchkrow|Honchkrow, M|341/341",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Honchkrow|Night Slash|p2a: Snorlax",
+          "|-crit|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|175/461",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-marvel-scale": {
+      "seed": [
+        62784,
+        8243,
+        3856,
+        24405
+      ],
+      "aiSeed": "37840:5178:43287:22077",
+      "covers": [
+        "gen4/ability:marvelscale"
+      ],
+      "matched": [
+        "|-status|p1a: Milotic|par"
+      ],
+      "logHash": 6010672807674760,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Milotic|Milotic, M|331/331",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Milotic|Splash|p1a: Milotic",
+          "|-nothing",
+          "|move|p2a: Snorlax|Body Slam|p1a: Milotic",
+          "|-damage|p1a: Milotic|199/331",
+          "|-status|p1a: Milotic|par",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ],
+        [
+          "|",
+          "|move|p2a: Snorlax|Body Slam|p1a: Milotic",
+          "|-damage|p1a: Milotic|115/331 par",
+          "|cant|p1a: Milotic|par",
+          "|",
+          "|upkeep",
+          "|turn|3"
+        ],
+        [
+          "|",
+          "|move|p2a: Snorlax|Body Slam|p1a: Milotic",
+          "|-damage|p1a: Milotic|27/331 par",
+          "|move|p1a: Milotic|Splash|p1a: Milotic",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|4"
+        ]
+      ]
+    },
+    "gen4-blaze": {
+      "seed": [
+        1259,
+        53700,
+        10961,
+        51298
+      ],
+      "aiSeed": "58310:15993:18477:57225",
+      "covers": [
+        "gen4/ability:blaze"
+      ],
+      "matched": [
+        "|-damage|p1a: Infernape|93/293"
+      ],
+      "logHash": 3466528835339179,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Infernape|Infernape, M|293/293",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Infernape|Flamethrower|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|350/461",
+          "|move|p2a: Snorlax|Seismic Toss|p1a: Infernape",
+          "|-damage|p1a: Infernape|193/293",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ],
+        [
+          "|",
+          "|move|p1a: Infernape|Flamethrower|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|233/461",
+          "|move|p2a: Snorlax|Seismic Toss|p1a: Infernape",
+          "|-damage|p1a: Infernape|93/293",
+          "|",
+          "|upkeep",
+          "|turn|3"
+        ],
+        [
+          "|",
+          "|move|p1a: Infernape|Flamethrower|p2a: Snorlax",
+          "|debug|Blaze boost",
+          "|-damage|p2a: Snorlax|77/461",
+          "|move|p2a: Snorlax|Seismic Toss|p1a: Infernape",
+          "|-damage|p1a: Infernape|0 fnt",
+          "|faint|p1a: Infernape",
+          "|",
+          "|win|Opponent"
+        ]
+      ]
+    },
+    "gen4-torrent": {
+      "seed": [
+        49391,
+        65082,
+        59035,
+        48790
+      ],
+      "aiSeed": "47046:59376:41499:10205",
+      "covers": [
+        "gen4/ability:torrent"
+      ],
+      "matched": [
+        "|-damage|p1a: Swampert|41/341"
+      ],
+      "logHash": 2456533948055035,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Swampert|Swampert, M|341/341",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Swampert|Surf|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|376/461",
+          "|move|p2a: Snorlax|Seismic Toss|p1a: Swampert",
+          "|-damage|p1a: Swampert|241/341",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ],
+        [
+          "|",
+          "|move|p1a: Swampert|Surf|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|289/461",
+          "|move|p2a: Snorlax|Seismic Toss|p1a: Swampert",
+          "|-damage|p1a: Swampert|141/341",
+          "|",
+          "|upkeep",
+          "|turn|3"
+        ],
+        [
+          "|",
+          "|move|p1a: Swampert|Surf|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|195/461",
+          "|move|p2a: Snorlax|Seismic Toss|p1a: Swampert",
+          "|-damage|p1a: Swampert|41/341",
+          "|",
+          "|upkeep",
+          "|turn|4"
+        ],
+        [
+          "|",
+          "|move|p1a: Swampert|Surf|p2a: Snorlax",
+          "|debug|Torrent boost",
+          "|-damage|p2a: Snorlax|54/461",
+          "|move|p2a: Snorlax|Seismic Toss|p1a: Swampert",
+          "|-damage|p1a: Swampert|0 fnt",
+          "|faint|p1a: Swampert",
+          "|",
+          "|win|Opponent"
+        ]
+      ]
+    },
+    "gen4-inner-focus": {
+      "seed": [
+        38629,
+        55674,
+        34413,
+        53993
+      ],
+      "aiSeed": "1780:58726:57030:64461",
+      "covers": [
+        "gen4/ability:innerfocus"
+      ],
+      "matched": [
+        "|move|p2a: Ambipom|Fake Out|p1a: Lucario",
+        "|move|p1a: Lucario|Close Combat|p2a: Ambipom"
+      ],
+      "logHash": 3424847638789185,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Lucario|Lucario, M|281/281",
+          "|switch|p2a: Ambipom|Ambipom, M|291/291",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Ambipom|Fake Out|p1a: Lucario",
+          "|debug|Base Power: 40",
+          "|debug|Technician boost",
+          "|-resisted|p1a: Lucario",
+          "|-damage|p1a: Lucario|233/281",
+          "|debug|add volatile [flinch] interrupted",
+          "|debug|move failed because it did nothing",
+          "|move|p1a: Lucario|Close Combat|p2a: Ambipom",
+          "|-supereffective|p2a: Ambipom",
+          "|-damage|p2a: Ambipom|0 fnt",
+          "|-unboost|p1a: Lucario|def|1",
+          "|-unboost|p1a: Lucario|spd|1",
+          "|faint|p2a: Ambipom",
+          "|",
+          "|win|Player"
+        ]
+      ]
+    },
+    "gen4-oblivious": {
+      "seed": [
+        30388,
+        5662,
+        43955,
+        44069
+      ],
+      "aiSeed": "18354:62114:36738:56533",
+      "covers": [
+        "gen4/ability:oblivious"
+      ],
+      "matched": [
+        "|move|p2a: Milotic|Attract||[still]"
+      ],
+      "logHash": 5498642218098830,
+      "variantHash": 6914313823643478,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Mamoswine|Mamoswine, M|361/361",
+          "|switch|p2a: Milotic|Milotic, F|331/331",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Milotic|Attract||[still]",
+          "|debug|artificial status immunity",
+          "|debug|immune to volatile status",
+          "|-fail|p2a: Milotic",
+          "|debug|move failed because it did nothing",
+          "|move|p1a: Mamoswine|Splash|p1a: Mamoswine",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-life-orb": {
+      "seed": [
+        8003,
+        42840,
+        4570,
+        10539
+      ],
+      "aiSeed": "32398:13588:60995:54346",
+      "covers": [
+        "gen4/item:lifeorb",
+        "gen4/move:closecombat"
+      ],
+      "matched": [
+        "|move|p1a: Lucario|Close Combat|p2a: Snorlax",
+        "|-unboost|p1a: Lucario|def|1",
+        "|-unboost|p1a: Lucario|spd|1",
+        "|-damage|p1a: Lucario|253/281|[from] item: Life Orb"
+      ],
+      "logHash": 6264467625162069,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Lucario|Lucario, M|281/281",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Lucario|Close Combat|p2a: Snorlax",
+          "|-supereffective|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|0 fnt",
+          "|-unboost|p1a: Lucario|def|1",
+          "|-unboost|p1a: Lucario|spd|1",
+          "|faint|p2a: Snorlax",
+          "|-damage|p1a: Lucario|253/281|[from] item: Life Orb",
+          "|",
+          "|win|Player"
+        ]
+      ]
+    },
+    "gen4-leftovers": {
+      "seed": [
+        53353,
+        50977,
+        17162,
+        27042
+      ],
+      "aiSeed": "5709:14897:37031:47920",
+      "covers": [
+        "gen4/item:leftovers",
+        "gen4/move:seismictoss"
+      ],
+      "matched": [
+        "|-damage|p1a: Swampert|241/341",
+        "|-heal|p1a: Swampert|262/341|[from] item: Leftovers"
+      ],
+      "logHash": 6023305514340334,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Swampert|Swampert, M|341/341",
+          "|switch|p2a: Blissey|Blissey, M|651/651",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Swampert|Splash|p1a: Swampert",
+          "|-nothing",
+          "|move|p2a: Blissey|Seismic Toss|p1a: Swampert",
+          "|-damage|p1a: Swampert|241/341",
+          "|",
+          "|-heal|p1a: Swampert|262/341|[from] item: Leftovers",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-choice-band": {
+      "seed": [
+        41971,
+        39570,
+        56710,
+        53922
+      ],
+      "aiSeed": "60713:61903:2914:58069",
+      "covers": [
+        "gen4/item:choiceband",
+        "gen4/move:xscissor"
+      ],
+      "matched": [
+        "|move|p1a: Scizor|X-Scissor|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|229/461"
+      ],
+      "logHash": 984439153797433,
+      "variantHash": 1978358679165760,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Scizor|Scizor, M|281/281",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Scizor|X-Scissor|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|229/461",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-choice-specs": {
+      "seed": [
+        38996,
+        4349,
+        14953,
+        39157
+      ],
+      "aiSeed": "35644:42697:40692:25858",
+      "covers": [
+        "gen4/item:choicespecs",
+        "gen4/move:thunderbolt"
+      ],
+      "matched": [
+        "|move|p1a: Porygon-Z|Thunderbolt|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|337/461"
+      ],
+      "logHash": 1189570453840950,
+      "variantHash": 4380040167182062,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Porygon-Z|Porygon-Z, M|311/311",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Porygon-Z|Thunderbolt|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|337/461",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-extremespeed": {
+      "seed": [
+        21730,
+        62208,
+        54618,
+        42563
+      ],
+      "aiSeed": "17120:27046:18085:32805",
+      "covers": [
+        "gen4/move:extremespeed"
+      ],
+      "matched": [
+        "|move|p1a: Lucario|Extreme Speed|p2a: Jolteon",
+        "|-damage|p2a: Jolteon|164/271"
+      ],
+      "logHash": 2096666632365671,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Lucario|Lucario, M|281/281",
+          "|switch|p2a: Jolteon|Jolteon, M|271/271",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Lucario|Extreme Speed|p2a: Jolteon",
+          "|-damage|p2a: Jolteon|164/271",
+          "|move|p2a: Jolteon|Splash|p2a: Jolteon",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-machpunch": {
+      "seed": [
+        7075,
+        53416,
+        41312,
+        12546
+      ],
+      "aiSeed": "12090:16985:30492:11924",
+      "covers": [
+        "gen4/move:machpunch"
+      ],
+      "matched": [
+        "|move|p1a: Infernape|Mach Punch|p2a: Weavile",
+        "|-supereffective|p2a: Weavile"
+      ],
+      "logHash": 8706817575375385,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Infernape|Infernape, M|293/293",
+          "|switch|p2a: Weavile|Weavile, M|281/281",
+          "|-ability|p2a: Weavile|Pressure",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Infernape|Mach Punch|p2a: Weavile",
+          "|-supereffective|p2a: Weavile",
+          "|-crit|p2a: Weavile",
+          "|-damage|p2a: Weavile|0 fnt",
+          "|faint|p2a: Weavile",
+          "|",
+          "|win|Player"
+        ]
+      ]
+    },
+    "gen4-suckerpunch": {
+      "seed": [
+        30348,
+        6318,
+        52227,
+        11081
+      ],
+      "aiSeed": "47401:13727:55060:58443",
+      "covers": [
+        "gen4/move:suckerpunch"
+      ],
+      "matched": [
+        "|move|p1a: Honchkrow|Sucker Punch|p2a: Blissey",
+        "|-fail|p1a: Honchkrow"
+      ],
+      "logHash": 8274313407855391,
+      "variantHash": 7797533608164322,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Honchkrow|Honchkrow, M|341/341",
+          "|switch|p2a: Blissey|Blissey, M|651/651",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Honchkrow|Sucker Punch|p2a: Blissey",
+          "|-fail|p1a: Honchkrow",
+          "|move|p2a: Blissey|Splash|p2a: Blissey",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-flareblitz": {
+      "seed": [
+        43257,
+        37246,
+        17736,
+        9713
+      ],
+      "aiSeed": "12874:13436:63608:45295",
+      "covers": [
+        "gen4/move:flareblitz"
+      ],
+      "matched": [
+        "|move|p1a: Infernape|Flare Blitz|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|271/461",
+        "|-damage|p1a: Infernape|230/293|[from] Recoil"
+      ],
+      "logHash": 8488497310095347,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Infernape|Infernape, M|293/293",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Infernape|Flare Blitz|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|271/461",
+          "|-damage|p1a: Infernape|230/293|[from] Recoil",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-bravebird": {
+      "seed": [
+        13950,
+        38566,
+        39241,
+        32122
+      ],
+      "aiSeed": "56435:61231:24803:28557",
+      "covers": [
+        "gen4/move:bravebird"
+      ],
+      "matched": [
+        "|move|p1a: Honchkrow|Brave Bird|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|236/461",
+        "|-damage|p1a: Honchkrow|266/341|[from] Recoil"
+      ],
+      "logHash": 406570375976417,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Honchkrow|Honchkrow, M|341/341",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Honchkrow|Brave Bird|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|236/461",
+          "|-damage|p1a: Honchkrow|266/341|[from] Recoil",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-superpower": {
+      "seed": [
+        35375,
+        38198,
+        6415,
+        35906
+      ],
+      "aiSeed": "15665:54751:42061:32510",
+      "covers": [
+        "gen4/move:superpower"
+      ],
+      "matched": [
+        "|move|p1a: Mamoswine|Superpower|p2a: Snorlax",
+        "|-supereffective|p2a: Snorlax",
+        "|-unboost|p1a: Mamoswine|atk|1",
+        "|-unboost|p1a: Mamoswine|def|1"
+      ],
+      "logHash": 5384152621506080,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Mamoswine|Mamoswine, M|361/361",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Mamoswine|Superpower|p2a: Snorlax",
+          "|-supereffective|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|147/461",
+          "|-unboost|p1a: Mamoswine|atk|1",
+          "|-unboost|p1a: Mamoswine|def|1",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-leafstorm": {
+      "seed": [
+        54476,
+        51654,
+        44856,
+        35272
+      ],
+      "aiSeed": "24653:59734:10361:30836",
+      "covers": [
+        "gen4/move:leafstorm"
+      ],
+      "matched": [
+        "|move|p1a: Roserade|Leaf Storm|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|290/461",
+        "|-unboost|p1a: Roserade|spa|2"
+      ],
+      "logHash": 5217559388755986,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Roserade|Roserade, M|261/261",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Roserade|Leaf Storm|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|290/461",
+          "|-unboost|p1a: Roserade|spa|2",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-explosion": {
+      "seed": [
+        4102,
+        13032,
+        35531,
+        8230
+      ],
+      "aiSeed": "55149:11559:10205:55303",
+      "covers": [
+        "gen4/move:explosion"
+      ],
+      "matched": [
+        "|move|p1a: Metagross|Explosion|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|0 fnt",
+        "|faint|p1a: Metagross"
+      ],
+      "logHash": 8448933653356063,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|2",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Metagross|Metagross, M|301/301",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Metagross|Explosion|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|0 fnt",
+          "|faint|p1a: Metagross",
+          "|faint|p2a: Snorlax",
+          "|",
+          "|win|Player"
+        ]
+      ]
+    },
+    "gen4-meteormash": {
+      "seed": [
+        49313,
+        31558,
+        32648,
+        21965
+      ],
+      "aiSeed": "21650:3047:34492:28140",
+      "covers": [
+        "gen4/move:meteormash"
+      ],
+      "matched": [
+        "|move|p1a: Metagross|Meteor Mash|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|244/461",
+        "|-boost|p1a: Metagross|atk|1"
+      ],
+      "logHash": 4947437802038759,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Metagross|Metagross, M|301/301",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Metagross|Meteor Mash|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|244/461",
+          "|-boost|p1a: Metagross|atk|1",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-flashcannon": {
+      "seed": [
+        63978,
+        57749,
+        18229,
+        47915
+      ],
+      "aiSeed": "49298:23191:28028:47885",
+      "covers": [
+        "gen4/move:flashcannon"
+      ],
+      "matched": [
+        "|move|p1a: Lucario|Flash Cannon|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|371/461",
+        "|-unboost|p2a: Snorlax|spd|1"
+      ],
+      "logHash": 3850334581862206,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Lucario|Lucario, M|281/281",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Lucario|Flash Cannon|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|371/461",
+          "|-unboost|p2a: Snorlax|spd|1",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-sludgebomb": {
+      "seed": [
+        22276,
+        55707,
+        43623,
+        62632
+      ],
+      "aiSeed": "42581:9527:20991:31041",
+      "covers": [
+        "gen4/move:sludgebomb"
+      ],
+      "matched": [
+        "|move|p1a: Roserade|Sludge Bomb|p2a: Swampert",
+        "|-damage|p2a: Swampert|276/341",
+        "|-status|p2a: Swampert|psn"
+      ],
+      "logHash": 237681285331794,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Roserade|Roserade, M|261/261",
+          "|switch|p2a: Swampert|Swampert, M|341/341",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Roserade|Sludge Bomb|p2a: Swampert",
+          "|-resisted|p2a: Swampert",
+          "|-damage|p2a: Swampert|276/341",
+          "|-status|p2a: Swampert|psn",
+          "|move|p2a: Swampert|Splash|p2a: Swampert",
+          "|-nothing",
+          "|",
+          "|-damage|p2a: Swampert|234/341 psn|[from] psn",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-thunderpunch": {
+      "seed": [
+        62745,
+        65441,
+        9990,
+        58328
+      ],
+      "aiSeed": "6546:10415:18100:31219",
+      "covers": [
+        "gen4/move:thunderpunch"
+      ],
+      "matched": [
+        "|move|p1a: Electivire|Thunder Punch|p2a: Gyarados",
+        "|-supereffective|p2a: Gyarados",
+        "|-damage|p2a: Gyarados|0 fnt"
+      ],
+      "logHash": 3046947090563848,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Electivire|Electivire, M|291/291",
+          "|switch|p2a: Gyarados|Gyarados, M|331/331",
+          "|-ability|p2a: Gyarados|Intimidate|boost",
+          "|-unboost|p1a: Electivire|atk|1",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Electivire|Thunder Punch|p2a: Gyarados",
+          "|-supereffective|p2a: Gyarados",
+          "|-damage|p2a: Gyarados|0 fnt",
+          "|faint|p2a: Gyarados",
+          "|",
+          "|win|Player"
+        ]
+      ]
+    },
+    "gen4-focusblast": {
+      "seed": [
+        23665,
+        48520,
+        12284,
+        4832
+      ],
+      "aiSeed": "8658:53530:63695:27643",
+      "covers": [
+        "gen4/move:focusblast"
+      ],
+      "matched": [
+        "|move|p1a: Gengar|Focus Blast|p2a: Snorlax",
+        "|-supereffective|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|251/461"
+      ],
+      "logHash": 8160957214863749,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Gengar|Gengar, M|261/261",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Gengar|Focus Blast|p2a: Snorlax",
+          "|-supereffective|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|251/461",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-aurasphere": {
+      "seed": [
+        14884,
+        4969,
+        47530,
+        4943
+      ],
+      "aiSeed": "4537:5518:37324:6397",
+      "covers": [
+        "gen4/move:aurasphere"
+      ],
+      "matched": [
+        "|move|p1a: Togekiss|Aura Sphere|p2a: Snorlax",
+        "|-supereffective|p2a: Snorlax",
+        "|-damage|p2a: Snorlax|311/461"
+      ],
+      "logHash": 3716088448661266,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Togekiss|Togekiss, M|311/311",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Togekiss|Aura Sphere|p2a: Snorlax",
+          "|-supereffective|p2a: Snorlax",
+          "|-damage|p2a: Snorlax|311/461",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-surf": {
+      "seed": [
+        47213,
+        65084,
+        32014,
+        42598
+      ],
+      "aiSeed": "59667:33199:52266:44491",
+      "covers": [
+        "gen4/move:surf"
+      ],
+      "matched": [
+        "|move|p1a: Starmie|Surf|p2a: Tyranitar",
+        "|-supereffective|p2a: Tyranitar",
+        "|-damage|p2a: Tyranitar|191/341"
+      ],
+      "logHash": 6618101189247240,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Starmie|Starmie, M|261/261",
+          "|switch|p2a: Tyranitar|Tyranitar, M|341/341",
+          "|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Starmie|Surf|p2a: Tyranitar",
+          "|-supereffective|p2a: Tyranitar",
+          "|-damage|p2a: Tyranitar|191/341",
+          "|move|p2a: Tyranitar|Splash|p2a: Tyranitar",
+          "|-nothing",
+          "|",
+          "|-weather|Sandstorm|[upkeep]",
+          "|-damage|p1a: Starmie|245/261|[from] Sandstorm",
+          "|debug|natural status immunity",
+          "|debug|weather immunity",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-icebeam": {
+      "seed": [
+        63505,
+        1154,
+        21410,
+        22008
+      ],
+      "aiSeed": "28683:21400:26400:28135",
+      "covers": [
+        "gen4/move:icebeam"
+      ],
+      "matched": [
+        "|move|p1a: Starmie|Ice Beam|p2a: Garchomp",
+        "|-supereffective|p2a: Garchomp"
+      ],
+      "logHash": 5016627821554243,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Starmie|Starmie, M|261/261",
+          "|switch|p2a: Garchomp|Garchomp, M|357/357",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Starmie|Ice Beam|p2a: Garchomp",
+          "|-supereffective|p2a: Garchomp",
+          "|-damage|p2a: Garchomp|37/357",
+          "|move|p2a: Garchomp|Splash|p2a: Garchomp",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-stoneedge": {
+      "seed": [
+        37108,
+        14000,
+        61831,
+        10706
+      ],
+      "aiSeed": "51736:16449:55006:21446",
+      "covers": [
+        "gen4/move:stoneedge"
+      ],
+      "matched": [
+        "|move|p1a: Tyranitar|Stone Edge|p2a: Togekiss",
+        "|-supereffective|p2a: Togekiss",
+        "|-damage|p2a: Togekiss|0 fnt"
+      ],
+      "logHash": 5050975301636690,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Tyranitar|Tyranitar, M|341/341",
+          "|switch|p2a: Togekiss|Togekiss, M|311/311",
+          "|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Togekiss|Splash|p2a: Togekiss",
+          "|-nothing",
+          "|move|p1a: Tyranitar|Stone Edge|p2a: Togekiss",
+          "|-supereffective|p2a: Togekiss",
+          "|-damage|p2a: Togekiss|0 fnt",
+          "|faint|p2a: Togekiss",
+          "|",
+          "|win|Player"
+        ]
+      ]
+    },
+    "gen4-dragonpulse": {
+      "seed": [
+        1222,
+        24054,
+        57155,
+        64643
+      ],
+      "aiSeed": "46992:20296:44791:9497",
+      "covers": [
+        "gen4/move:dragonpulse"
+      ],
+      "matched": [
+        "|move|p1a: Lucario|Dragon Pulse|p2a: Garchomp",
+        "|-supereffective|p2a: Garchomp",
+        "|-damage|p2a: Garchomp|159/357"
+      ],
+      "logHash": 5957321676499312,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Lucario|Lucario, M|281/281",
+          "|switch|p2a: Garchomp|Garchomp, M|357/357",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Garchomp|Splash|p2a: Garchomp",
+          "|-nothing",
+          "|move|p1a: Lucario|Dragon Pulse|p2a: Garchomp",
+          "|-supereffective|p2a: Garchomp",
+          "|-damage|p2a: Garchomp|159/357",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-dragonclaw": {
+      "seed": [
+        52476,
+        46161,
+        31793,
+        24841
+      ],
+      "aiSeed": "63638:16589:34447:8131",
+      "covers": [
+        "gen4/move:dragonclaw"
+      ],
+      "matched": [
+        "|move|p1a: Garchomp|Dragon Claw|p2a: Dragonite",
+        "|-supereffective|p2a: Dragonite",
+        "|-damage|p2a: Dragonite|83/323"
+      ],
+      "logHash": 5741180195099018,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Garchomp|Garchomp, M|357/357",
+          "|switch|p2a: Dragonite|Dragonite, M|323/323",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Garchomp|Dragon Claw|p2a: Dragonite",
+          "|-supereffective|p2a: Dragonite",
+          "|-damage|p2a: Dragonite|83/323",
+          "|move|p2a: Dragonite|Splash|p2a: Dragonite",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-brickbreak": {
+      "seed": [
+        17438,
+        55820,
+        6948,
+        33867
+      ],
+      "aiSeed": "7846:27458:41666:1406",
+      "covers": [
+        "gen4/move:brickbreak"
+      ],
+      "matched": [
+        "|-sidestart|p2: Opponent|Reflect",
+        "|move|p1a: Electivire|Brick Break|p2a: Blissey",
+        "|-sideend|p2: Opponent|Reflect"
+      ],
+      "logHash": 7795499094370015,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Electivire|Electivire, M|291/291",
+          "|switch|p2a: Blissey|Blissey, M|651/651",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Electivire|Brick Break|p2a: Blissey",
+          "|-supereffective|p2a: Blissey",
+          "|-damage|p2a: Blissey|71/651",
+          "|move|p2a: Blissey|Reflect|p2a: Blissey",
+          "|-sidestart|p2: Opponent|Reflect",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ],
+        [
+          "|",
+          "|move|p1a: Electivire|Brick Break|p2a: Blissey",
+          "|-sideend|p2: Opponent|Reflect",
+          "|-supereffective|p2a: Blissey",
+          "|-crit|p2a: Blissey",
+          "|-damage|p2a: Blissey|0 fnt",
+          "|faint|p2a: Blissey",
+          "|",
+          "|win|Player"
+        ]
+      ]
+    },
+    "gen4-willowisp": {
+      "seed": [
+        43342,
+        2850,
+        22600,
+        47864
+      ],
+      "aiSeed": "7657:44645:28538:19245",
+      "covers": [
+        "gen4/move:willowisp"
+      ],
+      "matched": [
+        "|move|p1a: Spiritomb|Will-O-Wisp|p2a: Snorlax",
+        "|-status|p2a: Snorlax|brn"
+      ],
+      "logHash": 2834242372119978,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Spiritomb|Spiritomb, M|241/241",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|-ability|p1a: Spiritomb|Pressure",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Spiritomb|Will-O-Wisp|p2a: Snorlax",
+          "|-status|p2a: Snorlax|brn",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|-damage|p2a: Snorlax|404/461 brn|[from] brn",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-toxic": {
+      "seed": [
+        53958,
+        3650,
+        27907,
+        1178
+      ],
+      "aiSeed": "34030:272:53356:62222",
+      "covers": [
+        "gen4/move:toxic"
+      ],
+      "matched": [
+        "|move|p1a: Milotic|Toxic|p2a: Swampert",
+        "|-status|p2a: Swampert|tox",
+        "|-damage|p2a: Swampert|320/341 tox|[from] psn"
+      ],
+      "logHash": 3973854526560565,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Milotic|Milotic, M|331/331",
+          "|switch|p2a: Swampert|Swampert, M|341/341",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Milotic|Toxic|p2a: Swampert",
+          "|-status|p2a: Swampert|tox",
+          "|move|p2a: Swampert|Splash|p2a: Swampert",
+          "|-nothing",
+          "|",
+          "|-damage|p2a: Swampert|320/341 tox|[from] psn",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-hypnosis": {
+      "seed": [
+        62537,
+        15740,
+        51609,
+        46828
+      ],
+      "aiSeed": "34731:7601:43390:21544",
+      "covers": [
+        "gen4/move:hypnosis"
+      ],
+      "matched": [
+        "|move|p1a: Gengar|Hypnosis|p2a: Snorlax",
+        "|-status|p2a: Snorlax|slp|[from] move: Hypnosis"
+      ],
+      "logHash": 6064244191345748,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Gengar|Gengar, M|261/261",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Gengar|Hypnosis|p2a: Snorlax",
+          "|-status|p2a: Snorlax|slp|[from] move: Hypnosis",
+          "|cant|p2a: Snorlax|slp",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-spore": {
+      "seed": [
+        48149,
+        55066,
+        27644,
+        31713
+      ],
+      "aiSeed": "34806:8357:20051:32236",
+      "covers": [
+        "gen4/move:spore"
+      ],
+      "matched": [
+        "|move|p1a: Breloom|Spore|p2a: Snorlax",
+        "|-status|p2a: Snorlax|slp|[from] move: Spore"
+      ],
+      "logHash": 3014214416115579,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Breloom|Breloom, M|261/261",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Breloom|Spore|p2a: Snorlax",
+          "|-status|p2a: Snorlax|slp|[from] move: Spore",
+          "|cant|p2a: Snorlax|slp",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-sleeppowder": {
+      "seed": [
+        58718,
+        27231,
+        32267,
+        57476
+      ],
+      "aiSeed": "29420:7316:34068:11107",
+      "covers": [
+        "gen4/move:sleeppowder"
+      ],
+      "matched": [
+        "|move|p1a: Roserade|Sleep Powder|p2a: Snorlax",
+        "|-status|p2a: Snorlax|slp|[from] move: Sleep Powder"
+      ],
+      "logHash": 956040767759739,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Roserade|Roserade, M|261/261",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Roserade|Sleep Powder|p2a: Snorlax",
+          "|-status|p2a: Snorlax|slp|[from] move: Sleep Powder",
+          "|cant|p2a: Snorlax|slp",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-stealthrock": {
+      "seed": [
+        26711,
+        43076,
+        5060,
+        8700
+      ],
+      "aiSeed": "47893:53752:48596:7501",
+      "covers": [
+        "gen4/move:stealthrock"
+      ],
+      "matched": [
+        "|-sidestart|p2: Opponent|move: Stealth Rock",
+        "|faint|p2a: Pichu",
+        "|switch|p2a: Gyarados|Gyarados, M|331/331",
+        "|-damage|p2a: Gyarados|249/331|[from] Stealth Rock"
+      ],
+      "logHash": 3687457928318718,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|2",
+          "|start",
+          "|switch|p1a: Swampert|Swampert, M|341/341",
+          "|switch|p2a: Pichu|Pichu, M|181/181",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Pichu|Splash|p2a: Pichu",
+          "|-nothing",
+          "|move|p1a: Swampert|Stealth Rock|p2a: Pichu",
+          "|-sidestart|p2: Opponent|move: Stealth Rock",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ],
+        [
+          "|",
+          "|move|p2a: Pichu|Splash|p2a: Pichu",
+          "|-nothing",
+          "|move|p1a: Swampert|Surf|p2a: Pichu",
+          "|-damage|p2a: Pichu|0 fnt",
+          "|faint|p2a: Pichu",
+          "|",
+          "|upkeep",
+          "|",
+          "|switch|p2a: Gyarados|Gyarados, M|331/331",
+          "|-damage|p2a: Gyarados|249/331|[from] Stealth Rock",
+          "|-ability|p2a: Gyarados|Intimidate|boost",
+          "|-unboost|p1a: Swampert|atk|1",
+          "|turn|3"
+        ],
+        [
+          "|",
+          "|move|p2a: Gyarados|Splash|p2a: Gyarados",
+          "|-nothing",
+          "|move|p1a: Swampert|Surf|p2a: Gyarados",
+          "|-resisted|p2a: Gyarados",
+          "|-damage|p2a: Gyarados|198/331",
+          "|",
+          "|upkeep",
+          "|turn|4"
+        ],
+        [
+          "|",
+          "|move|p2a: Gyarados|Splash|p2a: Gyarados",
+          "|-nothing",
+          "|move|p1a: Swampert|Surf|p2a: Gyarados",
+          "|-resisted|p2a: Gyarados",
+          "|-damage|p2a: Gyarados|145/331",
+          "|",
+          "|upkeep",
+          "|turn|5"
+        ]
+      ]
+    },
+    "gen4-swordsdance": {
+      "seed": [
+        43288,
+        35511,
+        48288,
+        40619
+      ],
+      "aiSeed": "31581:9313:13318:46575",
+      "covers": [
+        "gen4/move:swordsdance"
+      ],
+      "matched": [
+        "|-boost|p1a: Lucario|atk|2"
+      ],
+      "logHash": 7085858045409957,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Lucario|Lucario, M|281/281",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Lucario|Swords Dance|p1a: Lucario",
+          "|-boost|p1a: Lucario|atk|2",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-dragondance": {
+      "seed": [
+        32161,
+        60287,
+        4951,
+        51547
+      ],
+      "aiSeed": "38727:28490:57514:32621",
+      "covers": [
+        "gen4/move:dragondance"
+      ],
+      "matched": [
+        "|-boost|p1a: Tyranitar|atk|1",
+        "|-boost|p1a: Tyranitar|spe|1"
+      ],
+      "logHash": 3584222712193987,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Tyranitar|Tyranitar, M|341/341",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Tyranitar|Dragon Dance|p1a: Tyranitar",
+          "|-boost|p1a: Tyranitar|atk|1",
+          "|-boost|p1a: Tyranitar|spe|1",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|-weather|Sandstorm|[upkeep]",
+          "|debug|natural status immunity",
+          "|debug|weather immunity",
+          "|-damage|p2a: Snorlax|433/461|[from] Sandstorm",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-calmmind": {
+      "seed": [
+        63305,
+        56111,
+        45148,
+        58994
+      ],
+      "aiSeed": "47524:32233:1511:43416",
+      "covers": [
+        "gen4/move:calmmind"
+      ],
+      "matched": [
+        "|-boost|p1a: Spiritomb|spa|1",
+        "|-boost|p1a: Spiritomb|spd|1"
+      ],
+      "logHash": 3944661533367973,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Spiritomb|Spiritomb, M|241/241",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|-ability|p1a: Spiritomb|Pressure",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Spiritomb|Calm Mind|p1a: Spiritomb",
+          "|-boost|p1a: Spiritomb|spa|1",
+          "|-boost|p1a: Spiritomb|spd|1",
+          "|move|p2a: Snorlax|Splash|p2a: Snorlax",
+          "|-nothing",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ]
+      ]
+    },
+    "gen4-recover": {
+      "seed": [
+        63703,
+        47442,
+        59683,
+        42441
+      ],
+      "aiSeed": "18236:22415:62562:39062",
+      "covers": [
+        "gen4/move:recover"
+      ],
+      "matched": [
+        "|-damage|p1a: Starmie|161/261",
+        "|move|p1a: Starmie|Recover|p1a: Starmie",
+        "|-heal|p1a: Starmie|261/261"
+      ],
+      "logHash": 8558964586283186,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Starmie|Starmie, M|261/261",
+          "|switch|p2a: Blissey|Blissey, M|651/651",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Starmie|Recover||[still]",
+          "|-fail|p1a: Starmie|heal",
+          "|debug|move failed because it did nothing",
+          "|move|p2a: Blissey|Seismic Toss|p1a: Starmie",
+          "|-damage|p1a: Starmie|161/261",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ],
+        [
+          "|",
+          "|move|p1a: Starmie|Recover|p1a: Starmie",
+          "|-heal|p1a: Starmie|261/261",
+          "|move|p2a: Blissey|Seismic Toss|p1a: Starmie",
+          "|-damage|p1a: Starmie|161/261",
+          "|",
+          "|upkeep",
+          "|turn|3"
+        ]
+      ]
+    },
+    "gen4-softboiled": {
+      "seed": [
+        40853,
+        32286,
+        34740,
+        57411
+      ],
+      "aiSeed": "3800:16317:51834:32830",
+      "covers": [
+        "gen4/move:softboiled"
+      ],
+      "matched": [
+        "|-damage|p1a: Blissey|551/651",
+        "|move|p1a: Blissey|Soft-Boiled|p1a: Blissey",
+        "|-heal|p1a: Blissey|651/651"
+      ],
+      "logHash": 1628830681639654,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Blissey|Blissey, M|651/651",
+          "|switch|p2a: Snorlax|Snorlax, M|461/461",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p1a: Blissey|Soft-Boiled||[still]",
+          "|-fail|p1a: Blissey|heal",
+          "|debug|move failed because it did nothing",
+          "|move|p2a: Snorlax|Seismic Toss|p1a: Blissey",
+          "|-damage|p1a: Blissey|551/651",
+          "|",
+          "|upkeep",
+          "|turn|2"
+        ],
+        [
+          "|",
+          "|move|p1a: Blissey|Soft-Boiled|p1a: Blissey",
+          "|-heal|p1a: Blissey|651/651",
+          "|move|p2a: Snorlax|Seismic Toss|p1a: Blissey",
+          "|-damage|p1a: Blissey|551/651",
+          "|",
+          "|upkeep",
+          "|turn|3"
+        ]
+      ]
+    },
+    "gen4-roost": {
+      "seed": [
+        30162,
+        55029,
+        22895,
+        64806
+      ],
+      "aiSeed": "62804:7288:62003:23326",
+      "covers": [
+        "gen4/move:roost"
+      ],
+      "matched": [
+        "|move|p1a: Togekiss|Roost|p1a: Togekiss",
+        "|-heal|p1a: Togekiss|311/311",
+        "|-singleturn|p1a: Togekiss|move: Roost"
+      ],
+      "logHash": 6169713969919752,
+      "steps": [
+        [
+          "|gametype|singles",
+          "|player|p1|Player||",
+          "|player|p2|Opponent||",
+          "|gen|4",
+          "|tier|[Gen 4] Custom Game",
+          "|",
+          "|teamsize|p1|1",
+          "|teamsize|p2|1",
+          "|start",
+          "|switch|p1a: Togekiss|Togekiss, M|311/311",
+          "|switch|p2a: Lucario|Lucario, M|281/281",
+          "|turn|1"
+        ],
+        [
+          "|",
+          "|move|p2a: Lucario|Close Combat|p1a: Togekiss",
+          "|-damage|p1a: Togekiss|163/311",
+          "|-unboost|p2a: Lucario|def|1",
+          "|-unboost|p2a: Lucario|spd|1",
+          "|move|p1a: Togekiss|Roost|p1a: Togekiss",
+          "|-heal|p1a: Togekiss|311/311",
+          "|-singleturn|p1a: Togekiss|move: Roost",
+          "|",
+          "|upkeep",
+          "|turn|2"
         ]
       ]
     }

@@ -142,7 +142,7 @@ async function mockApi(page: Page, opts: { empty?: boolean; signedIn?: boolean }
     });
   });
   await page.route('**/v1/summit/summit/stats/*', (route) => {
-    const date = route.request().url().split('/').pop()!;
+    const date = new URL(route.request().url()).pathname.split('/').pop()!;
     if (opts.empty) {
       return route.fulfill({
         json: {

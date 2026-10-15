@@ -1,11 +1,13 @@
 import type { ChallengeSource } from '../../src/registry/schemas.js';
 
-/** Weekly twist (slot 2 of 5): Water week at Mt. Silver. */
+/** Weekly twist (slot 2 of 5). */
 export default {
   id: 'summit-monotype',
   version: 1,
-  name: 'Water week at Mt. Silver',
+  name: "Red's Water Week",
   blurb: 'Weekly twist: six Water types against Red.',
+  series: 'weekly-twist',
+  tint: '#d6ecfb',
   ruleset: 'gen3',
   trainer: 'red@1',
   location: 'mt-silver@1',

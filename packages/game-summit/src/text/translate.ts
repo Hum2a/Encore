@@ -46,6 +46,11 @@ export interface TranslatorOptions {
   playerName?: string;
   /** Telemetry hook (`battle_unknown_protocol`). */
   onUnknown?: (kind: string, line: string) => void;
+  /**
+   * Ruleset generation (default 3). Gen 1 has one Special stat: its paired
+   * Sp. Atk/Sp. Def lines read as "Special" once.
+   */
+  generation?: number;
 }
 
 export interface Translator {
@@ -224,6 +229,7 @@ function amountText(amount: number, rising: boolean): string {
 export function createTranslator(options: TranslatorOptions): Translator {
   const trainer = options.trainerName;
   const playerName = options.playerName ?? 'Player';
+  const gb = (options.generation ?? 3) === 1;
   const hp = new Map<string, { hp: number; maxhp: number }>();
   let weather: string | null = null;
   let lastMove = '';
@@ -392,9 +398,13 @@ export function createTranslator(options: TranslatorOptions): Translator {
       case '-unboost': {
         const n = Number(a2);
         const rising = command === '-boost';
-        return msg(`${whose(a0)} ${STATS[a1] ?? a1} ${amountText(n, rising)}`, {
+        const delta = {
           pokemon: { side: sideOf(a0), name: nameOf(a0), boosts: { [a1]: rising ? n : -n } },
-        });
+        };
+        // Gen 1: Sp. Def always moves with Sp. Atk (one Special stat), so say it once.
+        if (gb && a1 === 'spd') return quiet('', delta);
+        const stat = gb && a1 === 'spa' ? 'Special' : (STATS[a1] ?? a1);
+        return msg(`${whose(a0)} ${stat} ${amountText(n, rising)}`, delta);
       }
       case '-setboost':
         return msg(`${who(a0)} maximised its ${STATS[a1] ?? a1}!`);
@@ -531,6 +541,7 @@ export function createTranslator(options: TranslatorOptions): Translator {
         if (effect === 'Protect' || effect === 'Detect') return msg(`${who(a0)} braced itself!`);
         if (effect === 'Focus Punch') return msg(`${who(a0)} is tightening its focus!`);
         if (effect === 'Endure') return msg(`${who(a0)} braced itself to endure!`);
+        if (effect === 'Roost') return msg(`${who(a0)} landed to rest for the turn.`);
         return msg(`${who(a0)} used ${effect}.`);
       }
       case '-singlemove': {

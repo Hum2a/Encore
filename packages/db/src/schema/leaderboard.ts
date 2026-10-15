@@ -134,6 +134,8 @@ export const leaderboardBattleDaily = pgTable(
   {
     gameId: text('game_id').notNull(),
     date: date('date', { mode: 'string' }).notNull(),
+    /** `easy` | `medium` | `hard` (CHECK in SQL, 0019): one board per tier. */
+    difficulty: text('difficulty').notNull().default('medium'),
     userId: uuid('user_id')
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
@@ -151,11 +153,12 @@ export const leaderboardBattleDaily = pgTable(
     completedAt: timestamp('completed_at', { withTimezone: true, mode: 'string' }).notNull(),
   },
   (t) => [
-    primaryKey({ columns: [t.gameId, t.date, t.userId] }),
+    primaryKey({ columns: [t.gameId, t.date, t.difficulty, t.userId] }),
     // Rank order (score DESC in SQL).
     index('leaderboard_battle_daily_rank_idx').on(
       t.gameId,
       t.date,
+      t.difficulty,
       t.score,
       t.turns,
       t.completedAt,
@@ -168,6 +171,8 @@ export const leaderboardBattleSeason = pgTable(
   'leaderboard_battle_season',
   {
     gameId: text('game_id').notNull(),
+    /** One season per tier (0019). */
+    difficulty: text('difficulty').notNull().default('medium'),
     month: text('month').notNull(),
     userId: uuid('user_id')
       .notNull()
@@ -180,8 +185,8 @@ export const leaderboardBattleSeason = pgTable(
       .defaultNow(),
   },
   (t) => [
-    primaryKey({ columns: [t.gameId, t.month, t.userId] }),
-    index('leaderboard_battle_season_points_idx').on(t.gameId, t.month, t.points),
+    primaryKey({ columns: [t.gameId, t.difficulty, t.month, t.userId] }),
+    index('leaderboard_battle_season_points_idx').on(t.gameId, t.difficulty, t.month, t.points),
   ],
 );
 

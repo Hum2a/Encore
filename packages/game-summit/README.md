@@ -78,7 +78,7 @@ The compiler output shape is part of the frozen content. If the compiler starts 
 | Add a location          | Add `content/locations/<id>.ts` with a stage id the web shell already draws (`snow-peak`, `cave`, `arena`, `sea`, `meadow`; a test fails on an unknown one), palette and overlays (`snowfall`, `fog`).                                                                                                                                                                                       |
 | Add a challenge         | Add `content/challenges/<file>.ts` with id `summit-<name>` and pinned references, run `summit:assets` and `summit:content`, then `summit:daily-index -- --challenge summit-<name>` and `summit:balance -- --challenge summit-<name>`. No app code: the catalog, lazy module, generate worker, intro, hub list and leaderboard come from `src/generated/challenges.json`.                     |
 | Change anything frozen  | Never edit a frozen version. Bump `version` in the source, and for challenges give the new version a later `schedule.from`: the resolver picks the highest live version on each date, so old archive dates keep the old version.                                                                                                                                                             |
-| New generation          | The ruleset already exists (`gen1`-`gen9`); add a pool and `content/text/<ruleset>/`. Stat calculation for gen1-2 (DVs/stat experience) is not implemented yet.                                                                                                                                                                                                                              |
+| New generation          | The ruleset already exists (`gen1`-`gen9`); add a pool and `content/text/<ruleset>/`, mirror its sprite style with `summit:assets`, and add mechanics fixtures for its prefixed coverage keys (see v2 below). Gen 1-2 stats use DVs and stat experience.                                                                                                                                     |
 | Import trainers         | `npm run summit:import -- "<path>/GymLeaderTeams.json" "<path>/GymLeaderPokemon.txt" --ruleset gen3` writes one draft per trainer to `content/trainers/_drafts/` (skips existing drafts unless `--force`, `--out=<dir>` to write elsewhere). Each draft lists every illegal species, item, ability, move and other validator issue in its header. Drafts are never compiled; curate by hand. |
 
 ## Registries
@@ -136,7 +136,7 @@ Credits for About and Terms: `SUMMIT_NOT_AFFILIATED`, `SUMMIT_CREDITS` and `SUMM
 **Balance** (`src/node/balance-sim.ts`, section 14):
 
 - **Report.** `npm run summit:balance -- --days 90 --battles 200` plays each date's official six against Red on rerolled battle and AI seeds, driven by the greedy bot and the `heuristic` competent bot. It writes `docs/summit/balance/` (CSV, a PNG chart and a Markdown summary). `--check` fails when more than 5% of dates fall outside a 15-85% competent-bot win rate (`--floor`, `--ceiling` and `--max-outliers` change the band). CI runs it nightly over the next 90 days with 40 battles.
-- **Daily index.** `npm run summit:daily-index` pins each date's attempt in `src/generated/daily-index.json` (append-only). It takes the first fair-day attempt whose competent-bot win rate is within 20-80%. `generateSummit` uses the pinned attempt for official dailies only (ADR 0024 addendum).
+- **Daily index.** `npm run summit:daily-index -- --challenge <id>` pins each official date's attempt in `src/generated/daily-index.json` (append-only; compact: one base-32 character per day from `from`, `.` for none). It takes the first fair-day attempt whose competent-bot win rate is within 20-80%. `generateSummit` uses the pinned attempt for official dailies only (ADR 0024 addendum).
 
 **Fuzz:** `npm run summit:fuzz -- --battles 10000` (worker threads; `--start`, `--workers`). Random pool teams against Red, alternating a random-legal bot and a greedy bot; any throw, a battle past the turn cap, HP out of range, a missing or doubled result line, or any unknown protocol kind fails the run. CI runs a 500-battle sample on every push and pull request, and the full 10,000 nightly.
 
@@ -162,3 +162,54 @@ Credits for About and Terms: `SUMMIT_NOT_AFFILIATED`, `SUMMIT_CREDITS` and `SUMM
 - **Badges.** `battleBadges`, `streakBadges` and `beatEveryTrainer`; nine badges in `SUMMIT_BADGES`.
 - **Shiny day.** `shinyDaySlot(challengeId, date, teamSize)`: about one day in 20, one of the player's six is drawn shiny. Visual only.
 - **Launch roster.** Trainers of the week (rotation from 2026-11-02, 4 weeks): Lance, Steven, Wallace, Blue (`heuristic` AI with a `mistake` rate). Weekly twists (5 weeks): inverse, Little Cup (`gen3-little-cup` pool at level 5 against Youngster Joey), Water monotype, random foe, starting hail. Draft daily: twelve offered, keep six, against Red.
+- **Sprites in the bundle.** `summit:assets` also writes `src/generated/sprites-runtime.json` (`{ id: { style: "WxH[g][@fallback]" } }`); the resolver ships that, and tooling keeps the full manifest with hashes.
+
+## v2 (S13)
+
+- **Difficulty tiers** (`registry/difficulty.ts`, `tier.ts`): `SUMMIT_TIERS`, `tierAi`, `TIER_LEVEL_BOOST`, `generateAtTier`, `withTier`, `puzzleTier`. Every tier of a date shares the medium daily's six and seeds; a challenge may override the easy or hard AI in content (`tiers`).
+- **Other generations:** pools, trainers and challenges may use `gen1` (no `Ability:`, item or nature lines; DVs and stat experience default to max) or `gen4` (per-move categories). Coverage keys are prefixed for non-Gen 3 rulesets (`gen4/ability:technician`); add a fixture to `battle-engine/src/__fixtures__/mechanics/definitions-gen1.ts` or `-gen4.ts`, pin it with `npm run summit:mechanics -- --update --only=<id>`, then mark the key `covered`.
+- **Gauntlets** (`gauntlet.ts`): a challenge's `gauntlet: { stages: ['lorelei@1', ...], restore, revive }` puts trainers before its own `trainer` (the champion). Use `playSetup(state)` for the worker setup of the current battle, `carryFor`, `aliveSlots`, `gauntletOpponents`. Scores use `GAUNTLET_SCORE_VERSION`.
+- **Dex** (`dex.ts`): `summitDex(states)`, `battleCredits(state)`, `dexCatalog()`.
+- **Custom sets** (`legality.ts`, subpath `@encore/game-summit/legality`, lazy): `legalSpecies`, `legalItems`, `customSetProblems`, `buildCustomSet`. Regenerate the data with `npm run summit:legality` after `summit:assets` adds species. Sandbox configs take `custom` sets.
+- **Server verification** (`resimulate.ts`): `resimulateJournal(journal, gameId, createRuntime)` and `verifyStoredBattle(row, createRuntime)`; the caller injects `BattleRuntime`, so this module stays simulator-free.
+
+## Per-challenge browser content
+
+Use `loadSummitModule(id)` from `@encore/game-summit/lazy` before calling the
+synchronous GameModule methods in a browser. It loads the challenge's pinned
+pool, trainer, location and description text, including dependencies of every
+historical challenge version and every gauntlet stage. The generate worker
+uses `loadSummitModule(id, false)` to omit display text. All challenge metadata
+stays available for schedule selection and badges.
+
+`loadSummitContent(id, withText?)` prepares the same shared `summitContent` and
+`summitText` registries for direct readers. `loadAllSummitContent()` prepares
+the full published catalog for sandbox, Dex and Hall of Fame. Concurrent
+requests share each snapshot fetch; successful snapshots stay in the store,
+and failures can be retried. The registries refresh after append-only loads.
+Node scripts and the API retain the full synchronous catalog: the package's
+`#summit-content` import selects the eager provider for `workerd` and Node,
+and the lazy provider for browsers (including the generate worker).
+
+`summit:content` derives `src/generated/lazy-index.ts` alongside the existing
+index. New content needs no loader or app edits. The Vite build emits one
+hashed `summit-data-*.json` asset per dependency, shared by the page and worker;
+it compacts the emitted JSON without changing any frozen source or its hash.
+Even small snapshots stay external, so a new generation does not add its teams
+or text to another challenge's download. Assets use the existing immutable
+`/assets/*` cache policy and remain in the aggregate Summit size budget.
+
+Vitest checks lazy/eager puzzle and battle-setup parity for every challenge,
+three dates and all tiers; old versions; gauntlet dependencies; fetch isolation,
+deduplication and retries; complete catalogs; the real Vite page/worker build;
+shared compact assets; and Wrangler's synchronous, simulator-free import graph.
+
+Measured on 2026-10-15 with the production web configuration: all 26 shared
+snapshots total **175,994 bytes raw**. Red loads four of those assets, totaling
+**54,940 bytes raw / 10,551 bytes gzip** (level 9), excluding code and sprites.
+All Summit output, including those assets and both browser contexts, is
+**507,539 bytes raw / 149,242 bytes gzip**, within the unchanged 680,000 /
+170,000 limits. Main web output is **2,177 / 2,200 KB**; the battle engine is
+**2,057,595 bytes raw / 438,877 bytes gzip**. The isolated verification build
+includes the public shell files; catalogues and sprites keep their existing
+separate accounting.

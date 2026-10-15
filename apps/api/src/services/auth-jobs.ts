@@ -2,6 +2,8 @@ import type { ApiEnv } from '../env.js';
 import { createDbPool } from '../db/client.js';
 import { purgeOldEmailEvents, purgeSoftDeletedUsers } from './account.js';
 import { runAnalyticsJobs } from './analytics-jobs.js';
+import { loadVerifyEngine, verifyRankedBattles } from './summit-verify.js';
+import { summitVerifyEnabled } from '../env.js';
 
 export async function runAuthMaintenanceJobs(env: ApiEnv): Promise<void> {
   const url = env.DATABASE_URL?.trim();
@@ -25,4 +27,23 @@ export async function runScheduledJobs(env: ApiEnv): Promise<void> {
   if (envName === 'production' || envName === 'development') {
     await runAuthMaintenanceJobs(env);
   }
+  if (summitVerifyEnabled(env)) await runSummitVerifyJob(env);
+}
+
+/** Opt-in Summit verification: a capped batch of closed-day ranked battles per run. */
+export async function runSummitVerifyJob(env: ApiEnv): Promise<void> {
+  const url = env.DATABASE_URL?.trim();
+  if (!url) return;
+  const engine = await loadVerifyEngine();
+  if (!engine) {
+    console.warn(
+      '[summit:verify] SUMMIT_SERVER_VERIFY is on but the verify engine is not deployed',
+    );
+    return;
+  }
+  const summary = await verifyRankedBattles(createDbPool(url), engine, {
+    before: new Date().toISOString().slice(0, 10),
+    limit: Number(env.SUMMIT_VERIFY_BATCH ?? 20) || 20,
+  });
+  if (summary.checked) console.log('[summit:verify]', JSON.stringify(summary));
 }

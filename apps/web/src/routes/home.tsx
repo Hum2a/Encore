@@ -7,9 +7,12 @@ import {
   isCatalogEntryUnlocked,
   listPlayerGamesByFamily,
   loadGameModule,
+  isSummitGameId,
   type PlayerCatalogEntry,
 } from '../games/registry.js';
 import { GameIntroTeaser } from '../games/game-intros.js';
+import { HomeCategories } from './home-categories.js';
+import { SummitBattleCards } from './home-summit-cards.js';
 import { presetForGameId } from '@encore/game-glyph';
 import { fetchAuthMeta, getAuthUser, signOut } from '../lib/auth.js';
 import { fetchGameCatalogue, hasGameCatalogue } from '../lib/catalogue.js';
@@ -18,7 +21,14 @@ import {
   curatedClearedCount,
   getCatalogueProgress,
 } from '../lib/catalogue-progress.js';
+import {
+  DAILY_STATUS_LABEL,
+  dailyDifficulty,
+  dailyStatus,
+  type DailyStatus,
+} from '../lib/daily-status.js';
 import { enterDelay } from '../lib/enter-delay.js';
+import { loadSummitPrefs } from '../lib/game-prefs.js';
 import {
   dailyPlayStateKey,
   isCurrentDatedSave,
@@ -57,28 +67,30 @@ function formatTodayLabel(iso: string): { short: string; long: string } {
 function TodayTile({ gameId }: { gameId: string }) {
   const iso = todayIso();
   const labels = formatTodayLabel(iso);
-  const [cleared, setCleared] = useState<boolean | null>(null);
+  const [status, setStatus] = useState<DailyStatus | null>(null);
   const progressEpoch = useProgressEpoch();
 
   useEffect(() => {
     let cancelled = false;
     void (async () => {
       try {
+        const difficulty = dailyDifficulty(gameId, loadSummitPrefs().tier);
         const [mod, saved] = await Promise.all([
-          loadGameModule(gameId),
-          loadPlayState<PersistedPlayState>(dailyPlayStateKey(gameId, iso, 'easy')),
+          // Summit status is in the save; home must not preload every challenge's teams.
+          isSummitGameId(gameId) ? undefined : loadGameModule(gameId),
+          loadPlayState<PersistedPlayState>(dailyPlayStateKey(gameId, iso, difficulty)),
         ]);
         if (cancelled) return;
         if (
           !saved?.playState ||
-          !isCurrentDatedSave(saved, iso, saved.difficulty || 'easy', { requireDate: true })
+          !isCurrentDatedSave(saved, iso, saved.difficulty || difficulty, { requireDate: true })
         ) {
-          setCleared(false);
+          setStatus('open');
           return;
         }
-        setCleared(Boolean(mod.isSolved(saved.playState)));
+        setStatus(dailyStatus(gameId, saved.playState, mod));
       } catch {
-        if (!cancelled) setCleared(false);
+        if (!cancelled) setStatus('open');
       }
     })();
     return () => {
@@ -86,8 +98,8 @@ function TodayTile({ gameId }: { gameId: string }) {
     };
   }, [gameId, progressEpoch]);
 
-  const status = cleared === null ? '…' : cleared ? 'Cleared' : 'Open';
-  const statusWord = cleared === null ? 'loading' : cleared ? 'cleared' : 'open';
+  const cleared = status === 'cleared' || status === 'played';
+  const label = status === null ? { badge: '…', word: 'loading' } : DAILY_STATUS_LABEL[status];
 
   return (
     <Link
@@ -95,12 +107,12 @@ function TodayTile({ gameId }: { gameId: string }) {
         cleared ? ' home-mode-tile--today-cleared' : ''
       }`}
       to={`/${gameId}`}
-      aria-label={`Today, ${labels.long}, ${statusWord}`}
+      aria-label={`Today, ${labels.long}, ${label.word}`}
     >
       <span className="home-mode-tile__kicker">Today</span>
       <span className="home-mode-tile__date">{labels.short}</span>
       <span className={`home-mode-tile__badge${cleared ? ' home-mode-tile__badge--cleared' : ''}`}>
-        {status}
+        {label.badge}
       </span>
     </Link>
   );
@@ -414,35 +426,56 @@ export function Home() {
         <h2 id="games-heading" className="home-games__heading encore-enter encore-enter-delay-3">
           Select game
         </h2>
-        {CATALOG_FAMILIES.map((family) => {
-          const entries = listPlayerGamesByFamily(family.id);
-          const compact = family.id === 'letter-guess';
-          return (
-            <div key={family.id} className="home-games__family">
-              <h3 className="home-games__family-title">{family.title}</h3>
-              <p className="home-games__family-analog">{family.analog}</p>
-              <ul className={compact ? 'home-letter-grid' : 'home-games__list'}>
-                {entries.map((entry, index) =>
-                  compact ? (
+        <HomeCategories
+          categories={CATALOG_FAMILIES.map((family) => {
+            const entries = listPlayerGamesByFamily(family.id);
+            const unlocked = (entry: PlayerCatalogEntry) =>
+              isCatalogEntryUnlocked(entry, isBetaTester);
+            let content: ReactNode;
+            if (family.id === 'letter-guess') {
+              content = (
+                <ul className="home-letter-grid">
+                  {entries.map((entry, index) => (
                     <LetterGuessTile
                       key={entry.id}
                       entry={entry}
                       index={index}
-                      unlocked={isCatalogEntryUnlocked(entry, isBetaTester)}
+                      unlocked={unlocked(entry)}
                     />
-                  ) : (
+                  ))}
+                </ul>
+              );
+            } else if (family.id === 'pokemon-battle') {
+              content = (
+                <SummitBattleCards
+                  entries={entries}
+                  today={todayIso()}
+                  unlocked={unlocked}
+                  actions={(entry) => <ModeRail gameId={entry.id} />}
+                  locked={(entry) => (
+                    <span className="home-battle-card__ribbon">
+                      {entry.status === 'beta' ? 'Beta' : 'Soon'}
+                    </span>
+                  )}
+                />
+              );
+            } else {
+              content = (
+                <ul className="home-games__list">
+                  {entries.map((entry, index) => (
                     <GameRow
                       key={entry.id}
                       entry={entry}
                       index={index}
-                      unlocked={isCatalogEntryUnlocked(entry, isBetaTester)}
+                      unlocked={unlocked(entry)}
                     />
-                  ),
-                )}
-              </ul>
-            </div>
-          );
-        })}
+                  ))}
+                </ul>
+              );
+            }
+            return { ...family, content };
+          })}
+        />
       </section>
 
       <footer className="home-footer encore-enter encore-enter-delay-4">

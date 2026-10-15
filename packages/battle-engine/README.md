@@ -137,3 +137,9 @@ Upgrade only with a deliberate exact-pin/`ENGINE_VERSION` change, reviewed fixtu
 Golden journals are committed in `src/__fixtures__/goldens.json`. `npm run summit:engine:fixtures` refuses to overwrite them; after a reviewed engine change build the package and use `node scripts/summit-engine-fixtures.mjs --update` from the repo root, inspect the new hashes and rerun the suite. Test fixtures are mechanical examples, not game content.
 
 Upstream references: [simulator extraction](https://github.com/pkmn/ps), [Showdown protocol](https://github.com/smogon/pokemon-showdown/blob/master/sim/SIM-PROTOCOL.md), [calculator](https://github.com/smogon/damage-calc). Simulator, calculator and image tooling use MIT licensing; retain upstream notices when distributing them.
+
+## v2 (S13)
+
+- **Carry-over for gauntlets:** `BattleSetup.p1.carry` (per original team slot: `{ hp, pp[] }`, `null` = fresh; HP 0 means fainted, the lead must be standing) is applied before the trainer joins, and `reportPp: true` adds each player Pokémon's `pp` to snapshots so the next battle can carry it.
+- **AI params for difficulty tiers:** `greedy` takes `mistake` (a random move instead, no RNG drawn at 0); `heuristic` takes `sharp` (a sure knockout before any utility rule). `AiMoveInfo` now carries `priority`.
+- **Rulesets:** Gen 1 sets default to No Ability; Gen 1's Recharge pseudo-move forecasts as non-damaging. Mechanics fixtures take a `ruleset` (`definitions-gen1.ts`, `definitions-gen4.ts`).

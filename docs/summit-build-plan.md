@@ -576,7 +576,7 @@ Prompt mapping (`encore-summit-build-prompts.md`): P0 = S0, P1 = S1, P2 = S2-S5,
 
 **v1.1:** shareable replays, battle report, undo in practice, sandbox, Hall of Fame, share card, challenge a friend, today's stats, sounds and haptics, admin preview and override.
 **v1.2:** trainer-of-the-week roster (`heuristic` AI port), draft daily, weekly twists, Coach, badges, skins and sprite styles, shiny day.
-**v2:** gauntlet, difficulty tiers, Gen 1 and Gen 4 challenges, custom set builder, dex/collection, optional server verification.
+**v2:** gauntlet, difficulty tiers, Gen 1 and Gen 4 challenges, custom set builder, dex/collection, optional server verification. Done in S13 (notes below); the verify engine is the owner's to deploy.
 
 ---
 
@@ -1188,3 +1188,107 @@ The [package README](../packages/battle-engine/README.md) documents the API, wor
 - **Skins.** `gba-classic` and `gen5-animated` layer on the encore tokens; `summit:assets --styles gen5ani` mirrored 236 animated sprites (about 12 MB of static files, never precached). Animated sprites fall back to still ones under reduced motion. Visual baselines cover all 21 fixtures for all three skins (126 snapshots).
 - **Shiny day.** `shinyDaySlot`: about one day in 20 per challenge, one of the player's Pokémon is drawn shiny on the day's team cards and in battle. Visual only.
 - **Tooling.** `summit:balance` and `summit:daily-index` take `--challenge`, skip non-official days, and write per-challenge reports. The nightly CI gate runs as a matrix over all eleven challenges.
+- **Bundle size.** The roster pushed the Summit chunks to 517 KB raw. Two cuts: the bundle now imports a compact `sprites-runtime.json` (written by `summit:assets`; size and extension only, no hashes), down from 102 KB to 12 KB, and `daily-index.json` stores one base-32 character per day (`{ from, attempts }`), down from 15.7 KB to 2.6 KB and included twice (module and generate worker). That left 437 KB raw / 118.5 KB gzip of real content, so the Summit budget in `scripts/size.mjs` is now **480 KB raw / 130 KB gzip** (was 350 / 110). Per-challenge lazy content is the next step if it grows again. Main bundle: 2,162 / 2,200 KB.
+- **Draft daily index** (finished after the v1.2 UI fixes): the balance bot drafts with `autoDraft`. 182 dates pinned, none needing the fallback, and the gate passes with 0 of 90 dates outside the band (competent-bot mean 58.1%, greedy 38.8%). Rebuild `@encore/game-summit` after `summit:daily-index` before running `summit:balance`: the gate reads the built index.
+- **Balance.** Each new challenge has its own daily index for 182 days from 2026-11-01 (no date needed the closest-to-50% fallback), and the gate (90 days, 40 battles, official days only) **passes for all nine** with 0 dates outside the band; reports in `docs/summit/balance/<id>/`. Competent-bot means: Lance 50.5%, Steven 54.3%, Wallace 47.4%, Blue 53.5%, inverse 40.3%, Little Cup 64.1%, monotype 58.0%, random foe 55.3%, hail 52.5%.
+- **Gates.** Unit: everything passes except the 10 known Node 26 `game-prefs` failures. Full e2e: 293 pass. The remaining failures are pre-existing: the Stub specs (and a11y and visual baselines on the Stub page), Kinship expanded species, and `health.spec.ts`, which still expects a "Play Stitch today" link the committed home page no longer has. WebKit determinism passed on rerun (it timed out under full-suite load), and the free-battle test was fixed: the sandbox now defaults to Red. Typecheck, lint (0 errors), build, size, `test:rls` and drift checks pass. Format: the same pre-existing CRLF files.
+- **Needs the product owner:** apply migrations 0017 and 0018 before deploying the API, extend each challenge's daily index past its 182 days as a release task, and the draft index rerun noted above.
+
+## v1.2 feedback round (2026-10-14)
+
+Product-owner feedback after playing the beta, done before S13:
+
+- **Stage alignment.** Platforms and sprites now share one set of anchors (`stages/platforms.tsx`; the stage keeps the 16 / 10 viewBox ratio, so percentages line up). Opponent sprites stand on their platform; the player's back sprite sits on the stage's bottom edge, so its flat crop lines up with the frame instead of sinking into the platform. The per-breakpoint foe offsets are gone.
+- **Battle controls.** A 1×/2×/4× speed button (new `turbo` text speed; it also shortens HP and motion animations); the whole message box advances on click or tap; a Team button opens the party in view mode, and every switch-sheet row has an Info toggle with the full set (ability, item, stats, moves); the move log is a side column on wide screens (72rem and up); the result sheet has "Back to home".
+- **Share.** The text has a row per side (`You` and the trainer, the trainer in red and black squares) and the image is you against them: two pastel panels, VS, the trainer's sprite, faded knocked-out Pokémon (your six stay tiles on today's official battle).
+- **Names.** The Red challenges are now Red's Classic, Red's Draft, Red's Inverse, Red's Water Week, Red's Wildcard and Red's Blizzard. Challenges gained optional `series` (the card chip) and `tint` (pastel card colour) content fields; the catalog uses the challenge name and series label. None of these had shipped, so their v1 files were regenerated rather than versioned.
+- **Home.** Category tabs in the order LinkedIn, Wordle, Metazooa, Pokémon (the product owner approved those labels on 2026-10-14; AGENTS.md and the ADR 0003 addendum record the exception: plain labels only). A sliding indicator, arrow keys, a remembered choice and a direction-aware slide (none under reduced motion). Each category has its own card identity: grid paper with a blue spine, letter tiles with a coloured guess row, leafy organic cards, and pastel battle cards with the trainer's sprite, three of their team, the series chip, modifier chips and when it is on next. The Summit hub card carries the same tint.
+- **Hall of Fame.** A trophy room: a dark hero with your stats (wins, best score, fastest, flawless), filters by challenge and sort by newest or best, and trophy cards in the challenge's tint inside a gold, silver or bronze frame (900 / 700 points), the six on a pedestal with a crown on the lead, the score on a medal and the beaten trainer in the corner. It now gathers wins from every Summit challenge.
+- **Daily completion.** The home "Today" tile read Summit saves at the wrong difficulty and only counted wins; it now reads `medium` saves and shows Won, Played (lost, drawn or voided) or In progress (`lib/daily-status.ts`).
+- **Tests.** `health.spec.ts` now covers the tabs (it was failing on the old home page), a battle-controls e2e, and unit tests for the daily status, battle cards and trophy helpers. Summit visual baselines were regenerated for the new stage. Main bundle: 2,181 / 2,200 KB.
+
+## S13 v2 release (2026-10-15)
+
+- **Difficulty tiers (#16, D6).** Easy, medium and hard on every challenge. A date's tiers share the medium daily's six and seeds (`generateAtTier`), so the pre-validated pin covers all three; puzzles carry `tier` only off medium (`|e` / `|h`), so no existing encoding changed. Easy is greedy with a 40% slip (new `mistake` param on `greedy`); hard is the competent heuristic with a new `sharp` param (sure knockouts first) plus the trainer's team 5 levels up, because the mind alone made no difference to trainers that already play without mistakes (Steven: 59% medium vs 61% hard before the boost, 41% after; Red 60% to 30%; easy 74-98%). Migration `0019_summit_v2.sql` keys battle results, boards, seasons and day stats by `difficulty`; the API filters every battle query by it. The Summit page has a tier picker (remembered in prefs), the leaderboard a tier toggle, and the home tile reads the remembered tier.
+- **New generations (#17).** `summit-kanto` (Gen 1, Giovanni at Viridian Gym, Thursdays) and `summit-sinnoh` (Gen 4, Cynthia at the Sinnoh League, Tuesdays). Gen 1 sets have no ability, item or nature (DVs and stat experience default to max; stats match the simulator for every frozen set and for +5 levels). Coverage is now per generation (`gen1/...`, `gen4/...`): 32 Gen 1 and 55 Gen 4 fixtures, 164 in all, each translated with no unknown protocol kinds. The Gen 1 type chart (Ghost does nothing to Psychic) is tested against the simulator. The translator says Special in Gen 1; Gen 1's Recharge turn is handled. Cynthia leads with Garchomp: Spiritomb has no weakness in Gen 4, so no team could ever pass the lead-answer check. Daily index: Kanto 54 dates (mean 60.8%), Sinnoh 52 dates (mean 53.7%), no fallbacks.
+- **Gauntlet (#15).** `summit-gauntlet`, the Indigo League on weekends: Lorelei, Bruno, Agatha, Lance, then Champion Blue, one six. HP and PP carry (the engine takes `p1.carry`; snapshots report party PP with `reportPp`); between battles survivors get 50% back and fainted Pokémon return at 75%, statuses clear. Balance probes: with no revive no bot ever won (0% at every restore level); full restore and revive gave 44%. Won battles move to `cleared` and the play returns to the lead phase, which is also how it resumes between battles (`GauntletBreak`). Journals carry `cleared`; sync merging treats an unfinished battle as a prefix of the same battle won. Score version 2: pace par is 6 turns per battle and a loss scores up to 450 for the share of all trainer Pokémon knocked out. Replay links are not offered for gauntlets (a link holds one battle).
+- **Dex (#24).** `/:game/dex`: every species you can field, with battles, win rate, MVPs (most KOs, then damage, from worker snapshots), KOs and leads, from local and synced play states. No server table.
+- **Custom set builder (#10).** In the sandbox, Gen 3 only: any species with mirrored art (77), its Gen 3 abilities, moves it or an earlier form learns from a Gen 3 source, any Gen 3 item (106), nature and EVs. `summit:legality` writes the data (39 KB raw / 11 KB gzip); it loads as the `summit-legality` chunk with its own budget (150 KB raw / 45 KB gzip). Hand-built copies of pool sets compile identically to the compiler.
+- **Server verification (D10, #12).** `resimulateJournal` / `verifyStoredBattle` (engine injected) replay every battle of a journal and compare hashes and stored fields. The API checks a capped batch of closed-day ranked entries in the hourly cron when `SUMMIT_SERVER_VERIFY=true` and the verify engine (`npm run summit:verify:engine`, 2,006 KB raw / 432 KB gzip, git-ignored) is deployed via `find_additional_modules`; staff can run a day from `/admin/summit` and review mismatches there. `npm run summit:verify` does the same from Node on any plan. Verdicts land in `battle_results.verify_*` (0019); nothing is hidden automatically.
+- **Balance gates** (90 days, 40 battles, competent bot): Kanto PASS (17 dates, mean 61.6%), Sinnoh PASS (15 dates, 51.3%), gauntlet PASS (30 weekend dates, 40.4%); its daily index has 58 dates, no fallbacks, mean 36.6%. Tier reports for Red: easy PASS (76.4%), hard PASS (34.9%, 1 of 90 dates outside its 2-95% band). Tier bands are informational (CI gates medium) and wider because tiers reuse the medium pins: hard must not be hopeless (at least one win in fifty).
+- **Bundle size.** v2 content pushed the Summit chunks to 636 KB raw / 153 KB gzip: frozen content is about 183 KB minified and ships twice (module and generate worker). The Summit budget is now 680 KB / 170 KB; per-challenge lazy content is the follow-up before more content lands. The set builder chunk is 46 KB raw / 14 KB gzip under its own 150 / 45 KB budget. Main bundle 2,190 / 2,200 KB. The default API Worker bundle carries no simulator code (checked with a Wrangler dry run).
+- **Fixed on the way:** the tier picker first sat beside the battle panel in the Summit shell's flex row, squeezing the panel to a 54 px column on phones; the Summit main is now a column. Tier changes in practice start a fresh practice battle, and off-medium practice-today and archive saves carry the tier in their keys, so a switch never restores the other tier's save.
+- **Gates.** Unit: game-summit 548, battle-engine 225 + 164 mechanics, API 100, web all except the 10 known Node 26 `game-prefs` failures; `test:rls` 16. E2E (desktop and mobile): Summit 50, v2 10, leaderboard 8, health and admin, visual 126 Summit baselines unchanged; determinism passes in all four browsers (WebKit timed out once under balance-run load, then passed). Typecheck, lint (0 errors), format, size, rules, ignore and version checks pass.
+- **Needs the product owner:** apply migration 0019 (after 0016-0018) before deploying the API; decide on paid Workers and, if so, add the `find_additional_modules` rules to `wrangler.toml` and set `SUMMIT_SERVER_VERIFY`; extend the daily indexes past 182 days; real-device performance.
+
+## S13 follow-up: per-challenge lazy content (2026-10-15)
+
+Forum item 10: the browser now prepares a challenge with
+`@encore/game-summit/lazy` before exposing its synchronous GameModule. Pool,
+trainer, location and description snapshots load only for that challenge,
+including every historical version's dependencies and every gauntlet stage.
+Challenge metadata remains available for schedules and badges. The generate
+worker omits description text. Node and API retain synchronous full content
+via an explicit `workerd` condition (Wrangler also enables `browser`).
+
+`summit:content` generates the loader map from frozen files. The Vite build
+emits 26 compact hashed JSON assets shared by the page and generate worker;
+frozen source files, content hashes, generator versions and daily encodings
+are unchanged. Duplicate requests share promises within each context, failed
+requests can retry, and existing registry readers see appended snapshots.
+Direct replay and leaderboard pages wait for their challenge; sandbox, Dex
+and Hall of Fame prepare the full catalog. Dev fixtures and the determinism
+harness prepare content too. Home daily tiles read Summit saves without
+preloading every challenge's teams.
+
+Measured production output (public shell files included): main **2,177 /
+2,200 KB**; Summit **507,539 / 680,000 bytes raw, 149,242 / 170,000 bytes gzip**;
+engine **2,057,595 / 2,600,000 bytes raw, 438,877 / 600,000 bytes gzip**; set
+builder **45,573 / 150,000 bytes raw, 14,015 / 45,000 bytes gzip**. Every data
+asset is counted in the existing aggregate Summit budget. Shared snapshots
+total 175,994 raw bytes; Red's four assets are 54,940 raw / 10,551 gzip bytes
+(code and sprites excluded). Size can inspect isolated builds through
+`WEB_DIST_DIR`, without replacing the existing web output.
+
+Vitest covers lazy/eager generation, decode, initial state and battle setup
+for all 14 challenges, three dates and three tiers; earlier content versions;
+all gauntlet trainers; fetch isolation, deduplication, HTTP/JSON failures and
+retries; complete catalogs; route loading/error/stale-completion states; and
+module-cache recovery. A build test uses the actual web Vite configuration
+for page and worker graphs, verifies shared compact assets and separately
+checks Wrangler's eager, simulator-free graph. A patch changeset is included.
+
+Validation: root `npx tsc -b` passes; game-summit **571** Vitest tests and
+related web suites **120** pass. Seven targeted desktop browser checks pass
+(Kanto battle, gauntlet hub, Dex, custom set builder, complete free battle,
+shared replay links and all 20 determinism journals). The free-battle rerun
+was isolated after an editing-triggered Vite restart reset its first attempt.
+Content check reports 0 writes and 37 unchanged frozen artifacts. Changed-file
+formatting, rules/ignore/version checks and lint pass (0 errors, the existing
+home `iso` hook dependency warning). No commits, shared migrations or deployment.
+
+## S13 release operations (2026-10-15)
+
+The product owner authorized commit, migrations on all environments and
+deployment. Release commit: `b8e4398` (`summit/v12-feedback`). Local migrated
+0015-0019, staging's existing 0019 was confirmed and its RLS reapplied, and
+production migrated 0019 before activating the uploaded release. All three
+databases are current through 0019 with forced RLS on every public table.
+
+Live Worker versions (100% traffic, tag `summit-b8e4398`):
+
+- Staging: `2c1085a8-ca5b-45b6-8651-f3e564d9c7a4`,
+  <https://staging.encore.casa>.
+- Production: `4d66c34e-b935-4b5c-9fd6-da0ee0936d3c`,
+  <https://encore.casa>.
+
+The full unit suite passes under Node 22.23.3: 158 files, 1,321 passed and four
+skipped. API tests (100), RLS tests (16), typecheck, lint, changed-file format,
+drift checks and both Worker packaging dry runs pass. The real workspace
+Vite 6.4.3 release build is 2,192/2,200 KB main; Summit is 511,580 raw /
+150,641 gzip bytes under the unchanged 680,000 / 170,000 budget. Live smoke
+checks on both environments verify health, current release HTML, byte-matched
+scripts/pools, all tier boards and actual Gen 1/3/4 browser battle starts.
+Existing variables and secrets were preserved. Optional server verification
+remains off; paid verification, longer daily indexes and real-device checks
+remain owner work.

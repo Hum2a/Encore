@@ -110,3 +110,12 @@ export function sandboxAccess(entitlement: {
 }): SandboxAccess {
   return !entitlement.billingEnabled || entitlement.entitled ? 'open' : 'locked';
 }
+
+/** What happened to the six between battles, in one sentence or three. */
+export function gauntletRulesText(restore: number, revive: number): string {
+  const parts = ['Your six carry their HP and PP from battle to battle.'];
+  if (restore > 0) parts.push(`Each one still standing got ${restore}% of its max HP back.`);
+  if (revive > 0) parts.push(`Fainted ones came back with ${revive}% of their max HP.`);
+  parts.push('Status conditions cleared. Pick who leads.');
+  return parts.join(' ');
+}

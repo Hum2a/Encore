@@ -4,6 +4,8 @@
   "version": 1,
   "name": "Little Cup on Route 30",
   "blurb": "Weekly twist: level 5 Pokémon that have not evolved yet, against a youngster who means it.",
+  "series": "weekly-twist",
+  "tint": "#fff5c9",
   "ruleset": "gen3",
   "trainer": {
     "id": "joey",
@@ -31,5 +33,5 @@
     "slot": 1,
     "of": 5
   },
-  "hash": "0254c2451feea8"
+  "hash": "0e3282cf543bc7"
 }

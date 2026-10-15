@@ -1,11 +1,13 @@
 import type { ChallengeSource } from '../../src/registry/schemas.js';
 
-/** Weekly twist (slot 0 of 5): Inverse battle at Mt. Silver. */
+/** Weekly twist (slot 0 of 5). */
 export default {
   id: 'summit-inverse',
   version: 1,
-  name: 'Inverse battle at Mt. Silver',
+  name: "Red's Inverse",
   blurb: 'Weekly twist: the type chart is upside down. Super effective becomes not very effective.',
+  series: 'weekly-twist',
+  tint: '#e6f6dd',
   ruleset: 'gen3',
   trainer: 'red@1',
   location: 'mt-silver@1',

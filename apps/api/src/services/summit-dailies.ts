@@ -202,17 +202,23 @@ export async function clearSummitOverride(
 }
 
 /** A day's battle leaderboard for moderation, hidden entries included. */
-export async function listSummitBattleEntries(pool: Pool, gameId: string, date: string) {
+export async function listSummitBattleEntries(
+  pool: Pool,
+  gameId: string,
+  date: string,
+  difficulty = 'medium',
+) {
   return withAdminDb(pool, async (q) => {
     const { rows } = await q(
       `SELECT d.user_id::text AS user_id, p.display_name, d.score, d.turns, d.outcome,
-              d.hidden, d.play_id::text AS play_id
+              d.hidden, d.play_id::text AS play_id, d.difficulty, r.verify_status, r.verify_note
        FROM leaderboard_battle_daily d
        LEFT JOIN leaderboard_profiles p ON p.user_id = d.user_id
-       WHERE d.game_id = $1 AND d.date = $2::date
+       LEFT JOIN battle_results r ON r.play_id = d.play_id
+       WHERE d.game_id = $1 AND d.date = $2::date AND d.difficulty = $3
        ORDER BY d.score DESC, d.turns ASC, d.completed_at ASC
        LIMIT 100`,
-      [gameId, date],
+      [gameId, date, difficulty],
     );
     return rows.map((r) => ({
       userId: String(r.user_id),
@@ -222,6 +228,15 @@ export async function listSummitBattleEntries(pool: Pool, gameId: string, date: 
       outcome: String(r.outcome),
       hidden: Boolean(r.hidden),
       playId: String(r.play_id),
+      difficulty: String(r.difficulty ?? 'medium'),
+      /** Server verification verdict (null until checked). */
+      verify:
+        r.verify_status === null || r.verify_status === undefined
+          ? null
+          : {
+              status: String(r.verify_status),
+              note: r.verify_note === null ? null : String(r.verify_note),
+            },
     }));
   });
 }

@@ -2,8 +2,10 @@
   "kind": "challenge",
   "id": "summit-inverse",
   "version": 1,
-  "name": "Inverse battle at Mt. Silver",
+  "name": "Red's Inverse",
   "blurb": "Weekly twist: the type chart is upside down. Super effective becomes not very effective.",
+  "series": "weekly-twist",
+  "tint": "#e6f6dd",
   "ruleset": "gen3",
   "trainer": {
     "id": "red",
@@ -35,5 +37,5 @@
     "slot": 0,
     "of": 5
   },
-  "hash": "03a7f5756c29b1"
+  "hash": "0c7122727b7424"
 }

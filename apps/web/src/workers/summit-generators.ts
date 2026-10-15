@@ -1,5 +1,5 @@
 import type { AnyGameModule } from '@encore/engine-core';
-import { FLAGSHIP_CHALLENGE_ID, summitChallengeIds } from '@encore/game-summit/challenges';
+import { summitChallengeIds } from '@encore/game-summit/challenges';
 
 export type Generator = Pick<AnyGameModule, 'generate'>;
 
@@ -12,13 +12,9 @@ export type Generator = Pick<AnyGameModule, 'generate'>;
 export const SUMMIT_GENERATORS: Record<string, () => Promise<Generator>> = Object.fromEntries(
   summitChallengeIds().map((id) => [
     id,
-    // Keep `import().then(({ name }) => ...)` inline so Rollup drops unused exports.
     () =>
-      import('@encore/game-summit').then(
-        ({ createSummitModule, summitGameModule }) =>
-          (id === FLAGSHIP_CHALLENGE_ID
-            ? summitGameModule
-            : createSummitModule(id)) as unknown as Generator,
+      import('@encore/game-summit/lazy').then(
+        ({ loadSummitModule }) => loadSummitModule(id, false) as unknown as Promise<Generator>,
       ),
   ]),
 );

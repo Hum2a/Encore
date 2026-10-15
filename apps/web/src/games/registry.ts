@@ -10,11 +10,7 @@ import { rungGameModule } from '@encore/game-rung';
 import { needleGameModule } from '@encore/game-needle';
 import { GLYPH_MODULES, isGlyphGameId } from '@encore/game-glyph';
 import { kinshipGameModule } from '@encore/game-kinship';
-import {
-  FLAGSHIP_CHALLENGE_ID,
-  latestChallenge,
-  summitChallengeIds,
-} from '@encore/game-summit/challenges';
+import { latestChallenge, summitChallengeIds } from '@encore/game-summit/challenges';
 import type { ComponentType } from 'react';
 
 let initialized = false;
@@ -47,17 +43,9 @@ export function isSummitGameId(gameId: string): boolean {
   return SUMMIT_IDS.includes(gameId);
 }
 
-// Destructure inside the import's own `.then` so Rollup can drop unused exports.
-// Keep `import().then(({ name }) => ...)` as written: Rollup only drops unused
-// exports of a dynamic import in this shape (a wrapper pulls in the whole barrel).
 const summitLoader = (id: string) => () =>
-  import('@encore/game-summit')
-    .then(
-      ({ createSummitModule, summitGameModule }) =>
-        (id === FLAGSHIP_CHALLENGE_ID
-          ? summitGameModule
-          : createSummitModule(id)) as unknown as AnyGameModule,
-    )
+  import('@encore/game-summit/lazy')
+    .then(({ loadSummitModule }) => loadSummitModule(id) as unknown as Promise<AnyGameModule>)
     .catch((err: unknown) => {
       if (isDynamicImportFetchError(err)) recoverStaleChunkOnce();
       throw err;
@@ -88,6 +76,17 @@ export function isGridLogicGame(gameId: string): boolean {
   return !isGlyphGameId(gameId) && gameId !== 'kinship' && !isSummitGameId(gameId);
 }
 
+/** Card chip per challenge series (`series` in the challenge content). */
+export const SERIES_LABEL: Readonly<Record<string, string>> = {
+  classic: 'Daily battle',
+  draft: 'Daily draft',
+  'trainer-of-the-week': 'Trainer of the week',
+  'weekly-twist': 'Weekly twist',
+  event: 'Event',
+  throwback: 'Throwback',
+  gauntlet: 'Weekend gauntlet',
+};
+
 /**
  * One catalog entry per Summit challenge, from the generated manifest. All
  * share the Summit early-access flag; the flagship keeps its own copy.
@@ -97,13 +96,10 @@ export function summitCatalogEntries(ids: readonly string[] = SUMMIT_IDS): Playe
     const info = latestChallenge(id);
     return {
       id,
-      displayName: id === FLAGSHIP_CHALLENGE_ID ? 'Summit' : `Summit: ${info?.trainer.name ?? id}`,
+      displayName: info?.name ?? id,
       family: 'pokemon-battle',
-      genre: 'Pokémon battle',
-      blurb:
-        id === FLAGSHIP_CHALLENGE_ID
-          ? 'Six random Pokémon, one battle against Red at the top of Mt. Silver. Same team for everyone.'
-          : (info?.blurb ?? 'A Summit challenge.'),
+      genre: SERIES_LABEL[info?.series ?? ''] ?? 'Pokémon battle',
+      blurb: info?.blurb ?? 'A Summit challenge.',
       status: 'beta',
       betaFlag: 'catalog.summit',
     };
@@ -256,11 +252,20 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
   },
 ];
 
-export const CATALOG_FAMILIES: readonly { id: CatalogFamily; title: string; analog: string }[] = [
-  { id: 'letter-guess', title: 'Letter guess', analog: 'Like Wordle' },
-  { id: 'grid-logic', title: 'Grid logic', analog: 'Like LinkedIn puzzles' },
-  { id: 'animal-guess', title: 'Animal guess', analog: 'Follow the family tree' },
-  { id: 'pokemon-battle', title: 'Pokémon battle', analog: 'A fan-made battle daily' },
+/**
+ * Home page categories, in tab order. `tab` is the short tab label (the
+ * familiar names, approved by the product owner on 2026-10-14; see ADR 0003).
+ */
+export const CATALOG_FAMILIES: readonly {
+  id: CatalogFamily;
+  tab: string;
+  title: string;
+  analog: string;
+}[] = [
+  { id: 'grid-logic', tab: 'LinkedIn', title: 'Grid logic', analog: 'Like LinkedIn puzzles' },
+  { id: 'letter-guess', tab: 'Wordle', title: 'Letter guess', analog: 'Like Wordle' },
+  { id: 'animal-guess', tab: 'Metazooa', title: 'Animal guess', analog: 'Like Metazooa' },
+  { id: 'pokemon-battle', tab: 'Pokémon', title: 'Pokémon battle', analog: 'Daily battles' },
 ];
 
 export function listPlayerGamesByFamily(family: CatalogFamily): readonly PlayerCatalogEntry[] {
@@ -369,10 +374,16 @@ export async function loadGameModule(gameId: string): Promise<AnyGameModule> {
   }
   const lazy = LAZY_MODULES[gameId];
   if (lazy) {
-    lazyLoaded[gameId] ??= importBoard(lazy).then((mod) => {
-      registerGame(mod);
-      return mod;
-    });
+    lazyLoaded[gameId] ??= importBoard(lazy)
+      .then((mod) => {
+        registerGame(mod);
+        return mod;
+      })
+      .catch((error: unknown) => {
+        // A transient content fetch must not poison this challenge for the session.
+        delete lazyLoaded[gameId];
+        throw error;
+      });
     return lazyLoaded[gameId];
   }
   const mod = modules[gameId];

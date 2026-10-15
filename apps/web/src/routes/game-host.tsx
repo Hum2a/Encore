@@ -74,6 +74,7 @@ import {
   stitchShellDataAttrs,
 } from '../lib/game-prefs.js';
 import { playGameSfx, unlockGameSfx } from '../lib/game-sfx.js';
+import { SummitTierPicker } from './summit-tier-picker.js';
 import GenerateWorker from '../workers/generate.worker?worker';
 import {
   getHostAdapter,
@@ -1276,7 +1277,12 @@ export function GameHost({ mode }: { mode: GameMode }) {
             </Link>
           </div>
         </header>
-        <main className="encore-shell__main">
+        <main className="encore-shell__main encore-shell__main--summit">
+          <SummitTierPicker
+            value={difficulty}
+            options={gameModule.difficulties}
+            onChange={onDifficultyChange}
+          />
           <div className="encore-shell__panel encore-shell__panel--summit encore-enter encore-enter-delay-3">
             <Suspense fallback={<p role="status">Loading battle…</p>}>
               <Board

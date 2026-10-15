@@ -65,7 +65,10 @@ describe('Summit challenges come from content', () => {
 
   it('derives catalog copy from the manifest for any challenge id', () => {
     const [entry] = summitCatalogEntries(['summit-lance']);
-    expect(entry).toMatchObject({ displayName: 'Summit: Lance' });
+    expect(entry).toMatchObject({
+      displayName: "Lance at Dragon's Den",
+      genre: 'Trainer of the week',
+    });
     expect(entry!.blurb).toMatch(/Lance/);
   });
 

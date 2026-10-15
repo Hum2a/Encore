@@ -5,6 +5,7 @@
  * module, so it never reaches a production bundle.
  */
 import { battleSetup, decodeSummit, summitContent } from '@encore/game-summit';
+import { loadSummitContent } from '@encore/game-summit/lazy';
 import type { Action } from '@encore/battle-engine';
 import { takeBattleClient } from '../engine.js';
 
@@ -14,6 +15,7 @@ export async function runJournal(
   lead: number,
   actions: readonly Action[],
 ): Promise<{ hashes: number[]; outcome: string; ms: number }> {
+  await loadSummitContent(gameId, false);
   const puzzle = decodeSummit(summitContent, encodedPuzzle, gameId);
   const started = performance.now();
   const client = await takeBattleClient().client;

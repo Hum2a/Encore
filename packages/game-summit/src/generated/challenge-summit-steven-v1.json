@@ -4,6 +4,8 @@
   "version": 1,
   "name": "Steven at Granite Cave",
   "blurb": "Trainer of the week: break through Steven's wall of steel.",
+  "series": "trainer-of-the-week",
+  "tint": "#e3e7ee",
   "ruleset": "gen3",
   "trainer": {
     "id": "steven",
@@ -31,5 +33,5 @@
     "slot": 1,
     "of": 4
   },
-  "hash": "0061d6bf8285d0"
+  "hash": "0dae4605db9612"
 }

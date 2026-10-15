@@ -24,6 +24,22 @@ const context = (moves: ScoredMove[], changes: Partial<AiContext> = {}): AiConte
   ...changes,
 });
 describe('greedy/random AI rules', () => {
+  it('greedy-lite (easy tier): mistake swaps in a random move, drawing nothing at 0', () => {
+    const moves = [move(0, { max: 101 }), move(1)];
+    let draws = 0;
+    const counting: Rng = { ...makeRng('count'), next: () => (draws++, 0.5) };
+    expect(greedyAi(context(moves, { rng: counting }))).toEqual({ type: 'move', idx: 0 });
+    expect(draws).toBe(0);
+    const pick: Rng = { ...makeRng('pick'), next: () => 0.1, pick: (list) => list[1]! };
+    expect(greedyAi(context(moves, { rng: pick, params: { mistake: 0.4 } }))).toEqual({
+      type: 'move',
+      idx: 1,
+    });
+    expect(greedyAi(context(moves, { rng: rngAt(0.9), params: { mistake: 0.4 } }))).toEqual({
+      type: 'move',
+      idx: 0,
+    });
+  });
   it('chooses KO-capable moves first and breaks KO ties by accuracy', () => {
     expect(
       greedyAi(

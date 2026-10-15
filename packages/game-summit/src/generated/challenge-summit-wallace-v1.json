@@ -4,6 +4,8 @@
   "version": 1,
   "name": "Wallace at Sootopolis City",
   "blurb": "Trainer of the week: survive Wallace's rain-fed water team.",
+  "series": "trainer-of-the-week",
+  "tint": "#d8f1f0",
   "ruleset": "gen3",
   "trainer": {
     "id": "wallace",
@@ -31,5 +33,5 @@
     "slot": 2,
     "of": 4
   },
-  "hash": "11751aee8b7e9f"
+  "hash": "1c003c556df3ec"
 }

@@ -9,12 +9,14 @@ import {
   sandboxContent,
   sandboxProblem,
   sandboxPuzzle,
+  CUSTOM_SET_RULESET,
+  type CompiledSet,
   type SandboxConfig,
   type SummitMove,
   type SummitPlayState,
 } from '@encore/game-summit';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useSummitPrefs } from '../../lib/game-prefs.js';
 import { BattlePanel } from './battle-panel.js';
 import { BattleReportSheet } from './battle-report.js';
@@ -28,11 +30,15 @@ import { useBattleFeedback } from './use-battle-feedback.js';
 
 type Pip = 'standing' | 'down' | 'unknown';
 
+// The custom set builder and its Gen 3 legality data are their own lazy chunk.
+const SetBuilder = lazy(() => import('./set-builder.js'));
+
 const ref = (a: { id: string; version: number }) => `${a.id}@${a.version}`;
 
 function SandboxBattle({ config, onExit }: { config: SandboxConfig; onExit: () => void }) {
   const { slots } = useSkin();
   const { prefs } = useSummitPrefs();
+  const navigate = useNavigate();
   const content = useMemo(() => sandboxContent(config), [config]);
   const puzzle = useMemo(() => sandboxPuzzle(config), [config]);
   const mod = useMemo(() => createSummitModule(SANDBOX_CHALLENGE_ID, content), [content]);
@@ -145,6 +151,7 @@ function SandboxBattle({ config, onExit }: { config: SandboxConfig; onExit: () =
             }
           : {})}
         onNewBattle={onExit}
+        onHome={() => navigate('/')}
         onClose={() => setResultOpen(false)}
       />
       {replayOpen ? (
@@ -170,12 +177,23 @@ function SandboxBattle({ config, onExit }: { config: SandboxConfig; onExit: () =
 function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void }) {
   const { slots } = useSkin();
   const catalog = useMemo(() => sandboxCatalog(), []);
-  const [poolRef, setPoolRef] = useState(() => ref(catalog.pools[0]!));
+  // The launch pool first (Red's Gen 3 sets), whatever order the catalog lists.
+  const [poolRef, setPoolRef] = useState(() =>
+    ref(catalog.pools.find((p) => p.id === 'gen3-classic') ?? catalog.pools[0]!),
+  );
   const pool = catalog.pools.find((p) => ref(p) === poolRef) ?? catalog.pools[0]!;
   const trainers = catalog.trainers.filter((t) => t.ruleset === pool.ruleset);
-  const [trainerRef, setTrainerRef] = useState(() => (trainers[0] ? ref(trainers[0]) : ''));
+  // Red (the flagship) first when the pool's ruleset has him.
+  const [trainerRef, setTrainerRef] = useState(() => {
+    const first = trainers.find((t) => t.id === 'red') ?? trainers[0];
+    return first ? ref(first) : '';
+  });
   const [picks, setPicks] = useState<string[]>([]);
   const [modifiers, setModifiers] = useState<Set<string>>(new Set());
+  // v2: hand-built Gen 3 sets join the pool for this battle.
+  const [custom, setCustom] = useState<CompiledSet[]>([]);
+  const [building, setBuilding] = useState(false);
+  const canBuild = pool.ruleset === CUSTOM_SET_RULESET;
 
   const config = (): SandboxConfig => ({
     pool: poolRef,
@@ -186,6 +204,7 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
     ),
     lead: 0,
     seed: crypto.randomUUID(),
+    ...(custom.length ? { custom } : {}),
   });
   const problem = sandboxProblem({ ...config(), seed: 'check' });
 
@@ -209,6 +228,8 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
             onChange={(e) => {
               setPoolRef(e.target.value);
               setPicks([]);
+              setCustom([]);
+              setBuilding(false);
             }}
           >
             {catalog.pools.map((p) => (
@@ -257,7 +278,7 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
         Your team ({picks.length} of 6)
       </h2>
       <ul className="summit-sandbox__pool" aria-labelledby="summit-sandbox-picks">
-        {pool.sets.map((set) => {
+        {[...pool.sets, ...custom].map((set) => {
           const picked = picks.includes(set.id);
           return (
             <li key={set.id}>
@@ -270,6 +291,9 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
               >
                 <slots.Sprite species={set.species} decorative />
                 <span>{set.name ?? set.species}</span>
+                {set.tags.includes('custom') ? (
+                  <span className="summit-sandbox__custom">Custom</span>
+                ) : null}
                 {picked ? (
                   <span className="summit-sandbox__order">{picks.indexOf(set.id) + 1}</span>
                 ) : null}
@@ -278,6 +302,29 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
           );
         })}
       </ul>
+      {canBuild && !building ? (
+        <button
+          type="button"
+          className="summit-button summit-button--quiet encore-focus-ring"
+          disabled={picks.length >= 6}
+          onClick={() => setBuilding(true)}
+        >
+          Build a custom set
+        </button>
+      ) : null}
+      {building ? (
+        <Suspense fallback={<p role="status">Loading the set builder…</p>}>
+          <SetBuilder
+            id={`custom-${custom.length + 1}`}
+            onCancel={() => setBuilding(false)}
+            onAdd={(set) => {
+              setCustom((list) => [...list, set]);
+              setPicks((list) => (list.length < 6 ? [...list, set.id] : list));
+              setBuilding(false);
+            }}
+          />
+        </Suspense>
+      ) : null}
       <div className="summit-sandbox__actions">
         <button
           type="button"
@@ -311,8 +358,8 @@ function SandboxInner({ game }: { game: string }) {
   return (
     <main className="summit summit-sandbox">
       <header className="summit-sandbox__header">
-        <h1 className="summit-hof__title">Free battle</h1>
-        <p className="summit-hof__lede">
+        <h1 className="summit-sandbox__title">Free battle</h1>
+        <p className="summit-sandbox__lede">
           Any team from a pool against any trainer. Nothing is recorded or ranked.
         </p>
         <Link to={`/${game}`} className="summit-button summit-button--quiet encore-focus-ring">
@@ -342,7 +389,10 @@ export function SummitSandbox({ game }: { game: string }) {
   const { prefs } = useSummitPrefs();
   return (
     <SummitSkinProvider skinId={prefs.skin}>
-      <div className={`summit-board${prefs.animations ? '' : ' summit-board--still'}`}>
+      <div
+        className={`summit-board${prefs.animations ? '' : ' summit-board--still'}`}
+        data-speed={prefs.textSpeed}
+      >
         <SandboxInner game={game} />
       </div>
     </SummitSkinProvider>

@@ -6,6 +6,8 @@ export default {
   version: 1,
   name: "Lance at Dragon's Den",
   blurb: 'Trainer of the week: six drawn by role against Lance and his dragons.',
+  series: 'trainer-of-the-week',
+  tint: '#dceefa',
   ruleset: 'gen3',
   trainer: 'lance@1',
   location: 'dragons-den@1',

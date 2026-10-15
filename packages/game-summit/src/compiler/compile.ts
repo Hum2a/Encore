@@ -23,7 +23,15 @@ import {
 import { engineModifiers } from '../registry/refs.js';
 import { getTeamStrategy } from '../registry/team-strategy.js';
 import { spriteStyleKey, type SpriteManifest } from '../sprites.js';
-import { baseStatTotal, calcStats, fillStats, isNature, type StatTable } from '../stat-calc.js';
+import {
+  baseStatTotal,
+  calcStats,
+  fillStats,
+  GB_DEFAULT_EV,
+  GB_DEFAULT_IV,
+  isNature,
+  type StatTable,
+} from '../stat-calc.js';
 import { contentHash } from './canonical.js';
 import { checkCoverage, coverageKey, type CoverageFile } from './coverage.js';
 import { parseShowdownText, ShowdownParseError, type ParsedSet } from './showdown-text.js';
@@ -118,6 +126,11 @@ function baseName(file: string): string {
   return (file.split('/').pop() ?? file).replace(/\.[^.]+$/, '');
 }
 
+/** The ability every Gen 1-2 set carries (the simulator's "No Ability"). */
+export const NO_ABILITY: DexNamed = { id: 'noability', name: 'No Ability' };
+/** Gen 1-2 sets are stored with the neutral Serious nature (natures do not exist there). */
+const GB_NATURE = 'Serious';
+
 function compileMove(ruleset: Ruleset, move: DexMove): CompiledMove {
   return {
     id: move.id,
@@ -143,15 +156,26 @@ function compileSet(set: ParsedSet, ctx: SetContext): CompiledSet | null {
   const fail = (reason: string) => ctx.errors.push(`${where}: ${reason}`);
   const before = ctx.errors.length;
 
+  const gb = ctx.ruleset.generation <= 2;
   const species = ctx.dex.species(set.species);
   if (!species) fail(`unknown species "${set.species}" in ${ctx.ruleset.id}`);
   const item = set.item === undefined ? null : ctx.dex.item(set.item);
   if (set.item !== undefined && !item) fail(`unknown item "${set.item}" in ${ctx.ruleset.id}`);
-  const ability = set.ability === undefined ? null : ctx.dex.ability(set.ability);
-  if (set.ability === undefined) fail('missing "Ability:" line');
-  else if (!ability) fail(`unknown ability "${set.ability}" in ${ctx.ruleset.id}`);
-  if (set.nature === undefined) fail('missing "<Nature> Nature" line');
-  else if (!isNature(set.nature)) fail(`unknown nature "${set.nature}"`);
+  // Gen 1-2 have no abilities or natures: the sets carry neither.
+  let ability: DexNamed | null = gb ? NO_ABILITY : null;
+  if (gb) {
+    if (set.ability !== undefined) fail(`abilities do not exist in ${ctx.ruleset.id}`);
+    if (set.nature !== undefined) fail(`natures do not exist in ${ctx.ruleset.id}`);
+    const odd = Object.entries(set.ivs).find(([, iv]) => iv % 2 !== 0);
+    if (odd) fail(`${ctx.ruleset.id} IVs are DVs x 2 and must be even (${odd[0]} ${odd[1]})`);
+  } else {
+    ability = set.ability === undefined ? null : ctx.dex.ability(set.ability);
+    if (set.ability === undefined) fail('missing "Ability:" line');
+    else if (!ability) fail(`unknown ability "${set.ability}" in ${ctx.ruleset.id}`);
+    if (set.nature === undefined) fail('missing "<Nature> Nature" line');
+    else if (!isNature(set.nature)) fail(`unknown nature "${set.nature}"`);
+  }
+  const natureName = gb ? GB_NATURE : set.nature;
   if (set.moves.length < 1 || set.moves.length > 4)
     fail(`needs 1-4 moves, has ${set.moves.length}`);
   if (set.teraType !== undefined && ctx.ruleset.generation < 9) {
@@ -170,11 +194,11 @@ function compileSet(set: ParsedSet, ctx: SetContext): CompiledSet | null {
     seenMoves.add(move.id);
     moves.push(compileMove(ctx.ruleset, move));
   }
-  if (ctx.errors.length > before || !species || !ability || set.nature === undefined) return null;
+  if (ctx.errors.length > before || !species || !ability || natureName === undefined) return null;
 
   const level = set.level ?? 100;
-  const evs = fillStats(set.evs, 0);
-  const ivs = fillStats(set.ivs, 31);
+  const evs = fillStats(set.evs, gb ? GB_DEFAULT_EV : 0);
+  const ivs = fillStats(set.ivs, gb ? GB_DEFAULT_IV : 31);
   let stats: StatTable;
   try {
     stats = calcStats(ctx.ruleset.generation, {
@@ -182,7 +206,7 @@ function compileSet(set: ParsedSet, ctx: SetContext): CompiledSet | null {
       ivs,
       evs,
       level,
-      nature: set.nature,
+      nature: natureName,
       ...(species.maxHP !== undefined ? { fixedHp: species.maxHP } : {}),
     });
   } catch (error) {
@@ -196,7 +220,7 @@ function compileSet(set: ParsedSet, ctx: SetContext): CompiledSet | null {
     types: species.types,
     item: item ? { id: item.id, name: item.name } : null,
     ability: { id: ability.id, name: ability.name },
-    nature: set.nature[0]!.toUpperCase() + set.nature.slice(1).toLowerCase(),
+    nature: natureName[0]!.toUpperCase() + natureName.slice(1).toLowerCase(),
     level,
     evs,
     ivs,
@@ -404,7 +428,8 @@ export function compileContent(input: CompileInput): CompileOutput {
     const pool = resolve('pool', challenge.pool);
     const trainer = resolve('trainer', challenge.trainer);
     const location = resolve('location', challenge.location);
-    for (const dep of [pool, trainer]) {
+    const stages = (challenge.gauntlet?.stages ?? []).map((ref) => resolve('trainer', ref));
+    for (const dep of [pool, trainer, ...stages]) {
       if (dep && dep.ruleset !== challenge.ruleset) {
         errors.push(
           `${source.file}: ${dep.kind} "${dep.id}" is ${dep.ruleset} but the challenge is ${challenge.ruleset}`,
@@ -430,15 +455,22 @@ export function compileContent(input: CompileInput): CompileOutput {
       errors.push(`${source.file}: modifiers: ${(error as Error).message}`);
     }
     const levelOverride = challenge.modifiers.some((m) => m.kind === 'levelOverride');
-    const offLevel = [...(pool?.sets ?? []), ...(trainer?.team ?? [])].find(
-      (set) => set.level !== challenge.level,
-    );
+    const offLevel = [
+      ...(pool?.sets ?? []),
+      ...(trainer?.team ?? []),
+      ...stages.flatMap((stage) => stage?.team ?? []),
+    ].find((set) => set.level !== challenge.level);
     if (!levelOverride && offLevel) {
       errors.push(
         `${source.file}: ${offLevel.species} is level ${offLevel.level} but the challenge is level ${challenge.level}; add a levelOverride modifier`,
       );
     }
-    if (errors.length > before || !pool || !trainer || !location) continue;
+    if (challenge.gauntlet && challenge.teamStrategy.kind === 'draft') {
+      errors.push(`${source.file}: a gauntlet cannot also be a draft`);
+    }
+    if (errors.length > before || !pool || !trainer || !location || stages.some((s) => !s)) {
+      continue;
+    }
     add(
       withHash<FrozenChallenge>({
         kind: 'challenge',
@@ -446,6 +478,8 @@ export function compileContent(input: CompileInput): CompileOutput {
         version: challenge.version,
         name: challenge.name,
         ...(challenge.blurb ? { blurb: challenge.blurb } : {}),
+        ...(challenge.series ? { series: challenge.series } : {}),
+        ...(challenge.tint ? { tint: challenge.tint } : {}),
         ruleset: challenge.ruleset,
         trainer: { id: trainer.id, version: trainer.version },
         location: { id: location.id, version: location.version },
@@ -455,6 +489,16 @@ export function compileContent(input: CompileInput): CompileOutput {
         teamSize: challenge.teamSize,
         modifiers: challenge.modifiers,
         schedule: challenge.schedule,
+        ...(challenge.tiers ? { tiers: challenge.tiers } : {}),
+        ...(challenge.gauntlet
+          ? {
+              gauntlet: {
+                stages: stages.map((s) => ({ id: s!.id, version: s!.version })),
+                restore: challenge.gauntlet.restore,
+                ...(challenge.gauntlet.revive ? { revive: challenge.gauntlet.revive } : {}),
+              },
+            }
+          : {}),
       }),
       source.file,
     );
@@ -485,16 +529,19 @@ export function compileContent(input: CompileInput): CompileOutput {
     }
     for (const set of sets) {
       const user = `${artifact.kind} ${artifact.id}@${artifact.version} ${set.id}`;
+      const ruleset = artifact.ruleset;
       note(use.species, set.speciesId, user);
-      note(use.abilities, set.ability.id, user);
-      note(coverageUse, coverageKey('ability', set.ability.id), user);
+      if (set.ability.id !== NO_ABILITY.id) {
+        note(use.abilities, set.ability.id, user);
+        note(coverageUse, coverageKey('ability', set.ability.id, ruleset), user);
+      }
       if (set.item) {
         note(use.items, set.item.id, user);
-        note(coverageUse, coverageKey('item', set.item.id), user);
+        note(coverageUse, coverageKey('item', set.item.id, ruleset), user);
       }
       for (const move of set.moves) {
         note(use.moves, move.id, user);
-        note(coverageUse, coverageKey('move', move.id), user);
+        note(coverageUse, coverageKey('move', move.id, ruleset), user);
       }
     }
   }

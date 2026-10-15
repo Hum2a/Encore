@@ -27,6 +27,11 @@ export function TeamCard({
   compact,
 }: TeamCardProps) {
   const title = set.name ?? set.species;
+  // Gen 1 sets have no ability or item and one Special stat.
+  const gb = set.ability.id === 'noability';
+  const stats = gb ? STAT_IDS.filter((stat) => stat !== 'spd') : STAT_IDS;
+  const label = (stat: (typeof STAT_IDS)[number]) =>
+    gb && stat === 'spa' ? 'Spc' : statLabel(stat);
   return (
     <article
       className={`summit-teamcard${isLead ? ' summit-teamcard--lead' : ''}${compact ? ' summit-teamcard--compact' : ''}`}
@@ -50,35 +55,37 @@ export function TeamCard({
         </div>
         {isLead ? <span className="summit-teamcard__lead-badge">Lead</span> : null}
       </header>
-      <dl className="summit-teamcard__traits">
-        <div>
-          <dt>Ability</dt>
-          <dd>
-            <strong>{set.ability.name}</strong>
-            {compact ? null : <span>{describe('abilities', set.ability.id)}</span>}
-          </dd>
-        </div>
-        <div>
-          <dt>Item</dt>
-          <dd>
-            {set.item ? (
-              <>
-                <strong>{set.item.name}</strong>
-                {compact ? null : <span>{describe('items', set.item.id)}</span>}
-              </>
-            ) : (
-              'None'
-            )}
-          </dd>
-        </div>
-      </dl>
+      {gb ? null : (
+        <dl className="summit-teamcard__traits">
+          <div>
+            <dt>Ability</dt>
+            <dd>
+              <strong>{set.ability.name}</strong>
+              {compact ? null : <span>{describe('abilities', set.ability.id)}</span>}
+            </dd>
+          </div>
+          <div>
+            <dt>Item</dt>
+            <dd>
+              {set.item ? (
+                <>
+                  <strong>{set.item.name}</strong>
+                  {compact ? null : <span>{describe('items', set.item.id)}</span>}
+                </>
+              ) : (
+                'None'
+              )}
+            </dd>
+          </div>
+        </dl>
+      )}
       <table className="summit-teamcard__stats">
         <caption className="summit-visually-hidden">Stats at level {set.level}</caption>
         <thead>
           <tr>
-            {STAT_IDS.map((stat) => (
+            {stats.map((stat) => (
               <th key={stat} scope="col">
-                {statLabel(stat)}
+                {label(stat)}
               </th>
             ))}
             <th scope="col">BST</th>
@@ -86,7 +93,7 @@ export function TeamCard({
         </thead>
         <tbody>
           <tr>
-            {STAT_IDS.map((stat) => (
+            {stats.map((stat) => (
               <td key={stat}>{set.stats[stat]}</td>
             ))}
             <td>{set.bst}</td>

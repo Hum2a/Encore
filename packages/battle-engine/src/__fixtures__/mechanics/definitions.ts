@@ -6,6 +6,8 @@
  * opponents get a single move to stay scripted.
  */
 import type { Action, BattleSet } from '../../types.js';
+import { GEN1_MECHANICS } from './definitions-gen1.js';
+import { GEN4_MECHANICS } from './definitions-gen4.js';
 import { heals, hits, hpEvents, moveOrder, ratio, type MechanicsDefinition } from './harness.js';
 
 const mon = (species: string, moves: string[], extra: Partial<BattleSet> = {}): BattleSet => ({
@@ -22,7 +24,7 @@ const P = (text: string) => new RegExp(`^${text.replace(/[.*+?^${}()|[\]\\]/g, '
 const NO_CRIT = /^\|-crit\|/;
 const fail = (condition: boolean, message: string) => (condition ? null : message);
 
-export const MECHANICS: MechanicsDefinition[] = [
+const GEN3_MECHANICS: MechanicsDefinition[] = [
   // -------------------------------------------------------------------------
   // Abilities
   {
@@ -1007,4 +1009,11 @@ export const MECHANICS: MechanicsDefinition[] = [
     ],
     absent: [P('|-miss|p1a: Mew')],
   },
+];
+
+/** Every pinned fixture: Gen 3 (launch) plus the v2 generations. */
+export const MECHANICS: MechanicsDefinition[] = [
+  ...GEN3_MECHANICS,
+  ...GEN1_MECHANICS,
+  ...GEN4_MECHANICS,
 ];

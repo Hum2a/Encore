@@ -1,7 +1,6 @@
 import type { Snapshot } from '@encore/battle-engine';
 import {
-  battlePuzzle,
-  battleSetup,
+  playSetup,
   createTranslator,
   getRuleset,
   type ContentRegistry,
@@ -55,15 +54,16 @@ export function ReplayViewer({
     (async () => {
       try {
         client = await (clientFactory ?? takeBattleClient)().client;
-        const translator = createTranslator({ trainerName: context.trainer.name });
+        const translator = createTranslator({
+          trainerName: context.trainer.name,
+          generation: getRuleset(context.challenge.ruleset).generation,
+        });
         const text = (lines: string[]) =>
           translator
             .translate(lines)
             .filter((e) => e.kind !== 'quiet' && e.kind !== 'turn' && e.text)
             .map((e) => e.text);
-        const initial = await client.init(
-          battleSetup(battlePuzzle(playState), playState.lead, content),
-        );
+        const initial = await client.init(playSetup(playState, content));
         const out: Frame[] = [{ snapshot: initial.state, messages: text(initial.protocol) }];
         for (const turn of playState.turns) {
           const step = await client.choose(turn.action);
@@ -85,7 +85,14 @@ export function ReplayViewer({
     return () => {
       cancelled = true;
     };
-  }, [playState, context.trainer.name, clientFactory, onRejected, content]);
+  }, [
+    playState,
+    context.trainer.name,
+    context.challenge.ruleset,
+    clientFactory,
+    onRejected,
+    content,
+  ]);
 
   useEffect(() => {
     dialog.current?.focus();

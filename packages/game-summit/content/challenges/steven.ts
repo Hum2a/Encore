@@ -6,6 +6,8 @@ export default {
   version: 1,
   name: 'Steven at Granite Cave',
   blurb: "Trainer of the week: break through Steven's wall of steel.",
+  series: 'trainer-of-the-week',
+  tint: '#e3e7ee',
   ruleset: 'gen3',
   trainer: 'steven@1',
   location: 'granite-cave@1',

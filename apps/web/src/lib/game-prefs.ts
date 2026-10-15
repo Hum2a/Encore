@@ -367,7 +367,7 @@ export const SUMMIT_PREFS_EVENT = 'encore:summit-prefs';
 
 export const summitPrefsSchema = z.object({
   /** How long each battle message stays before auto-advancing. */
-  textSpeed: z.enum(['normal', 'fast']).default('normal'),
+  textSpeed: z.enum(['normal', 'fast', 'turbo']).default('normal'),
   autoAdvance: z.boolean().default(true),
   /** HP bar and sprite animations (always off under prefers-reduced-motion). */
   animations: z.boolean().default(true),
@@ -379,6 +379,8 @@ export const summitPrefsSchema = z.object({
     .string()
     .regex(/^[a-z0-9-]+$/)
     .default('encore'),
+  /** Last difficulty tier picked (v2); the daily opens at it. */
+  tier: z.enum(['easy', 'medium', 'hard']).default('medium'),
 });
 export type SummitPrefs = z.infer<typeof summitPrefsSchema>;
 export const SUMMIT_PREFS_DEFAULTS: SummitPrefs = summitPrefsSchema.parse({});

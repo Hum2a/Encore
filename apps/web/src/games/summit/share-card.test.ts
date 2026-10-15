@@ -26,6 +26,11 @@ const card = (revealTeam: boolean) => ({
   headline: 'Beat Red in 19 turns with 3 left',
   score: 736,
   trainer: 'Red',
+  foe: {
+    name: 'Red',
+    sprite: 'red-gen3',
+    team: team.map((set) => ({ species: set.species, fainted: true })),
+  },
   team: team.map((set, slot) => ({
     species: revealTeam ? set.species : null,
     fainted: slot % 2 === 0,
@@ -38,32 +43,38 @@ describe('share card', () => {
     vi.restoreAllMocks();
   });
 
-  it('draws the title, headline and score, with tiles for a hidden team', () => {
+  const img = {} as CanvasImageSource;
+  const noImages = { player: [], foe: [], trainer: null };
+
+  it('draws both sides, VS, the headline and the score; tiles for a hidden team', () => {
     const { ctx, calls } = recorder();
-    drawShareCard(ctx, card(false), []);
+    drawShareCard(ctx, card(false), { ...noImages, foe: team.map(() => img), trainer: img });
     const texts = calls.filter(([k]) => k === 'fillText').map(([, a]) => a[0]);
     expect(texts).toEqual(
       expect.arrayContaining([
         'Summit 2026-11-01 - Red at Mt. Silver',
         'Beat Red in 19 turns with 3 left',
+        'You',
+        'Red',
+        'VS',
         'Battle Score 736',
       ]),
     );
-    expect(calls.filter(([k]) => k === 'drawImage')).toHaveLength(0);
-    // Background, panel and six tiles.
-    expect(calls.filter(([k]) => k === 'fillRect')).toHaveLength(8);
+    // The trainer's six and their sprite; the player's six as tiles.
+    expect(calls.filter(([k]) => k === 'drawImage')).toHaveLength(7);
+    // Background, two panels and six tiles.
+    expect(calls.filter(([k]) => k === 'fillRect')).toHaveLength(9);
     expect(calls[0]).toEqual(['fillRect', [0, 0, CARD_W, 630]]);
   });
 
-  it('draws sprites when the team is revealed', () => {
+  it('draws the player sprites when the team is revealed', () => {
     const { ctx, calls } = recorder();
-    const img = {} as CanvasImageSource;
-    drawShareCard(
-      ctx,
-      card(true),
-      team.map(() => img),
-    );
-    expect(calls.filter(([k]) => k === 'drawImage')).toHaveLength(6);
+    drawShareCard(ctx, card(true), {
+      player: team.map(() => img),
+      foe: team.map(() => img),
+      trainer: null,
+    });
+    expect(calls.filter(([k]) => k === 'drawImage')).toHaveLength(12);
   });
 
   it('only resolves sprites for a revealed team', () => {

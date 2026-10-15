@@ -27,6 +27,8 @@ export interface ResultSheetProps {
   onPractice?: () => void;
   /** Practice: start a fresh practice battle. */
   onNewBattle?: () => void;
+  /** Back to the Encore home page. */
+  onHome?: () => void;
   /** Copy a challenge link with this score to beat (daily and archive). */
   onChallenge?: () => void;
   /** Copy a shareable replay link. */
@@ -189,6 +191,15 @@ export function ResultSheet(props: ResultSheetProps) {
               onClick={props.onNewBattle}
             >
               New practice battle
+            </button>
+          ) : null}
+          {props.onHome ? (
+            <button
+              type="button"
+              className="summit-button summit-button--quiet encore-focus-ring"
+              onClick={props.onHome}
+            >
+              Back to home
             </button>
           ) : null}
           <button

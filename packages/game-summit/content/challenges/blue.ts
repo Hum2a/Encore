@@ -6,6 +6,8 @@ export default {
   version: 1,
   name: 'Blue at Indigo Plateau',
   blurb: "Trainer of the week: Red's rival wants a rematch.",
+  series: 'trainer-of-the-week',
+  tint: '#dde6fb',
   ruleset: 'gen3',
   trainer: 'blue@1',
   location: 'indigo-plateau@1',

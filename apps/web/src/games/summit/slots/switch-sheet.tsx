@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { hpPercent } from '../battle-view.js';
 import { Sprite } from './sprite.js';
 import { TypeBadge } from './type-badge.js';
@@ -23,6 +23,10 @@ export interface SwitchSheetProps {
   /** Slots the engine allows right now. */
   allowed: readonly number[];
   spriteStyle?: string;
+  /** `view`: look at the team (summaries) without switching. */
+  mode?: 'switch' | 'view';
+  /** Full summary for a slot (moves, ability, item, stats), behind an Info toggle. */
+  summary?: (slot: number) => ReactNode;
   onPick: (slot: number) => void;
   onClose: () => void;
 }
@@ -33,12 +37,19 @@ export function SwitchSheet({
   party,
   allowed,
   spriteStyle,
+  mode = 'switch',
+  summary,
   onPick,
   onClose,
 }: SwitchSheetProps) {
   const list = useRef<HTMLUListElement | null>(null);
+  const [info, setInfo] = useState<number | null>(null);
+  const viewing = mode === 'view';
   useEffect(() => {
-    if (open) list.current?.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus();
+    if (open)
+      list.current
+        ?.querySelector<HTMLButtonElement>('.summit-switch__option:not(:disabled)')
+        ?.focus();
   }, [open]);
   if (!open) return null;
   return (
@@ -56,7 +67,7 @@ export function SwitchSheet({
       >
         <div className="encore-sheet__header">
           <h2 className="encore-sheet__title" id="summit-switch-title">
-            {forced ? 'Choose your next Pokémon' : 'Switch Pokémon'}
+            {forced ? 'Choose your next Pokémon' : viewing ? 'Your team' : 'Switch Pokémon'}
           </h2>
           {forced ? (
             <p className="encore-sheet__lede">Your Pokémon fainted. Pick who goes in next.</p>
@@ -64,11 +75,11 @@ export function SwitchSheet({
         </div>
         <ul className="summit-switch__list" ref={list}>
           {party.map((mon) => (
-            <li key={mon.slot}>
+            <li key={mon.slot} className="summit-switch__row">
               <button
                 type="button"
                 className="summit-switch__option encore-focus-ring"
-                disabled={!allowed.includes(mon.slot)}
+                disabled={viewing || !allowed.includes(mon.slot)}
                 onClick={() => onPick(mon.slot)}
               >
                 <Sprite
@@ -93,6 +104,22 @@ export function SwitchSheet({
                       : `${mon.hp}/${mon.maxhp} HP (${hpPercent(mon.hp, mon.maxhp)}%)`}
                 </span>
               </button>
+              {summary ? (
+                <button
+                  type="button"
+                  className="summit-switch__info encore-focus-ring"
+                  aria-expanded={info === mon.slot}
+                  aria-controls={`summit-switch-info-${mon.slot}`}
+                  onClick={() => setInfo((current) => (current === mon.slot ? null : mon.slot))}
+                >
+                  Info<span className="summit-visually-hidden"> about {mon.name}</span>
+                </button>
+              ) : null}
+              {summary && info === mon.slot ? (
+                <div className="summit-switch__summary" id={`summit-switch-info-${mon.slot}`}>
+                  {summary(mon.slot)}
+                </div>
+              ) : null}
             </li>
           ))}
         </ul>
@@ -102,7 +129,7 @@ export function SwitchSheet({
             className="summit-button summit-button--quiet encore-focus-ring"
             onClick={onClose}
           >
-            Cancel
+            {viewing ? 'Close' : 'Cancel'}
           </button>
         )}
       </div>

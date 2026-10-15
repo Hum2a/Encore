@@ -43,7 +43,30 @@ describe('getHostAdapter', () => {
     expect(getHostAdapter('stub').defaultDifficulty(null)).toBe('medium');
     expect(getHostAdapter('kinship').defaultDifficulty('expert')).toBe('easy');
     expect(getHostAdapter('kinship').defaultDifficulty('hard')).toBe('hard');
-    expect(getHostAdapter('summit').defaultDifficulty('hard')).toBe('medium');
+    // Summit tiers (v2): a valid ?difficulty= wins, anything else is the remembered tier.
+    expect(getHostAdapter('summit').defaultDifficulty('hard')).toBe('hard');
+    expect(getHostAdapter('summit').defaultDifficulty('expert')).toBe('medium');
+    expect(getHostAdapter('summit').defaultDifficulty(null)).toBe('medium');
+  });
+
+  it('remembers the Summit tier picked', () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, v),
+      removeItem: (k: string) => void store.delete(k),
+    });
+    const summit = getHostAdapter('summit');
+    expect(summit.difficultyChange!('hard', ctx({ gameId: 'summit' }))).toBe('query');
+    expect(summit.defaultDifficulty(null)).toBe('hard');
+    // Ordinary practice shares one save slot, so a new tier starts a fresh battle.
+    const fresh = summit.difficultyChange!('easy', ctx({ gameId: 'summit', mode: 'practice' }));
+    expect(fresh).toEqual({
+      navigate: expect.stringMatching(/^\/summit\/practice\?difficulty=easy&token=[0-9a-f-]{36}$/),
+    });
+    expect(summit.defaultDifficulty(null)).toBe('easy');
+    expect(summit.difficultyChange!('expert', ctx({ gameId: 'summit' }))).toBeNull();
+    vi.unstubAllGlobals();
   });
 });
 
@@ -169,13 +192,24 @@ describe('Summit adapter', () => {
     const today = ctx({
       gameId: 'summit',
       mode: 'practice',
+      difficulty: 'medium',
       searchParams: new URLSearchParams('today=2026-11-02'),
     });
     expect(summit.storageKey!(today)).toBe('summit:practice:today:2026-11-02');
+    // Off medium, practice-today and archive saves are per tier (medium keeps the old keys).
+    expect(summit.storageKey!({ ...today, difficulty: 'hard' })).toBe(
+      'summit:practice:today:2026-11-02:hard',
+    );
+    const archive2 = ctx({ gameId: 'summit', mode: 'archive', difficulty: 'easy' });
+    expect(summit.storageKey!(archive2)).toBe('summit:archive:2026-11-02:easy');
+    expect(summit.storageKey!({ ...archive2, difficulty: 'medium' })).toBeNull();
     expect(summit.storageKey!(ctx({ gameId: 'summit', mode: 'practice' }))).toBeNull();
-    expect(summit.fallbackKeys!(ctx({ gameId: 'summit', mode: 'archive' }))).toEqual([
-      'summit:daily:2026-11-02:medium',
-    ]);
+    expect(
+      summit.fallbackKeys!(ctx({ gameId: 'summit', mode: 'archive', difficulty: 'medium' })),
+    ).toEqual(['summit:daily:2026-11-02:medium']);
+    expect(
+      summit.fallbackKeys!(ctx({ gameId: 'summit', mode: 'archive', difficulty: 'hard' })),
+    ).toEqual(['summit:daily:2026-11-02:hard']);
     const lead = summitGameModule.init(daily);
     const over = summitGameModule.applyMove(
       summitGameModule.applyMove(lead, { type: 'start' }).state,

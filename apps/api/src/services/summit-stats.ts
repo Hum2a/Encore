@@ -48,18 +48,24 @@ export function averageTurns(turnsTotal: unknown, plays: number): number | null 
   return Math.round((total / plays) * 10) / 10;
 }
 
-async function viewerResult(q: QueryFn, gameId: string, date: string) {
+async function viewerResult(q: QueryFn, gameId: string, date: string, difficulty: string) {
   // RLS limits battle_results to the caller's own session or account.
   const { rows } = await q(
     `SELECT score, outcome FROM battle_results
-     WHERE game_id = $1 AND date = $2::date AND mode = 'daily'
+     WHERE game_id = $1 AND date = $2::date AND mode = 'daily' AND difficulty = $3
      ORDER BY completed_at ASC LIMIT 1`,
-    [gameId, date],
+    [gameId, date, difficulty],
   );
   return rows[0] ? { score: Number(rows[0].score), outcome: String(rows[0].outcome) } : null;
 }
 
-async function viewerRank(q: QueryFn, gameId: string, date: string, userId: string | null) {
+async function viewerRank(
+  q: QueryFn,
+  gameId: string,
+  date: string,
+  difficulty: string,
+  userId: string | null,
+) {
   if (!userId) return null;
   const { rows } = await q(
     `WITH ranked AS (
@@ -67,11 +73,11 @@ async function viewerRank(q: QueryFn, gameId: string, date: string, userId: stri
               ROW_NUMBER() OVER (ORDER BY d.score DESC, d.turns ASC, d.completed_at ASC) AS rank
        FROM leaderboard_battle_daily d
        JOIN leaderboard_profiles p ON p.user_id = d.user_id
-       WHERE d.game_id = $1 AND d.date = $2::date AND d.hidden = false
+       WHERE d.game_id = $1 AND d.date = $2::date AND d.difficulty = $3 AND d.hidden = false
          AND p.opt_in = true AND p.hidden = false
      )
-     SELECT rank FROM ranked WHERE user_id = $3::uuid`,
-    [gameId, date, userId],
+     SELECT rank FROM ranked WHERE user_id = $4::uuid`,
+    [gameId, date, difficulty, userId],
   );
   return rows[0] ? Number(rows[0].rank) : null;
 }
@@ -88,10 +94,12 @@ export async function getSummitDayStats(
   gameId: string,
   date: string,
   today: string,
+  /** Each difficulty tier has its own stats (0019). */
+  difficulty = 'medium',
 ): Promise<SummitDayStats> {
   return withRls(pool, sessionId, userId, async (q) => {
     const closed = date < today;
-    const viewer = await viewerResult(q, gameId, date);
+    const viewer = await viewerResult(q, gameId, date, difficulty);
     const empty = Array.from({ length: SUMMIT_SCORE_BUCKETS }, () => 0);
     if (!closed && !viewer) {
       return {
@@ -111,8 +119,8 @@ export async function getSummitDayStats(
     const { rows } = await q(
       `SELECT plays, wins, score_buckets, lead_histogram, lead_wins, turns_total
        FROM battle_daily_stats
-       WHERE game_id = $1 AND date = $2::date`,
-      [gameId, date],
+       WHERE game_id = $1 AND date = $2::date AND difficulty = $3`,
+      [gameId, date, difficulty],
     );
     const stats = rows[0];
     const scoreBuckets = stats ? normalizeBuckets(stats.score_buckets) : empty;
@@ -133,7 +141,7 @@ export async function getSummitDayStats(
             score: viewer.score,
             outcome: viewer.outcome as 'won' | 'lost' | 'draw',
             percentile: percentileFromBuckets(scoreBuckets, viewer.score),
-            rank: await viewerRank(q, gameId, date, userId),
+            rank: await viewerRank(q, gameId, date, difficulty, userId),
           }
         : null,
     };

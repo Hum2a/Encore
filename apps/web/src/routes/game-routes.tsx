@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { BetaLockedNotice } from '../components/beta-locked.js';
+import { SummitContent } from '../components/summit-content.js';
 import { isSummitGameId } from '../games/registry.js';
 import { challengeTarget, parseChallenge } from '../lib/summit-challenge.js';
 import { utcTodayIso } from '../lib/play-state-db.js';
@@ -53,7 +54,9 @@ export function SharedReplay() {
         </p>
       }
     >
-      <SummitReplayPage game={game} token={token} />
+      <SummitContent game={game}>
+        <SummitReplayPage game={game} token={token} />
+      </SummitContent>
     </Suspense>
   );
 }
@@ -83,7 +86,41 @@ export function HallOfFame() {
         </p>
       }
     >
-      <SummitHallOfFame game={game} />
+      <SummitContent game={game} all>
+        <SummitHallOfFame game={game} />
+      </SummitContent>
+    </Suspense>
+  );
+}
+
+const SummitDex = lazy(() =>
+  import('../games/summit/dex-page.js').then((m) => ({ default: m.SummitDex })),
+);
+
+/** `/:game/dex`: Summit species you have used, won with and MVP'd (v2). */
+export function Dex() {
+  const { game = '' } = useParams();
+  const access = useCatalogAccess(game);
+  if (!isSummitGameId(game)) return <Navigate to={`/${game}`} replace />;
+  if (access === 'loading') {
+    return (
+      <p className="p-8 encore-enter--soft" role="status">
+        Loading…
+      </p>
+    );
+  }
+  if (access === 'locked') return <BetaLockedNotice />;
+  return (
+    <Suspense
+      fallback={
+        <p className="p-8 encore-enter--soft" role="status">
+          Loading…
+        </p>
+      }
+    >
+      <SummitContent game={game} all>
+        <SummitDex game={game} />
+      </SummitContent>
     </Suspense>
   );
 }
@@ -113,7 +150,9 @@ export function Sandbox() {
         </p>
       }
     >
-      <SummitSandbox game={game} />
+      <SummitContent game={game} all>
+        <SummitSandbox game={game} />
+      </SummitContent>
     </Suspense>
   );
 }

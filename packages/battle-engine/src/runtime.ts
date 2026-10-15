@@ -18,6 +18,7 @@ import type {
   Action,
   BattleSet,
   BattleSetup,
+  CarrySlot,
   MoveForecast,
   Resolution,
   Snapshot,
@@ -50,13 +51,54 @@ function team(sets: BattleSet[], lead: number, dex: Battle['dex']): PokemonSet[]
       ({
         name: set.species,
         item: '',
-        ability: dex.species.get(set.species).abilities['0'],
+        // Gen 1-2 have no abilities: an unset ability must not pick up a later one.
+        ability: dex.gen <= 2 ? 'No Ability' : dex.species.get(set.species).abilities['0'],
         nature: 'Serious',
         gender: 'M',
         level: 100,
         ...structuredClone(set),
       }) as PokemonSet,
   );
+}
+
+/**
+ * Set carried HP and PP on the player's freshly built side (side order is
+ * the lead first, then the other original slots in order). Fainted members
+ * stay fainted; the lead must be able to battle.
+ */
+function applyCarry(side: Side, lead: number, carry: ReadonlyArray<CarrySlot | null>): void {
+  if (carry.length !== side.pokemon.length)
+    throw new BattleError('engine_crash', 'Carry does not match the team');
+  const original = [lead, ...side.pokemon.map((_, i) => i).filter((i) => i !== lead)];
+  side.pokemon.forEach((pokemon, index) => {
+    const state = carry[original[index]!];
+    if (!state) return;
+    if (
+      !Number.isInteger(state.hp) ||
+      state.hp < 0 ||
+      state.hp > pokemon.maxhp ||
+      !Array.isArray(state.pp) ||
+      state.pp.length !== pokemon.baseMoveSlots.length
+    )
+      throw new BattleError('engine_crash', 'Invalid carried state');
+    if (state.hp === 0) {
+      if (index === 0) throw new BattleError('engine_crash', 'A fainted Pokémon cannot lead');
+      pokemon.hp = 0;
+      pokemon.fainted = true;
+      pokemon.status = 'fnt' as Pokemon['status'];
+    } else {
+      pokemon.hp = state.hp;
+    }
+    pokemon.baseMoveSlots.forEach((slot, i) => {
+      const pp = state.pp[i]!;
+      if (!Number.isInteger(pp) || pp < 0 || pp > slot.maxpp)
+        throw new BattleError('engine_crash', 'Invalid carried PP');
+      slot.pp = pp;
+    });
+    pokemon.moveSlots.forEach((slot, i) => {
+      slot.pp = pokemon.baseMoveSlots[i]?.pp ?? slot.pp;
+    });
+  });
 }
 
 export class BattleRuntime {
@@ -119,10 +161,15 @@ export class BattleRuntime {
       name: this.setup.p1.name,
       team: team(this.setup.p1.team, this.setup.p1.lead, this.battle.dex),
     });
+    // Gauntlet carry-over goes in before p2 joins (joining starts the battle).
+    if (this.setup.p1.carry) applyCarry(this.battle.p1, this.setup.p1.lead, this.setup.p1.carry);
     this.battle.setPlayer('p2', {
       name: this.setup.p2.name,
       team: team(this.setup.p2.team, this.setup.p2.lead ?? 0, this.battle.dex),
     });
+    // Starting the battle recounts each side; carried faints must not count.
+    if (this.setup.p1.carry)
+      this.battle.p1.pokemonLeft = this.battle.p1.pokemon.filter((p) => !p.fainted).length;
     this.slots = new Map();
     for (const [side, lead] of [
       [this.battle.p1, this.setup.p1.lead],
@@ -151,7 +198,7 @@ export class BattleRuntime {
   }
   state(): Snapshot {
     this.alive();
-    return snapshot(this.battle, this.slots);
+    return snapshot(this.battle, this.slots, { reportPp: this.setup.reportPp === true });
   }
   initial(): Resolution {
     this.alive();
@@ -224,16 +271,17 @@ export class BattleRuntime {
     return moves.flatMap((move, idx) => {
       if (move.disabled) return [];
       const dexMove = this.battle.dex.moves.get(move.id);
-      const range =
-        dexMove.category === 'Status'
-          ? {
-              min: 0,
-              max: 0,
-              effectiveness: 1,
-              accuracy: dexMove.accuracy === true ? 100 : dexMove.accuracy,
-            }
-          : simDamage({ battle: this.battle, attacker: pokemon, defender, move: move.id });
-      return [{ idx, ...range, targetHp: defender.hp, status: dexMove.category === 'Status' }];
+      // Gen 1 "Recharge" is a request pseudo-move with no move data: nothing to forecast.
+      const nonDamaging = dexMove.category === 'Status' || !dexMove.exists;
+      const range = nonDamaging
+        ? {
+            min: 0,
+            max: 0,
+            effectiveness: 1,
+            accuracy: dexMove.accuracy === true ? 100 : dexMove.accuracy,
+          }
+        : simDamage({ battle: this.battle, attacker: pokemon, defender, move: move.id });
+      return [{ idx, ...range, targetHp: defender.hp, status: nonDamaging }];
     });
   }
   /** One Pokémon as AIs see it (pure reads of simulator state). */
@@ -281,6 +329,7 @@ export class BattleRuntime {
         heals:
           Boolean(move.heal) || ['rest', 'moonlight', 'morningsun', 'synthesis'].includes(move.id),
         selfDestructs: Boolean(move.selfdestruct),
+        priority: move.priority,
       };
     });
     const remaining = (s: Side) => s.pokemon.filter((p) => !p.fainted).length;

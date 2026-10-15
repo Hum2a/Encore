@@ -11,7 +11,8 @@ import { dailySeed, makeRng, practiceSeed } from '@encore/engine-core';
 import { battleSetup } from '../battle-setup.js';
 import { autoDraft } from '../coach.js';
 import { battlePuzzle } from '../draft.js';
-import { draftPickFor } from '../summit-module.js';
+import { createSummitModule, draftPickFor } from '../summit-module.js';
+import { gauntletShape, playSetup } from '../gauntlet.js';
 import { getRuleset } from '../registry/ruleset.js';
 import { dailyIndexKey } from '../daily-index.js';
 import { isOfficialDay } from '../registry/schedule.js';
@@ -24,6 +25,8 @@ import {
 } from '../generate.js';
 import { practiceToday } from '../platform.js';
 import { summitContent, type ContentRegistry } from '../registry/content.js';
+import type { SummitTier } from '../registry/difficulty.js';
+import { withTier } from '../tier.js';
 import { TURN_CAP, type SummitPuzzle } from '../types.js';
 
 export type BalanceBot = 'greedy' | 'heuristic';
@@ -38,6 +41,8 @@ export interface BalanceOptions {
   challengeId?: string;
   bots?: readonly BalanceBot[];
   content?: ContentRegistry;
+  /** Difficulty tier (default medium): the same six, the tier's trainer AI. */
+  tier?: SummitTier;
 }
 
 export interface BalanceRow {
@@ -82,6 +87,50 @@ function playOne(
   }
 }
 
+/**
+ * A whole gauntlet with `bot` driving the player: every battle through the
+ * module reducer (so carry-over is exactly what players get), leading each
+ * later battle with the healthiest Pokémon still standing.
+ */
+function playGauntlet(
+  puzzle: SummitPuzzle,
+  bot: BalanceBot,
+  seed: string,
+  content: ContentRegistry,
+): { outcome: 'won' | 'lost' | 'tie'; turns: number } {
+  const mod = createSummitModule(puzzle.challengeId, content);
+  const rng = makeRng(seed);
+  const profile = getAi(bot);
+  let state = mod.applyMove(mod.init(puzzle), { type: 'start' }).state;
+  let turns = 0;
+  while (state.phase !== 'over') {
+    const runtime = new BattleRuntime(playSetup(state, content));
+    try {
+      let snapshot = runtime.initial().state;
+      let actions = 0;
+      while (snapshot.outcome === 'playing') {
+        if (actions++ > 3 * TURN_CAP) throw new Error('balance battle did not end');
+        const result = runtime.choose(profile(runtime.aiContext('p1', rng)));
+        snapshot = result.state;
+        state = mod.applyMove(state, { type: 'turn', record: result.record! }).state;
+      }
+      turns += snapshot.turn;
+    } finally {
+      runtime.destroy();
+    }
+    if (state.phase === 'lead') {
+      const last = state.cleared!.at(-1)!.turns.at(-1)!.snapshot.p;
+      const best = [...last]
+        .filter((m) => !m.fainted)
+        .sort((a, b) => b.hp / b.maxhp - a.hp / a.maxhp || a.slot - b.slot)[0]!;
+      state = mod.applyMove(state, { type: 'lead', idx: best.slot }).state;
+      state = mod.applyMove(state, { type: 'start' }).state;
+    }
+  }
+  const outcome = state.outcome === 'won' ? 'won' : state.outcome === 'draw' ? 'tie' : 'lost';
+  return { outcome, turns };
+}
+
 /** Battles, outcomes and turns for one bot on one daily puzzle (fixed seed schedule). */
 export function simulateDay(
   puzzle: SummitPuzzle,
@@ -94,6 +143,7 @@ export function simulateDay(
   let turns = 0;
   // Draft days: the bot keeps the sets with the best average matchup.
   const draftPick = draftPickFor(content, puzzle);
+  const gauntlet = gauntletShape(content, puzzle) !== undefined;
   let fight = puzzle;
   if (draftPick) {
     const { team, trainer, challenge } = puzzleContext(content, puzzle);
@@ -108,11 +158,10 @@ export function simulateDay(
   }
   for (let i = 0; i < battles; i++) {
     const variant = practiceToday(fight, practiceSeed(puzzle.challengeId, `${date}:balance-${i}`));
-    const result = playOne(
-      battleSetup(variant, variant.defaultLead, content),
-      bot,
-      `balance-bot:${date}:${bot}:${i}`,
-    );
+    const botSeed = `balance-bot:${date}:${bot}:${i}`;
+    const result = gauntlet
+      ? playGauntlet(variant, bot, botSeed, content)
+      : playOne(battleSetup(variant, variant.defaultLead, content), bot, botSeed);
     counts.battles++;
     if (result.outcome === 'won') counts.won++;
     else if (result.outcome === 'tie') counts.draw++;
@@ -135,11 +184,9 @@ export function runBalance(options: BalanceOptions): BalanceRow[] {
     const date = addDays(options.start, day);
     // Weekly challenges only have official battles on their days.
     if (!isOfficialDay(date, versions)) continue;
-    const { puzzle } = generateSummit(
-      content,
-      challengeId,
-      dailySeed(challengeId, date, 'medium'),
-      date,
+    const puzzle = withTier(
+      generateSummit(content, challengeId, dailySeed(challengeId, date, 'medium'), date).puzzle,
+      options.tier ?? 'medium',
     );
     for (const bot of bots) {
       rows.push({
@@ -263,6 +310,19 @@ export const DEFAULT_GATE: BalanceGate = {
   floor: 0.15,
   ceiling: 0.85,
   maxOutlierShare: 0.05,
+};
+
+/**
+ * Bands per difficulty tier (informational: CI gates medium, the fair-day
+ * band). Tiers reuse the medium pins, so their spread is wider. Easy must
+ * stay comfortably winnable; hard may dip well below medium but must not be
+ * hopeless: the competent bot has to win at least one battle in fifty. First
+ * S13 run on Red: hard mean 34.9%, eight days at one win in forty.
+ */
+export const TIER_GATES: Readonly<Record<SummitTier, BalanceGate>> = {
+  easy: { bot: 'heuristic', floor: 0.3, ceiling: 1, maxOutlierShare: 0.1 },
+  medium: DEFAULT_GATE,
+  hard: { bot: 'heuristic', floor: 0.02, ceiling: 0.95, maxOutlierShare: 0.1 },
 };
 
 export interface GateResult {

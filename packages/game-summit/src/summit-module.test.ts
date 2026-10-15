@@ -34,9 +34,9 @@ describe('summitGameModule', () => {
       id: 'summit',
       displayName: 'Summit',
       generatorVersion: 1,
-      difficulties: ['medium'],
+      difficulties: ['easy', 'medium', 'hard'],
     });
-    expect(() => summitGameModule.generate({ seed: 'x', difficulty: 'hard' })).toThrow(/medium/);
+    expect(summitGameModule.generate({ seed: 'x', difficulty: 'hard' }).puzzle.tier).toBe('hard');
     expect(() => createSummitModule('summit-nobody')).toThrow(/Unknown Summit challenge/);
   });
 

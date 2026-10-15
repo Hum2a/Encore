@@ -170,8 +170,8 @@ erDiagram
 | `auth_*` | **Denied** (REVOKE + restrictive deny); owner via service policy |
 | `admin_audit` / `email_events` / `contact_submissions` / `contact_notify_emails` | **Denied** to `encore_app`; owner/admin path only |
 | `user_catalogue_progress` / `user_play_states` | ALL when `user_id = app.current_user` |
-| `battle_results` | SELECT own session or user; INSERT **WITH CHECK** session (and user if set); no UPDATE/DELETE |
-| `leaderboard_battle_daily` / `leaderboard_battle_season` | Like `leaderboard_daily`: SELECT self or opted-in non-hidden (daily also needs `hidden = false`); writes self + opted in |
+| `battle_results` | SELECT own session or user; INSERT **WITH CHECK** session (and user if set); no UPDATE/DELETE (0019 `verify_*` columns are written by the owner pool) |
+| `leaderboard_battle_daily` / `leaderboard_battle_season` | Like `leaderboard_daily`: SELECT self or opted-in non-hidden (daily also needs `hidden = false`); writes self + opted in. Keyed by `difficulty` since 0019 |
 | `battle_daily_stats` | SELECT all; no writes for `encore_app` (only `record_battle_daily_stats(play_id)`, SECURITY DEFINER, own session, counted once) |
 | `user_badges` | SELECT and INSERT own rows (`user_id = app.current_user`); no UPDATE/DELETE (purge cascades through `users`) |
 

@@ -15,7 +15,12 @@ import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
-import { addDays, buildDailyIndex } from '@encore/game-summit/node';
+import {
+  addDays,
+  buildDailyIndex,
+  decodeDailyIndex,
+  encodeDailyIndex,
+} from '@encore/game-summit/node';
 import { fromRoot } from './lib/paths.mjs';
 
 if (!isMainThread) {
@@ -44,7 +49,7 @@ if (!isMainThread) {
   }
 
   const file = fromRoot('packages/game-summit/src/generated/daily-index.json');
-  const index = JSON.parse(readFileSync(file, 'utf8'));
+  const index = decodeDailyIndex(JSON.parse(readFileSync(file, 'utf8')));
   const began = performance.now();
   // Interleave dates across workers so slow (many-candidate) days spread out.
   const per = Math.ceil(days / workers);
@@ -83,20 +88,8 @@ if (!isMainThread) {
     index[entry.key][entry.date] = entry.attempt;
     added++;
   }
-  // Stable key order so the frozen file diffs cleanly.
-  const sorted = Object.fromEntries(
-    Object.keys(index)
-      .sort()
-      .map((key) => [
-        key,
-        Object.fromEntries(
-          Object.keys(index[key])
-            .sort()
-            .map((d) => [d, index[key][d]]),
-        ),
-      ]),
-  );
-  writeFileSync(file, JSON.stringify(sorted, null, 2) + '\n');
+  // Compact, sorted form (see daily-index.ts) so the frozen file diffs cleanly.
+  writeFileSync(file, JSON.stringify(encodeDailyIndex(index), null, 2) + '\n');
 
   // Win rates (0-1, 3 dp) for the admin preview; recomputed each run.
   const statsFile = fromRoot('packages/game-summit/src/generated/daily-index-stats.json');

@@ -4,6 +4,8 @@ import { dailyAttempt } from './daily-index.js';
 import { checkBalance, type BalanceReport } from './balance.js';
 import type { ContentRegistry } from './registry/content.js';
 import { getRuleset } from './registry/ruleset.js';
+import { TIER_LEVEL_BOOST } from './registry/difficulty.js';
+import { calcStats } from './stat-calc.js';
 import type {
   CompiledSet,
   FrozenChallenge,
@@ -73,11 +75,32 @@ export function foeTeam(
   });
 }
 
-/** Pinned challenge content plus the player's sets for a puzzle. */
+/** A set raised `by` levels (the hard tier), with its stats recalculated. */
+export function levelUp(set: CompiledSet, by: number, generation: number): CompiledSet {
+  const level = set.level + by;
+  return {
+    ...set,
+    level,
+    stats: calcStats(generation, {
+      base: set.baseStats,
+      ivs: set.ivs,
+      evs: set.evs,
+      level,
+      nature: set.nature,
+      ...(set.stats.hp === 1 ? { fixedHp: 1 } : {}),
+    }),
+  };
+}
+
+/**
+ * Pinned challenge content plus the player's sets for a puzzle. The trainer
+ * team is the day's foe at the puzzle's tier (random-foe sets, hard-tier
+ * level boost), so the battle, the UI and the coach all see the same team.
+ */
 export function puzzleContext(
   content: ContentRegistry,
   puzzle: Pick<SummitPuzzle, 'challengeId' | 'contentVersion' | 'teamSetIds'> &
-    Partial<Pick<SummitPuzzle, 'aiSeed'>>,
+    Partial<Pick<SummitPuzzle, 'aiSeed' | 'tier'>>,
 ): SummitContext & { team: CompiledSet[] } {
   const challenge = content.get('challenge', {
     id: puzzle.challengeId,
@@ -91,10 +114,20 @@ export function puzzleContext(
       throw new Error(`Set "${id}" is not in pool ${context.pool.id}@${context.pool.version}`);
     return set;
   });
-  const trainer =
+  const foe =
     puzzle.aiSeed !== undefined && context.challenge.modifiers.some((m) => m.kind === 'randomFoe')
-      ? { ...context.trainer, team: foeTeam(context, puzzle.teamSetIds, puzzle.aiSeed) }
-      : context.trainer;
+      ? foeTeam(context, puzzle.teamSetIds, puzzle.aiSeed)
+      : context.trainer.team;
+  const boost = TIER_LEVEL_BOOST[puzzle.tier ?? 'medium'];
+  const trainer =
+    foe === context.trainer.team && !boost
+      ? context.trainer
+      : {
+          ...context.trainer,
+          team: boost
+            ? foe.map((set) => levelUp(set, boost, getRuleset(challenge.ruleset).generation))
+            : foe,
+        };
   return { ...context, trainer, team };
 }
 

@@ -76,3 +76,15 @@ The reusable [battle-engine foundation](../../packages/battle-engine/README.md) 
 - **Skins are cosmetic.** `gba-classic` and `gen5-animated` layer on the encore tokens; animated sprites fall back to still ones under reduced motion. The shiny day is a deterministic, visual-only roll.
 
 **Consequences.** Three or four Summit games run on a typical day (Red, the draft, the trainer of the week, a twist). Each needs its own daily index extension as part of the release checklist. The `gen5ani` sprites add about 12 MB of static files (not the JS bundle), loaded only with that skin.
+
+## Addendum 2026-10-15: v2 (S13)
+
+**Decisions.**
+
+- **D6 opens: difficulty tiers share the six.** Every tier of a date has the same six, battle seed and AI seed (the pre-validated medium daily), so the fair-day pin covers all three; `dailySeed(id, date, tier)` maps to the medium daily inside `generateAtTier`. Puzzles carry `tier` only off medium (an `|e` / `|h` suffix), so medium encodings never change. Easy is greedy with a 40% slip, medium the trainer's own AI, hard the competent heuristic that also takes every sure knockout, with the trainer's team 5 levels up (a mind alone did not make mistake-free trainers harder). Each tier keeps its own daily, streak, board, season and day stats (migration 0019 keys them by `difficulty`).
+- **New generations are rulesets, not code.** Gen 1 sets carry no ability, item or nature (stored as No Ability / Serious with max DVs and stat experience); Gen 4 uses per-move categories. Mechanics coverage is per generation: Gen 3 keys stay unprefixed, others are prefixed (`gen1/move:...`), and every one has a pinned fixture on its own ruleset. The translator knows the generation (Gen 1 says "Special").
+- **Gauntlets are one attempt over several battles.** Won battles move to `cleared` (append-only) and the play returns to the lead phase, which is also how a run resumes between battles. HP and PP carry; between battles survivors regain `restore`% and fainted Pokémon return with `revive`% (balance: with no revive no bot ever won). Later battles take seeds derived from the puzzle's AI seed. Gauntlets have their own game id (so their own board) and score version 2 (pace and KOs scale with the number of battles).
+- **Server verification is opt-in.** The re-simulation core is pure with the engine injected; the Worker loads a separately built engine module (`summit:verify:engine`) only when `SUMMIT_SERVER_VERIFY` is set, so the default bundle never carries the simulator. Verdicts go to `battle_results.verify_*`; mismatches are listed for moderation and nothing is hidden automatically. An ops script (`summit:verify`) runs the same checks from Node on any plan.
+- **The set builder is sandbox-only.** Gen 3 legality (species with mirrored art, their abilities, moves learnable by them or their earlier forms, items) is a generated JSON loaded as its own lazy chunk; custom sets join the chosen pool for one unrecorded battle.
+
+**Consequences.** Three more challenges need daily-index extensions each release. The verify engine is about 2 MB raw / 430 KB gzip when deployed, and needs a paid Workers plan for the CPU.

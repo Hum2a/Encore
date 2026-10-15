@@ -97,10 +97,17 @@ export function queueReducer(state: QueueState, action: QueueAction): QueueState
 }
 
 /** Milliseconds a message stays on screen when auto-advancing. */
-export const MESSAGE_MS = { normal: 1100, fast: 450 } as const;
+export const MESSAGE_MS = { normal: 1100, fast: 450, turbo: 180 } as const;
+
+/** Battle speeds in the order the speed button cycles through them. */
+export const SPEEDS = [
+  { id: 'normal', label: '1×' },
+  { id: 'fast', label: '2×' },
+  { id: 'turbo', label: '4×' },
+] as const;
 
 export interface MessageQueueOptions {
-  textSpeed: 'normal' | 'fast';
+  textSpeed: 'normal' | 'fast' | 'turbo';
   autoAdvance: boolean;
 }
 

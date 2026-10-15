@@ -28,6 +28,7 @@
     "stripe": "^22.3.2"
   },
   "devDependencies": {
+    "@encore/battle-engine": "*",
     "@cloudflare/workers-types": "^4.20250520.0",
     "@electric-sql/pglite": "^0.3.16",
     "typescript": "^5.8.3",

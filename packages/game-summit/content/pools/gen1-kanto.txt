@@ -1,0 +1,133 @@
+# id: gen1-kanto | ruleset: gen1 | version: 1 | name: Kanto Classic
+
+Tauros
+- Body Slam
+- Hyper Beam
+- Earthquake
+- Blizzard
+
+Snorlax
+- Body Slam
+- Hyper Beam
+- Earthquake
+- Self-Destruct
+
+Chansey
+- Ice Beam
+- Thunderbolt
+- Thunder Wave
+- Soft-Boiled
+
+Starmie
+- Psychic
+- Blizzard
+- Thunder Wave
+- Recover
+
+Alakazam
+- Psychic
+- Seismic Toss
+- Thunder Wave
+- Recover
+
+Exeggutor
+- Psychic
+- Sleep Powder
+- Stun Spore
+- Explosion
+
+Zapdos
+- Thunderbolt
+- Drill Peck
+- Thunder Wave
+- Agility
+
+Rhydon
+- Earthquake
+- Rock Slide
+- Body Slam
+- Substitute
+
+Lapras
+- Blizzard
+- Thunderbolt
+- Body Slam
+- Confuse Ray
+
+Jynx
+- Lovely Kiss
+- Blizzard
+- Psychic
+- Rest
+
+Gengar
+- Hypnosis
+- Thunderbolt
+- Night Shade
+- Explosion
+
+Cloyster
+- Blizzard
+- Surf
+- Explosion
+- Hyper Beam
+
+Slowbro
+- Amnesia
+- Surf
+- Thunder Wave
+- Rest
+
+Jolteon
+- Thunderbolt
+- Thunder Wave
+- Double Kick
+- Agility
+
+Golem
+- Earthquake
+- Rock Slide
+- Body Slam
+- Explosion
+
+Dragonite
+- Blizzard
+- Thunderbolt
+- Body Slam
+- Hyper Beam
+
+Venusaur
+- Razor Leaf
+- Sleep Powder
+- Body Slam
+- Swords Dance
+
+Charizard
+- Fire Blast
+- Earthquake
+- Slash
+- Swords Dance
+
+Dodrio
+- Drill Peck
+- Body Slam
+- Agility
+- Hyper Beam
+
+Hypno
+- Psychic
+- Hypnosis
+- Thunder Wave
+- Rest
+
+Persian
+- Slash
+- Bubble Beam
+- Thunderbolt
+- Hyper Beam
+
+Nidoking
+- Earthquake
+- Blizzard
+- Thunderbolt
+- Rock Slide

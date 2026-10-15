@@ -171,6 +171,8 @@ Optional flags: `--easy=N --medium=N --hard=N --out=path --concurrency=N`.
 | `STRIPE_WEBHOOK_SECRET`        | Billing on       | Webhook signing secret for `POST /v1/billing/webhook`                                              |
 | `STRIPE_PRICE_PREMIUM_MONTHLY` | Billing on       | Stripe Price id for £1.99/mo (plain Worker var)                                                    |
 | `STRIPE_PUBLISHABLE_KEY`       | No               | Optional publishable key (Checkout redirect usually enough)                                        |
+| `SUMMIT_SERVER_VERIFY`         | No               | `true`: re-simulate ranked Summit battles hourly (paid Workers)                                    |
+| `SUMMIT_VERIFY_BATCH`          | No               | Battles re-simulated per cron run (default `20`)                                                   |
 | `ANALYTICS_ALERT_EMAIL`        | No               | Resend destination for analytics alerts + weekly digests                                           |
 | `TRAFFIC_ALERT_EMAIL`          | No               | Resend destination for hourly new-visitor digests (falls back to `ANALYTICS_ALERT_EMAIL`)          |
 | `ANALYTICS_IP_SALT`            | No               | Optional salt for IP hashing (defaults unused; SHA-256 of IP)                                      |

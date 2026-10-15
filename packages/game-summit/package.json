@@ -6,6 +6,13 @@
   "sideEffects": false,
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
+  "imports": {
+    "#summit-content": {
+      "workerd": "./dist/src/content-data.js",
+      "browser": "./dist/src/browser-content.js",
+      "default": "./dist/src/content-data.js"
+    }
+  },
   "exports": {
     ".": {
       "types": "./dist/src/index.d.ts",
@@ -14,6 +21,14 @@
     "./challenges": {
       "types": "./dist/src/challenges.d.ts",
       "import": "./dist/src/challenges.js"
+    },
+    "./lazy": {
+      "types": "./dist/src/lazy.d.ts",
+      "import": "./dist/src/lazy.js"
+    },
+    "./legality": {
+      "types": "./dist/src/legality.d.ts",
+      "import": "./dist/src/legality.js"
     },
     "./admin": {
       "types": "./dist/src/admin.d.ts",

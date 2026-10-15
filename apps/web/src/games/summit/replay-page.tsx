@@ -26,7 +26,8 @@ function isTodaysOfficial(gameId: string, encoded: string): boolean {
       dailySeed(gameId, today, 'medium'),
       today,
     );
-    return encodeSummit(official.puzzle) === encoded;
+    // Every tier plays the day's six: strip the tier suffix before comparing.
+    return encodeSummit(official.puzzle) === encoded.replace(/\|[eh]$/, '');
   } catch {
     return false;
   }

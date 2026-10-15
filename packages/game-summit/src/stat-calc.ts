@@ -82,13 +82,18 @@ export interface StatInput {
   fixedHp?: number;
 }
 
+/** Gen 1-2 sets default to max DVs (IV 30 = DV 15) and max stat experience (EV 252). */
+export const GB_DEFAULT_IV = 30;
+export const GB_DEFAULT_EV = 252;
+
 /**
- * Gen 3+ stat formula (matches the simulator's stored stats). Earlier
- * generations use DVs and stat experience and are not supported yet.
+ * Stat formula matching the simulator's stored stats. Gen 3+ uses IVs, EVs
+ * and natures. Gen 1-2 have no natures; the simulator stores DVs as even IVs
+ * (IV = 2 x DV) and stat experience as EVs (252 = max), so the same core
+ * formula applies with the nature left out.
  */
 export function calcStats(generation: number, input: StatInput): StatTable {
-  if (generation < 3) throw new Error(`Stat calculation for gen${generation} is not supported yet`);
-  const nature = NATURES[input.nature.toLowerCase()];
+  const nature = generation <= 2 ? null : NATURES[input.nature.toLowerCase()];
   if (nature === undefined) throw new Error(`Unknown nature: ${input.nature}`);
   const core = (stat: StatId) =>
     Math.floor(

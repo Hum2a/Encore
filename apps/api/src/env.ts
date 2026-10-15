@@ -50,7 +50,18 @@ export type ApiEnv = {
   STRIPE_WEBHOOK_SECRET?: string;
   STRIPE_PRICE_PREMIUM_MONTHLY?: string;
   STRIPE_PUBLISHABLE_KEY?: string;
+  /**
+   * Summit server verification (D10): `true` re-simulates ranked battles in
+   * the hourly cron. Needs the verify engine module deployed and a paid
+   * Workers plan (CPU). `SUMMIT_VERIFY_BATCH` caps battles per run (20).
+   */
+  SUMMIT_SERVER_VERIFY?: string;
+  SUMMIT_VERIFY_BATCH?: string;
 };
+
+export function summitVerifyEnabled(env: ApiEnv): boolean {
+  return env.SUMMIT_SERVER_VERIFY === 'true' || env.SUMMIT_SERVER_VERIFY === '1';
+}
 
 export function billingEnabled(env: ApiEnv): boolean {
   return env.ENABLE_BILLING === 'true' || env.ENABLE_BILLING === '1';

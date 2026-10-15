@@ -63,6 +63,8 @@ function charAction(char: string): Action {
 /** A link token for a finished (not voided) battle, or null if there is none or it is too long. */
 export function encodeReplayLink(state: SummitPlayState): string | null {
   if (state.phase !== 'over' || !state.outcome || state.outcome === 'void') return null;
+  // Gauntlets span several battles; a link holds one, so none is offered.
+  if (state.cleared?.length || state.gauntlet) return null;
   const last = state.turns[state.turns.length - 1];
   if (!last) return null;
   try {

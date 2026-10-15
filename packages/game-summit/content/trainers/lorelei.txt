@@ -1,0 +1,26 @@
+Lapras @ Leftovers
+Ability: Water Absorb
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Ice Beam
+- Surf
+- Thunderbolt
+- Confuse Ray
+
+Glalie @ Sitrus Berry
+Ability: Inner Focus
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Ice Beam
+- Earthquake
+- Crunch
+- Explosion
+
+Sneasel @ Leftovers
+Ability: Inner Focus
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Feint Attack
+- Brick Break
+- Ice Beam
+- Quick Attack

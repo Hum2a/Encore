@@ -35,6 +35,8 @@ export const battleResults = pgTable(
     date: date('date', { mode: 'string' }),
     /** `daily` | `practice` | `archive` (CHECK in SQL). */
     mode: text('mode').notNull(),
+    /** The play's difficulty tier (0019; CHECK in SQL). */
+    difficulty: text('difficulty').notNull().default('medium'),
     /** `won` | `lost` | `draw` (CHECK in SQL). */
     outcome: text('outcome').notNull(),
     forfeited: boolean('forfeited').notNull().default(false),
@@ -50,6 +52,11 @@ export const battleResults = pgTable(
     teamSetIds: text('team_set_ids').array().notNull(),
     journal: jsonb('journal').notNull(),
     engineVersion: text('engine_version').notNull(),
+    /** Server verification verdict (0019): `ok` | `mismatch` | `error`, null until checked. */
+    verifyStatus: text('verify_status'),
+    verifiedAt: timestamp('verified_at', { withTimezone: true, mode: 'string' }),
+    /** Why a check did not pass (first differing action, engine error). */
+    verifyNote: text('verify_note'),
     /** Set once `record_battle_daily_stats` has counted this official battle. */
     countedInStats: boolean('counted_in_stats').notNull().default(false),
     completedAt: timestamp('completed_at', { withTimezone: true, mode: 'string' })
@@ -59,6 +66,7 @@ export const battleResults = pgTable(
   (t) => [
     index('battle_results_game_date_idx').on(t.gameId, t.date, t.mode),
     index('battle_results_user_idx').on(t.userId, t.gameId),
+    index('battle_results_verify_idx').on(t.verifyStatus, t.date),
   ],
 );
 
@@ -72,6 +80,8 @@ export const battleDailyStats = pgTable(
   {
     gameId: text('game_id').notNull(),
     date: date('date', { mode: 'string' }).notNull(),
+    /** Stats per difficulty tier (0019). */
+    difficulty: text('difficulty').notNull().default('medium'),
     plays: integer('plays').notNull().default(0),
     wins: integer('wins').notNull().default(0),
     /** 21 counters: scores 0-49, 50-99, ..., 950-999, 1000. */
@@ -86,7 +96,7 @@ export const battleDailyStats = pgTable(
       .notNull()
       .defaultNow(),
   },
-  (t) => [primaryKey({ columns: [t.gameId, t.date] })],
+  (t) => [primaryKey({ columns: [t.gameId, t.date, t.difficulty] })],
 );
 
 /**

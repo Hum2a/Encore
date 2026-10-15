@@ -2,8 +2,10 @@
   "kind": "challenge",
   "id": "summit-monotype",
   "version": 1,
-  "name": "Water week at Mt. Silver",
+  "name": "Red's Water Week",
   "blurb": "Weekly twist: six Water types against Red.",
+  "series": "weekly-twist",
+  "tint": "#d6ecfb",
   "ruleset": "gen3",
   "trainer": {
     "id": "red",
@@ -35,5 +37,5 @@
     "slot": 2,
     "of": 5
   },
-  "hash": "1f103de361c4fc"
+  "hash": "0fe624e4242dcf"
 }

@@ -1,11 +1,13 @@
 import type { ChallengeSource } from '../../src/registry/schemas.js';
 
-/** Draft daily: twelve offered, the player keeps six, then Red at Mt. Silver. */
+/** Draft daily: twelve offered, the player keeps six, then Red at Mt. Silver (Red's Draft). */
 export default {
   id: 'summit-draft',
   version: 1,
-  name: 'Draft at Mt. Silver',
+  name: "Red's Draft",
   blurb: 'Daily draft: twelve Pokémon on offer, keep six, then climb to Red.',
+  series: 'draft',
+  tint: '#fdeccc',
   ruleset: 'gen3',
   trainer: 'red@1',
   location: 'mt-silver@1',

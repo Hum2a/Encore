@@ -40,7 +40,7 @@ export function outcome(battle: Battle): Outcome {
         ? 'won'
         : 'lost';
 }
-function battlers(side: Side, slots: Slots): BattlerView[] {
+function battlers(side: Side, slots: Slots, reportPp = false): BattlerView[] {
   return side.pokemon
     .map((p) => ({
       slot: slots.get(p)!,
@@ -53,14 +53,19 @@ function battlers(side: Side, slots: Slots): BattlerView[] {
       item: p.item,
       ability: p.ability,
       boosts: { ...p.boosts },
+      ...(reportPp ? { pp: p.baseMoveSlots.map((m) => m.pp) } : {}),
     }))
     .sort((a, b) => a.slot - b.slot);
 }
-export function snapshot(battle: Battle, slots: Slots): Snapshot {
+export function snapshot(
+  battle: Battle,
+  slots: Slots,
+  options: { reportPp?: boolean } = {},
+): Snapshot {
   const needSwitch = !!battle.p1.activeRequest?.forceSwitch?.[0];
   const switches = battle.ended ? [] : switchSlots(battle.p1, slots);
   return {
-    p: battlers(battle.p1, slots),
+    p: battlers(battle.p1, slots, options.reportPp),
     r: battlers(battle.p2, slots),
     pa: slots.get(battle.p1.active[0]!) ?? -1,
     ra: slots.get(battle.p2.active[0]!) ?? -1,

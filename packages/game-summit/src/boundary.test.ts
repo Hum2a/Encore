@@ -32,7 +32,12 @@ function reachable(entry: string): { files: Set<string>; packages: Set<string> }
 describe('import boundary', () => {
   it('the browser-safe entry never reaches the simulator or Node tooling', () => {
     const { files, packages } = reachable(join(srcDir, 'index.ts'));
-    expect([...packages].sort()).toEqual(['@encore/battle-engine', '@encore/engine-core', 'zod']);
+    expect([...packages].sort()).toEqual([
+      '#summit-content',
+      '@encore/battle-engine',
+      '@encore/engine-core',
+      'zod',
+    ]);
     expect([...files].filter((f) => /[\\/](node|compiler)[\\/]/.test(f))).toEqual([]);
   });
 

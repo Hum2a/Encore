@@ -14,6 +14,7 @@ type SummitEnv = {
 };
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const TIERS = new Set(['easy', 'medium', 'hard']);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function todayIso(): string {
@@ -35,7 +36,8 @@ summit.get('/badges', async (c) => {
 summit.get('/:game/stats/:date', async (c) => {
   const gameId = c.req.param('game');
   const date = c.req.param('date');
-  if (!isSummitChallengeId(gameId) || !ISO_DATE.test(date)) {
+  const difficulty = c.req.query('difficulty') ?? 'medium';
+  if (!isSummitChallengeId(gameId) || !ISO_DATE.test(date) || !TIERS.has(difficulty)) {
     return c.json({ error: 'Invalid request' }, 400);
   }
   const stats = await getSummitDayStats(
@@ -45,6 +47,7 @@ summit.get('/:game/stats/:date', async (c) => {
     gameId,
     date,
     todayIso(),
+    difficulty,
   );
   return c.json(summitDayStatsSchema.parse(stats));
 });

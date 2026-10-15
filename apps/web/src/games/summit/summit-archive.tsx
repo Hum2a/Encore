@@ -64,13 +64,13 @@ export function SummitArchive({ game }: { game: string }) {
     let cancelled = false;
     listAllPlayStates()
       .then((rows) => {
-        if (!cancelled) setMarks(summitArchiveMarks(game, rows));
+        if (!cancelled) setMarks(summitArchiveMarks(game, rows, prefs.tier));
       })
       .catch(() => undefined);
     return () => {
       cancelled = true;
     };
-  }, [game, epoch]);
+  }, [game, epoch, prefs.tier]);
 
   const weeks = useMemo(() => monthGrid(month), [month]);
   const unfinished = [...marks.entries()]

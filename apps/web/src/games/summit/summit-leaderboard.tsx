@@ -1,4 +1,10 @@
-import { battlePuzzle, puzzleContext, summitContent } from '@encore/game-summit';
+import {
+  battlePuzzle,
+  isSummitTier,
+  puzzleContext,
+  summitContent,
+  SUMMIT_TIERS,
+} from '@encore/game-summit';
 import type {
   LeaderboardEntry,
   LeaderboardProfile,
@@ -8,6 +14,7 @@ import type {
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BetaLockedNotice } from '../../components/beta-locked.js';
+import { SummitContent } from '../../components/summit-content.js';
 import { getAuthUser } from '../../lib/auth.js';
 import { useCatalogAccess } from '../../lib/beta-access.js';
 import { useSummitPrefs } from '../../lib/game-prefs.js';
@@ -34,6 +41,7 @@ import { ScoreBreakdownList } from './slots/score-breakdown.js';
 import { ScoreChart } from './today-stats.js';
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const TIER_LABEL = { easy: 'Easy', medium: 'Medium', hard: 'Hard' } as const;
 const MONTH = /^\d{4}-\d{2}$/;
 
 function SummitLeaderboardInner({ game }: { game: string }) {
@@ -47,6 +55,8 @@ function SummitLeaderboardInner({ game }: { game: string }) {
   const monthParam = params.get('month');
   const month = monthParam && MONTH.test(monthParam) ? monthParam : today.slice(0, 7);
   const board = SUMMIT_TABS.find((t) => t.id === tab)!.board;
+  const tierParam = params.get('difficulty');
+  const tier = isSummitTier(tierParam) ? tierParam : 'medium';
 
   const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
   const [viewerRank, setViewerRank] = useState<number | null>(null);
@@ -87,7 +97,7 @@ function SummitLeaderboardInner({ game }: { game: string }) {
       gameId: game,
       board,
       scope,
-      difficulty: 'medium',
+      difficulty: tier,
       date,
       ...(board === 'battle_season' ? { month } : {}),
       limit: 50,
@@ -110,13 +120,13 @@ function SummitLeaderboardInner({ game }: { game: string }) {
     return () => {
       cancelled = true;
     };
-  }, [game, board, scope, date, month]);
+  }, [game, board, scope, date, month, tier]);
 
   useEffect(() => {
     if (tab !== 'today') return;
     let cancelled = false;
     setStats(null);
-    void fetchSummitDayStats(game, date)
+    void fetchSummitDayStats(game, date, tier)
       .then((s) => {
         if (!cancelled) setStats(s);
       })
@@ -124,7 +134,7 @@ function SummitLeaderboardInner({ game }: { game: string }) {
     return () => {
       cancelled = true;
     };
-  }, [game, tab, date]);
+  }, [game, tab, date, tier]);
 
   const me = entries.find((e) => e.isSelf) ?? null;
   const closed = date < today;
@@ -173,6 +183,19 @@ function SummitLeaderboardInner({ game }: { game: string }) {
               onClick={() => set('tab', t.id as SummitTab)}
             >
               {t.label}
+            </button>
+          ))}
+        </div>
+        <div className="summit-lb__scope" role="group" aria-label="Difficulty">
+          {SUMMIT_TIERS.map((t) => (
+            <button
+              key={t}
+              type="button"
+              aria-pressed={tier === t}
+              className={`summit-lb__tab encore-focus-ring${tier === t ? ' summit-lb__tab--active' : ''}`}
+              onClick={() => set('difficulty', t)}
+            >
+              {TIER_LABEL[t]}
             </button>
           ))}
         </div>
@@ -391,7 +414,9 @@ export function SummitLeaderboard({ game }: { game: string }) {
   if (access === 'locked') return <BetaLockedNotice />;
   return (
     <SummitSkinProvider skinId={prefs.skin}>
-      <SummitLeaderboardInner game={game} />
+      <SummitContent game={game}>
+        <SummitLeaderboardInner game={game} />
+      </SummitContent>
     </SummitSkinProvider>
   );
 }
