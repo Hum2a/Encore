@@ -43,6 +43,9 @@ export function MoveMenu({ moves, disabled, focused, onFocusMove, onChoose }: Mo
           onMouseEnter={() => onFocusMove(idx)}
           onClick={() => onChoose(idx)}
         >
+          <span className="summit-move__key" aria-hidden="true">
+            {idx + 1}
+          </span>
           <span className="summit-move__name">{move.name}</span>
           <span className="summit-move__meta">
             <TypeBadge type={move.type} small />

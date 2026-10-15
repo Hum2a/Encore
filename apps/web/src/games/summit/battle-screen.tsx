@@ -31,6 +31,7 @@ export interface BattleScreenProps {
   onAdvance?: () => void;
   onOpenSwitch?: () => void;
   canSwitch: boolean;
+  switchHint?: string | null;
   describeMove?: (id: string) => string | null;
   damageRange?: (idx: number) => { min: number; max: number } | null;
 }
@@ -179,15 +180,23 @@ export function BattleScreen(props: BattleScreenProps) {
           />
         </details>
         {props.onOpenSwitch ? (
-          <button
-            type="button"
-            className="summit-button summit-button--quiet encore-focus-ring summit-battle__switch"
-            disabled={props.disabled || !props.canSwitch}
-            onClick={props.onOpenSwitch}
-            aria-keyshortcuts="S"
-          >
-            Pokémon
-          </button>
+          <div className="summit-battle__switch-wrap">
+            <button
+              type="button"
+              className="summit-button summit-button--quiet encore-focus-ring summit-battle__switch"
+              disabled={props.disabled || !props.canSwitch}
+              onClick={props.onOpenSwitch}
+              aria-keyshortcuts="S"
+              aria-describedby={props.switchHint ? 'summit-switch-hint' : undefined}
+            >
+              Pokémon
+            </button>
+            {props.switchHint ? (
+              <p className="summit-switch-hint" id="summit-switch-hint" role="status">
+                {props.switchHint}
+              </p>
+            ) : null}
+          </div>
         ) : null}
       </div>
     </div>

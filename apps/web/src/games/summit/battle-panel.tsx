@@ -9,6 +9,7 @@ import {
 } from '@encore/game-summit';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { track } from '../../lib/analytics.js';
+import { moveHotkeyIndex, switchDisabledHint, switchHotkeySlot } from './battle-input.js';
 import { BattleScreen } from './battle-screen.js';
 import { viewFromSnapshot } from './battle-view.js';
 import { useSkin } from './slots/registry.js';
@@ -88,8 +89,47 @@ export function BattlePanel({
     if (playState.phase === 'over' && !playing) onFinished();
   }, [playState.phase, playing, onFinished]);
 
+  const allowedSwitches = snapshot?.switches ?? [];
+  const switchHint = switchDisabledHint({
+    canSwitch: !!snapshot?.canSwitch,
+    needSwitch,
+    playing,
+    busy: battle.busy,
+    readOnly: battle.readOnly,
+    battleReady: battle.status === 'ready',
+    allowed: allowedSwitches,
+    party: view
+      ? view.p.map((mon) => ({ fainted: mon.fainted, active: mon.slot === view.pa }))
+      : [],
+  });
+
+  const pickSwitch = (slot: number) => {
+    setSwitchOpen(false);
+    setTeamOpen(false);
+    void battle.choose({ type: 'switch', idx: slot });
+  };
+
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.altKey || event.ctrlKey || event.metaKey || isTyping(event.target)) return;
+
+    const switchSlot = switchHotkeySlot(event.key, event.shiftKey, allowedSwitches);
+    if (switchSlot !== null && (switchOpen || (!menuDisabled && snapshot?.canSwitch))) {
+      event.preventDefault();
+      if (switchOpen || teamOpen) pickSwitch(switchSlot);
+      else if (!switchOpen && snapshot?.canSwitch) pickSwitch(switchSlot);
+      return;
+    }
+
+    const moveIdx = moveHotkeyIndex(event.key);
+    if (moveIdx !== null && !switchOpen && !teamOpen && !menuDisabled) {
+      const move = snapshot?.moves[moveIdx];
+      if (move && !move.disabled) {
+        event.preventDefault();
+        void battle.choose({ type: 'move', idx: moveIdx });
+      }
+      return;
+    }
+
     if (
       (event.key === 's' || event.key === 'S') &&
       !switchOpen &&
@@ -173,6 +213,7 @@ export function BattlePanel({
         onAdvance={queue.advance}
         onOpenSwitch={() => setSwitchOpen(true)}
         canSwitch={!!snapshot?.canSwitch}
+        switchHint={switchHint}
         describeMove={describeMove}
         damageRange={forecastFor}
       />
@@ -201,9 +242,13 @@ export function BattlePanel({
           <button
             type="button"
             className="summit-button summit-button--quiet encore-focus-ring"
-            onClick={queue.skip}
+            onClick={(event) => {
+              if (event.shiftKey) queue.skip();
+              else queue.skipTurn();
+            }}
+            title="Hold the text box to advance quickly. Shift+click skips all remaining messages."
           >
-            Skip messages
+            Skip turn text
           </button>
         ) : null}
         <button
@@ -267,10 +312,7 @@ export function BattlePanel({
           active: mon.slot === view.pa,
           types: context.team[mon.slot]?.types ?? [],
         }))}
-        onPick={(slot) => {
-          setSwitchOpen(false);
-          void battle.choose({ type: 'switch', idx: slot });
-        }}
+        onPick={pickSwitch}
         onClose={() => {
           setSwitchOpen(false);
           setTeamOpen(false);
@@ -296,7 +338,7 @@ export function BattlePanel({
               <p className="encore-sheet__lede">
                 {practice
                   ? 'This is practice, so nothing is recorded.'
-                  : 'This counts as a loss for today and ends your win streak. It cannot be undone.'}
+                  : "Ends today's attempt and resets your streak. This cannot be undone."}
               </p>
             </div>
             <div className="summit-result__actions">

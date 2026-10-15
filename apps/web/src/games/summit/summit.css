@@ -337,6 +337,7 @@
   gap: 0.5rem;
 }
 .summit-move {
+  position: relative;
   min-height: calc(var(--summit-target) + 0.6rem);
   padding: 0.5rem 0.75rem;
   border-radius: var(--summit-radius);
@@ -349,6 +350,15 @@
   gap: 0.2rem;
   font: inherit;
   cursor: pointer;
+}
+.summit-move__key {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--summit-muted);
+  font-variant-numeric: tabular-nums;
 }
 .summit-move:disabled {
   opacity: 0.45;
@@ -701,6 +711,18 @@
 .summit-battle__controls {
   display: grid;
   gap: var(--summit-gap);
+}
+.summit-battle__switch-wrap {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: start;
+}
+.summit-switch-hint {
+  margin: 0;
+  max-width: 16rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--summit-muted);
 }
 @media (min-width: 48rem) {
   .summit-battle__controls {
