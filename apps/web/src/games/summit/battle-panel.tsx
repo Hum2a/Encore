@@ -1,4 +1,4 @@
-import { useSummitPrefs } from '../../lib/game-prefs.js';
+import { collapseOpenPref, useSummitPrefs } from '../../lib/game-prefs.js';
 import { useMediaQuery } from '../../lib/use-media-query.js';
 import { SPEEDS } from './use-message-queue.js';
 import {
@@ -30,6 +30,9 @@ export interface BattlePanelProps {
 const isTyping = (target: EventTarget | null) =>
   target instanceof HTMLElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName);
 
+/** Pause after a faint before the forced switch sheet (phones); skipped when reduced motion. */
+const FAINT_SWITCH_DELAY_MS = 650;
+
 export function BattlePanel({
   battle,
   playState,
@@ -43,8 +46,12 @@ export function BattlePanel({
   const { queue, snapshot } = battle;
   const [switchOpen, setSwitchOpen] = useState(false);
   const [teamOpen, setTeamOpen] = useState(false);
-  const [logOpen, setLogOpen] = useState<boolean | null>(null);
   const { prefs, updatePrefs } = useSummitPrefs();
+  const [logOpen, setLogOpen] = useState<boolean | null>(() => {
+    const saved = collapseOpenPref(prefs, 'battleLog');
+    return saved !== undefined ? saved : null;
+  });
+  const [switchDelayReady, setSwitchDelayReady] = useState(true);
   const speedIndex = Math.max(
     0,
     SPEEDS.findIndex((s) => s.id === prefs.textSpeed),
@@ -63,10 +70,36 @@ export function BattlePanel({
     battle.busy || playing || battle.readOnly || battle.status !== 'ready' || needSwitch;
   const seen = useMemo(() => seenSlots(playState, snapshot), [playState, snapshot]);
 
-  // A faint needs a switch: open the sheet once the messages have played.
   useEffect(() => {
-    if (needSwitch && !playing && battle.status === 'ready') setSwitchOpen(true);
+    const saved = collapseOpenPref(prefs, 'battleLog');
+    if (saved !== undefined) setLogOpen(saved);
+  }, [prefs]);
+
+  // Brief pause after a faint before the forced switch sheet (B14).
+  useEffect(() => {
+    if (!needSwitch) {
+      setSwitchDelayReady(true);
+      return;
+    }
+    if (playing || battle.status !== 'ready') return;
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+    if (reduced) {
+      setSwitchDelayReady(true);
+      return;
+    }
+    setSwitchDelayReady(false);
+    const timer = window.setTimeout(() => setSwitchDelayReady(true), FAINT_SWITCH_DELAY_MS);
+    return () => window.clearTimeout(timer);
   }, [needSwitch, playing, battle.status]);
+
+  // A faint needs a switch: open the sheet once messages have played and the delay elapsed.
+  useEffect(() => {
+    if (needSwitch && !playing && battle.status === 'ready' && switchDelayReady) {
+      setSwitchOpen(true);
+    }
+  }, [needSwitch, playing, battle.status, switchDelayReady]);
 
   // Hand focus back to the first move when the menu becomes usable again.
   const wasDisabled = useRef(menuDisabled);
@@ -111,6 +144,11 @@ export function BattlePanel({
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.altKey || event.ctrlKey || event.metaKey || isTyping(event.target)) return;
+
+    if (event.key === 'Escape' && switchOpen && needSwitch) {
+      event.preventDefault();
+      return;
+    }
 
     const switchSlot = switchHotkeySlot(event.key, event.shiftKey, allowedSwitches);
     if (switchSlot !== null && (switchOpen || (!menuDisabled && snapshot?.canSwitch))) {
@@ -159,6 +197,11 @@ export function BattlePanel({
     if (!damageRanges || !battle.forecast) return null;
     const hit = battle.forecast.find((f) => f.idx === idx);
     return hit ? { min: hit.percentMin, max: hit.percentMax } : null;
+  };
+  const effectivenessFor = (idx: number) => {
+    if (!battle.forecast) return null;
+    const hit = battle.forecast.find((f) => f.idx === idx);
+    return hit ? hit.effectiveness : null;
   };
   const youLeft = view.p.filter((m) => !m.fainted).length;
   const foeLeft = view.r.filter((m) => !m.fainted).length;
@@ -216,6 +259,8 @@ export function BattlePanel({
         switchHint={switchHint}
         describeMove={describeMove}
         damageRange={forecastFor}
+        moveEffectiveness={effectivenessFor}
+        showMoveForecast={damageRanges}
       />
       <div className="summit-panel__bar">
         <button
@@ -273,7 +318,11 @@ export function BattlePanel({
       <details
         className={`summit-log${wide ? ' summit-log--side' : ''}`}
         open={logOpen ?? wide}
-        onToggle={(event) => setLogOpen(event.currentTarget.open)}
+        onToggle={(event) => {
+          const open = event.currentTarget.open;
+          setLogOpen(open);
+          updatePrefs({ collapseOpen: { ...prefs.collapseOpen, battleLog: open } });
+        }}
       >
         <summary className="encore-focus-ring">
           Battle log: turn {view.turn}, you {youLeft} left, {context.trainer.name} {foeLeft} left

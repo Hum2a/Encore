@@ -2868,3 +2868,97 @@
 .summit-stat-changes__down {
   color: var(--encore-danger, #ad3030);
 }
+
+/* Wave 2 BattleDeep: move chips, field row, switch UX */
+.summit-move__forecast {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--summit-muted);
+  font-variant-numeric: tabular-nums;
+}
+.summit-move__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.summit-move__chip {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 0.1rem 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--summit-border);
+  background: var(--summit-surface-raised);
+}
+.summit-move__chip--stab {
+  color: var(--summit-accent);
+  border-color: color-mix(in srgb, var(--summit-accent) 35%, var(--summit-border));
+}
+.summit-move__chip--super {
+  color: var(--summit-hp-high);
+  border-color: color-mix(in srgb, var(--summit-hp-high) 35%, var(--summit-border));
+}
+.summit-move__chip--weak,
+.summit-move__chip--none {
+  color: var(--summit-danger);
+  border-color: color-mix(in srgb, var(--summit-danger) 35%, var(--summit-border));
+}
+.summit-field-chips {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.35rem 0;
+  margin: 0 0 0.35rem;
+  background: color-mix(in srgb, var(--encore-surface) 92%, transparent);
+  backdrop-filter: blur(6px);
+}
+.summit-field-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--summit-border);
+  background: var(--summit-surface-raised);
+  color: var(--summit-ink);
+}
+.summit-field-chip--weather {
+  border-color: color-mix(in srgb, var(--summit-accent) 40%, var(--summit-border));
+}
+.summit-field-chip--screen {
+  border-color: color-mix(in srgb, var(--summit-muted) 50%, var(--summit-border));
+}
+.summit-field-chip--status {
+  border-color: color-mix(in srgb, var(--summit-danger) 35%, var(--summit-border));
+}
+.summit-speed-note {
+  margin: 0 0 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--summit-radius);
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: var(--summit-surface-raised);
+  border: 1px solid var(--summit-border);
+}
+.summit-speed-note--fast {
+  color: var(--encore-success, #227044);
+}
+.summit-speed-note--slow {
+  color: var(--summit-danger);
+}
+.summit-speed-note--tie {
+  color: var(--summit-muted);
+}
+.summit-switch__row--fainted {
+  opacity: 0.72;
+}
+.summit-switch__row--fainted .summit-switch__option:not(:disabled) {
+  opacity: 1;
+}
+.summit-switch__row--fainted .summit-switch__hp {
+  color: var(--summit-danger);
+  font-weight: 700;
+}

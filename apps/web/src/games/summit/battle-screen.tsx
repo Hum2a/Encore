@@ -1,6 +1,11 @@
 import type { MoveView } from '@encore/battle-engine';
-import { defensiveMultiplier, type CompiledSet } from '@encore/game-summit';
-import { useEffect, useState } from 'react';
+import {
+  defensiveMultiplier,
+  statStageMultiplier,
+  type CompiledSet,
+} from '@encore/game-summit';
+import { useEffect, useRef, useState } from 'react';
+import { collapseOpenPref, useSummitPrefs } from '../../lib/game-prefs.js';
 import { StatChanges } from './stat-changes.js';
 import type { BattleView } from './battle-view.js';
 import { useShinySlot } from './shiny-context.js';
@@ -34,6 +39,99 @@ export interface BattleScreenProps {
   switchHint?: string | null;
   describeMove?: (id: string) => string | null;
   damageRange?: (idx: number) => { min: number; max: number } | null;
+  /** Type multiplier vs the active foe (forecast when available). */
+  moveEffectiveness?: (idx: number) => number | null;
+  /** Show compact damage on move buttons (damage-ranges pref). */
+  showMoveForecast?: boolean;
+}
+
+const STATUS_CHIP: Record<string, string> = {
+  par: 'PAR',
+  slp: 'SLP',
+  frz: 'FRZ',
+  brn: 'BRN',
+  psn: 'PSN',
+  tox: 'TOX',
+};
+
+const WEATHER_CHIP: Record<string, string> = {
+  RainDance: 'Rain',
+  SunnyDay: 'Sun',
+  Sandstorm: 'Sand',
+  Hail: 'Hail',
+  snow: 'Snow',
+};
+
+function effectiveSpeed(
+  set: CompiledSet | undefined,
+  mon: { boosts: Record<string, number> },
+  generation: number,
+): number | null {
+  if (!set) return null;
+  const stage = mon.boosts.spe ?? 0;
+  return Math.floor(set.stats.spe * statStageMultiplier('spe', stage, generation));
+}
+
+function speedCallout(
+  you: number,
+  foe: number,
+  foeName: string,
+): { text: string; tone: 'fast' | 'slow' | 'tie' } {
+  if (you > foe) return { text: `You outspeed ${foeName}.`, tone: 'fast' };
+  if (you < foe) return { text: `${foeName} outspeeds you.`, tone: 'slow' };
+  return { text: 'Speed is tied (random tiebreak in battle).', tone: 'tie' };
+}
+
+function BattleFieldChips({
+  view,
+  trainerName,
+  ally,
+  foe,
+}: {
+  view: BattleView;
+  trainerName: string;
+  ally?: { status: string; name: string };
+  foe?: { status: string; name: string };
+}) {
+  const chips: Array<{ key: string; label: string; kind: string }> = [];
+  if (view.weather) {
+    const label = WEATHER_CHIP[view.weather] ?? view.weather;
+    chips.push({ key: 'weather', label, kind: 'weather' });
+  }
+  for (const condition of view.conditions.p) {
+    chips.push({ key: `p-${condition}`, label: `Your ${condition}`, kind: 'screen' });
+  }
+  for (const condition of view.conditions.r) {
+    chips.push({
+      key: `r-${condition}`,
+      label: `${trainerName} ${condition}`,
+      kind: 'screen',
+    });
+  }
+  if (ally?.status && STATUS_CHIP[ally.status]) {
+    chips.push({
+      key: 'ally-status',
+      label: `${ally.name} ${STATUS_CHIP[ally.status]}`,
+      kind: 'status',
+    });
+  }
+  if (foe?.status && STATUS_CHIP[foe.status]) {
+    chips.push({
+      key: 'foe-status',
+      label: `${foe.name} ${STATUS_CHIP[foe.status]}`,
+      kind: 'status',
+    });
+  }
+  if (!chips.length) return null;
+  return (
+    <div className="summit-field-chips" role="list" aria-label="Field effects">
+      {chips.map((chip) => (
+        <span key={chip.key} className={`summit-field-chip summit-field-chip--${chip.kind}`} role="listitem">
+          {chip.label}
+        </span>
+      ))}
+    </div>
+  );
 }
 
 /** Integer sprite scale: 1 on phones, 2 from 40rem up (never fractional). */
@@ -57,7 +155,21 @@ export function BattleScreen(props: BattleScreenProps) {
   const { slots, skin } = useSkin();
   const { Stage, Sprite, HpBox, PartyPips, TextBox, MoveMenu, MoveInfo } = slots;
   const { view, team, foeTeam } = props;
+  const { prefs, updatePrefs } = useSummitPrefs();
   const [focused, setFocused] = useState(0);
+  const [teamOpen, setTeamOpen] = useState(
+    () => collapseOpenPref(prefs, 'teamRemaining') ?? false,
+  );
+  const [moveDetailsOpen, setMoveDetailsOpen] = useState(
+    () => collapseOpenPref(prefs, 'moveDetails') ?? true,
+  );
+  const [statOpen, setStatOpen] = useState(
+    () => collapseOpenPref(prefs, 'statChanges') ?? true,
+  );
+  const [speedNote, setSpeedNote] = useState<{ text: string; tone: 'fast' | 'slow' | 'tie' } | null>(
+    null,
+  );
+  const prevActive = useRef({ pa: view.pa, ra: view.ra, turn: view.turn });
   const scale = useSpriteScale();
   const ally = view.p.find((mon) => mon.slot === view.pa);
   const shinySlot = useShinySlot();
@@ -67,8 +179,52 @@ export function BattleScreen(props: BattleScreenProps) {
   const move = props.moves[Math.min(focused, props.moves.length - 1)] ?? null;
   const effectiveness =
     move && foeSet && move.category !== 'Status'
-      ? defensiveMultiplier(props.generation, foeSet, move.type)
+      ? (props.moveEffectiveness?.(focused) ??
+        defensiveMultiplier(props.generation, foeSet, move.type))
       : null;
+
+  useEffect(() => {
+    const saved = collapseOpenPref(prefs, 'teamRemaining');
+    if (saved !== undefined) setTeamOpen(saved);
+  }, [prefs]);
+  useEffect(() => {
+    const saved = collapseOpenPref(prefs, 'moveDetails');
+    if (saved !== undefined) setMoveDetailsOpen(saved);
+  }, [prefs]);
+  useEffect(() => {
+    const saved = collapseOpenPref(prefs, 'statChanges');
+    if (saved !== undefined) setStatOpen(saved);
+  }, [prefs]);
+
+  useEffect(() => {
+    if (props.disabled) return;
+    const prev = prevActive.current;
+    const switched = prev.pa !== view.pa || prev.ra !== view.ra;
+    prevActive.current = { pa: view.pa, ra: view.ra, turn: view.turn };
+    if (!switched || !ally || !foe) return;
+    const you = effectiveSpeed(allySet, ally, props.generation);
+    const them = effectiveSpeed(foeSet, foe, props.generation);
+    if (you === null || them === null) return;
+    setSpeedNote(speedCallout(you, them, foe.name));
+  }, [props.disabled, view.pa, view.ra, view.turn, ally, foe, allySet, foeSet, props.generation]);
+
+  useEffect(() => {
+    if (!speedNote) return;
+    const timer = window.setTimeout(() => setSpeedNote(null), 4500);
+    return () => window.clearTimeout(timer);
+  }, [speedNote]);
+
+  const persistCollapse = (id: 'teamRemaining' | 'moveDetails' | 'statChanges', open: boolean) => {
+    updatePrefs({ collapseOpen: { ...prefs.collapseOpen, [id]: open } });
+  };
+
+  const moveEffectiveness = (idx: number) => {
+    const m = props.moves[idx];
+    if (!m || m.category === 'Status' || !foeSet) return null;
+    return (
+      props.moveEffectiveness?.(idx) ?? defensiveMultiplier(props.generation, foeSet, m.type)
+    );
+  };
 
   return (
     <div className="summit-battle">
@@ -129,17 +285,52 @@ export function BattleScreen(props: BattleScreenProps) {
           ) : null
         }
       />
+      <BattleFieldChips
+        view={view}
+        trainerName={props.trainerName}
+        {...(ally ? { ally: { status: ally.status, name: ally.name } } : {})}
+        {...(foe ? { foe: { status: foe.status, name: foe.name } } : {})}
+      />
+      {speedNote ? (
+        <p className={`summit-speed-note summit-speed-note--${speedNote.tone}`} role="status">
+          {speedNote.text}
+        </p>
+      ) : null}
       <div className="summit-battle__effects">
-        {ally ? <StatChanges generation={props.generation} mon={ally} label={ally.name} /> : null}
+        {ally ? (
+          <StatChanges
+            generation={props.generation}
+            mon={ally}
+            label={ally.name}
+            open={statOpen}
+            onToggle={(open) => {
+              setStatOpen(open);
+              persistCollapse('statChanges', open);
+            }}
+          />
+        ) : null}
         {foe ? (
           <StatChanges
             generation={props.generation}
             mon={foe}
             label={`${props.trainerName}'s ${foe.name}`}
+            open={statOpen}
+            onToggle={(open) => {
+              setStatOpen(open);
+              persistCollapse('statChanges', open);
+            }}
           />
         ) : null}
       </div>
-      <details className="summit-collapse">
+      <details
+        className="summit-collapse"
+        open={teamOpen}
+        onToggle={(event) => {
+          const open = event.currentTarget.open;
+          setTeamOpen(open);
+          persistCollapse('teamRemaining', open);
+        }}
+      >
         <summary className="encore-focus-ring">Teams remaining</summary>
         <div className="summit-battle__pips">
           <PartyPips
@@ -169,8 +360,21 @@ export function BattleScreen(props: BattleScreenProps) {
           focused={Math.min(focused, Math.max(0, props.moves.length - 1))}
           onFocusMove={setFocused}
           onChoose={(idx) => props.onChoose?.(idx)}
+          userTypes={allySet?.types ?? []}
+          effectiveness={moveEffectiveness}
+          {...(props.showMoveForecast && props.damageRange
+            ? { damageRange: props.damageRange }
+            : {})}
         />
-        <details className="summit-collapse" open>
+        <details
+          className="summit-collapse"
+          open={moveDetailsOpen}
+          onToggle={(event) => {
+            const open = event.currentTarget.open;
+            setMoveDetailsOpen(open);
+            persistCollapse('moveDetails', open);
+          }}
+        >
           <summary className="encore-focus-ring">Move details</summary>
           <MoveInfo
             move={move}

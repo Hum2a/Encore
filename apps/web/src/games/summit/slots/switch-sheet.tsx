@@ -46,11 +46,17 @@ export function SwitchSheet({
   const [info, setInfo] = useState<number | null>(null);
   const viewing = mode === 'view';
   useEffect(() => {
-    if (open)
-      list.current
-        ?.querySelector<HTMLButtonElement>('.summit-switch__option:not(:disabled)')
-        ?.focus();
-  }, [open]);
+    if (!open) return;
+    const firstHealthy = party.find((mon) => allowed.includes(mon.slot) && !mon.fainted);
+    const target =
+      firstHealthy &&
+      list.current?.querySelector<HTMLButtonElement>(
+        `.summit-switch__option[data-slot="${firstHealthy.slot}"]:not(:disabled)`,
+      );
+    (target ??
+      list.current?.querySelector<HTMLButtonElement>('.summit-switch__option:not(:disabled)'))
+      ?.focus();
+  }, [open, allowed, party]);
   if (!open) return null;
   return (
     <div
@@ -75,10 +81,14 @@ export function SwitchSheet({
         </div>
         <ul className="summit-switch__list" ref={list}>
           {party.map((mon) => (
-            <li key={mon.slot} className="summit-switch__row">
+            <li
+              key={mon.slot}
+              className={`summit-switch__row${mon.fainted ? ' summit-switch__row--fainted' : ''}`}
+            >
               <button
                 type="button"
                 className="summit-switch__option encore-focus-ring"
+                data-slot={mon.slot}
                 disabled={viewing || !allowed.includes(mon.slot)}
                 onClick={() => onPick(mon.slot)}
               >

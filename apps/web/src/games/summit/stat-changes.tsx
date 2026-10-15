@@ -15,14 +15,22 @@ export function StatChanges({
   mon,
   label,
   generation = 3,
+  open,
+  onToggle,
 }: {
   mon: BattlerView;
   label: string;
   generation?: number;
+  open?: boolean;
+  onToggle?: (open: boolean) => void;
 }) {
   const changes = STATS.filter(([stat]) => (mon.boosts[stat] ?? 0) !== 0);
   return (
-    <details className="summit-collapse summit-stat-changes" open>
+    <details
+      className="summit-collapse summit-stat-changes"
+      open={open ?? true}
+      onToggle={(event) => onToggle?.(event.currentTarget.open)}
+    >
       <summary className="encore-focus-ring">
         {label}: {changes.length ? 'stat changes' : 'no stat changes'}
       </summary>
