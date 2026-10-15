@@ -259,9 +259,77 @@
   line-height: 1.2;
 }
 
+.encore-sheet__candidates {
+  margin: 0 0 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+}
+
+.encore-sheet__candidates-summary {
+  cursor: pointer;
+  list-style-position: outside;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--encore-ink);
+  border-radius: 0.35rem;
+}
+
+.encore-sheet__candidates-summary::-webkit-details-marker {
+  color: var(--encore-muted);
+}
+
+.encore-sheet__candidates-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--encore-border);
+}
+
+.encore-sheet__candidates-board {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.encore-sheet__candidates-label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--encore-muted);
+}
+
+.encore-sheet__candidates-words {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--encore-ink);
+  word-break: break-word;
+}
+
+.encore-sheet__guess-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0 0 0.5rem;
+}
+
+.encore-sheet__efficiency {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--encore-ink);
+}
+
 .encore-sheet__guess-dist {
   list-style: none;
-  margin: 0 0 0.5rem;
+  margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;

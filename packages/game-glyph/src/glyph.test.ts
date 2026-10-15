@@ -32,6 +32,12 @@ import {
 } from './hard-mode.js';
 import { keyboardKeyStates, keyboardMarks, markGuess } from './mark.js';
 import { validateGlyphOverride } from './override.js';
+import {
+  effectiveMaxGuesses,
+  glyphDrillForcesHardMode,
+  glyphDrillHidesBoardMarks,
+  parseGlyphDrill,
+} from './drills.js';
 import { applyMove, initPlay, isFailed, isSolved } from './play.js';
 import { GLYPH_GAME_IDS, GLYPH_PRESETS, isGlyphGameId } from './presets.js';
 import {
@@ -39,6 +45,7 @@ import {
   coldBoardIndex,
   glyphKillerNarrative,
 } from './board-qol.js';
+import { guessEfficiency, parGuesses } from './guess-efficiency.js';
 import {
   REMAINING_CANDIDATES_DISPLAY_CAP,
   capRemainingCandidates,
@@ -355,6 +362,90 @@ describe('play', () => {
   });
 });
 
+describe('practice drills (P02)', () => {
+  it('parses drill ids and exposes helpers', () => {
+    expect(parseGlyphDrill('greens-in-3')).toBe('greens-in-3');
+    expect(parseGlyphDrill('hard-only')).toBe('hard-only');
+    expect(parseGlyphDrill('keyboard-only')).toBe('keyboard-only');
+    expect(parseGlyphDrill('nope')).toBeNull();
+    expect(glyphDrillForcesHardMode('hard-only')).toBe(true);
+    expect(glyphDrillForcesHardMode('greens-in-3')).toBe(false);
+    expect(glyphDrillHidesBoardMarks('keyboard-only')).toBe(true);
+    expect(glyphDrillHidesBoardMarks('hard-only')).toBe(false);
+  });
+
+  it('configures greens-in-3 and loses after three misses', () => {
+    const p = puzzleOf(['CRANE'], { maxGuesses: 6 });
+    let state = initPlay(p);
+    state = applyMove(state, {
+      type: 'configure',
+      hardMode: false,
+      drill: 'greens-in-3',
+    }).state;
+    expect(state.drill).toBe('greens-in-3');
+    expect(effectiveMaxGuesses(state)).toBe(3);
+
+    for (const word of ['TRACE', 'SLATE', 'PLATE'] as const) {
+      for (const ch of word) {
+        state = applyMove(state, { type: 'type', letter: ch }).state;
+      }
+      state = applyMove(state, { type: 'submit' }).state;
+    }
+    expect(state.status).toBe('lost');
+    expect(state.guesses).toHaveLength(3);
+  });
+
+  it('hard-only forces hard mode even when configure passes false', () => {
+    let state = initPlay(puzzleOf(['CRANE']));
+    state = applyMove(state, {
+      type: 'configure',
+      hardMode: false,
+      drill: 'hard-only',
+    }).state;
+    expect(state.drill).toBe('hard-only');
+    expect(state.hardMode).toBe(true);
+
+    for (const ch of 'CLONE') {
+      state = applyMove(state, { type: 'type', letter: ch }).state;
+    }
+    state = applyMove(state, { type: 'submit' }).state;
+    for (const ch of 'PLATE') {
+      state = applyMove(state, { type: 'type', letter: ch }).state;
+    }
+    const blocked = applyMove(state, { type: 'submit' });
+    expect(blocked.valid).toBe(false);
+    expect(blocked.reason).toBe('hard');
+  });
+
+  it('locks drill configure after the first guess', () => {
+    let state = initPlay(puzzleOf(['CRANE']));
+    for (const ch of 'TRACE') {
+      state = applyMove(state, { type: 'type', letter: ch }).state;
+    }
+    state = applyMove(state, { type: 'submit' }).state;
+    const locked = applyMove(state, {
+      type: 'configure',
+      hardMode: true,
+      drill: 'keyboard-only',
+    });
+    expect(locked.valid).toBe(false);
+    expect(locked.reason).toBe('locked');
+    expect(locked.state.drill).toBeNull();
+  });
+
+  it('stores keyboard-only without changing the guess budget', () => {
+    let state = initPlay(puzzleOf(['CRANE']));
+    state = applyMove(state, {
+      type: 'configure',
+      hardMode: false,
+      drill: 'keyboard-only',
+    }).state;
+    expect(state.drill).toBe('keyboard-only');
+    expect(effectiveMaxGuesses(state)).toBe(6);
+    expect(state.hardMode).toBe(false);
+  });
+});
+
 describe('modules', () => {
   it('exposes eight distinct preset modules', () => {
     expect(GLYPH_GAME_IDS).toEqual([
@@ -665,6 +756,29 @@ describe('validateGlyphOverride', () => {
     if (!blocked.ok) expect(blocked.code).toBe('not-answer');
     const forced = validateGlyphOverride('glyph', [blockedWord!], { allowValidityOnly: true });
     expect(forced.ok).toBe(true);
+  });
+});
+
+describe('guess efficiency (M02)', () => {
+  it('sets par to boardCount + 3', () => {
+    expect(parGuesses(1)).toBe(4);
+    expect(parGuesses(2)).toBe(5);
+    expect(parGuesses(8)).toBe(11);
+  });
+
+  it('labels under / at / over par on wins only', () => {
+    expect(
+      guessEfficiency({ guessesUsed: 3, boardCount: 1, maxGuesses: 6, won: true })?.label,
+    ).toBe('Under par');
+    expect(
+      guessEfficiency({ guessesUsed: 4, boardCount: 1, maxGuesses: 6, won: true })?.caption,
+    ).toBe('4 vs par 4 · At par');
+    expect(
+      guessEfficiency({ guessesUsed: 7, boardCount: 2, maxGuesses: 7, won: true })?.label,
+    ).toBe('Over par');
+    expect(
+      guessEfficiency({ guessesUsed: 6, boardCount: 1, maxGuesses: 6, won: false }),
+    ).toBeUndefined();
   });
 });
 

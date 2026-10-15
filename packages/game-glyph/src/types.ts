@@ -12,6 +12,9 @@ export type GlyphStatus = 'playing' | 'won' | 'lost';
 
 export type InvalidReason = 'short' | 'unknown' | 'hard' | 'locked' | 'bad-letter' | 'full';
 
+/** Practice-only drills (P02). Not a competitive gameId; no streaks. */
+export type GlyphDrillId = 'greens-in-3' | 'hard-only' | 'keyboard-only';
+
 export interface GlyphPuzzle {
   readonly version: number;
   readonly wordLength: number;
@@ -27,7 +30,12 @@ export interface GlyphSolution {
 }
 
 export type GlyphMove =
-  | { readonly type: 'configure'; readonly hardMode: boolean }
+  | {
+      readonly type: 'configure';
+      readonly hardMode: boolean;
+      /** Practice drill; omit or null clears. Locked after the first guess. */
+      readonly drill?: GlyphDrillId | null;
+    }
   | { readonly type: 'type'; readonly letter: string }
   | { readonly type: 'backspace' }
   | { readonly type: 'submit' }
@@ -41,6 +49,8 @@ export interface GlyphBoardState {
 export interface GlyphPlayState {
   readonly puzzle: GlyphPuzzle;
   readonly hardMode: boolean;
+  /** Active practice drill, or null for normal play. */
+  readonly drill: GlyphDrillId | null;
   readonly draft: string;
   readonly guesses: readonly string[];
   readonly boards: readonly GlyphBoardState[];

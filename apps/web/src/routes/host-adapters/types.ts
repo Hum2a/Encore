@@ -69,6 +69,7 @@ export type ResultProps = Partial<
     | 'narrative'
     | 'candidateSections'
     | 'guessHistogram'
+    | 'efficiencyCaption'
   >
 >;
 
@@ -96,7 +97,7 @@ export interface GameHostAdapter {
   prepareState?(
     mod: AnyGameModule,
     state: unknown,
-    prefs: { hardMode: boolean; mode: GameMode },
+    prefs: { hardMode: boolean; mode: GameMode; drill?: string | null },
   ): unknown;
   /** A custom puzzle source; null falls through to the generate worker. */
   loadPuzzle?(input: LoadPuzzleInput): Promise<GeneratedPuzzle | null>;
@@ -117,7 +118,7 @@ export interface GameHostAdapter {
   resultProps?(
     state: unknown,
     stats: StatsResponse | null,
-    ctx?: Pick<HostContext, 'mode'>,
+    ctx?: Pick<HostContext, 'mode' | 'gameId' | 'date'>,
   ): ResultProps;
   shareText?(input: ShareInput): string | undefined;
   /** A rejected move's reason to show on the board, or null. */

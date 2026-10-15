@@ -22,7 +22,8 @@ import { fetchEntitlement } from '../lib/billing-api.js';
 import { enterDelay } from '../lib/enter-delay.js';
 import { hasPlayState, playStateKey } from '../lib/play-state-db.js';
 import { BetaLockedNotice } from '../components/beta-locked.js';
-import { isSummitGameId, listPlayerGames } from '../games/registry.js';
+import { GlyphDrillPicker } from '../games/glyph-drill-picker.js';
+import { isGlyphGameId, isSummitGameId, listPlayerGames } from '../games/registry.js';
 import { useCatalogAccess } from '../lib/beta-access.js';
 import { useProgressEpoch } from '../lib/use-progress-epoch.js';
 
@@ -277,6 +278,21 @@ export function CataloguePage() {
           </>
         )}
       </section>
+
+      {isGlyphGameId(game) ? (
+        <section
+          className="catalogue__drills encore-enter encore-enter-delay-3"
+          aria-labelledby="catalogue-glyph-drills"
+        >
+          <h2 id="catalogue-glyph-drills" className="catalogue__drills-title">
+            Practice drills
+          </h2>
+          <p className="catalogue__drills-lede">
+            Focused practice runs - no streaks, same Glyph boards.
+          </p>
+          <GlyphDrillPicker gameId={game} difficulty="easy" />
+        </section>
+      ) : null}
 
       <div
         className="catalogue__filters encore-enter encore-enter-delay-4"

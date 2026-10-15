@@ -86,15 +86,15 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | Id | Item | Size | Status | Notes |
 | ---- | ---- | ---- | ------ | ----- |
 | P01 | Post-mortem: remaining candidates after loss (and optional practice) | M | DONE | `remainingCandidates` + VictorySheet details; no mid-run spoilers |
-| P02 | Practice drills (greens-in-3, hard-only, keyboard-only) | M | TODO | No new competitive board |
+| P02 | Practice drills (greens-in-3, hard-only, keyboard-only) | M | DONE | `drills.ts` + picker; practice `?drill=`; no streaks |
 
 ### Meta / home
 
 | Id | Item | Size | Status | Notes |
 | ---- | ---- | ---- | ------ | ----- |
-| M01 | Letter-guess family passport (Duo…Octo clears in a window) | M | TODO | Client-first; owner OK for server |
-| M02 | Guess-efficiency stats (guesses vs par per preset) | M | TODO | |
-| M03 | Home Wordle-tab ladder + today's recommended | S | TODO | |
+| M01 | Letter-guess family passport (Duo…Octo clears in a window) | M | DONE | Client LS `encore:glyph-passport` + IDB reconcile; `home-glyph-passport.tsx` |
+| M02 | Guess-efficiency stats (guesses vs par per preset) | M | DONE | `guess-efficiency.ts` par=`boardCount+3`; VictorySheet `efficiencyCaption` |
+| M03 | Home Wordle-tab ladder + today's recommended | S | DONE | Ladder strip + cue; next uncleared or Duo |
 | M04 | Shared letter-guess chrome extraction for siblings | L | TODO | Before G01/G02 |
 
 ### Sibling games
@@ -108,6 +108,20 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 
 ## Log
 
+- 2026-10-16: P02 - practice drills (`greens-in-3`, `hard-only`,
+  `keyboard-only`) via `configure` + play-state `drill`; entry from Glyph
+  settings and catalogue (`?drill=` practice URLs); greens-in-3 caps guesses
+  at 3; hard-only forces hard mode; keyboard-only hides board mark colours
+  while playing. No new gameId / streaks (wave4-drill).
+- 2026-10-16: M03 - Wordle-tab Glyph ladder (Glyph > Duo > ... > Octo) with
+  today's recommended cue (`pickTodaysRecommended`: next uncleared daily, else
+  Duo). `home-letter-ladder.tsx` + `glyph-ladder.ts`; registry ladder-order
+  comment; e2e home tab asserts cue (wave4-home).
+- 2026-10-16: M01/M02 - letter-guess family passport (UTC week Duo…Octo daily
+  clears in `encore:glyph-passport`, strip above home ladder via
+  `home-glyph-passport.tsx` + IDB reconcile) and guess-efficiency
+  (`parGuesses` / `guessEfficiency` in `@encore/game-glyph`, caption on
+  VictorySheet histogram block) (wave4-meta).
 - 2026-10-16: D01/D02 - `pickLinkedAnswers` / `generateLinkedPuzzle` (opt-in
   practice `?linked=1`; classic `GameModule.generate` / dailySeed unchanged);
   staff overrides remain free-form. Override `note` returned on

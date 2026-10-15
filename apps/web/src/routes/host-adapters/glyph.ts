@@ -2,17 +2,22 @@ import type { AnyGameModule, Difficulty } from '@encore/engine-core';
 import {
   REMAINING_CANDIDATES_DISPLAY_CAP,
   capRemainingCandidates,
+  effectiveMaxGuesses,
   generateLinkedPuzzle,
+  guessEfficiency,
   glyphKillerNarrative,
   glyphScoreLabel,
   glyphShareGrid,
   glyphSolveOrderLine,
+  parseGlyphDrill,
   presetForGameId,
   remainingCandidates,
+  type GlyphDrillId,
   type GlyphPlayState,
   type GlyphPuzzle,
 } from '@encore/game-glyph';
 import type { VictoryCandidateSection } from '@encore/ui-kit';
+import { isPassportGameId, recordPassportClear } from '../../lib/glyph-passport.js';
 import { utcTodayIso } from '../../lib/play-state-db.js';
 import { apiUrl } from '../../lib/session.js';
 import type { GameHostAdapter, GameMode, PersistedState, ResultProps } from './types.js';
@@ -29,14 +34,33 @@ function isValidGlyphSaved(saved: PersistedState): boolean {
   if (!Array.isArray(p.answers) || p.answers.length !== p.boardCount) return false;
   if (!Array.isArray(s.guesses) || !Array.isArray(s.boards)) return false;
   if (s.boards.length !== p.boardCount) return false;
+  if (s.drill != null && parseGlyphDrill(s.drill) == null) return false;
   return s.status === 'playing' || s.status === 'won' || s.status === 'lost';
 }
 
-function withGlyphHardMode(mod: AnyGameModule, state: unknown, enabled: boolean): unknown {
-  if (!enabled) return state;
+/**
+ * Apply hard-mode prefs and practice drill flags before the first guess.
+ * Drills are practice-only (ignored on daily/archive).
+ */
+function withGlyphConfigure(
+  mod: AnyGameModule,
+  state: unknown,
+  prefs: { hardMode: boolean; mode: GameMode; drill?: string | null },
+): unknown {
   const glyph = state as GlyphPlayState;
-  if ((glyph.guesses?.length ?? 0) > 0 || glyph.hardMode) return state;
-  const configured = mod.applyMove(state, { type: 'configure', hardMode: true });
+  if ((glyph.guesses?.length ?? 0) > 0) return state;
+
+  const drill: GlyphDrillId | null =
+    prefs.mode === 'practice' ? parseGlyphDrill(prefs.drill) : null;
+  const hardMode = Boolean(prefs.hardMode) || drill === 'hard-only';
+  const currentDrill = glyph.drill ?? null;
+  if (glyph.hardMode === hardMode && currentDrill === drill) return state;
+
+  const configured = mod.applyMove(state, {
+    type: 'configure',
+    hardMode,
+    drill,
+  });
   return configured.valid ? configured.state : state;
 }
 
@@ -79,7 +103,7 @@ export async function fetchDailyOverride(
 export const GLYPH_ADAPTER: GameHostAdapter = {
   defaultDifficulty: (fromQuery) => fromQuery || 'easy',
   validateSaved: isValidGlyphSaved,
-  prepareState: (mod, state, prefs) => withGlyphHardMode(mod, state, prefs.hardMode),
+  prepareState: (mod, state, prefs) => withGlyphConfigure(mod, state, prefs),
   async loadPuzzle({ gameId, mode, date, difficulty, mod, token, searchParams }) {
     if ((mode === 'daily' || mode === 'archive') && date) {
       const override = await fetchDailyOverride(gameId, mode, date, difficulty);
@@ -121,12 +145,30 @@ export const GLYPH_ADAPTER: GameHostAdapter = {
         total: board.total,
       };
     });
+    const maxGuesses = effectiveMaxGuesses(glyph);
+    const efficiency = guessEfficiency({
+      guessesUsed: glyph.guesses.length,
+      boardCount: glyph.puzzle.boardCount,
+      maxGuesses,
+      won: glyph.status === 'won',
+    });
+    // Client passport (M01): stamp Duo…Octo daily wins into localStorage.
+    if (
+      glyph.status === 'won' &&
+      ctx?.mode === 'daily' &&
+      ctx.gameId &&
+      ctx.date &&
+      isPassportGameId(ctx.gameId)
+    ) {
+      recordPassportClear(ctx.gameId, ctx.date);
+    }
     return {
       outcome: glyph.status === 'lost' ? 'lost' : 'won',
       guessesUsed: glyph.guesses.length,
-      maxGuesses: glyph.puzzle.maxGuesses,
+      maxGuesses,
       answers: glyph.puzzle.answers,
       ...(narrative ? { narrative } : {}),
+      ...(efficiency ? { efficiencyCaption: efficiency.caption } : {}),
       ...(candidateSections.length > 0 ? { candidateSections } : {}),
       ...(stats?.guessHistogram ? { guessHistogram: stats.guessHistogram } : {}),
     };

@@ -158,6 +158,16 @@ export function DifficultyPicker({
   );
 }
 
+/** Educational remaining-word pool for a Glyph board (post-mortem). */
+export interface VictoryCandidateSection {
+  /** e.g. "Board 2"; omit for classic single-board. */
+  label?: string;
+  /** Already capped for display. */
+  words: readonly string[];
+  /** Full filtered count (may exceed `words.length`). */
+  total: number;
+}
+
 export interface VictorySheetProps {
   open: boolean;
   elapsedMs: number;
@@ -170,7 +180,16 @@ export interface VictorySheetProps {
   guessesUsed?: number;
   maxGuesses?: number;
   answers?: readonly string[];
+  /** Optional one-line post-mortem (e.g. Glyph multi-board killer). */
+  narrative?: string;
+  /**
+   * Remaining dictionary words still consistent with marks (Glyph P01).
+   * Shown after a loss, or after a practice win when the adapter supplies them.
+   */
+  candidateSections?: readonly VictoryCandidateSection[];
   guessHistogram?: readonly number[];
+  /** Optional guesses-vs-par line (Glyph M02), shown with the histogram. */
+  efficiencyCaption?: string;
   shareUrl?: string;
   showSaveProgress?: boolean;
   onSaveProgress?: (email: string) => Promise<void>;
@@ -203,7 +222,10 @@ export function VictorySheet({
   guessesUsed,
   maxGuesses,
   answers,
+  narrative,
+  candidateSections,
   guessHistogram,
+  efficiencyCaption,
   shareUrl,
   showSaveProgress = false,
   onSaveProgress,
@@ -283,7 +305,38 @@ export function VictorySheet({
               Answer{answers.length > 1 ? 's' : ''}: {answers.join(', ')}
             </p>
           ) : null}
+          {narrative ? <p className="encore-sheet__lede">{narrative}</p> : null}
         </header>
+
+        {candidateSections && candidateSections.length > 0 ? (
+          <details className="encore-sheet__candidates">
+            <summary className="encore-sheet__candidates-summary encore-focus-ring">
+              {(() => {
+                const total = candidateSections.reduce((n, s) => n + s.total, 0);
+                const multi = candidateSections.length > 1;
+                return multi
+                  ? `Still possible - ${total} across ${candidateSections.length} boards`
+                  : `Still possible - ${candidateSections[0]!.total}`;
+              })()}
+            </summary>
+            <div className="encore-sheet__candidates-body">
+              {candidateSections.map((section, i) => {
+                const more = section.total - section.words.length;
+                return (
+                  <div key={section.label ?? i} className="encore-sheet__candidates-board">
+                    {section.label ? (
+                      <p className="encore-sheet__candidates-label">{section.label}</p>
+                    ) : null}
+                    <p className="encore-sheet__candidates-words">
+                      {section.words.length > 0 ? section.words.join(', ') : 'None'}
+                      {more > 0 ? ` (+${more} more)` : ''}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </details>
+        ) : null}
 
         <dl className="encore-sheet__stats">
           <div className="encore-sheet__stat">
@@ -306,23 +359,32 @@ export function VictorySheet({
           </div>
         </dl>
 
-        {guessHistogram && guessHistogram.length > 0 ? (
-          <ol className="encore-sheet__guess-dist" aria-label="Guess distribution">
-            {guessHistogram.map((count, i) => {
-              const max = Math.max(1, ...guessHistogram);
-              return (
-                <li key={i} className="encore-sheet__guess-dist-row">
-                  <span>{i + 1}</span>
-                  <span
-                    className="encore-sheet__guess-dist-bar"
-                    style={{ width: `${Math.max(12, (count / max) * 100)}%` }}
-                  >
-                    {count}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
+        {efficiencyCaption || (guessHistogram && guessHistogram.length > 0) ? (
+          <div className="encore-sheet__guess-block">
+            {efficiencyCaption ? (
+              <p className="encore-sheet__efficiency" role="status">
+                {efficiencyCaption}
+              </p>
+            ) : null}
+            {guessHistogram && guessHistogram.length > 0 ? (
+              <ol className="encore-sheet__guess-dist" aria-label="Guess distribution">
+                {guessHistogram.map((count, i) => {
+                  const max = Math.max(1, ...guessHistogram);
+                  return (
+                    <li key={i} className="encore-sheet__guess-dist-row">
+                      <span>{i + 1}</span>
+                      <span
+                        className="encore-sheet__guess-dist-bar"
+                        style={{ width: `${Math.max(12, (count / max) * 100)}%` }}
+                      >
+                        {count}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
+            ) : null}
+          </div>
         ) : null}
 
         {playMode !== 'daily' ? (

@@ -1,5 +1,7 @@
 import {
   coldBoardIndex,
+  effectiveMaxGuesses,
+  glyphDrillHidesBoardMarks,
   hardModeHintsForBoard,
   keyboardKeyStates,
   unmetPresentLetters,
@@ -110,6 +112,8 @@ export function GlyphBoard({
   const keys = useMemo(() => keyboardKeyStates(s.guesses, s.boards), [s.guesses, s.boards]);
   const coldIdx = useMemo(() => coldBoardIndex(s), [s]);
   const lost = s.status === 'lost';
+  const maxGuesses = effectiveMaxGuesses(s);
+  const hideBoardMarks = glyphDrillHidesBoardMarks(s.drill) && s.status === 'playing';
   const answers =
     revealSolution || lost
       ? ((solution as { words?: string[] } | undefined)?.words ?? p.answers)
@@ -301,11 +305,12 @@ export function GlyphBoard({
               onClick={pinable ? () => togglePin(boardIdx) : undefined}
               onKeyDown={pinable ? (e) => onBoardKeyDown(boardIdx, e) : undefined}
             >
-              {Array.from({ length: p.maxGuesses }, (_, row) => {
+              {Array.from({ length: maxGuesses }, (_, row) => {
                 const submitted = board.marks[row];
                 const isDraft = !submitted && row === s.guesses.length && s.status === 'playing';
                 const letters = submitted ? (s.guesses[row] ?? '') : isDraft ? s.draft : '';
-                const flipRow = Boolean(submitted) && flippingRow === row && tileFlip;
+                const flipRow =
+                  Boolean(submitted) && flippingRow === row && tileFlip && !hideBoardMarks;
                 return (
                   <div
                     key={row}
@@ -314,7 +319,11 @@ export function GlyphBoard({
                     {Array.from({ length: p.wordLength }, (_, col) => {
                       const ch = letters[col] ?? '';
                       let mark: GlyphMark | 'empty' | 'draft' | 'ghost' = submitted
-                        ? (submitted[col] ?? 'absent')
+                        ? hideBoardMarks
+                          ? ch
+                            ? 'draft'
+                            : 'empty'
+                          : (submitted[col] ?? 'absent')
                         : ch
                           ? 'draft'
                           : 'empty';
@@ -334,7 +343,15 @@ export function GlyphBoard({
                           }
                           aria-label={
                             display
-                              ? `${display}, ${mark === 'draft' ? 'current' : mark === 'ghost' ? 'required' : mark}`
+                              ? `${display}, ${
+                                  mark === 'draft'
+                                    ? hideBoardMarks && submitted
+                                      ? 'guessed'
+                                      : 'current'
+                                    : mark === 'ghost'
+                                      ? 'required'
+                                      : mark
+                                }`
                               : 'empty'
                           }
                         >

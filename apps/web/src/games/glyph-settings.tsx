@@ -6,6 +6,7 @@ import {
   useGamePrefs,
 } from '../lib/game-prefs.js';
 import { playGameSfx, unlockGameSfx, type SfxEvent } from '../lib/game-sfx.js';
+import { GlyphDrillPicker } from './glyph-drill-picker.js';
 
 const PRESETS: { id: ZipPresetId; label: string }[] = [
   { id: 'default', label: 'Default' },
@@ -176,6 +177,15 @@ export function GlyphSettingsPanel({ gameId }: { gameId: string }) {
           Revealed correct letters stay in place, and every present letter must appear in later
           guesses. Changing this applies to the next puzzle, not a game already in progress.
         </p>
+      </section>
+
+      <section className="stitch-settings__section" aria-labelledby="glyph-settings-drills">
+        <h2 id="glyph-settings-drills">Practice drills</h2>
+        <p className="glyph-settings__hint">
+          Practice only - no streaks, no new daily board. Opens a fresh practice puzzle with the
+          drill rules applied.
+        </p>
+        <GlyphDrillPicker gameId={gameId} />
       </section>
 
       <section className="stitch-settings__section" aria-labelledby="glyph-settings-effects">

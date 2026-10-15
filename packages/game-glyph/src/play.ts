@@ -1,17 +1,24 @@
 import type { MoveResult } from '@encore/engine-core';
+import { effectiveMaxGuesses, glyphDrillForcesHardMode, isGlyphDrillId } from './drills.js';
 import { isValidGuess } from './dictionary/lists.js';
 import { violatesHardMode } from './hard-mode.js';
 import { markGuess } from './mark.js';
-import type { GlyphMove, GlyphPlayState, GlyphPuzzle } from './types.js';
+import type { GlyphDrillId, GlyphMove, GlyphPlayState, GlyphPuzzle } from './types.js';
 
 function reject(state: GlyphPlayState, reason: string): MoveResult<GlyphPlayState> {
   return { state, valid: false, solved: false, failed: state.status === 'lost', reason };
+}
+
+function normalizeDrill(raw: GlyphDrillId | null | undefined): GlyphDrillId | null {
+  if (raw == null) return null;
+  return isGlyphDrillId(raw) ? raw : null;
 }
 
 export function initPlay(puzzle: GlyphPuzzle): GlyphPlayState {
   return {
     puzzle,
     hardMode: false,
+    drill: null,
     draft: '',
     guesses: [],
     boards: puzzle.answers.map(() => ({ marks: [], solved: false })),
@@ -35,8 +42,11 @@ export function applyMove(state: GlyphPlayState, move: GlyphMove): MoveResult<Gl
   switch (move.type) {
     case 'configure': {
       if (state.guesses.length > 0) return reject(state, 'locked');
+      const drill =
+        move.drill !== undefined ? normalizeDrill(move.drill) : (state.drill ?? null);
+      const hardMode = Boolean(move.hardMode) || glyphDrillForcesHardMode(drill);
       return {
-        state: { ...state, hardMode: move.hardMode },
+        state: { ...state, hardMode, drill },
         valid: true,
         solved: false,
       };
@@ -86,7 +96,8 @@ export function applyMove(state: GlyphPlayState, move: GlyphMove): MoveResult<Gl
       });
 
       const won = boards.every((b) => b.solved);
-      const lost = !won && guesses.length >= puzzle.maxGuesses;
+      const maxGuesses = effectiveMaxGuesses(state);
+      const lost = !won && guesses.length >= maxGuesses;
       const next: GlyphPlayState = {
         ...state,
         draft: '',

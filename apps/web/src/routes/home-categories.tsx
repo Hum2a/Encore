@@ -42,7 +42,8 @@ function readTab(ids: readonly string[]): string {
  * Home categories as horizontal tabs with a sliding indicator (WAI-ARIA tabs:
  * arrow keys, Home and End). The panel slides in from the side of the tab
  * you moved towards; reduced motion turns that off in CSS. Each category
- * has its own card identity (`home-cat--<family>`).
+ * has its own card identity (`home-cat--<family>`). Letter-guess content is
+ * the Glyph density ladder (see `LetterGuessLadder` / M03).
  */
 export function HomeCategories({ categories }: { categories: readonly HomeCategory[] }) {
   const ids: readonly string[] = categories.map((c) => c.id);

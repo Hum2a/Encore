@@ -2,6 +2,7 @@ export type {
   GlyphMark,
   GlyphStatus,
   InvalidReason,
+  GlyphDrillId,
   GlyphPuzzle,
   GlyphSolution,
   GlyphMove,
@@ -9,6 +10,16 @@ export type {
   GlyphPlayState,
 } from './types.js';
 export { GENERATOR_VERSION, MIN_DECODE_VERSION, GUESS_LIST_VERSION, WORD_LENGTH } from './types.js';
+
+export {
+  GLYPH_DRILL_IDS,
+  GLYPH_DRILL_META,
+  isGlyphDrillId,
+  parseGlyphDrill,
+  effectiveMaxGuesses,
+  glyphDrillForcesHardMode,
+  glyphDrillHidesBoardMarks,
+} from './drills.js';
 
 export {
   GLYPH_PRESETS,
@@ -87,6 +98,12 @@ export {
   glyphKillerNarrative,
   type BoardColdScore,
 } from './board-qol.js';
+export {
+  parGuesses,
+  guessEfficiency,
+  type GuessEfficiency,
+  type GuessEfficiencyLabel,
+} from './guess-efficiency.js';
 export {
   REMAINING_CANDIDATES_DISPLAY_CAP,
   wordConsistentWithBoard,

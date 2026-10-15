@@ -12,8 +12,9 @@ import {
 } from '../games/registry.js';
 import { GameIntroTeaser } from '../games/game-intros.js';
 import { HomeCategories } from './home-categories.js';
+import { GlyphPassportStrip } from './home-glyph-passport.js';
+import { LetterGuessLadder } from './home-letter-ladder.js';
 import { SummitBattleCards } from './home-summit-cards.js';
-import { presetForGameId } from '@encore/game-glyph';
 import { fetchAuthMeta, getAuthUser, signOut } from '../lib/auth.js';
 import { fetchGameCatalogue, hasGameCatalogue } from '../lib/catalogue.js';
 import {
@@ -233,47 +234,6 @@ function KeepOutTape({ label }: { label: string }) {
   );
 }
 
-function LetterGuessTile({
-  entry,
-  index,
-  unlocked,
-}: {
-  entry: PlayerCatalogEntry;
-  index: number;
-  unlocked: boolean;
-}) {
-  const boards = presetForGameId(entry.id)?.boardCount ?? 1;
-  const soonLabel = entry.status === 'beta' ? 'BETA' : 'COMING SOON';
-  const soonAnnounce = entry.status === 'beta' ? 'Beta' : 'Coming soon';
-
-  return (
-    <li
-      className={`home-letter-tile encore-enter--fast${unlocked ? '' : ' home-letter-tile--soon'}`}
-      style={enterDelay(index)}
-      aria-disabled={unlocked ? undefined : true}
-      aria-label={unlocked ? undefined : `${entry.displayName}, ${soonAnnounce}`}
-    >
-      {!unlocked ? <KeepOutTape label={soonLabel} /> : null}
-      <div className="home-letter-tile__copy">
-        <h3 className="home-letter-tile__name">{entry.displayName}</h3>
-        <p className="home-letter-tile__meta">{boards}x boards</p>
-      </div>
-      {unlocked ? (
-        <div className="home-letter-tile__links">
-          <Link className="home-letter-tile__link encore-focus-ring" to={`/${entry.id}`}>
-            Daily
-          </Link>
-          <Link className="home-letter-tile__link encore-focus-ring" to={`/${entry.id}/practice`}>
-            Practice
-          </Link>
-        </div>
-      ) : (
-        <span className="home-game-row__status home-game-row__status--sr">{soonAnnounce}</span>
-      )}
-    </li>
-  );
-}
-
 function GameRow({
   entry,
   index,
@@ -434,16 +394,10 @@ export function Home() {
             let content: ReactNode;
             if (family.id === 'letter-guess') {
               content = (
-                <ul className="home-letter-grid">
-                  {entries.map((entry, index) => (
-                    <LetterGuessTile
-                      key={entry.id}
-                      entry={entry}
-                      index={index}
-                      unlocked={unlocked(entry)}
-                    />
-                  ))}
-                </ul>
+                <>
+                  <GlyphPassportStrip />
+                  <LetterGuessLadder entries={entries} unlocked={unlocked} />
+                </>
               );
             } else if (family.id === 'pokemon-battle') {
               content = (
