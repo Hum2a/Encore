@@ -9,6 +9,7 @@ import {
   ARCHIVE_MARK_SHORT,
   monthGrid,
   shiftMonth,
+  summitArchiveJumpTargets,
   summitArchiveMarks,
   type DayMark,
   type DayStatus,
@@ -49,6 +50,7 @@ export function SummitArchive({ game }: { game: string }) {
   const today = utcTodayIso();
   const yesterday = addUtcDays(today, -1);
   const [month, setMonth] = useState(yesterday.slice(0, 7));
+  const [viewTier, setViewTier] = useState<'easy' | 'medium' | 'hard'>(prefs.tier);
   const [marks, setMarks] = useState<Map<string, DayMark>>(new Map());
   const [epoch, setEpoch] = useState(getProgressEpoch);
 
@@ -57,20 +59,31 @@ export function SummitArchive({ game }: { game: string }) {
     let cancelled = false;
     listAllPlayStates()
       .then((rows) => {
-        if (!cancelled) setMarks(summitArchiveMarks(game, rows, prefs.tier));
+        if (!cancelled) setMarks(summitArchiveMarks(game, rows, viewTier));
       })
       .catch(() => undefined);
     return () => {
       cancelled = true;
     };
-  }, [game, epoch, prefs.tier]);
+  }, [game, epoch, viewTier]);
 
   const weeks = useMemo(() => monthGrid(month), [month]);
   const unfinished = [...marks.entries()]
     .filter(([date, mark]) => mark.status === 'unfinished' && date <= yesterday)
     .map(([date]) => date)
     .sort();
+  const jump = summitArchiveJumpTargets(marks, yesterday);
   const latestMonth = yesterday.slice(0, 7);
+
+  const jumpTo = (date: string) => {
+    setMonth(date.slice(0, 7));
+    requestAnimationFrame(() => {
+      document.querySelector(`[data-archive-date="${date}"]`)?.scrollIntoView({
+        block: 'nearest',
+        behavior: 'smooth',
+      });
+    });
+  };
 
   return (
     <SummitSkinProvider skinId={prefs.skin}>
@@ -112,7 +125,44 @@ export function SummitArchive({ game }: { game: string }) {
           </section>
         ) : null}
 
+        {jump.firstUnfinished || jump.firstLoss ? (
+          <section className="summit-archive__jump" aria-label="Jump in the archive">
+            {jump.firstUnfinished ? (
+              <button
+                type="button"
+                className="summit-button summit-button--quiet encore-focus-ring"
+                onClick={() => jumpTo(jump.firstUnfinished!)}
+              >
+                First unfinished ({jump.firstUnfinished})
+              </button>
+            ) : null}
+            {jump.firstLoss ? (
+              <button
+                type="button"
+                className="summit-button summit-button--quiet encore-focus-ring"
+                onClick={() => jumpTo(jump.firstLoss!)}
+              >
+                First loss ({jump.firstLoss})
+              </button>
+            ) : null}
+          </section>
+        ) : null}
+
         <section className="summit-archive__calendar" aria-labelledby="summit-archive-month">
+          <fieldset className="summit-archive__tier">
+            <legend>Marks for tier</legend>
+            {(['easy', 'medium', 'hard'] as const).map((tier) => (
+              <label key={tier}>
+                <input
+                  type="radio"
+                  name="summit-archive-tier"
+                  checked={viewTier === tier}
+                  onChange={() => setViewTier(tier)}
+                />{' '}
+                {tier === 'easy' ? 'Easy' : tier === 'hard' ? 'Hard' : 'Medium'}
+              </label>
+            ))}
+          </fieldset>
           <div className="summit-archive__monthbar">
             <button
               type="button"
@@ -166,6 +216,7 @@ export function SummitArchive({ game }: { game: string }) {
                       <td key={date}>
                         <Link
                           to={`/${game}/d/${date}`}
+                          data-archive-date={date}
                           className={`summit-archive__day encore-focus-ring${mark ? ` summit-archive__day--${mark.status}` : ''}`}
                           aria-label={dayLabel(date, mark)}
                         >
@@ -184,8 +235,9 @@ export function SummitArchive({ game }: { game: string }) {
             </tbody>
           </table>
           <p className="summit-archive__legend">
-            W won, L lost, D draw, - voided, ... unfinished. Marks come from this device (and your
-            account when signed in).
+            W won, L lost, D draw, - voided, ... unfinished (resume). Voided means no official
+            result (engine or save mismatch). Unfinished means a battle is still open on this
+            device. Marks use the tier filter above (and sync when signed in).
           </p>
         </section>
       </main>

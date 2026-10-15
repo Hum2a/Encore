@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { BetaLockedNotice } from '../components/beta-locked.js';
 import { SummitContent } from '../components/summit-content.js';
+import { summitPracticeNeedsPicker } from '../games/summit/practice-presets.js';
 import { isSummitGameId } from '../games/registry.js';
 import { challengeTarget, parseChallenge } from '../lib/summit-challenge.js';
 import { utcTodayIso } from '../lib/play-state-db.js';
@@ -14,7 +15,23 @@ export function DailyGame() {
 }
 
 export function PracticeGame() {
+  const { game = '' } = useParams();
   const [params] = useSearchParams();
+  if (isSummitGameId(game) && summitPracticeNeedsPicker(params)) {
+    return (
+      <Suspense
+        fallback={
+          <p className="p-8 encore-enter--soft" role="status">
+            Loading practice…
+          </p>
+        }
+      >
+        <SummitContent game={game}>
+          <SummitPracticePicker gameId={game} />
+        </SummitContent>
+      </Suspense>
+    );
+  }
   const token = params.get('token') ?? params.get('seed') ?? 'practice';
   return <GameHost key={token} mode="practice" />;
 }
@@ -127,6 +144,12 @@ export function Dex() {
 
 const SummitSandbox = lazy(() =>
   import('../games/summit/sandbox-page.js').then((m) => ({ default: m.SummitSandbox })),
+);
+
+const SummitPracticePicker = lazy(() =>
+  import('../games/summit/summit-practice-picker.js').then((m) => ({
+    default: m.SummitPracticePicker,
+  })),
 );
 
 /** `/:game/sandbox`: Summit free battles (never recorded; Premium when billing is on). */

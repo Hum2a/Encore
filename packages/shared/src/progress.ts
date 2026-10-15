@@ -9,6 +9,8 @@ const nonNegInt = z
 export const catalogueCompletionSchema = z.object({
   completedAt: z.string().min(1),
   bestTimeMs: nonNegInt,
+  /** Summit trials: best Battle Score on a win (optional for grid catalogues). */
+  bestBattleScore: nonNegInt.optional(),
 });
 export type CatalogueCompletion = z.infer<typeof catalogueCompletionSchema>;
 
@@ -42,6 +44,14 @@ export function mergeCatalogueProgress(
       completed[token] = {
         completedAt: prev.completedAt < entry.completedAt ? prev.completedAt : entry.completedAt,
         bestTimeMs: Math.min(prev.bestTimeMs, entry.bestTimeMs),
+        ...(prev.bestBattleScore !== undefined || entry.bestBattleScore !== undefined
+          ? {
+              bestBattleScore: Math.max(
+                prev.bestBattleScore ?? 0,
+                entry.bestBattleScore ?? 0,
+              ),
+            }
+          : {}),
       };
     }
   }

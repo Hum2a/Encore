@@ -1,8 +1,11 @@
 import { practiceSeed, type AnyGameModule } from '@encore/engine-core';
 import {
   battlePayload,
+  battleScore,
+  generateSummitPractice,
   practiceToday,
   puzzleProblem,
+  resultFromState,
   summitContent,
   isSummitTier,
   toJournal,
@@ -79,6 +82,22 @@ export const summitHostHooks: Partial<GameHostAdapter> = {
       );
       return { puzzle, solution: mod.solve(puzzle, 1)[0] ?? null };
     }
+    if (
+      mode === 'practice' &&
+      searchParams.get('preset') === 'counter-types' &&
+      !(practiceToken && isCuratedCatalogueToken(practiceToken))
+    ) {
+      const generated = generateSummitPractice(
+        summitContent,
+        gameId,
+        practiceSeed(gameId, token),
+        'role-balanced',
+      );
+      const puzzle = isSummitTier(difficulty)
+        ? withTier(generated.puzzle, difficulty)
+        : generated.puzzle;
+      return { puzzle, solution: mod.solve(puzzle, 1)[0] ?? null };
+    }
     if ((mode === 'daily' || mode === 'archive') && date) {
       const encoded = await fetchDailyOverride(gameId, mode, date, 'medium');
       return encoded ? fromEncoded(mod, encoded, difficulty) : null;
@@ -86,7 +105,12 @@ export const summitHostHooks: Partial<GameHostAdapter> = {
     return null;
   },
   completionExtras(state) {
-    const battle = battlePayload(state as SummitPlayState);
-    return battle ? { battle } : null;
+    const play = state as SummitPlayState;
+    const battle = battlePayload(play);
+    if (!battle) return null;
+    const result = resultFromState(play);
+    const catalogueBestScore =
+      result && play.outcome === 'won' ? battleScore(result).score : undefined;
+    return catalogueBestScore !== undefined ? { battle, catalogueBestScore } : { battle };
   },
 };

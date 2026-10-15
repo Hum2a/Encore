@@ -163,3 +163,27 @@ export function shiftMonth(month: string, delta: number): string {
   const d = new Date(Date.UTC(year, m - 1 + delta, 1));
   return d.toISOString().slice(0, 7);
 }
+
+/** Earliest archive day (through `through`) matching a status, in UTC date order. */
+export function summitArchiveFirstDate(
+  marks: Map<string, DayMark>,
+  through: string,
+  status: DayStatus,
+): string | null {
+  let found: string | null = null;
+  for (const [date, mark] of marks) {
+    if (date > through || mark.status !== status) continue;
+    if (!found || date < found) found = date;
+  }
+  return found;
+}
+
+export function summitArchiveJumpTargets(
+  marks: Map<string, DayMark>,
+  through: string,
+): { firstUnfinished: string | null; firstLoss: string | null } {
+  return {
+    firstUnfinished: summitArchiveFirstDate(marks, through, 'unfinished'),
+    firstLoss: summitArchiveFirstDate(marks, through, 'lost'),
+  };
+}

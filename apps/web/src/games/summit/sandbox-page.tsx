@@ -26,6 +26,12 @@ import { SummitSkinProvider } from './slots/index.js';
 import { useSkin } from './slots/registry.js';
 import { useBattle } from './use-battle.js';
 import { sandboxAccess, type SandboxAccess } from './summit-helpers.js';
+import {
+  deleteSandboxTeam,
+  listSandboxTeams,
+  saveSandboxTeam,
+  type SavedSandboxTeam,
+} from './sandbox-teams.js';
 import { useBattleFeedback } from './use-battle-feedback.js';
 
 type Pip = 'standing' | 'down' | 'unknown';
@@ -193,7 +199,25 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
   // v2: hand-built Gen 3 sets join the pool for this battle.
   const [custom, setCustom] = useState<CompiledSet[]>([]);
   const [building, setBuilding] = useState(false);
+  const [savedTeams, setSavedTeams] = useState<SavedSandboxTeam[]>(() => listSandboxTeams());
+  const [teamName, setTeamName] = useState('');
   const canBuild = pool.ruleset === CUSTOM_SET_RULESET;
+
+  const loadSaved = (team: SavedSandboxTeam) => {
+    setPoolRef(team.poolRef);
+    setPicks([...team.setIds]);
+    setCustom([...team.custom]);
+    setBuilding(false);
+    setModifiers(new Set());
+  };
+
+  const onSaveTeam = () => {
+    const name = teamName.trim();
+    if (!name || picks.length !== 6) return;
+    saveSandboxTeam({ name, poolRef, setIds: [...picks], custom: [...custom] });
+    setSavedTeams(listSandboxTeams());
+    setTeamName('');
+  };
 
   const config = (): SandboxConfig => ({
     pool: poolRef,
@@ -324,6 +348,68 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
             }}
           />
         </Suspense>
+      ) : null}
+      {picks.length === 6 ? (
+        <section className="summit-sandbox__saved" aria-labelledby="summit-sandbox-save-title">
+          <h2 id="summit-sandbox-save-title" className="summit-section-title">
+            Save this team
+          </h2>
+          <p className="summit-sandbox__saved-lede">
+            Stored on this device only. Saved teams are never uploaded.
+          </p>
+          <div className="summit-sandbox__saved-row">
+            <label>
+              Name
+              <input
+                className="encore-focus-ring"
+                type="text"
+                maxLength={48}
+                value={teamName}
+                onChange={(e) => setTeamName(e.target.value)}
+                placeholder="My six"
+              />
+            </label>
+            <button
+              type="button"
+              className="summit-button summit-button--quiet encore-focus-ring"
+              disabled={!teamName.trim()}
+              onClick={onSaveTeam}
+            >
+              Save locally
+            </button>
+          </div>
+        </section>
+      ) : null}
+      {savedTeams.length ? (
+        <section className="summit-sandbox__saved" aria-labelledby="summit-sandbox-teams-title">
+          <h2 id="summit-sandbox-teams-title" className="summit-section-title">
+            Saved teams
+          </h2>
+          <ul className="summit-sandbox__saved-list">
+            {savedTeams.map((team) => (
+              <li key={team.id}>
+                <span>{team.name}</span>
+                <button
+                  type="button"
+                  className="summit-button summit-button--quiet encore-focus-ring"
+                  onClick={() => loadSaved(team)}
+                >
+                  Load
+                </button>
+                <button
+                  type="button"
+                  className="summit-button summit-button--quiet encore-focus-ring"
+                  onClick={() => {
+                    deleteSandboxTeam(team.id);
+                    setSavedTeams(listSandboxTeams());
+                  }}
+                >
+                  Delete
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
       ) : null}
       <div className="summit-sandbox__actions">
         <button

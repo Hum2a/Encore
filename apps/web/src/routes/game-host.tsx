@@ -762,11 +762,14 @@ export function GameHost({ mode }: { mode: GameMode }) {
         window.setTimeout(() => setCelebrating(false), 1200);
         const token = practiceTokenRef.current;
         if (token && host.catalogue) {
+          const catalogueBestScore =
+            typeof extras?.catalogueBestScore === 'number' ? extras.catalogueBestScore : undefined;
           void markCatalogueCompleted(
             game,
             catalogueVersionForGame(game),
             token,
             elapsedRef.current,
+            catalogueBestScore,
           ).catch(() => undefined);
         }
         void (playStartRef.current ?? Promise.resolve(playIdRef.current)).then((pid) => {

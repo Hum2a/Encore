@@ -24,6 +24,22 @@ describe('mergeCatalogueProgress', () => {
     expect(m.completed.t2?.bestTimeMs).toBe(1000);
     expect(m.bonus).toHaveLength(1);
   });
+
+  it('keeps the best battle score when present', () => {
+    const a = emptyCatalogueProgress();
+    a.completed.t1 = {
+      completedAt: '2026-01-01T00:00:00.000Z',
+      bestTimeMs: 5000,
+      bestBattleScore: 720,
+    };
+    const b = emptyCatalogueProgress();
+    b.completed.t1 = {
+      completedAt: '2026-01-02T00:00:00.000Z',
+      bestTimeMs: 6000,
+      bestBattleScore: 810,
+    };
+    expect(mergeCatalogueProgress(a, b).completed.t1?.bestBattleScore).toBe(810);
+  });
 });
 
 describe('pickPlayStateWinner', () => {

@@ -3,6 +3,7 @@ import {
   monthGrid,
   shiftMonth,
   sortTodayDashboardEntries,
+  summitArchiveJumpTargets,
   summitArchiveMarks,
   summitHasUnfinishedBattle,
   summitLeadHasProgress,
@@ -64,6 +65,23 @@ describe('shiftMonth', () => {
   it('crosses year boundaries', () => {
     expect(shiftMonth('2026-01', -1)).toBe('2025-12');
     expect(shiftMonth('2026-12', 1)).toBe('2027-01');
+  });
+});
+
+describe('summitArchiveJumpTargets', () => {
+  it('finds the earliest unfinished and loss through a cutoff date', () => {
+    const marks = summitArchiveMarks('summit', [
+      { key: 'summit:daily:2026-11-05:medium', value: save('over', 'lost') },
+      { key: 'summit:daily:2026-11-10:medium', value: save('battle') },
+      { key: 'summit:daily:2026-11-03:medium', value: save('over', 'lost') },
+      { key: 'summit:daily:2026-11-08:medium', value: save('battle') },
+    ]);
+    expect(summitArchiveJumpTargets(marks, '2026-11-30')).toEqual({
+      firstUnfinished: '2026-11-08',
+      firstLoss: '2026-11-03',
+    });
+    expect(summitArchiveJumpTargets(marks, '2026-11-04').firstLoss).toBe('2026-11-03');
+    expect(summitArchiveJumpTargets(marks, '2026-11-04').firstUnfinished).toBeNull();
   });
 });
 

@@ -22,7 +22,7 @@ import { fetchEntitlement } from '../lib/billing-api.js';
 import { enterDelay } from '../lib/enter-delay.js';
 import { hasPlayState, playStateKey } from '../lib/play-state-db.js';
 import { BetaLockedNotice } from '../components/beta-locked.js';
-import { listPlayerGames } from '../games/registry.js';
+import { isSummitGameId, listPlayerGames } from '../games/registry.js';
 import { useCatalogAccess } from '../lib/beta-access.js';
 import { useProgressEpoch } from '../lib/use-progress-epoch.js';
 
@@ -49,6 +49,7 @@ export function CataloguePage() {
   const displayName =
     listPlayerGames().find((g) => g.id === game)?.displayName ??
     game.charAt(0).toUpperCase() + game.slice(1);
+  const showBattleScore = isSummitGameId(game);
   const [catalog, setCatalog] = useState<CatalogueFile | null>(null);
   const [progress, setProgress] = useState<CatalogueProgress | null>(null);
   const [inProgress, setInProgress] = useState<Record<string, boolean>>({});
@@ -336,7 +337,9 @@ export function CataloguePage() {
         {pageItems.map((puzzle, index) => {
           const done = Boolean(progress.completed[puzzle.token]);
           const mid = inProgress[puzzle.token] && !done;
-          const best = progress.completed[puzzle.token]?.bestTimeMs;
+          const completion = progress.completed[puzzle.token];
+          const best = completion?.bestTimeMs;
+          const bestScore = completion?.bestBattleScore;
           const ranksHref = `/${game}/leaderboard?board=catalogue&token=${encodeURIComponent(puzzle.token)}&catalogVersion=${encodeURIComponent(catalogueVersion(game))}&difficulty=${encodeURIComponent(puzzle.difficulty)}`;
           return (
             <li
@@ -357,7 +360,9 @@ export function CataloguePage() {
                 </span>
                 <span className="catalogue__status">
                   {done
-                    ? `Cleared${best != null ? ` · ${formatMs(best)}` : ''}`
+                    ? showBattleScore
+                      ? `Cleared${bestScore != null ? ` · best ${bestScore}` : ''}${best != null ? ` · ${formatMs(best)}` : ''}`
+                      : `Cleared${best != null ? ` · ${formatMs(best)}` : ''}`
                     : mid
                       ? 'In progress'
                       : 'New'}

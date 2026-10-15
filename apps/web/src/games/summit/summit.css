@@ -1059,6 +1059,92 @@
 .summit-archive__day--void {
   color: var(--summit-muted);
 }
+.summit-archive__jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+.summit-archive__tier {
+  border: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  font-size: 0.9rem;
+}
+.summit-archive__tier legend {
+  font-weight: 600;
+  margin-right: 0.25rem;
+}
+
+.summit-practice-picker {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2.5rem;
+  display: grid;
+  gap: 1.25rem;
+}
+.summit-practice-picker__title {
+  font-family: var(--summit-font-display);
+  margin: 0;
+}
+.summit-practice-picker__lede {
+  margin: 0;
+  color: var(--summit-muted);
+}
+.summit-practice-picker__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.summit-practice-picker__card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--encore-radius-md, 12px);
+  border: 1px solid var(--summit-border);
+  text-decoration: none;
+  color: inherit;
+}
+.summit-practice-picker__card strong {
+  font-size: 1.05rem;
+}
+.summit-practice-picker__card span {
+  font-size: 0.9rem;
+  color: var(--summit-muted);
+}
+
+.summit-sandbox__saved {
+  margin-top: 1rem;
+}
+.summit-sandbox__saved-lede {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--summit-muted);
+}
+.summit-sandbox__saved-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+.summit-sandbox__saved-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.summit-sandbox__saved-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
 
 /* Notices and credits (hub "About Summit") */
 .summit-credits {
