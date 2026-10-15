@@ -19,7 +19,13 @@ export {
   type GlyphPresetId,
 } from './presets.js';
 
-export { markGuess, keyboardMarks, keyboardPriority } from './mark.js';
+export {
+  markGuess,
+  keyboardMarks,
+  keyboardKeyStates,
+  keyboardPriority,
+  type KeyboardKeyState,
+} from './mark.js';
 export {
   violatesHardMode,
   findHardModeViolation,
@@ -30,6 +36,12 @@ export {
 } from './hard-mode.js';
 export { initPlay, applyMove, isSolved, isFailed } from './play.js';
 export { generatePuzzle, pickAnswers } from './generate.js';
+export {
+  ANSWER_DIVERSITY_THRESHOLD,
+  answerDiversityScore,
+  improveAnswerChemistry,
+  vowelSignature,
+} from './answer-chemistry.js';
 export { encode, decode } from './encode.js';
 export {
   ANSWER_WORDS,

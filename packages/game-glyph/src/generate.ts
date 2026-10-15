@@ -1,5 +1,10 @@
 import type { Difficulty, GenerateOptions, Generated, Rng } from '@encore/engine-core';
 import { makeRng } from '@encore/engine-core';
+import {
+  ANSWER_DIVERSITY_THRESHOLD,
+  answerDiversityScore,
+  improveAnswerChemistry,
+} from './answer-chemistry.js';
 import { answersForDifficulty } from './dictionary/lists.js';
 import type { GlyphPreset } from './presets.js';
 import {
@@ -9,13 +14,28 @@ import {
   type GlyphSolution,
 } from './types.js';
 
+/**
+ * Draw `count` unique answers from the difficulty band.
+ *
+ * Stream: one Fisher-Yates shuffle of the band. For `count > 1`, if the naive
+ * slice scores below {@link ANSWER_DIVERSITY_THRESHOLD}, later boards may be
+ * swapped via {@link improveAnswerChemistry} (further `rng.pick` draws only in
+ * that case). Classic and diverse multi-board naive picks consume no extra RNG.
+ */
 export function pickAnswers(rng: Rng, difficulty: Difficulty, count: number): string[] {
   const pool = answersForDifficulty(difficulty);
   if (pool.length < count) {
     throw new Error(`Glyph answer band ${difficulty} has ${pool.length} words; need ${count}`);
   }
   const shuffled = rng.shuffle(pool);
-  return shuffled.slice(0, count);
+  const naive = shuffled.slice(0, count);
+  if (count <= 1) return naive;
+
+  if (answerDiversityScore(naive) >= ANSWER_DIVERSITY_THRESHOLD) {
+    return naive;
+  }
+
+  return improveAnswerChemistry(rng, naive, shuffled.slice(count));
 }
 
 export function generatePuzzle(

@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
+import { makeRng } from '@encore/engine-core';
+import {
+  ANSWER_DIVERSITY_THRESHOLD,
+  answerDiversityScore,
+  improveAnswerChemistry,
+  vowelSignature,
+} from './answer-chemistry.js';
 import { ANSWER_DENYLIST, ANSWER_WORDS, VALIDITY_WORDS, isValidGuess } from './dictionary/lists.js';
 import { decode, encode } from './encode.js';
+import { pickAnswers } from './generate.js';
 import {
   createGlyphModule,
   glyphDuoGameModule,
@@ -9,13 +17,14 @@ import {
   glyphTrioGameModule,
   GLYPH_MODULES,
 } from './glyph-game-module.js';
+import { GENERATOR_VERSION } from './types.js';
 import {
   findHardModeViolation,
   hardModeHintsForBoard,
   unmetPresentLetters,
   violatesHardMode,
 } from './hard-mode.js';
-import { markGuess } from './mark.js';
+import { keyboardKeyStates, keyboardMarks, markGuess } from './mark.js';
 import { validateGlyphOverride } from './override.js';
 import { applyMove, initPlay, isFailed, isSolved } from './play.js';
 import { GLYPH_GAME_IDS, GLYPH_PRESETS, isGlyphGameId } from './presets.js';
@@ -120,6 +129,83 @@ describe('markGuess', () => {
       'correct',
     ]);
     expect(markGuess('GLYPH', 'CRANE')).toEqual(['absent', 'absent', 'absent', 'absent', 'absent']);
+  });
+});
+
+describe('keyboardKeyStates (conflict aggregation)', () => {
+  it('returns optimistic best marks when boards agree', () => {
+    const boards = [
+      {
+        solved: false,
+        marks: [['correct', 'absent', 'present', 'absent', 'absent'] as const],
+      },
+      {
+        solved: false,
+        marks: [['correct', 'absent', 'present', 'absent', 'absent'] as const],
+      },
+    ];
+    expect(keyboardKeyStates(['CRANE'], boards).C).toBe('correct');
+    expect(keyboardKeyStates(['CRANE'], boards).A).toBe('present');
+    expect(keyboardKeyStates(['CRANE'], boards).R).toBe('absent');
+    expect(keyboardMarks(['CRANE'], boards).C).toBe('correct');
+  });
+
+  it('flags conflict when unsolved boards disagree on a letter', () => {
+    // Board 0: C correct; board 1: C absent (different answers).
+    const boards = [
+      {
+        solved: false,
+        marks: [['correct', 'absent', 'absent', 'absent', 'absent'] as const],
+      },
+      {
+        solved: false,
+        marks: [['absent', 'absent', 'absent', 'absent', 'absent'] as const],
+      },
+    ];
+    const keys = keyboardKeyStates(['CRANE'], boards);
+    expect(keys.C).toBe('conflict');
+    expect(keys.R).toBe('absent');
+  });
+
+  it('flags present vs correct as conflict', () => {
+    const boards = [
+      {
+        solved: false,
+        marks: [['correct', 'absent', 'absent', 'absent', 'absent'] as const],
+      },
+      {
+        solved: false,
+        marks: [['present', 'absent', 'absent', 'absent', 'absent'] as const],
+      },
+    ];
+    expect(keyboardKeyStates(['CRANE'], boards).C).toBe('conflict');
+  });
+
+  it('ignores solved boards when detecting conflict', () => {
+    const boards = [
+      {
+        solved: true,
+        marks: [['correct', 'correct', 'correct', 'correct', 'correct'] as const],
+      },
+      {
+        solved: false,
+        marks: [['absent', 'absent', 'absent', 'absent', 'absent'] as const],
+      },
+    ];
+    // Only one unsolved board → no conflict; C is absent there.
+    expect(keyboardKeyStates(['CRANE'], boards).C).toBe('absent');
+  });
+
+  it('falls back to optimistic marks on classic single-board', () => {
+    const boards = [
+      {
+        solved: false,
+        marks: [['correct', 'absent', 'present', 'absent', 'absent'] as const],
+      },
+    ];
+    expect(keyboardKeyStates(['CRANE'], boards)).toEqual(
+      keyboardMarks(['CRANE'], boards),
+    );
   });
 });
 
@@ -417,7 +503,7 @@ describe('validateGlyphOverride', () => {
     expect(result.ok).toBe(true);
     if (result.ok) {
       expect(result.answers).toEqual(['CRANE', 'SLATE']);
-      expect(result.encoded.startsWith('G3|5|2|7|2|')).toBe(true);
+      expect(result.encoded.startsWith('G4|5|2|7|2|')).toBe(true);
     }
   });
 

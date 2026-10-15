@@ -1,5 +1,11 @@
 import type { GlyphMark } from './types.js';
 
+/** On-screen key state: a single mark, or conflict across unsolved boards. */
+export type KeyboardKeyState = GlyphMark | 'conflict';
+
+type BoardMarks = { readonly marks: readonly (readonly GlyphMark[])[] };
+type BoardWithSolved = BoardMarks & { readonly solved: boolean };
+
 /**
  * Two-pass letter marks: lock correct positions first, then assign present
  * from remaining answer counts. Public-domain Mastermind-style marking.
@@ -41,9 +47,10 @@ export function keyboardPriority(current: GlyphMark | undefined, next: GlyphMark
   return rank[next] > rank[current] ? next : current;
 }
 
+/** Best mark per letter across the given boards (optimistic merge). */
 export function keyboardMarks(
   guesses: readonly string[],
-  boards: readonly { marks: readonly (readonly GlyphMark[])[] }[],
+  boards: readonly BoardMarks[],
 ): Record<string, GlyphMark> {
   const out: Record<string, GlyphMark> = {};
   for (const board of boards) {
@@ -58,6 +65,50 @@ export function keyboardMarks(
         out[ch] = keyboardPriority(out[ch], mark);
       }
     }
+  }
+  return out;
+}
+
+/**
+ * Keyboard key states for multi-board play. When a letter's best mark on one
+ * unsolved board disagrees with another (e.g. correct vs absent), the key is
+ * `conflict`. Solved boards do not participate in conflict detection; letters
+ * seen only on solved boards keep their optimistic best mark.
+ */
+export function keyboardKeyStates(
+  guesses: readonly string[],
+  boards: readonly BoardWithSolved[],
+): Record<string, KeyboardKeyState> {
+  const unsolved = boards.filter((b) => !b.solved);
+  const out: Record<string, KeyboardKeyState> = {};
+
+  if (unsolved.length >= 2) {
+    const perBoard = unsolved.map((board) => keyboardMarks(guesses, [board]));
+    const letters = new Set<string>();
+    for (const marks of perBoard) {
+      for (const ch of Object.keys(marks)) letters.add(ch);
+    }
+    for (const ch of letters) {
+      const distinct = new Set<GlyphMark>();
+      for (const marks of perBoard) {
+        const mark = marks[ch];
+        if (mark) distinct.add(mark);
+      }
+      if (distinct.size > 1) {
+        out[ch] = 'conflict';
+      } else {
+        const only = distinct.values().next().value;
+        if (only) out[ch] = only;
+      }
+    }
+  } else if (unsolved.length === 1) {
+    Object.assign(out, keyboardMarks(guesses, unsolved));
+  }
+
+  // Letters marked only on solved boards (or classic single-board) still show.
+  const fallback = keyboardMarks(guesses, boards);
+  for (const [ch, mark] of Object.entries(fallback)) {
+    if (!(ch in out)) out[ch] = mark;
   }
   return out;
 }

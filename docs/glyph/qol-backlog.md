@@ -57,13 +57,13 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | Id | Item | Size | Status | Notes |
 | ---- | ---- | ---- | ------ | ----- |
 | U01 | Cold-board cue (fewest greens / most unknown) | S | DONE | Multi-board only; `glyph-grid--cold` |
-| U02 | Keyboard conflict states when marks disagree across boards | M | TODO | Aggregate + conflict CSS |
-| U03 | Compact Hex/Octo layout (2xN / scroll-snap, density fix) | M | TODO | |
+| U02 | Keyboard conflict states when marks disagree across boards | M | DONE | `keyboardKeyStates` + `.glyph-key--conflict` |
+| U03 | Compact Hex/Octo layout (2xN / scroll-snap, density fix) | M | DONE | `.glyph-boards--6/7/8` 2xN + scroll-snap |
 | U04 | Hard-mode draft ghost (required letters as faint slots) | S | DONE | Faint correct-slot ghosts + unmet present cue |
 | U05 | Hard-mode reject coaching with specific letter/slot copy | S | DONE | `glyph-copy.ts` + `findHardModeViolation` |
 | U06 | Live-region: board N solved / K remain | S | DONE | Existing `.glyph-live` polite region |
 | U07 | First-run Duo tutorial (one teach moment) | M | TODO | Pref dismiss |
-| U08 | Pin/focus one unsolved board on Hex+ | M | TODO | Guesses still hit all unsolved |
+| U08 | Pin/focus one unsolved board on Hex+ | M | DONE | Click/tap pin; prefs via `encore:glyph-pin-board` |
 | U09 | Result narrative: which board was the killer | S | DONE | `glyphKillerNarrative` via `resultProps.narrative` |
 
 ### Share
@@ -78,7 +78,7 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | ---- | ---- | ---- | ------ | ----- |
 | D01 | Linked-answer daily mode (shared letter or staff-linked set) | M | TODO | Overrides + optional helper |
 | D02 | Surface override `note` / light theme label in admin + optional player eyebrow | S | TODO | Piggyback `note` first |
-| D03 | Multi-board answer chemistry (prefer complementary letter coverage) | M | TODO | Pure RNG; version bump only if needed |
+| D03 | Multi-board answer chemistry (prefer complementary letter coverage) | M | DONE | `answer-chemistry.ts`; GENERATOR_VERSION 4 |
 | D04 | Easy-band opener friendliness pass | S | TODO | After D03; version if lists change |
 
 ### Practice / learning
@@ -108,6 +108,13 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 
 ## Log
 
+- 2026-10-15 (manager, Wave 2): U02/U03/U08/D03 - keyboard conflicts, Hex/Octo
+  density + pin, multi-board answer chemistry (`answer-chemistry.ts`) with
+  GENERATOR_VERSION 4 (naive path preserved when diversity is high).
+- 2026-10-15: U02/U03/U08 - keyboard conflict aggregation (`keyboardKeyStates` +
+  `.glyph-key--conflict`), Hex/Octo 2xN scroll-snap density
+  (`.glyph-boards--6/7/8`), and Hex+ pin focus (`.glyph-grid--pinned`, local
+  pref `encore:glyph-pin-board`; guesses still hit all unsolved) (wave2-board).
 - 2026-10-15: U04/U05 - hard-mode draft ghosts (correct-slot faint tiles + unmet
   present cue) and specific reject coaching via `findHardModeViolation` /
   `glyphHardModeCoach` (wave1-hard).

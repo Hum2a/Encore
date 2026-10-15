@@ -1,3 +1,4 @@
+import { keyboardKeyStates } from '@encore/game-glyph';
 import { describe, expect, it } from 'vitest';
 import { glyphHardModeCoach, glyphRejectCopy } from './glyph-copy.js';
 
@@ -20,5 +21,24 @@ describe('glyphRejectCopy', () => {
     expect(glyphRejectCopy('hard', 5, { kind: 'present', letter: 'A' })).toBe(
       'Hard mode: reuse A',
     );
+  });
+});
+
+describe('glyph keyboard conflict wiring', () => {
+  it('exposes conflict state for disagreeing unsolved boards', () => {
+    const keys = keyboardKeyStates(
+      ['CRANE'],
+      [
+        {
+          solved: false,
+          marks: [['correct', 'absent', 'absent', 'absent', 'absent']],
+        },
+        {
+          solved: false,
+          marks: [['absent', 'absent', 'absent', 'absent', 'absent']],
+        },
+      ],
+    );
+    expect(keys.C).toBe('conflict');
   });
 });

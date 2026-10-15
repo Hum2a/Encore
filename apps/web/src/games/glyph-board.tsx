@@ -1,12 +1,22 @@
 import {
   coldBoardIndex,
-  keyboardMarks,
+  hardModeHintsForBoard,
+  keyboardKeyStates,
+  unmetPresentLetters,
   type GlyphMark,
   type GlyphMove,
   type GlyphPlayState,
   type GlyphPuzzle,
+  type KeyboardKeyState,
 } from '@encore/game-glyph';
-import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type MouseEvent,
+} from 'react';
 import { glyphRejectCopy } from './glyph-copy.js';
 import type { GameBoardProps } from './registry.js';
 
@@ -19,13 +29,14 @@ const ROWS: readonly (readonly string[])[] = [
 const SHAKE_MS = 400;
 const FLIP_MS = 450;
 const FLIP_STAGGER_MS = 80;
+const PIN_STORAGE_KEY = 'encore:glyph-pin-board';
 
 function isTypingTarget(el: EventTarget | null): boolean {
   if (!(el instanceof HTMLElement)) return false;
   return el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable;
 }
 
-function tileClass(mark: GlyphMark | 'empty' | 'draft', assistive: boolean, flip: boolean): string {
+function tileClass(mark: GlyphMark | 'empty' | 'draft' | 'ghost', assistive: boolean, flip: boolean): string {
   const base = `glyph-tile glyph-tile--${mark}`;
   const extra = [assistive ? 'glyph-tile--assistive' : '', flip ? 'glyph-tile--flip' : '']
     .filter(Boolean)
@@ -33,8 +44,33 @@ function tileClass(mark: GlyphMark | 'empty' | 'draft', assistive: boolean, flip
   return extra ? `${base} ${extra}` : base;
 }
 
+function keyClass(mark: KeyboardKeyState | undefined): string {
+  const base = 'glyph-key encore-focus-ring';
+  return mark ? `${base} glyph-key--${mark}` : base;
+}
+
 function solvedBoardMask(boards: GlyphPlayState['boards']): boolean[] {
   return boards.map((b) => b.solved);
+}
+
+function loadPinnedBoardPref(): number | null {
+  try {
+    const raw = localStorage.getItem(PIN_STORAGE_KEY);
+    if (raw == null || raw === '') return null;
+    const n = Number(raw);
+    return Number.isInteger(n) && n >= 0 ? n : null;
+  } catch {
+    return null;
+  }
+}
+
+function savePinnedBoardPref(index: number | null): void {
+  try {
+    if (index == null) localStorage.removeItem(PIN_STORAGE_KEY);
+    else localStorage.setItem(PIN_STORAGE_KEY, String(index));
+  } catch {
+    /* ignore quota / private mode */
+  }
 }
 
 export function GlyphBoard({
@@ -57,8 +93,12 @@ export function GlyphBoard({
   const prevSolved = useRef(solvedBoardMask(s.boards));
   const [shaking, setShaking] = useState(false);
   const [flippingRow, setFlippingRow] = useState<number | null>(null);
+  const [pinnedBoard, setPinnedBoard] = useState<number | null>(() =>
+    p.boardCount >= 6 ? loadPinnedBoardPref() : null,
+  );
 
-  const keys = useMemo(() => keyboardMarks(s.guesses, s.boards), [s.guesses, s.boards]);
+  const canPin = p.boardCount >= 6 && s.status === 'playing';
+  const keys = useMemo(() => keyboardKeyStates(s.guesses, s.boards), [s.guesses, s.boards]);
   const coldIdx = useMemo(() => coldBoardIndex(s), [s]);
   const lost = s.status === 'lost';
   const answers =
@@ -66,6 +106,16 @@ export function GlyphBoard({
       ? ((solution as { words?: string[] } | undefined)?.words ?? p.answers)
       : null;
   const rejectText = rejectReason ? glyphRejectCopy(rejectReason, p.wordLength) : '';
+
+  // Drop pin when the focused board solves or leaves the valid range.
+  useEffect(() => {
+    if (pinnedBoard == null) return;
+    const board = s.boards[pinnedBoard];
+    if (!board || board.solved || pinnedBoard >= p.boardCount) {
+      setPinnedBoard(null);
+      savePinnedBoardPref(null);
+    }
+  }, [p.boardCount, pinnedBoard, s.boards]);
 
   useEffect(() => {
     if (shakeToken === prevShake.current) return;
@@ -123,7 +173,7 @@ export function GlyphBoard({
   }, [p.boardCount, s.boards]);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
+    const onKey = (e: globalThis.KeyboardEvent) => {
       if (solved || lost || isTypingTarget(e.target)) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === 'Enter') {
@@ -150,6 +200,31 @@ export function GlyphBoard({
     event?.currentTarget.blur();
   };
 
+  const togglePin = (boardIdx: number) => {
+    if (!canPin || s.boards[boardIdx]?.solved) return;
+    setPinnedBoard((prev) => {
+      const next = prev === boardIdx ? null : boardIdx;
+      savePinnedBoardPref(next);
+      return next;
+    });
+  };
+
+  const onBoardKeyDown = (boardIdx: number, e: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (!canPin || s.boards[boardIdx]?.solved) return;
+    // Space toggles pin; Enter still submits via the window listener.
+    if (e.key === ' ') {
+      e.preventDefault();
+      e.stopPropagation();
+      togglePin(boardIdx);
+    }
+  };
+
+  const hasPin =
+    p.boardCount >= 6 &&
+    pinnedBoard != null &&
+    pinnedBoard < p.boardCount &&
+    !(s.boards[pinnedBoard]?.solved);
+
   return (
     <div
       className={`glyph-board${assistive ? ' glyph-board--assistive' : ''}${shaking ? ' glyph-board--shake' : ''}`}
@@ -158,19 +233,39 @@ export function GlyphBoard({
       <p className="glyph-reject" role="status">
         {rejectText}
       </p>
-      <div className={`glyph-boards glyph-boards--${p.boardCount}`}>
+      <div
+        className={`glyph-boards glyph-boards--${p.boardCount}${hasPin ? ' glyph-boards--has-pin' : ''}`}
+      >
         {s.boards.map((board, boardIdx) => {
           const isCold = coldIdx === boardIdx;
+          const isPinned = hasPin && pinnedBoard === boardIdx;
+          const pinable = canPin && !board.solved;
+          const hardHints =
+            s.hardMode && !board.solved && s.status === 'playing'
+              ? hardModeHintsForBoard(p.wordLength, s.guesses, board)
+              : null;
+          const unmetPresent =
+            hardHints && s.status === 'playing' && !board.solved
+              ? unmetPresentLetters(s.draft, hardHints.requiredPresent)
+              : [];
+          const labelParts =
+            p.boardCount === 1
+              ? ['Letter grid']
+              : [
+                  `Board ${boardIdx + 1} of ${p.boardCount}`,
+                  isCold ? 'coldest' : '',
+                  isPinned ? 'pinned' : '',
+                  pinable ? 'activate to pin focus' : '',
+                ].filter(Boolean);
           return (
             <div
               key={boardIdx}
-              className={`glyph-grid${board.solved ? ' glyph-grid--solved' : ''}${isCold ? ' glyph-grid--cold' : ''}`}
+              className={`glyph-grid${board.solved ? ' glyph-grid--solved' : ''}${isCold ? ' glyph-grid--cold' : ''}${isPinned ? ' glyph-grid--pinned' : ''}${pinable ? ' glyph-grid--pinable' : ''}`}
               role="group"
-              aria-label={
-                p.boardCount === 1
-                  ? 'Letter grid'
-                  : `Board ${boardIdx + 1} of ${p.boardCount}${isCold ? ', coldest' : ''}`
-              }
+              aria-label={labelParts.join(', ')}
+              tabIndex={pinable ? 0 : undefined}
+              onClick={pinable ? () => togglePin(boardIdx) : undefined}
+              onKeyDown={pinable ? (e) => onBoardKeyDown(boardIdx, e) : undefined}
             >
               {Array.from({ length: p.maxGuesses }, (_, row) => {
                 const submitted = board.marks[row];
@@ -184,11 +279,16 @@ export function GlyphBoard({
                   >
                     {Array.from({ length: p.wordLength }, (_, col) => {
                       const ch = letters[col] ?? '';
-                      const mark: GlyphMark | 'empty' | 'draft' = submitted
+                      let mark: GlyphMark | 'empty' | 'draft' | 'ghost' = submitted
                         ? (submitted[col] ?? 'absent')
                         : ch
                           ? 'draft'
                           : 'empty';
+                      let display = ch;
+                      if (isDraft && !ch && hardHints?.requiredCorrect[col]) {
+                        mark = 'ghost';
+                        display = hardHints.requiredCorrect[col]!;
+                      }
                       return (
                         <span
                           key={col}
@@ -198,15 +298,28 @@ export function GlyphBoard({
                               ? { ['--glyph-flip-delay' as string]: `${col * FLIP_STAGGER_MS}ms` }
                               : undefined
                           }
-                          aria-label={ch ? `${ch}, ${mark === 'draft' ? 'current' : mark}` : 'empty'}
+                          aria-label={
+                            display
+                              ? `${display}, ${mark === 'draft' ? 'current' : mark === 'ghost' ? 'required' : mark}`
+                              : 'empty'
+                          }
                         >
-                          {ch}
+                          {display}
                         </span>
                       );
                     })}
                   </div>
                 );
               })}
+              {unmetPresent.length > 0 ? (
+                <p className="glyph-hard-present" aria-label="Required letters still needed">
+                  {unmetPresent.map((ch, i) => (
+                    <span key={`${ch}-${i}`} className="glyph-hard-present__letter">
+                      {ch}
+                    </span>
+                  ))}
+                </p>
+              ) : null}
               {answers?.[boardIdx] && (lost || revealSolution) ? (
                 <p className="glyph-answer">{answers[boardIdx]}</p>
               ) : null}
@@ -251,9 +364,10 @@ export function GlyphBoard({
                 <button
                   key={key}
                   type="button"
-                  className={`glyph-key${mark ? ` glyph-key--${mark}` : ''} encore-focus-ring`}
+                  className={keyClass(mark)}
                   onClick={(event) => send({ type: 'type', letter: key }, event)}
                   disabled={solved || lost}
+                  aria-label={mark === 'conflict' ? `${key}, conflict across boards` : undefined}
                 >
                   {key}
                 </button>
