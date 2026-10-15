@@ -16,6 +16,8 @@ export interface ShareOptions {
 
 const STANDING = '🟩';
 const DOWN = '⬛';
+/** The trainer's side: standing in red, knocked out in black. */
+const FOE_STANDING = '🟥';
 
 export function shareVariant(state: SummitPlayState): ShareVariant | null {
   if (state.phase !== 'over' || state.outcome === null) return null;
@@ -33,6 +35,14 @@ export function shareSquares(state: SummitPlayState): string {
   ).join('');
 }
 
+/** The trainer's team, in team order: standing or knocked out. */
+export function foeSquares(state: SummitPlayState, teamSize: number): string {
+  const last = state.turns[state.turns.length - 1];
+  return Array.from({ length: teamSize }, (_, slot) =>
+    last && last.snapshot.r[slot]?.fainted ? DOWN : FOE_STANDING,
+  ).join('');
+}
+
 /**
  * Spoiler-free share text (own wording). It names the challenge and the
  * trainer but never a Pokémon, move, item or the lead.
@@ -43,6 +53,12 @@ export function summitShareText(state: SummitPlayState, options: ShareOptions): 
   const content = options.content ?? summitContent;
   const { trainer, challenge } = puzzleContext(content, state.puzzle);
   const title = `Summit ${options.day} - ${challenge.name}`;
+  // Player against trainer, one row each (names padded so the squares line up).
+  const width = Math.max(3, trainer.name.length);
+  const rows = [
+    `${'You'.padEnd(width)}  ${shareSquares(state)}`,
+    `${trainer.name.padEnd(width)}  ${foeSquares(state, trainer.team.length)}`,
+  ];
   if (variant === 'void') {
     return [title, 'This battle was voided. No result was recorded.', options.url].join('\n');
   }
@@ -55,9 +71,7 @@ export function summitShareText(state: SummitPlayState, options: ShareOptions): 
     draw: `A draw on turn ${result.turns}: both teams fell`,
     forfeit: `Gave up on turn ${result.turns}, ${result.redKos}/6 knocked out`,
   };
-  return [title, headline[variant], shareSquares(state), `Battle Score ${score}`, options.url].join(
-    '\n',
-  );
+  return [title, headline[variant], ...rows, `Battle Score ${score}`, options.url].join('\n');
 }
 
 export interface ShareCardMon {
@@ -68,6 +82,8 @@ export interface ShareCardMon {
 
 export interface ShareCard {
   variant: ShareVariant;
+  /** The trainer's side: always shown (their team is public). */
+  foe: { name: string; sprite: string; team: ShareCardMon[] };
   title: string;
   headline: string;
   score: number | null;
@@ -99,6 +115,14 @@ export function summitShareCard(
     headline,
     score: result ? battleScore(result).score : null,
     trainer: context.trainer.name,
+    foe: {
+      name: context.trainer.name,
+      sprite: context.trainer.sprite,
+      team: context.trainer.team.map((set, slot) => ({
+        species: set.species,
+        fainted: Boolean(last?.snapshot.r[slot]?.fainted),
+      })),
+    },
     team: context.team.map((set, slot) => ({
       species: options.revealTeam ? set.species : null,
       fainted: Boolean(last?.snapshot.p[slot]?.fainted),

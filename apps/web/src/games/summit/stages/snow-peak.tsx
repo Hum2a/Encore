@@ -1,3 +1,5 @@
+import { StagePlatforms } from './platforms.js';
+
 /**
  * Mt. Silver backdrop: night sky, stars, two mountain layers, a snowy
  * summit and two battle platforms. Pure SVG drawn with the location palette
@@ -60,8 +62,7 @@ export function SnowPeakBackdrop() {
       />
       <path d="M38 30 L44 25 L50 30 L47 29 L44 31 L41 29 Z" fill="var(--summit-stage-ground)" />
       <path d="M0 50 Q50 41 100 48 L100 62.5 L0 62.5 Z" fill="var(--summit-stage-ground)" />
-      <ellipse cx="72" cy="40.5" rx="16" ry="3.2" fill="var(--summit-stage-ink)" opacity="0.55" />
-      <ellipse cx="28" cy="56" rx="19" ry="3.6" fill="var(--summit-stage-horizon)" opacity="0.35" />
+      <StagePlatforms foeOpacity={0.55} allyOpacity={0.35} />
     </svg>
   );
 }

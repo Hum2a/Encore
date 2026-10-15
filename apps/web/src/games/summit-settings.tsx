@@ -39,7 +39,7 @@ export function SummitSettingsPanel() {
       <p>These are saved on this device.</p>
       <fieldset>
         <legend>Text speed</legend>
-        {(['normal', 'fast'] as const).map((speed) => (
+        {(['normal', 'fast', 'turbo'] as const).map((speed) => (
           <label key={speed}>
             <input
               type="radio"
@@ -47,7 +47,7 @@ export function SummitSettingsPanel() {
               checked={prefs.textSpeed === speed}
               onChange={() => updatePrefs({ textSpeed: speed })}
             />{' '}
-            {speed === 'normal' ? 'Normal' : 'Fast'}
+            {speed === 'normal' ? 'Normal' : speed === 'fast' ? 'Fast' : 'Very fast'}
           </label>
         ))}
       </fieldset>

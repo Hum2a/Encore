@@ -1,3 +1,5 @@
+import { StagePlatforms } from './platforms.js';
+
 /**
  * Reusable stage backdrops for v1.2 locations. Like `snow-peak`, each is a
  * pure SVG coloured only by the location palette (CSS variables), so a new
@@ -18,12 +20,7 @@ function Sky({ id }: { id: string }) {
 }
 
 function Platforms() {
-  return (
-    <>
-      <ellipse cx="72" cy="40.5" rx="16" ry="3.2" fill="var(--summit-stage-ink)" opacity="0.4" />
-      <ellipse cx="28" cy="56" rx="19" ry="3.6" fill="var(--summit-stage-horizon)" opacity="0.4" />
-    </>
-  );
+  return <StagePlatforms />;
 }
 
 /** Cave: a rock ceiling, stalactites and a still floor. */

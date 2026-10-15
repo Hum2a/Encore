@@ -71,3 +71,11 @@ Open `/summit/dev/fixtures` in `npm run dev` to see every state for every skin; 
 - **Shiny day.** `shiny-context.ts` gives the slot to team cards and the battle sprite.
 - **Stages.** `stages/backdrops.tsx`: `cave`, `arena`, `sea`, `meadow` and the static `fog` overlay.
 - **Analytics.** Adds `summit_coach_used`.
+
+## v1.2 feedback round
+
+- **Stage.** `stages/platforms.tsx` holds the platform anchors that both the backdrops and `.summit-stage__foe` / `__ally` use; keep them in step.
+- **Controls.** Speed button (`SPEEDS` in `use-message-queue.ts`), click-through `TextBox`, Team view and Info summaries in `SwitchSheet` (`mode`, `summary`), side log at 72rem and up, `onHome` on the result sheet.
+- **Share.** `summitShareCard` has a `foe` side; `drawShareCard` takes `{ player, foe, trainer }` images.
+- **Home.** `routes/home-categories.tsx` (tabs) and `routes/home-summit-cards.tsx` with helpers in `lib/battle-cards.ts`; card tint and series come from the challenge manifest.
+- **Hall of Fame.** Trophy cards with `trophyTier` and `hallOfFameStats` in `hall-of-fame-store.ts`.

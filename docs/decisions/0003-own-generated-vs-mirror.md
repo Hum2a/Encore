@@ -29,3 +29,7 @@ Product-owner exception: official Pokémon names, art and data may be used on en
 Summit About/Terms must include this notice: "Summit is an unofficial fan game and is not affiliated with, endorsed by, or sponsored by The Pokémon Company, Nintendo, Game Freak, or Creatures." Keep engine and sprite credits visible.
 
 This is a product-owner content exception, not a statement of permission from the rights holders. The original decision and consequences continue to apply to **all other Encore games**. See [ADR 0024](0024-pokemon-battle-family.md) for Summit's architecture and integrity boundaries.
+
+## Addendum (2026-10-14)
+
+**Home category labels.** The product owner approved labelling the home page's category tabs with familiar names: LinkedIn (grid logic), Wordle (letter guess), Metazooa (animal guess) and Pokémon (Summit). The exception covers those plain text tab labels only: no third-party logos, colours, typefaces or other branding, and our games keep their own names, puzzles and copy. Each category uses Encore's own card design.

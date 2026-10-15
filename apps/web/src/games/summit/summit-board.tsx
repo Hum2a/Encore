@@ -503,6 +503,7 @@ function SummitBoardInner(props: GameBoardProps) {
               },
             }
           : {})}
+        onHome={() => navigate('/')}
         onClose={() => setResultOpen(false)}
       />
       {replayOpen ? (
@@ -544,6 +545,7 @@ export function SummitBoard(props: GameBoardProps) {
       <div
         className={`summit-board${prefs.animations ? '' : ' summit-board--still'}`}
         data-mode={props.mode ?? 'daily'}
+        data-speed={prefs.textSpeed}
       >
         <ShinySlotContext.Provider value={shinyFor(props)}>
           <SummitBoardInner {...props} />

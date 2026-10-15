@@ -1,3 +1,6 @@
+import { useSummitPrefs } from '../../lib/game-prefs.js';
+import { useMediaQuery } from '../../lib/use-media-query.js';
+import { SPEEDS } from './use-message-queue.js';
 import {
   getRuleset,
   summitText,
@@ -38,6 +41,17 @@ export function BattlePanel({
   const root = useRef<HTMLDivElement>(null);
   const { queue, snapshot } = battle;
   const [switchOpen, setSwitchOpen] = useState(false);
+  const [teamOpen, setTeamOpen] = useState(false);
+  const { prefs, updatePrefs } = useSummitPrefs();
+  const speedIndex = Math.max(
+    0,
+    SPEEDS.findIndex((s) => s.id === prefs.textSpeed),
+  );
+  const speed = SPEEDS[speedIndex]!;
+  const cycleSpeed = () => updatePrefs({ textSpeed: SPEEDS[(speedIndex + 1) % SPEEDS.length]!.id });
+  // Wide screens keep the move log open beside the battle.
+  const wide = useMediaQuery('(min-width: 72rem)');
+  const logEnd = useRef<HTMLOListElement>(null);
   const [confirmGiveUp, setConfirmGiveUp] = useState(false);
   const view = queue.state.view ?? (snapshot ? viewFromSnapshot(snapshot) : null);
   const generation = getRuleset(context.challenge.ruleset).generation;
@@ -60,6 +74,13 @@ export function BattlePanel({
     }
     wasDisabled.current = menuDisabled;
   }, [menuDisabled]);
+
+  // Keep the newest messages in view in the side log.
+  const logLength = queue.state.log.length;
+  useEffect(() => {
+    const list = logEnd.current;
+    if (list && wide) list.scrollTop = list.scrollHeight;
+  }, [logLength, wide]);
 
   // The battle is over once the final messages have played.
   useEffect(() => {
@@ -91,6 +112,8 @@ export function BattlePanel({
   }
 
   const describeMove = (id: string) => summitText.describe(context.challenge.ruleset, 'moves', id);
+  const describeAny = (kind: 'species' | 'abilities' | 'items' | 'moves', id: string) =>
+    summitText.describe(context.challenge.ruleset, kind, id);
   const forecastFor = (idx: number) => {
     if (!damageRanges || !battle.forecast) return null;
     const hit = battle.forecast.find((f) => f.idx === idx);
@@ -141,6 +164,7 @@ export function BattlePanel({
           announcement: queue.state.announcement,
           assertive: queue.state.assertive,
           pending: queue.pending,
+          playing,
         }}
         moves={snapshot?.moves ?? []}
         disabled={menuDisabled}
@@ -152,6 +176,21 @@ export function BattlePanel({
         damageRange={forecastFor}
       />
       <div className="summit-panel__bar">
+        <button
+          type="button"
+          className="summit-button summit-button--quiet encore-focus-ring"
+          onClick={() => setTeamOpen(true)}
+        >
+          Team
+        </button>
+        <button
+          type="button"
+          className="summit-button summit-button--quiet summit-speed encore-focus-ring"
+          onClick={cycleSpeed}
+          aria-label={`Battle speed ${speed.label}. Change speed`}
+        >
+          <span aria-hidden="true">{'▶▶'}</span> {speed.label}
+        </button>
         {battle.waiting ? (
           <span className="summit-panel__waiting" role="status">
             {'Waiting for the battle engine…'}
@@ -185,11 +224,11 @@ export function BattlePanel({
           </button>
         ) : null}
       </div>
-      <details className="summit-log">
+      <details className={`summit-log${wide ? ' summit-log--side' : ''}`} open={wide || undefined}>
         <summary className="encore-focus-ring">
           Battle log: turn {view.turn}, you {youLeft} left, {context.trainer.name} {foeLeft} left
         </summary>
-        <ol className="summit-log__turns">
+        <ol className="summit-log__turns" ref={logEnd}>
           {groupLog(queue.state.log).map(([turn, lines]) => (
             <li key={turn}>
               <span className="summit-log__turn">{turn === 0 ? 'Start' : `Turn ${turn}`}</span>
@@ -203,10 +242,21 @@ export function BattlePanel({
         </ol>
       </details>
       <slots.SwitchSheet
-        open={switchOpen}
-        forced={needSwitch}
+        open={switchOpen || teamOpen}
+        forced={switchOpen && needSwitch}
+        mode={switchOpen ? 'switch' : 'view'}
+        summary={(slot) =>
+          context.team[slot] ? (
+            <slots.TeamCard
+              set={context.team[slot]}
+              describe={describeAny}
+              spriteStyle={skin.spriteStyle}
+              compact
+            />
+          ) : null
+        }
         spriteStyle={skin.spriteStyle}
-        allowed={snapshot?.switches ?? []}
+        allowed={switchOpen ? (snapshot?.switches ?? []) : []}
         party={view.p.map((mon) => ({
           ...mon,
           active: mon.slot === view.pa,
@@ -216,7 +266,10 @@ export function BattlePanel({
           setSwitchOpen(false);
           void battle.choose({ type: 'switch', idx: slot });
         }}
-        onClose={() => setSwitchOpen(false)}
+        onClose={() => {
+          setSwitchOpen(false);
+          setTeamOpen(false);
+        }}
       />
       {confirmGiveUp ? (
         <div

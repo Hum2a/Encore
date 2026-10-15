@@ -211,7 +211,13 @@ function textFileName(snapshot: TextSnapshot): string {
 export function challengeManifest(artifacts: readonly FrozenArtifact[]): unknown[] {
   const find = (kind: string, ref: { id: string; version: number }) =>
     artifacts.find((a) => a.kind === kind && a.id === ref.id && a.version === ref.version) as
-      (FrozenArtifact & { name: string; blurb?: string; sprite?: string }) | undefined;
+      | (FrozenArtifact & {
+          name: string;
+          blurb?: string;
+          sprite?: string;
+          team?: Array<{ speciesId: string }>;
+        })
+      | undefined;
   return artifacts
     .filter((a): a is FrozenChallenge => a.kind === 'challenge')
     .sort((a, b) => (a.id === b.id ? a.version - b.version : a.id < b.id ? -1 : 1))
@@ -223,10 +229,19 @@ export function challengeManifest(artifacts: readonly FrozenArtifact[]): unknown
         version: c.version,
         name: c.name,
         blurb: c.blurb ?? location?.blurb ?? c.name,
+        series:
+          c.series ??
+          (c.teamStrategy.kind === 'draft'
+            ? 'draft'
+            : c.schedule.kind === 'daily'
+              ? 'classic'
+              : 'event'),
+        tint: c.tint ?? null,
         trainer: {
           id: c.trainer.id,
           name: trainer?.name ?? c.trainer.id,
           sprite: trainer?.sprite ?? '',
+          team: (trainer?.team ?? []).map((set) => set.speciesId),
         },
         location: { id: c.location.id, name: location?.name ?? c.location.id },
         ruleset: c.ruleset,

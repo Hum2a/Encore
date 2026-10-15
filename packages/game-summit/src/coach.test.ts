@@ -93,4 +93,3 @@ describe('coach', () => {
     expect(autoDraft(offer, context.trainer, 3, 6)).toEqual(picks);
   });
 });
-

@@ -210,6 +210,10 @@ export const locationSourceSchema = z
   .strict();
 export type LocationSource = z.input<typeof locationSourceSchema>;
 
+/** Challenge series, shown as the mode chip on cards. */
+export const SERIES = ['classic', 'draft', 'trainer-of-the-week', 'weekly-twist', 'event'] as const;
+export type Series = (typeof SERIES)[number];
+
 /** Challenge ids are Encore game ids: `summit` or `summit-<name>`. */
 export const challengeIdSchema = z
   .string()
@@ -222,6 +226,10 @@ export const challengeSourceSchema = z
     name: copySchema,
     /** One line for the catalog and hub (optional; the location blurb is the fallback). */
     blurb: copySchema.optional(),
+    /** Which series the challenge belongs to (the mode chip on its card). */
+    series: z.enum(SERIES).optional(),
+    /** Pastel card tint (#rrggbb) on the home page and hub. */
+    tint: hexColorSchema.optional(),
     ruleset: rulesetIdSchema,
     trainer: contentRefSchema,
     location: contentRefSchema,
@@ -342,6 +350,11 @@ export const frozenChallengeSchema = z
     version: versionSchema,
     name: z.string().min(1),
     blurb: z.string().min(1).optional(),
+    series: z.enum(SERIES).optional(),
+    tint: z
+      .string()
+      .regex(/^#[0-9a-f]{6}$/i)
+      .optional(),
     ruleset: rulesetIdSchema,
     trainer: resolvedRefSchema,
     location: resolvedRefSchema,

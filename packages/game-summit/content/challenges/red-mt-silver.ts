@@ -4,7 +4,10 @@ import type { ChallengeSource } from '../../src/registry/schemas.js';
 export default {
   id: 'summit',
   version: 1,
-  name: 'Red at Mt. Silver',
+  name: "Red's Classic",
+  blurb: "Six random Pokémon against Red's full team at the top of Mt. Silver.",
+  series: 'classic',
+  tint: '#fde2e1',
   ruleset: 'gen3',
   trainer: 'red@1',
   location: 'mt-silver@1',

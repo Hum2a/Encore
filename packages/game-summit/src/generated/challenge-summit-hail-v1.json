@@ -2,8 +2,10 @@
   "kind": "challenge",
   "id": "summit-hail",
   "version": 1,
-  "name": "Hailstorm at Mt. Silver",
+  "name": "Red's Blizzard",
   "blurb": "Weekly twist: the battle starts in hail. Ice types shrug it off.",
+  "series": "weekly-twist",
+  "tint": "#e4f3fb",
   "ruleset": "gen3",
   "trainer": {
     "id": "red",
@@ -36,5 +38,5 @@
     "slot": 4,
     "of": 5
   },
-  "hash": "036a800d3bf1c4"
+  "hash": "1f133fd0e7101c"
 }

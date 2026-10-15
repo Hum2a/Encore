@@ -19,6 +19,7 @@ export {
   imageInfo,
   itemCandidates,
   manifestBody,
+  runtimeManifestBody,
   planAssetRequests,
   pokemonCandidates,
   syncSprites,
@@ -55,6 +56,7 @@ export type {
   GateResult,
 } from './balance-sim.js';
 export { balanceChartPng, encodePng } from './png-chart.js';
+export { decodeDailyIndex, encodeDailyIndex } from '../daily-index.js';
 export type { FuzzBot, FuzzFailure, FuzzOptions, FuzzReport } from './fuzz.js';
 export { buildTrainerDrafts, extractSetText, runTrainerImport } from './import-trainers.js';
 export type { TrainerDraft } from './import-trainers.js';

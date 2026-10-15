@@ -14,6 +14,7 @@ import { compileContent } from '../compiler/compile.js';
 import { getRuleset } from '../registry/ruleset.js';
 import type { FrozenArtifact } from '../registry/schemas.js';
 import {
+  compactSpriteEntry,
   DEFAULT_SPRITE_STYLE,
   spriteStyleKey,
   typeIconId,
@@ -287,6 +288,17 @@ function sortManifest(manifest: SpriteManifest): SpriteManifest {
   return sorted;
 }
 
+/** `src/generated/sprites-runtime.json`: the compact copy the bundle ships. */
+export function runtimeManifestBody(manifest: SpriteManifest): string {
+  const out: Record<string, Record<string, string>> = {};
+  for (const id of Object.keys(manifest).sort()) {
+    for (const style of Object.keys(manifest[id]!).sort()) {
+      (out[id] ??= {})[style] = compactSpriteEntry(manifest[id]![style]!);
+    }
+  }
+  return `${JSON.stringify(out)}\n`;
+}
+
 export function manifestBody(manifest: SpriteManifest): string {
   return `${JSON.stringify(sortManifest(manifest), null, 2)}\n`;
 }
@@ -341,6 +353,7 @@ export async function syncSprites(options: SyncSpritesOptions): Promise<SyncSpri
   const spritesDir = join(options.publicDir, 'summit', 'sprites');
   const publicManifest = join(spritesDir, 'sprites-manifest.json');
   const packageManifest = join(options.packageDir, 'src', 'generated', 'sprites-manifest.json');
+  const runtimeManifest = join(options.packageDir, 'src', 'generated', 'sprites-runtime.json');
   const extra = options.styles ?? [];
   const unknownStyle = extra.find((s) => !(OPTIONAL_STYLES as readonly string[]).includes(s));
   if (unknownStyle)
@@ -434,11 +447,18 @@ export async function syncSprites(options: SyncSpritesOptions): Promise<SyncSpri
     await writeFile(publicManifest, body);
     await mkdir(dirname(packageManifest), { recursive: true });
     await writeFile(packageManifest, body);
+    await writeFile(runtimeManifest, runtimeManifestBody(manifest));
   } else {
     const packageBody = existsSync(packageManifest) ? await readFile(packageManifest, 'utf8') : '';
     if (packageBody.replace(/\r\n/g, '\n') !== body) {
       result.errors.push(
         'packages/game-summit/src/generated/sprites-manifest.json does not match the public manifest. Run "npm run summit:assets".',
+      );
+    }
+    const runtimeBody = existsSync(runtimeManifest) ? await readFile(runtimeManifest, 'utf8') : '';
+    if (runtimeBody.replace(/\r\n/g, '\n') !== runtimeManifestBody(manifest)) {
+      result.errors.push(
+        'packages/game-summit/src/generated/sprites-runtime.json is out of date. Run "npm run summit:assets".',
       );
     }
   }

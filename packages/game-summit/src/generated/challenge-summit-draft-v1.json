@@ -2,8 +2,10 @@
   "kind": "challenge",
   "id": "summit-draft",
   "version": 1,
-  "name": "Draft at Mt. Silver",
+  "name": "Red's Draft",
   "blurb": "Daily draft: twelve Pokémon on offer, keep six, then climb to Red.",
+  "series": "draft",
+  "tint": "#fdeccc",
   "ruleset": "gen3",
   "trainer": {
     "id": "red",
@@ -29,5 +31,5 @@
     "kind": "daily",
     "from": "2026-11-01"
   },
-  "hash": "0aea9ec6c80fdf"
+  "hash": "08dbc611c59c01"
 }

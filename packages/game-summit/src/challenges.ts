@@ -13,7 +13,11 @@ export interface ChallengeInfo {
   version: number;
   name: string;
   blurb: string;
-  trainer: { id: string; name: string; sprite: string };
+  /** `classic`, `draft`, `trainer-of-the-week`, `weekly-twist` or `event`. */
+  series: string;
+  /** Pastel card tint, or null (the app picks one from the id). */
+  tint: string | null;
+  trainer: { id: string; name: string; sprite: string; team: string[] };
   location: { id: string; name: string };
   ruleset: string;
   strategy: string;

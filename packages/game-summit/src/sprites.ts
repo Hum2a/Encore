@@ -1,4 +1,4 @@
-import manifestJson from './generated/sprites-manifest.json' with { type: 'json' };
+import runtimeJson from './generated/sprites-runtime.json' with { type: 'json' };
 import { toId } from './ids.js';
 
 /**
@@ -21,8 +21,49 @@ export interface SpriteEntry {
 }
 export type SpriteManifest = Record<string, Record<string, SpriteEntry>>;
 
+/**
+ * The bundle ships `sprites-runtime.json`, a compact copy written by
+ * `summit:assets`: `{ [id]: { [style]: "WxH" } }`, with a `g` suffix for GIFs
+ * and `@source` for a fallback. The path is always
+ * `/summit/sprites/<style>/<id>.<png|gif>`. (The full manifest keeps hashes
+ * for tooling.)
+ */
+const COMPACT = /^(\d+)x(\d+)(g?)(?:@(.+))?$/;
+
+export function compactSpriteEntry(entry: SpriteEntry): string {
+  return `${entry.w}x${entry.h}${entry.path.endsWith('.gif') ? 'g' : ''}${
+    entry.fallbackFrom !== undefined ? `@${entry.fallbackFrom}` : ''
+  }`;
+}
+
+function expand(id: string, style: string, value: string): SpriteEntry {
+  const m = COMPACT.exec(value);
+  if (!m) throw new Error('Corrupt Summit sprite manifest');
+  const entry: SpriteEntry = {
+    path: `/summit/sprites/${style}/${id}.${m[3] ? 'gif' : 'png'}`,
+    w: Number(m[1]),
+    h: Number(m[2]),
+    sha256: '',
+  };
+  if (m[4] !== undefined) entry.fallbackFrom = m[4];
+  return entry;
+}
+
 /** Cheap structural check (the full zod schema runs in tooling and tests). */
 function asManifest(source: unknown): SpriteManifest {
+  if (source && typeof source === 'object') {
+    const out: SpriteManifest = {};
+    let compact = false;
+    for (const [id, styles] of Object.entries(source as Record<string, unknown>)) {
+      if (!styles || typeof styles !== 'object') break;
+      for (const [style, value] of Object.entries(styles as Record<string, unknown>)) {
+        if (typeof value !== 'string') continue;
+        compact = true;
+        (out[id] ??= {})[style] = expand(id, style, value);
+      }
+    }
+    if (compact) return out;
+  }
   const fail = (): never => {
     throw new Error('Corrupt Summit sprite manifest');
   };
@@ -138,7 +179,7 @@ export function createSpriteResolver(source: unknown): SpriteResolver {
 }
 
 /** Sprites mirrored with this build. */
-export const summitSprites: SpriteResolver = /* @__PURE__ */ createSpriteResolver(manifestJson);
+export const summitSprites: SpriteResolver = /* @__PURE__ */ createSpriteResolver(runtimeJson);
 
 /** Shorthand for `summitSprites.spriteFor`. */
 export function spriteFor(species: string, options?: SpriteOptions): SpriteResult {

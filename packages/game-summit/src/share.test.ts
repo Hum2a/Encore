@@ -39,25 +39,26 @@ describe('summitShareText', () => {
   it('writes each variant', () => {
     expect(summitShareText(variants.won, options)).toBe(
       [
-        'Summit 2026-11-01 - Red at Mt. Silver',
+        "Summit 2026-11-01 - Red's Classic",
         'Beat Red in 19 turns with 3 left',
-        '⬛🟩⬛🟩⬛🟩',
+        'You  ⬛🟩⬛🟩⬛🟩',
+        'Red  ⬛⬛⬛⬛⬛⬛',
         'Battle Score 736',
         'https://encore.casa/summit',
       ].join('\n'),
     );
     expect(summitShareText(variants.lost, options)).toContain(
-      'Lost to Red after 22 turns, 3/6 knocked out\n⬛⬛⬛⬛⬛⬛\nBattle Score 120',
+      'Lost to Red after 22 turns, 3/6 knocked out\nYou  ⬛⬛⬛⬛⬛⬛\nRed  ⬛⬛⬛🟥🟥🟥\nBattle Score 120',
     );
     expect(summitShareText(variants.draw, options)).toContain(
-      'A draw on turn 30: both teams fell\n⬛⬛⬛⬛⬛⬛\nBattle Score 200',
+      'A draw on turn 30: both teams fell\nYou  ⬛⬛⬛⬛⬛⬛\nRed  ⬛⬛⬛⬛⬛⬛\nBattle Score 200',
     );
     expect(summitShareText(variants.forfeit, options)).toContain(
-      'Gave up on turn 4, 1/6 knocked out\n🟩⬛🟩🟩🟩🟩\nBattle Score 40',
+      'Gave up on turn 4, 1/6 knocked out\nYou  🟩⬛🟩🟩🟩🟩\nRed  ⬛🟥🟥🟥🟥🟥\nBattle Score 40',
     );
     expect(summitShareText(variants.void, options)).toBe(
       [
-        'Summit 2026-11-01 - Red at Mt. Silver',
+        "Summit 2026-11-01 - Red's Classic",
         'This battle was voided. No result was recorded.',
         'https://encore.casa/summit',
       ].join('\n'),
@@ -101,7 +102,7 @@ describe('summitShareCard', () => {
     const card = summitShareCard(variants.won, { day: '2026-11-01', revealTeam: true })!;
     expect(card).toMatchObject({
       variant: 'won',
-      title: 'Summit 2026-11-01 - Red at Mt. Silver',
+      title: "Summit 2026-11-01 - Red's Classic",
       trainer: 'Red',
     });
     expect(card.headline).toMatch(/^Beat Red in 19 turns/);

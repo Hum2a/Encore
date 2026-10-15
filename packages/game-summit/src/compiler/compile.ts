@@ -446,6 +446,8 @@ export function compileContent(input: CompileInput): CompileOutput {
         version: challenge.version,
         name: challenge.name,
         ...(challenge.blurb ? { blurb: challenge.blurb } : {}),
+        ...(challenge.series ? { series: challenge.series } : {}),
+        ...(challenge.tint ? { tint: challenge.tint } : {}),
         ruleset: challenge.ruleset,
         trainer: { id: trainer.id, version: trainer.version },
         location: { id: location.id, version: location.version },

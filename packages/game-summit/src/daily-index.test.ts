@@ -1,13 +1,18 @@
 import { dailySeed } from '@encore/engine-core';
 import { describe, expect, it } from 'vitest';
-import { dailyAttempt, dailyIndexKey } from './daily-index.js';
+import {
+  dailyAttempt,
+  dailyIndexKey,
+  decodeDailyIndex,
+  encodeDailyIndex,
+  type CompactDailyIndex,
+} from './daily-index.js';
 import { generateSummit, resolveChallengeVersion, summitAttempt } from './generate.js';
 import INDEX from './generated/daily-index.json' with { type: 'json' };
 import { summitContent } from './registry/content.js';
 
-const entries = Object.entries(
-  (INDEX as Record<string, Record<string, number>>)[dailyIndexKey('summit', 1)] ?? {},
-);
+const decoded = decodeDailyIndex(INDEX as CompactDailyIndex);
+const entries = Object.entries(decoded[dailyIndexKey('summit', 1)] ?? {});
 
 describe('pre-validated daily index', () => {
   it('pins a year of official dailies from launch, append-only and in range', () => {
@@ -42,5 +47,23 @@ describe('pre-validated daily index', () => {
       '2099-01-01',
     );
     expect(far.balance.passed).toBe(true);
+  });
+});
+
+describe('compact daily index format', () => {
+  it('round-trips, with gaps for days that have no entry', () => {
+    const map = { 'summit-x@1': { '2026-11-02': 3, '2026-11-03': 31, '2026-11-09': 0 } };
+    const raw = encodeDailyIndex(map);
+    expect(raw).toEqual({ 'summit-x@1': { from: '2026-11-02', attempts: '3v.....0' } });
+    expect(decodeDailyIndex(raw)).toEqual(map);
+    expect(encodeDailyIndex(decoded)).toEqual(INDEX);
+    expect(() => encodeDailyIndex({ k: { '2026-11-01': 32 } })).toThrow();
+  });
+
+  it('pins weekly challenges only on their days', () => {
+    const lance = decoded[dailyIndexKey('summit-lance', 1)] ?? {};
+    expect(lance['2026-11-03']).toBeDefined();
+    expect(lance['2026-11-10']).toBeUndefined();
+    expect(dailyAttempt('summit-lance', 1, '2026-11-10')).toBeUndefined();
   });
 });

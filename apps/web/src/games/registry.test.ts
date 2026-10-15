@@ -58,9 +58,15 @@ describe('PLAYER_CATALOG coming soon scaffolding', () => {
     expect(isCatalogEntryUnlocked(lattice!, false)).toBe(false);
   });
 
-  it('exposes family analog labels', () => {
-    expect(CATALOG_FAMILIES[0]?.analog).toBe('Like Wordle');
-    expect(CATALOG_FAMILIES[1]?.analog).toBe('Like LinkedIn puzzles');
+  it('lists the home categories in tab order with their labels', () => {
+    expect(CATALOG_FAMILIES.map((f) => [f.id, f.tab])).toEqual([
+      ['grid-logic', 'LinkedIn'],
+      ['letter-guess', 'Wordle'],
+      ['animal-guess', 'Metazooa'],
+      ['pokemon-battle', 'Pokémon'],
+    ]);
+    expect(CATALOG_FAMILIES[0]?.analog).toBe('Like LinkedIn puzzles');
+    expect(CATALOG_FAMILIES[1]?.analog).toBe('Like Wordle');
   });
 
   it('groups Glyph variants under letter-guess', () => {

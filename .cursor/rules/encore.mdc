@@ -135,6 +135,8 @@ Own genres, own names, own puzzles. No third-party puzzle names, logos, colours,
 
 **Summit-only product-owner exception (2026-10-13):** official Pokémon names, art and data are allowed for the Summit battle family on encore.casa. Summit keeps its own game name, curated pools, seeds, wording and presentation; do not copy another battle product's code, copy text, pool data or styling. Include a "not affiliated" notice in Summit About/Terms and retain engine and sprite credits. All other games retain ADR 0003's existing rules. See the [ADR 0003 addendum](docs/decisions/0003-own-generated-vs-mirror.md#addendum-2026-10-13).
 
+**Home category labels exception (2026-10-14):** the product owner approved the familiar names LinkedIn, Wordle and Metazooa (plus Pokémon) as the home page's category tab labels only. They are plain text labels: no logos, colours, fonts or other branding, and game names, puzzles and copy stay our own. See the [second ADR 0003 addendum](docs/decisions/0003-own-generated-vs-mirror.md#addendum-2026-10-14).
+
 ## Phases
 
 - **P0-P4:** platform (this repo's build prompts) - no game logic until game specs.

@@ -1,5 +1,6 @@
+import type { CSSProperties } from 'react';
 import type { FrozenLocation, FrozenTrainer, SummitPlayState } from '@encore/game-summit';
-import { challengesOnDay } from '@encore/game-summit/challenges';
+import { challengesOnDay, latestChallenge } from '@encore/game-summit/challenges';
 import { utcTodayIso } from '../../lib/play-state-db.js';
 import { BadgeCase } from './badge-case.js';
 import { useEffect, useState } from 'react';
@@ -44,7 +45,11 @@ export function SummitHub(props: SummitHubProps) {
 
   return (
     <div className="summit-hub">
-      <section className="summit-hub__card" aria-labelledby="summit-hub-title">
+      <section
+        className="summit-hub__card"
+        aria-labelledby="summit-hub-title"
+        style={{ '--summit-hub-tint': latestChallenge(gameId)?.tint ?? undefined } as CSSProperties}
+      >
         <p className="summit-hub__eyebrow">Today{props.date ? `, ${props.date}` : ''}</p>
         <h2 className="summit-hub__title" id="summit-hub-title">
           {trainer.name} at {location.name}

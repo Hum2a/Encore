@@ -18,8 +18,11 @@ const engineFiles = [];
  * so like the engine (D9) they have their own budget instead of eating the
  * shared one every other game ships within.
  */
-const SUMMIT_RAW = 350_000;
-const SUMMIT_GZIP = 110_000;
+// Raised in S12 (v1.2 roster: six more trainers, a Little Cup pool and eleven
+// challenges, carried by both the module chunk and the generate worker).
+// Per-challenge lazy content is the next step if this grows again.
+const SUMMIT_RAW = 480_000;
+const SUMMIT_GZIP = 130_000;
 const SUMMIT_FILE = /^summit-(board|content|archive|credits|ui)-.*\.(js|css)$/;
 const summitFiles = [];
 

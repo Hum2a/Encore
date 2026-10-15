@@ -60,11 +60,12 @@ export function recordHallOfFame(entry: HallOfFameEntry): void {
  */
 export function hallOfFameFromPlayStates(
   rows: ReadonlyArray<{ key: string; value: unknown }>,
-  gameId: string,
+  gameIds: string | readonly string[],
 ): HallOfFameEntry[] {
+  const ids = typeof gameIds === 'string' ? [gameIds] : gameIds;
   const out: HallOfFameEntry[] = [];
   for (const { key, value } of rows) {
-    if (!key.startsWith(`${gameId}:`)) continue;
+    if (!ids.some((id) => key.startsWith(`${id}:`))) continue;
     const saved = value as { playState?: unknown; date?: unknown } | null;
     const state = saved?.playState as SummitPlayState | undefined;
     if (!state || state.phase !== 'over' || state.outcome !== 'won' || !state.puzzle) continue;
@@ -97,4 +98,30 @@ export function entryTeam(
   } catch {
     return null;
   }
+}
+
+export type TrophyTier = 'gold' | 'silver' | 'bronze';
+
+/** Frame for a winning team: gold from 900, silver from 700, bronze otherwise. */
+export function trophyTier(score: number): TrophyTier {
+  return score >= 900 ? 'gold' : score >= 700 ? 'silver' : 'bronze';
+}
+
+export interface HallOfFameStats {
+  wins: number;
+  bestScore: number;
+  fastestTurns: number | null;
+  flawless: number;
+  challenges: number;
+}
+
+/** Headline numbers for the Hall of Fame. */
+export function hallOfFameStats(entries: readonly HallOfFameEntry[]): HallOfFameStats {
+  return {
+    wins: entries.length,
+    bestScore: entries.reduce((best, e) => Math.max(best, e.score), 0),
+    fastestTurns: entries.length ? Math.min(...entries.map((e) => e.turns)) : null,
+    flawless: entries.filter((e) => e.left === e.teamSetIds.length).length,
+    challenges: new Set(entries.map((e) => e.challengeId)).size,
+  };
 }

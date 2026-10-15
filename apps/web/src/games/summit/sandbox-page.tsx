@@ -14,7 +14,7 @@ import {
   type SummitPlayState,
 } from '@encore/game-summit';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useSummitPrefs } from '../../lib/game-prefs.js';
 import { BattlePanel } from './battle-panel.js';
 import { BattleReportSheet } from './battle-report.js';
@@ -33,6 +33,7 @@ const ref = (a: { id: string; version: number }) => `${a.id}@${a.version}`;
 function SandboxBattle({ config, onExit }: { config: SandboxConfig; onExit: () => void }) {
   const { slots } = useSkin();
   const { prefs } = useSummitPrefs();
+  const navigate = useNavigate();
   const content = useMemo(() => sandboxContent(config), [config]);
   const puzzle = useMemo(() => sandboxPuzzle(config), [config]);
   const mod = useMemo(() => createSummitModule(SANDBOX_CHALLENGE_ID, content), [content]);
@@ -145,6 +146,7 @@ function SandboxBattle({ config, onExit }: { config: SandboxConfig; onExit: () =
             }
           : {})}
         onNewBattle={onExit}
+        onHome={() => navigate('/')}
         onClose={() => setResultOpen(false)}
       />
       {replayOpen ? (
@@ -173,7 +175,11 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
   const [poolRef, setPoolRef] = useState(() => ref(catalog.pools[0]!));
   const pool = catalog.pools.find((p) => ref(p) === poolRef) ?? catalog.pools[0]!;
   const trainers = catalog.trainers.filter((t) => t.ruleset === pool.ruleset);
-  const [trainerRef, setTrainerRef] = useState(() => (trainers[0] ? ref(trainers[0]) : ''));
+  // Red (the flagship) first when the pool's ruleset has him.
+  const [trainerRef, setTrainerRef] = useState(() => {
+    const first = trainers.find((t) => t.id === 'red') ?? trainers[0];
+    return first ? ref(first) : '';
+  });
   const [picks, setPicks] = useState<string[]>([]);
   const [modifiers, setModifiers] = useState<Set<string>>(new Set());
 
@@ -311,8 +317,8 @@ function SandboxInner({ game }: { game: string }) {
   return (
     <main className="summit summit-sandbox">
       <header className="summit-sandbox__header">
-        <h1 className="summit-hof__title">Free battle</h1>
-        <p className="summit-hof__lede">
+        <h1 className="summit-sandbox__title">Free battle</h1>
+        <p className="summit-sandbox__lede">
           Any team from a pool against any trainer. Nothing is recorded or ranked.
         </p>
         <Link to={`/${game}`} className="summit-button summit-button--quiet encore-focus-ring">
@@ -342,7 +348,10 @@ export function SummitSandbox({ game }: { game: string }) {
   const { prefs } = useSummitPrefs();
   return (
     <SummitSkinProvider skinId={prefs.skin}>
-      <div className={`summit-board${prefs.animations ? '' : ' summit-board--still'}`}>
+      <div
+        className={`summit-board${prefs.animations ? '' : ' summit-board--still'}`}
+        data-speed={prefs.textSpeed}
+      >
         <SandboxInner game={game} />
       </div>
     </SummitSkinProvider>

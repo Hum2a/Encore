@@ -136,7 +136,7 @@ Credits for About and Terms: `SUMMIT_NOT_AFFILIATED`, `SUMMIT_CREDITS` and `SUMM
 **Balance** (`src/node/balance-sim.ts`, section 14):
 
 - **Report.** `npm run summit:balance -- --days 90 --battles 200` plays each date's official six against Red on rerolled battle and AI seeds, driven by the greedy bot and the `heuristic` competent bot. It writes `docs/summit/balance/` (CSV, a PNG chart and a Markdown summary). `--check` fails when more than 5% of dates fall outside a 15-85% competent-bot win rate (`--floor`, `--ceiling` and `--max-outliers` change the band). CI runs it nightly over the next 90 days with 40 battles.
-- **Daily index.** `npm run summit:daily-index` pins each date's attempt in `src/generated/daily-index.json` (append-only). It takes the first fair-day attempt whose competent-bot win rate is within 20-80%. `generateSummit` uses the pinned attempt for official dailies only (ADR 0024 addendum).
+- **Daily index.** `npm run summit:daily-index -- --challenge <id>` pins each official date's attempt in `src/generated/daily-index.json` (append-only; compact: one base-32 character per day from `from`, `.` for none). It takes the first fair-day attempt whose competent-bot win rate is within 20-80%. `generateSummit` uses the pinned attempt for official dailies only (ADR 0024 addendum).
 
 **Fuzz:** `npm run summit:fuzz -- --battles 10000` (worker threads; `--start`, `--workers`). Random pool teams against Red, alternating a random-legal bot and a greedy bot; any throw, a battle past the turn cap, HP out of range, a missing or doubled result line, or any unknown protocol kind fails the run. CI runs a 500-battle sample on every push and pull request, and the full 10,000 nightly.
 
@@ -162,3 +162,4 @@ Credits for About and Terms: `SUMMIT_NOT_AFFILIATED`, `SUMMIT_CREDITS` and `SUMM
 - **Badges.** `battleBadges`, `streakBadges` and `beatEveryTrainer`; nine badges in `SUMMIT_BADGES`.
 - **Shiny day.** `shinyDaySlot(challengeId, date, teamSize)`: about one day in 20, one of the player's six is drawn shiny. Visual only.
 - **Launch roster.** Trainers of the week (rotation from 2026-11-02, 4 weeks): Lance, Steven, Wallace, Blue (`heuristic` AI with a `mistake` rate). Weekly twists (5 weeks): inverse, Little Cup (`gen3-little-cup` pool at level 5 against Youngster Joey), Water monotype, random foe, starting hail. Draft daily: twelve offered, keep six, against Red.
+- **Sprites in the bundle.** `summit:assets` also writes `src/generated/sprites-runtime.json` (`{ id: { style: "WxH[g][@fallback]" } }`); the resolver ships that, and tooling keeps the full manifest with hashes.

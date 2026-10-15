@@ -10,19 +10,37 @@ export interface TextBoxProps {
   assertive?: boolean;
   /** Messages still queued after this one. */
   pending: number;
+  /** Messages are playing: a click or tap anywhere on the box moves on. */
+  playing?: boolean;
   onAdvance?: () => void;
 }
 
-export function TextBox({ text, announcement, assertive, pending, onAdvance }: TextBoxProps) {
+export function TextBox({
+  text,
+  announcement,
+  assertive,
+  pending,
+  playing,
+  onAdvance,
+}: TextBoxProps) {
+  const clickable = Boolean(onAdvance && (playing || pending > 0));
   return (
-    <div className="summit-textbox">
+    // Pointer users can click anywhere on the box; keyboard users have the
+    // Next button (and Enter anywhere in the battle).
+    <div
+      className={`summit-textbox${clickable ? ' summit-textbox--clickable' : ''}`}
+      onClick={clickable ? onAdvance : undefined}
+    >
       <p className="summit-textbox__text">{text || ' '}</p>
-      {onAdvance && pending > 0 ? (
+      {clickable ? (
         <button
           type="button"
           className="summit-textbox__next encore-focus-ring"
-          onClick={onAdvance}
-          aria-label={`Next message (${pending} more)`}
+          onClick={(event) => {
+            event.stopPropagation();
+            onAdvance?.();
+          }}
+          aria-label={pending > 0 ? `Next message (${pending} more)` : 'Next'}
         >
           <span aria-hidden="true">{'▼'}</span>
         </button>

@@ -2,7 +2,10 @@
   "kind": "challenge",
   "id": "summit",
   "version": 1,
-  "name": "Red at Mt. Silver",
+  "name": "Red's Classic",
+  "blurb": "Six random Pokémon against Red's full team at the top of Mt. Silver.",
+  "series": "classic",
+  "tint": "#fde2e1",
   "ruleset": "gen3",
   "trainer": {
     "id": "red",
@@ -27,5 +30,5 @@
     "kind": "daily",
     "from": "2026-11-01"
   },
-  "hash": "1cf1cf06057123"
+  "hash": "0d9daa742bb71d"
 }

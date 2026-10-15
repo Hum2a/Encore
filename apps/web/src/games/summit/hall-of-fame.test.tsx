@@ -116,13 +116,31 @@ describe('Hall of Fame page', () => {
     await render();
     const team = entryTeam(entry('a', null, ''))!;
     expect(team[0]!.lead).toBe(true);
-    expect(container.querySelectorAll('.summit-hof__entry')).toHaveLength(1);
+    const cards = container.querySelectorAll('.summit-trophy');
+    expect(cards).toHaveLength(1);
+    expect(cards[0]!.classList).toContain('summit-trophy--silver');
     expect(container.textContent).toContain(`${team[0]!.species} (lead)`);
-    expect(container.textContent).toContain('Battle Score 736, 19 turns, 3 left');
+    expect(container.querySelector('.summit-trophy__crown')).not.toBeNull();
+    expect(container.querySelector('[aria-label="Battle Score 736, silver"]')).not.toBeNull();
+    expect(container.textContent).toContain('19 turns');
+    expect(container.querySelector('.summit-hof__stats')?.textContent).toContain('Wins1');
   });
 
   it('invites a first win when empty', async () => {
     await render();
     expect(container.textContent).toContain('Win a battle');
+  });
+});
+
+describe('Hall of Fame helpers', () => {
+  it('frames wins by score and sums the headline stats', () => {
+    expect(store.trophyTier(950)).toBe('gold');
+    expect(store.trophyTier(700)).toBe('silver');
+    expect(store.trophyTier(400)).toBe('bronze');
+    const stats = store.hallOfFameStats([
+      entry('a', '2026-11-01', '2026-11-01T00:00:00Z'),
+      { ...entry('b', '2026-11-02', '2026-11-02T00:00:00Z'), score: 910, turns: 8, left: 6 },
+    ]);
+    expect(stats).toEqual({ wins: 2, bestScore: 910, fastestTurns: 8, flawless: 1, challenges: 1 });
   });
 });

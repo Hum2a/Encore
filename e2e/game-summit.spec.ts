@@ -1,3 +1,4 @@
+import { writeFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect, type Page } from '@playwright/test';
 import { dailySeed } from '@encore/engine-core';
@@ -64,7 +65,7 @@ async function playToTheEnd(page: Page, { keyboard = false } = {}) {
     if (await result.isVisible()) return;
     const sheet = page.getByRole('dialog', { name: 'Choose your next Pokémon' });
     if (await sheet.isVisible()) {
-      const option = sheet.locator('button:not(:disabled)').first();
+      const option = sheet.locator('.summit-switch__option:not(:disabled)').first();
       if (keyboard) {
         await expect(option).toBeFocused();
         await page.keyboard.press('Enter');
@@ -105,7 +106,7 @@ test.describe('Summit', () => {
     await expect(page.locator('.summit-teamcard')).toHaveCount(12);
   });
 
-  test('plays a full practice battle and replays it', async ({ page }) => {
+  test('plays a full practice battle and replays it', async ({ page }, testInfo) => {
     test.setTimeout(240_000);
     await openPreBattle(page);
     await page.getByRole('button', { name: 'Set as lead' }).nth(1).click();
@@ -130,6 +131,7 @@ test.describe('Summit', () => {
     });
     expect(png.subarray(1, 4).toString()).toBe('PNG');
     expect(png.readUInt32BE(16)).toBe(1200);
+    writeFileSync(testInfo.outputPath('share-card.png'), png);
     await sheet.getByRole('button', { name: 'Battle report' }).click();
     const report = page.getByRole('dialog', { name: 'Battle report' });
     await expect(report.getByText('MVP')).toBeVisible({ timeout: 60_000 });
@@ -268,7 +270,7 @@ async function playTurns(page: Page, n: number) {
   const settled = async () => {
     for (let i = 0; i < 200; i++) {
       if (await forced.isVisible()) {
-        await forced.locator('button:not(:disabled)').first().click();
+        await forced.locator('.summit-switch__option:not(:disabled)').first().click();
         continue;
       }
       if (await move.isVisible().catch(() => false)) return;
@@ -395,9 +397,9 @@ test.describe('Summit platform', () => {
     await expect(sheet.getByRole('img', { name: 'Entered the Hall of Fame' })).toBeVisible();
     await sheet.getByRole('link', { name: 'See your Hall of Fame' }).click();
     await expect(page.getByRole('heading', { name: 'Hall of Fame' })).toBeVisible();
-    await expect(page.locator('.summit-hof__entry')).toHaveCount(1);
-    await expect(page.locator('.summit-hof__entry')).toContainText('2026-11-19');
-    await expect(page.locator('.summit-hof__entry')).toContainText('(lead)');
+    await expect(page.locator('.summit-trophy')).toHaveCount(1);
+    await expect(page.locator('.summit-trophy')).toContainText('2026-11-19');
+    await expect(page.locator('.summit-trophy')).toContainText('(lead)');
     await settle(page);
     expect((await new AxeBuilder({ page }).include('.summit-hof').analyze()).violations).toEqual(
       [],
@@ -431,7 +433,7 @@ test.describe('Summit platform', () => {
     await expect(forced.getByRole('button', { name: /Cancel|Close/ })).toHaveCount(0);
     await page.keyboard.press('Escape');
     await expect(forced).toBeVisible();
-    await forced.locator('button:not(:disabled)').first().click();
+    await forced.locator('.summit-switch__option:not(:disabled)').first().click();
     await expect(forced).toBeHidden();
   });
 
@@ -680,8 +682,8 @@ test.describe('Summit v1.2', () => {
     const others = page.getByRole('region', { name: 'Also on today' });
     await expect(others).toBeVisible({ timeout: 30_000 });
     await expect(others.getByRole('link', { name: /Lance at Dragon's Den/ })).toBeVisible();
-    await expect(others.getByRole('link', { name: /Draft at Mt\. Silver/ })).toBeVisible();
-    await expect(others.getByRole('link', { name: /Inverse battle/ })).toBeVisible();
+    await expect(others.getByRole('link', { name: /Red's Draft/ })).toBeVisible();
+    await expect(others.getByRole('link', { name: /Red's Inverse/ })).toBeVisible();
     await expect(page.getByRole('region', { name: /Badges/ })).toBeVisible();
 
     await pinDay(page, '2026-11-10');
@@ -742,5 +744,70 @@ test.describe('Summit v1.2', () => {
     expect(
       (plays.find((p) => p.action === 'complete') as unknown as { hintsUsed?: number }).hintsUsed,
     ).toBe(1);
+  });
+});
+
+test.describe('Summit battle controls', () => {
+  test.beforeEach(async ({ page }) => setup(page));
+
+  test('click through messages, change speed, read summaries, side log and home', async ({
+    page,
+  }, testInfo) => {
+    test.setTimeout(180_000);
+    // Normal speed without auto-advance, so messages wait for a click.
+    await page.addInitScript(() =>
+      localStorage.setItem(
+        'encore:summit-prefs',
+        JSON.stringify({ textSpeed: 'normal', autoAdvance: false }),
+      ),
+    );
+    await page.goto('/summit/practice?seed=e2e-controls');
+    await page.getByRole('button', { name: 'Start battle' }).click({ timeout: 30_000 });
+    const box = page.locator('.summit-textbox');
+    await expect(box).toHaveClass(/summit-textbox--clickable/, { timeout: 60_000 });
+    const first = await page.locator('.summit-textbox__text').textContent();
+    await box.click({ position: { x: 20, y: 20 } });
+    await expect(page.locator('.summit-textbox__text')).not.toHaveText(first ?? '');
+
+    const speed = page.getByRole('button', { name: /^Battle speed/ });
+    await expect(speed).toContainText('1×');
+    await speed.click();
+    await expect(speed).toContainText('2×');
+    await speed.click();
+    await expect(speed).toContainText('4×');
+    expect(await page.evaluate(() => localStorage.getItem('encore:summit-prefs'))).toContain(
+      '"turbo"',
+    );
+
+    await page.getByRole('button', { name: 'Team', exact: true }).click();
+    const team = page.getByRole('dialog', { name: 'Your team' });
+    await expect(team.locator('.summit-switch__option').first()).toBeDisabled();
+    await team
+      .getByRole('button', { name: /^Info about/ })
+      .first()
+      .click();
+    await expect(team.locator('.summit-switch__summary')).toContainText('Ability');
+    await settle(page);
+    expect((await new AxeBuilder({ page }).include('.summit-switch').analyze()).violations).toEqual(
+      [],
+    );
+    await team.getByRole('button', { name: 'Close' }).click();
+
+    if (testInfo.project.name === 'desktop') {
+      await expect(page.locator('.summit-log--side')).toBeVisible();
+      await expect(page.locator('.summit-log--side')).toHaveAttribute('open', '');
+    }
+    await page.screenshot({ path: testInfo.outputPath('battle-controls.png') });
+
+    await page.getByRole('button', { name: 'Give up' }).click();
+    await page
+      .getByRole('alertdialog', { name: 'Give up?' })
+      .getByRole('button', { name: 'Give up' })
+      .click();
+    while (await box.evaluate((el) => el.classList.contains('summit-textbox--clickable'))) {
+      await box.click({ position: { x: 20, y: 20 } });
+    }
+    await page.getByRole('button', { name: 'Back to home' }).click({ timeout: 30_000 });
+    await expect(page).toHaveURL(/\/$/);
   });
 });

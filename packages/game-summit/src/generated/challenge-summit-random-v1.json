@@ -2,8 +2,10 @@
   "kind": "challenge",
   "id": "summit-random",
   "version": 1,
-  "name": "Random rematch at Mt. Silver",
+  "name": "Red's Wildcard",
   "blurb": "Weekly twist: Red leaves his usual team at home and brings six random Pokémon too.",
+  "series": "weekly-twist",
+  "tint": "#f6e3f0",
   "ruleset": "gen3",
   "trainer": {
     "id": "red",
@@ -35,5 +37,5 @@
     "slot": 3,
     "of": 5
   },
-  "hash": "1ad103acf5ed5c"
+  "hash": "19571138d8765d"
 }

@@ -367,7 +367,7 @@ export const SUMMIT_PREFS_EVENT = 'encore:summit-prefs';
 
 export const summitPrefsSchema = z.object({
   /** How long each battle message stays before auto-advancing. */
-  textSpeed: z.enum(['normal', 'fast']).default('normal'),
+  textSpeed: z.enum(['normal', 'fast', 'turbo']).default('normal'),
   autoAdvance: z.boolean().default(true),
   /** HP bar and sprite animations (always off under prefers-reduced-motion). */
   animations: z.boolean().default(true),
