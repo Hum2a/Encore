@@ -67,4 +67,15 @@ describe('ResultSheet', () => {
     render({ priorChallengeBest: null });
     expect(container.textContent).toContain('First win on this challenge');
   });
+
+  it('explains void vs streak on official battles', () => {
+    render({ outcome: 'void' });
+    expect(container.textContent).toContain('daily win streak is unchanged');
+    expect(container.textContent).toContain('Unlike giving up');
+  });
+
+  it('explains forfeit streak reset on official battles', () => {
+    render({ outcome: 'lost', forfeited: true, practice: false });
+    expect(container.textContent).toContain('resets your daily win streak to 0');
+  });
 });

@@ -150,7 +150,12 @@ export function ResultSheet(props: ResultSheetProps) {
           {voided ? (
             <p className="encore-sheet__lede">
               This battle could not be restored on this device, so no result was recorded and your
-              streak is unchanged.
+              daily win streak is unchanged. Unlike giving up, a void does not count as a loss.
+            </p>
+          ) : forfeited && !props.practice ? (
+            <p className="encore-sheet__lede">
+              Giving up records a loss on this official attempt and resets your daily win streak to
+              0. You cannot replay this battle.
             </p>
           ) : null}
         </div>

@@ -1831,6 +1831,10 @@
   font-size: 0.78rem;
   color: #4a5163;
 }
+.summit-trophy__share {
+  margin-left: auto;
+  font-size: 0.85rem;
+}
 .summit-trophy__beaten img {
   width: 28px;
   height: 28px;
@@ -2228,6 +2232,12 @@
 }
 
 /* Badges and the challenge list on the hub (S12) */
+.summit-badges__next {
+  margin: 0.65rem 0 0.75rem;
+  font-size: 0.92rem;
+  color: var(--summit-muted);
+  line-height: 1.45;
+}
 .summit-badges__list,
 .summit-hub__challenges {
   display: grid;
@@ -2568,9 +2578,15 @@
   max-width: 40rem;
   color: var(--summit-muted);
 }
+.summit-dex__sync {
+  margin: 0;
+  max-width: 40rem;
+  font-size: 0.92rem;
+  color: var(--summit-muted);
+}
 .summit-dex__stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
   gap: 0.5rem;
   width: min(100%, 36rem);
   margin: 0;

@@ -112,12 +112,12 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 
 | Id  | Item                                                                 | Size | Status | Notes                                      |
 | --- | -------------------------------------------------------------------- | ---- | ------ | ------------------------------------------ |
-| D01 | Dex progress %, never-used / never-won filters                       | M    | TODO   | Optional practice deep-link when legal     |
-| D02 | Dex sync clarity (guest vs account, last synced)                     | S    | TODO   |                                            |
-| D03 | Badge case: next-badge progress copy                                 | S    | TODO   |                                            |
-| D04 | HoF: share trophy card; filter by tier / flawless                    | M    | TODO   |                                            |
+| D01 | Dex progress %, never-used / never-won filters                       | M    | DONE   | wave2-meta                                 |
+| D02 | Dex sync clarity (guest vs account, last synced)                     | S    | DONE   | wave2-meta                                 |
+| D03 | Badge case: next-badge progress copy                                 | S    | DONE   | wave2-meta                                 |
+| D04 | HoF: share trophy card; filter by tier / flawless                    | M    | DONE   | wave2-meta                                 |
 | D05 | Monthly Summit wrap (shareable)                                      | L    | TODO   |                                            |
-| D06 | Void / forfeit: clear streak explanation                             | S    | TODO   |                                            |
+| D06 | Void / forfeit: clear streak explanation                             | S    | DONE   | wave2-meta                                 |
 
 ### Practice / archive / sandbox
 

@@ -136,6 +136,23 @@ describe('Hall of Fame page', () => {
     await render();
     expect(container.textContent).toContain('Win a battle');
   });
+
+  it('filters by tier and shares trophy text', async () => {
+    store.recordHallOfFame(entry('a', '2026-11-01', '2026-11-01T09:00:00Z'));
+    store.recordHallOfFame({ ...entry('b', '2026-11-02', '2026-11-02T09:00:00Z'), score: 910, left: 6 });
+    await render();
+    const goldBtn = [...container.querySelectorAll('.summit-hof__filter')].find((b) =>
+      b.textContent?.includes('Gold'),
+    )!;
+    await act(async () => goldBtn.click());
+    expect(container.querySelectorAll('.summit-trophy')).toHaveLength(1);
+    const share = store.hallOfFameShareText(
+      { ...entry('b', '2026-11-02', '2026-11-02T09:00:00Z'), score: 910, left: 6 },
+      'https://encore.casa/summit/hall-of-fame',
+    );
+    expect(share).toContain('Battle Score 910');
+    expect(share).toContain('flawless');
+  });
 });
 
 describe('Hall of Fame parade', () => {

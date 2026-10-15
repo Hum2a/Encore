@@ -17,6 +17,12 @@ const api = vi.hoisted(() => ({
   })),
 }));
 vi.mock('../../lib/leaderboard-api.js', () => api);
+vi.mock('../../lib/stats.js', () => ({
+  fetchStats: vi.fn(async () => ({ currentStreak: 2, maxStreak: 2, gameId: 'summit' })),
+}));
+vi.mock('../../lib/play-state-db.js', () => ({
+  listAllPlayStates: vi.fn(async () => []),
+}));
 
 const { DraftPicker } = await import('./draft-picker.js');
 const { CoachPanel } = await import('./coach-panel.js');
@@ -134,6 +140,7 @@ describe('badges on this device', () => {
   it('shows the badge case with account and local badges', async () => {
     recordLocalBadges('summit', { ...win, left: 3 }, [], '2026-11-02T00:00:00Z');
     await render(<BadgeCase />);
+    expect(container.textContent).toContain('Next badge:');
     expect(container.textContent).toContain('Badges (2 of 9)');
     const earned = container.querySelectorAll('.summit-badge--earned');
     expect([...earned].map((e) => e.getAttribute('aria-label'))).toEqual([

@@ -10,11 +10,18 @@ import { latestChallenge, summitChallengeIds } from '@encore/game-summit/challen
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { listAllPlayStates } from '../../lib/play-state-db.js';
+import {
+  getLastProgressSyncAt,
+  getProgressEpoch,
+  isSignedInForProgress,
+  subscribeProgressEpoch,
+} from '../../lib/progress-sync.js';
+import { dexSyncStatusCopy } from './dex-sync-copy.js';
 import { SummitSkinProvider } from './slots/index.js';
 import { Sprite } from './slots/sprite.js';
 import { useSkin } from './slots/registry.js';
 
-type Filter = 'all' | 'used' | 'unused';
+type Filter = 'all' | 'used' | 'unused' | 'never-won';
 type Sort = 'used' | 'won' | 'mvp' | 'name';
 
 /** Finished Summit attempts in the play-state store (daily, archive and practice saves). */
@@ -39,6 +46,16 @@ function finishedAttempts(
 
 const percent = (n: number, of: number) => (of ? `${Math.round((n * 100) / of)}%` : '-');
 
+function matchesFilter(
+  filter: Filter,
+  stats: DexSpecies | null,
+): boolean {
+  if (filter === 'all') return true;
+  if (filter === 'used') return Boolean(stats);
+  if (filter === 'unused') return !stats;
+  return Boolean(stats && stats.used > 0 && stats.won === 0);
+}
+
 function DexInner({ game }: { game: string }) {
   const { skin } = useSkin();
   const [attempts, setAttempts] = useState<Array<{
@@ -47,6 +64,9 @@ function DexInner({ game }: { game: string }) {
   }> | null>(null);
   const [filter, setFilter] = useState<Filter>('all');
   const [sort, setSort] = useState<Sort>('used');
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(() => getLastProgressSyncAt());
+  const [syncEpoch, setSyncEpoch] = useState(getProgressEpoch);
 
   useEffect(() => {
     let cancelled = false;
@@ -59,16 +79,30 @@ function DexInner({ game }: { game: string }) {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [syncEpoch]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void isSignedInForProgress().then((ok) => {
+      if (!cancelled) setSignedIn(ok);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [syncEpoch]);
+
+  useEffect(() => subscribeProgressEpoch(() => setSyncEpoch(getProgressEpoch())), []);
+
+  useEffect(() => {
+    setLastSyncedAt(getLastProgressSyncAt());
+  }, [syncEpoch]);
 
   const dex = useMemo(() => (attempts ? summitDex(attempts) : null), [attempts]);
   const catalog = useMemo(() => dexCatalog(), []);
   const rows = useMemo(() => {
     const seen = new Map((dex?.species ?? []).map((s) => [s.speciesId, s]));
     const all = catalog.map((entry) => ({ ...entry, stats: seen.get(entry.speciesId) ?? null }));
-    const kept = all.filter((row) =>
-      filter === 'used' ? row.stats : filter === 'unused' ? !row.stats : true,
-    );
+    const kept = all.filter((row) => matchesFilter(filter, row.stats));
     const key = (s: DexSpecies | null) =>
       !s ? -1 : sort === 'won' ? s.won : sort === 'mvp' ? s.mvp : s.used;
     return kept.sort((a, b) =>
@@ -83,6 +117,8 @@ function DexInner({ game }: { game: string }) {
     (best, s) => (s.mvp > 0 && (!best || s.mvp > best.mvp) ? s : best),
     null,
   );
+  const syncCopy =
+    signedIn === null ? null : dexSyncStatusCopy(signedIn, lastSyncedAt);
 
   return (
     <main className="summit-dex">
@@ -93,9 +129,13 @@ function DexInner({ game }: { game: string }) {
         <h1 className="summit-dex__title">Your dex</h1>
         <p className="summit-dex__lede">
           Every Pokémon you have battled with: how often, how often it won, and how often it carried
-          the team. Built from the battles saved on this device (and synced ones when you are signed
-          in).
+          the team.
         </p>
+        {syncCopy ? (
+          <p className="summit-dex__sync" role="status">
+            {syncCopy}
+          </p>
+        ) : null}
         <dl className="summit-dex__stats">
           <div>
             <dt>Battles</dt>
@@ -104,6 +144,10 @@ function DexInner({ game }: { game: string }) {
           <div>
             <dt>Win rate</dt>
             <dd>{dex ? percent(dex.wins, dex.battles) : '…'}</dd>
+          </div>
+          <div>
+            <dt>Dex progress</dt>
+            <dd>{dex ? percent(used, catalog.length) : '…'}</dd>
           </div>
           <div>
             <dt>Species used</dt>
@@ -125,6 +169,7 @@ function DexInner({ game }: { game: string }) {
               ['all', 'All'],
               ['used', 'Used'],
               ['unused', 'Not yet'],
+              ['never-won', 'Never won'],
             ] as const
           ).map(([id, label]) => (
             <button
