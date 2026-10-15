@@ -78,14 +78,14 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 
 | Id  | Item                                                                 | Size | Status | Notes                                      |
 | --- | -------------------------------------------------------------------- | ---- | ------ | ------------------------------------------ |
-| H01 | Today’s Summit dashboard: every live challenge + your status         | M    | IN PROGRESS (wave1-hub, 2026-10-15) | Not started / in progress / done           |
-| H02 | Primary CTA = Continue when an unfinished official exists            | S    | IN PROGRESS (wave1-hub, 2026-10-15) | Archive marks already track this           |
-| H03 | Tier picker also in Settings (and clearer hub copy)                  | S    | IN PROGRESS (wave1-hub, 2026-10-15) | Easy to miss on shell alone                |
+| H01 | Today’s Summit dashboard: every live challenge + your status         | M    | DONE   | Merged `007f4a5`                           |
+| H02 | Primary CTA = Continue when an unfinished official exists            | S    | DONE   | Continue when lead progress                |
+| H03 | Tier picker also in Settings (and clearer hub copy)                  | S    | DONE   | SummitTierPicker in settings              |
 | H04 | Ruleset at a glance on hub (Gen, rain, inverse, LC, …)               | S    | TODO   |                                            |
-| H05 | “Also on today” sorts not-yet-played first                           | S    | IN PROGRESS (wave1-hub, 2026-10-15) |                                            |
-| H06 | Catalogue: “Playable today” + “My unfinished” filters                | S    | IN PROGRESS (wave1-hub, 2026-10-15) | `battle-catalogue.tsx`                     |
-| H07 | Catalogue remembers last filters                                     | S    | IN PROGRESS (wave1-hub, 2026-10-15) | localStorage                               |
-| H08 | Home Pokémon cards show W / L / in-progress glyph                    | S    | IN PROGRESS (wave1-hub, 2026-10-15) | Like archive tiles                         |
+| H05 | “Also on today” sorts not-yet-played first                           | S    | DONE   | Dashboard sort order                       |
+| H06 | Catalogue: “Playable today” + “My unfinished” filters                | S    | DONE   | Merged `007f4a5`                           |
+| H07 | Catalogue remembers last filters                                     | S    | DONE   | localStorage key                           |
+| H08 | Home Pokémon cards show W / L / in-progress glyph                    | S    | DONE   | Archive-style glyphs                       |
 | H09 | Off-day page: Practice CTA + next official days                      | S    | TODO   |                                            |
 
 ### Results / share / social
@@ -187,3 +187,4 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 - 2026-10-15 (manager, Wave 0): prefs schema for B04/B06/S02/S03/S04/S08/Z01
   on branch `summit/qol-overnight`. See `qol-overnight.md`.
 - 2026-10-15 (manager): Wave 1 Results merged (`d2b7aaa`). R01 R02 R06 R07 Z04 DONE.
+- 2026-10-15 (manager): Wave 1 Hub merged (`007f4a5`). H01-H03 H05-H08 DONE.

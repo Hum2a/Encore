@@ -30,3 +30,4 @@ Claim details live in [qol-backlog.md](qol-backlog.md).
 - 2026-10-15 (manager): Wave 0 committed `42afdb4`. Launched Wave 1 worktree agents: Battle, Hub, Results, Draft/Pre.
 - Wave 1 agent ids: Battle `2f83b7b5-7a75-45ae-9dac-6621350ac6d8`, Hub `1ab1191b-cb75-4c34-8563-18a204b468ef`, Results `cac0a9e9-634d-4534-9800-96d79b3dbfdb`, Draft `59491393-8ceb-44e1-9cb0-65a2fd9a9bdd`.
 - 2026-10-15 (manager): Results stream merged (`915eebb` -> `d2b7aaa`). R01, R02, R06, R07, Z04 DONE. Note: e2e may need More click for Share image / Battle report.
+- 2026-10-15 (manager): Hub stream merged (`d30745c` -> `007f4a5`). H01-H03, H05-H08 DONE.
