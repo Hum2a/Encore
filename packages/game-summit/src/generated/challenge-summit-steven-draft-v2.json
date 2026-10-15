@@ -1,0 +1,34 @@
+{
+  "kind": "challenge",
+  "id": "summit-steven-draft",
+  "version": 2,
+  "name": "Steven's Draft",
+  "blurb": "Draft six from nine in an expanded pool, then face Steven.",
+  "series": "draft",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "steven",
+    "version": 1
+  },
+  "location": {
+    "id": "granite-cave",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-expanded",
+    "version": 2
+  },
+  "teamStrategy": {
+    "kind": "draft",
+    "offer": 9,
+    "pick": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "daily",
+    "from": "2026-12-01"
+  },
+  "hash": "0c291295a9100a"
+}

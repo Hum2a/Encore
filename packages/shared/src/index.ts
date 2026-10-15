@@ -9,3 +9,4 @@ export * from './contact.js';
 export * from './billing.js';
 export * from './password-strength.js';
 export * from './summit-drafts.js';
+export * from './summit-dex.js';

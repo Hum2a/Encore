@@ -17,6 +17,7 @@ import { AdminAnalytics } from './routes/admin/analytics.js';
 import { AdminContent } from './routes/admin/content.js';
 import { AdminDailies } from './routes/admin/dailies.js';
 import { AdminSummit } from './routes/admin/summit.js';
+import { AdminSummitDex } from './routes/admin/summit-dex.js';
 import { AdminEmail } from './routes/admin/email.js';
 import { AdminContact } from './routes/admin/contact.js';
 import { AdminDevtools } from './routes/admin/devtools.js';
@@ -97,6 +98,7 @@ export function App() {
           <Route path="dailies" element={<AdminDailies />} />
           <Route path="glyph" element={<AdminDailies />} />
           <Route path="summit" element={<AdminSummit />} />
+          <Route path="pokemon" element={<AdminSummitDex />} />
           <Route path="email" element={<AdminEmail />} />
           <Route path="contact" element={<AdminContact />} />
           <Route path="devtools" element={<AdminDevtools />} />

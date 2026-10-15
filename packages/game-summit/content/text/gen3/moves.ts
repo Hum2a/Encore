@@ -57,6 +57,7 @@ export default {
   rapidspin: 'A spinning attack that frees the user from Spikes, Leech Seed and binding moves.',
   recover: 'Heals 1/2 of max HP.',
   reflect: "For 5 turns, physical damage to the user's side is halved.",
+  rest: 'The user sleeps for 2 turns and fully heals. A Chesto Berry wakes it immediately.',
   roar: 'Moves last (-6 priority) and forces the target to switch to a random teammate.',
   rockslide: 'Hurls rocks with a 30% chance to make the target flinch. 90% accurate.',
   seismictoss: "Deals damage equal to the user's level, whatever the type matchup.",

@@ -6,10 +6,13 @@ import { summitContent } from './registry/content.js';
 describe('expanded battle rotation', () => {
   it('adds species in a separate pool and retains every original set', () => {
     const original = summitContent.get('pool', 'gen3-classic@1');
-    const expanded = summitContent.get('pool', 'gen3-expanded@1');
+    const expandedV1 = summitContent.get('pool', 'gen3-expanded@1');
+    const expandedV2 = summitContent.get('pool', 'gen3-expanded@2');
     expect(original.sets).toHaveLength(36);
-    expect(expanded.sets).toHaveLength(49);
-    expect(expanded.sets.slice(0, original.sets.length)).toEqual(original.sets);
+    expect(expandedV1.sets).toHaveLength(49);
+    expect(expandedV2.sets.length).toBeGreaterThan(expandedV1.sets.length);
+    expect(expandedV1.sets.slice(0, original.sets.length)).toEqual(original.sets);
+    expect(expandedV2.sets.slice(0, expandedV1.sets.length)).toEqual(expandedV1.sets);
     expect(summitContent.get('challenge', 'summit@1').pool).toEqual({
       id: 'gen3-classic',
       version: 1,
@@ -24,7 +27,16 @@ describe('expanded battle rotation', () => {
         expect(generateSummit(summitContent, id, seed).puzzle).toEqual(result.puzzle);
       }
       expect(summitContent.challengeOn(id, '2026-11-15')).toBeNull();
-      expect(summitContent.challengeOn(id, '2026-11-16')).not.toBeNull();
+      expect(summitContent.challengeOn(id, '2026-11-16')?.version).toBe(1);
+      expect(summitContent.challengeOn(id, '2026-11-16')?.pool).toEqual({
+        id: 'gen3-expanded',
+        version: 1,
+      });
+      expect(summitContent.challengeOn(id, '2026-12-01')?.version).toBe(2);
+      expect(summitContent.challengeOn(id, '2026-12-01')?.pool).toEqual({
+        id: 'gen3-expanded',
+        version: 2,
+      });
     });
   }
   it('represents every introduced generation in the modern rotation', async () => {

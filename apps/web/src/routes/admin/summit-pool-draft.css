@@ -18,3 +18,26 @@
 .admin-summit-draft button {
   min-height: 44px;
 }
+
+.admin-summit-draft__section {
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: color-mix(in srgb, var(--encore-surface) 88%, var(--encore-ink));
+}
+
+.admin-summit-draft__section h3,
+.admin-summit-draft__gaps h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--encore-font-display);
+  font-size: 1.05rem;
+}
+
+.admin-summit-draft__gaps {
+  margin: 0.75rem 0 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+}

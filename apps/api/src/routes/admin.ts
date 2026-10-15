@@ -107,6 +107,7 @@ import {
   savePoolDraft,
   submitPoolDraft,
 } from '../services/summit-pool-drafts.js';
+import { getPoolDraftGaps, getSummitDex } from '../services/summit-dex.js';
 import { z } from 'zod';
 
 type AdminEnv = {
@@ -117,6 +118,27 @@ type AdminEnv = {
 const admin = new Hono<AdminEnv>();
 
 admin.use('*', requireDb, resolveAuthRole, requireStaff);
+
+admin.get('/summit/dex', (c) => c.json(getSummitDex()));
+
+admin.post(
+  '/summit/pool-drafts/gaps',
+  bodyLimit({
+    maxSize: 800_000,
+    onError: (c) => c.json({ error: 'Pool draft request is too large.' }, 413),
+  }),
+  async (c) => {
+    let body: unknown;
+    try {
+      body = await c.req.json();
+    } catch {
+      return c.json({ error: 'Expected a JSON draft.' }, 400);
+    }
+    const parsed = z.object({ source: z.string().min(1).max(200_000) }).safeParse(body);
+    if (!parsed.success) return c.json({ error: 'Expected { source: string }.' }, 400);
+    return c.json({ gaps: getPoolDraftGaps(parsed.data.source) });
+  },
+);
 
 admin.get('/summit/pool-drafts', async (c) =>
   c.json({ drafts: await listPoolDrafts(c.get('db')) }),

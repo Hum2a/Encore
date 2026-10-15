@@ -14,6 +14,7 @@ const NAV: { to: string; end?: boolean; label: string }[] = [
   { to: '/admin/content', label: 'Content' },
   { to: '/admin/dailies', label: 'Dailies' },
   { to: '/admin/summit', label: 'Summit' },
+  { to: '/admin/pokemon', label: 'Pokémon' },
   { to: '/admin/email', label: 'Email' },
   { to: '/admin/contact', label: 'Contact' },
   { to: '/admin/devtools', label: 'Devtools' },

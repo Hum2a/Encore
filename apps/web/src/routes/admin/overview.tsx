@@ -12,6 +12,7 @@ const QUICK_LINKS = [
   { to: '/admin/email', title: 'Email', blurb: 'Transactional log' },
   { to: '/admin/dailies', title: 'Dailies', blurb: 'Calendar and overrides' },
   { to: '/admin/summit', title: 'Summit', blurb: 'Battles and verify' },
+  { to: '/admin/pokemon', title: 'Pokémon', blurb: 'Frozen sets and pools' },
 ] as const;
 
 export function AdminOverview() {

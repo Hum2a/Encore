@@ -1,4 +1,4 @@
-# id: gen3-expanded | ruleset: gen3 | version: 1
+# id: gen3-expanded | ruleset: gen3 | version: 2
 
 Gyarados @ Leftovers
 Ability: Intimidate
@@ -441,3 +441,343 @@ Adamant Nature
 - Earthquake
 - Toxic
 - Rock Slide
+
+# tags: special, pivot | weight: 1
+Magneton @ Magnet
+Ability: Sturdy
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Thunderbolt
+- Thunder Wave
+- Toxic
+- Protect
+
+# tags: hazard, physical
+Forretress @ Leftovers
+Ability: Sturdy
+EVs: 252 HP / 4 Atk / 252 Def
+Impish Nature
+- Spikes
+- Earthquake
+- Explosion
+- Rapid Spin
+
+# tags: special, wall
+Weezing @ Leftovers
+Ability: Levitate
+EVs: 252 HP / 252 SpA / 4 SpD
+Bold Nature
+- Sludge Bomb
+- Flamethrower
+- Toxic
+- Explosion
+
+# tags: special, wall
+Vaporeon @ Leftovers
+Ability: Water Absorb
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Surf
+- Ice Beam
+- Toxic
+- Protect
+
+# tags: physical, wall
+Quagsire @ Leftovers
+Ability: Water Absorb
+EVs: 252 HP / 252 Atk / 4 Def
+Adamant Nature
+- Earthquake
+- Surf
+- Ice Beam
+- Toxic
+
+# tags: special, fast
+Manectric @ Magnet
+Ability: Static
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Thunder Wave
+- Substitute
+- Protect
+
+# tags: physical, setup
+Feraligatr @ Leftovers
+Ability: Torrent
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Earthquake
+- Surf
+- Aerial Ace
+- Brick Break
+
+# tags: special, mixed
+Typhlosion @ Charcoal
+Ability: Blaze
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Flamethrower
+- Thunder Punch
+- Earthquake
+- Substitute
+
+# tags: special, stall
+Meganium @ Leftovers
+Ability: Overgrow
+EVs: 252 HP / 252 SpA / 4 SpD
+Calm Nature
+- Giga Drain
+- Leech Seed
+- Toxic
+- Body Slam
+
+# tags: physical, wall
+Golem @ Leftovers
+Ability: Rock Head
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Earthquake
+- Rock Slide
+- Explosion
+- Double-Edge
+
+# tags: physical, setup
+Marowak @ Leftovers
+Ability: Rock Head
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Earthquake
+- Rock Slide
+- Double-Edge
+- Swords Dance
+
+# tags: physical, priority
+Hariyama @ Leftovers
+Ability: Guts
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Cross Chop
+- Rock Slide
+- Earthquake
+- Fake Out
+
+# tags: physical, setup
+Mawile @ Leftovers
+Ability: Intimidate
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Brick Break
+- Rock Slide
+- Crunch
+- Swords Dance
+
+# tags: special, stall
+Sableye @ Leftovers
+Ability: Keen Eye
+EVs: 252 HP / 4 SpA / 252 SpD
+Calm Nature
+- Feint Attack
+- Shadow Ball
+- Toxic
+- Recover
+
+# tags: mixed, explosion
+Shiftry @ Leftovers
+Ability: Chlorophyll
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Giga Drain
+- Feint Attack
+- Explosion
+- Brick Break
+
+# tags: physical, rain
+Kabutops @ Leftovers
+Ability: Swift Swim
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Surf
+- Rock Slide
+- Swords Dance
+- Aerial Ace
+
+# tags: special, rain, hazard
+Omastar @ Leftovers
+Ability: Swift Swim
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Hydro Pump
+- Ice Beam
+- Spikes
+- Toxic
+
+# tags: special, pivot
+Lanturn @ Leftovers
+Ability: Volt Absorb
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Surf
+- Thunderbolt
+- Thunder Wave
+- Ice Beam
+
+# tags: special, fast
+Raichu @ Leftovers
+Ability: Static
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Thunder Wave
+- Quick Attack
+- Protect
+
+# tags: special, status
+Misdreavus @ Leftovers
+Ability: Levitate
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Shadow Ball
+- Thunderbolt
+- Thunder Wave
+- Toxic
+
+# tags: special, wall
+Chansey @ Leftovers
+Ability: Natural Cure
+EVs: 252 HP / 252 Def / 4 SpD
+Bold Nature
+- Soft-Boiled
+- Seismic Toss
+- Thunder Wave
+- Ice Beam
+
+# tags: physical, revenge
+Tauros @ Choice Band
+Ability: Intimidate
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Double-Edge
+- Earthquake
+- Pursuit
+- Iron Tail
+
+# tags: physical, setup
+Granbull @ Leftovers
+Ability: Intimidate
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Body Slam
+- Earthquake
+- Shadow Ball
+- Crunch
+
+# tags: physical, revenge
+Ursaring @ Choice Band
+Ability: Guts
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Body Slam
+- Earthquake
+- Crunch
+- Aerial Ace
+
+# tags: special, explosion
+Electrode @ Leftovers
+Ability: Static
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Thunder Wave
+- Explosion
+- Toxic
+
+# tags: physical, setup
+Poliwrath @ Leftovers
+Ability: Water Absorb
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Brick Break
+- Surf
+- Hypnosis
+- Bulk Up
+
+# tags: special, support
+Celebi @ Leftovers
+Ability: Natural Cure
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psychic
+- Giga Drain
+- Recover
+- Leech Seed
+
+# tags: physical, wall
+Registeel @ Chesto Berry
+Ability: Clear Body
+EVs: 252 HP / 4 Atk / 252 Def
+Impish Nature
+- Earthquake
+- Thunder Wave
+- Explosion
+- Rest
+
+# tags: special, setup
+Latias @ Leftovers
+Ability: Levitate
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Calm Mind
+- Dragon Claw
+- Thunderbolt
+- Recover
+
+# tags: special, setup
+Latios @ Leftovers
+Ability: Levitate
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Calm Mind
+- Dragon Claw
+- Thunderbolt
+- Recover
+
+# tags: physical, setup
+Altaria @ Chesto Berry
+Ability: Natural Cure
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Earthquake
+- Aerial Ace
+- Rest
+
+# tags: special, wall
+Mantine @ Leftovers
+Ability: Water Absorb
+EVs: 252 HP / 4 SpA / 252 SpD
+Calm Nature
+- Surf
+- Ice Beam
+- Toxic
+- Haze
+
+# tags: special, wall
+Regice @ Leftovers
+Ability: Clear Body
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Ice Beam
+- Thunderbolt
+- Thunder Wave
+- Explosion
+
+# tags: physical, wall
+Regirock @ Leftovers
+Ability: Clear Body
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Rock Slide
+- Earthquake
+- Explosion
+- Thunder Wave

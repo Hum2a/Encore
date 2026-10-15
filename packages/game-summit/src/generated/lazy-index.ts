@@ -9,6 +9,7 @@ import challenge_summit_inverse_v1 from './challenge-summit-inverse-v1.json' wit
 import challenge_summit_iris_v1 from './challenge-summit-iris-v1.json' with { type: 'json' };
 import challenge_summit_kanto_v1 from './challenge-summit-kanto-v1.json' with { type: 'json' };
 import challenge_summit_karen_v1 from './challenge-summit-karen-v1.json' with { type: 'json' };
+import challenge_summit_karen_v2 from './challenge-summit-karen-v2.json' with { type: 'json' };
 import challenge_summit_kukui_v1 from './challenge-summit-kukui-v1.json' with { type: 'json' };
 import challenge_summit_lance_v1 from './challenge-summit-lance-v1.json' with { type: 'json' };
 import challenge_summit_leon_v1 from './challenge-summit-leon-v1.json' with { type: 'json' };
@@ -18,9 +19,11 @@ import challenge_summit_nemona_v1 from './challenge-summit-nemona-v1.json' with 
 import challenge_summit_random_v1 from './challenge-summit-random-v1.json' with { type: 'json' };
 import challenge_summit_sinnoh_v1 from './challenge-summit-sinnoh-v1.json' with { type: 'json' };
 import challenge_summit_steven_draft_v1 from './challenge-summit-steven-draft-v1.json' with { type: 'json' };
+import challenge_summit_steven_draft_v2 from './challenge-summit-steven-draft-v2.json' with { type: 'json' };
 import challenge_summit_steven_v1 from './challenge-summit-steven-v1.json' with { type: 'json' };
 import challenge_summit_v1 from './challenge-summit-v1.json' with { type: 'json' };
 import challenge_summit_wallace_rain_v1 from './challenge-summit-wallace-rain-v1.json' with { type: 'json' };
+import challenge_summit_wallace_rain_v2 from './challenge-summit-wallace-rain-v2.json' with { type: 'json' };
 import challenge_summit_wallace_v1 from './challenge-summit-wallace-v1.json' with { type: 'json' };
 
 export const CHALLENGES = [
@@ -33,6 +36,7 @@ export const CHALLENGES = [
   challenge_summit_iris_v1,
   challenge_summit_kanto_v1,
   challenge_summit_karen_v1,
+  challenge_summit_karen_v2,
   challenge_summit_kukui_v1,
   challenge_summit_lance_v1,
   challenge_summit_leon_v1,
@@ -42,9 +46,11 @@ export const CHALLENGES = [
   challenge_summit_random_v1,
   challenge_summit_sinnoh_v1,
   challenge_summit_steven_draft_v1,
+  challenge_summit_steven_draft_v2,
   challenge_summit_steven_v1,
   challenge_summit_v1,
   challenge_summit_wallace_rain_v1,
+  challenge_summit_wallace_rain_v2,
   challenge_summit_wallace_v1,
 ];
 // prettier-ignore
@@ -65,6 +71,7 @@ export const ARTIFACT_LOADERS = {
   'pool-gen1-kanto-v1.json': () => fetchSnapshot(new URL('./pool-gen1-kanto-v1.json', import.meta.url)),
   'pool-gen3-classic-v1.json': () => fetchSnapshot(new URL('./pool-gen3-classic-v1.json', import.meta.url)),
   'pool-gen3-expanded-v1.json': () => fetchSnapshot(new URL('./pool-gen3-expanded-v1.json', import.meta.url)),
+  'pool-gen3-expanded-v2.json': () => fetchSnapshot(new URL('./pool-gen3-expanded-v2.json', import.meta.url)),
   'pool-gen3-little-cup-v1.json': () => fetchSnapshot(new URL('./pool-gen3-little-cup-v1.json', import.meta.url)),
   'pool-gen4-sinnoh-v1.json': () => fetchSnapshot(new URL('./pool-gen4-sinnoh-v1.json', import.meta.url)),
   'pool-gen9-world-tour-v1.json': () => fetchSnapshot(new URL('./pool-gen9-world-tour-v1.json', import.meta.url)),

@@ -1,0 +1,38 @@
+{
+  "kind": "challenge",
+  "id": "summit-wallace-rain",
+  "version": 2,
+  "name": "Wallace's Rain Dance",
+  "blurb": "Rain from the opening turn against Wallace. Plan around boosted Water moves.",
+  "series": "weekly-twist",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "wallace",
+    "version": 1
+  },
+  "location": {
+    "id": "sootopolis",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-expanded",
+    "version": 2
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [
+    {
+      "kind": "startingWeather",
+      "weather": "raindance"
+    }
+  ],
+  "schedule": {
+    "kind": "daily",
+    "from": "2026-12-01"
+  },
+  "hash": "1937d2bb3d53bf"
+}

@@ -395,6 +395,39 @@
     }
   },
   {
+    "id": "summit-karen",
+    "version": 2,
+    "name": "Karen's Favourites",
+    "blurb": "An expanded rotation against Johto Elite Four trainer Karen, under Gen 3 rules.",
+    "series": "trainer-of-the-week",
+    "tint": null,
+    "trainer": {
+      "id": "karen",
+      "name": "Karen",
+      "sprite": "karen",
+      "team": [
+        "umbreon",
+        "gengar",
+        "houndoom",
+        "crobat",
+        "tyranitar",
+        "heracross"
+      ]
+    },
+    "location": {
+      "id": "indigo-plateau",
+      "name": "Indigo Plateau"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2026-12-01"
+    }
+  },
+  {
     "id": "summit-kukui",
     "version": 1,
     "name": "Island exhibition",
@@ -745,6 +778,39 @@
     }
   },
   {
+    "id": "summit-steven-draft",
+    "version": 2,
+    "name": "Steven's Draft",
+    "blurb": "Draft six from nine in an expanded pool, then face Steven.",
+    "series": "draft",
+    "tint": null,
+    "trainer": {
+      "id": "steven",
+      "name": "Steven",
+      "sprite": "steven",
+      "team": [
+        "skarmory",
+        "claydol",
+        "aggron",
+        "steelix",
+        "scizor",
+        "metagross"
+      ]
+    },
+    "location": {
+      "id": "granite-cave",
+      "name": "Granite Cave"
+    },
+    "ruleset": "gen3",
+    "strategy": "draft",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2026-12-01"
+    }
+  },
+  {
     "id": "summit-wallace",
     "version": 1,
     "name": "Wallace at Sootopolis City",
@@ -813,6 +879,41 @@
     "schedule": {
       "kind": "daily",
       "from": "2026-11-16"
+    }
+  },
+  {
+    "id": "summit-wallace-rain",
+    "version": 2,
+    "name": "Wallace's Rain Dance",
+    "blurb": "Rain from the opening turn against Wallace. Plan around boosted Water moves.",
+    "series": "weekly-twist",
+    "tint": null,
+    "trainer": {
+      "id": "wallace",
+      "name": "Wallace",
+      "sprite": "wallace",
+      "team": [
+        "milotic",
+        "tentacruel",
+        "ludicolo",
+        "gyarados",
+        "kingdra",
+        "lapras"
+      ]
+    },
+    "location": {
+      "id": "sootopolis",
+      "name": "Sootopolis City"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [
+      "startingWeather"
+    ],
+    "schedule": {
+      "kind": "daily",
+      "from": "2026-12-01"
     }
   }
 ]

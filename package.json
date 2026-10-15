@@ -30,6 +30,7 @@
     "summit:verify:engine": "npm run build -w @encore/engine-core -w @encore/battle-engine && node scripts/summit-verify-engine.mjs",
     "summit:ui-fixtures": "npm run build -w @encore/engine-core -w @encore/battle-engine -w @encore/game-summit && node scripts/summit-ui-fixtures.mjs",
     "summit:import": "npm run build -w @encore/engine-core -w @encore/battle-engine -w @encore/game-summit && node scripts/summit-import.mjs",
+    "summit:pool-scaffold": "npm run build -w @encore/engine-core -w @encore/battle-engine -w @encore/game-summit && node scripts/summit-pool-scaffold.mjs",
     "setup": "node scripts/setup.mjs",
     "dev": "concurrently -n web,api -c cyan,magenta \"npm run dev -w @encore/web\" \"npm run dev -w @encore/api\"",
     "build": "turbo run build",

@@ -1,5 +1,10 @@
 import { apiUrl } from './session.js';
-import type { SummitPoolDraftEntry, SummitPoolDraftSummary } from '@encore/shared';
+import type {
+  SummitDexResponse,
+  SummitPoolDraftEntry,
+  SummitPoolDraftGapReport,
+  SummitPoolDraftSummary,
+} from '@encore/shared';
 
 async function adminFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${apiUrl}/v1/admin${path}`, {
@@ -18,6 +23,12 @@ async function adminFetch<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const adminApi = {
+  summitDex: () => adminFetch<SummitDexResponse>('/summit/dex'),
+  summitPoolDraftGaps: (source: string) =>
+    adminFetch<{ gaps: SummitPoolDraftGapReport }>('/summit/pool-drafts/gaps', {
+      method: 'POST',
+      body: JSON.stringify({ source }),
+    }),
   summitPoolDrafts: () => adminFetch<{ drafts: SummitPoolDraftSummary[] }>('/summit/pool-drafts'),
   summitPoolDraft: (id: string) =>
     adminFetch<{ draft: SummitPoolDraftEntry }>(`/summit/pool-drafts/${id}`),

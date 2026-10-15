@@ -61,3 +61,7 @@ One line per frozen content version, written by `npm run summit:content`. Manual
 - 2026-10-15: challenge `summit-kukui` v1 (kukui@1, gen9-world-tour@1, daily from 2026-11-16).
 - 2026-10-15: challenge `summit-leon` v1 (leon@1, gen9-world-tour@1, daily from 2026-11-16).
 - 2026-10-15: challenge `summit-nemona` v1 (nemona@1, gen9-world-tour@1, daily from 2026-11-16).
+- 2026-10-15: pool `gen3-expanded` v2 (83 sets; added magneton, forretress, weezing, vaporeon, quagsire, manectric, feraligatr, typhlosion, meganium, golem, marowak, hariyama, mawile, sableye, shiftry, kabutops, omastar, lanturn, raichu, misdreavus, chansey, tauros, granbull, ursaring, electrode, poliwrath, celebi, registeel, latias, latios, altaria, mantine, regice, regirock).
+- 2026-10-15: challenge `summit-karen` v2 (karen@1, gen3-expanded@2, daily from 2026-12-01).
+- 2026-10-15: challenge `summit-steven-draft` v2 (steven@1, gen3-expanded@2, daily from 2026-12-01).
+- 2026-10-15: challenge `summit-wallace-rain` v2 (wallace@1, gen3-expanded@2, daily from 2026-12-01).

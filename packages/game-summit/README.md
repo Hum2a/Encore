@@ -69,11 +69,25 @@ Flags: `--check` (CI: fail if anything would change, write nothing), `--seed-cov
 
 The compiler output shape is part of the frozen content. If the compiler starts emitting a new field, existing versions keep their old shape; publish new versions to pick it up.
 
+## Pool authoring checklist (admin draft to live)
+
+1. Draft in `/admin/summit` (append sets or paste a full pool) or edit `content/pools/<id>.txt` directly.
+2. Bump the header `version` above the latest frozen pool of that id.
+3. Run **Gap report** in admin, or `npm run summit:pool-scaffold -- path/to/draft.txt`, and fill missing Encore text under `content/text/<ruleset>/`.
+4. Prefer sets whose abilities, items and moves are already `covered` in `src/mechanics-coverage.json` (otherwise add battle-engine fixtures).
+5. `npm run summit:assets` (mirrors sprites for new species).
+6. `npm run summit:content` (use `-- --seed-coverage` only when intentionally adding pending coverage keys, then finish fixtures).
+7. Point challenges at the new pool version: new challenge source file with the same `id`, bumped `version`, and a later `schedule.from`.
+8. `npm run summit:daily-index -- --challenge <id>` and `npm run summit:balance -- --challenge <id>` for affected challenges.
+9. Optional Gen 3 sandbox: `npm run summit:legality` when custom-set builder species should expand.
+
+Staff can browse frozen sets on `/admin/pokemon`. Drafts never auto-publish (ADR 0024).
+
 ## How to add things
 
 | Task                    | Steps                                                                                                                                                                                                                                                                                                                                                                                        |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Add a Pokémon to a pool | Append the set to `content/pools/<pool>.txt`, bump the header `version`, add any new description text, run `npm run summit:assets`, then `npm run summit:content -- --seed-coverage`, then point the challenge at the new pool version (new challenge version with a later `schedule.from`).                                                                                                 |
+| Add a Pokémon to a pool | Follow the **Pool authoring checklist** above (admin draft or `content/pools/<pool>.txt`, bump `version`, text, assets, content, challenge cut-over, daily-index, balance).                                                                                                                                                                                                                    |
 | Add a trainer           | Add `content/trainers/<id>.ts` and `<id>.txt` (`id` must match the file name), add descriptions, run `summit:assets` (trainer sprite), then `summit:content`.                                                                                                                                                                                                                                |
 | Add a location          | Add `content/locations/<id>.ts` with a stage id the web shell already draws (`snow-peak`, `cave`, `arena`, `sea`, `meadow`; a test fails on an unknown one), palette and overlays (`snowfall`, `fog`).                                                                                                                                                                                       |
 | Add a challenge         | Add `content/challenges/<file>.ts` with id `summit-<name>` and pinned references, run `summit:assets` and `summit:content`, then `summit:daily-index -- --challenge summit-<name>` and `summit:balance -- --challenge summit-<name>`. No app code: the catalog, lazy module, generate worker, intro, hub list and leaderboard come from `src/generated/challenges.json`.                     |

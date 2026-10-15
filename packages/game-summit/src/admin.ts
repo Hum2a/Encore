@@ -13,6 +13,8 @@ import { summitContent, type ContentRegistry } from './registry/content.js';
 import { getRuleset } from './registry/ruleset.js';
 import type { SummitPuzzle } from './types.js';
 
+export { buildSummitDex } from './admin-dex.js';
+
 /**
  * `@encore/game-summit/admin`: staff tooling for `/admin/summit` (S11). Kept
  * off the browser barrel so the per-date simulated win rates
