@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ROLES } from '@encore/shared';
 import { adminApi } from '../../lib/admin-api.js';
+import { formatWhen, initialFrom, roleBadgeClass } from './admin-ui.js';
 import { AdminPage } from './shell.js';
 
 export function AdminUsers() {
@@ -90,7 +91,7 @@ export function AdminUsers() {
           onChange={(e) => setQ(e.target.value)}
           aria-label="Search email"
         />
-        <button type="submit" className="encore-focus-ring">
+        <button type="submit" className="admin-btn encore-focus-ring">
           Search
         </button>
       </form>
@@ -140,80 +141,89 @@ export function AdminUsers() {
           {msg}
         </p>
       )}
-      <p className="admin-shell__muted">{total} users</p>
-      <table className="admin-table">
-        <thead>
-          <tr>
-            <th>Email</th>
-            <th>Name</th>
-            <th>Role</th>
-            <th>Beta</th>
-            <th>Verified</th>
-            <th>Created</th>
-            <th />
-          </tr>
-        </thead>
-        <tbody>
+      <p className="admin-count">{total} users</p>
+
+      {rows.length === 0 ? (
+        <p className="admin-empty">No users match these filters.</p>
+      ) : (
+        <ul className="admin-feed">
           {rows.map((u) => {
             const id = String(u.id);
             const email = String(u.email);
+            const name = u.name ? String(u.name) : null;
             const currentRole = String(u.role);
             const draft = drafts[id] ?? currentRole;
             const dirty = draft !== currentRole;
             const options = roleOptionsFor(currentRole);
             const canEdit = assignable.length > 0;
             const isBeta = Boolean(u.is_beta_tester);
+            const verified = Boolean(u.email_verified);
 
             return (
-              <tr key={id}>
-                <td>
-                  <Link to={`/admin/users/${id}`}>{email}</Link>
-                </td>
-                <td>{u.name ? String(u.name) : '-'}</td>
-                <td>
-                  {canEdit ? (
-                    <div className="admin-inline-role">
-                      <select
-                        aria-label={`Role for ${email}`}
-                        value={draft}
-                        disabled={busyId === id}
-                        onChange={(e) => setDrafts((d) => ({ ...d, [id]: e.target.value }))}
-                      >
-                        {options.map((r) => (
-                          <option
-                            key={r}
-                            value={r}
-                            disabled={!assignable.includes(r) && r !== draft}
-                          >
-                            {r}
-                            {!assignable.includes(r) ? ' (locked)' : ''}
-                          </option>
-                        ))}
-                      </select>
-                      <button
-                        type="button"
-                        className="encore-focus-ring"
-                        disabled={!dirty || busyId === id}
-                        onClick={() => void saveRole(id, email, currentRole)}
-                      >
-                        {busyId === id ? '…' : 'Save'}
-                      </button>
-                    </div>
-                  ) : (
-                    currentRole
-                  )}
-                </td>
-                <td>{isBeta ? <span className="admin-badge admin-badge--ok">beta</span> : '-'}</td>
-                <td>{u.email_verified ? 'yes' : 'no'}</td>
-                <td>{String(u.created_at).slice(0, 10)}</td>
-                <td>
-                  <Link to={`/admin/users/${id}`}>Manage</Link>
-                </td>
-              </tr>
+              <li key={id} className="admin-feed__item">
+                <div className="admin-feed__avatar" aria-hidden>
+                  {initialFrom(name ?? email)}
+                </div>
+                <div className="admin-feed__main">
+                  <p className="admin-feed__title">
+                    <Link to={`/admin/users/${id}`}>{email}</Link>
+                  </p>
+                  <p className="admin-feed__meta">
+                    {name ? <span>{name}</span> : <span>No display name</span>}
+                    <span className="admin-feed__meta-sep" aria-hidden>
+                      ·
+                    </span>
+                    <span>Joined {formatWhen(u.created_at, 10)}</span>
+                  </p>
+                </div>
+                <div className="admin-feed__side">
+                  <div className="admin-feed__badges">
+                    <span className={roleBadgeClass(currentRole)}>{currentRole}</span>
+                    {isBeta && <span className="admin-badge admin-badge--ok">beta</span>}
+                    <span className={verified ? 'admin-badge admin-badge--ok' : 'admin-badge'}>
+                      {verified ? 'verified' : 'unverified'}
+                    </span>
+                  </div>
+                  <div className="admin-feed__actions">
+                    {canEdit ? (
+                      <div className="admin-inline-role">
+                        <select
+                          aria-label={`Role for ${email}`}
+                          value={draft}
+                          disabled={busyId === id}
+                          onChange={(e) => setDrafts((d) => ({ ...d, [id]: e.target.value }))}
+                        >
+                          {options.map((r) => (
+                            <option
+                              key={r}
+                              value={r}
+                              disabled={!assignable.includes(r) && r !== draft}
+                            >
+                              {r}
+                              {!assignable.includes(r) ? ' (locked)' : ''}
+                            </option>
+                          ))}
+                        </select>
+                        <button
+                          type="button"
+                          className="admin-btn encore-focus-ring"
+                          disabled={!dirty || busyId === id}
+                          onClick={() => void saveRole(id, email, currentRole)}
+                        >
+                          {busyId === id ? '…' : 'Save'}
+                        </button>
+                      </div>
+                    ) : null}
+                    <Link to={`/admin/users/${id}`} className="admin-btn encore-focus-ring">
+                      Manage
+                    </Link>
+                  </div>
+                </div>
+              </li>
             );
           })}
-        </tbody>
-      </table>
+        </ul>
+      )}
     </AdminPage>
   );
 }

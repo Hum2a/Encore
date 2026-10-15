@@ -237,53 +237,62 @@ export function AdminProduct() {
               </p>
             </div>
             {events.length === 0 ? (
-              <p className="admin-shell__muted">No events in the feed yet.</p>
+              <p className="admin-empty">No events in the feed yet.</p>
             ) : (
-              <table className="admin-table admin-table--flush">
-                <thead>
-                  <tr>
-                    <th>When</th>
-                    <th>Event</th>
-                    <th>Path</th>
-                    <th>Geo</th>
-                    <th>Visitor</th>
-                    <th>IP hash</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {events.map((e) => {
-                    const ts = String(e.ts ?? '');
-                    const name = String(e.name ?? '');
-                    const visitorId = String(e.visitorId ?? '');
-                    return (
-                      <tr key={String(e.id)}>
-                        <td>
-                          <time dateTime={ts} title={ts}>
-                            {formatRelative(ts)}
-                          </time>
-                        </td>
-                        <td>
-                          <span className="admin-badge">{name}</span>
+              <ul className="admin-feed">
+                {events.map((e) => {
+                  const ts = String(e.ts ?? '');
+                  const name = String(e.name ?? '');
+                  const visitorId = String(e.visitorId ?? '');
+                  return (
+                    <li key={String(e.id)} className="admin-feed__item admin-feed__item--timeline">
+                      <div className="admin-feed__avatar admin-feed__avatar--game" aria-hidden>
+                        {name.slice(0, 3) || '?'}
+                      </div>
+                      <div className="admin-feed__main">
+                        <p className="admin-feed__title admin-feed__badges">
+                          <span className="admin-badge">{name || 'event'}</span>
                           {e.isStaff ? (
                             <span className="admin-badge admin-badge--warn">staff</span>
                           ) : null}
-                        </td>
-                        <td className="admin-mono">{String(e.path ?? '')}</td>
-                        <td>{String(e.geoCountry ?? '')}</td>
-                        <td>
-                          <Link
-                            to={`/admin/product/visitors/${visitorId}`}
-                            className="admin-id-chip encore-focus-ring"
-                          >
-                            {visitorId.slice(0, 8)}
-                          </Link>
-                        </td>
-                        <td className="admin-mono">{String(e.ipHash ?? '').slice(0, 12)}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                        </p>
+                        <p className="admin-feed__meta">
+                          <time dateTime={ts} title={ts}>
+                            {formatRelative(ts)}
+                          </time>
+                          {e.path ? (
+                            <>
+                              <span className="admin-feed__meta-sep" aria-hidden>
+                                ·
+                              </span>
+                              <span className="admin-mono">{String(e.path)}</span>
+                            </>
+                          ) : null}
+                          {e.geoCountry ? (
+                            <>
+                              <span className="admin-feed__meta-sep" aria-hidden>
+                                ·
+                              </span>
+                              <span>{String(e.geoCountry)}</span>
+                            </>
+                          ) : null}
+                        </p>
+                      </div>
+                      <div className="admin-feed__side">
+                        <Link
+                          to={`/admin/product/visitors/${visitorId}`}
+                          className="admin-id-chip encore-focus-ring"
+                        >
+                          {visitorId.slice(0, 8)}
+                        </Link>
+                        {e.ipHash ? (
+                          <span className="admin-mono">{String(e.ipHash).slice(0, 12)}</span>
+                        ) : null}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
             )}
           </section>
         </>
@@ -453,56 +462,61 @@ export function AdminProduct() {
               </p>
             </div>
             {visitors.length === 0 ? (
-              <p className="admin-shell__muted">Try a different email or visitor id.</p>
+              <p className="admin-empty">Try a different email or visitor id.</p>
             ) : (
-              <table className="admin-table admin-table--flush">
-                <thead>
-                  <tr>
-                    <th>Visitor</th>
-                    <th>Device</th>
-                    <th>Visits</th>
-                    <th>Status</th>
-                    <th>Geo</th>
-                    <th>Email</th>
-                    <th>Last</th>
-                    <th />
-                  </tr>
-                </thead>
-                <tbody>
-                  {visitors.map((v) => {
-                    const id = String(v.id);
-                    const email =
-                      v.email != null && String(v.email) !== '' ? String(v.email) : null;
-                    const last = String(v.lastSeenAt ?? '');
-                    const device = v.lastDeviceClass != null ? String(v.lastDeviceClass) : null;
-                    const visits = Number(v.visitCount ?? 0);
-                    const geo = v.lastGeoCountry != null ? String(v.lastGeoCountry) : null;
-                    const os = v.lastOs != null ? String(v.lastOs) : null;
-                    const browser = v.lastBrowser != null ? String(v.lastBrowser) : null;
-                    return (
-                      <tr key={id}>
-                        <td>
+              <ul className="admin-feed">
+                {visitors.map((v) => {
+                  const id = String(v.id);
+                  const email =
+                    v.email != null && String(v.email) !== '' ? String(v.email) : null;
+                  const last = String(v.lastSeenAt ?? '');
+                  const device = v.lastDeviceClass != null ? String(v.lastDeviceClass) : null;
+                  const visits = Number(v.visitCount ?? 0);
+                  const geo = v.lastGeoCountry != null ? String(v.lastGeoCountry) : null;
+                  const os = v.lastOs != null ? String(v.lastOs) : null;
+                  const browser = v.lastBrowser != null ? String(v.lastBrowser) : null;
+                  return (
+                    <li key={id} className="admin-feed__item">
+                      <div
+                        className={`admin-feed__avatar${email ? '' : ' admin-feed__avatar--guest'}`}
+                        aria-hidden
+                      >
+                        {(email ?? id).slice(0, 1).toUpperCase()}
+                      </div>
+                      <div className="admin-feed__main">
+                        <p className="admin-feed__title">{email ?? 'Guest visitor'}</p>
+                        <p className="admin-feed__meta">
                           <span className="admin-id-chip" title={id}>
                             {id.slice(0, 8)}
                           </span>
-                        </td>
-                        <td>
-                          {device ? (
-                            <span className={`admin-badge${deviceBadgeClass(device)}`}>
-                              {device}
-                            </span>
-                          ) : (
-                            '-'
-                          )}
-                          {os || browser ? (
-                            <span className="admin-shell__muted">
-                              {' '}
-                              {[os, browser].filter(Boolean).join(' · ')}
-                            </span>
+                          {device || os || browser ? (
+                            <>
+                              <span className="admin-feed__meta-sep" aria-hidden>
+                                ·
+                              </span>
+                              <span>
+                                {[device, os, browser].filter(Boolean).join(' · ')}
+                              </span>
+                            </>
                           ) : null}
-                        </td>
-                        <td>{visits > 0 ? visits : '-'}</td>
-                        <td>
+                          {geo ? (
+                            <>
+                              <span className="admin-feed__meta-sep" aria-hidden>
+                                ·
+                              </span>
+                              <span>{geo}</span>
+                            </>
+                          ) : null}
+                          <span className="admin-feed__meta-sep" aria-hidden>
+                            ·
+                          </span>
+                          <time dateTime={last} title={last}>
+                            {formatRelative(last)}
+                          </time>
+                        </p>
+                      </div>
+                      <div className="admin-feed__side">
+                        <div className="admin-feed__badges">
                           {email ? (
                             <span className="admin-badge admin-badge--ok">Signed in</span>
                           ) : (
@@ -511,27 +525,24 @@ export function AdminProduct() {
                           {v.isStaff ? (
                             <span className="admin-badge admin-badge--warn">staff</span>
                           ) : null}
-                        </td>
-                        <td>{geo ?? '-'}</td>
-                        <td>{email ?? '-'}</td>
-                        <td>
-                          <time dateTime={last} title={last}>
-                            {formatRelative(last)}
-                          </time>
-                        </td>
-                        <td>
+                          {device ? (
+                            <span className={`admin-badge${deviceBadgeClass(device)}`}>{device}</span>
+                          ) : null}
+                          {visits > 0 ? <span className="admin-badge">{visits} visits</span> : null}
+                        </div>
+                        <div className="admin-feed__actions">
                           <Link
                             to={`/admin/product/visitors/${id}`}
                             className="admin-btn encore-focus-ring"
                           >
                             Timeline
                           </Link>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
             )}
           </section>
         </>

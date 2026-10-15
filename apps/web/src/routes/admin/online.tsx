@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { adminApi } from '../../lib/admin-api.js';
+import { formatWhen, initialFrom, roleBadgeClass } from './admin-ui.js';
 import { AdminPage } from './shell.js';
 
 export function AdminOnline() {
@@ -34,37 +35,64 @@ export function AdminOnline() {
         revoke sessions.
       </p>
       {err && <p className="admin-page__error">{err}</p>}
-      <table className="admin-table">
-        <thead>
-          <tr>
-            <th>Session</th>
-            <th>Email</th>
-            <th>Role</th>
-            <th>Last seen</th>
-          </tr>
-        </thead>
-        <tbody>
+      <p className="admin-count">{rows.length} active</p>
+
+      {rows.length === 0 ? (
+        <p className="admin-empty">Nobody online right now.</p>
+      ) : (
+        <ul className="admin-feed">
           {rows.map((s) => {
             const userId = s.user_id ? String(s.user_id) : null;
+            const email = s.email ? String(s.email) : null;
+            const role = s.role ? String(s.role) : null;
+            const label = email ?? 'guest';
+            const sessionShort = `${String(s.session_id).slice(0, 8)}…`;
+
             return (
-              <tr key={String(s.session_id)}>
-                <td className="admin-mono">{String(s.session_id).slice(0, 8)}…</td>
-                <td>
-                  {userId && s.email ? (
-                    <Link to={`/admin/users/${userId}`}>{String(s.email)}</Link>
-                  ) : s.email ? (
-                    String(s.email)
-                  ) : (
-                    'guest'
-                  )}
-                </td>
-                <td>{s.role ? String(s.role) : '-'}</td>
-                <td>{String(s.last_seen_at).slice(0, 19)}</td>
-              </tr>
+              <li key={String(s.session_id)} className="admin-feed__item">
+                <div
+                  className={`admin-feed__avatar admin-feed__presence${email ? '' : ' admin-feed__avatar--guest'}`}
+                  aria-hidden
+                >
+                  {initialFrom(label)}
+                </div>
+                <div className="admin-feed__main">
+                  <p className="admin-feed__title">
+                    {userId && email ? (
+                      <Link to={`/admin/users/${userId}`}>{email}</Link>
+                    ) : (
+                      label
+                    )}
+                  </p>
+                  <p className="admin-feed__meta">
+                    <span className="admin-mono">{sessionShort}</span>
+                    <span className="admin-feed__meta-sep" aria-hidden>
+                      ·
+                    </span>
+                    <span>Seen {formatWhen(s.last_seen_at)}</span>
+                  </p>
+                </div>
+                <div className="admin-feed__side">
+                  <div className="admin-feed__badges">
+                    {role ? (
+                      <span className={roleBadgeClass(role)}>{role}</span>
+                    ) : (
+                      <span className="admin-badge">guest</span>
+                    )}
+                  </div>
+                  {userId ? (
+                    <div className="admin-feed__actions">
+                      <Link to={`/admin/users/${userId}`} className="admin-btn encore-focus-ring">
+                        Open
+                      </Link>
+                    </div>
+                  ) : null}
+                </div>
+              </li>
             );
           })}
-        </tbody>
-      </table>
+        </ul>
+      )}
     </AdminPage>
   );
 }

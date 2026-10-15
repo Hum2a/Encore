@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { adminApi } from '../../lib/admin-api.js';
+import { formatWhen, statusBadgeClass } from './admin-ui.js';
 import { AdminPage } from './shell.js';
 
 export function AdminPlays() {
@@ -25,6 +26,7 @@ export function AdminPlays() {
 
   return (
     <AdminPage title="Plays">
+      <p className="admin-shell__muted">Recent play attempts across games. Filter by game id or status.</p>
       <form
         className="admin-toolbar"
         onSubmit={(e) => {
@@ -32,40 +34,64 @@ export function AdminPlays() {
           load();
         }}
       >
-        <input placeholder="game id" value={game} onChange={(e) => setGame(e.target.value)} />
+        <input
+          placeholder="game id"
+          value={game}
+          onChange={(e) => setGame(e.target.value)}
+          aria-label="Game id"
+        />
         <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Status">
           <option value="">any status</option>
           <option value="started">started</option>
           <option value="completed">completed</option>
           <option value="failed">failed</option>
         </select>
-        <button type="submit" className="encore-focus-ring">
+        <button type="submit" className="admin-btn encore-focus-ring">
           Filter
         </button>
       </form>
       {err && <p className="admin-page__error">{err}</p>}
-      <table className="admin-table">
-        <thead>
-          <tr>
-            <th>Game</th>
-            <th>Email</th>
-            <th>Mode</th>
-            <th>Status</th>
-            <th>When</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((p) => (
-            <tr key={String(p.id)}>
-              <td>{String(p.game_id)}</td>
-              <td>{p.email ? String(p.email) : '-'}</td>
-              <td>{String(p.mode)}</td>
-              <td>{String(p.status)}</td>
-              <td>{String(p.created_at).slice(0, 16)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <p className="admin-count">{rows.length} plays</p>
+
+      {rows.length === 0 ? (
+        <p className="admin-empty">No plays match these filters.</p>
+      ) : (
+        <ul className="admin-feed">
+          {rows.map((p) => {
+            const gameId = String(p.game_id);
+            const playStatus = String(p.status);
+            const mode = String(p.mode);
+            const email = p.email ? String(p.email) : 'guest';
+
+            return (
+              <li key={String(p.id)} className="admin-feed__item">
+                <div className="admin-feed__avatar admin-feed__avatar--game" aria-hidden>
+                  {gameId.slice(0, 3)}
+                </div>
+                <div className="admin-feed__main">
+                  <p className="admin-feed__title">{gameId}</p>
+                  <p className="admin-feed__meta">
+                    <span>{email}</span>
+                    <span className="admin-feed__meta-sep" aria-hidden>
+                      ·
+                    </span>
+                    <span>{mode}</span>
+                    <span className="admin-feed__meta-sep" aria-hidden>
+                      ·
+                    </span>
+                    <span>{formatWhen(p.created_at, 16)}</span>
+                  </p>
+                </div>
+                <div className="admin-feed__side">
+                  <div className="admin-feed__badges">
+                    <span className={statusBadgeClass(playStatus)}>{playStatus}</span>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </AdminPage>
   );
 }

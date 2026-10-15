@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { adminApi } from '../../lib/admin-api.js';
+import { formatWhen, statusBadgeClass } from './admin-ui.js';
 import { AdminPage } from './shell.js';
 
 export function AdminEmail() {
@@ -33,50 +34,76 @@ export function AdminEmail() {
           {msg}
         </p>
       )}
-      <form
-        className="admin-toolbar"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void adminApi
-            .emailSmoke(to)
-            .then((r) => {
-              setMsg(`Smoke: ${JSON.stringify(r.results)}`);
-              reload();
-            })
-            .catch((e2: Error) => setErr(e2.message));
-        }}
-      >
-        <input
-          type="email"
-          required
-          placeholder="smoke to@"
-          value={to}
-          onChange={(e) => setTo(e.target.value)}
-        />
-        <button type="submit" className="encore-focus-ring">
-          Send smoke (developer)
-        </button>
-      </form>
-      <table className="admin-table">
-        <thead>
-          <tr>
-            <th>Kind</th>
-            <th>To</th>
-            <th>Status</th>
-            <th>When</th>
-          </tr>
-        </thead>
-        <tbody>
-          {events.map((ev) => (
-            <tr key={String(ev.id)}>
-              <td>{String(ev.kind)}</td>
-              <td>{String(ev.to_email)}</td>
-              <td>{String(ev.status)}</td>
-              <td>{String(ev.created_at).slice(0, 19)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+
+      <section className="admin-panel">
+        <div className="admin-panel__header">
+          <h2 className="admin-panel__title">Smoke send</h2>
+          <p className="admin-panel__lede">Developer-only probe. Sends a real test message.</p>
+        </div>
+        <form
+          className="admin-toolbar"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void adminApi
+              .emailSmoke(to)
+              .then((r) => {
+                setMsg(`Smoke: ${JSON.stringify(r.results)}`);
+                reload();
+              })
+              .catch((e2: Error) => setErr(e2.message));
+          }}
+        >
+          <input
+            type="email"
+            required
+            placeholder="smoke to@"
+            value={to}
+            onChange={(e) => setTo(e.target.value)}
+            aria-label="Smoke recipient"
+          />
+          <button type="submit" className="admin-btn admin-btn--primary encore-focus-ring">
+            Send smoke
+          </button>
+        </form>
+      </section>
+
+      <div className="admin-section-head">
+        <h2>Event log</h2>
+        <p className="admin-count admin-count--inline">{events.length} events</p>
+      </div>
+
+      {events.length === 0 ? (
+        <p className="admin-empty">No email events logged yet.</p>
+      ) : (
+        <ul className="admin-feed">
+          {events.map((ev) => {
+            const kind = String(ev.kind);
+            const status = String(ev.status);
+            return (
+              <li key={String(ev.id)} className="admin-feed__item">
+                <div className="admin-feed__avatar admin-feed__avatar--game" aria-hidden>
+                  {kind.slice(0, 3)}
+                </div>
+                <div className="admin-feed__main">
+                  <p className="admin-feed__title">{kind}</p>
+                  <p className="admin-feed__meta">
+                    <span>{String(ev.to_email)}</span>
+                    <span className="admin-feed__meta-sep" aria-hidden>
+                      ·
+                    </span>
+                    <span>{formatWhen(ev.created_at)}</span>
+                  </p>
+                </div>
+                <div className="admin-feed__side">
+                  <div className="admin-feed__badges">
+                    <span className={statusBadgeClass(status)}>{status}</span>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </AdminPage>
   );
 }

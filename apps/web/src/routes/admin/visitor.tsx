@@ -157,40 +157,45 @@ export function AdminVisitor() {
             <h2 className="admin-panel__title">Devices</h2>
             <p className="admin-panel__lede">UA hashes seen for this visitor.</p>
           </div>
-          <table className="admin-table admin-table--flush">
-            <thead>
-              <tr>
-                <th>Class</th>
-                <th>OS</th>
-                <th>Browser</th>
-                <th>Screen</th>
-                <th>Lang</th>
-                <th>Last</th>
-              </tr>
-            </thead>
-            <tbody>
-              {devices.map((d) => (
-                <tr key={String(d.id)}>
-                  <td>
-                    {d.deviceClass ? (
-                      <span className="admin-badge">{String(d.deviceClass)}</span>
-                    ) : (
-                      '-'
-                    )}
-                  </td>
-                  <td>{String(d.os ?? '-')}</td>
-                  <td>{String(d.browser ?? '-')}</td>
-                  <td className="admin-mono">{String(d.screen ?? '-')}</td>
-                  <td>{String(d.language ?? '-')}</td>
-                  <td>
-                    <time dateTime={String(d.lastSeenAt ?? '')} title={String(d.lastSeenAt ?? '')}>
-                      {formatRelative(String(d.lastSeenAt ?? ''))}
-                    </time>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <ul className="admin-feed">
+            {devices.map((d) => {
+              const deviceClass = d.deviceClass ? String(d.deviceClass) : 'device';
+              return (
+                <li key={String(d.id)} className="admin-feed__item">
+                  <div className="admin-feed__avatar admin-feed__avatar--game" aria-hidden>
+                    {deviceClass.slice(0, 3)}
+                  </div>
+                  <div className="admin-feed__main">
+                    <p className="admin-feed__title">
+                      {[d.os, d.browser].filter(Boolean).map(String).join(' · ') || 'Unknown device'}
+                    </p>
+                    <p className="admin-feed__meta">
+                      <span className="admin-mono">{String(d.screen ?? '-')}</span>
+                      <span className="admin-feed__meta-sep" aria-hidden>
+                        ·
+                      </span>
+                      <span>{String(d.language ?? '-')}</span>
+                      <span className="admin-feed__meta-sep" aria-hidden>
+                        ·
+                      </span>
+                      <time dateTime={String(d.lastSeenAt ?? '')} title={String(d.lastSeenAt ?? '')}>
+                        {formatRelative(String(d.lastSeenAt ?? ''))}
+                      </time>
+                    </p>
+                  </div>
+                  <div className="admin-feed__side">
+                    <div className="admin-feed__badges">
+                      {d.deviceClass ? (
+                        <span className="admin-badge">{String(d.deviceClass)}</span>
+                      ) : (
+                        <span className="admin-badge">unknown</span>
+                      )}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </section>
       ) : null}
 
@@ -208,55 +213,69 @@ export function AdminVisitor() {
           <h2 className="admin-panel__title">Event stream</h2>
           <p className="admin-panel__lede">{events.length} recent events</p>
         </div>
-        <table className="admin-table admin-table--flush">
-          <thead>
-            <tr>
-              <th>When</th>
-              <th>Event</th>
-              <th>Path</th>
-              <th>Device</th>
-              <th>Props</th>
-              <th />
-            </tr>
-          </thead>
-          <tbody>
+        {events.length === 0 ? (
+          <p className="admin-empty">No events for this visitor yet.</p>
+        ) : (
+          <ul className="admin-feed">
             {events.map((e) => {
               const ts = String(e.ts ?? '');
+              const name = String(e.name);
               const playId = (e.props as { playId?: string } | null)?.playId;
               return (
-                <tr key={String(e.id)}>
-                  <td>
-                    <time dateTime={ts} title={ts}>
-                      {formatRelative(ts)}
-                    </time>
-                  </td>
-                  <td>
-                    <span className="admin-badge">{String(e.name)}</span>
-                  </td>
-                  <td className="admin-mono">{String(e.path ?? '')}</td>
-                  <td>{String(e.deviceClass ?? '')}</td>
-                  <td className="admin-mono">{JSON.stringify(e.props ?? {}).slice(0, 80)}</td>
-                  <td>
-                    {typeof playId === 'string' && (
-                      <button
-                        type="button"
-                        className="admin-btn encore-focus-ring"
-                        onClick={() =>
-                          void adminApi
-                            .productPlayPath(playId)
-                            .then(setPath)
-                            .catch((err: Error) => setErr(err.message))
-                        }
-                      >
-                        Path
-                      </button>
-                    )}
-                  </td>
-                </tr>
+                <li key={String(e.id)} className="admin-feed__item admin-feed__item--timeline">
+                  <div className="admin-feed__avatar admin-feed__avatar--game" aria-hidden>
+                    {name.slice(0, 3)}
+                  </div>
+                  <div className="admin-feed__main">
+                    <p className="admin-feed__title">
+                      <span className="admin-badge">{name}</span>
+                    </p>
+                    <p className="admin-feed__meta">
+                      <time dateTime={ts} title={ts}>
+                        {formatRelative(ts)}
+                      </time>
+                      {e.path ? (
+                        <>
+                          <span className="admin-feed__meta-sep" aria-hidden>
+                            ·
+                          </span>
+                          <span className="admin-mono">{String(e.path)}</span>
+                        </>
+                      ) : null}
+                      {e.deviceClass ? (
+                        <>
+                          <span className="admin-feed__meta-sep" aria-hidden>
+                            ·
+                          </span>
+                          <span>{String(e.deviceClass)}</span>
+                        </>
+                      ) : null}
+                    </p>
+                    <p className="admin-feed__detail admin-mono">
+                      {JSON.stringify(e.props ?? {}).slice(0, 120)}
+                    </p>
+                    {typeof playId === 'string' ? (
+                      <p className="admin-feed__meta">
+                        <button
+                          type="button"
+                          className="admin-btn encore-focus-ring"
+                          onClick={() =>
+                            void adminApi
+                              .productPlayPath(playId)
+                              .then(setPath)
+                              .catch((err: Error) => setErr(err.message))
+                          }
+                        >
+                          Path
+                        </button>
+                      </p>
+                    ) : null}
+                  </div>
+                </li>
               );
             })}
-          </tbody>
-        </table>
+          </ul>
+        )}
       </section>
     </AdminPage>
   );

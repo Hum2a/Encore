@@ -1,6 +1,6 @@
 import type { HallOfFameEntry } from '@encore/game-summit';
 import { latestChallenge, summitChallengeIds } from '@encore/game-summit/challenges';
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { LuCrown, LuTrophy } from 'react-icons/lu';
 import { Link } from 'react-router-dom';
 import { listAllPlayStates } from '../../lib/play-state-db.js';
@@ -12,6 +12,7 @@ import {
   mergeHallOfFame,
   trophyTier,
 } from './hall-of-fame-store.js';
+import { prefersReducedMotion } from './slots/motion.js';
 import { SummitSkinProvider } from './slots/index.js';
 import { useSkin } from './slots/registry.js';
 
@@ -20,29 +21,113 @@ function label(entry: HallOfFameEntry): string {
   return entry.mode === 'archive' ? `${entry.day} (archive)` : (entry.day ?? 'Daily');
 }
 
+const HOF_CONFETTI = ['#f4c44a', '#fff8dc', '#ffffff', '#9ad0ff', '#e8b86d', '#c9a227'];
+
+/** Gold-and-star confetti from the ceremony panel (skipped under reduced motion). */
+function fireHallOfFameConfetti(root: HTMLElement | null): void {
+  if (!root || prefersReducedMotion()) return;
+  void import('canvas-confetti').then(({ default: confetti }) => {
+    const rect = root.getBoundingClientRect();
+    const x = (rect.left + rect.width / 2) / Math.max(1, window.innerWidth);
+    const y = (rect.top + rect.height * 0.28) / Math.max(1, window.innerHeight);
+    const base = {
+      colors: HOF_CONFETTI,
+      disableForReducedMotion: true,
+      zIndex: 80,
+    } as const;
+    confetti({
+      ...base,
+      particleCount: 72,
+      spread: 68,
+      startVelocity: 26,
+      gravity: 0.85,
+      ticks: 220,
+      origin: { x, y },
+    });
+    confetti({
+      ...base,
+      particleCount: 36,
+      angle: 60,
+      spread: 52,
+      startVelocity: 32,
+      origin: { x: Math.max(0.08, x - 0.18), y },
+    });
+    confetti({
+      ...base,
+      particleCount: 36,
+      angle: 120,
+      spread: 52,
+      startVelocity: 32,
+      origin: { x: Math.min(0.92, x + 0.18), y },
+    });
+  });
+}
+
 /**
- * The win moment on the result sheet: the six take a bow, lead first. Static
- * under prefers-reduced-motion or with battle animations off.
+ * The win moment on the result sheet: a Hall of Fame ceremony with the six
+ * in a horizontal line (lead first). Static under prefers-reduced-motion or
+ * with battle animations off.
  */
 export function HallOfFameParade({
   team,
   animate,
+  galleryTo,
 }: {
   team: Array<{ species: string; lead: boolean }>;
   animate: boolean;
+  /** Link to the personal Hall of Fame gallery. */
+  galleryTo?: string;
 }) {
   const { slots } = useSkin();
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!animate) return;
+    fireHallOfFameConfetti(rootRef.current);
+  }, [animate]);
+
   return (
     <div
+      ref={rootRef}
       className={`summit-hof-parade${animate ? ' summit-hof-parade--animate' : ''}`}
-      aria-label="Entered the Hall of Fame"
-      role="img"
     >
-      {team.map((mon, i) => (
-        <span key={i} style={{ animationDelay: `${i * 90}ms` }} className="summit-hof-parade__mon">
-          <slots.Sprite species={mon.species} decorative eager />
-        </span>
-      ))}
+      <div className="summit-hof-parade__frame">
+        <div className="summit-hof-parade__stars" aria-hidden="true" />
+        <p className="summit-hof-parade__eyebrow">Champion recorded</p>
+        <p className="summit-hof-parade__title">Hall of Fame</p>
+        <p className="summit-hof-parade__sub">Your team takes its place among the champions.</p>
+        <ol
+          className="summit-hof-parade__line"
+          aria-label="Entered the Hall of Fame"
+          role="img"
+        >
+          {team.map((mon, i) => (
+            <li
+              key={i}
+              style={{ animationDelay: `${i * 110}ms` }}
+              className={`summit-hof-parade__mon${mon.lead ? ' summit-hof-parade__mon--lead' : ''}`}
+            >
+              <span className="summit-hof-parade__lead" aria-hidden={!mon.lead || undefined}>
+                {mon.lead ? 'Lead' : ''}
+              </span>
+              <span className="summit-hof-parade__sprite">
+                <slots.Sprite species={mon.species} decorative eager />
+              </span>
+              <span className="summit-hof-parade__name">
+                {mon.species}
+                {mon.lead ? <span className="summit-visually-hidden"> (lead)</span> : null}
+              </span>
+            </li>
+          ))}
+        </ol>
+        {galleryTo ? (
+          <p className="summit-result__hof">
+            <Link to={galleryTo} className="encore-focus-ring">
+              See your Hall of Fame
+            </Link>
+          </p>
+        ) : null}
+      </div>
     </div>
   );
 }

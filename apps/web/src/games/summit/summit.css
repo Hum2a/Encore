@@ -1171,21 +1171,157 @@
   color: var(--summit-muted);
 }
 
-/* Hall of Fame */
+/* Hall of Fame ceremony (result sheet) */
 .summit-hof-parade {
+  --hof-ink: #f7f3e6;
+  --hof-gold: #f4c44a;
+  --hof-gold-deep: #c9881e;
+  margin: 0;
+}
+.summit-hof-parade__frame {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 1rem 0.85rem 0.9rem;
+  border-radius: 1rem;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#1a2240, #1a2240) padding-box,
+    linear-gradient(135deg, #fff1b0, var(--hof-gold) 28%, var(--hof-gold-deep) 55%, #fff1b0 82%)
+      border-box;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 12px 28px rgb(16 22 48 / 0.28);
+  color: var(--hof-ink);
+  text-align: center;
+}
+.summit-hof-parade__stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1px 1px at 12% 22%, #fff 40%, transparent 50%),
+    radial-gradient(1px 1px at 28% 68%, rgb(255 255 255 / 0.7) 40%, transparent 50%),
+    radial-gradient(1.5px 1.5px at 46% 18%, #fff 40%, transparent 50%),
+    radial-gradient(1px 1px at 62% 54%, rgb(255 241 176 / 0.85) 40%, transparent 50%),
+    radial-gradient(1px 1px at 78% 30%, #fff 40%, transparent 50%),
+    radial-gradient(1.5px 1.5px at 88% 72%, rgb(255 255 255 / 0.65) 40%, transparent 50%),
+    radial-gradient(ellipse at 50% 110%, rgb(244 196 74 / 0.22), transparent 55%),
+    radial-gradient(ellipse at 50% -20%, rgb(90 120 200 / 0.35), transparent 55%);
+  opacity: 0.95;
+}
+.summit-hof-parade__eyebrow,
+.summit-hof-parade__title,
+.summit-hof-parade__sub,
+.summit-hof-parade__line {
+  position: relative;
+}
+.summit-hof-parade__eyebrow {
+  margin: 0;
+  color: var(--hof-gold);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.summit-hof-parade__title {
+  margin: 0;
+  font-family: var(--encore-font-display);
+  font-size: clamp(1.55rem, 4vw, 2rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  background: linear-gradient(180deg, #fff8dc, var(--hof-gold) 55%, var(--hof-gold-deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+.summit-hof-parade__sub {
+  margin: 0 0 0.35rem;
+  max-width: 22rem;
+  color: #c9cee0;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+.summit-hof-parade__line {
   display: flex;
+  flex-wrap: nowrap;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  margin: 0.5rem 0;
+  align-items: flex-end;
+  gap: 0.15rem;
+  width: 100%;
+  margin: 0.15rem 0 0;
+  padding: 0.55rem 0.2rem 0.2rem;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.summit-hof-parade__mon {
+  display: grid;
+  grid-template-rows: 1.05rem auto auto;
+  justify-items: center;
+  align-content: end;
+  gap: 0.2rem;
+  flex: 0 0 auto;
+  min-width: 3.6rem;
+  padding: 0.2rem 0.15rem 0.1rem;
+}
+.summit-hof-parade__lead {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.05rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.summit-hof-parade__mon--lead .summit-hof-parade__lead {
+  border: 1px solid rgb(244 196 74 / 0.55);
+  background: rgb(244 196 74 / 0.16);
+  color: var(--hof-gold);
+}
+.summit-hof-parade__sprite {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 0.65rem;
+  background:
+    radial-gradient(circle at 50% 70%, rgb(244 196 74 / 0.18), transparent 60%),
+    rgb(255 255 255 / 0.04);
+}
+.summit-hof-parade__sprite .summit-sprite {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.summit-hof-parade__name {
+  max-width: 4.4rem;
+  overflow: hidden;
+  color: #e8ebf5;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .summit-hof-parade--animate .summit-hof-parade__mon {
-  animation: summit-hof-bow 520ms cubic-bezier(0.2, 0.8, 0.2, 1.2) both;
+  animation: summit-hof-bow 560ms cubic-bezier(0.2, 0.8, 0.2, 1.15) both;
 }
 @keyframes summit-hof-bow {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.9);
+    transform: translateY(18px) scale(0.88);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.03);
   }
   to {
     opacity: 1;
@@ -1198,8 +1334,94 @@
   }
 }
 .summit-result__hof {
-  margin: 0 0 0.5rem;
+  position: relative;
+  margin: 0.55rem 0 0;
   text-align: center;
+}
+.summit-hof-parade .summit-result__hof a {
+  color: var(--hof-gold);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.summit-hof-parade .summit-result__hof a:hover {
+  color: #fff8dc;
+}
+.summit-result__header,
+.summit-result__body,
+.summit-result__hof-slot {
+  min-width: 0;
+}
+.summit-result__body {
+  display: grid;
+  gap: 0.75rem;
+}
+.summit-result--hof .summit-result__hof-slot {
+  display: grid;
+  align-content: start;
+  gap: 0;
+}
+@media (min-width: 720px) {
+  .summit-result.summit-result--hof {
+    width: min(100%, 46rem);
+    max-height: min(92dvh, 34rem);
+    display: grid;
+    grid-template-columns: minmax(15.5rem, 1fr) minmax(20rem, 1.35fr);
+    grid-template-areas:
+      'header hof'
+      'body hof'
+      'actions actions';
+    column-gap: 1.15rem;
+    row-gap: 0.85rem;
+    align-items: start;
+  }
+  .summit-result--hof .summit-result__header {
+    grid-area: header;
+  }
+  .summit-result--hof .summit-result__hof-slot {
+    grid-area: hof;
+    align-self: stretch;
+  }
+  .summit-result--hof .summit-result__body {
+    grid-area: body;
+  }
+  .summit-result--hof .summit-result__actions {
+    grid-area: actions;
+    margin-top: 0;
+  }
+  .summit-result--hof .summit-hof-parade,
+  .summit-result--hof .summit-hof-parade__frame {
+    height: 100%;
+  }
+  .summit-result--hof .summit-hof-parade__frame {
+    align-content: center;
+    padding: 1.15rem 1rem 1rem;
+  }
+  .summit-result--hof .summit-hof-parade__line {
+    gap: 0.35rem;
+    overflow: visible;
+  }
+  .summit-result--hof .summit-hof-parade__mon {
+    min-width: 4.1rem;
+  }
+  .summit-result--hof .summit-hof-parade__sprite {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+  .summit-result--hof .summit-hof-parade__name {
+    max-width: 4.8rem;
+    font-size: 0.68rem;
+  }
+  .summit-result--hof .summit-result__rows {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.75rem 1.25rem;
+    margin: 0;
+  }
+  .summit-result--hof .encore-sheet__stats {
+    margin: 0;
+  }
 }
 .summit-hof {
   max-width: 64rem;

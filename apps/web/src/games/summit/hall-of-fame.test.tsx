@@ -29,7 +29,8 @@ vi.stubGlobal('localStorage', {
 });
 
 const store = await import('./hall-of-fame-store.js');
-const { SummitHallOfFame } = await import('./hall-of-fame.js');
+const { HallOfFameParade, SummitHallOfFame } = await import('./hall-of-fame.js');
+const { SummitSkinProvider } = await import('./slots/index.js');
 const { entryTeam } = store;
 const { summitGameModule } = await import('@encore/game-summit');
 
@@ -129,6 +130,41 @@ describe('Hall of Fame page', () => {
   it('invites a first win when empty', async () => {
     await render();
     expect(container.textContent).toContain('Win a battle');
+  });
+});
+
+describe('Hall of Fame parade', () => {
+  let root: Root;
+  let container: HTMLDivElement;
+  beforeEach(() => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+  });
+  afterEach(() => {
+    act(() => root.unmount());
+    container.remove();
+  });
+
+  it('renders a horizontal ceremony with lead first', async () => {
+    const team = [
+      { species: 'Tyranitar', lead: true },
+      { species: 'Gengar', lead: false },
+    ];
+    await act(async () => {
+      root.render(
+        <MemoryRouter>
+          <SummitSkinProvider>
+            <HallOfFameParade team={team} animate={false} galleryTo="/summit/hall-of-fame" />
+          </SummitSkinProvider>
+        </MemoryRouter>,
+      );
+    });
+    expect(container.querySelector('[aria-label="Entered the Hall of Fame"]')).not.toBeNull();
+    expect(container.textContent).toContain('Hall of Fame');
+    expect(container.textContent).toContain('Tyranitar');
+    expect(container.querySelector('.summit-hof-parade__mon--lead')).not.toBeNull();
+    expect(container.querySelector('a')?.getAttribute('href')).toBe('/summit/hall-of-fame');
   });
 });
 

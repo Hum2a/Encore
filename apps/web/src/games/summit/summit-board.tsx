@@ -494,16 +494,6 @@ function SummitBoardInner(props: GameBoardProps) {
                   .join(', ')}
               </p>
             ) : null}
-            {playState.outcome === 'won' && !playState.forfeited ? (
-              <>
-                <HallOfFameParade team={parade} animate={freshWin && prefs.animations} />
-                <p className="summit-result__hof">
-                  <Link to={`/${gameId}/hall-of-fame`} className="encore-focus-ring">
-                    See your Hall of Fame
-                  </Link>
-                </p>
-              </>
-            ) : null}
             {challenge && score ? (
               <p className="summit-result__challenge">{challengeVerdict(challenge, score.score)}</p>
             ) : null}
@@ -520,6 +510,17 @@ function SummitBoardInner(props: GameBoardProps) {
             {dayStats ? <TodayStatsPanel stats={dayStats} nameOf={setName} /> : null}
           </>
         }
+        {...(playState.outcome === 'won' && !playState.forfeited
+          ? {
+              hofSlot: (
+                <HallOfFameParade
+                  team={parade}
+                  animate={freshWin && prefs.animations}
+                  galleryTo={`/${gameId}/hall-of-fame`}
+                />
+              ),
+            }
+          : {})}
         practice={practice}
         onShare={() => void share()}
         onShareReplay={() => void shareReplay()}

@@ -2,14 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { HealthCheckCatalogEntry, HealthCheckResult, HealthRunResponse } from '@encore/shared';
 import { adminApi } from '../../lib/admin-api.js';
+import { statusBadgeClass } from './admin-ui.js';
 import { AdminPage } from './shell.js';
-
-function statusBadgeClass(status: HealthCheckResult['status']): string {
-  if (status === 'pass') return 'admin-badge admin-badge--ok';
-  if (status === 'warn') return 'admin-badge admin-badge--warn';
-  if (status === 'fail') return 'admin-badge admin-badge--fail';
-  return 'admin-badge';
-}
 
 export function AdminDevtools() {
   const [catalog, setCatalog] = useState<HealthCheckCatalogEntry[]>([]);
@@ -82,15 +76,15 @@ export function AdminDevtools() {
 
         {summary && (
           <div className="admin-kpi-grid">
-            <div className="admin-kpi">
+            <div className="admin-kpi admin-kpi--ok">
               <span>Pass</span>
               <strong>{summary.pass}</strong>
             </div>
-            <div className="admin-kpi">
+            <div className="admin-kpi admin-kpi--warn">
               <span>Warn</span>
               <strong>{summary.warn}</strong>
             </div>
-            <div className="admin-kpi">
+            <div className="admin-kpi admin-kpi--danger">
               <span>Fail</span>
               <strong>{summary.fail}</strong>
             </div>
@@ -117,52 +111,60 @@ export function AdminDevtools() {
           )}
         </div>
 
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th>Check</th>
-              <th>Status</th>
-              <th>ms</th>
-              <th>Detail</th>
-              <th />
-            </tr>
-          </thead>
-          <tbody>
+        {catalog.length === 0 ? (
+          <p className="admin-empty">No health checks in catalog.</p>
+        ) : (
+          <ul className="admin-feed">
             {catalog.map((c) => {
               const r = resultsById[c.id];
               return (
-                <tr key={c.id}>
-                  <td>
-                    <div>{c.label}</div>
-                    <div className="admin-shell__muted">
+                <li key={c.id} className="admin-feed__item">
+                  <div className="admin-feed__avatar admin-feed__avatar--game" aria-hidden>
+                    {c.id.slice(0, 3)}
+                  </div>
+                  <div className="admin-feed__main">
+                    <p className="admin-feed__title">{c.label}</p>
+                    <p className="admin-feed__meta">
                       <code>{c.id}</code>
-                      {c.live ? ' · live' : ' · config'}
+                      <span className="admin-feed__meta-sep" aria-hidden>
+                        ·
+                      </span>
+                      <span>{c.live ? 'live' : 'config'}</span>
+                      {r ? (
+                        <>
+                          <span className="admin-feed__meta-sep" aria-hidden>
+                            ·
+                          </span>
+                          <span>{r.ms} ms</span>
+                        </>
+                      ) : null}
+                    </p>
+                    <p className="admin-feed__detail">{r?.detail ?? c.description}</p>
+                  </div>
+                  <div className="admin-feed__side">
+                    <div className="admin-feed__badges">
+                      {r ? (
+                        <span className={statusBadgeClass(r.status)}>{r.status}</span>
+                      ) : (
+                        <span className="admin-badge">idle</span>
+                      )}
                     </div>
-                  </td>
-                  <td>
-                    {r ? (
-                      <span className={statusBadgeClass(r.status)}>{r.status}</span>
-                    ) : (
-                      <span className="admin-shell__muted">-</span>
-                    )}
-                  </td>
-                  <td>{r ? r.ms : '-'}</td>
-                  <td>{r?.detail ?? c.description}</td>
-                  <td>
-                    <button
-                      type="button"
-                      className="admin-btn encore-focus-ring"
-                      disabled={busy !== null}
-                      onClick={() => void runChecks([c.id])}
-                    >
-                      {busy === c.id ? '…' : 'Run'}
-                    </button>
-                  </td>
-                </tr>
+                    <div className="admin-feed__actions">
+                      <button
+                        type="button"
+                        className="admin-btn encore-focus-ring"
+                        disabled={busy !== null}
+                        onClick={() => void runChecks([c.id])}
+                      >
+                        {busy === c.id ? '…' : 'Run'}
+                      </button>
+                    </div>
+                  </div>
+                </li>
               );
             })}
-          </tbody>
-        </table>
+          </ul>
+        )}
       </section>
 
       <section className="admin-panel">

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { adminApi } from '../../lib/admin-api.js';
+import { statusBadgeClass } from './admin-ui.js';
 import { AdminBarChart, AdminLineChart } from './charts/index.js';
 import { AdminPage } from './shell.js';
 
@@ -59,7 +60,7 @@ export function AdminAnalytics() {
     <AdminPage title="Analytics">
       <label className="admin-toolbar">
         Days{' '}
-        <select value={days} onChange={(e) => setDays(Number(e.target.value))}>
+        <select value={days} onChange={(e) => setDays(Number(e.target.value))} aria-label="Days">
           {[7, 14, 30, 90].map((d) => (
             <option key={d} value={d}>
               {d}
@@ -97,46 +98,69 @@ export function AdminAnalytics() {
         />
       </div>
 
-      <h2>Signups / day</h2>
-      <table className="admin-table">
-        <thead>
-          <tr>
-            <th>Day</th>
-            <th>N</th>
-          </tr>
-        </thead>
-        <tbody>
-          {signups.map((r) => (
-            <tr key={String(r.day)}>
-              <td>{String(r.day)}</td>
-              <td>{String(r.n)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <h2>Plays by game / mode / difficulty / status</h2>
-      <table className="admin-table">
-        <thead>
-          <tr>
-            <th>Game</th>
-            <th>Mode</th>
-            <th>Diff</th>
-            <th>Status</th>
-            <th>N</th>
-          </tr>
-        </thead>
-        <tbody>
-          {byGame.map((r, i) => (
-            <tr key={i}>
-              <td>{String(r.game_id)}</td>
-              <td>{String(r.mode)}</td>
-              <td>{String(r.difficulty)}</td>
-              <td>{String(r.status)}</td>
-              <td>{String(r.n)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="admin-stack">
+        <section className="admin-panel">
+          <div className="admin-panel__header">
+            <h2 className="admin-panel__title">Signups / day</h2>
+            <p className="admin-panel__lede">Raw daily signup counts behind the chart.</p>
+          </div>
+          {signups.length === 0 ? (
+            <p className="admin-empty">No signup rows for this window.</p>
+          ) : (
+            <div className="admin-tile-grid">
+              {signups.map((r) => (
+                <div key={String(r.day)} className="admin-tile">
+                  <span className="admin-tile__label">{String(r.day).slice(0, 10)}</span>
+                  <strong className="admin-tile__value">{String(r.n)}</strong>
+                  <span className="admin-tile__meta">signups</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <section className="admin-panel">
+          <div className="admin-panel__header">
+            <h2 className="admin-panel__title">Plays by game / mode / difficulty / status</h2>
+            <p className="admin-panel__lede">Breakdown rows for the selected window.</p>
+          </div>
+          {byGame.length === 0 ? (
+            <p className="admin-empty">No play aggregates for this window.</p>
+          ) : (
+            <ul className="admin-feed">
+              {byGame.map((r, i) => {
+                const gameId = String(r.game_id);
+                const status = String(r.status);
+                return (
+                  <li key={i} className="admin-feed__item">
+                    <div className="admin-feed__avatar admin-feed__avatar--game" aria-hidden>
+                      {gameId.slice(0, 3)}
+                    </div>
+                    <div className="admin-feed__main">
+                      <p className="admin-feed__title">{gameId}</p>
+                      <p className="admin-feed__meta">
+                        <span>{String(r.mode)}</span>
+                        <span className="admin-feed__meta-sep" aria-hidden>
+                          ·
+                        </span>
+                        <span>{String(r.difficulty)}</span>
+                      </p>
+                    </div>
+                    <div className="admin-feed__side">
+                      <div className="admin-feed__badges">
+                        <span className={statusBadgeClass(status)}>{status}</span>
+                      </div>
+                      <strong className="admin-tile__value" style={{ fontSize: '1.1rem' }}>
+                        {String(r.n)}
+                      </strong>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+      </div>
     </AdminPage>
   );
 }

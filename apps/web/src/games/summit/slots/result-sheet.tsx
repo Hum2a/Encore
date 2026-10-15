@@ -19,6 +19,8 @@ export interface ResultSheetProps {
   streak?: { current: number; best: number } | null;
   /** Leaderboard rank and percentile (S9); empty until then. */
   rankSlot?: ReactNode;
+  /** Hall of Fame ceremony (wins); sits beside the summary on desktop. */
+  hofSlot?: ReactNode;
   practice?: boolean;
   onShare?: () => void;
   /** Share or save the result card image. */
@@ -51,15 +53,16 @@ export function ResultSheet(props: ResultSheetProps) {
   const { open, outcome, forfeited, trainerName, score, streak } = props;
   if (!open) return null;
   const voided = outcome === 'void';
+  const hasHof = Boolean(props.hofSlot);
   return (
     <div className="encore-sheet-backdrop summit-sheet-backdrop">
       <div
-        className={`encore-sheet summit-result summit-result--${outcome}${outcome === 'won' ? ' encore-sheet--victory' : ''}`}
+        className={`encore-sheet summit-result summit-result--${outcome}${outcome === 'won' ? ' encore-sheet--victory' : ''}${hasHof ? ' summit-result--hof' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="summit-result-title"
       >
-        <div className="encore-sheet__header">
+        <div className="encore-sheet__header summit-result__header">
           <p className="encore-sheet__eyebrow">{props.practice ? 'Practice' : 'Summit'}</p>
           <h2 className="encore-sheet__title" id="summit-result-title">
             {TITLES[outcome](trainerName, forfeited)}
@@ -71,8 +74,9 @@ export function ResultSheet(props: ResultSheetProps) {
             </p>
           ) : null}
         </div>
+        {hasHof ? <div className="summit-result__hof-slot">{props.hofSlot}</div> : null}
         {voided ? null : (
-          <>
+          <div className="summit-result__body">
             <div className="summit-result__rows">
               <PartyPips pips={props.playerPips} label="Your team" />
               <PartyPips pips={props.trainerPips} label={`${trainerName}'s team`} />
@@ -108,8 +112,8 @@ export function ResultSheet(props: ResultSheetProps) {
                 <ScoreBreakdownList breakdown={score.breakdown} />
               </details>
             ) : null}
-            <div className="summit-result__rank">{props.rankSlot}</div>
-          </>
+            {props.rankSlot ? <div className="summit-result__rank">{props.rankSlot}</div> : null}
+          </div>
         )}
         <div className="summit-result__actions">
           {props.onShare && !voided ? (

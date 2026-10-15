@@ -3,12 +3,8 @@ import { Link, useOutletContext, useParams } from 'react-router-dom';
 import { ROLES, type BillingEntitlement } from '@encore/shared';
 import type { AuthUser } from '../../lib/auth-client.js';
 import { adminApi } from '../../lib/admin-api.js';
+import { formatWhen, statusBadgeClass } from './admin-ui.js';
 import { AdminPage } from './shell.js';
-
-function formatWhen(iso: unknown, len = 19): string {
-  if (iso == null) return '-';
-  return String(iso).slice(0, len).replace('T', ' ');
-}
 
 export function AdminUserDetail() {
   const { id = '' } = useParams();
@@ -474,28 +470,19 @@ export function AdminUserDetail() {
             <h2 className="admin-panel__title">Streaks</h2>
           </div>
           {streaks.length === 0 ? (
-            <p className="admin-shell__muted">No streaks yet.</p>
+            <p className="admin-empty">No streaks yet.</p>
           ) : (
-            <table className="admin-table">
-              <thead>
-                <tr>
-                  <th>Game</th>
-                  <th>Current</th>
-                  <th>Max</th>
-                  <th>Last</th>
-                </tr>
-              </thead>
-              <tbody>
-                {streaks.map((s) => (
-                  <tr key={String(s.id)}>
-                    <td>{String(s.game_id)}</td>
-                    <td>{String(s.current_streak)}</td>
-                    <td>{String(s.max_streak)}</td>
-                    <td>{String(s.last_completed_date ?? '-')}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <div className="admin-tile-grid">
+              {streaks.map((s) => (
+                <div key={String(s.id)} className="admin-tile">
+                  <span className="admin-tile__label">{String(s.game_id)}</span>
+                  <strong className="admin-tile__value">{String(s.current_streak)}</strong>
+                  <span className="admin-tile__meta">
+                    max {String(s.max_streak)} · last {String(s.last_completed_date ?? '-')}
+                  </span>
+                </div>
+              ))}
+            </div>
           )}
         </section>
 
@@ -504,30 +491,40 @@ export function AdminUserDetail() {
             <h2 className="admin-panel__title">Recent plays</h2>
           </div>
           {plays.length === 0 ? (
-            <p className="admin-shell__muted">No plays yet.</p>
+            <p className="admin-empty">No plays yet.</p>
           ) : (
-            <table className="admin-table admin-table--flush">
-              <thead>
-                <tr>
-                  <th>Game</th>
-                  <th>Mode</th>
-                  <th>Status</th>
-                  <th>Seed</th>
-                  <th>When</th>
-                </tr>
-              </thead>
-              <tbody>
-                {plays.map((p) => (
-                  <tr key={String(p.id)}>
-                    <td>{String(p.game_id)}</td>
-                    <td>{String(p.mode)}</td>
-                    <td>{String(p.status)}</td>
-                    <td className="admin-mono">{String(p.seed).slice(0, 12)}…</td>
-                    <td>{formatWhen(p.created_at, 16)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <ul className="admin-feed">
+              {plays.map((p) => {
+                const gameId = String(p.game_id);
+                const status = String(p.status);
+                return (
+                  <li key={String(p.id)} className="admin-feed__item">
+                    <div className="admin-feed__avatar admin-feed__avatar--game" aria-hidden>
+                      {gameId.slice(0, 3)}
+                    </div>
+                    <div className="admin-feed__main">
+                      <p className="admin-feed__title">{gameId}</p>
+                      <p className="admin-feed__meta">
+                        <span>{String(p.mode)}</span>
+                        <span className="admin-feed__meta-sep" aria-hidden>
+                          ·
+                        </span>
+                        <span className="admin-mono">{String(p.seed).slice(0, 12)}…</span>
+                        <span className="admin-feed__meta-sep" aria-hidden>
+                          ·
+                        </span>
+                        <span>{formatWhen(p.created_at, 16)}</span>
+                      </p>
+                    </div>
+                    <div className="admin-feed__side">
+                      <div className="admin-feed__badges">
+                        <span className={statusBadgeClass(status)}>{status}</span>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           )}
         </section>
       </div>

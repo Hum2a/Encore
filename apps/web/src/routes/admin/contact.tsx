@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { CONTACT_KINDS, CONTACT_STATUSES, type ContactKind } from '@encore/shared';
 import { adminApi } from '../../lib/admin-api.js';
+import { formatWhen, initialFrom, statusBadgeClass } from './admin-ui.js';
 import { AdminPage } from './shell.js';
 
 export function AdminContact() {
@@ -96,6 +97,12 @@ export function AdminContact() {
     }
   }
 
+  function openDetail(id: string) {
+    const next = new URLSearchParams(params);
+    next.set('id', id);
+    setParams(next);
+  }
+
   return (
     <AdminPage title="Contact">
       <p className="admin-shell__muted">
@@ -103,53 +110,66 @@ export function AdminContact() {
         bugreport@encore.casa). Configure who gets notified below.
       </p>
 
-      <h2>Notify emails</h2>
-      <div className="admin-contact-notify">
-        {CONTACT_KINDS.map((k) => {
-          const list = k === 'enquiry' ? enquiryEmails : bugEmails;
-          const draft = k === 'enquiry' ? enquiryDraft : bugDraft;
-          const setDraft = k === 'enquiry' ? setEnquiryDraft : setBugDraft;
-          const setList = k === 'enquiry' ? setEnquiryEmails : setBugEmails;
-          return (
-            <div key={k} className="admin-contact-notify__col">
-              <h3>{k === 'enquiry' ? 'Enquiry To' : 'Bug report To'}</h3>
-              <ul className="admin-kpi-list">
-                {list.map((email) => (
-                  <li key={email}>
-                    {email}{' '}
-                    <button
-                      type="button"
-                      className="encore-focus-ring"
-                      onClick={() => setList(list.filter((e) => e !== email))}
-                    >
-                      Remove
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <div className="admin-toolbar">
-                <input
-                  type="email"
-                  placeholder="add@email"
-                  value={draft}
-                  onChange={(e) => setDraft(e.target.value)}
-                  aria-label={`Add ${k} notify email`}
-                />
-                <button type="button" className="encore-focus-ring" onClick={() => addEmail(k)}>
-                  Add
-                </button>
+      <section className="admin-panel">
+        <div className="admin-panel__header">
+          <h2 className="admin-panel__title">Notify emails</h2>
+          <p className="admin-panel__lede">Who receives new enquiry and bug-report alerts.</p>
+        </div>
+        <div className="admin-contact-notify">
+          {CONTACT_KINDS.map((k) => {
+            const list = k === 'enquiry' ? enquiryEmails : bugEmails;
+            const draft = k === 'enquiry' ? enquiryDraft : bugDraft;
+            const setDraft = k === 'enquiry' ? setEnquiryDraft : setBugDraft;
+            const setList = k === 'enquiry' ? setEnquiryEmails : setBugEmails;
+            return (
+              <div key={k} className="admin-contact-notify__col">
+                <h3>{k === 'enquiry' ? 'Enquiry To' : 'Bug report To'}</h3>
+                {list.length === 0 ? (
+                  <p className="admin-shell__muted">No recipients yet.</p>
+                ) : (
+                  <ul className="admin-kpi-list">
+                    {list.map((email) => (
+                      <li key={email}>
+                        {email}{' '}
+                        <button
+                          type="button"
+                          className="admin-btn encore-focus-ring"
+                          onClick={() => setList(list.filter((e) => e !== email))}
+                        >
+                          Remove
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div className="admin-toolbar">
+                  <input
+                    type="email"
+                    placeholder="add@email"
+                    value={draft}
+                    onChange={(e) => setDraft(e.target.value)}
+                    aria-label={`Add ${k} notify email`}
+                  />
+                  <button type="button" className="admin-btn encore-focus-ring" onClick={() => addEmail(k)}>
+                    Add
+                  </button>
+                </div>
               </div>
-            </div>
-          );
-        })}
-      </div>
-      <div className="admin-toolbar">
-        <button type="button" className="encore-focus-ring" onClick={() => void saveNotify()}>
-          Save notify emails
-        </button>
+            );
+          })}
+        </div>
+        <div className="admin-toolbar">
+          <button type="button" className="admin-btn admin-btn--primary encore-focus-ring" onClick={() => void saveNotify()}>
+            Save notify emails
+          </button>
+        </div>
+      </section>
+
+      <div className="admin-section-head">
+        <h2>Inbox</h2>
+        <p className="admin-count admin-count--inline">{total} submissions</p>
       </div>
 
-      <h2>Inbox</h2>
       <div className="admin-product-tabs" role="tablist" aria-label="Contact kind">
         {CONTACT_KINDS.map((k) => (
           <button
@@ -191,7 +211,7 @@ export function AdminContact() {
             </option>
           ))}
         </select>
-        <button type="submit" className="encore-focus-ring">
+        <button type="submit" className="admin-btn encore-focus-ring">
           Filter
         </button>
       </form>
@@ -202,14 +222,13 @@ export function AdminContact() {
           {msg}
         </p>
       )}
-      <p className="admin-shell__muted">{total} submissions</p>
 
       {detail ? (
-        <section className="admin-contact-detail">
+        <section className="admin-panel admin-contact-detail">
           <p>
             <button
               type="button"
-              className="encore-focus-ring"
+              className="admin-back encore-focus-ring"
               onClick={() => {
                 const next = new URLSearchParams(params);
                 next.delete('id');
@@ -219,11 +238,11 @@ export function AdminContact() {
               ← Back to list
             </button>
           </p>
+          <div className="admin-feed__badges admin-contact-detail__badges">
+            <span className="admin-badge admin-mono">{String(detail.ticket_number)}</span>
+            <span className={statusBadgeClass(String(detail.status))}>{String(detail.status)}</span>
+          </div>
           <dl className="admin-dl">
-            <dt>Ticket</dt>
-            <dd className="admin-mono">{String(detail.ticket_number)}</dd>
-            <dt>Status</dt>
-            <dd>{String(detail.status)}</dd>
             <dt>From</dt>
             <dd>
               {detail.name ? `${String(detail.name)} · ` : ''}
@@ -236,7 +255,7 @@ export function AdminContact() {
               {String(detail.notify_status)} / {String(detail.confirm_status)}
             </dd>
             <dt>Created</dt>
-            <dd>{String(detail.created_at).slice(0, 19)}</dd>
+            <dd>{formatWhen(detail.created_at)}</dd>
           </dl>
           <pre className="admin-pre">{String(detail.body)}</pre>
           <div className="admin-toolbar">
@@ -244,7 +263,7 @@ export function AdminContact() {
               <button
                 key={s}
                 type="button"
-                className="encore-focus-ring"
+                className="admin-btn encore-focus-ring"
                 disabled={String(detail.status) === s}
                 onClick={() => {
                   void adminApi
@@ -262,41 +281,51 @@ export function AdminContact() {
             ))}
           </div>
         </section>
+      ) : rows.length === 0 ? (
+        <p className="admin-empty">No submissions in this inbox.</p>
       ) : (
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th>Ticket</th>
-              <th>Status</th>
-              <th>Email</th>
-              <th>Subject</th>
-              <th>When</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={String(r.id)}>
-                <td>
-                  <Link
-                    to={`/admin/contact?kind=${kind}&id=${String(r.id)}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      const next = new URLSearchParams(params);
-                      next.set('id', String(r.id));
-                      setParams(next);
-                    }}
-                  >
-                    {String(r.ticket_number)}
-                  </Link>
-                </td>
-                <td>{String(r.status)}</td>
-                <td>{String(r.email)}</td>
-                <td>{String(r.subject)}</td>
-                <td>{String(r.created_at).slice(0, 16)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ul className="admin-feed">
+          {rows.map((r) => {
+            const id = String(r.id);
+            const ticket = String(r.ticket_number);
+            const status = String(r.status);
+            const email = String(r.email);
+            const subject = String(r.subject);
+
+            return (
+              <li key={id}>
+                <button
+                  type="button"
+                  className="admin-feed__item admin-feed__item--clickable encore-focus-ring"
+                  onClick={() => openDetail(id)}
+                >
+                  <div className="admin-feed__avatar" aria-hidden>
+                    {initialFrom(email)}
+                  </div>
+                  <div className="admin-feed__main">
+                    <p className="admin-feed__title">{subject}</p>
+                    <p className="admin-feed__meta">
+                      <span className="admin-mono">{ticket}</span>
+                      <span className="admin-feed__meta-sep" aria-hidden>
+                        ·
+                      </span>
+                      <span>{email}</span>
+                      <span className="admin-feed__meta-sep" aria-hidden>
+                        ·
+                      </span>
+                      <span>{formatWhen(r.created_at, 16)}</span>
+                    </p>
+                  </div>
+                  <div className="admin-feed__side">
+                    <div className="admin-feed__badges">
+                      <span className={statusBadgeClass(status)}>{status}</span>
+                    </div>
+                  </div>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
       )}
     </AdminPage>
   );
