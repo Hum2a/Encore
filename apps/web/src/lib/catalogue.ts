@@ -49,6 +49,7 @@ const CATALOGUE_PATH: Record<string, string> = {
   rung: '/catalogues/rung-v1.json',
   needle: '/catalogues/needle-v1.json',
   kinship: '/catalogues/kinship-v1.json',
+  atlas: '/catalogues/atlas-v1.json',
   summit: '/catalogues/summit-v1.json',
   ...Object.fromEntries(
     GLYPH_GAME_IDS.map((id) => [id, `/catalogues/${glyphCatalogueVersion(id)}.json`]),
@@ -185,6 +186,7 @@ export function isCuratedCatalogueToken(token: string): boolean {
     token.startsWith('rung-cat-v1-') ||
     token.startsWith('needle-cat-v1-') ||
     /^kinship-cat-v1-(easy|medium|hard)-\d{4}$/.test(token) ||
+    /^atlas-cat-v1-medium-\d{4}$/.test(token) ||
     /^summit-cat-v1-medium-\d{4}$/.test(token) ||
     Boolean(parseGlyphCatalogueToken(token))
   );
@@ -233,6 +235,10 @@ const CATALOGUE_BAND_MEDIUM: Record<string, number> = {
  * Returns null for non-curated / unparseable tokens.
  */
 export function curatedCataloguePuzzleId(token: string): number | null {
+  const atlas = /^atlas-cat-v1-medium-(\d{4})$/.exec(token);
+  if (atlas) {
+    return Number(atlas[1]) + 1;
+  }
   const kinship = /^kinship-cat-v1-(easy|medium|hard)-(\d{4})$/.exec(token);
   if (kinship) {
     const difficulty = kinship[1] as CatalogueDifficulty;

@@ -29,6 +29,8 @@ afterEach(() => {
 describe('getHostAdapter', () => {
   it('maps every game family to its adapter', () => {
     expect(getHostAdapter('kinship').counters).toBeTypeOf('function');
+    expect(getHostAdapter('atlas').counters).toBeTypeOf('function');
+    expect(getHostAdapter('atlas').catalogue).toBe(true);
     expect(getHostAdapter('glyph-duo').rejectReason).toBeTypeOf('function');
     expect(getHostAdapter('summit').ownsResult).toBe(true);
     expect(getHostAdapter('stitch').shareText).toBeTypeOf('function');
@@ -41,6 +43,8 @@ describe('getHostAdapter', () => {
     expect(getHostAdapter('stitch').defaultDifficulty('hard')).toBe('hard');
     expect(getHostAdapter('glyph').defaultDifficulty(null)).toBe('easy');
     expect(getHostAdapter('stub').defaultDifficulty(null)).toBe('medium');
+    expect(getHostAdapter('atlas').defaultDifficulty(null)).toBe('medium');
+    expect(getHostAdapter('atlas').defaultDifficulty('hard')).toBe('medium');
     expect(getHostAdapter('kinship').defaultDifficulty('expert')).toBe('easy');
     expect(getHostAdapter('kinship').defaultDifficulty('hard')).toBe('hard');
     // Summit tiers (v2): a valid ?difficulty= wins, anything else is the remembered tier.

@@ -5,6 +5,7 @@ import { StitchSettingsPanel } from '../games/stitch-settings.js';
 import { WeaveSettingsPanel } from '../games/weave-settings.js';
 import { QuiltSettingsPanel } from '../games/quilt-settings.js';
 import { GlyphSettingsPanel } from '../games/glyph-settings.js';
+import { AtlasSettingsPanel } from '../games/atlas-settings.js';
 import { KinshipSettingsPanel } from '../games/kinship-settings.js';
 import { SummitSettingsPanel } from '../games/summit-settings.js';
 import { isGlyphGameId, isKnownGame, isSummitGameId, listPlayerGames } from '../games/registry.js';
@@ -53,6 +54,8 @@ export function GameSettingsPage() {
           <SummitSettingsPanel />
         ) : game === 'kinship' ? (
           <KinshipSettingsPanel />
+        ) : game === 'atlas' ? (
+          <AtlasSettingsPanel />
         ) : game === 'stitch' ? (
           <StitchSettingsPanel />
         ) : game === 'weave' ? (

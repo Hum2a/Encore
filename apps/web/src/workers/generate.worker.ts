@@ -9,6 +9,7 @@ import { rungGameModule } from '@encore/game-rung';
 import { needleGameModule } from '@encore/game-needle';
 import { GLYPH_MODULES } from '@encore/game-glyph';
 import { kinshipGameModule } from '@encore/game-kinship';
+import { atlasGameModule } from '@encore/game-atlas';
 import { SUMMIT_GENERATORS } from './summit-generators.js';
 
 const modules = {
@@ -22,6 +23,7 @@ const modules = {
   rung: rungGameModule,
   needle: needleGameModule,
   kinship: kinshipGameModule,
+  atlas: atlasGameModule,
   ...GLYPH_MODULES,
 } as const;
 

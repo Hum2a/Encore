@@ -557,7 +557,54 @@ function glyphMultiIntro(boardCount: number): GameIntro {
   };
 }
 
+function AtlasDiagram({ size = 168 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 168 168" aria-hidden="true">
+      <circle cx="84" cy="84" r="70" fill="#d7ecec" stroke="var(--encore-border)" />
+      <ellipse
+        cx="84"
+        cy="84"
+        rx="28"
+        ry="70"
+        fill="none"
+        stroke="#1a6b6b"
+        strokeWidth="1.5"
+        opacity="0.45"
+      />
+      <ellipse
+        cx="84"
+        cy="84"
+        rx="70"
+        ry="28"
+        fill="none"
+        stroke="#1a6b6b"
+        strokeWidth="1.5"
+        opacity="0.45"
+      />
+      <path
+        d="M48 70c12-18 28-22 44-10 10 8 22 6 34-2"
+        fill="none"
+        stroke="#c45c26"
+        strokeWidth="8"
+        strokeLinecap="round"
+        opacity="0.85"
+      />
+      <circle cx="118" cy="58" r="7" fill="#1a7a4c" />
+    </svg>
+  );
+}
+
 const INTROS: Record<string, GameIntro> = {
+  atlas: {
+    familiar: 'A mystery country on a globe, guided by how close each guess is.',
+    steps: [
+      'Type a country name and submit a guess.',
+      'The globe colours that country by proximity - hotter means closer.',
+      'Use the distance list to home in on the region.',
+      'Find the mystery country in as few guesses as you can. Hints reveal the continent.',
+    ],
+    Diagram: AtlasDiagram,
+  },
   kinship: {
     familiar: 'A mystery species and a family tree to explore.',
     steps: [

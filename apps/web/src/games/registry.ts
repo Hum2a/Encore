@@ -10,6 +10,7 @@ import { rungGameModule } from '@encore/game-rung';
 import { needleGameModule } from '@encore/game-needle';
 import { GLYPH_MODULES, isGlyphGameId } from '@encore/game-glyph';
 import { kinshipGameModule } from '@encore/game-kinship';
+import { atlasGameModule } from '@encore/game-atlas';
 import { latestChallenge, summitChallengeIds } from '@encore/game-summit/challenges';
 import type { ComponentType } from 'react';
 
@@ -26,6 +27,7 @@ const modules: Record<string, AnyGameModule> = {
   rung: rungGameModule as AnyGameModule,
   needle: needleGameModule as AnyGameModule,
   kinship: kinshipGameModule as AnyGameModule,
+  atlas: atlasGameModule as AnyGameModule,
   ...(Object.fromEntries(
     Object.entries(GLYPH_MODULES).map(([id, mod]) => [id, mod as AnyGameModule]),
   ) as Record<string, AnyGameModule>),
@@ -57,7 +59,12 @@ const LAZY_MODULES: Record<string, () => Promise<AnyGameModule>> = Object.fromEn
 const lazyLoaded: Record<string, Promise<AnyGameModule>> = {};
 
 export type CatalogStatus = 'live' | 'coming_soon' | 'beta';
-export type CatalogFamily = 'letter-guess' | 'grid-logic' | 'animal-guess' | 'pokemon-battle';
+export type CatalogFamily =
+  | 'letter-guess'
+  | 'grid-logic'
+  | 'animal-guess'
+  | 'geography'
+  | 'pokemon-battle';
 
 export interface PlayerCatalogEntry {
   readonly id: string;
@@ -73,7 +80,12 @@ export interface PlayerCatalogEntry {
 export { isGlyphGameId };
 
 export function isGridLogicGame(gameId: string): boolean {
-  return !isGlyphGameId(gameId) && gameId !== 'kinship' && !isSummitGameId(gameId);
+  return (
+    !isGlyphGameId(gameId) &&
+    gameId !== 'kinship' &&
+    gameId !== 'atlas' &&
+    !isSummitGameId(gameId)
+  );
 }
 
 /** Card chip per challenge series (`series` in the challenge content). */
@@ -106,6 +118,14 @@ export function summitCatalogEntries(ids: readonly string[] = SUMMIT_IDS): Playe
 
 /** Player-facing catalog - Stub stays off this list for marketing/home UI. */
 export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
+  {
+    id: 'atlas',
+    displayName: 'Atlas',
+    family: 'geography',
+    genre: 'Country proximity',
+    blurb: 'Find the mystery country. Each guess lights up hotter the closer you are.',
+    status: 'live',
+  },
   {
     id: 'kinship',
     displayName: 'Kinship',
@@ -263,6 +283,7 @@ export const CATALOG_FAMILIES: readonly {
   { id: 'grid-logic', tab: 'LinkedIn', title: 'Grid logic', analog: 'Like LinkedIn puzzles' },
   { id: 'letter-guess', tab: 'Wordle', title: 'Letter guess', analog: 'Like Wordle' },
   { id: 'animal-guess', tab: 'Metazooa', title: 'Animal guess', analog: 'Like Metazooa' },
+  { id: 'geography', tab: 'Geography', title: 'Geography', analog: 'Like geography globes' },
   { id: 'pokemon-battle', tab: 'Pokémon', title: 'Pokémon battle', analog: 'Daily battles' },
 ];
 
@@ -344,6 +365,7 @@ export function ensureGamesRegistered(): void {
   registerGame(rungGameModule as AnyGameModule);
   registerGame(needleGameModule as AnyGameModule);
   registerGame(kinshipGameModule as AnyGameModule);
+  registerGame(atlasGameModule as AnyGameModule);
   for (const mod of Object.values(GLYPH_MODULES)) {
     registerGame(mod as AnyGameModule);
   }
@@ -449,6 +471,10 @@ export async function loadGameBoard(gameId: string): Promise<ComponentType<GameB
   if (gameId === 'kinship') {
     const mod = await importBoard(() => import('./kinship-board.js'));
     return mod.KinshipBoard as ComponentType<GameBoardProps>;
+  }
+  if (gameId === 'atlas') {
+    const mod = await importBoard(() => import('./atlas-board.js'));
+    return mod.AtlasBoard as ComponentType<GameBoardProps>;
   }
   if (gameId === 'stub' && !isStubAllowed()) {
     throw new Error('Stub is not available in production');

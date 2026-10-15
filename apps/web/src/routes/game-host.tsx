@@ -229,6 +229,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const isRung = game === 'rung';
   const isNeedle = game === 'needle';
   const isKinship = game === 'kinship';
+  const isAtlas = game === 'atlas';
   const isGlyph = isGlyphGameId(game);
   const isPathShell =
     isStitch ||
@@ -240,7 +241,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
     isRung ||
     isNeedle ||
     isGlyph ||
-    isKinship;
+    isKinship ||
+    isAtlas;
   const practiceToken = mode === 'practice' ? searchParams.get('token') : null;
   const practiceTokenRef = useRef<string | null>(practiceToken);
   practiceTokenRef.current = practiceToken;
@@ -1114,7 +1116,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   }, [adapter, hostContext, playState, solved, elapsedMs, stats?.currentStreak, hintsUsed]);
 
   useEffect(() => {
-    if (!isPathShell || isGlyph || isKinship || solved) return;
+    if (!isPathShell || isGlyph || isKinship || isAtlas || solved) return;
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
@@ -1128,7 +1130,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isPathShell, isGlyph, isKinship, solved, onHint, onUndo]);
+  }, [isPathShell, isGlyph, isKinship, isAtlas, solved, onHint, onUndo]);
 
   const modeNav = (
     <div
@@ -1304,25 +1306,27 @@ export function GameHost({ mode }: { mode: GameMode }) {
   }
 
   const showNext = adapter.catalogue;
-  const shellName = isKinship
-    ? 'Kinship'
-    : isWeave
-      ? 'Weave'
-      : isQuilt
-        ? 'Quilt'
-        : isLattice
-          ? 'Lattice'
-          : isPolar
-            ? 'Polar'
-            : isCrest
-              ? 'Crest'
-              : isRung
-                ? 'Rung'
-                : isNeedle
-                  ? 'Needle'
-                  : isGlyph
-                    ? glyphGameName(game)
-                    : 'Stitch';
+  const shellName = isAtlas
+    ? 'Atlas'
+    : isKinship
+      ? 'Kinship'
+      : isWeave
+        ? 'Weave'
+        : isQuilt
+          ? 'Quilt'
+          : isLattice
+            ? 'Lattice'
+            : isPolar
+              ? 'Polar'
+              : isCrest
+                ? 'Crest'
+                : isRung
+                  ? 'Rung'
+                  : isNeedle
+                    ? 'Needle'
+                    : isGlyph
+                      ? glyphGameName(game)
+                      : 'Stitch';
   /** Stitch/Quilt share encore-shell chrome; Weave has weave-shell. */
   const shellPrefix = isWeave ? 'weave' : 'encore';
   const shellCss = isWeave
@@ -1459,7 +1463,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
         <main className={`${shellPrefix}-shell__main`}>
           <div
-            className={`${shellPrefix}-shell__panel${isGlyph ? ` ${shellPrefix}-shell__panel--glyph` : ''}${isKinship ? ` ${shellPrefix}-shell__panel--kinship` : ''} encore-enter encore-enter-delay-3`}
+            className={`${shellPrefix}-shell__panel${isGlyph ? ` ${shellPrefix}-shell__panel--glyph` : ''}${isKinship ? ` ${shellPrefix}-shell__panel--kinship` : ''}${isAtlas ? ` ${shellPrefix}-shell__panel--atlas` : ''} encore-enter encore-enter-delay-3`}
           >
             <div className={`${shellPrefix}-shell__meta`} role="status" aria-label="Puzzle details">
               <span className="play-meta-tag play-meta-tag--mode">{playModeLabel}</span>
@@ -1523,7 +1527,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
                   onUndo();
                 }}
                 disabled={!canUndoGame(game, playState)}
-                hidden={isKinship}
+                hidden={isKinship || isAtlas}
               >
                 Undo
               </button>
@@ -1534,7 +1538,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
                   onClick={onHint}
                   disabled={
                     solved ||
-                    (isKinship &&
+                    ((isKinship || isAtlas) &&
                       (Boolean(gameModule.isFailed?.(playState)) || !gameModule.hint(playState)))
                   }
                 >
@@ -1571,7 +1575,14 @@ export function GameHost({ mode }: { mode: GameMode }) {
               onToggle={(e) => setHowtoOpen((e.target as HTMLDetailsElement).open)}
             >
               <summary>How to play</summary>
-              {isKinship ? (
+              {isAtlas ? (
+                <p>
+                  Search for a country and press Guess. Each miss paints that country on the globe
+                  with a hotter colour the closer you are. There is no guess limit - your score is
+                  how many tries you needed. Hints reveal the continent. Submitted guesses cannot be
+                  undone.
+                </p>
+              ) : isKinship ? (
                 <p>
                   Search for an animal and choose a species, then press Guess. Each guess reveals
                   the closest shared classification. Follow the highlighted branch to find the

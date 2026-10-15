@@ -6,7 +6,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
-import { LuGrid3X3, LuPawPrint, LuSpellCheck, LuSwords } from 'react-icons/lu';
+import { LuGlobe, LuGrid3X3, LuPawPrint, LuSpellCheck, LuSwords } from 'react-icons/lu';
 import type { CatalogFamily } from '../games/registry.js';
 
 /** One home category tab and its panel of games. */
@@ -22,6 +22,7 @@ const ICONS: Record<CatalogFamily, ReactNode> = {
   'grid-logic': <LuGrid3X3 aria-hidden="true" />,
   'letter-guess': <LuSpellCheck aria-hidden="true" />,
   'animal-guess': <LuPawPrint aria-hidden="true" />,
+  geography: <LuGlobe aria-hidden="true" />,
   'pokemon-battle': <LuSwords aria-hidden="true" />,
 };
 

@@ -63,10 +63,18 @@ describe('PLAYER_CATALOG coming soon scaffolding', () => {
       ['grid-logic', 'LinkedIn'],
       ['letter-guess', 'Wordle'],
       ['animal-guess', 'Metazooa'],
+      ['geography', 'Geography'],
       ['pokemon-battle', 'Pokémon'],
     ]);
     expect(CATALOG_FAMILIES[0]?.analog).toBe('Like LinkedIn puzzles');
     expect(CATALOG_FAMILIES[1]?.analog).toBe('Like Wordle');
+    expect(CATALOG_FAMILIES[3]?.analog).toBe('Like geography globes');
+  });
+
+  it('lists Atlas under geography', () => {
+    const geo = listPlayerGamesByFamily('geography');
+    expect(geo.map((g) => g.id)).toEqual(['atlas']);
+    expect(isCatalogEntryUnlocked(geo[0]!, false)).toBe(true);
   });
 
   it('groups Glyph variants under letter-guess', () => {
