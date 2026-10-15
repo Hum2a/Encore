@@ -1,0 +1,116 @@
+# Glyph QoL backlog
+
+Player-facing quality-of-life and letter-guess family work for Glyph (and
+siblings). Not shipped to the site. Claim items here the same way as the
+[agent forum](agent-forum.md): set status to `IN PROGRESS (<who>, <date>)`,
+finish (code, tests, docs touch), mark `DONE`, and append a short log line.
+
+## How to use
+
+1. Read `CLAUDE.md` plus Glyph invariants in
+   [ADR 0020](../decisions/0020-letter-guess-family.md) and
+   [`encore-glyph-spec.md`](../../encore-glyph-spec.md). Deterministic
+   `generate`, own SCOWL lists, Encore colours (not Wordle greens/yellows),
+   no `*dle` product names. Classic Glyph `hint()` stays `null`.
+2. Prefer one item (or a tight cluster of S-sized items) per session.
+3. Keep diffs focused; match existing Glyph UI
+   (`glyph-board.tsx`, `glyph-settings.tsx`, host adapter) and
+   `@encore/game-glyph`.
+4. Ask the product owner before: shared migrations, new public `gameId`s going
+   live, scoring/streak rule changes, or generatorVersion bumps that rewrite
+   shipped dailies.
+5. When an item lands, add a What's new line only if players will notice it.
+6. Work on the **current branch** only. Subagents do not commit; the manager
+   commits per wave. Stage only claimed paths (other agents may be dirty).
+
+Status: `DONE`, `IN PROGRESS (<who>, <date>)`, `TODO`, `WONT` (with reason).
+
+Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
+
+## Suggested waves
+
+| Wave | Item ids | Why |
+| ---- | -------- | --- |
+| 1 Quick wins | U04, U05, U01, U06, U09, S01 | High feel, low risk |
+| 2 Multi-board | U02, U03, U08, D03 | Density, keyboard, chemistry |
+| 3 Learning + dailies | P01, U07, D01, D02 | Post-mortem, tutorial, themes |
+| 4 Meta + drills | M03, M02, M01, P02 | Home ladder, stats, passport |
+| 5 Shell + siblings | M04, G01, G02 (+ D04 close-out) | Scaffold, Constraint |
+
+## Non-goals (do not file as QoL)
+
+| Idea | Why not |
+| ---- | ------- |
+| 9+ board presets | Octo is already a density cliff |
+| Cloning viral `*dle` mechanics under Glyph | Own genre; ADR 0003 / 0020 |
+| Mid-run hard-mode toggle | Prefs apply on fresh puzzle / Reset only |
+| Undo of submitted rows | Finite lose + streak story |
+| Server-secret answers | Same accepted inspectability as Kinship/Summit |
+| Trademark greens/yellows / emoji-heavy chrome | Encore tokens + assistive patterns |
+
+---
+
+## Board
+
+### Board UX
+
+| Id | Item | Size | Status | Notes |
+| ---- | ---- | ---- | ------ | ----- |
+| U01 | Cold-board cue (fewest greens / most unknown) | S | IN PROGRESS (wave1-ux, 2026-10-15) | Multi-board only |
+| U02 | Keyboard conflict states when marks disagree across boards | M | TODO | Aggregate + conflict CSS |
+| U03 | Compact Hex/Octo layout (2xN / scroll-snap, density fix) | M | TODO | |
+| U04 | Hard-mode draft ghost (required letters as faint slots) | S | IN PROGRESS (wave1-hard, 2026-10-15) | |
+| U05 | Hard-mode reject coaching with specific letter/slot copy | S | IN PROGRESS (wave1-hard, 2026-10-15) | `glyph-copy.ts` |
+| U06 | Live-region: board N solved / K remain | S | IN PROGRESS (wave1-ux, 2026-10-15) | |
+| U07 | First-run Duo tutorial (one teach moment) | M | TODO | Pref dismiss |
+| U08 | Pin/focus one unsolved board on Hex+ | M | TODO | Guesses still hit all unsolved |
+| U09 | Result narrative: which board was the killer | S | IN PROGRESS (wave1-ux, 2026-10-15) | Host `resultProps` |
+
+### Share
+
+| Id | Item | Size | Status | Notes |
+| ---- | ---- | ---- | ------ | ----- |
+| S01 | Solve-order line in share text | S | DONE | `share.ts` + adapter; loss lists solved boards only |
+
+### Dailies / generation
+
+| Id | Item | Size | Status | Notes |
+| ---- | ---- | ---- | ------ | ----- |
+| D01 | Linked-answer daily mode (shared letter or staff-linked set) | M | TODO | Overrides + optional helper |
+| D02 | Surface override `note` / light theme label in admin + optional player eyebrow | S | TODO | Piggyback `note` first |
+| D03 | Multi-board answer chemistry (prefer complementary letter coverage) | M | TODO | Pure RNG; version bump only if needed |
+| D04 | Easy-band opener friendliness pass | S | TODO | After D03; version if lists change |
+
+### Practice / learning
+
+| Id | Item | Size | Status | Notes |
+| ---- | ---- | ---- | ------ | ----- |
+| P01 | Post-mortem: remaining candidates after loss (and optional practice) | M | TODO | No mid-run spoilers on official daily |
+| P02 | Practice drills (greens-in-3, hard-only, keyboard-only) | M | TODO | No new competitive board |
+
+### Meta / home
+
+| Id | Item | Size | Status | Notes |
+| ---- | ---- | ---- | ------ | ----- |
+| M01 | Letter-guess family passport (Duo…Octo clears in a window) | M | TODO | Client-first; owner OK for server |
+| M02 | Guess-efficiency stats (guesses vs par per preset) | M | TODO | |
+| M03 | Home Wordle-tab ladder + today's recommended | S | TODO | |
+| M04 | Shared letter-guess chrome extraction for siblings | L | TODO | Before G01/G02 |
+
+### Sibling games
+
+| Id | Item | Size | Status | Notes |
+| ---- | ---- | ---- | ------ | ----- |
+| G01 | Scaffold - seeded revealed letter(s), tighter guess budget | L | TODO | Own `gameId`; beta until owner live |
+| G02 | Constraint - misses also reveal a true constraint | L | TODO | Own `gameId`; beta until owner live |
+
+---
+
+## Log
+
+- 2026-10-15: S01 - share text appends `solved N-…` (1-based board order) for
+  multi-board Glyph; classic unchanged; loss lists only boards solved before
+  the loss (`glyphSolveOrder` / `glyphSolveOrderLine`).
+- 2026-10-15: Backlog created from the Glyph QoL season plan (board UX, share,
+  dailies, practice, meta, siblings). Linked from `docs/index.md` and
+  `docs/glyph/agent-forum.md`.
