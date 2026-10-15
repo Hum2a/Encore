@@ -1,4 +1,5 @@
 import {
+  coldBoardIndex,
   keyboardMarks,
   type GlyphMark,
   type GlyphMove,
@@ -32,6 +33,10 @@ function tileClass(mark: GlyphMark | 'empty' | 'draft', assistive: boolean, flip
   return extra ? `${base} ${extra}` : base;
 }
 
+function solvedBoardMask(boards: GlyphPlayState['boards']): boolean[] {
+  return boards.map((b) => b.solved);
+}
+
 export function GlyphBoard({
   puzzle,
   playState,
@@ -49,10 +54,12 @@ export function GlyphBoard({
   const liveRef = useRef<HTMLParagraphElement>(null);
   const prevShake = useRef(shakeToken);
   const prevGuessCount = useRef(s.guesses.length);
+  const prevSolved = useRef(solvedBoardMask(s.boards));
   const [shaking, setShaking] = useState(false);
   const [flippingRow, setFlippingRow] = useState<number | null>(null);
 
   const keys = useMemo(() => keyboardMarks(s.guesses, s.boards), [s.guesses, s.boards]);
+  const coldIdx = useMemo(() => coldBoardIndex(s), [s]);
   const lost = s.status === 'lost';
   const answers =
     revealSolution || lost
@@ -91,6 +98,30 @@ export function GlyphBoard({
     return undefined;
   }, [p.wordLength, s.guesses.length, tileFlip]);
 
+  // U06: announce newly solved boards and remaining count (multi-board only).
+  useEffect(() => {
+    if (p.boardCount < 2 || !liveRef.current) {
+      prevSolved.current = solvedBoardMask(s.boards);
+      return;
+    }
+    const prev = prevSolved.current;
+    const next = solvedBoardMask(s.boards);
+    const newlySolved: number[] = [];
+    for (let i = 0; i < next.length; i++) {
+      if (next[i] && !prev[i]) newlySolved.push(i + 1);
+    }
+    prevSolved.current = next;
+    if (newlySolved.length === 0) return;
+    const remain = next.filter((ok) => !ok).length;
+    const boardPart =
+      newlySolved.length === 1
+        ? `Board ${newlySolved[0]} solved`
+        : `Boards ${newlySolved.join(', ')} solved`;
+    const remainPart =
+      remain === 0 ? 'All boards clear' : `${remain} remain${remain === 1 ? 's' : ''}`;
+    liveRef.current.textContent = `${boardPart}. ${remainPart}.`;
+  }, [p.boardCount, s.boards]);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (solved || lost || isTypingTarget(e.target)) return;
@@ -128,55 +159,60 @@ export function GlyphBoard({
         {rejectText}
       </p>
       <div className={`glyph-boards glyph-boards--${p.boardCount}`}>
-        {s.boards.map((board, boardIdx) => (
-          <div
-            key={boardIdx}
-            className={`glyph-grid${board.solved ? ' glyph-grid--solved' : ''}`}
-            role="group"
-            aria-label={
-              p.boardCount === 1 ? 'Letter grid' : `Board ${boardIdx + 1} of ${p.boardCount}`
-            }
-          >
-            {Array.from({ length: p.maxGuesses }, (_, row) => {
-              const submitted = board.marks[row];
-              const isDraft = !submitted && row === s.guesses.length && s.status === 'playing';
-              const letters = submitted ? (s.guesses[row] ?? '') : isDraft ? s.draft : '';
-              const flipRow = Boolean(submitted) && flippingRow === row && tileFlip;
-              return (
-                <div
-                  key={row}
-                  className={`glyph-row${isDraft && shaking ? ' glyph-row--shake' : ''}`}
-                >
-                  {Array.from({ length: p.wordLength }, (_, col) => {
-                    const ch = letters[col] ?? '';
-                    const mark: GlyphMark | 'empty' | 'draft' = submitted
-                      ? (submitted[col] ?? 'absent')
-                      : ch
-                        ? 'draft'
-                        : 'empty';
-                    return (
-                      <span
-                        key={col}
-                        className={tileClass(mark, assistive, flipRow)}
-                        style={
-                          flipRow
-                            ? { ['--glyph-flip-delay' as string]: `${col * FLIP_STAGGER_MS}ms` }
-                            : undefined
-                        }
-                        aria-label={ch ? `${ch}, ${mark === 'draft' ? 'current' : mark}` : 'empty'}
-                      >
-                        {ch}
-                      </span>
-                    );
-                  })}
-                </div>
-              );
-            })}
-            {answers?.[boardIdx] && (lost || revealSolution) ? (
-              <p className="glyph-answer">{answers[boardIdx]}</p>
-            ) : null}
-          </div>
-        ))}
+        {s.boards.map((board, boardIdx) => {
+          const isCold = coldIdx === boardIdx;
+          return (
+            <div
+              key={boardIdx}
+              className={`glyph-grid${board.solved ? ' glyph-grid--solved' : ''}${isCold ? ' glyph-grid--cold' : ''}`}
+              role="group"
+              aria-label={
+                p.boardCount === 1
+                  ? 'Letter grid'
+                  : `Board ${boardIdx + 1} of ${p.boardCount}${isCold ? ', coldest' : ''}`
+              }
+            >
+              {Array.from({ length: p.maxGuesses }, (_, row) => {
+                const submitted = board.marks[row];
+                const isDraft = !submitted && row === s.guesses.length && s.status === 'playing';
+                const letters = submitted ? (s.guesses[row] ?? '') : isDraft ? s.draft : '';
+                const flipRow = Boolean(submitted) && flippingRow === row && tileFlip;
+                return (
+                  <div
+                    key={row}
+                    className={`glyph-row${isDraft && shaking ? ' glyph-row--shake' : ''}`}
+                  >
+                    {Array.from({ length: p.wordLength }, (_, col) => {
+                      const ch = letters[col] ?? '';
+                      const mark: GlyphMark | 'empty' | 'draft' = submitted
+                        ? (submitted[col] ?? 'absent')
+                        : ch
+                          ? 'draft'
+                          : 'empty';
+                      return (
+                        <span
+                          key={col}
+                          className={tileClass(mark, assistive, flipRow)}
+                          style={
+                            flipRow
+                              ? { ['--glyph-flip-delay' as string]: `${col * FLIP_STAGGER_MS}ms` }
+                              : undefined
+                          }
+                          aria-label={ch ? `${ch}, ${mark === 'draft' ? 'current' : mark}` : 'empty'}
+                        >
+                          {ch}
+                        </span>
+                      );
+                    })}
+                  </div>
+                );
+              })}
+              {answers?.[boardIdx] && (lost || revealSolution) ? (
+                <p className="glyph-answer">{answers[boardIdx]}</p>
+              ) : null}
+            </div>
+          );
+        })}
       </div>
 
       <div className="glyph-keyboard" role="group" aria-label="Letter keyboard">

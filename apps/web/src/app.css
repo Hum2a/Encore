@@ -6496,6 +6496,22 @@ button.admin-feed__item {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
+  border-radius: 0.45rem;
+  padding: 0.15rem;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color 0.2s ease;
+}
+
+/* U01: coldest unsolved board on multi-board (subtle, no emoji). */
+.glyph-grid--cold:not(.glyph-grid--solved) {
+  outline-color: color-mix(in srgb, var(--encore-accent, #2563eb) 45%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glyph-grid {
+    transition: none;
+  }
 }
 
 .glyph-row {
@@ -6522,6 +6538,38 @@ button.admin-feed__item {
 
 .glyph-tile--draft {
   border-color: var(--encore-ink);
+}
+
+.glyph-tile--ghost {
+  border-style: dashed;
+  border-color: var(--encore-border);
+  color: var(--encore-muted);
+  background: transparent;
+  opacity: 0.45;
+}
+
+.glyph-hard-present {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem;
+  margin: 0.2rem 0 0;
+  min-height: 1rem;
+}
+
+.glyph-hard-present__letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1rem;
+  padding: 0 0.15rem;
+  border-radius: 0.2rem;
+  border: 1px dashed var(--encore-glyph-present, var(--encore-muted));
+  color: var(--encore-glyph-present, var(--encore-muted));
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
 }
 
 .glyph-tile--correct {

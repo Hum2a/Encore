@@ -9,12 +9,36 @@ import {
   glyphTrioGameModule,
   GLYPH_MODULES,
 } from './glyph-game-module.js';
-import { violatesHardMode } from './hard-mode.js';
+import {
+  findHardModeViolation,
+  hardModeHintsForBoard,
+  unmetPresentLetters,
+  violatesHardMode,
+} from './hard-mode.js';
 import { markGuess } from './mark.js';
 import { validateGlyphOverride } from './override.js';
 import { applyMove, initPlay, isFailed, isSolved } from './play.js';
 import { GLYPH_GAME_IDS, GLYPH_PRESETS, isGlyphGameId } from './presets.js';
+import {
+  boardColdScore,
+  coldBoardIndex,
+  glyphKillerNarrative,
+} from './board-qol.js';
+import {
+  glyphScoreLabel,
+  glyphShareGrid,
+  glyphSolveOrder,
+  glyphSolveOrderLine,
+} from './share.js';
 import type { GlyphPuzzle } from './types.js';
+
+function submitGuess(state: ReturnType<typeof initPlay>, word: string) {
+  let next = state;
+  for (const ch of word) {
+    next = applyMove(next, { type: 'type', letter: ch }).state;
+  }
+  return applyMove(next, { type: 'submit' }).state;
+}
 
 function puzzleOf(answers: readonly string[], extra?: Partial<GlyphPuzzle>): GlyphPuzzle {
   return {
@@ -100,16 +124,44 @@ describe('markGuess', () => {
 });
 
 describe('hard mode', () => {
+  const boards = [
+    {
+      solved: false,
+      marks: [['correct', 'absent', 'present', 'absent', 'absent'] as const],
+    },
+  ];
+
   it('requires greens in place and presents somewhere', () => {
-    const boards = [
-      {
-        solved: false,
-        marks: [['correct', 'absent', 'present', 'absent', 'absent'] as const],
-      },
-    ];
     expect(violatesHardMode('CRANE', ['CRANE'], boards)).toBe(false);
     expect(violatesHardMode('PLANE', ['CRANE'], boards)).toBe(true);
     expect(violatesHardMode('CLOTS', ['CRANE'], boards)).toBe(true);
+  });
+
+  it('reports which correct slot was missed', () => {
+    expect(findHardModeViolation('PLANE', ['CRANE'], boards)).toEqual({
+      kind: 'correct',
+      letter: 'C',
+      slot: 1,
+    });
+  });
+
+  it('reports which present letter must be reused', () => {
+    expect(findHardModeViolation('CLOTS', ['CRANE'], boards)).toEqual({
+      kind: 'present',
+      letter: 'A',
+    });
+  });
+
+  it('exposes draft ghost hints for unsolved boards', () => {
+    const board = boards[0]!;
+    expect(hardModeHintsForBoard(5, ['CRANE'], board)).toEqual({
+      requiredCorrect: ['C', '', '', '', ''],
+      requiredPresent: { A: 1 },
+    });
+    expect(hardModeHintsForBoard(5, ['CRANE'], { ...board, solved: true })).toBeNull();
+    expect(unmetPresentLetters('', { A: 1 })).toEqual(['A']);
+    expect(unmetPresentLetters('PLANE', { A: 1 })).toEqual([]);
+    expect(unmetPresentLetters('CLOTS', { A: 1 })).toEqual(['A']);
   });
 });
 
@@ -262,6 +314,100 @@ describe('modules', () => {
   it('hint is null', () => {
     const { puzzle } = glyphGameModule.generate({ seed: 'hint', difficulty: 'easy' });
     expect(glyphGameModule.hint(glyphGameModule.init(puzzle))).toBeNull();
+  });
+});
+
+describe('share', () => {
+  it('omits solve-order on classic single-board wins', () => {
+    let state = initPlay(puzzleOf(['CRANE']));
+    state = submitGuess(state, 'CRANE');
+    expect(state.status).toBe('won');
+    expect(glyphSolveOrder(state)).toEqual([]);
+    expect(glyphSolveOrderLine(state)).toBeUndefined();
+    expect(glyphScoreLabel(state)).toBe('1/6');
+    expect(glyphShareGrid(state)).toBe('🟩🟩🟩🟩🟩');
+  });
+
+  it('reports multi-board solve order as 1-based indices', () => {
+    let state = initPlay(puzzleOf(['CRANE', 'TRACE', 'SLATE']));
+    state = submitGuess(state, 'TRACE');
+    state = submitGuess(state, 'CRANE');
+    state = submitGuess(state, 'SLATE');
+    expect(state.status).toBe('won');
+    expect(glyphSolveOrder(state)).toEqual([2, 1, 3]);
+    expect(glyphSolveOrderLine(state)).toBe('solved 2-1-3');
+  });
+
+  it('on loss, lists only boards solved before the loss', () => {
+    let state = initPlay(puzzleOf(['CRANE', 'TRACE'], { maxGuesses: 2 }));
+    state = submitGuess(state, 'CRANE');
+    state = submitGuess(state, 'SLATE');
+    expect(state.status).toBe('lost');
+    expect(state.boards[0]?.solved).toBe(true);
+    expect(state.boards[1]?.solved).toBe(false);
+    expect(glyphSolveOrder(state)).toEqual([1]);
+    expect(glyphSolveOrderLine(state)).toBe('solved 1');
+  });
+
+  it('omits solve-order on loss when no board was solved', () => {
+    let state = initPlay(puzzleOf(['CRANE', 'TRACE'], { maxGuesses: 1 }));
+    state = submitGuess(state, 'SLATE');
+    expect(state.status).toBe('lost');
+    expect(glyphSolveOrder(state)).toEqual([]);
+    expect(glyphSolveOrderLine(state)).toBeUndefined();
+  });
+});
+
+describe('board QoL (cold + killer)', () => {
+  it('scores unique greens and unknown columns', () => {
+    const board = {
+      solved: false,
+      marks: [
+        ['correct', 'absent', 'present', 'absent', 'absent'],
+        ['correct', 'absent', 'absent', 'absent', 'absent'],
+      ] as const,
+    };
+    expect(boardColdScore(board, 5)).toEqual({ greens: 1, unknown: 3 });
+  });
+
+  it('returns null cold cue on classic single-board', () => {
+    let state = initPlay(puzzleOf(['CRANE']));
+    state = submitGuess(state, 'SLATE');
+    expect(coldBoardIndex(state)).toBeNull();
+    expect(glyphKillerNarrative(state)).toBeUndefined();
+  });
+
+  it('marks the unsolved board with fewest greens as cold', () => {
+    let state = initPlay(puzzleOf(['CRANE', 'SLATE']));
+    // CRANE greens board 0 heavily; board 1 stays colder.
+    state = submitGuess(state, 'CRANE');
+    expect(state.boards[0]?.solved).toBe(true);
+    expect(coldBoardIndex(state)).toBe(1);
+  });
+
+  it('tie-breaks cold boards by most unknown, then lowest index', () => {
+    let state = initPlay(puzzleOf(['CRANE', 'SLATE', 'TRACE']));
+    expect(coldBoardIndex(state)).toBe(0);
+    // Absent-heavy opener: still 0 greens on all three → lowest index.
+    state = submitGuess(state, 'POUDU');
+    expect(state.boards.every((b) => !b.solved)).toBe(true);
+    expect(coldBoardIndex(state)).toBe(0);
+  });
+
+  it('names the slowest board on a multi-board win', () => {
+    let state = initPlay(puzzleOf(['CRANE', 'TRACE']));
+    state = submitGuess(state, 'CRANE');
+    state = submitGuess(state, 'TRACE');
+    expect(state.status).toBe('won');
+    expect(glyphKillerNarrative(state)).toBe('Board 2 took the longest');
+  });
+
+  it('names a still-open board on a multi-board loss', () => {
+    let state = initPlay(puzzleOf(['CRANE', 'TRACE'], { maxGuesses: 2 }));
+    state = submitGuess(state, 'CRANE');
+    state = submitGuess(state, 'SLATE');
+    expect(state.status).toBe('lost');
+    expect(glyphKillerNarrative(state)).toBe('Board 2 was still open');
   });
 });
 

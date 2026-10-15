@@ -20,7 +20,14 @@ export {
 } from './presets.js';
 
 export { markGuess, keyboardMarks, keyboardPriority } from './mark.js';
-export { violatesHardMode } from './hard-mode.js';
+export {
+  violatesHardMode,
+  findHardModeViolation,
+  hardModeHintsForBoard,
+  unmetPresentLetters,
+  type HardModeBoardHints,
+  type HardModeViolation,
+} from './hard-mode.js';
 export { initPlay, applyMove, isSolved, isFailed } from './play.js';
 export { generatePuzzle, pickAnswers } from './generate.js';
 export { encode, decode } from './encode.js';
@@ -51,4 +58,15 @@ export {
   type GlyphOverrideErrorCode,
 } from './override.js';
 export { glyphCatalogueVersion, parseGlyphCatalogueToken } from './catalogue-token.js';
-export { glyphShareGrid, glyphScoreLabel } from './share.js';
+export {
+  glyphShareGrid,
+  glyphScoreLabel,
+  glyphSolveOrder,
+  glyphSolveOrderLine,
+} from './share.js';
+export {
+  boardColdScore,
+  coldBoardIndex,
+  glyphKillerNarrative,
+  type BoardColdScore,
+} from './board-qol.js';

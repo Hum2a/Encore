@@ -56,15 +56,15 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 
 | Id | Item | Size | Status | Notes |
 | ---- | ---- | ---- | ------ | ----- |
-| U01 | Cold-board cue (fewest greens / most unknown) | S | IN PROGRESS (wave1-ux, 2026-10-15) | Multi-board only |
+| U01 | Cold-board cue (fewest greens / most unknown) | S | DONE | Multi-board only; `glyph-grid--cold` |
 | U02 | Keyboard conflict states when marks disagree across boards | M | TODO | Aggregate + conflict CSS |
 | U03 | Compact Hex/Octo layout (2xN / scroll-snap, density fix) | M | TODO | |
-| U04 | Hard-mode draft ghost (required letters as faint slots) | S | IN PROGRESS (wave1-hard, 2026-10-15) | |
-| U05 | Hard-mode reject coaching with specific letter/slot copy | S | IN PROGRESS (wave1-hard, 2026-10-15) | `glyph-copy.ts` |
-| U06 | Live-region: board N solved / K remain | S | IN PROGRESS (wave1-ux, 2026-10-15) | |
+| U04 | Hard-mode draft ghost (required letters as faint slots) | S | DONE | Faint correct-slot ghosts + unmet present cue |
+| U05 | Hard-mode reject coaching with specific letter/slot copy | S | DONE | `glyph-copy.ts` + `findHardModeViolation` |
+| U06 | Live-region: board N solved / K remain | S | DONE | Existing `.glyph-live` polite region |
 | U07 | First-run Duo tutorial (one teach moment) | M | TODO | Pref dismiss |
 | U08 | Pin/focus one unsolved board on Hex+ | M | TODO | Guesses still hit all unsolved |
-| U09 | Result narrative: which board was the killer | S | IN PROGRESS (wave1-ux, 2026-10-15) | Host `resultProps` |
+| U09 | Result narrative: which board was the killer | S | DONE | `glyphKillerNarrative` via `resultProps.narrative` |
 
 ### Share
 
@@ -108,6 +108,13 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 
 ## Log
 
+- 2026-10-15: U04/U05 - hard-mode draft ghosts (correct-slot faint tiles + unmet
+  present cue) and specific reject coaching via `findHardModeViolation` /
+  `glyphHardModeCoach` (wave1-hard).
+- 2026-10-15: U01/U06/U09 - cold-board cue (`coldBoardIndex` + `.glyph-grid--cold`),
+  multi-board live-region announcements, killer narrative on result sheet
+  (`glyphKillerNarrative` → `resultProps.narrative`). Helpers in
+  `packages/game-glyph/src/board-qol.ts`.
 - 2026-10-15: S01 - share text appends `solved N-…` (1-based board order) for
   multi-board Glyph; classic unchanged; loss lists only boards solved before
   the loss (`glyphSolveOrder` / `glyphSolveOrderLine`).

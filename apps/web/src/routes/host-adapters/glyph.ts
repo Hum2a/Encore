@@ -1,7 +1,9 @@
 import type { AnyGameModule } from '@encore/engine-core';
 import {
+  glyphKillerNarrative,
   glyphScoreLabel,
   glyphShareGrid,
+  glyphSolveOrderLine,
   presetForGameId,
   type GlyphPlayState,
   type GlyphPuzzle,
@@ -73,11 +75,13 @@ export const GLYPH_ADAPTER: GameHostAdapter = {
     move.type === 'type' ? 'move' : move.type === 'submit' && !solved ? 'word' : null,
   resultProps(state, stats) {
     const glyph = state as GlyphPlayState;
+    const narrative = glyphKillerNarrative(glyph);
     return {
       outcome: glyph.status === 'lost' ? 'lost' : 'won',
       guessesUsed: glyph.guesses.length,
       maxGuesses: glyph.puzzle.maxGuesses,
       answers: glyph.puzzle.answers,
+      ...(narrative ? { narrative } : {}),
       ...(stats?.guessHistogram ? { guessHistogram: stats.guessHistogram } : {}),
     };
   },
@@ -86,7 +90,10 @@ export const GLYPH_ADAPTER: GameHostAdapter = {
     if (glyph.status === 'playing') return undefined;
     const day = date ?? utcTodayIso();
     const hard = glyph.hardMode ? '*' : '';
-    return `Encore ${glyphGameName(gameId)} ${glyphScoreLabel(glyph)}${hard}\n${day}\n${glyphShareGrid(glyph)}`;
+    const order = glyphSolveOrderLine(glyph);
+    const grid = glyphShareGrid(glyph);
+    const body = order ? `${grid}\n${order}` : grid;
+    return `Encore ${glyphGameName(gameId)} ${glyphScoreLabel(glyph)}${hard}\n${day}\n${body}`;
   },
   catalogue: true,
 };
