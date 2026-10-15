@@ -6,7 +6,7 @@ import {
   voluntarySwitchCount,
   coachAdvice,
   getRuleset,
-  encodeReplayLink,
+  planReplayShare,
   carryFor,
   gauntletOpponents,
   puzzleContext,
@@ -47,6 +47,11 @@ import {
 } from './delight-helpers.js';
 import { GauntletBreak } from './gauntlet-break.js';
 import { PreBattle } from './pre-battle.js';
+import {
+  downloadReplayPayload,
+  replayPayloadShareText,
+  stageReplayPayload,
+} from './replay-stage.js';
 import { ReplayViewer } from './replay-viewer.js';
 import { SummitSkinProvider } from './slots/index.js';
 import { useSkin } from './slots/registry.js';
@@ -279,18 +284,55 @@ function SummitBoardInner(props: GameBoardProps) {
     (last?.[side] ?? []).map((mon) => (mon.fainted ? 'down' : 'standing'));
 
   const shareReplay = async () => {
-    const token = encodeReplayLink(playState);
-    if (!token) {
-      setCopied('This battle is too long for a replay link.');
+    const plan = planReplayShare(playState);
+    if (!plan) {
+      setCopied('This battle cannot be shared as a replay.');
       return;
     }
-    const url = `${window.location.origin}/${gameId}/replay/${token}`;
+    const origin = window.location.origin;
     const note = mode === 'daily' ? ' It opens for others after today ends (00:00 UTC).' : '';
+
+    if (plan.kind === 'link') {
+      const url = `${origin}/${gameId}/replay/${plan.token}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        setCopied(`Replay link copied.${note}`);
+      } catch {
+        setCopied(url);
+      }
+      return;
+    }
+
+    const payload = plan.kind === 'payload' ? plan.token : plan.full.token;
+    const staged = stageReplayPayload(payload);
+    const localUrl = `${origin}/${gameId}/replay/${staged}`;
+    downloadReplayPayload(payload, `summit-replay-${gameId}.txt`);
+
+    let text: string;
+    if (plan.kind === 'stages') {
+      const lines = [
+        'Summit gauntlet replay codes (paste at the load page):',
+        `Full run:`,
+        payload,
+        '',
+        ...plan.stages.flatMap((stage) => [stage.label + ':', stage.share.token, '']),
+        `Paste any code at ${origin}/${gameId}/replay/load`,
+        `Short local link on this device: ${localUrl}`,
+      ];
+      text = lines.join('\n');
+    } else {
+      text = `${replayPayloadShareText(gameId, payload, origin)}\nShort local link on this device: ${localUrl}`;
+    }
+
     try {
-      await navigator.clipboard.writeText(url);
-      setCopied(`Replay link copied.${note}`);
+      await navigator.clipboard.writeText(text);
+      setCopied(
+        plan.kind === 'stages'
+          ? 'Gauntlet replay codes copied and a file downloaded. Friends paste a code at Shared replay → load.'
+          : 'Battle too long for a chat link. Replay code copied and a file downloaded - friends paste it at Shared replay → load.',
+      );
     } catch {
-      setCopied(url);
+      setCopied(text);
     }
   };
 
