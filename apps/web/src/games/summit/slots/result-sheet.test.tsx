@@ -1,5 +1,6 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ResultSheet } from './result-sheet.js';
 
@@ -23,23 +24,25 @@ describe('ResultSheet', () => {
   function render(props: Partial<Parameters<typeof ResultSheet>[0]> = {}) {
     act(() => {
       root.render(
-        <ResultSheet
-          open
-          outcome="won"
-          forfeited={false}
-          trainerName="Red"
-          playerPips={['standing', 'standing', 'standing', 'standing', 'standing', 'standing']}
-          trainerPips={['down', 'down', 'down', 'down', 'down', 'down']}
-          left={6}
-          turns={12}
-          score={{ score: 820, breakdown: { base: 820 } as never }}
-          onShare={vi.fn()}
-          onShareImage={vi.fn()}
-          onReplay={vi.fn()}
-          onChallenge={vi.fn()}
-          onClose={vi.fn()}
-          {...props}
-        />,
+        <MemoryRouter>
+          <ResultSheet
+            open
+            outcome="won"
+            forfeited={false}
+            trainerName="Red"
+            playerPips={['standing', 'standing', 'standing', 'standing', 'standing', 'standing']}
+            trainerPips={['down', 'down', 'down', 'down', 'down', 'down']}
+            left={6}
+            turns={12}
+            score={{ score: 820, breakdown: { base: 820 } as never }}
+            onShare={vi.fn()}
+            onShareImage={vi.fn()}
+            onReplay={vi.fn()}
+            onChallenge={vi.fn()}
+            onClose={vi.fn()}
+            {...props}
+          />
+        </MemoryRouter>,
       );
     });
   }

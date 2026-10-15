@@ -9,6 +9,7 @@ import { collapseOpenPref, useSummitPrefs } from '../../lib/game-prefs.js';
 import { StatChanges } from './stat-changes.js';
 import type { BattleView } from './battle-view.js';
 import { useShinySlot } from './shiny-context.js';
+import { prefersReducedMotion } from './slots/motion.js';
 import { useSkin } from './slots/registry.js';
 import type { StageLocation } from './slots/stage.js';
 
@@ -28,6 +29,8 @@ export interface BattleScreenProps {
     assertive: boolean;
     pending: number;
     playing?: boolean;
+    /** Dense-turn one-liner (B10). */
+    denseLine?: string | null;
   };
   moves: readonly MoveView[];
   /** Menus are disabled while the engine works or messages play. */
@@ -169,11 +172,18 @@ export function BattleScreen(props: BattleScreenProps) {
   const [speedNote, setSpeedNote] = useState<{ text: string; tone: 'fast' | 'slow' | 'tie' } | null>(
     null,
   );
+  /** Z03: brief crown / ball-shake on switch-in (off under reduced motion). */
+  const [switchFx, setSwitchFx] = useState<{ ally: boolean; foe: boolean }>({
+    ally: false,
+    foe: false,
+  });
   const prevActive = useRef({ pa: view.pa, ra: view.ra, turn: view.turn });
+  const leadMarked = useRef(false);
   const scale = useSpriteScale();
   const ally = view.p.find((mon) => mon.slot === view.pa);
   const shinySlot = useShinySlot();
   const foe = view.r.find((mon) => mon.slot === view.ra);
+  const motionOk = prefs.animations && !prefersReducedMotion();
   const foeSet = foe ? foeTeam[foe.slot] : undefined;
   const allySet = ally ? team[ally.slot] : undefined;
   const move = props.moves[Math.min(focused, props.moves.length - 1)] ?? null;
@@ -199,14 +209,43 @@ export function BattleScreen(props: BattleScreenProps) {
   useEffect(() => {
     if (props.disabled) return;
     const prev = prevActive.current;
-    const switched = prev.pa !== view.pa || prev.ra !== view.ra;
+    const allySwitched = prev.pa !== view.pa;
+    const foeSwitched = prev.ra !== view.ra;
+    const switched = allySwitched || foeSwitched;
     prevActive.current = { pa: view.pa, ra: view.ra, turn: view.turn };
-    if (!switched || !ally || !foe) return;
-    const you = effectiveSpeed(allySet, ally, props.generation);
-    const them = effectiveSpeed(foeSet, foe, props.generation);
-    if (you === null || them === null) return;
-    setSpeedNote(speedCallout(you, them, foe.name));
-  }, [props.disabled, view.pa, view.ra, view.turn, ally, foe, allySet, foeSet, props.generation]);
+    let fxTimer: number | undefined;
+    if (motionOk && switched) {
+      setSwitchFx({ ally: allySwitched, foe: foeSwitched });
+      fxTimer = window.setTimeout(() => setSwitchFx({ ally: false, foe: false }), 700);
+    }
+    if (switched && ally && foe) {
+      const you = effectiveSpeed(allySet, ally, props.generation);
+      const them = effectiveSpeed(foeSet, foe, props.generation);
+      if (you !== null && them !== null) setSpeedNote(speedCallout(you, them, foe.name));
+    }
+    return () => {
+      if (fxTimer !== undefined) window.clearTimeout(fxTimer);
+    };
+  }, [
+    props.disabled,
+    view.pa,
+    view.ra,
+    view.turn,
+    ally,
+    foe,
+    allySet,
+    foeSet,
+    props.generation,
+    motionOk,
+  ]);
+
+  useEffect(() => {
+    if (leadMarked.current || !ally || !motionOk) return;
+    leadMarked.current = true;
+    setSwitchFx((fx) => ({ ...fx, ally: true }));
+    const timer = window.setTimeout(() => setSwitchFx((fx) => ({ ...fx, ally: false })), 900);
+    return () => window.clearTimeout(timer);
+  }, [ally, motionOk]);
 
   useEffect(() => {
     if (!speedNote) return;
@@ -234,28 +273,41 @@ export function BattleScreen(props: BattleScreenProps) {
         label={`Battle against ${props.trainerName}`}
         foe={
           foe ? (
-            <Sprite
-              species={foe.species}
-              style={skin.spriteStyle}
-              scale={scale}
-              fainted={foe.fainted}
-              decorative
-              eager
-            />
+            <span
+              className={`summit-delight-sprite${switchFx.foe ? ' summit-delight-sprite--shake' : ''}`}
+            >
+              <Sprite
+                species={foe.species}
+                style={skin.spriteStyle}
+                scale={scale}
+                fainted={foe.fainted}
+                decorative
+                eager
+              />
+            </span>
           ) : null
         }
         ally={
           ally ? (
-            <Sprite
-              species={ally.species}
-              style={skin.spriteStyle}
-              back
-              shiny={ally.slot === shinySlot}
-              scale={scale}
-              fainted={ally.fainted}
-              decorative
-              eager
-            />
+            <span
+              className={`summit-delight-sprite${switchFx.ally ? ' summit-delight-sprite--shake' : ''}${switchFx.ally ? ' summit-delight-sprite--lead' : ''}`}
+            >
+              {switchFx.ally ? (
+                <span className="summit-delight-crown" aria-hidden="true">
+                  ★
+                </span>
+              ) : null}
+              <Sprite
+                species={ally.species}
+                style={skin.spriteStyle}
+                back
+                shiny={ally.slot === shinySlot}
+                scale={scale}
+                fainted={ally.fainted}
+                decorative
+                eager
+              />
+            </span>
           ) : null
         }
         foeHp={
@@ -351,6 +403,9 @@ export function BattleScreen(props: BattleScreenProps) {
         assertive={props.message.assertive}
         pending={props.message.pending}
         playing={Boolean(props.message.playing)}
+        textSpeed={prefs.textSpeed}
+        instantText={prefs.instantText}
+        denseLine={props.message.denseLine ?? null}
         {...(props.onAdvance ? { onAdvance: props.onAdvance } : {})}
       />
       <div className="summit-battle__controls">

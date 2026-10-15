@@ -25,10 +25,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { SummitDayStats } from '@encore/shared';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { track } from '../../lib/analytics.js';
-import { challengeLink, challengeVerdict, parseChallenge } from '../../lib/summit-challenge.js';
+import { challengeVerdict, parseChallenge } from '../../lib/summit-challenge.js';
 import { fetchSummitDayStats } from '../../lib/leaderboard-api.js';
 import { useSummitPrefs } from '../../lib/game-prefs.js';
-import { dailyPlayStateKey, playStateKey } from '../../lib/play-state-db.js';
+import { dailyPlayStateKey, playStateKey, utcTodayIso } from '../../lib/play-state-db.js';
 import { summitTierSuffix } from '../../routes/host-adapters/summit.js';
 import { subscribeSummitSyncNotices, takeSummitSyncNotice } from '../../lib/progress-sync.js';
 import type { GameBoardProps } from '../registry.js';
@@ -37,6 +37,14 @@ import { CoachPanel } from './coach-panel.js';
 import { ShinySlotContext } from './shiny-context.js';
 import { DraftPicker } from './draft-picker.js';
 import { BattleReportSheet } from './battle-report.js';
+import {
+  challengeLinkPreview,
+  clampBeatScore,
+  otherLiveChallenges,
+  playOutcomeSting,
+  SHARE_BG_DEFAULTS,
+  type ShareExportOptions,
+} from './delight-helpers.js';
 import { GauntletBreak } from './gauntlet-break.js';
 import { PreBattle } from './pre-battle.js';
 import { ReplayViewer } from './replay-viewer.js';
@@ -217,6 +225,12 @@ function SummitBoardInner(props: GameBoardProps) {
   const [reportOpen, setReportOpen] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
   const [dayStats, setDayStats] = useState<SummitDayStats | null>(null);
+  const [shareOpts, setShareOpts] = useState<ShareExportOptions>(() => ({
+    ...SHARE_BG_DEFAULTS,
+    skin: prefs.skin,
+  }));
+  const [challengeBeat, setChallengeBeat] = useState<number | null>(null);
+  const stingKey = useRef<string | null>(null);
 
   // Official dailies: percentile and rank once the result has been recorded.
   const officialOver = mode === 'daily' && Boolean(date) && playState.phase === 'over';
@@ -241,6 +255,15 @@ function SummitBoardInner(props: GameBoardProps) {
     };
   }, [officialOver, resultOpen, gameId, date, playState.outcome, playState.puzzle]);
   const onFinished = useCallback(() => setResultOpen(true), []);
+
+  // Z02: one victory/defeat sting when the result sheet opens (sound pref).
+  useEffect(() => {
+    if (!resultOpen || playState.phase !== 'over' || !playState.outcome) return;
+    const key = `${gameId}:${date ?? 'x'}:${playState.turns.length}:${playState.outcome}`;
+    if (stingKey.current === key) return;
+    stingKey.current = key;
+    playOutcomeSting(playState.outcome, prefs);
+  }, [resultOpen, playState.phase, playState.outcome, playState.turns.length, gameId, date, prefs]);
 
   const result = resultFromState(playState);
   const score = result ? battleScore(result) : null;
@@ -293,7 +316,7 @@ function SummitBoardInner(props: GameBoardProps) {
     if (!card || !text) return;
     try {
       const { renderShareCard, shareCardImage } = await import('./share-card.js');
-      const blob = await renderShareCard(card);
+      const blob = await renderShareCard(card, { ...shareOpts, skin: prefs.skin });
       const outcome = await shareCardImage(blob, text, `summit-${day.toLowerCase()}.png`);
       if (outcome === 'downloaded') setCopied('Result image saved.');
       track('summit_share_image', { gameId, mode, outcome });
@@ -322,16 +345,26 @@ function SummitBoardInner(props: GameBoardProps) {
     </p>
   ) : null;
 
-  const challengeFriend = async () => {
-    if (!score || !date) return;
-    const link = challengeLink(window.location.origin, gameId, date, score.score);
+  const challengeBeatValue = challengeBeat ?? score?.score ?? 0;
+  const challengePreview =
+    date && score
+      ? challengeLinkPreview(window.location.origin, gameId, date, challengeBeatValue)
+      : null;
+
+  const copyChallengeLink = async () => {
+    if (!challengePreview) return;
     try {
-      await navigator.clipboard.writeText(link);
+      await navigator.clipboard.writeText(challengePreview.url);
       setCopied('Challenge link copied. Send it to a friend.');
     } catch {
-      setCopied(link);
+      setCopied(challengePreview.url);
     }
   };
+
+  const moreLive =
+    playState.outcome === 'won' && !practice
+      ? otherLiveChallenges(date ?? utcTodayIso(), gameId)
+      : [];
 
   if (playState.phase === 'lead' && stage > 0 && lineup && !finishing) {
     return (
@@ -559,7 +592,50 @@ function SummitBoardInner(props: GameBoardProps) {
         onShare={() => void share()}
         onShareReplay={() => void shareReplay()}
         onShareImage={() => void shareImage()}
-        {...(!practice && date && score ? { onChallenge: () => void challengeFriend() } : {})}
+        shareImageOptions={
+          <fieldset className="summit-share-options__fields">
+            <legend>Share image options</legend>
+            <label>
+              Background{' '}
+              <select
+                className="encore-focus-ring"
+                value={shareOpts.background}
+                onChange={(e) =>
+                  setShareOpts((o) => ({
+                    ...o,
+                    background: e.target.value as ShareExportOptions['background'],
+                  }))
+                }
+              >
+                <option value="paper">Paper</option>
+                <option value="ink">Ink</option>
+                <option value="stage">Stage</option>
+              </select>
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={shareOpts.shiny}
+                onChange={(e) => setShareOpts((o) => ({ ...o, shiny: e.target.checked }))}
+              />{' '}
+              Shiny sprites
+            </label>
+            <p className="summit-share-options__hint">
+              Uses your current battle skin ({prefs.skin}) for stage tint.
+            </p>
+          </fieldset>
+        }
+        {...(!practice && date && score && challengePreview
+          ? {
+              challengeEditor: {
+                beat: challengeBeatValue,
+                preview: challengePreview.blurb,
+                onBeatChange: (beat: number) => setChallengeBeat(clampBeatScore(beat)),
+                onCopy: () => void copyChallengeLink(),
+              },
+            }
+          : {})}
+        {...(moreLive.length ? { moreChallenges: moreLive } : {})}
         onReport={() => {
           setResultOpen(false);
           setReportOpen(true);

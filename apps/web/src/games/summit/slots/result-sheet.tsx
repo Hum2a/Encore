@@ -1,7 +1,10 @@
 import type { ScoreBreakdown } from '@encore/game-summit';
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import type { LiveChallengeCard } from '../delight-helpers.js';
 import { PartyPips } from './party-pips.js';
 import { ScoreBreakdownList } from './score-breakdown.js';
+import { VerifiedBadge } from './verified-badge.js';
 
 export type ResultOutcome = 'won' | 'lost' | 'draw' | 'void';
 
@@ -35,6 +38,20 @@ export interface ResultSheetProps {
   onHome?: () => void;
   /** Copy a challenge link with this score to beat (daily and archive). */
   onChallenge?: () => void;
+  /** R04: editable beat score UI instead of one-shot copy. */
+  challengeEditor?: {
+    beat: number;
+    preview: string;
+    onBeatChange: (beat: number) => void;
+    onCopy: () => void;
+  } | null;
+  /** R05: other live challenges after a win. */
+  moreChallenges?: ReadonlyArray<LiveChallengeCard>;
+  /** Share image options (R03) before export. */
+  shareImageOptions?: ReactNode;
+  /** S07: only show when verify signal is already true. */
+  verified?: boolean | null;
+  verifyStatus?: string | null;
   /** Copy a shareable replay link. */
   onShareReplay?: () => void;
   /** Open the battle report (MVP, damage, luck). */
@@ -127,7 +144,7 @@ function buildActions(props: ResultSheetProps, voided: boolean): {
   if (props.onPractice) {
     push({ key: 'practice', label: "Practice today's six", onClick: props.onPractice }, 'secondary');
   }
-  if (!voided && props.onChallenge) {
+  if (!voided && props.onChallenge && !props.challengeEditor) {
     push(
       { key: 'challenge', label: 'Challenge a friend', onClick: props.onChallenge },
       'secondary',
@@ -166,7 +183,8 @@ export function ResultSheet(props: ResultSheetProps) {
         <div className="encore-sheet__header summit-result__header">
           <p className="encore-sheet__eyebrow">{props.practice ? 'Practice' : 'Summit'}</p>
           <h2 className="encore-sheet__title" id="summit-result-title">
-            {TITLES[outcome](trainerName, forfeited)}
+            {TITLES[outcome](trainerName, forfeited)}{' '}
+            <VerifiedBadge verified={props.verified} status={props.verifyStatus} />
           </h2>
           {voided ? (
             <>
@@ -251,6 +269,50 @@ export function ResultSheet(props: ResultSheetProps) {
               </details>
             ) : null}
             {props.rankSlot ? <div className="summit-result__rank">{props.rankSlot}</div> : null}
+            {props.shareImageOptions ? (
+              <div className="summit-share-options">{props.shareImageOptions}</div>
+            ) : null}
+            {props.challengeEditor ? (
+              <div className="summit-share-challenge" role="group" aria-label="Challenge a friend">
+                <p className="summit-share-challenge__label">Challenge a friend</p>
+                <label className="summit-share-challenge__beat">
+                  Beat score{' '}
+                  <input
+                    type="number"
+                    min={0}
+                    max={1000}
+                    className="encore-focus-ring"
+                    value={props.challengeEditor.beat}
+                    onChange={(e) =>
+                      props.challengeEditor?.onBeatChange(Number(e.target.value))
+                    }
+                  />
+                </label>
+                <p className="summit-share-challenge__preview">{props.challengeEditor.preview}</p>
+                <button
+                  type="button"
+                  className="summit-button summit-button--quiet encore-focus-ring"
+                  onClick={props.challengeEditor.onCopy}
+                >
+                  Copy challenge link
+                </button>
+              </div>
+            ) : null}
+            {outcome === 'won' && props.moreChallenges && props.moreChallenges.length > 0 ? (
+              <div className="summit-delight-carousel" aria-label="Play another live challenge">
+                <p className="summit-delight-carousel__title">Play another live challenge</p>
+                <ul className="summit-delight-carousel__list">
+                  {props.moreChallenges.map((c) => (
+                    <li key={c.id}>
+                      <Link to={`/${c.id}`} className="summit-delight-carousel__card encore-focus-ring">
+                        <strong>{c.name}</strong>
+                        <span>{c.blurb}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </div>
         )}
         <div className="summit-result__actions">

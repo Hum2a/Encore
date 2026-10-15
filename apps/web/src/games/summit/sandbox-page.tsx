@@ -18,8 +18,10 @@ import {
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useSummitPrefs } from '../../lib/game-prefs.js';
+import { utcTodayIso } from '../../lib/play-state-db.js';
 import { BattlePanel } from './battle-panel.js';
 import { BattleReportSheet } from './battle-report.js';
+import { sandboxVsTodayConfig } from './delight-helpers.js';
 import { PreBattle } from './pre-battle.js';
 import { ReplayViewer } from './replay-viewer.js';
 import { SummitSkinProvider } from './slots/index.js';
@@ -201,6 +203,7 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
   const [building, setBuilding] = useState(false);
   const [savedTeams, setSavedTeams] = useState<SavedSandboxTeam[]>(() => listSandboxTeams());
   const [teamName, setTeamName] = useState('');
+  const [vsTodayHint, setVsTodayHint] = useState<string | null>(null);
   const canBuild = pool.ruleset === CUSTOM_SET_RULESET;
 
   const loadSaved = (team: SavedSandboxTeam) => {
@@ -420,7 +423,36 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
         >
           Choose your lead
         </button>
+        <button
+          type="button"
+          className="summit-button summit-button--quiet encore-focus-ring"
+          disabled={picks.length === 0}
+          onClick={() => {
+            const base = config();
+            const vs = sandboxVsTodayConfig(
+              {
+                pool: base.pool,
+                setIds: base.setIds,
+                modifiers: base.modifiers,
+                lead: base.lead,
+                ...(base.custom?.length ? { custom: base.custom } : {}),
+                seed: `practice-vs-today:${utcTodayIso()}:${crypto.randomUUID()}`,
+              },
+              utcTodayIso(),
+            );
+            if (!vs.ok) {
+              setVsTodayHint(vs.error);
+              return;
+            }
+            // X06: practice-only sandbox path - never official.
+            setVsTodayHint(`Practice vs ${vs.trainerName} (not ranked).`);
+            onStart(vs.config);
+          }}
+        >
+          Fight today&apos;s trainer (practice)
+        </button>
         {problem && picks.length > 0 ? <p className="summit-sandbox__hint">{problem}</p> : null}
+        {vsTodayHint ? <p className="summit-sandbox__hint">{vsTodayHint}</p> : null}
       </div>
     </div>
   );

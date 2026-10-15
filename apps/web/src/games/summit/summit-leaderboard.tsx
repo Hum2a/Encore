@@ -159,7 +159,7 @@ function SummitLeaderboardInner({ game }: { game: string }) {
         ? 'Be the first to beat Red today.'
         : 'Nobody is on the board for that day.'
       : scope === 'friends'
-        ? 'None of your friends are on this board yet.'
+        ? null
         : 'Nobody is on this board yet.';
 
   return (
@@ -286,6 +286,26 @@ function SummitLeaderboardInner({ game }: { game: string }) {
 
       {loading ? (
         <p role="status">Loading the board…</p>
+      ) : entries.length === 0 && scope === 'friends' ? (
+        <section className="summit-delight-friends-empty" aria-labelledby="summit-friends-empty-title">
+          <h2 id="summit-friends-empty-title" className="summit-delight-friends-empty__title">
+            No friends on this board yet
+          </h2>
+          <p>
+            Friends boards only show people you have accepted as friends on Encore, and only when
+            they have opted in to leaderboards.
+          </p>
+          <ol className="summit-delight-friends-empty__steps">
+            <li>Sign in and open Account.</li>
+            <li>Search for a friend and send a request, or accept theirs.</li>
+            <li>Opt in to leaderboards so you both appear when you play.</li>
+          </ol>
+          <p>
+            <Link to="/account#leaderboard" className="encore-focus-ring">
+              Manage friends and leaderboard opt-in
+            </Link>
+          </p>
+        </section>
       ) : entries.length === 0 ? (
         <p className="summit-lb__empty">{emptyText}</p>
       ) : tab === 'today' ? (

@@ -12,6 +12,7 @@ import { track } from '../../lib/analytics.js';
 import { moveHotkeyIndex, switchDisabledHint, switchHotkeySlot } from './battle-input.js';
 import { BattleScreen } from './battle-screen.js';
 import { viewFromSnapshot } from './battle-view.js';
+import { denseTurnLine } from './delight-helpers.js';
 import { useSkin } from './slots/registry.js';
 import { lockMessage } from './summit-helpers.js';
 import { groupLog, seenSlots } from './summit-helpers.js';
@@ -69,6 +70,14 @@ export function BattlePanel({
   const menuDisabled =
     battle.busy || playing || battle.readOnly || battle.status !== 'ready' || needSwitch;
   const seen = useMemo(() => seenSlots(playState, snapshot), [playState, snapshot]);
+  const denseLine = useMemo(() => {
+    if (!playing) return null;
+    const batch = [
+      ...(queue.state.current ? [queue.state.current] : []),
+      ...queue.state.pending,
+    ];
+    return denseTurnLine(batch);
+  }, [playing, queue.state.current, queue.state.pending]);
 
   useEffect(() => {
     const saved = collapseOpenPref(prefs, 'battleLog');
@@ -258,6 +267,7 @@ export function BattlePanel({
           assertive: queue.state.assertive,
           pending: queue.pending,
           playing,
+          denseLine,
         }}
         moves={snapshot?.moves ?? []}
         disabled={menuDisabled}

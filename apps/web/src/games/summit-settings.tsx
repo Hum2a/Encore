@@ -19,13 +19,18 @@ const SKIN_OPTIONS: ReadonlyArray<{ id: string; name: string }> = [
 
 type Toggle = Extract<
   keyof SummitPrefs,
-  'autoAdvance' | 'animations' | 'damageRanges' | 'sound' | 'haptics'
+  'autoAdvance' | 'instantText' | 'animations' | 'damageRanges' | 'sound' | 'haptics'
 >;
 const TOGGLES: ReadonlyArray<{ key: Toggle; label: string; hint: string }> = [
   {
     key: 'autoAdvance',
     label: 'Auto-advance messages',
     hint: 'Off: tap or press Enter for each message.',
+  },
+  {
+    key: 'instantText',
+    label: 'Instant text',
+    hint: 'Show each message in full at once (no typewriter), even at Normal speed.',
   },
   { key: 'damageRanges', label: 'Show damage ranges', hint: 'Expected damage on the move panel.' },
   {
