@@ -12,7 +12,7 @@ import { battleCue, CUE_HAPTICS } from './battle-cues.js';
 export function useBattleFeedback(
   current: MessageEvent | null,
   playing: boolean,
-  prefs: { sound: boolean; haptics: boolean },
+  prefs: { sound: boolean; haptics: boolean; sfxVolume?: number },
 ): void {
   const last = useRef<MessageEvent | null>(null);
 
@@ -34,7 +34,7 @@ export function useBattleFeedback(
     if (!playing) return;
     const cue = battleCue(current);
     if (!cue) return;
-    playBattleSfx(cue, { enabled: prefs.sound });
+    playBattleSfx(cue, { enabled: prefs.sound, volume: prefs.sfxVolume });
     const pattern = CUE_HAPTICS[cue];
     if (pattern !== undefined) vibrate(pattern, prefs.haptics);
   }, [current, playing, prefs.sound, prefs.haptics]);

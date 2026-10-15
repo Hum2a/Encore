@@ -2424,8 +2424,90 @@
   cursor: pointer;
 }
 .summit-speed {
-  min-width: 4.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 4.75rem;
   font-variant-numeric: tabular-nums;
+}
+.summit-speed__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--summit-surface-raised, rgba(0, 0, 0, 0.06));
+}
+.summit-speed--turbo .summit-speed__mark {
+  background: var(--encore-accent-soft, rgba(180, 83, 9, 0.15));
+  color: var(--encore-accent, #b45309);
+}
+.summit-speed--turbo .summit-speed__name {
+  font-weight: 700;
+}
+.summit-notice--lock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+.summit-notice--lock p {
+  margin: 0;
+  flex: 1 1 12rem;
+}
+.summit-settings__volume label {
+  display: block;
+  margin: 0.5rem 0;
+}
+.summit-settings__tests,
+.summit-settings__data-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+.summit-settings__import input[type='file'] {
+  font-size: 0.875rem;
+}
+.summit-settings__blurb,
+.summit-settings__status {
+  margin-top: 0.75rem;
+}
+.summit-settings__blurb p {
+  margin: 0 0 0.5rem;
+}
+.summit-coach__tip {
+  margin: 0 0 0.65rem;
+  font-size: 0.925rem;
+}
+.summit-link-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+.summit-result__void-steps {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  text-align: left;
+}
+.summit-result__sound-prompt {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--summit-surface-raised, rgba(0, 0, 0, 0.04));
+}
+.summit-result__sound-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
 }
 .summit-board[data-speed='fast'] {
   --summit-hp-drain: 320ms;

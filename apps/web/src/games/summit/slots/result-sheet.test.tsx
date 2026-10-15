@@ -78,4 +78,41 @@ describe('ResultSheet', () => {
     render({ outcome: 'lost', forfeited: true, practice: false });
     expect(container.textContent).toContain('resets your daily win streak to 0');
   });
+
+  it('prioritizes practice and report actions when voided (S06)', () => {
+    const onPractice = vi.fn();
+    const onReport = vi.fn();
+    render({
+      outcome: 'void',
+      score: null,
+      onShare: undefined,
+      onReplay: undefined,
+      onPractice,
+      onReport,
+      onHome: vi.fn(),
+    });
+    expect(container.textContent).toContain('Practice today');
+    expect(container.textContent).toContain('Report a problem');
+    const buttons = [...container.querySelectorAll('.summit-result__actions button')].map(
+      (b) => b.textContent,
+    );
+    expect(buttons[0]).toBe("Practice today's six");
+    expect(buttons[1]).toBe('Report a problem');
+  });
+
+  it('shows the post-win sound prompt when requested (B04)', () => {
+    const onEnable = vi.fn();
+    render({
+      soundPrompt: true,
+      onEnableSound: onEnable,
+      onDismissSoundPrompt: vi.fn(),
+    });
+    expect(container.textContent).toContain('Turn on sounds');
+    act(() => {
+      [...container.querySelectorAll('button')]
+        .find((b) => b.textContent === 'Turn on sounds')!
+        .click();
+    });
+    expect(onEnable).toHaveBeenCalled();
+  });
 });

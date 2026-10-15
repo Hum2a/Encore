@@ -208,10 +208,19 @@ export function BattlePanel({
 
   return (
     <div className="summit-panel" ref={root} onKeyDown={onKeyDown}>
-      {battle.readOnly ? (
-        <p className="summit-notice" role="status">
-          {lockMessage(battle.lock)}
-        </p>
+      {battle.readOnly && battle.lock !== 'none' ? (
+        <div className="summit-notice summit-notice--lock" role="status">
+          <p>{lockMessage(battle.lock)}</p>
+          {battle.lock === 'taken' ? (
+            <button
+              type="button"
+              className="summit-button encore-focus-ring"
+              onClick={battle.takeover}
+            >
+              Take over this tab
+            </button>
+          ) : null}
+        </div>
       ) : null}
       {battle.notice ? (
         <p className="summit-notice" role="status">
@@ -272,11 +281,18 @@ export function BattlePanel({
         </button>
         <button
           type="button"
-          className="summit-button summit-button--quiet summit-speed encore-focus-ring"
+          className={`summit-button summit-button--quiet summit-speed encore-focus-ring summit-speed--${prefs.textSpeed}`}
           onClick={cycleSpeed}
-          aria-label={`Battle speed ${speed.label}. Change speed`}
+          aria-label={`Text speed ${speed.label}. Change speed`}
+          aria-pressed
+          title={`Text speed ${speed.label}. Click to cycle.`}
         >
-          <span aria-hidden="true">{'▶▶'}</span> {speed.label}
+          <span className="summit-speed__mark" aria-hidden="true">
+            {prefs.textSpeed === 'turbo' ? '4×' : speed.label}
+          </span>
+          <span className="summit-speed__name">
+            {prefs.textSpeed === 'turbo' ? 'Turbo' : speed.label}
+          </span>
         </button>
         {battle.waiting ? (
           <span className="summit-panel__waiting" role="status">

@@ -108,9 +108,20 @@ describe('CoachPanel', () => {
   it('asks first (with the cost on official days), then offers the leads', async () => {
     const onAsk = vi.fn();
     const onLead = vi.fn();
-    await render(<CoachPanel advice={null} practice={false} onAsk={onAsk} onLead={onLead} />);
+    await render(
+      <CoachPanel
+        advice={null}
+        practice={false}
+        showCostTip
+        onDismissCostTip={vi.fn()}
+        onAsk={onAsk}
+        onLead={onLead}
+      />,
+    );
     expect(container.textContent).toContain('25 Battle Score');
-    await act(async () => buttons()[0]!.click());
+    await act(async () => {
+      buttons().find((b) => b.textContent?.includes('Ask the coach'))!.click();
+    });
     expect(onAsk).toHaveBeenCalled();
 
     const advice = coachAdvice(context.team, context.trainer, 3);

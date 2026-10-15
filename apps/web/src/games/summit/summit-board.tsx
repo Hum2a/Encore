@@ -82,7 +82,7 @@ function SummitBoardInner(props: GameBoardProps) {
   const date = props.date ?? null;
   const practice = mode === 'practice';
   const { slots } = useSkin();
-  const { prefs } = useSummitPrefs();
+  const { prefs, updatePrefs } = useSummitPrefs();
   const navigate = useNavigate();
   // Draft days fight with the kept sets; every other day this is the puzzle.
   const fightPuzzle = useMemo(
@@ -451,6 +451,8 @@ function SummitBoardInner(props: GameBoardProps) {
                   : null
               }
               practice={practice}
+              showCostTip={!practice && !prefs.coachTipDismissed}
+              onDismissCostTip={() => updatePrefs({ coachTipDismissed: true })}
               disabled={battle.readOnly || battle.busy}
               onAsk={() => {
                 if (onMove({ type: 'coach' }) !== false)
@@ -465,6 +467,12 @@ function SummitBoardInner(props: GameBoardProps) {
   }
 
   const outcome = playState.outcome ?? 'lost';
+  const soundPrompt =
+    !practice &&
+    outcome === 'won' &&
+    !playState.forfeited &&
+    !prefs.sound &&
+    !prefs.soundPromptDismissed;
   return (
     <>
       {syncNotice}
@@ -582,6 +590,13 @@ function SummitBoardInner(props: GameBoardProps) {
             }
           : {})}
         onHome={() => navigate('/')}
+        {...(soundPrompt
+          ? {
+              soundPrompt: resultOpen,
+              onEnableSound: () => updatePrefs({ sound: true, soundPromptDismissed: true }),
+              onDismissSoundPrompt: () => updatePrefs({ soundPromptDismissed: true }),
+            }
+          : {})}
         onClose={() => setResultOpen(false)}
       />
       {replayOpen ? (

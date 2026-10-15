@@ -487,6 +487,11 @@ export function collapseOpenPref(
   return prefs.collapseOpen[id];
 }
 
+/** Battle music gain for `<audio>` (S01 hook; bundled track will use the same helper). */
+export function summitMusicVolume(prefs: Pick<SummitPrefs, 'musicVolume'>): number {
+  return Math.min(1, Math.max(0, prefs.musicVolume));
+}
+
 export function useSummitPrefs(): {
   prefs: SummitPrefs;
   updatePrefs: (patch: Partial<SummitPrefs>) => void;

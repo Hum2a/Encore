@@ -41,6 +41,10 @@ export interface ResultSheetProps {
   onReport?: () => void;
   /** Practice: undo the last turn (or the give-up) and keep playing. */
   onUndo?: () => void;
+  /** Soft prompt after a first win when sound is off (B04). */
+  soundPrompt?: boolean;
+  onEnableSound?: () => void;
+  onDismissSoundPrompt?: () => void;
   onClose: () => void;
 }
 
@@ -83,6 +87,23 @@ function buildActions(props: ResultSheetProps, voided: boolean): {
   const push = (action: ResultAction, bucket: 'primary' | 'secondary') => {
     (bucket === 'primary' ? primary : secondary).push(action);
   };
+
+  if (voided) {
+    if (props.onPractice) {
+      push(
+        { key: 'practice', label: "Practice today's six", onClick: props.onPractice, primary: true },
+        'primary',
+      );
+    }
+    if (props.onReport) {
+      push({ key: 'report', label: 'Report a problem', onClick: props.onReport }, 'primary');
+    }
+    if (props.onHome) {
+      push({ key: 'home', label: 'Back to home', onClick: props.onHome }, 'secondary');
+    }
+    primary.push({ key: 'close', label: 'Close', onClick: props.onClose });
+    return { primary, secondary };
+  }
 
   if (!voided && props.onShare) {
     push({ key: 'copy', label: 'Copy result', onClick: props.onShare, primary: true }, 'primary');
@@ -148,10 +169,16 @@ export function ResultSheet(props: ResultSheetProps) {
             {TITLES[outcome](trainerName, forfeited)}
           </h2>
           {voided ? (
-            <p className="encore-sheet__lede">
-              This battle could not be restored on this device, so no result was recorded and your
-              daily win streak is unchanged. Unlike giving up, a void does not count as a loss.
-            </p>
+            <>
+              <p className="encore-sheet__lede">
+                This battle could not be restored on this device, so no result was recorded and your
+                daily win streak is unchanged. Unlike giving up, a void does not count as a loss.
+              </p>
+              <ul className="summit-result__void-steps">
+                <li>Practice today&apos;s six without affecting your official attempt.</li>
+                <li>Report a problem if this keeps happening after a refresh.</li>
+              </ul>
+            </>
           ) : forfeited && !props.practice ? (
             <p className="encore-sheet__lede">
               Giving up records a loss on this official attempt and resets your daily win streak to
@@ -160,6 +187,27 @@ export function ResultSheet(props: ResultSheetProps) {
           ) : null}
         </div>
         {hasHof ? <div className="summit-result__hof-slot">{props.hofSlot}</div> : null}
+        {props.soundPrompt ? (
+          <div className="summit-result__sound-prompt" role="note">
+            <p>Want battle sound effects on your next fight?</p>
+            <div className="summit-result__sound-prompt-actions">
+              <button
+                type="button"
+                className="summit-button encore-focus-ring"
+                onClick={props.onEnableSound}
+              >
+                Turn on sounds
+              </button>
+              <button
+                type="button"
+                className="summit-button summit-button--quiet encore-focus-ring"
+                onClick={props.onDismissSoundPrompt}
+              >
+                Not now
+              </button>
+            </div>
+          </div>
+        ) : null}
         {voided ? null : (
           <div className="summit-result__body">
             <div className="summit-result__rows">

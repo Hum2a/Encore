@@ -65,7 +65,7 @@ describe('useBattleFeedback', () => {
   it('plays the cue and vibrates for messages while playing', () => {
     const crit = ev('|-crit|p2a: Snorlax');
     act(() => root.render(<Probe current={crit} playing sound haptics />));
-    expect(sfx.playBattleSfx).toHaveBeenCalledWith('crit', { enabled: true });
+    expect(sfx.playBattleSfx).toHaveBeenCalledWith('crit', { enabled: true, volume: undefined });
     expect(kit.vibrate).toHaveBeenCalledWith(35, true);
   });
 
