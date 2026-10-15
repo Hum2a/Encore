@@ -1,0 +1,140 @@
+import { useState } from 'react';
+import './battle-catalogue.css';
+import { Link } from 'react-router-dom';
+import { latestChallenge, summitChallengeIds } from '@encore/game-summit/challenges';
+import { BetaLockedNotice } from '../../components/beta-locked.js';
+import { SERIES_LABEL, summitCatalogEntries } from '../registry.js';
+import { useCatalogAccess } from '../../lib/beta-access.js';
+import { utcTodayIso } from '../../lib/play-state-db.js';
+import { BATTLE_REGIONS, filterBattleChallenges } from '../../lib/battle-catalogue.js';
+import { SummitBattleCards } from '../../routes/home-summit-cards.js';
+
+export function BattleCatalogue() {
+  const access = useCatalogAccess('summit');
+  const [query, setQuery] = useState('');
+  const [generation, setGeneration] = useState('all');
+  const [series, setSeries] = useState('all');
+  const [region, setRegion] = useState('all');
+  const challenges = summitChallengeIds().map((id) => latestChallenge(id)!);
+  const filtered = filterBattleChallenges(challenges, { query, generation, series, region });
+  const ids = new Set(filtered.map((challenge) => challenge.id));
+  if (access === 'loading') return <p role="status">Loading battles…</p>;
+  if (access === 'locked') return <BetaLockedNotice />;
+  return (
+    <main className="battle-catalogue">
+      <Link to="/" className="encore-focus-ring">
+        Encore home
+      </Link>
+      <h1>Battle catalogue</h1>
+      <p>
+        Browse trainers, generations and challenge styles. Each challenge has its own daily battles,
+        archive and practice mode.
+      </p>
+      <p>
+        The World Tour exhibitions use Gen 9 battle rules and a Pokémon rotation spanning all nine
+        generations. Trainer regions and battle rules can be filtered separately.
+      </p>
+      <div className="battle-catalogue__filters">
+        <label>
+          Find a battle
+          <input
+            className="encore-focus-ring"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Trainer, challenge or location"
+          />
+        </label>
+        <label>
+          Trainer region
+          <select
+            className="encore-focus-ring"
+            value={region}
+            onChange={(event) => setRegion(event.target.value)}
+          >
+            <option value="all">All regions</option>
+            {BATTLE_REGIONS.map((name) => (
+              <option key={name} value={name}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Generation
+          <select
+            className="encore-focus-ring"
+            value={generation}
+            onChange={(event) => setGeneration(event.target.value)}
+          >
+            <option value="all">All generations</option>
+            {Array.from({ length: 9 }, (_, i) => (
+              <option key={i + 1} value={`gen${i + 1}`}>
+                Generation {i + 1}
+                {challenges.some((c) => c.ruleset === `gen${i + 1}`) ? '' : ' (coming later)'}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Challenge type
+          <select
+            className="encore-focus-ring"
+            value={series}
+            onChange={(event) => setSeries(event.target.value)}
+          >
+            <option value="all">All types</option>
+            {[...new Set(challenges.map((c) => c.series))].map((id) => (
+              <option key={id} value={id}>
+                {SERIES_LABEL[id] ?? id}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <p role="status">
+        {filtered.length} {filtered.length === 1 ? 'challenge' : 'challenges'}
+      </p>
+      <h2 className="sr-only">Challenges</h2>
+      {filtered.length ? (
+        <SummitBattleCards
+          browseLink={false}
+          entries={summitCatalogEntries().filter((entry) => ids.has(entry.id))}
+          today={utcTodayIso()}
+          unlocked={() => true}
+          locked={() => null}
+          actions={(entry) => (
+            <div className="battle-catalogue__actions">
+              <Link className="home-cta home-cta--primary encore-focus-ring" to={`/${entry.id}`}>
+                Daily battle
+              </Link>
+              <Link
+                className="home-cta home-cta--secondary encore-focus-ring"
+                to={`/${entry.id}/practice`}
+              >
+                Practice
+              </Link>
+              <Link
+                className="home-cta home-cta--secondary encore-focus-ring"
+                to={`/${entry.id}/archive`}
+              >
+                Archive
+              </Link>
+            </div>
+          )}
+        />
+      ) : (
+        <p>
+          No battles match these filters. More generations will join the rotation as their teams are
+          ready.
+        </p>
+      )}
+      <p>
+        Summit is not affiliated with Nintendo, Game Freak or The Pokémon Company.{' '}
+        <Link className="encore-focus-ring" to="/summit">
+          About Summit and credits
+        </Link>
+      </p>
+    </main>
+  );
+}

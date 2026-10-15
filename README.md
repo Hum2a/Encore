@@ -8,7 +8,9 @@ Infinite practice + replay-any-day for daily puzzles (**Stitch**, **Quilt**, **W
 
 ## Quick start
 
-Summit's reusable [battle engine](packages/battle-engine/README.md) is implemented for worker integration, with exact engine pins, replay checks and development timing via `npm run summit:engine:bench`. Its [content layer](packages/game-summit/README.md) (launch pool, Red, Mt. Silver and the `summit` challenge, frozen by `npm run summit:content`) is in place too. The Summit game module and renderer remain planned; see its [specification](encore-summit-spec.md) and [build plan](docs/summit-build-plan.md).
+Summit is the beta Pokémon battle family, with daily trainer challenges, archives, practice, drafts and gauntlets. Its reusable [battle engine](packages/battle-engine/README.md) uses exact engine pins, replay checks and development timing via `npm run summit:engine:bench`. The [content layer](packages/game-summit/README.md) freezes versioned pools, trainers and challenges with `npm run summit:content`.
+
+The battle catalogue at `/summit/battles` filters challenges by trainer, generation and type. Battles include visible stat stages, collapsible supporting panels and local music playback that continues between battles. `/admin/summit` includes a pool draft checker and export tool; publishing still goes through the offline content release process. See [battle improvements and generation coverage](docs/summit/battle-improvements.md), the [specification](encore-summit-spec.md) and the [build plan](docs/summit-build-plan.md).
 
 ```bash
 npm run setup
@@ -97,3 +99,5 @@ See [ENV.md](ENV.md) for per-env files, secrets (`secrets:sync` / `secrets:list`
 ## Launch status
 
 **Public games:** Stitch, Quilt, Weave (daily / practice / catalogue / archive / soft leaderboards). Accounts (Better Auth) on staging/production when `ENABLE_ACCOUNTS=true`. Platform through auth hardening, RLS, admin, and analytics is in place. First public cut targets **0.1.0**.
+
+Summit World Tour adds a 33-Pokémon rotation spanning all nine introduction generations and exhibitions against Iris, Diantha, Professor Kukui, Leon and Nemona. Browse trainer regions, battle rules and challenge types at `/summit/battles`. Staff can save shared pool drafts and submit sources for review at `/admin/summit`. Publication retains the offline content validation and balance gates. See [battle improvements](docs/summit/battle-improvements.md).

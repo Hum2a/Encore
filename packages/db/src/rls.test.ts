@@ -51,6 +51,7 @@ const EXPECTED_TABLES = [
   'battle_daily_stats',
   'summit_daily_overrides',
   'user_badges',
+  'summit_pool_drafts',
 ] as const;
 
 async function bootPgliteWithPolicies() {

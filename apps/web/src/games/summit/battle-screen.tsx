@@ -1,6 +1,7 @@
 import type { MoveView } from '@encore/battle-engine';
 import { defensiveMultiplier, type CompiledSet } from '@encore/game-summit';
 import { useEffect, useState } from 'react';
+import { StatChanges } from './stat-changes.js';
 import type { BattleView } from './battle-view.js';
 import { useShinySlot } from './shiny-context.js';
 import { useSkin } from './slots/registry.js';
@@ -127,18 +128,31 @@ export function BattleScreen(props: BattleScreenProps) {
           ) : null
         }
       />
-      <div className="summit-battle__pips">
-        <PartyPips
-          label="Your team"
-          pips={view.p.map((mon) => (mon.fainted ? 'down' : 'standing'))}
-        />
-        <PartyPips
-          label={`${props.trainerName}'s team`}
-          pips={view.r.map((mon) =>
-            mon.fainted ? 'down' : props.seen.has(mon.slot) ? 'standing' : 'unknown',
-          )}
-        />
+      <div className="summit-battle__effects">
+        {ally ? <StatChanges generation={props.generation} mon={ally} label={ally.name} /> : null}
+        {foe ? (
+          <StatChanges
+            generation={props.generation}
+            mon={foe}
+            label={`${props.trainerName}'s ${foe.name}`}
+          />
+        ) : null}
       </div>
+      <details className="summit-collapse">
+        <summary className="encore-focus-ring">Teams remaining</summary>
+        <div className="summit-battle__pips">
+          <PartyPips
+            label="Your team"
+            pips={view.p.map((mon) => (mon.fainted ? 'down' : 'standing'))}
+          />
+          <PartyPips
+            label={`${props.trainerName}'s team`}
+            pips={view.r.map((mon) =>
+              mon.fainted ? 'down' : props.seen.has(mon.slot) ? 'standing' : 'unknown',
+            )}
+          />
+        </div>
+      </details>
       <TextBox
         text={props.message.text}
         announcement={props.message.announcement}
@@ -155,12 +169,15 @@ export function BattleScreen(props: BattleScreenProps) {
           onFocusMove={setFocused}
           onChoose={(idx) => props.onChoose?.(idx)}
         />
-        <MoveInfo
-          move={move}
-          effectiveness={effectiveness}
-          damageRange={props.damageRange?.(focused) ?? null}
-          description={move ? (props.describeMove?.(move.id) ?? null) : null}
-        />
+        <details className="summit-collapse" open>
+          <summary className="encore-focus-ring">Move details</summary>
+          <MoveInfo
+            move={move}
+            effectiveness={effectiveness}
+            damageRange={props.damageRange?.(focused) ?? null}
+            description={move ? (props.describeMove?.(move.id) ?? null) : null}
+          />
+        </details>
         {props.onOpenSwitch ? (
           <button
             type="button"

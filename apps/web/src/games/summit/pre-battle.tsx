@@ -17,10 +17,8 @@ export function SpeedStrip({
 }) {
   const order = speedOrder(team, foes);
   return (
-    <section className="summit-speed" aria-labelledby="summit-speed-title">
-      <h3 id="summit-speed-title" className="summit-section-title">
-        Speed check
-      </h3>
+    <details className="summit-speed summit-collapse">
+      <summary className="encore-focus-ring">Speed check</summary>
       <p className="summit-speed__lede">Fastest first. Ties are decided at random in battle.</p>
       <ol className="summit-speed__list">
         {order.map((entry) => (
@@ -34,7 +32,7 @@ export function SpeedStrip({
           </li>
         ))}
       </ol>
-    </section>
+    </details>
   );
 }
 
@@ -119,10 +117,8 @@ export function PreBattle(props: PreBattleProps) {
       </div>
       {props.coach}
       <SpeedStrip team={props.team} foes={props.trainer.team} trainerName={props.trainer.name} />
-      <section aria-labelledby="summit-foe-title">
-        <h2 id="summit-foe-title" className="summit-section-title">
-          {props.trainer.name}&apos;s team
-        </h2>
+      <details className="summit-collapse" open>
+        <summary className="encore-focus-ring">{props.trainer.name}&apos;s team</summary>
         <div className="summit-cards">
           {props.trainer.team.map((set) => (
             <slots.TeamCard
@@ -134,7 +130,7 @@ export function PreBattle(props: PreBattleProps) {
             />
           ))}
         </div>
-      </section>
+      </details>
     </div>
   );
 }

@@ -53,6 +53,12 @@ describe('badges', () => {
         'joey',
         'giovanni',
         'cynthia',
+        'karen',
+        'iris',
+        'diantha',
+        'kukui',
+        'leon',
+        'nemona',
       ]),
     );
     expect(beatEveryTrainer(['summit', 'summit-lance'])).toBe(false);
@@ -66,6 +72,12 @@ describe('badges', () => {
         'summit-little-cup',
         'summit-kanto',
         'summit-sinnoh',
+        'summit-karen',
+        'summit-iris',
+        'summit-diantha',
+        'summit-kukui',
+        'summit-leon',
+        'summit-nemona',
       ]),
     ).toBe(true);
   });

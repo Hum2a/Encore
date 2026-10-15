@@ -312,6 +312,32 @@
     }
   },
   "ampharos": {
+    "dex": {
+      "path": "/summit/sprites/dex/ampharos.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "5cd44292f1ae8d2669b3cab9d7a4d38b5d20fdee50aee41f6e3b0cd74b48ce40"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/ampharos.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "5cd44292f1ae8d2669b3cab9d7a4d38b5d20fdee50aee41f6e3b0cd74b48ce40",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/ampharos.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "0a55f3aa68a2d062f1144d24d337043ae83f6e7b4b814ee9efc157feeb1f20c8",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/ampharos.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "0a55f3aa68a2d062f1144d24d337043ae83f6e7b4b814ee9efc157feeb1f20c8"
+    },
     "gen3": {
       "path": "/summit/sprites/gen3/ampharos.png",
       "w": 96,
@@ -918,6 +944,32 @@
     }
   },
   "charizard": {
+    "dex": {
+      "path": "/summit/sprites/dex/charizard.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "5dd92286bcaeaa41b4c181a0a8fdc9ffe938247b9ce8118b1ae3c8288dba8bc8"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/charizard.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "5dd92286bcaeaa41b4c181a0a8fdc9ffe938247b9ce8118b1ae3c8288dba8bc8",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/charizard.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "05e2e0c625e5c2b3712c4483e95f7ccd25e3eb54bc002cdbb5ec7ed2a7566347",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/charizard.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "05e2e0c625e5c2b3712c4483e95f7ccd25e3eb54bc002cdbb5ec7ed2a7566347"
+    },
     "gen1": {
       "path": "/summit/sprites/gen1/charizard.png",
       "w": 96,
@@ -1109,6 +1161,64 @@
       "sha256": "8f250f4286ec7b40f805ada80a86be872b62b8d7d9469392dba3d0aa7dbd98e5"
     }
   },
+  "cinderace": {
+    "dex": {
+      "path": "/summit/sprites/dex/cinderace.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "ea54c14c13f94fe4710f87578532ce6c8c7ff9b063c9b99fc0db28bc474d42cd",
+      "fallbackFrom": "gen5"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/cinderace.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "ea54c14c13f94fe4710f87578532ce6c8c7ff9b063c9b99fc0db28bc474d42cd",
+      "fallbackFrom": "gen5"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/cinderace.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "c224e6cf9cc09b24df33c807a237bda32fc21dd0cf395255d035216f87b88ecd",
+      "fallbackFrom": "gen5-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/cinderace.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "c224e6cf9cc09b24df33c807a237bda32fc21dd0cf395255d035216f87b88ecd",
+      "fallbackFrom": "gen5-shiny"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/cinderace.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "ea54c14c13f94fe4710f87578532ce6c8c7ff9b063c9b99fc0db28bc474d42cd",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/cinderace.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "9d8e7969fa0599a1ef38b9c1fe9457786c3b9cd13999aff636dd69a5e7dac4d9",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/cinderace.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "4a1a1f934dbb5310dd29d6ff71edd62a53657b433898301c4ea5de658b5ed2cc",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/cinderace.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "c224e6cf9cc09b24df33c807a237bda32fc21dd0cf395255d035216f87b88ecd",
+      "fallbackFrom": "gen5-shiny"
+    }
+  },
   "claydol": {
     "gen3": {
       "path": "/summit/sprites/gen3/claydol.png",
@@ -1235,6 +1345,64 @@
       "sha256": "674f3fdbeb3786ad8cf5c927c073a2b8e5ea31ded621ab4a116f056a0ae87ca4"
     }
   },
+  "corviknight": {
+    "dex": {
+      "path": "/summit/sprites/dex/corviknight.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "42d853377011ccae7036d272ee9362dc4bfe62f73ebe3f64dc2baa7cc2a4da99",
+      "fallbackFrom": "gen5"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/corviknight.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "42d853377011ccae7036d272ee9362dc4bfe62f73ebe3f64dc2baa7cc2a4da99",
+      "fallbackFrom": "gen5"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/corviknight.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "c62ccc9a046655bc3cac07abb101234fa1f5ab85b411dbc60903f2d9567de5b8",
+      "fallbackFrom": "gen5-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/corviknight.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "c62ccc9a046655bc3cac07abb101234fa1f5ab85b411dbc60903f2d9567de5b8",
+      "fallbackFrom": "gen5-shiny"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/corviknight.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "42d853377011ccae7036d272ee9362dc4bfe62f73ebe3f64dc2baa7cc2a4da99",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/corviknight.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "9e4b80614e0d133d38138885514e3ee826e1b70fb96929b7b7fa92864d652971",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/corviknight.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "615738bde74d774a6fa5eed4a598448cc49b18b7777fe0172f1a06b92f1720b6",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/corviknight.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "c62ccc9a046655bc3cac07abb101234fa1f5ab85b411dbc60903f2d9567de5b8",
+      "fallbackFrom": "gen5-shiny"
+    }
+  },
   "crobat": {
     "gen3": {
       "path": "/summit/sprites/gen3/crobat.png",
@@ -1299,6 +1467,126 @@
       "w": 32,
       "h": 14,
       "sha256": "21383c900648dac31fa6f9ab20a9bc7d037a5688e706569e75c44a836c83aea5"
+    }
+  },
+  "decidueye": {
+    "dex": {
+      "path": "/summit/sprites/dex/decidueye.png",
+      "w": 128,
+      "h": 128,
+      "sha256": "2fd667f34e0029cfeeab0f52968841686aa34c61df04577772cbc9b1030e17fc"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/decidueye.png",
+      "w": 128,
+      "h": 128,
+      "sha256": "2fd667f34e0029cfeeab0f52968841686aa34c61df04577772cbc9b1030e17fc",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/decidueye.png",
+      "w": 128,
+      "h": 128,
+      "sha256": "2466eb990a1ea4a9742286728d62690e6cd81e8ede3cf9e5da1f8096770f3201",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/decidueye.png",
+      "w": 128,
+      "h": 128,
+      "sha256": "2466eb990a1ea4a9742286728d62690e6cd81e8ede3cf9e5da1f8096770f3201"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/decidueye.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "db9427e4100de0d073fcf3cdc3a53907bb138eb1a96d26d650232472c4df8cb0",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/decidueye.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "fc93f406c3de59a184261a3fa1e5097c0f32b4cf557c207dbb6e59ccb5990da0",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/decidueye.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "1df69a32231ee379ba5178cbcb92616b8cd991a69be2470c484746382fd38cc4",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/decidueye.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "4d0f25352ad8df06b0c9232368d6affcbb6478d733db03760a07a9b9bdf0c270",
+      "fallbackFrom": "gen5-shiny"
+    }
+  },
+  "delphox": {
+    "dex": {
+      "path": "/summit/sprites/dex/delphox.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "c8e5fb4f9f186f670742370ea8b1dbca1b52e134531f353fc8a75c8ee7bc48cc"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/delphox.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "c8e5fb4f9f186f670742370ea8b1dbca1b52e134531f353fc8a75c8ee7bc48cc",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/delphox.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "734762630c2ef95c5304703ca610153992f8f94a261474dba6f13d26e5f0ab9a",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/delphox.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "734762630c2ef95c5304703ca610153992f8f94a261474dba6f13d26e5f0ab9a"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/delphox.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "8fa3cd984393db963a447e6b3f0513c644ea830f317d039a8d52f514304840db",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/delphox.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "e743d7921ba8db340e7120cc8e9045dd9f0951c0a536be50ff56454c4034b376",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/delphox.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "43b5047edb784bfa84fff1ab773afb38e92382984f217dd654fd6d8562ff94e6",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/delphox.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "0d5df0140116afc827843fd7cce87fbe1e62363398898ca54baccc2c6f39cd13",
+      "fallbackFrom": "gen5-shiny"
+    }
+  },
+  "diantha": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/diantha.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "ca8ba22e6f07a442dabb54596f7b29f8d79d1600dd8fe471c4526b561af027f7"
     }
   },
   "dodrio": {
@@ -1427,6 +1715,64 @@
       "sha256": "5f5e6d1efade837fff396ca44d4264ca8c2132f7250a7278f1e031263c6ffe88"
     }
   },
+  "dragapult": {
+    "dex": {
+      "path": "/summit/sprites/dex/dragapult.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "9ee0ef4f45e85d53f587499ec6e0c48a14af5a989e9cb6680321349660743c96",
+      "fallbackFrom": "gen5"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/dragapult.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "9ee0ef4f45e85d53f587499ec6e0c48a14af5a989e9cb6680321349660743c96",
+      "fallbackFrom": "gen5"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/dragapult.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "51a4a43be42bcf1af1c07045feba5f30ba9d390bb2e3299e83e6bc73ec88a602",
+      "fallbackFrom": "gen5-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/dragapult.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "51a4a43be42bcf1af1c07045feba5f30ba9d390bb2e3299e83e6bc73ec88a602",
+      "fallbackFrom": "gen5-shiny"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/dragapult.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "9ee0ef4f45e85d53f587499ec6e0c48a14af5a989e9cb6680321349660743c96",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/dragapult.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "57ab62a9a3454100e900b95fa377d8bea3c3c2a910a11521cf9dc97773af915a",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/dragapult.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "a0be819a41c2b1dd510c4130c9ace343224e3750a645fe12a210c94c74ec5417",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/dragapult.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "51a4a43be42bcf1af1c07045feba5f30ba9d390bb2e3299e83e6bc73ec88a602",
+      "fallbackFrom": "gen5-shiny"
+    }
+  },
   "dragon": {
     "types": {
       "path": "/summit/sprites/types/dragon.png",
@@ -1436,6 +1782,32 @@
     }
   },
   "dragonite": {
+    "dex": {
+      "path": "/summit/sprites/dex/dragonite.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "04fa2e5452447bfdb4c6e54330b4b0cb7a0e5d12114feacaf7b15f39c1c796f9"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/dragonite.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "04fa2e5452447bfdb4c6e54330b4b0cb7a0e5d12114feacaf7b15f39c1c796f9",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/dragonite.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "ee96b99872d67ae6296ff3ccf7baac268213bfbbdd0f7e1c299d467ae0922e73",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/dragonite.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "ee96b99872d67ae6296ff3ccf7baac268213bfbbdd0f7e1c299d467ae0922e73"
+    },
     "gen1": {
       "path": "/summit/sprites/gen1/dragonite.png",
       "w": 96,
@@ -1773,6 +2145,62 @@
       "sha256": "afb1649dcf9fe5d37af45f0005a2e6bd1271170de179a11888fa6f2bead2d502"
     }
   },
+  "excadrill": {
+    "dex": {
+      "path": "/summit/sprites/dex/excadrill.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "e2fa84496ec8216654fdbd3d514c92d507598b40cecdd9b361f6dc3710a91fcb"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/excadrill.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "e2fa84496ec8216654fdbd3d514c92d507598b40cecdd9b361f6dc3710a91fcb",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/excadrill.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "7209ab39f5941fbcce94b5c5f6df2c8411cbf9737e3a00d4257f65910a346b6b",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/excadrill.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "7209ab39f5941fbcce94b5c5f6df2c8411cbf9737e3a00d4257f65910a346b6b"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/excadrill.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "88af42cd03f6f29edce9763008d9520d6307faaa5046ea5b8792378a215d9205",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/excadrill.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "2b336b9572fe4c093f209cfe327d066ffd016a7c95622c913e0ef68a3b230f51",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/excadrill.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "e63d24dd0f9a95278f1bda1538e6b099f45219d0f52cf6a58cb9491b38cdc854",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/excadrill.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "ff86460d230d45c76f4a5e05b0935faf7a2a7cc168fce303642a7d63a1ff3771",
+      "fallbackFrom": "gen5-shiny"
+    }
+  },
   "exeggutor": {
     "gen1": {
       "path": "/summit/sprites/gen1/exeggutor.png",
@@ -1847,6 +2275,14 @@
       "w": 78,
       "h": 73,
       "sha256": "56b4864fa67db558554a3b6d5729c8447843ef60bb5bb8aff9c3dea2703e353a"
+    }
+  },
+  "fairy": {
+    "types": {
+      "path": "/summit/sprites/types/fairy.png",
+      "w": 32,
+      "h": 14,
+      "sha256": "3e9a30750fc546b8e3e925dbd681a0552ae4c9ecc081481e14f99ff0c2108331"
     }
   },
   "fighting": {
@@ -1924,6 +2360,32 @@
     }
   },
   "garchomp": {
+    "dex": {
+      "path": "/summit/sprites/dex/garchomp.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "32a52858754f16a6a6fbab717755aff507a8a946f046b2577071935ade068f55"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/garchomp.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "32a52858754f16a6a6fbab717755aff507a8a946f046b2577071935ade068f55",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/garchomp.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "ea344fc4b97274a7c87e532416504c276d22177798fcaff4432202a4ec9efec5",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/garchomp.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "ea344fc4b97274a7c87e532416504c276d22177798fcaff4432202a4ec9efec5"
+    },
     "gen3": {
       "path": "/summit/sprites/gen3/garchomp.png",
       "w": 96,
@@ -2002,6 +2464,32 @@
     }
   },
   "gardevoir": {
+    "dex": {
+      "path": "/summit/sprites/dex/gardevoir.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "e0a01b85c621c1b75817a58f94a4dd989e75fd5c79b7dd6723c28cbc40644d59"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/gardevoir.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "e0a01b85c621c1b75817a58f94a4dd989e75fd5c79b7dd6723c28cbc40644d59",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/gardevoir.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "df5418b94f1770824e295e753ff3e7a2c91331f4a3fc5b760e252f7f010a05f1",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/gardevoir.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "df5418b94f1770824e295e753ff3e7a2c91331f4a3fc5b760e252f7f010a05f1"
+    },
     "gen3": {
       "path": "/summit/sprites/gen3/gardevoir.png",
       "w": 96,
@@ -2343,12 +2831,124 @@
       "sha256": "1bce5b3a2762616cdc411892cea182a2229280f44805e12a24d4174c1e6d4b32"
     }
   },
+  "goodra": {
+    "dex": {
+      "path": "/summit/sprites/dex/goodra.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "058c50391575ee4ad8a82652a793c6f7c0a87505dc2a4b75b9188c032f8b77e4"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/goodra.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "058c50391575ee4ad8a82652a793c6f7c0a87505dc2a4b75b9188c032f8b77e4",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/goodra.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "3ec58f99f9fb488c49eb4c431181823db74ff0e29b8dd010e1cd87bcfe47740f",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/goodra.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "3ec58f99f9fb488c49eb4c431181823db74ff0e29b8dd010e1cd87bcfe47740f"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/goodra.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "35892df43cd731998892e0b28175502cf62d6dc8ac0b3537b5c05eeb0a45ee69",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/goodra.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "74eaeb09001fd8f7537996b6ebef038a207c2581505333fcc34e5aa21ede087b",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/goodra.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "837d3acadc94edf453f553f7c349edbfbfdf044d87d38e992837161bc1cba1b0",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/goodra.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "4c29864796e7048be9c0fc4b1690be1f724029f69f200d4e18393d9d4d3f7703",
+      "fallbackFrom": "gen5-shiny"
+    }
+  },
   "grass": {
     "types": {
       "path": "/summit/sprites/types/grass.png",
       "w": 32,
       "h": 14,
       "sha256": "3d6ac36066ed47d33f6e23e679d13188204743b5303a8c3cddcdc8d8316212c5"
+    }
+  },
+  "greninja": {
+    "dex": {
+      "path": "/summit/sprites/dex/greninja.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "ee91689363076232269ed465d9e9e6ee0ae5ab103dc4fe857288dacc69424929"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/greninja.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "ee91689363076232269ed465d9e9e6ee0ae5ab103dc4fe857288dacc69424929",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/greninja.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "20f1d56a567b9a744beb435aee6c4001add7ae90af763fead39ce34f5bd70d77",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/greninja.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "20f1d56a567b9a744beb435aee6c4001add7ae90af763fead39ce34f5bd70d77"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/greninja.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "7d4986d5646a61ee426e7eb5eabfe7f9d656b34d6d95792336d10af07198d071",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/greninja.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "df7d573fd298b762e870a9c21cae55f404da150fca486886f1840fd06db7978e",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/greninja.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "8ae9b148b807d025367e53b655ff7475bcd8f1f08ad9fc4274423e76a527c3ec",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/greninja.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "5481d19e49c95bdc3c3f51cc82dfa6650c02bb92bd9c2c02cb58bad4407eb4ff",
+      "fallbackFrom": "gen5-shiny"
     }
   },
   "ground": {
@@ -2431,6 +3031,118 @@
       "w": 102,
       "h": 84,
       "sha256": "29d5d2899793bdb348581700998e3384a99c067f4237ca3c1c8565276847d0ae"
+    }
+  },
+  "hawlucha": {
+    "dex": {
+      "path": "/summit/sprites/dex/hawlucha.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "43c82e56ef5858d8f2c637b2b27ea3225f4fbd836debabb96c2f3c734994cd81"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/hawlucha.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "43c82e56ef5858d8f2c637b2b27ea3225f4fbd836debabb96c2f3c734994cd81",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/hawlucha.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "020f84cd28fbce600b0a362c580dd8ce07d866cfacadeebbaa62f8af1232faf3",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/hawlucha.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "020f84cd28fbce600b0a362c580dd8ce07d866cfacadeebbaa62f8af1232faf3"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/hawlucha.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "460959acfe192ce9a87e9b8c382b42b5c60a273f319a81d21766a0ae581c03c9",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/hawlucha.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "6b269ae658080876745b20594702a7084f1a892db5b266a9cedd73914abba160",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/hawlucha.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "646cd6b79126bcd6342fc84751ba3153c340fef63bc078a7811c6b4594c0396c",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/hawlucha.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "a8cbe8346e8cf3b2c1a8555fe48ce7c4295c50f7eeed774f3b76155aff1d96ed",
+      "fallbackFrom": "gen5-shiny"
+    }
+  },
+  "haxorus": {
+    "dex": {
+      "path": "/summit/sprites/dex/haxorus.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "fa1adccfcef09506dabca11193f7b78870ea65c94fdf25a7c242fed9d0da923b"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/haxorus.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "fa1adccfcef09506dabca11193f7b78870ea65c94fdf25a7c242fed9d0da923b",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/haxorus.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "eaf37d7146c2456fe8868eb02fe5623423e6bf559d09817ebf0eea984bcc5ea2",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/haxorus.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "eaf37d7146c2456fe8868eb02fe5623423e6bf559d09817ebf0eea984bcc5ea2"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/haxorus.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "2cb7a9d10513a81d809e460dca4a53634aeae6073028f75f1397f8dd2a765982",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/haxorus.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "1c234214eea25a81dec38805cebcd530021ce4c936f3cf523d5d669357d55a8d",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/haxorus.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "ac5ce3dbb7ed515a769cdb5355b999cdc5565d85ae31303a07ae1495555f2271",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/haxorus.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "d159afe8e86b7119d169f9c9e70c6aadb75658a88117389189b309617302fb04",
+      "fallbackFrom": "gen5-shiny"
     }
   },
   "heracross": {
@@ -2711,6 +3423,62 @@
       "sha256": "247f3aa5c4bde3d1ee0bf02f1f206740c82be8064ae7a993c2660b7a3ae86776"
     }
   },
+  "hydreigon": {
+    "dex": {
+      "path": "/summit/sprites/dex/hydreigon.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "a58f36990f48dea0a047c0d717b904dcea615aad973a2e9a4a4d9f770e9b8d49"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/hydreigon.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "a58f36990f48dea0a047c0d717b904dcea615aad973a2e9a4a4d9f770e9b8d49",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/hydreigon.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "3296f3cfe4a877434121f4f04c3be50cb7d7549e55bd9687dec750424825a85b",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/hydreigon.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "3296f3cfe4a877434121f4f04c3be50cb7d7549e55bd9687dec750424825a85b"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/hydreigon.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "aea378daee1303c676c0a47a9cd0c113e491e709f659dc339b8724a1dd4e42a3",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/hydreigon.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "372941b080e62bae55321ebd5f3abe51cd4f6494e7a026655bfcd20aa23449e4",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/hydreigon.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "de092bcf2ca99d30dfc18688e5f0d0291c2c7469fe9ee4127a1b1e82754bf4d2",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/hydreigon.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "b63d99b80e9a19df684296a85afd17dc44a42e96e4e3440d73d536f746e00dc4",
+      "fallbackFrom": "gen5-shiny"
+    }
+  },
   "hypno": {
     "gen1": {
       "path": "/summit/sprites/gen1/hypno.png",
@@ -2795,6 +3563,62 @@
       "sha256": "9dc2019c91dfbefc9228ce0472bad1812b9ee52d910554b86fffc5443b94b02f"
     }
   },
+  "incineroar": {
+    "dex": {
+      "path": "/summit/sprites/dex/incineroar.png",
+      "w": 128,
+      "h": 128,
+      "sha256": "ec9df6791f2f4e2a3ec94cbb139b155fd05fc68ad74322e9ca0c811781326390"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/incineroar.png",
+      "w": 128,
+      "h": 128,
+      "sha256": "ec9df6791f2f4e2a3ec94cbb139b155fd05fc68ad74322e9ca0c811781326390",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/incineroar.png",
+      "w": 128,
+      "h": 128,
+      "sha256": "3f8fefadadb1e9247bc3e247c85d5094f38fea685e7d3f76a61a20315b45f483",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/incineroar.png",
+      "w": 128,
+      "h": 128,
+      "sha256": "3f8fefadadb1e9247bc3e247c85d5094f38fea685e7d3f76a61a20315b45f483"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/incineroar.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "8b67a66a4c3401aceba52f7bac0358d5e0ce964d144c7bd8401041f152901d07",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/incineroar.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "7fb284d0f1624902bada29f51859d5b35116f4aead709b262f6e1b8ccfd87483",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/incineroar.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "38f09b9d2fdcd2db451e0c44f4975ef8a250123e571fa74865b39ff5a9e38130",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/incineroar.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "04ae910a68aa86a1c82ae9df98a56b4d0238a42a40648cfce9b52edcb0ae948c",
+      "fallbackFrom": "gen5-shiny"
+    }
+  },
   "infernape": {
     "gen3": {
       "path": "/summit/sprites/gen3/infernape.png",
@@ -2871,6 +3695,72 @@
       "w": 80,
       "h": 74,
       "sha256": "065a2aea7592dd54ac3292dbb4c9a8610f869a1532c6297f50a4c81c94e54e07"
+    }
+  },
+  "inteleon": {
+    "dex": {
+      "path": "/summit/sprites/dex/inteleon.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "67950f16d0076d5d8d7f8f2952e5a9a6b616cb66679fdc1069ec75763ef49e20",
+      "fallbackFrom": "gen5"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/inteleon.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "67950f16d0076d5d8d7f8f2952e5a9a6b616cb66679fdc1069ec75763ef49e20",
+      "fallbackFrom": "gen5"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/inteleon.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "f1c039cb647179b5ab550f2f852a917bb7a3082c6c06b104cefbfe947b1abdfd",
+      "fallbackFrom": "gen5-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/inteleon.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "f1c039cb647179b5ab550f2f852a917bb7a3082c6c06b104cefbfe947b1abdfd",
+      "fallbackFrom": "gen5-shiny"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/inteleon.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "67950f16d0076d5d8d7f8f2952e5a9a6b616cb66679fdc1069ec75763ef49e20",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/inteleon.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "a6a3644454fb940cce7c1778e5a0a5ec78907ca3ca8537c74b47f924db3a2e2e",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/inteleon.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "8f2f69c888f28dbf336cff6148930c309f19487747d56f4ad68eb8d2abdd4fe8",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/inteleon.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "f1c039cb647179b5ab550f2f852a917bb7a3082c6c06b104cefbfe947b1abdfd",
+      "fallbackFrom": "gen5-shiny"
+    }
+  },
+  "iris": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/iris.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "4bb2cbb554cd5cdd784169c8aff66daf1ab157342cbc416c4f70b96894f98416"
     }
   },
   "jolteon": {
@@ -3101,6 +3991,14 @@
       "sha256": "ef2d053673b8617a081fc14199537e995040651821a32f39551428922391daeb"
     }
   },
+  "karen": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/karen.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "5487b9a1ac44fbc1497a549949bbf40a3fdd024a76b2838235f98d7b25440aff"
+    }
+  },
   "kingdra": {
     "gen3": {
       "path": "/summit/sprites/gen3/kingdra.png",
@@ -3151,6 +4049,14 @@
       "sha256": "686225b9966adb08f39acab498cb9be0ee72fff2e720bf690821d4fb23c10474"
     }
   },
+  "kukui": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/kukui.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "31655f0a801077196d6bb370dc272c9328fec671ea1273c1bf1bf78a252dd1e4"
+    }
+  },
   "lance-gen3": {
     "trainers": {
       "path": "/summit/sprites/trainers/lance-gen3.png",
@@ -3160,6 +4066,32 @@
     }
   },
   "lapras": {
+    "dex": {
+      "path": "/summit/sprites/dex/lapras.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "45ceabd034b17811b4a2e2760f2f81072f5f960614d0d6b99a9fe103c83e8a1c"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/lapras.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "45ceabd034b17811b4a2e2760f2f81072f5f960614d0d6b99a9fe103c83e8a1c",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/lapras.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "ff889fc572fa4e9610f7dc24b7c63942ed8e6f1aec109bc9991ab61ee4c24884",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/lapras.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "ff889fc572fa4e9610f7dc24b7c63942ed8e6f1aec109bc9991ab61ee4c24884"
+    },
     "gen1": {
       "path": "/summit/sprites/gen1/lapras.png",
       "w": 96,
@@ -3293,6 +4225,14 @@
       "sha256": "ffdb0a1f4a2b69c31ca33f098f0c98d76dfe16d718fe361b6a10e3251d2e80bd"
     }
   },
+  "leon": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/leon.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "4f3b136f533d6876820cfd50591defb41c2fb95ce2bd39c95f394aa8c7e99090"
+    }
+  },
   "lifeorb": {
     "itemicons": {
       "path": "/summit/sprites/itemicons/lifeorb.png",
@@ -3318,6 +4258,32 @@
     }
   },
   "lucario": {
+    "dex": {
+      "path": "/summit/sprites/dex/lucario.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "7ed4af6674cf62a99ab5e67834453fa5a697c3531d790cc407422307aff94739"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/lucario.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "7ed4af6674cf62a99ab5e67834453fa5a697c3531d790cc407422307aff94739",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/lucario.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "bcf83aeeaaefa501f797f3cc624d04320ab048e01ee002c8d310d89fc6295f3e",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/lucario.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "bcf83aeeaaefa501f797f3cc624d04320ab048e01ee002c8d310d89fc6295f3e"
+    },
     "gen3": {
       "path": "/summit/sprites/gen3/lucario.png",
       "w": 96,
@@ -3443,6 +4409,62 @@
       "w": 84,
       "h": 80,
       "sha256": "e705869748753b5a6deebe6c6f860a342e3393e9839b26698dbf613cca0d816f"
+    }
+  },
+  "lycanroc": {
+    "dex": {
+      "path": "/summit/sprites/dex/lycanroc.png",
+      "w": 128,
+      "h": 128,
+      "sha256": "fcec4ef15d32f0bfb8e30b486cc25e3c717ec39063dec8c24566daa3ba38ad8c"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/lycanroc.png",
+      "w": 128,
+      "h": 128,
+      "sha256": "fcec4ef15d32f0bfb8e30b486cc25e3c717ec39063dec8c24566daa3ba38ad8c",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/lycanroc.png",
+      "w": 128,
+      "h": 128,
+      "sha256": "fae42568743ce569cecce9b12412a9d313e8bdf1fa5b71aa4704edc7a4539ab3",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/lycanroc.png",
+      "w": 128,
+      "h": 128,
+      "sha256": "fae42568743ce569cecce9b12412a9d313e8bdf1fa5b71aa4704edc7a4539ab3"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/lycanroc.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "7b98d6b0d9aef18db4fb422e50508bb07dd018c98f04a44eabb62652188e004e",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/lycanroc.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "4411a42761213cdd53c2d452eb115d9232a4224ea5d2ab9713b31df40adb5a03",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/lycanroc.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "797ad841ae3f06e4e7f2fa799706824dfc275036ed955c03987e24de131c2f13",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/lycanroc.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "acd004722ea5bd7983a203eb2d2d20d33b8223893319655d5bb17dfe1675bd8e",
+      "fallbackFrom": "gen5-shiny"
     }
   },
   "machamp": {
@@ -3681,7 +4703,91 @@
       "sha256": "756517f2daad77641226cc5bc39c9237bd4a9b18e6c9f4eef4093867f264c739"
     }
   },
+  "meowscarada": {
+    "dex": {
+      "path": "/summit/sprites/dex/meowscarada.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "55e02758d4b768a6242dd9017a0f2a584139d052505dd263d7b1c2e136f094c8",
+      "fallbackFrom": "gen5"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/meowscarada.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "55e02758d4b768a6242dd9017a0f2a584139d052505dd263d7b1c2e136f094c8",
+      "fallbackFrom": "gen5"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/meowscarada.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "9768767491dc274e76bae5a051912bcc533d509e35e3c72b484dc92e6bbaeab2",
+      "fallbackFrom": "gen5-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/meowscarada.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "9768767491dc274e76bae5a051912bcc533d509e35e3c72b484dc92e6bbaeab2",
+      "fallbackFrom": "gen5-shiny"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/meowscarada.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "55e02758d4b768a6242dd9017a0f2a584139d052505dd263d7b1c2e136f094c8",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/meowscarada.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "1e7f86245ec6dc38217178a035ea2a43a031eebefbb5614b9e058c54392a1069",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/meowscarada.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "ed76c96af2483d58a934cec13f9c9a5f8d456993718cfa825fe6c0c050056c10",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/meowscarada.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "9768767491dc274e76bae5a051912bcc533d509e35e3c72b484dc92e6bbaeab2",
+      "fallbackFrom": "gen5-shiny"
+    }
+  },
   "metagross": {
+    "dex": {
+      "path": "/summit/sprites/dex/metagross.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "c8d17dd5bc13fbb596d00798bdb69ce80c8338eb616abf38367a3f2f2cfc5f02"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/metagross.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "c8d17dd5bc13fbb596d00798bdb69ce80c8338eb616abf38367a3f2f2cfc5f02",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/metagross.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "af9fb2e37c6d93ac441088e5e6d08cc693d27eeacd72ae4f7731e730416f31c8",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/metagross.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "af9fb2e37c6d93ac441088e5e6d08cc693d27eeacd72ae4f7731e730416f31c8"
+    },
     "gen3": {
       "path": "/summit/sprites/gen3/metagross.png",
       "w": 96,
@@ -3835,6 +4941,14 @@
       "w": 24,
       "h": 24,
       "sha256": "e417c78c09a940eb4c27efa8ca5c3ad224477f65d1e03441a2300874e6c8ab48"
+    }
+  },
+  "nemona-s": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/nemona-s.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "8387f2086005c1d86597c35ca9c4058e78855235c19f58c12100c1bc93933d64"
     }
   },
   "nidoking": {
@@ -3995,6 +5109,64 @@
       "w": 32,
       "h": 14,
       "sha256": "d46f7fe1bca8f19b0b57d6c5066ca0271e39ccbdd6d78da33027865c2a777016"
+    }
+  },
+  "pawmot": {
+    "dex": {
+      "path": "/summit/sprites/dex/pawmot.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "6357b14510fbe1771e1a46ac4d817e0d14b15be7ba7bd7a68c1c802b84409165",
+      "fallbackFrom": "gen5"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/pawmot.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "6357b14510fbe1771e1a46ac4d817e0d14b15be7ba7bd7a68c1c802b84409165",
+      "fallbackFrom": "gen5"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/pawmot.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "b916cbebc12c4d07e5382c3b864103e4172f055e974cf519332a0ff3a11f09d3",
+      "fallbackFrom": "gen5-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/pawmot.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "b916cbebc12c4d07e5382c3b864103e4172f055e974cf519332a0ff3a11f09d3",
+      "fallbackFrom": "gen5-shiny"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/pawmot.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "6357b14510fbe1771e1a46ac4d817e0d14b15be7ba7bd7a68c1c802b84409165",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/pawmot.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "6a7dc10671ae9f68001b81229e6509ed29554c6537d948b1e077dac26683bdbf",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/pawmot.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "90ce8baff4ed8b040adb51e334615f7ad56cf519e483d19877b4a44606e622f9",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/pawmot.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "b916cbebc12c4d07e5382c3b864103e4172f055e974cf519332a0ff3a11f09d3",
+      "fallbackFrom": "gen5-shiny"
     }
   },
   "persian": {
@@ -4267,12 +5439,126 @@
       "sha256": "78b3e7b10a3469b4c28916487bce983cbbc59be2f060e61e08d4e62c20902064"
     }
   },
+  "primarina": {
+    "dex": {
+      "path": "/summit/sprites/dex/primarina.png",
+      "w": 128,
+      "h": 128,
+      "sha256": "1b8a27dc5b8b00f2d256e067618d60d75b3d7f6bbe749c232f8f9692322fefa5"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/primarina.png",
+      "w": 128,
+      "h": 128,
+      "sha256": "1b8a27dc5b8b00f2d256e067618d60d75b3d7f6bbe749c232f8f9692322fefa5",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/primarina.png",
+      "w": 128,
+      "h": 128,
+      "sha256": "db77d287a9d6ed706eb9ee36e18ee45a79c5d795f409c68ecf208c6d5130c6b5",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/primarina.png",
+      "w": 128,
+      "h": 128,
+      "sha256": "db77d287a9d6ed706eb9ee36e18ee45a79c5d795f409c68ecf208c6d5130c6b5"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/primarina.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "cc92a8012359510cfae1c144c3179cb58020663977e9258cab5e48fc083f640f",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/primarina.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "74740fda660134ee649ba7531c9ceb9f72232463c6a0976cf0e5ff5ad7af1634",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/primarina.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "e1fef3b97d2e8fbd9c9a41ac6e19f7d01f56b53104f06bd960010b1332014b0a",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/primarina.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "d4cd28ec5a7b4db1256401aefa1c8baf4b7a11bc74d3f1aaa94ae7bfe223999e",
+      "fallbackFrom": "gen5-shiny"
+    }
+  },
   "psychic": {
     "types": {
       "path": "/summit/sprites/types/psychic.png",
       "w": 32,
       "h": 14,
       "sha256": "2d15e75e0014aef134de20af90b2e7d164c8b7fbc727df1f2cb472bd16acc431"
+    }
+  },
+  "quaquaval": {
+    "dex": {
+      "path": "/summit/sprites/dex/quaquaval.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "a671af85713f098830ccf3ec8c3da2a761c100cc851bfff9347fe6b17c4bad69",
+      "fallbackFrom": "gen5"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/quaquaval.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "a671af85713f098830ccf3ec8c3da2a761c100cc851bfff9347fe6b17c4bad69",
+      "fallbackFrom": "gen5"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/quaquaval.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "74cc57c54a2bcedb5e629a6ac6bfa9bd1dea5b8030dc90719fa651a275f56422",
+      "fallbackFrom": "gen5-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/quaquaval.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "74cc57c54a2bcedb5e629a6ac6bfa9bd1dea5b8030dc90719fa651a275f56422",
+      "fallbackFrom": "gen5-shiny"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/quaquaval.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "a671af85713f098830ccf3ec8c3da2a761c100cc851bfff9347fe6b17c4bad69",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/quaquaval.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "bdc7ec391b8e47ce4d6b24d2fdcc77b752027c3154f948bd920e11cc5c477b53",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/quaquaval.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "20c22aae05bf0acf3950dc6258f2b40413ac7679604573d390b3fbea6a804c32",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/quaquaval.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "74cc57c54a2bcedb5e629a6ac6bfa9bd1dea5b8030dc90719fa651a275f56422",
+      "fallbackFrom": "gen5-shiny"
     }
   },
   "red-gen3": {
@@ -4357,6 +5643,64 @@
       "w": 79,
       "h": 68,
       "sha256": "26a53b356c9b0b61d20ab2d5a9beb1b45367b58fe96c180e79769d8ac2c8935e"
+    }
+  },
+  "rillaboom": {
+    "dex": {
+      "path": "/summit/sprites/dex/rillaboom.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "4119adfcea7bde1f770d0664cc0358f76e4aaf8ba01d2032934e5b172e6ce1e5",
+      "fallbackFrom": "gen5"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/rillaboom.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "4119adfcea7bde1f770d0664cc0358f76e4aaf8ba01d2032934e5b172e6ce1e5",
+      "fallbackFrom": "gen5"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/rillaboom.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "5fc1517c2c04a3ee904f1c9604d63c3f4631a176681c3c687b99b271f91cf78c",
+      "fallbackFrom": "gen5-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/rillaboom.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "5fc1517c2c04a3ee904f1c9604d63c3f4631a176681c3c687b99b271f91cf78c",
+      "fallbackFrom": "gen5-shiny"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/rillaboom.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "4119adfcea7bde1f770d0664cc0358f76e4aaf8ba01d2032934e5b172e6ce1e5",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/rillaboom.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "1ed609424427ad25c6332592aa4b25b5a92c466dd61ea559c263713420dd0c29",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/rillaboom.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "6854f127059b8060ce24bf6484e7196e7fd0f06057148fbcf6586511b708967d",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/rillaboom.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "5fc1517c2c04a3ee904f1c9604d63c3f4631a176681c3c687b99b271f91cf78c",
+      "fallbackFrom": "gen5-shiny"
     }
   },
   "rock": {
@@ -4677,6 +6021,64 @@
       "sha256": "903de3d71f74a0a2131aba043ad6f155e37588541bf07b1541ad086e5dc74b49"
     }
   },
+  "skeledirge": {
+    "dex": {
+      "path": "/summit/sprites/dex/skeledirge.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "9b34366d80c901a90cd0a539c8892fdd8ca88101c04414cfd80b2df975b062da",
+      "fallbackFrom": "gen5"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/skeledirge.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "9b34366d80c901a90cd0a539c8892fdd8ca88101c04414cfd80b2df975b062da",
+      "fallbackFrom": "gen5"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/skeledirge.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "8924cbde74ef599a64373d7280446e48a09644e7311c0f80fb021ff77a2e9995",
+      "fallbackFrom": "gen5-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/skeledirge.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "8924cbde74ef599a64373d7280446e48a09644e7311c0f80fb021ff77a2e9995",
+      "fallbackFrom": "gen5-shiny"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/skeledirge.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "9b34366d80c901a90cd0a539c8892fdd8ca88101c04414cfd80b2df975b062da",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/skeledirge.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "78fe6c3a7e12a57de1a655713ff3af62ad76b1ce7b78e38fb013bf654c4eb183",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/skeledirge.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "12cd11e2dadbc73411389449fab3b88af14942221ded05886930080d34d205a0",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/skeledirge.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "8924cbde74ef599a64373d7280446e48a09644e7311c0f80fb021ff77a2e9995",
+      "fallbackFrom": "gen5-shiny"
+    }
+  },
   "slowbro": {
     "gen1": {
       "path": "/summit/sprites/gen1/slowbro.png",
@@ -4804,6 +6206,32 @@
     }
   },
   "snorlax": {
+    "dex": {
+      "path": "/summit/sprites/dex/snorlax.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "2fcc3f7335885b5427d138e771befd323dfaa675b4ae4ca5bd2fbad6ea4a977e"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/snorlax.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "2fcc3f7335885b5427d138e771befd323dfaa675b4ae4ca5bd2fbad6ea4a977e",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/snorlax.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "dedbfa1d5952952c82c9185411302d8e1f3cf8a15be465b204a1fd85585f7bb8",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/snorlax.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "dedbfa1d5952952c82c9185411302d8e1f3cf8a15be465b204a1fd85585f7bb8"
+    },
     "gen1": {
       "path": "/summit/sprites/gen1/snorlax.png",
       "w": 96,
@@ -5331,6 +6759,14 @@
       "sha256": "6a741333435364542bed42067254f738f1d902df8299bef00e9ec4621af26360"
     }
   },
+  "stellar": {
+    "types": {
+      "path": "/summit/sprites/types/stellar.png",
+      "w": 32,
+      "h": 14,
+      "sha256": "6bf333467c7e84c34b658f6122810a845944108c6382cf135e5b112c77bc8255"
+    }
+  },
   "steven": {
     "trainers": {
       "path": "/summit/sprites/trainers/steven.png",
@@ -5340,6 +6776,32 @@
     }
   },
   "swampert": {
+    "dex": {
+      "path": "/summit/sprites/dex/swampert.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "1986df25f3a0f8a5401b61ebbd1c6ccf43b77871e4d7a029c188a5f77b6ede43"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/swampert.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "1986df25f3a0f8a5401b61ebbd1c6ccf43b77871e4d7a029c188a5f77b6ede43",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/swampert.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "ff1889a465dd54868d506a0a8e9665d6636fdb730611e520bc4242ec5e419919",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/swampert.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "ff1889a465dd54868d506a0a8e9665d6636fdb730611e520bc4242ec5e419919"
+    },
     "gen3": {
       "path": "/summit/sprites/gen3/swampert.png",
       "w": 96,
@@ -5411,6 +6873,62 @@
       "w": 76,
       "h": 60,
       "sha256": "d96498379ec4e550436a7fb747701aa7111c6e05e0b3bae25121a0a14a06a156"
+    }
+  },
+  "sylveon": {
+    "dex": {
+      "path": "/summit/sprites/dex/sylveon.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "c861822cd2144b25442097321d1520a2005e3dbe6170bd39763934d88b4dfc76"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/sylveon.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "c861822cd2144b25442097321d1520a2005e3dbe6170bd39763934d88b4dfc76",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/sylveon.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "c13a158ce50d498b37c49ba147519e0cbb79f35fb6bf5cf668b446603e4d1598",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/sylveon.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "c13a158ce50d498b37c49ba147519e0cbb79f35fb6bf5cf668b446603e4d1598"
+    },
+    "gen3": {
+      "path": "/summit/sprites/gen3/sylveon.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "49c1dcbd61d2a15b78b9d33373821b32759dfc31f9dbf3356ecbbdf85c0ca1ab",
+      "fallbackFrom": "gen5"
+    },
+    "gen3-back": {
+      "path": "/summit/sprites/gen3-back/sylveon.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "25ebcef65f2cc47d4128d3a5d5bb0a4d18c6553cc2549576631e67aea9b064f1",
+      "fallbackFrom": "gen5-back"
+    },
+    "gen3-back-shiny": {
+      "path": "/summit/sprites/gen3-back-shiny/sylveon.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "f4ad67926da440c833f5248dc3b19e3e0699fb425170ec70a7bc5ad074092c3c",
+      "fallbackFrom": "gen5-back-shiny"
+    },
+    "gen3-shiny": {
+      "path": "/summit/sprites/gen3-shiny/sylveon.png",
+      "w": 96,
+      "h": 96,
+      "sha256": "3d4c7f6da4e172df907070d7ccbfa9deb43b088c8b423d2f4829101d856dd197",
+      "fallbackFrom": "gen5-shiny"
     }
   },
   "tauros": {
@@ -5634,6 +7152,32 @@
     }
   },
   "tyranitar": {
+    "dex": {
+      "path": "/summit/sprites/dex/tyranitar.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "7da0c6f589c72637ea03ed67bcdac53876f270f3275869eadc17639e4550c63b"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/tyranitar.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "7da0c6f589c72637ea03ed67bcdac53876f270f3275869eadc17639e4550c63b",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/tyranitar.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "4c434ba81aa1e7c97c658fea72d053800f8d16f16b7fb1da07ad4fb78fab9854",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/tyranitar.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "4c434ba81aa1e7c97c658fea72d053800f8d16f16b7fb1da07ad4fb78fab9854"
+    },
     "gen3": {
       "path": "/summit/sprites/gen3/tyranitar.png",
       "w": 96,
@@ -5708,6 +7252,32 @@
     }
   },
   "umbreon": {
+    "dex": {
+      "path": "/summit/sprites/dex/umbreon.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "27f7499d75badcd3263190b2e91f34a00d310f51a4ca6ba461842f418316f6dc"
+    },
+    "dex-back": {
+      "path": "/summit/sprites/dex-back/umbreon.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "27f7499d75badcd3263190b2e91f34a00d310f51a4ca6ba461842f418316f6dc",
+      "fallbackFrom": "dex"
+    },
+    "dex-back-shiny": {
+      "path": "/summit/sprites/dex-back-shiny/umbreon.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "1d932dc24e0cfefd8a82f47e8fc3ab93b18393f5bfbaf5b7813c4e58876ccd01",
+      "fallbackFrom": "dex-shiny"
+    },
+    "dex-shiny": {
+      "path": "/summit/sprites/dex-shiny/umbreon.png",
+      "w": 120,
+      "h": 120,
+      "sha256": "1d932dc24e0cfefd8a82f47e8fc3ab93b18393f5bfbaf5b7813c4e58876ccd01"
+    },
     "gen3": {
       "path": "/summit/sprites/gen3/umbreon.png",
       "w": 96,

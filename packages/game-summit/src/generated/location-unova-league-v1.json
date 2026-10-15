@@ -1,0 +1,17 @@
+{
+  "kind": "location",
+  "id": "unova-league",
+  "version": 1,
+  "name": "Unova League",
+  "blurb": "An Encore exhibition inspired by Unova League.",
+  "stage": "arena",
+  "palette": {
+    "sky": "#d5e7ed",
+    "horizon": "#a8c4cf",
+    "ground": "#e6eadf",
+    "accent": "#46837b",
+    "ink": "#203933"
+  },
+  "overlays": [],
+  "hash": "0219f77b757307"
+}

@@ -15,6 +15,21 @@ import {
 import { users } from './auth.js';
 import { plays, sessions } from './index.js';
 
+/** Immutable staff-authored sources, separate from frozen playable content. */
+export const summitPoolDrafts = pgTable('summit_pool_drafts', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  poolId: text('pool_id').notNull(),
+  poolVersion: integer('pool_version').notNull(),
+  ruleset: text('ruleset').notNull(),
+  setCount: integer('set_count').notNull(),
+  source: text('source').notNull(),
+  note: text('note').notNull().default(''),
+  status: text('status').notNull().default('draft'),
+  createdBy: uuid('created_by').references(() => users.id, { onDelete: 'set null' }),
+  createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull().defaultNow(),
+  submittedAt: timestamp('submitted_at', { withTimezone: true, mode: 'string' }),
+});
+
 /**
  * Every finished Summit battle (all modes): the server-verified result, the
  * score it computed and the journal, so entries can be re-simulated later.

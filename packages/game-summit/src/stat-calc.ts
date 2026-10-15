@@ -113,3 +113,18 @@ export function calcStats(generation: number, input: StatInput): StatTable {
   }
   return out;
 }
+/** Display the stage multiplier before other effects and generation-specific rounding. */
+export function statStageMultiplier(stat: string, stage: number, generation: number): number {
+  const bounded = Math.max(-6, Math.min(6, Math.trunc(stage)));
+  const accuracy = stat === 'accuracy' || stat === 'evasion';
+  if (generation === 1) {
+    return [0.25, 0.28, 0.33, 0.4, 0.5, 0.66, 1, 1.5, 2, 2.5, 3, 3.5, 4][bounded + 6]!;
+  }
+  if (generation === 2 && accuracy) {
+    return bounded >= 0
+      ? [1, 1.33, 1.66, 2, 2.33, 2.66, 3][bounded]!
+      : [1, 0.75, 0.6, 0.5, 0.43, 0.36, 0.33][-bounded]!;
+  }
+  const base = accuracy ? 3 : 2;
+  return bounded >= 0 ? (base + bounded) / base : base / (base - bounded);
+}

@@ -2347,3 +2347,32 @@
   text-transform: uppercase;
   color: var(--summit-accent);
 }
+
+.summit-collapse > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0.65rem;
+  font-weight: 600;
+}
+.summit-battle__effects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.summit-stat-changes {
+  font-size: 0.875rem;
+}
+.summit-stat-changes ul {
+  padding: 0.5rem 1.5rem;
+  margin: 0;
+}
+.summit-stat-changes p {
+  padding: 0.5rem;
+  margin: 0;
+}
+.summit-stat-changes__up {
+  color: var(--encore-success, #227044);
+}
+.summit-stat-changes__down {
+  color: var(--encore-danger, #ad3030);
+}

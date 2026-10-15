@@ -41,6 +41,7 @@ export {
   baseStatTotal,
   fillStats,
   statLabel,
+  statStageMultiplier,
   type StatId,
   type StatTable,
 } from './stat-calc.js';

@@ -102,6 +102,9 @@ export function SummitHub(props: SummitHubProps) {
         </p>
       </section>
       <nav className="summit-hub__links" aria-label="Summit">
+        <Link className="summit-button summit-button--quiet encore-focus-ring" to="/summit/battles">
+          Battle catalogue
+        </Link>
         <Link
           className="summit-button summit-button--quiet encore-focus-ring"
           to={`/${gameId}/leaderboard`}
@@ -140,10 +143,8 @@ export function SummitHub(props: SummitHubProps) {
         </Link>
       </nav>
       {others.length ? (
-        <section className="summit-hub__others" aria-labelledby="summit-others-title">
-          <h2 id="summit-others-title" className="summit-section-title">
-            Also on today
-          </h2>
+        <details className="summit-hub__others summit-collapse" open>
+          <summary className="encore-focus-ring">Also on today</summary>
           <ul className="summit-hub__challenges">
             {others.map((c) => (
               <li key={c.id}>
@@ -154,7 +155,7 @@ export function SummitHub(props: SummitHubProps) {
               </li>
             ))}
           </ul>
-        </section>
+        </details>
       ) : null}
       <BadgeCase />
       <details className="summit-hub__howto">

@@ -28,10 +28,10 @@ export function BadgeCase() {
   const byId = new Map(earned.map((b) => [b.id, b]));
   const sorted = [...SUMMIT_BADGES].sort((a, b) => Number(byId.has(b.id)) - Number(byId.has(a.id)));
   return (
-    <section className="summit-badges" aria-labelledby="summit-badges-title">
-      <h2 id="summit-badges-title" className="summit-section-title">
+    <details className="summit-badges summit-collapse">
+      <summary className="encore-focus-ring">
         Badges ({earned.length} of {SUMMIT_BADGES.length})
-      </h2>
+      </summary>
       <ul className="summit-badges__list">
         {sorted.map((badge) => {
           const got = byId.get(badge.id);
@@ -53,6 +53,6 @@ export function BadgeCase() {
           );
         })}
       </ul>
-    </section>
+    </details>
   );
 }

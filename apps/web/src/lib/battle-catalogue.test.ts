@@ -1,0 +1,49 @@
+import { describe, expect, it } from 'vitest';
+import { SUMMIT_CHALLENGES } from '@encore/game-summit/challenges';
+import { filterBattleChallenges } from './battle-catalogue.js';
+
+describe('battle catalogue filters', () => {
+  const all = { query: '', generation: 'all', series: 'all' };
+  it('finds a trainer from every region independently of battle rules', () => {
+    for (const region of [
+      'Kanto',
+      'Johto',
+      'Hoenn',
+      'Sinnoh',
+      'Unova',
+      'Kalos',
+      'Alola',
+      'Galar',
+      'Paldea',
+    ]) {
+      expect(
+        filterBattleChallenges(SUMMIT_CHALLENGES, { ...all, region }).length,
+        region,
+      ).toBeGreaterThan(0);
+    }
+    expect(
+      filterBattleChallenges(SUMMIT_CHALLENGES, {
+        ...all,
+        region: 'Galar',
+        generation: 'gen9',
+      }).map((c) => c.trainer.id),
+    ).toEqual(['leon']);
+  });
+  it('finds trainers regardless of case or whitespace', () => {
+    const results = filterBattleChallenges(SUMMIT_CHALLENGES, { ...all, query: '  CYNTHIA ' });
+    expect(results.length).toBeGreaterThan(0);
+    expect(results.every((c) => c.trainer.name === 'Cynthia')).toBe(true);
+  });
+  it('combines generation and challenge type', () => {
+    const results = filterBattleChallenges(SUMMIT_CHALLENGES, {
+      ...all,
+      generation: 'gen3',
+      series: 'draft',
+    });
+    expect(results.length).toBeGreaterThan(0);
+    expect(results.every((c) => c.ruleset === 'gen3' && c.series === 'draft')).toBe(true);
+    expect(filterBattleChallenges(SUMMIT_CHALLENGES, { ...all, query: 'no such trainer' })).toEqual(
+      [],
+    );
+  });
+});

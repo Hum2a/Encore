@@ -141,17 +141,17 @@ describe('summit:content freeze', () => {
   it('adds a trainer challenge from content files alone (manifest, catalog and schedule follow)', async () => {
     // A new trainer, location and challenge: files only (species and sprites already mirrored).
     writeFileSync(
-      join(dir, 'content', 'trainers', 'karen.txt'),
+      join(dir, 'content', 'trainers', 'testtrainer.txt'),
       readFileSync(join(dir, 'content', 'trainers', 'red.txt'), 'utf8'),
     );
     const extra: Record<string, unknown> = {
-      'content/trainers/karen.ts': {
-        id: 'karen',
+      'content/trainers/testtrainer.ts': {
+        id: 'testtrainer',
         version: 1,
-        name: 'Karen',
+        name: 'Test Trainer',
         sprite: 'red-gen3',
         ruleset: 'gen3',
-        team: 'karen.txt',
+        team: 'testtrainer.txt',
         lead: { policy: 'fixed', slot: 0 },
         ai: { profile: 'heuristic', params: { mistake: 0.2 } },
         lines: {
@@ -159,13 +159,13 @@ describe('summit:content freeze', () => {
           outro: 'Well played.',
         },
       },
-      'content/challenges/karen.ts': {
-        id: 'summit-karen',
+      'content/challenges/testtrainer.ts': {
+        id: 'summit-testtrainer',
         version: 1,
-        name: 'Karen at the League',
+        name: 'Test Trainer at the League',
         blurb: 'A test trainer of the week.',
         ruleset: 'gen3',
-        trainer: 'karen@1',
+        trainer: 'testtrainer@1',
         location: 'indigo-plateau@1',
         pool: 'gen3-classic@1',
         teamStrategy: { kind: 'role-balanced', n: 6 },
@@ -185,8 +185,8 @@ describe('summit:content freeze', () => {
     expect(result.errors).toEqual([]);
     expect(result.written).toEqual(
       expect.arrayContaining([
-        'src/generated/trainer-karen-v1.json',
-        'src/generated/challenge-summit-karen-v1.json',
+        'src/generated/trainer-testtrainer-v1.json',
+        'src/generated/challenge-summit-testtrainer-v1.json',
         'src/generated/challenges.json',
         'src/generated/index.ts',
         'src/generated/lazy-index.ts',
@@ -197,13 +197,15 @@ describe('summit:content freeze', () => {
       trainer: { name: string };
       schedule: { kind: string };
     }>;
-    expect(manifest.find((c) => c.id === 'summit-karen')).toMatchObject({
-      trainer: { name: 'Karen' },
+    expect(manifest.find((c) => c.id === 'summit-testtrainer')).toMatchObject({
+      trainer: { name: 'Test Trainer' },
       schedule: { kind: 'rotation' },
     });
-    expect(readFileSync(generated('index.ts'), 'utf8')).toContain('challenge_summit_karen_v1');
+    expect(readFileSync(generated('index.ts'), 'utf8')).toContain(
+      'challenge_summit_testtrainer_v1',
+    );
     const lazy = readFileSync(generated('lazy-index.ts'), 'utf8');
-    expect(lazy).toContain('challenge_summit_karen_v1');
-    expect(lazy).toContain("'trainer-karen-v1.json': () => fetchSnapshot(new URL(");
+    expect(lazy).toContain('challenge_summit_testtrainer_v1');
+    expect(lazy).toContain("'trainer-testtrainer-v1.json': () => fetchSnapshot(new URL(");
   });
 });

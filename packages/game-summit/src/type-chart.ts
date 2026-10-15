@@ -1,8 +1,8 @@
 /**
  * Pure type chart for the static fair-day checks (no simulator). Gen 2-5
  * share one chart (17 types); Gen 1 has its own (15 types, with the
- * cartridge's Ghost-on-Psychic immunity); Gen 6+ is not needed until those
- * rulesets get content. Parity with the simulator is tested.
+ * cartridge's Ghost-on-Psychic immunity); Gen 6+ adds Fairy and changes
+ * Steel's resistances. Parity with the simulator is tested.
  */
 type Row = Readonly<Record<string, number>>;
 
@@ -110,9 +110,22 @@ const GEN1: Readonly<Record<string, Row>> = {
   Dragon: { Dragon: 2 },
 };
 
+const GEN6_9: Readonly<Record<string, Row>> = {
+  ...GEN2_5,
+  Fighting: { ...GEN2_5.Fighting, Fairy: 0.5 },
+  Poison: { ...GEN2_5.Poison, Fairy: 2 },
+  Bug: { ...GEN2_5.Bug, Fairy: 0.5 },
+  Ghost: { Normal: 0, Psychic: 2, Ghost: 2, Dark: 0.5 },
+  Dragon: { ...GEN2_5.Dragon, Fairy: 0 },
+  Dark: { Fighting: 0.5, Psychic: 2, Ghost: 2, Dark: 0.5, Fairy: 0.5 },
+  Steel: { ...GEN2_5.Steel, Fairy: 2 },
+  Fairy: { Fire: 0.5, Fighting: 2, Poison: 0.5, Dragon: 2, Dark: 2, Steel: 0.5 },
+};
+
 function chartFor(generation: number): Readonly<Record<string, Row>> {
   if (generation === 1) return GEN1;
   if (generation >= 2 && generation <= 5) return GEN2_5;
+  if (generation >= 6 && generation <= 9) return GEN6_9;
   throw new Error(`No type chart for gen${generation} yet`);
 }
 

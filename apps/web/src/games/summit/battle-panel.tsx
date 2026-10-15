@@ -42,6 +42,7 @@ export function BattlePanel({
   const { queue, snapshot } = battle;
   const [switchOpen, setSwitchOpen] = useState(false);
   const [teamOpen, setTeamOpen] = useState(false);
+  const [logOpen, setLogOpen] = useState<boolean | null>(null);
   const { prefs, updatePrefs } = useSummitPrefs();
   const speedIndex = Math.max(
     0,
@@ -224,7 +225,11 @@ export function BattlePanel({
           </button>
         ) : null}
       </div>
-      <details className={`summit-log${wide ? ' summit-log--side' : ''}`} open={wide || undefined}>
+      <details
+        className={`summit-log${wide ? ' summit-log--side' : ''}`}
+        open={logOpen ?? wide}
+        onToggle={(event) => setLogOpen(event.currentTarget.open)}
+      >
         <summary className="encore-focus-ring">
           Battle log: turn {view.turn}, you {youLeft} left, {context.trainer.name} {foeLeft} left
         </summary>

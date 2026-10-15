@@ -13,7 +13,7 @@ Use this map instead of re-indexing the whole schema. Source of truth: `packages
 | Path | Role | Tables |
 |------|------|--------|
 | Play | `withRls` → `encore_app` + `app.current_session` / `app.current_user` | `sessions`, `plays`, `streaks`, `puzzle_pool`, `daily_index`, `glyph_daily_overrides`, `summit_daily_overrides` (SELECT), self-scoped `users` |
-| Identity | Owner pool (Better Auth / role ops / admin `withAdminDb`) | `users`, `auth_*`, `admin_audit`, `email_events`, `contact_*` |
+| Identity | Owner pool (Better Auth / role ops / admin `withAdminDb`) | `users`, `auth_*`, `admin_audit`, `email_events`, `contact_*`, `summit_pool_drafts` |
 | Billing | Webhook/owner writes; `encore_app` SELECT own only | `billing_customers`, `subscriptions`; `stripe_webhook_events` owner-only |
 | Analytics | Ingest via verified session + `withAdminDb`; RLS on `analytics_*` | `analytics_visitors`, `analytics_events`, `analytics_play_paths`, … |
 | Account progress | Signed-in sync via account routes + `withAdminDb`; RLS self-scope | `user_catalogue_progress`, `user_play_states` |
