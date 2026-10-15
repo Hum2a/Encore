@@ -49,9 +49,9 @@ describe('Summit challenges come from content', () => {
     expect(isKnownGame(id)).toBe(true);
     expect(getPlayerCatalogEntry(id)).toMatchObject({
       family: 'pokemon-battle',
-      status: 'beta',
-      betaFlag: 'catalog.summit',
+      status: 'live',
     });
+    expect(getPlayerCatalogEntry(id)?.betaFlag).toBeUndefined();
     expect(getGameIntro(id)?.steps.length).toBeGreaterThan(0);
     const mod = await loadGameModule(id);
     expect(mod.id).toBe(id);

@@ -46,7 +46,4 @@ Phase P6 of the [build plan](../summit-build-plan.md#17-phases-and-checklist). S
 
 ## 4. Going public
 
-When the watch list has been quiet for the beta period:
-
-1. In a separate small change, set `PLAYER_CATALOG` summit `status: 'live'` (`apps/web/src/games/registry.ts`) and the `catalog.summit` flag `status: 'public'` (`packages/shared/src/beta.ts`), with a changeset and a What's new line.
-2. Keep the watch list running for another week.
+Done (2026-10-15): Summit catalog entries are `live` and `catalog.summit` is `public`. Keep the watch list running for another week after the flip.

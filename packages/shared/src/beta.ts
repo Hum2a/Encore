@@ -52,7 +52,7 @@ export const BETA_FLAGS: readonly BetaFlagDef[] = [
   {
     id: 'catalog.summit',
     description: 'Summit Pokémon battle daily',
-    status: 'beta',
+    status: 'public',
   },
 ];
 

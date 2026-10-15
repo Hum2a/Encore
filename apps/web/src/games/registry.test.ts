@@ -97,6 +97,16 @@ describe('isCatalogEntryUnlocked', () => {
     expect(kinship.id).toBe('kinship');
     expect(isCatalogEntryUnlocked(kinship, false)).toBe(true);
   });
+
+  it('makes every Summit challenge publicly accessible', () => {
+    const battles = listPlayerGamesByFamily('pokemon-battle');
+    expect(battles.length).toBeGreaterThan(0);
+    for (const entry of battles) {
+      expect(entry.status).toBe('live');
+      expect(entry.betaFlag).toBeUndefined();
+      expect(isCatalogEntryUnlocked(entry, false)).toBe(true);
+    }
+  });
   it('unlocks live for everyone', () => {
     expect(isCatalogEntryUnlocked(live, false)).toBe(true);
     expect(isCatalogEntryUnlocked(live, true)).toBe(true);

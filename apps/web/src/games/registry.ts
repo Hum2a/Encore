@@ -88,8 +88,7 @@ export const SERIES_LABEL: Readonly<Record<string, string>> = {
 };
 
 /**
- * One catalog entry per Summit challenge, from the generated manifest. All
- * share the Summit early-access flag; the flagship keeps its own copy.
+ * One catalog entry per Summit challenge, from the generated manifest.
  */
 export function summitCatalogEntries(ids: readonly string[] = SUMMIT_IDS): PlayerCatalogEntry[] {
   return ids.map((id) => {
@@ -100,8 +99,7 @@ export function summitCatalogEntries(ids: readonly string[] = SUMMIT_IDS): Playe
       family: 'pokemon-battle',
       genre: SERIES_LABEL[info?.series ?? ''] ?? 'Pokémon battle',
       blurb: info?.blurb ?? 'A Summit challenge.',
-      status: 'beta',
-      betaFlag: 'catalog.summit',
+      status: 'live',
     };
   });
 }
