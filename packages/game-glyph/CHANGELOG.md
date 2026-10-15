@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Glyph Constraint (G02):** beta sibling `glyph-constraint` - classic 5-letter
+  board; each miss unlocks one seeded true constraint about the answer. Share
+  text is grid + score only (no remaining constraint spoilers).
+- **generatorVersion 5:** easy multi-board answers stably ordered by easy-band
+  frequency after chemistry (D04 opener friendliness). Classic single-board
+  secrets unchanged (reorder no-op). Medium/hard pick order unchanged.
 - **Practice drills (P02):** `configure` accepts optional `drill`
   (`greens-in-3` | `hard-only` | `keyboard-only`); greens-in-3 caps the guess
   budget at 3; hard-only forces hard mode. Practice-only; no new gameId.

@@ -8,6 +8,7 @@ import {
   keyboardKeyStates,
   keyboardPriority,
   mergeRevealedCorrect,
+  revealedConstraints,
   unmetPresentLetters,
   type GlyphMove,
   type GlyphPlayState,
@@ -75,6 +76,7 @@ export function GlyphBoard({
     [s.guesses, s.boards, p.revealed],
   );
   const coldIdx = useMemo(() => coldBoardIndex(s), [s]);
+  const unlockedConstraints = useMemo(() => revealedConstraints(s), [s]);
   const lost = s.status === 'lost';
   const maxGuesses = effectiveMaxGuesses(s);
   const hideBoardMarks = glyphDrillHidesBoardMarks(s.drill) && s.status === 'playing';
@@ -152,6 +154,15 @@ export function GlyphBoard({
       <p className="glyph-reject" role="status">
         {rejectText}
       </p>
+      {unlockedConstraints.length > 0 ? (
+        <ul className="glyph-constraints" aria-label="Revealed constraints">
+          {unlockedConstraints.map((c) => (
+            <li key={c.id} className="glyph-constraints__item">
+              {c.label}
+            </li>
+          ))}
+        </ul>
+      ) : null}
       <LetterGuessBoards boardCount={p.boardCount} hasPin={hasPin}>
         {s.boards.map((board, boardIdx) => {
           const modeHints =

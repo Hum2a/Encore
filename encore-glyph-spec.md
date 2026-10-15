@@ -1,7 +1,7 @@
 # Encore - Glyph Game Specification
 
 > Implements the `GameModule` contract. **Own genre / own puzzles** - public-domain letter marking (Mastermind-style); no third-party names, lists, colours, or puzzle feeds. See [ADR 0003](docs/decisions/0003-own-generated-vs-mirror.md) and [ADR 0020](docs/decisions/0020-letter-guess-family.md).
-> **generatorVersion:** 2 · **Status:** live
+> **generatorVersion:** 5 · **Status:** live
 
 ---
 
@@ -82,12 +82,14 @@ Draft lives in the engine so physical keys, on-screen keys, and tests share one 
 `generate({ seed, difficulty })` is pure via `makeRng(seed)`. No `Math.random` / `Date.now`.
 
 1. Split the 5-letter **answer** list into easy / medium / hard rarity bands (Norvig frequency order).
-2. Draw `boardCount` distinct answers from the requested band.
-3. Uniqueness is by construction: `solve` returns those answers; `isUnique` is always true. No `makeUnique` loop.
+2. Draw `boardCount` distinct answers from the requested band (Fisher-Yates shuffle).
+3. **Chemistry (v4+):** for multi-board, if letter/vowel diversity of the naive set is below threshold, later boards may be swapped via further RNG. Classic and already-diverse sets consume no extra draws.
+4. **Easy opener order (v5 / QoL D04):** for `difficulty === 'easy'`, stably reorder the picked set by ascending index in the easy band (more-common words first). Classic single-board is a no-op (same secret as the shuffle slice). Medium/hard board order is unchanged by this step.
+5. Uniqueness is by construction: `solve` returns those answers; `isUnique` is always true. No `makeUnique` loop.
 
 `gradeDifficulty` maps the first-answer band to a score. Trace is trivial (`forcedSteps: 1`).
 
-Changing lists or mark rules requires a new `generatorVersion`.
+Changing lists, mark rules, chemistry, or easy board order requires a new `generatorVersion`.
 
 ---
 
@@ -159,3 +161,36 @@ Rejected submits stay visible next to the grid:
 - `hard` - Hard mode: reuse revealed letters
 
 Hard mode applies on a fresh puzzle or Reset, not mid-game remount. The play shell shows a guess counter and a Hard mode badge when the rule is on.
+
+---
+
+## 10. Practice drills
+
+Practice-only `configure.drill` values (no new `gameId`, no streaks):
+
+| Id | Effect |
+| ---- | ------ |
+| `greens-in-3` | Caps guess budget at 3 |
+| `hard-only` | Forces hard mode |
+| `keyboard-only` | Hides board mark colours while playing |
+
+Entry from Glyph settings and catalogue practice URLs (`?drill=`). Cleared or locked after the first guess per play rules.
+
+---
+
+## 11. Siblings (beta)
+
+Letter-guess siblings share Glyph chrome (`apps/web/src/games/letter-guess/*`) and own catalog `gameId`s when live:
+
+| Working name | Intent | Status |
+| ---- | ---- | ---- |
+| **Scaffold** | Seeded revealed letter(s), tighter guess budget | Beta until product-owner live |
+| **Constraint** | Misses also reveal a true constraint | Beta until product-owner live |
+
+Titles, seeds, streaks, and catalogues stay separate from Glyph Duo…Octo. See [ADR 0020](docs/decisions/0020-letter-guess-family.md) addendum and [QoL backlog](docs/glyph/qol-backlog.md) G01/G02.
+
+---
+
+## 12. QoL season (pointer)
+
+Player-facing board, share, daily, practice, and meta work for the letter-guess family is tracked in [`docs/glyph/qol-backlog.md`](docs/glyph/qol-backlog.md) (cold board, keyboard conflicts, Hex/Octo density, pin, hard-mode coaching, chemistry, easy openers, drills, passport, ladder, shared chrome, siblings). Ship What's new at release time - not from backlog edits alone.

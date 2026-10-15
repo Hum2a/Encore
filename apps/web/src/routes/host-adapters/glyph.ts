@@ -1,5 +1,6 @@
 import type { AnyGameModule, Difficulty } from '@encore/engine-core';
 import {
+  GLYPH_MODULES,
   REMAINING_CANDIDATES_DISPLAY_CAP,
   capRemainingCandidates,
   effectiveMaxGuesses,
@@ -9,6 +10,8 @@ import {
   glyphScoreLabel,
   glyphShareGrid,
   glyphSolveOrderLine,
+  isGlyphConstraintGameId,
+  isGlyphScaffoldGameId,
   parseGlyphDrill,
   presetForGameId,
   remainingCandidates,
@@ -23,7 +26,11 @@ import { apiUrl } from '../../lib/session.js';
 import type { GameHostAdapter, GameMode, PersistedState, ResultProps } from './types.js';
 
 export function glyphGameName(gameId: string): string {
-  return presetForGameId(gameId)?.displayName ?? 'Glyph';
+  return (
+    presetForGameId(gameId)?.displayName ??
+    GLYPH_MODULES[gameId as keyof typeof GLYPH_MODULES]?.displayName ??
+    'Glyph'
+  );
 }
 
 function isValidGlyphSaved(saved: PersistedState): boolean {
@@ -35,6 +42,12 @@ function isValidGlyphSaved(saved: PersistedState): boolean {
   if (!Array.isArray(s.guesses) || !Array.isArray(s.boards)) return false;
   if (s.boards.length !== p.boardCount) return false;
   if (s.drill != null && parseGlyphDrill(s.drill) == null) return false;
+  if (
+    s.revealedConstraintCount != null &&
+    (typeof s.revealedConstraintCount !== 'number' || s.revealedConstraintCount < 0)
+  ) {
+    return false;
+  }
   return s.status === 'playing' || s.status === 'won' || s.status === 'lost';
 }
 
@@ -179,9 +192,26 @@ export const GLYPH_ADAPTER: GameHostAdapter = {
     const day = date ?? utcTodayIso();
     const hard = glyph.hardMode ? '*' : '';
     const order = glyphSolveOrderLine(glyph);
+    // Constraint: grid + score only - never list remaining (or any) constraint labels.
     const grid = glyphShareGrid(glyph);
     const body = order ? `${grid}\n${order}` : grid;
     return `Encore ${glyphGameName(gameId)} ${glyphScoreLabel(glyph)}${hard}\n${day}\n${body}`;
   },
   catalogue: true,
 };
+
+/** Beta siblings - same Glyph host, no curated catalogue JSON while beta. */
+export const GLYPH_SIBLING_ADAPTER: GameHostAdapter = {
+  ...GLYPH_ADAPTER,
+  catalogue: false,
+};
+
+/** @deprecated Use GLYPH_SIBLING_ADAPTER */
+export const GLYPH_SCAFFOLD_ADAPTER = GLYPH_SIBLING_ADAPTER;
+
+export function glyphFamilyAdapter(gameId: string): GameHostAdapter {
+  if (isGlyphScaffoldGameId(gameId) || isGlyphConstraintGameId(gameId)) {
+    return GLYPH_SIBLING_ADAPTER;
+  }
+  return GLYPH_ADAPTER;
+}

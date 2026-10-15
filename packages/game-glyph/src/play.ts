@@ -3,6 +3,7 @@ import { effectiveMaxGuesses, glyphDrillForcesHardMode, isGlyphDrillId } from '.
 import { isValidGuess } from './dictionary/lists.js';
 import { violatesHardMode } from './hard-mode.js';
 import { markGuess } from './mark.js';
+import { findRevealedViolation } from './scaffold.js';
 import type { GlyphDrillId, GlyphMove, GlyphPlayState, GlyphPuzzle } from './types.js';
 
 function reject(state: GlyphPlayState, reason: string): MoveResult<GlyphPlayState> {
@@ -23,6 +24,7 @@ export function initPlay(puzzle: GlyphPuzzle): GlyphPlayState {
     guesses: [],
     boards: puzzle.answers.map(() => ({ marks: [], solved: false })),
     status: 'playing',
+    revealedConstraintCount: 0,
   };
 }
 
@@ -82,6 +84,9 @@ export function applyMove(state: GlyphPlayState, move: GlyphMove): MoveResult<Gl
       const { puzzle, draft } = state;
       if (draft.length !== puzzle.wordLength) return reject(state, 'short');
       if (!isValidGuess(draft)) return reject(state, 'unknown');
+      if (findRevealedViolation(draft, puzzle.revealed)) {
+        return reject(state, 'hard');
+      }
       if (state.hardMode && violatesHardMode(draft, state.guesses, state.boards)) {
         return reject(state, 'hard');
       }
@@ -98,12 +103,21 @@ export function applyMove(state: GlyphPlayState, move: GlyphMove): MoveResult<Gl
       const won = boards.every((b) => b.solved);
       const maxGuesses = effectiveMaxGuesses(state);
       const lost = !won && guesses.length >= maxGuesses;
+      // Constraint sibling: one unused true fact per miss (including the losing guess).
+      let revealedConstraintCount = state.revealedConstraintCount ?? 0;
+      if (!won && puzzle.constraints && puzzle.constraints.length > 0) {
+        revealedConstraintCount = Math.min(
+          revealedConstraintCount + 1,
+          puzzle.constraints.length,
+        );
+      }
       const next: GlyphPlayState = {
         ...state,
         draft: '',
         guesses,
         boards,
         status: won ? 'won' : lost ? 'lost' : 'playing',
+        revealedConstraintCount,
       };
       return {
         state: next,

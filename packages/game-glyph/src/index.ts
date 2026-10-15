@@ -8,6 +8,8 @@ export type {
   GlyphMove,
   GlyphBoardState,
   GlyphPlayState,
+  GlyphConstraint,
+  GlyphConstraintKind,
 } from './types.js';
 export { GENERATOR_VERSION, MIN_DECODE_VERSION, GUESS_LIST_VERSION, WORD_LENGTH } from './types.js';
 
@@ -24,11 +26,44 @@ export {
 export {
   GLYPH_PRESETS,
   GLYPH_GAME_IDS,
+  GLYPH_SCAFFOLD_GAME_ID,
+  GLYPH_CONSTRAINT_GAME_ID,
+  GLYPH_SIBLING_GAME_IDS,
+  isGlyphPresetGameId,
   isGlyphGameId,
   presetForGameId,
   type GlyphPreset,
   type GlyphPresetId,
 } from './presets.js';
+
+export {
+  GLYPH_SCAFFOLD_DISPLAY_NAME,
+  GLYPH_SCAFFOLD_MAX_GUESSES,
+  isGlyphScaffoldGameId,
+  isGlyphSiblingGameId,
+  scaffoldRevealCount,
+  pickRevealedSlots,
+  generateScaffoldPuzzle,
+  findRevealedViolation,
+  mergeRevealedCorrect,
+  revealedLetters,
+} from './scaffold.js';
+
+export {
+  GLYPH_CONSTRAINT_DISPLAY_NAME,
+  GLYPH_CONSTRAINT_MAX_GUESSES,
+  isGlyphConstraintGameId,
+  isVowelLetter,
+  constraintLabel,
+  trueConstraintsForAnswer,
+  orderConstraints,
+  generateConstraintPuzzle,
+  revealedConstraints,
+  remainingConstraints,
+  constraintCodes,
+  parseConstraintCodes,
+  shareOmitsRemainingConstraints,
+} from './constraint.js';
 
 export {
   markGuess,
@@ -46,7 +81,12 @@ export {
   type HardModeViolation,
 } from './hard-mode.js';
 export { initPlay, applyMove, isSolved, isFailed } from './play.js';
-export { generatePuzzle, generateLinkedPuzzle, pickAnswers } from './generate.js';
+export {
+  generatePuzzle,
+  generateLinkedPuzzle,
+  orderEasyBandOpeners,
+  pickAnswers,
+} from './generate.js';
 export {
   ANSWER_DIVERSITY_THRESHOLD,
   answerDiversityScore,
@@ -69,6 +109,8 @@ export {
 } from './dictionary/lists.js';
 export {
   createGlyphModule,
+  createGlyphScaffoldModule,
+  createGlyphConstraintModule,
   glyphGameModule,
   glyphDuoGameModule,
   glyphTrioGameModule,
@@ -77,6 +119,8 @@ export {
   glyphHexGameModule,
   glyphSeptGameModule,
   glyphOctoGameModule,
+  glyphScaffoldGameModule,
+  glyphConstraintGameModule,
   GLYPH_MODULES,
 } from './glyph-game-module.js';
 export {
@@ -88,6 +132,7 @@ export {
 export { glyphCatalogueVersion, parseGlyphCatalogueToken } from './catalogue-token.js';
 export {
   glyphShareGrid,
+  glyphShareIncludesConstraints,
   glyphScoreLabel,
   glyphSolveOrder,
   glyphSolveOrderLine,

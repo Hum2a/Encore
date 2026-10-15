@@ -102,13 +102,18 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | Id | Item | Size | Status | Notes |
 | ---- | ---- | ---- | ------ | ----- |
 | G01 | Scaffold - seeded revealed letter(s), tighter guess budget | L | DONE | `glyph-scaffold`; beta + `catalog.glyph`; maxGuesses 5 |
-| G02 | Constraint - misses also reveal a true constraint | L | IN PROGRESS (wave5-constraint, 2026-10-16) | Own `gameId`; beta until owner live |
+| G02 | Constraint - misses also reveal a true constraint | L | DONE | Own `gameId` `glyph-constraint`; beta (`catalog.glyph`) until owner live |
 | D04 | Easy-band opener friendliness pass | S | DONE | `orderEasyBandOpeners` after pick; GENERATOR_VERSION 5 |
 
 ---
 
 ## Log
 
+- 2026-10-16: G02 - Glyph Constraint (`glyph-constraint`): classic single board;
+  seeded ordered true constraints unlock one per miss (`constraint.ts`); share
+  is grid + score only (no remaining spoilers); encode `|C:id+…` suffix; host
+  sibling adapter (`catalogue: false`); PLAYER_CATALOG beta via `catalog.glyph`.
+  Reuses letter-guess chrome. Vitest: reveal + determinism (wave5-constraint).
 - 2026-10-16: G01 - Glyph Scaffold (`glyph-scaffold`): seeded revealed
   correct letter(s) via `makeRng` (`pickRevealedSlots`; easy 2 / med+hard 1),
   `maxGuesses` 5, encode `|REV` suffix, submit enforces locks. Module in

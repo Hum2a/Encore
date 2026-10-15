@@ -38,6 +38,9 @@ describe('getHostAdapter', () => {
     expect(getHostAdapter('atlas').counters).toBeTypeOf('function');
     expect(getHostAdapter('atlas').catalogue).toBe(true);
     expect(getHostAdapter('glyph-duo').rejectReason).toBeTypeOf('function');
+    expect(getHostAdapter('glyph-scaffold').catalogue).toBe(false);
+    expect(getHostAdapter('glyph-constraint').catalogue).toBe(false);
+    expect(getHostAdapter('glyph').catalogue).toBe(true);
     expect(getHostAdapter('summit').ownsResult).toBe(true);
     expect(getHostAdapter('stitch').shareText).toBeTypeOf('function');
     expect(getHostAdapter('needle').catalogue).toBe(true);
@@ -135,6 +138,32 @@ describe('Glyph adapter', () => {
     }) as GlyphPlayState;
     expect(hard.hardMode).toBe(true);
     expect(glyph.prepareState!(mod, fresh, { hardMode: false, mode: 'daily' })).toBe(fresh);
+  });
+
+  it('applies practice drills before the first guess and ignores them on daily', () => {
+    const fresh = mod.init(puzzle) as GlyphPlayState;
+    const greens = glyph.prepareState!(mod, fresh, {
+      hardMode: false,
+      mode: 'practice',
+      drill: 'greens-in-3',
+    }) as GlyphPlayState;
+    expect(greens.drill).toBe('greens-in-3');
+    expect(greens.hardMode).toBe(false);
+
+    const hardOnly = glyph.prepareState!(mod, fresh, {
+      hardMode: false,
+      mode: 'practice',
+      drill: 'hard-only',
+    }) as GlyphPlayState;
+    expect(hardOnly.drill).toBe('hard-only');
+    expect(hardOnly.hardMode).toBe(true);
+
+    const dailyIgnores = glyph.prepareState!(mod, fresh, {
+      hardMode: false,
+      mode: 'daily',
+      drill: 'keyboard-only',
+    }) as GlyphPlayState;
+    expect(dailyIgnores.drill).toBeNull();
   });
 
   it('validates saves and uses a staff override for dailies', async () => {

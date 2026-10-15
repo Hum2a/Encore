@@ -14,7 +14,12 @@ import {
   isValidGuess,
 } from './dictionary/lists.js';
 import { decode, encode } from './encode.js';
-import { generateLinkedPuzzle, generatePuzzle, pickAnswers } from './generate.js';
+import {
+  generateLinkedPuzzle,
+  generatePuzzle,
+  orderEasyBandOpeners,
+  pickAnswers,
+} from './generate.js';
 import { answersShareLetter, pickLinkedAnswers, sharedLetters } from './linked-answers.js';
 import {
   createGlyphModule,
@@ -447,7 +452,7 @@ describe('practice drills (P02)', () => {
 });
 
 describe('modules', () => {
-  it('exposes eight distinct preset modules', () => {
+  it('exposes eight distinct preset modules plus Scaffold sibling', () => {
     expect(GLYPH_GAME_IDS).toEqual([
       'glyph',
       'glyph-duo',
@@ -462,6 +467,8 @@ describe('modules', () => {
       expect(isGlyphGameId(id)).toBe(true);
       expect(GLYPH_MODULES[id as keyof typeof GLYPH_MODULES].id).toBe(id);
     }
+    expect(GLYPH_MODULES['glyph-scaffold'].id).toBe('glyph-scaffold');
+    expect(isGlyphGameId('glyph-scaffold')).toBe(true);
     expect(isGlyphGameId('stitch')).toBe(false);
     expect(glyphGameModule.id).toBe('glyph');
     expect(glyphDuoGameModule.id).toBe('glyph-duo');
@@ -546,6 +553,7 @@ describe('answer chemistry', () => {
   });
 
   it('keeps classic picks byte-identical to a plain shuffle slice', () => {
+    // D04 reorder is a no-op for count === 1; classic easy secrets unchanged vs v4.
     const seed = 'glyph-chem-classic';
     const fromPick = pickAnswers(makeRng(seed), 'easy', 1);
     const expected = makeRng(seed).shuffle(answersForDifficulty('easy')).slice(0, 1);
@@ -562,6 +570,26 @@ describe('answer chemistry', () => {
     const octoB = glyphOctoGameModule.generate({ seed: 'glyph-chem-octo', difficulty: 'hard' });
     expect(octoA.puzzle.answers).toEqual(octoB.puzzle.answers);
     expect(new Set(octoA.puzzle.answers).size).toBe(8);
+  });
+});
+
+describe('easy-band opener friendliness (D04)', () => {
+  it('orders a set by ascending easy-band index', () => {
+    const band = answersForDifficulty('easy');
+    const later = band[Math.floor(band.length * 0.7)]!;
+    const earlier = band[Math.floor(band.length * 0.2)]!;
+    expect(band.indexOf(earlier)).toBeLessThan(band.indexOf(later));
+    expect(orderEasyBandOpeners([later, earlier])).toEqual([earlier, later]);
+  });
+
+  it('orders easy multi-board picks by band frequency after chemistry', () => {
+    const seed = 'glyph-d04-duo-easy';
+    const picked = pickAnswers(makeRng(seed), 'easy', 2);
+    expect(picked).toHaveLength(2);
+    expect(new Set(picked).size).toBe(2);
+    const band = answersForDifficulty('easy');
+    expect(band.indexOf(picked[0]!)).toBeLessThan(band.indexOf(picked[1]!));
+    expect(picked).toEqual(orderEasyBandOpeners(picked));
   });
 });
 
@@ -738,7 +766,7 @@ describe('validateGlyphOverride', () => {
     expect(result.ok).toBe(true);
     if (result.ok) {
       expect(result.answers).toEqual(['CRANE', 'SLATE']);
-      expect(result.encoded.startsWith('G4|5|2|7|2|')).toBe(true);
+      expect(result.encoded.startsWith(`G${GENERATOR_VERSION}|5|2|7|2|`)).toBe(true);
     }
   });
 

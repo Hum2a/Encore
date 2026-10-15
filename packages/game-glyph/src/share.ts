@@ -12,6 +12,14 @@ export function glyphShareGrid(state: GlyphPlayState): string {
     .join('\n\n');
 }
 
+/**
+ * Constraint sibling: share must never list unused (or any) constraint labels.
+ * Grid + score only - remaining facts stay private to the run.
+ */
+export function glyphShareIncludesConstraints(_state: GlyphPlayState): false {
+  return false;
+}
+
 export function glyphScoreLabel(state: GlyphPlayState): string {
   const used = state.guesses.length;
   const max = state.puzzle.maxGuesses;

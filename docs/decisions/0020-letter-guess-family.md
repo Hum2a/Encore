@@ -31,3 +31,9 @@ Third-party puzzle product names, official word lists, and trademarked greens/ye
 ## Addendum (2026-09-19)
 
 Product-owner exception to ADR 0003: analog category copy is allowed on the home family ledes (`Like Wordle`, `Like LinkedIn puzzles`). Titles stay Glyph / Glyph Duo / ... / Glyph Octo. No third-party logos, colours, official lists, or renaming our games.
+
+## Addendum (2026-10-16) - siblings, chemistry, QoL season
+
+- **Siblings:** Scaffold (seeded revealed letters, tighter budget) and Constraint (misses reveal a true constraint) are planned letter-guess siblings with their own `gameId`s. They reuse shared chrome under `apps/web/src/games/letter-guess/` and stay **beta** until the product owner takes them live. Classic Glyph presets remain the public ladder.
+- **Generator chemistry / openers:** `generatorVersion` 4 added multi-board answer chemistry (complementary letter coverage after the naive shuffle). Version 5 adds easy-band opener friendliness: after pick (+ chemistry), easy multi-board answers are stably ordered by ascending index in `answersForDifficulty('easy')`. Classic single-board secrets are unchanged (reorder no-op). Medium/hard pick order is not reordered by D04.
+- **QoL season:** board UX, share, dailies, drills, meta, and sibling work for this family is tracked in [`docs/glyph/qol-backlog.md`](../glyph/qol-backlog.md). Spec surface: [`encore-glyph-spec.md`](../../encore-glyph-spec.md).

@@ -1,5 +1,5 @@
 import { registerGame, stubGameModule, type AnyGameModule } from '@encore/engine-core';
-import { hasBetaFlag, type BetaFlagDef } from '@encore/shared';
+import { BETA_FLAGS, hasBetaFlag, type BetaFlagDef } from '@encore/shared';
 import { stitchGameModule } from '@encore/game-stitch';
 import { weaveGameModule } from '@encore/game-weave';
 import { quiltGameModule } from '@encore/game-quilt';
@@ -134,6 +134,7 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     blurb: 'Find the mystery animal. Every guess reveals a shared branch of its family tree.',
     status: 'live',
   },
+  // Letter-guess family: density ladder Glyph → Duo → … → Octo (home M03).
   {
     id: 'glyph',
     displayName: 'Glyph',
@@ -197,6 +198,24 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     genre: 'Letter mark',
     blurb: 'One guess marks eight hidden words at once.',
     status: 'live',
+  },
+  {
+    id: 'glyph-scaffold',
+    displayName: 'Glyph Scaffold',
+    family: 'letter-guess',
+    genre: 'Letter mark',
+    blurb: 'A few correct letters are shown up front - solve with a tighter guess budget.',
+    status: 'beta',
+    betaFlag: 'catalog.glyph',
+  },
+  {
+    id: 'glyph-constraint',
+    displayName: 'Glyph Constraint',
+    family: 'letter-guess',
+    genre: 'Letter mark',
+    blurb: 'Classic letter marks - each miss also reveals a true constraint about the answer.',
+    status: 'beta',
+    betaFlag: 'catalog.glyph',
   },
   ...summitCatalogEntries(),
   {
@@ -303,6 +322,10 @@ export function isCatalogEntryUnlocked(
 ): boolean {
   if (entry.status === 'live') return true;
   if (entry.status === 'beta' && entry.betaFlag) {
+    const registry = flags ?? BETA_FLAGS;
+    // Public flags (e.g. catalog.glyph) unlock beta siblings for everyone.
+    const def = registry.find((f) => f.id === entry.betaFlag);
+    if (def?.status === 'public') return true;
     return hasBetaFlag(isBetaTester, entry.betaFlag, flags);
   }
   return false;
