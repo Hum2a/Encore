@@ -1266,3 +1266,29 @@ was isolated after an editing-triggered Vite restart reset its first attempt.
 Content check reports 0 writes and 37 unchanged frozen artifacts. Changed-file
 formatting, rules/ignore/version checks and lint pass (0 errors, the existing
 home `iso` hook dependency warning). No commits, shared migrations or deployment.
+
+## S13 release operations (2026-10-15)
+
+The product owner authorized commit, migrations on all environments and
+deployment. Release commit: `b8e4398` (`summit/v12-feedback`). Local migrated
+0015-0019, staging's existing 0019 was confirmed and its RLS reapplied, and
+production migrated 0019 before activating the uploaded release. All three
+databases are current through 0019 with forced RLS on every public table.
+
+Live Worker versions (100% traffic, tag `summit-b8e4398`):
+
+- Staging: `2c1085a8-ca5b-45b6-8651-f3e564d9c7a4`,
+  <https://staging.encore.casa>.
+- Production: `4d66c34e-b935-4b5c-9fd6-da0ee0936d3c`,
+  <https://encore.casa>.
+
+The full unit suite passes under Node 22.23.3: 158 files, 1,321 passed and four
+skipped. API tests (100), RLS tests (16), typecheck, lint, changed-file format,
+drift checks and both Worker packaging dry runs pass. The real workspace
+Vite 6.4.3 release build is 2,192/2,200 KB main; Summit is 511,580 raw /
+150,641 gzip bytes under the unchanged 680,000 / 170,000 budget. Live smoke
+checks on both environments verify health, current release HTML, byte-matched
+scripts/pools, all tier boards and actual Gen 1/3/4 browser battle starts.
+Existing variables and secrets were preserved. Optional server verification
+remains off; paid verification, longer daily indexes and real-device checks
+remain owner work.

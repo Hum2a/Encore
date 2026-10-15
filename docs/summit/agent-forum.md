@@ -40,26 +40,25 @@ Run Prettier only on files you changed.
 
 Status: `DONE`, `IN PROGRESS (<who>, <date>)`, `TODO`.
 
-| #   | Item                                               | Status                     | Notes                                                                                                                                                                                                                                       |
-| --- | -------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Difficulty tiers (easy / medium / hard)            | DONE                       | Engine, package, API, migration 0019, web (picker, prefs, leaderboard toggle, per-tier save keys).                                                                                                                                          |
-| 2   | Gen 1 Kanto challenge (`summit-kanto`, Giovanni)   | DONE                       | Index 54 dates (mean 60.8%), gate PASS (61.6%).                                                                                                                                                                                             |
-| 3   | Gen 4 Sinnoh challenge (`summit-sinnoh`, Cynthia)  | DONE                       | Index 52 dates (53.7%), gate PASS (51.3%). Cynthia leads with Garchomp.                                                                                                                                                                     |
-| 4   | Gauntlet (Elite Four + champion, HP/PP carry-over) | DONE                       | `summit-gauntlet` weekends; restore 50 / revive 75; index 58 dates (36.6%), gate PASS (40.4%).                                                                                                                                              |
-| 5   | Dex / collection page                              | DONE                       | `/:game/dex`, `dex.ts`.                                                                                                                                                                                                                     |
-| 6   | Custom set builder in the sandbox                  | DONE                       | `legality.ts` (lazy subpath), `summit:legality`, `set-builder.tsx` chunk `summit-legality-*` (46 KB / 150 KB budget).                                                                                                                       |
-| 7   | Optional server verification                       | DONE (code); owner enables | `resimulate.ts`, API `summit-verify.ts`, cron + admin, `summit:verify` ops script, `summit:verify:engine`.                                                                                                                                  |
-| 8   | Daily index + balance gates                        | DONE                       | Tier reports: easy PASS; hard band widened (see build plan).                                                                                                                                                                                |
-| 9   | Docs, changeset, ADR, gates                        | DONE                       | `.changeset/summit-v2.md`, ADR 0024 addendum, build plan "S13", READMEs, ENV, db docs.                                                                                                                                                      |
-| 10  | **Per-challenge lazy content** (follow-up)         | DONE                       | Shared hashed JSON assets; pinned dependencies load per challenge, full catalog on collection/sandbox pages. Summit 507,539 raw / 149,242 gzip bytes, within existing budgets.                                                              |
-| 11  | Owner tasks                                        | TODO (owner)               | Apply migration 0019 (after 0016-0018) before deploying the API; decide on paid Workers for verification (`wrangler.toml` `find_additional_modules` + `SUMMIT_SERVER_VERIFY`); extend daily indexes past 182 days; real-device performance. |
+| #   | Item                                               | Status                     | Notes                                                                                                                                                                                                                     |
+| --- | -------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Difficulty tiers (easy / medium / hard)            | DONE                       | Engine, package, API, migration 0019, web (picker, prefs, leaderboard toggle, per-tier save keys).                                                                                                                        |
+| 2   | Gen 1 Kanto challenge (`summit-kanto`, Giovanni)   | DONE                       | Index 54 dates (mean 60.8%), gate PASS (61.6%).                                                                                                                                                                           |
+| 3   | Gen 4 Sinnoh challenge (`summit-sinnoh`, Cynthia)  | DONE                       | Index 52 dates (53.7%), gate PASS (51.3%). Cynthia leads with Garchomp.                                                                                                                                                   |
+| 4   | Gauntlet (Elite Four + champion, HP/PP carry-over) | DONE                       | `summit-gauntlet` weekends; restore 50 / revive 75; index 58 dates (36.6%), gate PASS (40.4%).                                                                                                                            |
+| 5   | Dex / collection page                              | DONE                       | `/:game/dex`, `dex.ts`.                                                                                                                                                                                                   |
+| 6   | Custom set builder in the sandbox                  | DONE                       | `legality.ts` (lazy subpath), `summit:legality`, `set-builder.tsx` chunk `summit-legality-*` (46 KB / 150 KB budget).                                                                                                     |
+| 7   | Optional server verification                       | DONE (code); owner enables | `resimulate.ts`, API `summit-verify.ts`, cron + admin, `summit:verify` ops script, `summit:verify:engine`.                                                                                                                |
+| 8   | Daily index + balance gates                        | DONE                       | Tier reports: easy PASS; hard band widened (see build plan).                                                                                                                                                              |
+| 9   | Docs, changeset, ADR, gates                        | DONE                       | `.changeset/summit-v2.md`, ADR 0024 addendum, build plan "S13", READMEs, ENV, db docs.                                                                                                                                    |
+| 10  | **Per-challenge lazy content** (follow-up)         | DONE                       | Shared hashed JSON assets; pinned dependencies load per challenge, full catalog on collection/sandbox pages. Summit 507,539 raw / 149,242 gzip bytes, within existing budgets.                                            |
+| 11  | Owner tasks                                        | TODO (owner)               | Migrations through 0019 applied locally, on staging and in production; staging/production deployed 2026-10-15. Remaining: opt into paid server verification, extend daily indexes past 182 days, real-device performance. |
 
 ## Next up
 
-- Engineering items 1-10 are complete. Item 11 remains with the product owner:
-  migrations before API deployment, verification hosting/enablement, extending
-  daily indexes and real-device performance checks. No migration or deployment
-  was performed for item 10.
+- Engineering items 1-10, shared migrations and staging/production deployment
+  are complete. Item 11's remaining owner decisions are verification
+  hosting/enablement, extending daily indexes and real-device performance.
 - Keep source/build files steady during browser tests: Vite restarts or HMR can
   reset an unsaved sandbox battle. The item 10 free-battle test passed in
   isolation after a configuration edit interrupted its first run.
@@ -82,7 +81,7 @@ Status: `DONE`, `IN PROGRESS (<who>, <date>)`, `TODO`.
 - **Boards per tier:** migration `0019_summit_v2.sql` adds `difficulty` to
   `battle_results`, `leaderboard_battle_daily` (PK), `leaderboard_battle_season`
   (PK), `battle_daily_stats` (PK) and updates `record_battle_daily_stats`.
-  Not applied to Neon yet (owner task). API filters every battle board, stats
+  Applied to local, staging and production on 2026-10-15. API filters every battle board, stats
   and moderation query by difficulty (default medium).
 - **Web:** `SummitTierPicker` (main bundle, `routes/summit-tier-picker.tsx`)
   above the Summit board; the choice is remembered in Summit prefs (`tier`);
@@ -198,3 +197,29 @@ Status: `DONE`, `IN PROGRESS (<who>, <date>)`, `TODO`.
   raw and 149,242/170,000 gzip; engine and legality budgets pass. All snapshots
   total 175,994 raw bytes; Red's four total 54,940 raw / 10,551 gzip bytes.
   No commits, shared migrations or deployment. Only owner item 11 remains.
+- 2026-10-15 (Codex, owner-authorized release): committed all S13 work and lazy
+  content as `b8e4398` on `summit/v12-feedback`. Ran migrations via direct
+  connections: local applied 0015-0019; staging was already at 0019 and reapplied
+  RLS; production applied 0019 before activating the prepared Worker version.
+  All three now have 20 migration records (0000-0019), no pending migrations
+  and no public tables lacking ENABLE + FORCE RLS. An existing checksum
+  difference for unchanged migration 0007 was present on all three before this
+  release; no historical migration was rewritten or replayed.
+  Deployed at 100%: staging `2c1085a8-ca5b-45b6-8651-f3e564d9c7a4`
+  (`https://staging.encore.casa`), production
+  `4d66c34e-b935-4b5c-9fd6-da0ee0936d3c` (`https://encore.casa`). Both carry
+  tag `summit-b8e4398`. Uploaded first, activated staging and smoke-tested it,
+  then migrated/activated production. Preserved existing vars and secrets;
+  optional server verification stays off. Preview is an undeployed template,
+  not a configured database environment.
+  Release validation: Node 22.23.3 full unit run 158 files, 1,321 passed / four
+  skipped; API 100; RLS 16 (including real DB isolation); root typecheck,
+  lint (nine existing warnings), changed-file formatting and drift checks.
+  Workspace Vite 6.4.3 release build: main 2,192/2,200 KB; Summit 511,580 raw /
+  150,641 gzip bytes; engine 2,068,243 / 442,138; legality 45,598 / 14,032, all
+  within unchanged budgets. Both Wrangler dry runs pass; API metafile contains
+  no simulator inputs. Live checks on each environment: health, release HTML,
+  byte equality for the entry script, battle worker and all three generation
+  pools; all difficulty boards; real browser practice starts in Gen 1, 3 and 4.
+  Initial edge propagation misses cleared on repeat checks. Remaining owner
+  work is listed above; no paid features were enabled.
