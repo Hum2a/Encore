@@ -22,6 +22,8 @@ export interface ResultSheetProps {
   /** Hall of Fame ceremony (wins); sits beside the summary on desktop. */
   hofSlot?: ReactNode;
   practice?: boolean;
+  /** Best Battle Score on this challenge before this result (local HoF). `null` = first win. */
+  priorChallengeBest?: number | null;
   onShare?: () => void;
   /** Share or save the result card image. */
   onShareImage?: () => void;
@@ -49,11 +51,89 @@ const TITLES: Record<ResultOutcome, (trainer: string, forfeited: boolean) => str
   void: () => 'Battle voided',
 };
 
+type ResultAction = { key: string; label: string; onClick: () => void; primary?: boolean };
+
+function challengeBestCopy(
+  score: number,
+  prior: number | null | undefined,
+  outcome: ResultOutcome,
+): string | null {
+  if (prior === undefined) return null;
+  if (prior === null) {
+    return outcome === 'won' ? 'First win on this challenge in your Hall of Fame.' : null;
+  }
+  if (outcome === 'won') {
+    if (score > prior) {
+      return `New best on this challenge: ${score} (+${score - prior} vs your previous ${prior}).`;
+    }
+    if (score === prior) {
+      return `Tied your best on this challenge (${prior}).`;
+    }
+    return `Your best on this challenge is ${prior} (${prior - score} above this run).`;
+  }
+  return `Your best on this challenge is ${prior}.`;
+}
+
+function buildActions(props: ResultSheetProps, voided: boolean): {
+  primary: ResultAction[];
+  secondary: ResultAction[];
+} {
+  const primary: ResultAction[] = [];
+  const secondary: ResultAction[] = [];
+  const push = (action: ResultAction, bucket: 'primary' | 'secondary') => {
+    (bucket === 'primary' ? primary : secondary).push(action);
+  };
+
+  if (!voided && props.onShare) {
+    push({ key: 'copy', label: 'Copy result', onClick: props.onShare, primary: true }, 'primary');
+  }
+  if (!voided && props.onReplay) {
+    push({ key: 'replay', label: 'View replay', onClick: props.onReplay, primary: true }, 'primary');
+  }
+  if (props.onNewBattle) {
+    push(
+      { key: 'new', label: 'New practice battle', onClick: props.onNewBattle, primary: true },
+      'primary',
+    );
+  }
+  if (props.onUndo) {
+    push({ key: 'undo', label: 'Undo last turn', onClick: props.onUndo, primary: true }, 'primary');
+  }
+
+  if (!voided && props.onShareImage) {
+    push({ key: 'image', label: 'Share image', onClick: props.onShareImage }, 'secondary');
+  }
+  if (props.onPractice) {
+    push({ key: 'practice', label: "Practice today's six", onClick: props.onPractice }, 'secondary');
+  }
+  if (!voided && props.onChallenge) {
+    push(
+      { key: 'challenge', label: 'Challenge a friend', onClick: props.onChallenge },
+      'secondary',
+    );
+  }
+  if (!voided && props.onShareReplay) {
+    push({ key: 'replay-link', label: 'Copy replay link', onClick: props.onShareReplay }, 'secondary');
+  }
+  if (!voided && props.onReport) {
+    push({ key: 'report', label: 'Battle report', onClick: props.onReport }, 'secondary');
+  }
+  if (props.onHome) {
+    push({ key: 'home', label: 'Back to home', onClick: props.onHome }, 'secondary');
+  }
+
+  primary.push({ key: 'close', label: 'Close', onClick: props.onClose });
+
+  return { primary, secondary };
+}
+
 export function ResultSheet(props: ResultSheetProps) {
-  const { open, outcome, forfeited, trainerName, score, streak } = props;
+  const { open, outcome, forfeited, trainerName, score, streak, priorChallengeBest } = props;
   if (!open) return null;
   const voided = outcome === 'void';
   const hasHof = Boolean(props.hofSlot);
+  const vsBest = score ? challengeBestCopy(score.score, priorChallengeBest, outcome) : null;
+  const { primary, secondary } = buildActions(props, voided);
   return (
     <div className="encore-sheet-backdrop summit-sheet-backdrop">
       <div
@@ -106,6 +186,11 @@ export function ResultSheet(props: ResultSheetProps) {
                 </div>
               ) : null}
             </div>
+            {vsBest ? (
+              <p className="summit-result__vs-best" role="status">
+                {vsBest}
+              </p>
+            ) : null}
             {score ? (
               <details className="summit-result__breakdown">
                 <summary className="encore-focus-ring">Score breakdown</summary>
@@ -116,103 +201,33 @@ export function ResultSheet(props: ResultSheetProps) {
           </div>
         )}
         <div className="summit-result__actions">
-          {props.onShare && !voided ? (
+          {primary.map((action) => (
             <button
+              key={action.key}
               type="button"
-              className="summit-button encore-focus-ring"
-              onClick={props.onShare}
+              className={`summit-button encore-focus-ring${action.primary ? '' : ' summit-button--quiet'}`}
+              onClick={action.onClick}
             >
-              Share
+              {action.label}
             </button>
+          ))}
+          {secondary.length ? (
+            <details className="summit-result__more">
+              <summary className="summit-button summit-button--quiet encore-focus-ring">More</summary>
+              <div className="summit-result__more-actions">
+                {secondary.map((action) => (
+                  <button
+                    key={action.key}
+                    type="button"
+                    className="summit-button summit-button--quiet encore-focus-ring"
+                    onClick={action.onClick}
+                  >
+                    {action.label}
+                  </button>
+                ))}
+              </div>
+            </details>
           ) : null}
-          {props.onShareImage && !voided ? (
-            <button
-              type="button"
-              className="summit-button summit-button--quiet encore-focus-ring"
-              onClick={props.onShareImage}
-            >
-              Share image
-            </button>
-          ) : null}
-          {props.onReplay && !voided ? (
-            <button
-              type="button"
-              className="summit-button summit-button--quiet encore-focus-ring"
-              onClick={props.onReplay}
-            >
-              View replay
-            </button>
-          ) : null}
-          {props.onPractice ? (
-            <button
-              type="button"
-              className="summit-button summit-button--quiet encore-focus-ring"
-              onClick={props.onPractice}
-            >
-              Practice today's six
-            </button>
-          ) : null}
-          {props.onChallenge && !voided ? (
-            <button
-              type="button"
-              className="summit-button summit-button--quiet encore-focus-ring"
-              onClick={props.onChallenge}
-            >
-              Challenge a friend
-            </button>
-          ) : null}
-          {props.onShareReplay && !voided ? (
-            <button
-              type="button"
-              className="summit-button summit-button--quiet encore-focus-ring"
-              onClick={props.onShareReplay}
-            >
-              Copy replay link
-            </button>
-          ) : null}
-          {props.onReport && !voided ? (
-            <button
-              type="button"
-              className="summit-button summit-button--quiet encore-focus-ring"
-              onClick={props.onReport}
-            >
-              Battle report
-            </button>
-          ) : null}
-          {props.onUndo ? (
-            <button
-              type="button"
-              className="summit-button summit-button--quiet encore-focus-ring"
-              onClick={props.onUndo}
-            >
-              Undo last turn
-            </button>
-          ) : null}
-          {props.onNewBattle ? (
-            <button
-              type="button"
-              className="summit-button summit-button--quiet encore-focus-ring"
-              onClick={props.onNewBattle}
-            >
-              New practice battle
-            </button>
-          ) : null}
-          {props.onHome ? (
-            <button
-              type="button"
-              className="summit-button summit-button--quiet encore-focus-ring"
-              onClick={props.onHome}
-            >
-              Back to home
-            </button>
-          ) : null}
-          <button
-            type="button"
-            className="summit-button summit-button--quiet encore-focus-ring"
-            onClick={props.onClose}
-          >
-            Close
-          </button>
         </div>
       </div>
     </div>

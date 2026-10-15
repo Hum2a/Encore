@@ -49,7 +49,7 @@ import { SummitHub } from './summit-hub.js';
 import { useBattle } from './use-battle.js';
 import { useBattleFeedback } from './use-battle-feedback.js';
 import { HallOfFameParade } from './hall-of-fame.js';
-import { loadHallOfFame, recordHallOfFame } from './hall-of-fame-store.js';
+import { bestScoreForChallenge, loadHallOfFame, recordHallOfFame } from './hall-of-fame-store.js';
 import { recordLocalBadges } from './badges-store.js';
 
 type Pip = 'standing' | 'down' | 'unknown';
@@ -143,6 +143,10 @@ function SummitBoardInner(props: GameBoardProps) {
   // also enter the Hall of Fame (and get the parade).
   const phaseRef = useRef(playState.phase);
   const [freshWin, setFreshWin] = useState(false);
+  const [hofCeremonyKey, setHofCeremonyKey] = useState<string | null>(null);
+  const [priorChallengeBest, setPriorChallengeBest] = useState<number | null | undefined>(
+    undefined,
+  );
   const [newBadges, setNewBadges] = useState<string[]>([]);
   useEffect(() => {
     const previous = phaseRef.current;
@@ -156,8 +160,15 @@ function SummitBoardInner(props: GameBoardProps) {
       wonAt: new Date().toISOString(),
     });
     if (entry) {
+      setPriorChallengeBest(
+        bestScoreForChallenge(
+          loadHallOfFame().filter((e) => e.challengeId === entry.challengeId),
+          entry.challengeId,
+        ),
+      );
       recordHallOfFame(entry);
       setFreshWin(true);
+      setHofCeremonyKey(entry.id);
     }
     // Official results earn badges (the server awards signed-in players too).
     const result = resultFromState(playState);
@@ -233,6 +244,13 @@ function SummitBoardInner(props: GameBoardProps) {
 
   const result = resultFromState(playState);
   const score = result ? battleScore(result) : null;
+  const challengeId = playState.puzzle?.challengeId;
+  const challengeBestForSheet =
+    priorChallengeBest !== undefined
+      ? priorChallengeBest
+      : challengeId
+        ? bestScoreForChallenge(loadHallOfFame(), challengeId)
+        : undefined;
   const last = playState.turns[playState.turns.length - 1]?.snapshot ?? battle.snapshot;
   const pips = (side: 'p' | 'r'): Pip[] =>
     (last?.[side] ?? []).map((mon) => (mon.fainted ? 'down' : 'standing'));
@@ -484,6 +502,9 @@ function SummitBoardInner(props: GameBoardProps) {
         turns={result?.turns ?? last?.turn ?? 0}
         score={score}
         streak={null}
+        {...(challengeBestForSheet !== undefined
+          ? { priorChallengeBest: challengeBestForSheet }
+          : {})}
         rankSlot={
           <>
             {newBadges.length ? (
@@ -517,6 +538,11 @@ function SummitBoardInner(props: GameBoardProps) {
                   team={parade}
                   animate={freshWin && prefs.animations}
                   galleryTo={`/${gameId}/hall-of-fame`}
+                  score={score?.score}
+                  turns={result?.turns}
+                  left={result?.left}
+                  teamSize={battlePuzzle(playState).teamSetIds.length}
+                  {...(hofCeremonyKey && freshWin ? { ceremonyKey: hofCeremonyKey } : {})}
                 />
               ),
             }

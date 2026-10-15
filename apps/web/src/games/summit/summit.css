@@ -483,8 +483,31 @@
 .summit-result__actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem;
   margin-top: 1rem;
+}
+.summit-result__more {
+  margin: 0;
+}
+.summit-result__more > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.summit-result__more > summary::-webkit-details-marker {
+  display: none;
+}
+.summit-result__more-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.summit-result__vs-best {
+  margin: 0.75rem 0 0;
+  font-size: 0.92rem;
+  color: var(--encore-ink-muted, #5a6278);
+  line-height: 1.4;
 }
 
 /* Team cards */
@@ -1244,6 +1267,39 @@
   color: #c9cee0;
   font-size: 0.82rem;
   line-height: 1.35;
+}
+.summit-hof-parade__plaque {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem 1.1rem;
+  margin: 0.15rem 0 0.25rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgb(244 196 74 / 0.45);
+  background: rgb(8 12 28 / 0.55);
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+.summit-hof-parade__plaque div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+.summit-hof-parade__plaque dt {
+  margin: 0;
+  color: var(--hof-gold);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.62rem;
+}
+.summit-hof-parade__plaque dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--hof-ink);
 }
 .summit-hof-parade__line {
   display: flex;

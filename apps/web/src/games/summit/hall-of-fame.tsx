@@ -23,6 +23,19 @@ function label(entry: HallOfFameEntry): string {
 
 const HOF_CONFETTI = ['#f4c44a', '#fff8dc', '#ffffff', '#9ad0ff', '#e8b86d', '#c9a227'];
 
+/** Fresh-win ceremony keys that already fired confetti (survives parade remounts). */
+const hofConfettiFired = new Set<string>();
+
+/** @internal Vitest only */
+export function resetHofConfettiForTests(): void {
+  hofConfettiFired.clear();
+}
+
+/** @internal Vitest only */
+export function hofConfettiKeysForTests(): readonly string[] {
+  return [...hofConfettiFired];
+}
+
 /** Gold-and-star confetti from the ceremony panel (skipped under reduced motion). */
 function fireHallOfFameConfetti(root: HTMLElement | null): void {
   if (!root || prefersReducedMotion()) return;
@@ -72,19 +85,34 @@ export function HallOfFameParade({
   team,
   animate,
   galleryTo,
+  score,
+  turns,
+  left,
+  teamSize,
+  ceremonyKey,
 }: {
   team: Array<{ species: string; lead: boolean }>;
   animate: boolean;
   /** Link to the personal Hall of Fame gallery. */
   galleryTo?: string;
+  score?: number;
+  turns?: number;
+  left?: number;
+  /** Party size for flawless (all six left). */
+  teamSize?: number;
+  /** When set with `animate`, confetti runs once per key for this page load. */
+  ceremonyKey?: string;
 }) {
   const { slots } = useSkin();
   const rootRef = useRef<HTMLDivElement>(null);
+  const flawless =
+    typeof left === 'number' && typeof teamSize === 'number' && teamSize > 0 && left === teamSize;
 
   useEffect(() => {
-    if (!animate) return;
+    if (!animate || !ceremonyKey || hofConfettiFired.has(ceremonyKey)) return;
+    hofConfettiFired.add(ceremonyKey);
     fireHallOfFameConfetti(rootRef.current);
-  }, [animate]);
+  }, [animate, ceremonyKey]);
 
   return (
     <div
@@ -96,6 +124,26 @@ export function HallOfFameParade({
         <p className="summit-hof-parade__eyebrow">Champion recorded</p>
         <p className="summit-hof-parade__title">Hall of Fame</p>
         <p className="summit-hof-parade__sub">Your team takes its place among the champions.</p>
+        {typeof score === 'number' ? (
+          <dl className="summit-hof-parade__plaque" aria-label="This win">
+            <div>
+              <dt>Score</dt>
+              <dd>{score}</dd>
+            </div>
+            {typeof turns === 'number' ? (
+              <div>
+                <dt>Turns</dt>
+                <dd>{turns}</dd>
+              </div>
+            ) : null}
+            {flawless ? (
+              <div>
+                <dt>Flawless</dt>
+                <dd>Yes</dd>
+              </div>
+            ) : null}
+          </dl>
+        ) : null}
         <ol
           className="summit-hof-parade__line"
           aria-label="Entered the Hall of Fame"

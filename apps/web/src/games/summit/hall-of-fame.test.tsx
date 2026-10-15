@@ -18,6 +18,7 @@ vi.mock('@encore/game-summit', async (original) => ({
 }));
 const db = vi.hoisted(() => ({ listAllPlayStates: vi.fn(async () => [] as unknown[]) }));
 vi.mock('../../lib/play-state-db.js', () => db);
+vi.mock('canvas-confetti', () => ({ default: vi.fn() }));
 
 // In-memory storage: Node's own localStorage global can shadow jsdom's.
 const memory = new Map<string, string>();
@@ -29,7 +30,8 @@ vi.stubGlobal('localStorage', {
 });
 
 const store = await import('./hall-of-fame-store.js');
-const { HallOfFameParade, SummitHallOfFame } = await import('./hall-of-fame.js');
+const { HallOfFameParade, SummitHallOfFame, hofConfettiKeysForTests, resetHofConfettiForTests } =
+  await import('./hall-of-fame.js');
 const { SummitSkinProvider } = await import('./slots/index.js');
 const { entryTeam } = store;
 const { summitGameModule } = await import('@encore/game-summit');
@@ -52,7 +54,10 @@ const entry = (id: string, day: string | null, wonAt: string): HallOfFameEntry =
   wonAt,
 });
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => {
+  localStorage.clear();
+  resetHofConfettiForTests();
+});
 afterEach(() => vi.clearAllMocks());
 
 describe('Hall of Fame store', () => {
@@ -146,6 +151,53 @@ describe('Hall of Fame parade', () => {
     container.remove();
   });
 
+  it('shows score and turns on the parade plaque', async () => {
+    const team = [{ species: 'Tyranitar', lead: true }];
+    await act(async () => {
+      root.render(
+        <MemoryRouter>
+          <SummitSkinProvider>
+            <HallOfFameParade
+              team={team}
+              animate={false}
+              score={880}
+              turns={14}
+              left={6}
+              teamSize={6}
+            />
+          </SummitSkinProvider>
+        </MemoryRouter>,
+      );
+    });
+    const plaque = container.querySelector('.summit-hof-parade__plaque');
+    expect(plaque?.textContent).toContain('880');
+    expect(plaque?.textContent).toContain('14');
+    expect(plaque?.textContent).toContain('Flawless');
+  });
+
+  it('marks a ceremony key once across parade remounts', async () => {
+    const team = [{ species: 'Tyranitar', lead: true }];
+    const parade = (
+      <MemoryRouter>
+        <SummitSkinProvider>
+          <HallOfFameParade team={team} animate ceremonyKey="win-a" />
+        </SummitSkinProvider>
+      </MemoryRouter>
+    );
+    await act(async () => {
+      root.render(parade);
+    });
+    expect(hofConfettiKeysForTests()).toEqual(['win-a']);
+    await act(async () => {
+      root.render(null);
+      root.render(parade);
+    });
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    expect(hofConfettiKeysForTests()).toEqual(['win-a']);
+  });
+
   it('renders a horizontal ceremony with lead first', async () => {
     const team = [
       { species: 'Tyranitar', lead: true },
@@ -169,6 +221,13 @@ describe('Hall of Fame parade', () => {
 });
 
 describe('Hall of Fame helpers', () => {
+  it('finds the best score for a challenge', () => {
+    const a = entry('a', '2026-11-01', '2026-11-01T00:00:00Z');
+    const b = { ...entry('b', '2026-11-02', '2026-11-02T00:00:00Z'), score: 910 };
+    expect(store.bestScoreForChallenge([a, b], puzzle.challengeId)).toBe(910);
+    expect(store.bestScoreForChallenge([a], 'other-challenge')).toBeNull();
+  });
+
   it('frames wins by score and sums the headline stats', () => {
     expect(store.trophyTier(950)).toBe('gold');
     expect(store.trophyTier(700)).toBe('silver');

@@ -115,6 +115,19 @@ export interface HallOfFameStats {
   challenges: number;
 }
 
+/** Best Battle Score recorded for a challenge on this device (local HoF). */
+export function bestScoreForChallenge(
+  entries: readonly HallOfFameEntry[],
+  challengeId: string,
+): number | null {
+  let best: number | null = null;
+  for (const e of entries) {
+    if (e.challengeId !== challengeId) continue;
+    if (best === null || e.score > best) best = e.score;
+  }
+  return best;
+}
+
 /** Headline numbers for the Hall of Fame. */
 export function hallOfFameStats(entries: readonly HallOfFameEntry[]): HallOfFameStats {
   return {
