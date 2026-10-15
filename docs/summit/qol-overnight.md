@@ -40,3 +40,4 @@ Claim details live in [qol-backlog.md](qol-backlog.md).
 - 2026-10-16 (manager): Settings merged (`2f67fc3` -> `e0e605d`) after result-sheet conflict resolve. B03 B04 S02-S06 S08 M05 DONE. Wave 2 focused Vitest 16/16 green.
 - 2026-10-16 (manager): Launching Wave 3: GauntletReplay, A11yLayout, Rules, DelightRemain.
 - Wave 3 agent ids: GauntletReplay `98ab07a1-7c8f-4438-bdc8-93e74438d73d`, A11yLayout `f4e8f13d-67ef-4152-9c21-9f24a65d82b0`, Rules `7f382daf-a5f7-4121-84fd-d1a567b2cef0`, DelightRemain `a7513f7e-d56a-473f-a19b-ca38352022ae`.
+- 2026-10-16 (manager): DelightRemain merged (`abd1ffc` -> `bbe5783`). Z01-Z03 B10 R03-R05 R08 X06 S07(gated) DONE. Awaiting Gauntlet / A11y / Rules.

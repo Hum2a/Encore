@@ -53,7 +53,7 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | B07 | Inline “why can’t I switch?” when S / Pokémon is disabled                                    | S    | DONE   | switchDisabledHint                                                    |
 | B08 | Forced-switch UX: highlight fainted, focus first healthy, no Esc when forced                 | M    | DONE   | Merged `1cbc814`                                                      |
 | B09 | Give-up confirm shows streak risk on official                                                | S    | DONE   | Official streak copy                                                  |
-| B10 | Dense-turn one-liner above the text box                                                      | M    | CLAIMED | Wave 3 DelightRemain                                                  |
+| B10 | Dense-turn one-liner above the text box                                                      | M    | DONE   | Merged `bbe5783`                                                      |
 | B11 | Compact damage range under move name when forecast pref on                                   | S    | DONE   | Merged `1cbc814`                                                      |
 | B12 | Speed / outspeed callout after each switch-in                                                | M    | DONE   | Merged `1cbc814`                                                      |
 | B13 | Sticky status / weather / terrain / screens chip row                                         | M    | DONE   | Merged `1cbc814` - field chips row                                    |
@@ -94,12 +94,12 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | --- | -------------------------------------------------------------------- | ---- | ------ | ------------------------------------------ |
 | R01 | Result sheet: primary actions first; secondary under More            | M    | DONE   | Merged `d2b7aaa` / `915eebb`               |
 | R02 | One-tap copy result as plain text                                    | S    | DONE   | Copy result via onShare                    |
-| R03 | Share image: pick background / skin / shiny before export            | M    | CLAIMED | Wave 3 DelightRemain                       |
-| R04 | Challenge-a-friend: editable beat score + link preview               | S    | CLAIMED | Wave 3 DelightRemain                       |
-| R05 | After win: “Play another live challenge” carousel                    | S    | CLAIMED | Wave 3 DelightRemain                       |
+| R03 | Share image: pick background / skin / shiny before export            | M    | DONE   | Merged `bbe5783`                           |
+| R04 | Challenge-a-friend: editable beat score + link preview               | S    | DONE   | Merged `bbe5783`                           |
+| R05 | After win: “Play another live challenge” carousel                    | S    | DONE   | Merged `bbe5783`                           |
 | R06 | HoF parade shows score / turns / flawless on the plaque              | S    | DONE   | Merged `d2b7aaa`                           |
 | R07 | Result “vs your best on this challenge”                              | S    | DONE   | Local HoF only for now                     |
-| R08 | Friends leaderboard empty state with how-friends works               | S    | CLAIMED | Wave 3 DelightRemain                       |
+| R08 | Friends leaderboard empty state with how-friends works               | S    | DONE   | Merged `bbe5783`                           |
 
 ### Gauntlet / replay gaps
 
@@ -128,7 +128,7 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | X03 | Archive: tier filter + clearer void vs unfinished legend             | S    | DONE   | Merged `752b2f6`                           |
 | X04 | Sandbox: save named teams locally                                    | M    | DONE   | Local only, never post                     |
 | X05 | Sandbox: Showdown paste import/export beyond Gen 3 custom            | L    | TODO   | Stretch / parked overnight                 |
-| X06 | Sandbox: fight today’s trainer with sandbox team (practice)          | M    | CLAIMED | Wave 3 DelightRemain                       |
+| X06 | Sandbox: fight today’s trainer with sandbox team (practice)          | M    | DONE   | Merged `bbe5783` - practice only           |
 | X07 | Catalogue trials: cleared / best score on cards                      | S    | DONE   | Merged `752b2f6`                           |
 
 ### Mobile / a11y / performance
@@ -154,7 +154,7 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | S04 | One-time coach cost tip (don’t show again)                           | S    | DONE   | Merged `e0e605d` / board wire              |
 | S05 | Two-tab lock: “Take over this tab”                                   | M    | DONE   | Merged `e0e605d` - battle-lock.ts          |
 | S06 | Voided attempt: clearer next steps                                   | S    | DONE   | Merged `e0e605d` + void steps list         |
-| S07 | Player-visible “verified” badge when server verify is on             | M    | CLAIMED | Wave 3 DelightRemain - gated UI only       |
+| S07 | Player-visible “verified” badge when server verify is on             | M    | DONE   | Gated UI merged `bbe5783`; verify still off |
 | S08 | First-time tier switch blurb (same six; AI / levels change)          | S    | DONE   | Merged `e0e605d`                           |
 
 ### Rules clarity
@@ -171,9 +171,9 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 
 | Id  | Item                                                                 | Size | Status | Notes                                      |
 | --- | -------------------------------------------------------------------- | ---- | ------ | ------------------------------------------ |
-| Z01 | Optional typewriter-off even at 1×                                   | S    | CLAIMED | Wave 3 DelightRemain                       |
-| Z02 | Victory / defeat sting tied to sound pref                            | S    | CLAIMED | Wave 3 DelightRemain                       |
-| Z03 | Lead crown / ball shake on switch-in                                 | S    | CLAIMED | Wave 3 DelightRemain                       |
+| Z01 | Optional typewriter-off even at 1×                                   | S    | DONE   | Merged `bbe5783`                           |
+| Z02 | Victory / defeat sting tied to sound pref                            | S    | DONE   | Merged `bbe5783`                           |
+| Z03 | Lead crown / ball shake on switch-in                                 | S    | DONE   | Merged `bbe5783`                           |
 | Z04 | Ensure HoF confetti fires once per fresh win only                    | S    | DONE   | Once per ceremonyKey                       |
 | Z05 | Seasonal / shiny-week home treatment (no seed changes)               | M    | TODO   | Owner design                               |
 
@@ -194,3 +194,4 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 - 2026-10-16 (manager): Wave 2 Practice merged (`752b2f6`). X01-X04 X07 DONE.
 - 2026-10-16 (manager): Wave 2 BattleDeep merged (`1cbc814`). B05 B08 B11-B14 DONE. B06 wired with panels.
 - 2026-10-16 (manager): Wave 2 Settings merged (`e0e605d`). B03 B04 S02-S06 S08 M05 DONE. Wave 2 complete.
+- 2026-10-16 (manager): Wave 3 DelightRemain merged (`bbe5783`). Z01-Z03 B10 R03-R05 R08 X06 S07(gated) DONE.
