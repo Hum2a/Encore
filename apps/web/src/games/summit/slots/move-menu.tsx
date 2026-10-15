@@ -51,10 +51,16 @@ export function MoveMenu({
     buttons.current[next]?.focus();
   };
   return (
-    <div className="summit-moves" role="group" aria-label="Moves" onKeyDown={onKeyDown}>
+    <div
+      className="summit-moves summit-touch-moves"
+      role="group"
+      aria-label="Moves"
+      onKeyDown={onKeyDown}
+    >
       {moves.map((move, idx) => {
         const eff =
           move.category !== 'Status' && effectiveness ? effectiveness(idx) : null;
+        const effKind = eff !== null ? effectClass(eff) : null;
         const effLabel = eff !== null ? effectivenessChipLabel(eff) : null;
         const stab =
           move.category !== 'Status' && moveHasStab(move.type, userTypes) ? 'STAB' : null;
@@ -68,7 +74,7 @@ export function MoveMenu({
               buttons.current[idx] = el;
             }}
             type="button"
-            className="summit-move encore-focus-ring"
+            className="summit-move summit-touch-move encore-focus-ring"
             style={{ borderColor: `var(--summit-type-${typeIconId(move.type)})` }}
             disabled={disabled || move.disabled}
             tabIndex={idx === focused ? 0 : -1}
@@ -96,11 +102,16 @@ export function MoveMenu({
             </span>
             {stab || effLabel ? (
               <span className="summit-move__chips" id={chipId}>
-                {stab ? <span className="summit-move__chip summit-move__chip--stab">{stab}</span> : null}
-                {effLabel ? (
+                {stab ? (
+                  <span className="summit-move__chip summit-move__chip--stab summit-a11y-eff summit-a11y-eff--stab">
+                    {stab}
+                  </span>
+                ) : null}
+                {effLabel && effKind ? (
                   <span
-                    className={`summit-move__chip summit-move__chip--${effectClass(eff!)}`}
+                    className={`summit-move__chip summit-move__chip--${effKind} summit-a11y-eff summit-a11y-eff--${effKind}`}
                   >
+                    <span className="summit-a11y-eff__mark" aria-hidden="true" />
                     {effLabel}
                   </span>
                 ) : null}

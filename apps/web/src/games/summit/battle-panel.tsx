@@ -9,6 +9,11 @@ import {
 } from '@encore/game-summit';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { track } from '../../lib/analytics.js';
+import {
+  engineRecoveryCopy,
+  staleChunkReloadTried,
+  turnSummaryText,
+} from './a11y-helpers.js';
 import { moveHotkeyIndex, switchDisabledHint, switchHotkeySlot } from './battle-input.js';
 import { BattleScreen } from './battle-screen.js';
 import { viewFromSnapshot } from './battle-view.js';
@@ -63,6 +68,9 @@ export function BattlePanel({
   const wide = useMediaQuery('(min-width: 72rem)');
   const logEnd = useRef<HTMLOListElement>(null);
   const [confirmGiveUp, setConfirmGiveUp] = useState(false);
+  const [logDrawerOpen, setLogDrawerOpen] = useState(false);
+  const [turnLive, setTurnLive] = useState('');
+  const lastTurnLive = useRef('');
   const view = queue.state.view ?? (snapshot ? viewFromSnapshot(snapshot) : null);
   const generation = getRuleset(context.challenge.ruleset).generation;
   const playing = queue.playing;
@@ -78,6 +86,16 @@ export function BattlePanel({
     ];
     return denseTurnLine(batch);
   }, [playing, queue.state.current, queue.state.pending]);
+  const logGroups = useMemo(() => groupLog(queue.state.log), [queue.state.log]);
+  const recovery = useMemo(() => {
+    if (!battle.fault) return null;
+    const offline =
+      typeof navigator !== 'undefined' && navigator.onLine === false;
+    return engineRecoveryCopy(battle.fault.code, {
+      offline,
+      reloadAlreadyTried: staleChunkReloadTried(),
+    });
+  }, [battle.fault]);
 
   useEffect(() => {
     const saved = collapseOpenPref(prefs, 'battleLog');
@@ -119,12 +137,22 @@ export function BattlePanel({
     wasDisabled.current = menuDisabled;
   }, [menuDisabled]);
 
-  // Keep the newest messages in view in the side log.
+  // Keep the newest messages in view in the side log / drawer.
   const logLength = queue.state.log.length;
   useEffect(() => {
     const list = logEnd.current;
-    if (list && wide) list.scrollTop = list.scrollHeight;
-  }, [logLength, wide]);
+    if (list && (wide || logDrawerOpen)) list.scrollTop = list.scrollHeight;
+  }, [logLength, wide, logDrawerOpen]);
+
+  // Screen-reader turn summary after messages for a turn have settled (M07).
+  useEffect(() => {
+    if (playing) return;
+    const text = turnSummaryText(logGroups);
+    if (text && text !== lastTurnLive.current) {
+      lastTurnLive.current = text;
+      setTurnLive(text);
+    }
+  }, [playing, logGroups]);
 
   // The battle is over once the final messages have played.
   useEffect(() => {
@@ -192,10 +220,41 @@ export function BattlePanel({
   };
 
   if (!view) {
+    const loadingFault =
+      battle.status === 'error' && battle.fault
+        ? engineRecoveryCopy(battle.fault.code, {
+            offline: typeof navigator !== 'undefined' && navigator.onLine === false,
+            reloadAlreadyTried: staleChunkReloadTried(),
+          })
+        : null;
     return (
-      <p className="summit-panel__status" role="status">
-        {battle.status === 'error' ? 'The battle could not start.' : 'Loading the battle engine…'}
-      </p>
+      <div className="summit-a11y-skeleton" role="status" aria-busy={battle.status !== 'error'}>
+        <div className="summit-a11y-skeleton__stage" aria-hidden="true" />
+        <div className="summit-a11y-skeleton__controls" aria-hidden="true" />
+        {loadingFault ? (
+          <div className="summit-notice summit-notice--error" role="alert">
+            <p>
+              <strong>{loadingFault.title}</strong> {loadingFault.body}
+            </p>
+            <button
+              type="button"
+              className="summit-button encore-focus-ring"
+              onClick={() => {
+                if (loadingFault.preferPageReload) window.location.reload();
+                else battle.reload();
+              }}
+            >
+              {loadingFault.action}
+            </button>
+          </div>
+        ) : (
+          <p className="summit-panel__status">
+            {battle.status === 'error'
+              ? 'The battle could not start.'
+              : 'Loading the battle engine…'}
+          </p>
+        )}
+      </div>
     );
   }
 
@@ -236,11 +295,20 @@ export function BattlePanel({
           {battle.notice}
         </p>
       ) : null}
-      {battle.fault ? (
+      {battle.fault && recovery ? (
         <div className="summit-notice summit-notice--error" role="alert">
-          <p>Something went wrong in the battle engine ({battle.fault.code}).</p>
-          <button type="button" className="summit-button encore-focus-ring" onClick={battle.reload}>
-            Reload battle
+          <p>
+            <strong>{recovery.title}</strong> {recovery.body}
+          </p>
+          <button
+            type="button"
+            className="summit-button encore-focus-ring"
+            onClick={() => {
+              if (recovery.preferPageReload) window.location.reload();
+              else battle.reload();
+            }}
+          >
+            {recovery.action}
           </button>
           {battle.reportProblem ? (
             <a
@@ -253,6 +321,13 @@ export function BattlePanel({
           ) : null}
         </div>
       ) : null}
+      <div
+        className="summit-a11y-turn-live summit-visually-hidden"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {turnLive}
+      </div>
       <BattleScreen
         view={view}
         location={context.location}
@@ -281,7 +356,18 @@ export function BattlePanel({
         moveEffectiveness={effectivenessFor}
         showMoveForecast={damageRanges}
       />
-      <div className="summit-panel__bar">
+      <div className="summit-panel__bar summit-touch-bar">
+        {!wide ? (
+          <button
+            type="button"
+            className="summit-button summit-button--quiet encore-focus-ring summit-log-drawer-trigger"
+            aria-expanded={logDrawerOpen}
+            aria-controls="summit-log-drawer"
+            onClick={() => setLogDrawerOpen(true)}
+          >
+            Battle log
+          </button>
+        ) : null}
         <button
           type="button"
           className="summit-button summit-button--quiet encore-focus-ring"
@@ -341,31 +427,86 @@ export function BattlePanel({
           </button>
         ) : null}
       </div>
-      <details
-        className={`summit-log${wide ? ' summit-log--side' : ''}`}
-        open={logOpen ?? wide}
-        onToggle={(event) => {
-          const open = event.currentTarget.open;
-          setLogOpen(open);
-          updatePrefs({ collapseOpen: { ...prefs.collapseOpen, battleLog: open } });
-        }}
-      >
-        <summary className="encore-focus-ring">
-          Battle log: turn {view.turn}, you {youLeft} left, {context.trainer.name} {foeLeft} left
-        </summary>
-        <ol className="summit-log__turns" ref={logEnd}>
-          {groupLog(queue.state.log).map(([turn, lines]) => (
-            <li key={turn}>
-              <span className="summit-log__turn">{turn === 0 ? 'Start' : `Turn ${turn}`}</span>
-              <ul>
-                {lines.map((line, i) => (
-                  <li key={i}>{line}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-      </details>
+      {wide ? (
+        <details
+          className="summit-log summit-log--side"
+          open={logOpen ?? true}
+          onToggle={(event) => {
+            const open = event.currentTarget.open;
+            setLogOpen(open);
+            updatePrefs({ collapseOpen: { ...prefs.collapseOpen, battleLog: open } });
+          }}
+        >
+          <summary className="encore-focus-ring">
+            Battle log: turn {view.turn}, you {youLeft} left, {context.trainer.name} {foeLeft} left
+          </summary>
+          <ol className="summit-log__turns" ref={logEnd}>
+            {logGroups.map(([turn, lines]) => (
+              <li key={turn}>
+                <span className="summit-log__turn">{turn === 0 ? 'Start' : `Turn ${turn}`}</span>
+                <ul>
+                  {lines.map((line, i) => (
+                    <li key={i}>{line}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </details>
+      ) : null}
+      {!wide && logDrawerOpen ? (
+        <div
+          className="summit-log-drawer-backdrop"
+          onClick={() => setLogDrawerOpen(false)}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') setLogDrawerOpen(false);
+          }}
+        >
+          <div
+            id="summit-log-drawer"
+            className="summit-log-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="summit-log-drawer-title"
+            onClick={(event) => event.stopPropagation()}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') {
+                event.stopPropagation();
+                setLogDrawerOpen(false);
+              }
+            }}
+          >
+            <div className="summit-log-drawer__header">
+              <h2 id="summit-log-drawer-title" className="summit-log-drawer__title">
+                Battle log
+              </h2>
+              <p className="summit-log-drawer__meta">
+                Turn {view.turn} - you {youLeft} left, {context.trainer.name} {foeLeft} left
+              </p>
+              <button
+                type="button"
+                className="summit-button summit-button--quiet encore-focus-ring"
+                autoFocus
+                onClick={() => setLogDrawerOpen(false)}
+              >
+                Close
+              </button>
+            </div>
+            <ol className="summit-log__turns summit-log-drawer__turns" ref={logEnd}>
+              {logGroups.map(([turn, lines]) => (
+                <li key={turn}>
+                  <span className="summit-log__turn">{turn === 0 ? 'Start' : `Turn ${turn}`}</span>
+                  <ul>
+                    {lines.map((line, i) => (
+                      <li key={i}>{line}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      ) : null}
       <slots.SwitchSheet
         open={switchOpen || teamOpen}
         forced={switchOpen && needSwitch}

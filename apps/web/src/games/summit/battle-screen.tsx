@@ -408,7 +408,7 @@ export function BattleScreen(props: BattleScreenProps) {
         denseLine={props.message.denseLine ?? null}
         {...(props.onAdvance ? { onAdvance: props.onAdvance } : {})}
       />
-      <div className="summit-battle__controls">
+      <div className="summit-battle__controls summit-touch-actions">
         <MoveMenu
           moves={props.moves}
           disabled={props.disabled}

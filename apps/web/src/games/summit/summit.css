@@ -1,4 +1,4 @@
-/* Summit battle UI. Every colour, size and timing comes from --summit-* tokens (skins). */
+﻿/* Summit battle UI. Every colour, size and timing comes from --summit-* tokens (skins). */
 
 .summit-root {
   font-family: var(--summit-font-ui);
@@ -3213,3 +3213,341 @@
     animation: none;
   }
 }
+/* ==========================================================================
+   Wave 3 A11yLayout (M01-M04, M06, M07) - APPEND ONLY
+   Prefixed: .summit-a11y-* / .summit-log-drawer-* / .summit-touch-*
+   ========================================================================== */
+
+/* M03: reserve stage + control height while engine / sprites load */
+.summit-a11y-skeleton {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+}
+.summit-a11y-skeleton__stage {
+  aspect-ratio: var(--summit-stage-ratio, 16 / 10);
+  min-height: 11rem;
+  border-radius: var(--summit-radius);
+  background:
+    linear-gradient(
+      110deg,
+      var(--summit-surface-raised) 0%,
+      var(--summit-surface) 40%,
+      var(--summit-surface-raised) 80%
+    );
+  background-size: 200% 100%;
+}
+.summit-a11y-skeleton__controls {
+  min-height: 9.5rem;
+  border-radius: var(--summit-radius);
+  background: var(--summit-surface-raised);
+  border: 1px dashed var(--summit-border);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .summit-a11y-skeleton__stage {
+    animation: summit-a11y-shimmer 1.4s ease-in-out infinite;
+  }
+}
+@keyframes summit-a11y-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* M01: battle log drawer below the side-log breakpoint */
+.summit-log-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  align-items: end;
+  background: color-mix(in srgb, var(--encore-ink, #1a1a1a) 35%, transparent);
+  padding: 0;
+}
+.summit-log-drawer {
+  max-height: min(72vh, 36rem);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0.85rem 1rem 1.1rem;
+  border-radius: var(--summit-radius) var(--summit-radius) 0 0;
+  background: var(--summit-surface, var(--encore-surface));
+  border: 1px solid var(--summit-border);
+  border-bottom: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.65rem;
+  box-shadow: 0 -8px 28px rgb(0 0 0 / 0.18);
+}
+.summit-log-drawer__header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem 0.75rem;
+  align-items: start;
+}
+.summit-log-drawer__title {
+  margin: 0;
+  font-family: var(--encore-font-display, var(--summit-font-display));
+  font-size: 1.15rem;
+}
+.summit-log-drawer__meta {
+  margin: 0;
+  grid-column: 1;
+  color: var(--summit-muted);
+  font-size: 0.88rem;
+}
+.summit-log-drawer__header .summit-button {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+.summit-log-drawer__turns {
+  max-height: none;
+  overflow: auto;
+  padding-bottom: 0.25rem;
+}
+@media (min-width: 40rem) {
+  .summit-log-drawer-backdrop {
+    align-items: center;
+    justify-items: center;
+    padding: 1.25rem;
+  }
+  .summit-log-drawer {
+    max-width: 28rem;
+    border-radius: var(--summit-radius);
+    border-bottom: 1px solid var(--summit-border);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .summit-log-drawer {
+    animation: summit-log-drawer-enter 180ms ease-out;
+  }
+}
+@keyframes summit-log-drawer-enter {
+  from {
+    transform: translateY(0.75rem);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* M02: larger move targets + sticky action row on short phones */
+@media (max-height: 48rem) {
+  .summit-touch-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    padding: 0.45rem 0 0.15rem;
+    margin: 0 -0.15rem;
+    background: color-mix(in srgb, var(--encore-surface, #fff) 94%, transparent);
+    backdrop-filter: blur(6px);
+  }
+  .summit-touch-moves .summit-touch-move,
+  .summit-touch-move {
+    min-height: max(3.25rem, calc(var(--summit-target, 44px) + 1rem));
+    padding: 0.65rem 0.75rem;
+  }
+  .summit-touch-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    padding-top: 0.35rem;
+    background: color-mix(in srgb, var(--encore-surface, #fff) 94%, transparent);
+  }
+}
+@media (max-width: 40rem) and (max-height: 52rem) {
+  .summit-touch-moves {
+    gap: 0.65rem;
+  }
+  .summit-touch-moves .summit-touch-move {
+    min-height: 3.5rem;
+  }
+}
+
+/* M06: colorblind-safe type patterns (hue + hatch) */
+.summit-a11y-type {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  gap: 0.25rem;
+}
+.summit-a11y-type__pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.28;
+  pointer-events: none;
+  z-index: 0;
+}
+.summit-a11y-type__label {
+  position: relative;
+  z-index: 1;
+}
+.summit-a11y-type--normal .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 3px,
+    rgb(255 255 255 / 0.45) 3px 4px
+  );
+}
+.summit-a11y-type--fire .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(
+    45deg,
+    transparent 0 4px,
+    rgb(255 255 255 / 0.5) 4px 5px
+  );
+}
+.summit-a11y-type--water .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 3px,
+    rgb(255 255 255 / 0.45) 3px 4px
+  );
+}
+.summit-a11y-type--electric .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 5px,
+    rgb(0 0 0 / 0.28) 5px 6px
+  );
+}
+.summit-a11y-type--grass .summit-a11y-type__pattern {
+  background: radial-gradient(circle at 2px 2px, rgb(255 255 255 / 0.55) 1.1px, transparent 1.3px);
+  background-size: 5px 5px;
+}
+.summit-a11y-type--ice .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 6px,
+    rgb(255 255 255 / 0.5) 6px 7px
+  );
+}
+.summit-a11y-type--fighting .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 2px,
+    rgb(0 0 0 / 0.3) 2px 3px
+  );
+}
+.summit-a11y-type--poison .summit-a11y-type__pattern {
+  background: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.5) 1px, transparent 1.2px);
+  background-size: 4px 4px;
+}
+.summit-a11y-type--ground .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 2px,
+    rgb(0 0 0 / 0.25) 2px 3px
+  );
+}
+.summit-a11y-type--flying .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(
+    25deg,
+    transparent 0 5px,
+    rgb(255 255 255 / 0.45) 5px 6px
+  );
+}
+.summit-a11y-type--psychic .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(
+    -25deg,
+    transparent 0 4px,
+    rgb(255 255 255 / 0.45) 4px 5px
+  );
+}
+.summit-a11y-type--bug .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(
+    60deg,
+    transparent 0 3px,
+    rgb(0 0 0 / 0.28) 3px 4px
+  );
+}
+.summit-a11y-type--rock .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 4px,
+    rgb(255 255 255 / 0.35) 4px 5px,
+    transparent 5px 8px,
+    rgb(0 0 0 / 0.25) 8px 9px
+  );
+}
+.summit-a11y-type--ghost .summit-a11y-type__pattern {
+  background: radial-gradient(ellipse at 30% 40%, rgb(255 255 255 / 0.35), transparent 55%);
+}
+.summit-a11y-type--dragon .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(
+    45deg,
+    transparent 0 3px,
+    rgb(255 255 255 / 0.4) 3px 4px,
+    transparent 4px 7px,
+    rgb(0 0 0 / 0.25) 7px 8px
+  );
+}
+.summit-a11y-type--dark .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 5px,
+    rgb(255 255 255 / 0.22) 5px 6px
+  );
+}
+.summit-a11y-type--steel .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 1px,
+    rgb(255 255 255 / 0.4) 1px 2px
+  );
+}
+.summit-a11y-type--fairy .summit-a11y-type__pattern {
+  background: radial-gradient(circle at 2px 2px, rgb(255 255 255 / 0.55) 1px, transparent 1.4px);
+  background-size: 6px 6px;
+}
+.summit-a11y-type--unknown .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(
+    45deg,
+    transparent 0 6px,
+    rgb(255 255 255 / 0.35) 6px 7px
+  );
+}
+
+/* M06: effectiveness marks (shape + hue) */
+.summit-a11y-eff {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+.summit-a11y-eff__mark {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+}
+.summit-a11y-eff--super .summit-a11y-eff__mark {
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.summit-a11y-eff--weak .summit-a11y-eff__mark {
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.summit-a11y-eff--none .summit-a11y-eff__mark {
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+}
+.summit-a11y-eff--normal .summit-a11y-eff__mark {
+  background: currentColor;
+  border-radius: 1px;
+}
+.summit-a11y-eff--stab .summit-a11y-eff__mark {
+  display: none;
+}
+.summit-moveinfo__effect.summit-a11y-eff {
+  gap: 0.35rem;
+}
+
+/* M07 live region is visually hidden via .summit-visually-hidden */
