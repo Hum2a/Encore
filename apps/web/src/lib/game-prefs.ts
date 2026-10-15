@@ -365,16 +365,55 @@ export function useGamePrefs(gameId: string): {
 export const SUMMIT_PREFS_KEY = 'encore:summit-prefs';
 export const SUMMIT_PREFS_EVENT = 'encore:summit-prefs';
 
+/** Named collapsible panels whose open/closed state is remembered (B06). */
+export const SUMMIT_COLLAPSE_IDS = [
+  'battleLog',
+  'coach',
+  'foePreview',
+  'moveDetails',
+  'speedCheck',
+  'statChanges',
+  'teamRemaining',
+] as const;
+export type SummitCollapseId = (typeof SUMMIT_COLLAPSE_IDS)[number];
+
+const collapseOpenSchema = z
+  .record(z.string(), z.boolean())
+  .default({})
+  .transform((raw) => {
+    const out: Partial<Record<SummitCollapseId, boolean>> = {};
+    for (const id of SUMMIT_COLLAPSE_IDS) {
+      if (typeof raw[id] === 'boolean') out[id] = raw[id];
+    }
+    return out;
+  });
+
+const volumeSchema = z.number().min(0).max(1).default(0.7);
+
 export const summitPrefsSchema = z.object({
   /** How long each battle message stays before auto-advancing. */
   textSpeed: z.enum(['normal', 'fast', 'turbo']).default('normal'),
   autoAdvance: z.boolean().default(true),
+  /** Show the full message line at once (no typewriter), even at 1x (Z01). */
+  instantText: z.boolean().default(false),
   /** HP bar and sprite animations (always off under prefers-reduced-motion). */
   animations: z.boolean().default(true),
   /** Expected damage range % on the move info panel. */
   damageRanges: z.boolean().default(true),
   sound: z.boolean().default(false),
   haptics: z.boolean().default(true),
+  /** Battle music volume when a track is selected (S02). */
+  musicVolume: volumeSchema,
+  /** Battle SFX volume when sound is on (S02). */
+  sfxVolume: volumeSchema,
+  /** True after the post-win "enable sound?" tip is dismissed (B04). */
+  soundPromptDismissed: z.boolean().default(false),
+  /** True after the one-time coach cost tip is dismissed (S04). */
+  coachTipDismissed: z.boolean().default(false),
+  /** True after the first-time tier blurb is dismissed (S08). */
+  tierBlurbSeen: z.boolean().default(false),
+  /** Remembered open/closed state for named collapsible panels (B06). */
+  collapseOpen: collapseOpenSchema,
   skin: z
     .string()
     .regex(/^[a-z0-9-]+$/)
@@ -415,6 +454,37 @@ export function saveSummitPrefs(prefs: SummitPrefs): void {
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent(SUMMIT_PREFS_EVENT, { detail: parsed }));
   }
+}
+
+/** Reset Summit prefs to defaults (S03). */
+export function resetSummitPrefs(): SummitPrefs {
+  const next = { ...SUMMIT_PREFS_DEFAULTS };
+  saveSummitPrefs(next);
+  return next;
+}
+
+/** Export current Summit prefs as JSON text (S03). */
+export function exportSummitPrefsJson(prefs: SummitPrefs = loadSummitPrefs()): string {
+  return `${JSON.stringify(parseSummitPrefs(prefs), null, 2)}\n`;
+}
+
+/** Import Summit prefs from JSON text; invalid payloads return null (S03). */
+export function importSummitPrefsJson(text: string): SummitPrefs | null {
+  try {
+    const parsed = parseSummitPrefs(JSON.parse(text) as unknown);
+    saveSummitPrefs(parsed);
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+/** Read a remembered collapse open flag; undefined means use the UI default (B06). */
+export function collapseOpenPref(
+  prefs: SummitPrefs,
+  id: SummitCollapseId,
+): boolean | undefined {
+  return prefs.collapseOpen[id];
 }
 
 export function useSummitPrefs(): {
