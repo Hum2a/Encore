@@ -18,8 +18,8 @@ Claim details live in [qol-backlog.md](qol-backlog.md).
 
 | Wave | Status      | Notes                                      |
 | ---- | ----------- | ------------------------------------------ |
-| 0    | IN PROGRESS | Prefs schema + this doc                    |
-| 1    | TODO        | Battle / Hub / Results / Draft             |
+| 0    | DONE        | Prefs schema committed `42afdb4`           |
+| 1    | IN PROGRESS | Battle / Hub / Results / Draft             |
 | 2    | TODO        | BattleDeep / Practice / Meta / SettingsSys |
 | 3    | TODO        | GauntletReplay / A11y / Rules / Delight    |
 | 4    | TODO        | Integrate, tests, Whats new, morning brief |
@@ -27,3 +27,5 @@ Claim details live in [qol-backlog.md](qol-backlog.md).
 ## Stream log
 
 - 2026-10-15 (manager): Wave 0 started. Branch `summit/qol-overnight`. Prefs keys for B04, B06, S02, S03, S04, S08, Z01.
+- 2026-10-15 (manager): Wave 0 committed `42afdb4`. Launched Wave 1 worktree agents: Battle, Hub, Results, Draft/Pre.
+- Wave 1 agent ids: Battle `2f83b7b5-7a75-45ae-9dac-6621350ac6d8`, Hub `1ab1191b-cb75-4c34-8563-18a204b468ef`, Results `cac0a9e9-634d-4534-9800-96d79b3dbfdb`, Draft `59491393-8ceb-44e1-9cb0-65a2fd9a9bdd`.

@@ -44,21 +44,21 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 
 | Id  | Item                                                                                         | Size | Status | Notes                                                                 |
 | --- | -------------------------------------------------------------------------------------------- | ---- | ------ | --------------------------------------------------------------------- |
-| B01 | Number keys 1–4 choose moves; optional 5–6 / Shift+n for switch                              | S    | TODO   | Arrows already work in `slots/move-menu.tsx`                          |
-| B02 | Skip / hold-to-skip current message without changing global speed                            | S    | TODO   | Or “skip to end of this turn’s messages”                              |
+| B01 | Number keys 1–4 choose moves; optional 5–6 / Shift+n for switch                              | S    | IN PROGRESS (wave1-battle, 2026-10-15) | Arrows already work in `slots/move-menu.tsx`                          |
+| B02 | Skip / hold-to-skip current message without changing global speed                            | S    | IN PROGRESS (wave1-battle, 2026-10-15) | Or “skip to end of this turn’s messages”                              |
 | B03 | Make remembered text speed (incl. turbo) obvious in battle chrome                            | S    | TODO   | Pref already persists                                                 |
 | B04 | Soft prompt to enable sound after first win (or reconsider default)                          | S    | TODO   | Pref `soundPromptDismissed` landed Wave 0; UI Wave 2                  |
 | B05 | Type + STAB / effectiveness chip on the move button itself                                   | M    | TODO   | Not only in collapsible move details                                  |
 | B06 | Persist collapsed panel choices (log, coach, foe preview, move details)                      | S    | TODO   | Pref `collapseOpen` landed Wave 0; wire panels in later waves         |
-| B07 | Inline “why can’t I switch?” when S / Pokémon is disabled                                    | S    | TODO   | Trapped, locked, etc.                                                 |
+| B07 | Inline “why can’t I switch?” when S / Pokémon is disabled                                    | S    | IN PROGRESS (wave1-battle, 2026-10-15) | Trapped, locked, etc.                                                 |
 | B08 | Forced-switch UX: highlight fainted, focus first healthy, no Esc when forced                 | M    | TODO   | `slots/switch-sheet.tsx`                                              |
-| B09 | Give-up confirm shows streak risk on official                                                | S    | TODO   | “Ends today’s attempt and resets your streak”                         |
+| B09 | Give-up confirm shows streak risk on official                                                | S    | IN PROGRESS (wave1-battle, 2026-10-15) | “Ends today’s attempt and resets your streak”                         |
 | B10 | Dense-turn one-liner above the text box                                                      | M    | TODO   | Helps Gen 1–2 / Gen 9 message spam                                    |
 | B11 | Compact damage range under move name when forecast pref on                                   | S    | TODO   | Less expand/collapse                                                  |
 | B12 | Speed / outspeed callout after each switch-in                                                | M    | TODO   | Pre-battle strip already exists                                       |
 | B13 | Sticky status / weather / terrain / screens chip row                                         | M    | TODO   | Avoid stealing vertical space                                         |
 | B14 | Brief pause after faint before switch sheet (phones)                                         | S    | TODO   | Respect reduced motion                                                |
-| B15 | Practice: undo last turn from battle chrome, not only result sheet                           | S    | TODO   | Official undo stays forbidden                                         |
+| B15 | Practice: undo last turn from battle chrome, not only result sheet                           | S    | IN PROGRESS (wave1-battle, 2026-10-15) | Official undo stays forbidden                                         |
 
 ### Pre-battle / lead / draft
 
@@ -66,39 +66,39 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | --- | -------------------------------------------------------------------- | ---- | ------ | ------------------------------------------ |
 | P01 | Soft recommended-lead hint without spending the coach mark           | M    | TODO   | Type matchup or coach-lite                 |
 | P02 | One-tap “same lead as last win on this challenge” when legal         | S    | TODO   | Local HoF / last play                      |
-| P03 | Draft: filter by type / role; sort by speed or BST                   | M    | TODO   | `draft-picker.tsx`                         |
-| P04 | Draft: undo last pick / clear all before lock                        | S    | TODO   |                                            |
+| P03 | Draft: filter by type / role; sort by speed or BST                   | M    | IN PROGRESS (wave1-draft, 2026-10-15) | `draft-picker.tsx`                         |
+| P04 | Draft: undo last pick / clear all before lock                        | S    | IN PROGRESS (wave1-draft, 2026-10-15) |                                            |
 | P05 | Draft: live defensive / coverage hole summary of the six             | M    | TODO   |                                            |
-| P06 | Foe preview open by default on first play of a challenge             | S    | TODO   | Collapsed afterward                        |
+| P06 | Foe preview open by default on first play of a challenge             | S    | IN PROGRESS (wave1-draft, 2026-10-15) | Collapsed afterward                        |
 | P07 | Stronger shiny-day banner + one-line “what shiny means here”         | S    | TODO   |                                            |
-| P08 | Start battle shows loading / ready on the button itself              | S    | TODO   |                                            |
-| P09 | Prefetch engine on hub idle, not only hover                          | S    | TODO   | `summit-hub.tsx`                           |
+| P08 | Start battle shows loading / ready on the button itself              | S    | IN PROGRESS (wave1-draft, 2026-10-15) |                                            |
+| P09 | Prefetch engine on hub idle, not only hover                          | S    | IN PROGRESS (wave1-draft, 2026-10-15) | `summit-hub.tsx`                           |
 
 ### Hub / discovery
 
 | Id  | Item                                                                 | Size | Status | Notes                                      |
 | --- | -------------------------------------------------------------------- | ---- | ------ | ------------------------------------------ |
-| H01 | Today’s Summit dashboard: every live challenge + your status         | M    | TODO   | Not started / in progress / done           |
-| H02 | Primary CTA = Continue when an unfinished official exists            | S    | TODO   | Archive marks already track this           |
-| H03 | Tier picker also in Settings (and clearer hub copy)                  | S    | TODO   | Easy to miss on shell alone                |
+| H01 | Today’s Summit dashboard: every live challenge + your status         | M    | IN PROGRESS (wave1-hub, 2026-10-15) | Not started / in progress / done           |
+| H02 | Primary CTA = Continue when an unfinished official exists            | S    | IN PROGRESS (wave1-hub, 2026-10-15) | Archive marks already track this           |
+| H03 | Tier picker also in Settings (and clearer hub copy)                  | S    | IN PROGRESS (wave1-hub, 2026-10-15) | Easy to miss on shell alone                |
 | H04 | Ruleset at a glance on hub (Gen, rain, inverse, LC, …)               | S    | TODO   |                                            |
-| H05 | “Also on today” sorts not-yet-played first                           | S    | TODO   |                                            |
-| H06 | Catalogue: “Playable today” + “My unfinished” filters                | S    | TODO   | `battle-catalogue.tsx`                     |
-| H07 | Catalogue remembers last filters                                     | S    | TODO   | localStorage                               |
-| H08 | Home Pokémon cards show W / L / in-progress glyph                    | S    | TODO   | Like archive tiles                         |
+| H05 | “Also on today” sorts not-yet-played first                           | S    | IN PROGRESS (wave1-hub, 2026-10-15) |                                            |
+| H06 | Catalogue: “Playable today” + “My unfinished” filters                | S    | IN PROGRESS (wave1-hub, 2026-10-15) | `battle-catalogue.tsx`                     |
+| H07 | Catalogue remembers last filters                                     | S    | IN PROGRESS (wave1-hub, 2026-10-15) | localStorage                               |
+| H08 | Home Pokémon cards show W / L / in-progress glyph                    | S    | IN PROGRESS (wave1-hub, 2026-10-15) | Like archive tiles                         |
 | H09 | Off-day page: Practice CTA + next official days                      | S    | TODO   |                                            |
 
 ### Results / share / social
 
 | Id  | Item                                                                 | Size | Status | Notes                                      |
 | --- | -------------------------------------------------------------------- | ---- | ------ | ------------------------------------------ |
-| R01 | Result sheet: primary actions first; secondary under More            | M    | TODO   | Still many buttons                         |
-| R02 | One-tap copy result as plain text                                    | S    | TODO   |                                            |
+| R01 | Result sheet: primary actions first; secondary under More            | M    | IN PROGRESS (wave1-results, 2026-10-15) | Still many buttons                         |
+| R02 | One-tap copy result as plain text                                    | S    | IN PROGRESS (wave1-results, 2026-10-15) |                                            |
 | R03 | Share image: pick background / skin / shiny before export            | M    | TODO   |                                            |
 | R04 | Challenge-a-friend: editable beat score + link preview               | S    | TODO   |                                            |
 | R05 | After win: “Play another live challenge” carousel                    | S    | TODO   |                                            |
-| R06 | HoF parade shows score / turns / flawless on the plaque              | S    | TODO   |                                            |
-| R07 | Result “vs your best on this challenge”                              | S    | TODO   | Local / synced HoF                         |
+| R06 | HoF parade shows score / turns / flawless on the plaque              | S    | IN PROGRESS (wave1-results, 2026-10-15) |                                            |
+| R07 | Result “vs your best on this challenge”                              | S    | IN PROGRESS (wave1-results, 2026-10-15) | Local / synced HoF                         |
 | R08 | Friends leaderboard empty state with how-friends works               | S    | TODO   |                                            |
 
 ### Gauntlet / replay gaps
@@ -174,7 +174,7 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | Z01 | Optional typewriter-off even at 1×                                   | S    | TODO   | Pref `instantText` Wave 0; wire Wave 3     |
 | Z02 | Victory / defeat sting tied to sound pref                            | S    | TODO   |                                            |
 | Z03 | Lead crown / ball shake on switch-in                                 | S    | TODO   | Reduced motion off                         |
-| Z04 | Ensure HoF confetti fires once per fresh win only                    | S    | TODO   | Guard remounts                             |
+| Z04 | Ensure HoF confetti fires once per fresh win only                    | S    | IN PROGRESS (wave1-results, 2026-10-15) | Guard remounts                             |
 | Z05 | Seasonal / shiny-week home treatment (no seed changes)               | M    | TODO   | Owner design                               |
 
 ---
