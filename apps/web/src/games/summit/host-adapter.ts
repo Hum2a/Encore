@@ -72,9 +72,9 @@ export const summitHostHooks: Partial<GameHostAdapter> = {
     // Practice today's six: the day's team (staff override included) on fresh seeds.
     const day = mode === 'practice' ? summitPracticeDay(searchParams) : null;
     if (day) {
-      const encoded = await fetchDailyOverride(gameId, 'daily', day, 'medium');
-      const daily = encoded
-        ? fromEncoded(mod, encoded, difficulty)
+      const override = await fetchDailyOverride(gameId, 'daily', day, 'medium');
+      const daily = override
+        ? fromEncoded(mod, override.encoded, difficulty)
         : await generate({ seed: token, difficulty, mode: 'daily', date: day });
       const puzzle = practiceToday(
         daily.puzzle as SummitPuzzle,
@@ -99,8 +99,8 @@ export const summitHostHooks: Partial<GameHostAdapter> = {
       return { puzzle, solution: mod.solve(puzzle, 1)[0] ?? null };
     }
     if ((mode === 'daily' || mode === 'archive') && date) {
-      const encoded = await fetchDailyOverride(gameId, mode, date, 'medium');
-      return encoded ? fromEncoded(mod, encoded, difficulty) : null;
+      const override = await fetchDailyOverride(gameId, mode, date, 'medium');
+      return override ? fromEncoded(mod, override.encoded, difficulty) : null;
     }
     return null;
   },
