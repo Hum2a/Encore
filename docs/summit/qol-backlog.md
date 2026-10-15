@@ -92,13 +92,13 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 
 | Id  | Item                                                                 | Size | Status | Notes                                      |
 | --- | -------------------------------------------------------------------- | ---- | ------ | ------------------------------------------ |
-| R01 | Result sheet: primary actions first; secondary under More            | M    | IN PROGRESS (wave1-results, 2026-10-15) | Still many buttons                         |
-| R02 | One-tap copy result as plain text                                    | S    | IN PROGRESS (wave1-results, 2026-10-15) |                                            |
+| R01 | Result sheet: primary actions first; secondary under More            | M    | DONE   | Merged `d2b7aaa` / `915eebb`               |
+| R02 | One-tap copy result as plain text                                    | S    | DONE   | Copy result via onShare                    |
 | R03 | Share image: pick background / skin / shiny before export            | M    | TODO   |                                            |
 | R04 | Challenge-a-friend: editable beat score + link preview               | S    | TODO   |                                            |
 | R05 | After win: “Play another live challenge” carousel                    | S    | TODO   |                                            |
-| R06 | HoF parade shows score / turns / flawless on the plaque              | S    | IN PROGRESS (wave1-results, 2026-10-15) |                                            |
-| R07 | Result “vs your best on this challenge”                              | S    | IN PROGRESS (wave1-results, 2026-10-15) | Local / synced HoF                         |
+| R06 | HoF parade shows score / turns / flawless on the plaque              | S    | DONE   | Merged `d2b7aaa`                           |
+| R07 | Result “vs your best on this challenge”                              | S    | DONE   | Local HoF only for now                     |
 | R08 | Friends leaderboard empty state with how-friends works               | S    | TODO   |                                            |
 
 ### Gauntlet / replay gaps
@@ -174,7 +174,7 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | Z01 | Optional typewriter-off even at 1×                                   | S    | TODO   | Pref `instantText` Wave 0; wire Wave 3     |
 | Z02 | Victory / defeat sting tied to sound pref                            | S    | TODO   |                                            |
 | Z03 | Lead crown / ball shake on switch-in                                 | S    | TODO   | Reduced motion off                         |
-| Z04 | Ensure HoF confetti fires once per fresh win only                    | S    | IN PROGRESS (wave1-results, 2026-10-15) | Guard remounts                             |
+| Z04 | Ensure HoF confetti fires once per fresh win only                    | S    | DONE   | Once per ceremonyKey                       |
 | Z05 | Seasonal / shiny-week home treatment (no seed changes)               | M    | TODO   | Owner design                               |
 
 ---
@@ -186,3 +186,4 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
   clarity, delight). Linked from `agent-forum.md` and `docs/index.md`.
 - 2026-10-15 (manager, Wave 0): prefs schema for B04/B06/S02/S03/S04/S08/Z01
   on branch `summit/qol-overnight`. See `qol-overnight.md`.
+- 2026-10-15 (manager): Wave 1 Results merged (`d2b7aaa`). R01 R02 R06 R07 Z04 DONE.
