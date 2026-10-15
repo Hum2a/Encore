@@ -79,7 +79,7 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | D01 | Linked-answer daily mode (shared letter or staff-linked set) | M | DONE | Overrides + optional helper |
 | D02 | Surface override `note` / light theme label in admin + optional player eyebrow | S | DONE | Piggyback `note` first |
 | D03 | Multi-board answer chemistry (prefer complementary letter coverage) | M | DONE | `answer-chemistry.ts`; GENERATOR_VERSION 4 |
-| D04 | Easy-band opener friendliness pass | S | TODO | After D03; version if lists change |
+| D04 | Easy-band opener friendliness pass | S | DONE | `orderEasyBandOpeners` after pick; GENERATOR_VERSION 5 |
 
 ### Practice / learning
 
@@ -95,19 +95,42 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | M01 | Letter-guess family passport (Duo…Octo clears in a window) | M | DONE | Client LS `encore:glyph-passport` + IDB reconcile; `home-glyph-passport.tsx` |
 | M02 | Guess-efficiency stats (guesses vs par per preset) | M | DONE | `guess-efficiency.ts` par=`boardCount+3`; VictorySheet `efficiencyCaption` |
 | M03 | Home Wordle-tab ladder + today's recommended | S | DONE | Ladder strip + cue; next uncleared or Duo |
-| M04 | Shared letter-guess chrome extraction for siblings | L | TODO | Before G01/G02 |
+| M04 | Shared letter-guess chrome extraction for siblings | L | DONE | `games/letter-guess/*`; GlyphBoard thin wrapper; `glyph-*` CSS |
 
 ### Sibling games
 
 | Id | Item | Size | Status | Notes |
 | ---- | ---- | ---- | ------ | ----- |
-| G01 | Scaffold - seeded revealed letter(s), tighter guess budget | L | TODO | Own `gameId`; beta until owner live |
-| G02 | Constraint - misses also reveal a true constraint | L | TODO | Own `gameId`; beta until owner live |
+| G01 | Scaffold - seeded revealed letter(s), tighter guess budget | L | DONE | `glyph-scaffold`; beta + `catalog.glyph`; maxGuesses 5 |
+| G02 | Constraint - misses also reveal a true constraint | L | IN PROGRESS (wave5-constraint, 2026-10-16) | Own `gameId`; beta until owner live |
+| D04 | Easy-band opener friendliness pass | S | DONE | `orderEasyBandOpeners` after pick; GENERATOR_VERSION 5 |
 
 ---
 
 ## Log
 
+- 2026-10-16: G01 - Glyph Scaffold (`glyph-scaffold`): seeded revealed
+  correct letter(s) via `makeRng` (`pickRevealedSlots`; easy 2 / med+hard 1),
+  `maxGuesses` 5, encode `|REV` suffix, submit enforces locks. Module in
+  `@encore/game-glyph` (`createGlyphScaffoldModule`); board reuses letter-guess
+  chrome + draft ghosts; host `GLYPH_SCAFFOLD_ADAPTER` (`catalogue: false`);
+  PLAYER_CATALOG beta via `catalog.glyph`. Vitest: determinism, reveal, win/lose
+  (wave5-scaffold).
+- 2026-10-16: Docs close-out - `encore-glyph-spec.md` at generatorVersion 5
+  (chemistry, easy openers, drills, Scaffold/Constraint beta siblings, QoL
+  pointer); ADR 0020 addendum for siblings + chemistry/openers + QoL backlog
+  pointer. What's new for the Glyph QoL season should be added at ship time
+  (do not edit `whats-new.json` from this backlog alone) (wave5-close).
+- 2026-10-16: D04 - easy-band opener friendliness: after `pickAnswers` (+ D03
+  chemistry), stably order easy picks by ascending index in
+  `answersForDifficulty('easy')`. Classic single-board secrets unchanged
+  (reorder no-op). Multi-board easy board order vs v4 → GENERATOR_VERSION 5;
+  catalogues via `npm run glyph:catalogue` (wave5-close).
+- 2026-10-16: M04 - shared letter-guess chrome under
+  `apps/web/src/games/letter-guess/` (keyboard, tile row, grid, boards,
+  pin/input/effects hooks, class helpers). `GlyphBoard` is a thin wrapper;
+  CSS class names stay `glyph-*` for zero visual/e2e regression. No new
+  gameIds (G01/G02 next) (wave5-shell).
 - 2026-10-16: P02 - practice drills (`greens-in-3`, `hard-only`,
   `keyboard-only`) via `configure` + play-state `drill`; entry from Glyph
   settings and catalogue (`?drill=` practice URLs); greens-in-3 caps guesses
