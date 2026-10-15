@@ -7020,6 +7020,48 @@ button.admin-feed__item {
   object-fit: contain;
 }
 
+.home-battle-card__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.home-battle-card__today-mark {
+  min-width: 1.75rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 999px;
+  border: 1px solid #c8cdd8;
+  background: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.home-battle-card__today-mark--won {
+  border-color: #047857;
+  color: #047857;
+}
+
+.home-battle-card__today-mark--lost,
+.home-battle-card__today-mark--draw {
+  border-color: #b42318;
+  color: #b42318;
+}
+
+.home-battle-card__today-mark--unfinished {
+  border-style: dashed;
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.home-battle-card__today-mark--void {
+  color: #6b7280;
+}
+
 .home-battle-card__blurb {
   margin: 0;
   color: #3a3f4b;

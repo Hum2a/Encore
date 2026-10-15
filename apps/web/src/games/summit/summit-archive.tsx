@@ -6,6 +6,7 @@ import { useSummitPrefs } from '../../lib/game-prefs.js';
 import { addUtcDays, listAllPlayStates, utcTodayIso } from '../../lib/play-state-db.js';
 import { getProgressEpoch, subscribeProgressEpoch } from '../../lib/progress-sync.js';
 import {
+  ARCHIVE_MARK_SHORT,
   monthGrid,
   shiftMonth,
   summitArchiveMarks,
@@ -13,14 +14,6 @@ import {
   type DayStatus,
 } from './archive-marks.js';
 import { SummitSkinProvider } from './slots/index.js';
-
-const SHORT: Record<DayStatus, string> = {
-  won: 'W',
-  lost: 'L',
-  draw: 'D',
-  void: '-',
-  unfinished: '...',
-};
 
 const SPOKEN: Record<DayStatus, string> = {
   won: 'won',
@@ -179,7 +172,7 @@ export function SummitArchive({ game }: { game: string }) {
                           <span>{day}</span>
                           {mark ? (
                             <span className="summit-archive__mark" aria-hidden="true">
-                              {SHORT[mark.status]}
+                              {ARCHIVE_MARK_SHORT[mark.status]}
                             </span>
                           ) : null}
                         </Link>

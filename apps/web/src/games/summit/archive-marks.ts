@@ -1,6 +1,24 @@
 /** What the archive calendar shows for one day. */
 export type DayStatus = 'won' | 'lost' | 'draw' | 'void' | 'unfinished';
 
+/** Compact glyphs on archive tiles and home battle cards. */
+export const ARCHIVE_MARK_SHORT: Record<DayStatus, string> = {
+  won: 'W',
+  lost: 'L',
+  draw: 'D',
+  void: '-',
+  unfinished: '...',
+};
+
+/** Hub dashboard bucket for a live challenge today. */
+export type TodayDashboardStatus = 'not-started' | 'in-progress' | 'done';
+
+export const TODAY_DASHBOARD_LABEL: Record<TodayDashboardStatus, string> = {
+  'not-started': 'Not started',
+  'in-progress': 'In progress',
+  done: 'Done',
+};
+
 export interface DayMark {
   status: DayStatus;
   /** The official daily attempt (otherwise an archive replay). */
@@ -9,7 +27,77 @@ export interface DayMark {
 }
 
 interface SavedLike {
-  playState?: { phase?: unknown; outcome?: unknown; forfeited?: unknown } | null;
+  playState?: {
+    phase?: unknown;
+    outcome?: unknown;
+    forfeited?: unknown;
+    lead?: unknown;
+    drafted?: unknown;
+    coached?: unknown;
+    cleared?: unknown;
+    puzzle?: { defaultLead?: unknown };
+  } | null;
+}
+
+export function todayDashboardStatus(mark: DayMark | undefined): TodayDashboardStatus {
+  if (!mark) return 'not-started';
+  if (mark.status === 'unfinished') return 'in-progress';
+  return 'done';
+}
+
+/** Official daily still at the hub with picks or draft progress saved. */
+export function summitLeadHasProgress(playState: SavedLike['playState']): boolean {
+  if (!playState || playState.phase !== 'lead') return false;
+  if (Array.isArray(playState.drafted) && playState.drafted.length > 0) return true;
+  if (playState.coached === true) return true;
+  if (Array.isArray(playState.cleared) && playState.cleared.length > 0) return true;
+  const puzzle = playState.puzzle;
+  if (
+    typeof playState.lead === 'number' &&
+    typeof puzzle?.defaultLead === 'number' &&
+    playState.lead !== puzzle.defaultLead
+  ) {
+    return true;
+  }
+  return false;
+}
+
+export function summitTodayMark(
+  gameId: string,
+  rows: ReadonlyArray<{ key: string; value: unknown }>,
+  date: string,
+  tier: 'easy' | 'medium' | 'hard' = 'medium',
+): DayMark | undefined {
+  return summitArchiveMarks(gameId, rows, tier).get(date);
+}
+
+/** True when this challenge has any unfinished official or archive save. */
+export function summitHasUnfinishedBattle(
+  gameId: string,
+  rows: ReadonlyArray<{ key: string; value: unknown }>,
+  tier: 'easy' | 'medium' | 'hard' = 'medium',
+): boolean {
+  for (const mark of summitArchiveMarks(gameId, rows, tier).values()) {
+    if (mark.status === 'unfinished') return true;
+  }
+  return false;
+}
+
+const DASHBOARD_SORT: Record<TodayDashboardStatus, number> = {
+  'not-started': 0,
+  'in-progress': 1,
+  done: 2,
+};
+
+/** Not-yet-played first, then in progress, then done; name tie-break. */
+export function sortTodayDashboardEntries<T extends { name: string; status: TodayDashboardStatus }>(
+  entries: readonly T[],
+): T[] {
+  return [...entries].sort(
+    (a, b) =>
+      DASHBOARD_SORT[a.status] - DASHBOARD_SORT[b.status] ||
+      a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }),
+  );
 }
 
 function markOf(value: unknown, official: boolean): DayMark | null {

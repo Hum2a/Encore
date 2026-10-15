@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { CSSProperties, ReactNode } from 'react';
+import { useEffect, useState } from 'react';
+import { summitChallengeIds } from '@encore/game-summit/challenges';
 import { SERIES_LABEL, type PlayerCatalogEntry } from '../games/registry.js';
 import {
   FALLBACK_TINTS,
@@ -10,6 +12,40 @@ import {
   trainerSprite,
 } from '../lib/battle-cards.js';
 import { enterDelay } from '../lib/enter-delay.js';
+import { useSummitPrefs } from '../lib/game-prefs.js';
+import { listAllPlayStates } from '../lib/play-state-db.js';
+import { useProgressEpoch } from '../lib/use-progress-epoch.js';
+import {
+  ARCHIVE_MARK_SHORT,
+  summitTodayMark,
+  type DayMark,
+} from '../games/summit/archive-marks.js';
+
+function useSummitTodayMarks(today: string): Map<string, DayMark> {
+  const { prefs } = useSummitPrefs();
+  const progressEpoch = useProgressEpoch();
+  const [marks, setMarks] = useState<Map<string, DayMark>>(() => new Map());
+
+  useEffect(() => {
+    let cancelled = false;
+    listAllPlayStates()
+      .then((rows) => {
+        if (cancelled) return;
+        const next = new Map<string, DayMark>();
+        for (const id of summitChallengeIds()) {
+          const mark = summitTodayMark(id, rows, today, prefs.tier);
+          if (mark) next.set(id, mark);
+        }
+        setMarks(next);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [today, prefs.tier, progressEpoch]);
+
+  return marks;
+}
 
 /**
  * Pokémon tab cards: one per Summit challenge, colour coded with its pastel
@@ -31,6 +67,8 @@ export function SummitBattleCards({
   actions: (entry: PlayerCatalogEntry) => ReactNode;
   locked: (entry: PlayerCatalogEntry) => ReactNode;
 }) {
+  const todayMarks = useSummitTodayMarks(today);
+
   return (
     <>
       {browseLink ? (
@@ -44,6 +82,7 @@ export function SummitBattleCards({
         {orderBattleCards(entries, today).map(({ entry, info, next }, index) => {
           const open = unlocked(entry);
           const onToday = next === today;
+          const mark = onToday ? todayMarks.get(entry.id) : undefined;
           return (
             <li
               key={entry.id}
@@ -69,17 +108,31 @@ export function SummitBattleCards({
                     </p>
                   ) : null}
                 </div>
-                {info?.trainer.sprite ? (
-                  <img
-                    className="home-battle-card__trainer"
-                    src={trainerSprite(info.trainer.sprite)}
-                    alt=""
-                    width={64}
-                    height={64}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : null}
+                <div className="home-battle-card__aside">
+                  {mark ? (
+                    <span
+                      className={`home-battle-card__today-mark home-battle-card__today-mark--${mark.status}`}
+                      aria-label={
+                        mark.status === 'unfinished'
+                          ? 'In progress today'
+                          : `${mark.status} today`
+                      }
+                    >
+                      {ARCHIVE_MARK_SHORT[mark.status]}
+                    </span>
+                  ) : null}
+                  {info?.trainer.sprite ? (
+                    <img
+                      className="home-battle-card__trainer"
+                      src={trainerSprite(info.trainer.sprite)}
+                      alt=""
+                      width={64}
+                      height={64}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : null}
+                </div>
               </div>
               <p className="home-battle-card__blurb">{entry.blurb}</p>
               <div className="home-battle-card__meta">

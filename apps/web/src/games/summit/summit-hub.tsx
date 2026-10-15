@@ -1,14 +1,24 @@
 import type { CSSProperties } from 'react';
 import type { FrozenLocation, FrozenTrainer, SummitPlayState } from '@encore/game-summit';
 import { challengesOnDay, latestChallenge } from '@encore/game-summit/challenges';
-import { utcTodayIso } from '../../lib/play-state-db.js';
+import { listAllPlayStates, utcTodayIso } from '../../lib/play-state-db.js';
 import { BadgeCase } from './badge-case.js';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { prefetchSummitEngine, supportsBattleEngine } from './engine.js';
 import { useSkin } from './slots/registry.js';
 import { SummitCredits } from './summit-credits.js';
 import { formatCountdown, nextUtcMidnight } from './summit-helpers.js';
+import { useSummitPrefs } from '../../lib/game-prefs.js';
+import { getProgressEpoch, subscribeProgressEpoch } from '../../lib/progress-sync.js';
+import {
+  sortTodayDashboardEntries,
+  summitLeadHasProgress,
+  summitTodayMark,
+  todayDashboardStatus,
+  TODAY_DASHBOARD_LABEL,
+  type TodayDashboardStatus,
+} from './archive-marks.js';
 
 export interface SummitHubProps {
   gameId: string;
@@ -29,6 +39,7 @@ function statusLabel(state: SummitPlayState): string {
   if (state.gauntlet && cleared > 0 && state.phase !== 'over') {
     return `Battle ${cleared + 1} of ${state.gauntlet.battles}`;
   }
+  if (state.phase === 'lead' && summitLeadHasProgress(state)) return 'In progress';
   if (state.phase === 'lead') return 'Not started';
   if (state.phase === 'battle') return 'In progress';
   if (state.outcome === 'won') return 'Won';
@@ -36,21 +47,112 @@ function statusLabel(state: SummitPlayState): string {
   return state.outcome === 'draw' ? 'Draw' : 'Lost';
 }
 
+function hubPrimaryLabel(state: SummitPlayState, enterLabel?: string): string {
+  if (summitLeadHasProgress(state) || state.phase !== 'lead') return 'Continue';
+  return enterLabel ?? 'See today’s six';
+}
+
+function dashboardStatusForChallenge(
+  gameId: string,
+  rows: ReadonlyArray<{ key: string; value: unknown }>,
+  today: string,
+  tier: 'easy' | 'medium' | 'hard',
+  currentId: string,
+  currentState: SummitPlayState,
+): TodayDashboardStatus {
+  if (gameId === currentId && summitLeadHasProgress(currentState)) return 'in-progress';
+  return todayDashboardStatus(summitTodayMark(gameId, rows, today, tier));
+}
+
 export function SummitHub(props: SummitHubProps) {
   const { slots } = useSkin();
   const { trainer, location, playState, gameId } = props;
-  const others = challengesOnDay(utcTodayIso()).filter((c) => c.id !== gameId);
+  const { prefs } = useSummitPrefs();
+  const today = utcTodayIso();
+  const liveToday = challengesOnDay(today);
+  const [playRows, setPlayRows] = useState<ReadonlyArray<{ key: string; value: unknown }>>([]);
+  const [epoch, setEpoch] = useState(getProgressEpoch);
   const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => subscribeProgressEpoch(() => setEpoch(getProgressEpoch())), []);
+  useEffect(() => {
+    let cancelled = false;
+    listAllPlayStates()
+      .then((rows) => {
+        if (!cancelled) setPlayRows(rows);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [epoch]);
+
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 30_000);
     return () => clearInterval(timer);
   }, []);
+
+  const dashboard = useMemo(
+    () =>
+      sortTodayDashboardEntries(
+        liveToday.map((c) => ({
+          id: c.id,
+          name: c.name,
+          blurb: c.blurb,
+          tint: c.tint,
+          status: dashboardStatusForChallenge(c.id, playRows, today, prefs.tier, gameId, playState),
+        })),
+      ),
+    [liveToday, playRows, today, prefs.tier, gameId, playState],
+  );
+
   const next = nextUtcMidnight(now);
   const localTime = next.at.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
   const canRun = supportsBattleEngine();
+  const tierLabel =
+    prefs.tier === 'easy' ? 'Easy' : prefs.tier === 'hard' ? 'Hard' : 'Medium';
 
   return (
     <div className="summit-hub">
+      {liveToday.length > 0 ? (
+        <section className="summit-hub__dashboard" aria-labelledby="summit-hub-dashboard-title">
+          <h2 className="summit-hub__dashboard-title" id="summit-hub-dashboard-title">
+            Live today
+          </h2>
+          <p className="summit-hub__dashboard-lede">
+            Every challenge running today at {tierLabel} difficulty. Change tier in Settings or with
+            the picker above the battle.
+          </p>
+          <ul className="summit-hub__challenges">
+            {dashboard.map((c) => (
+              <li key={c.id}>
+                <Link
+                  className={`summit-hub__challenge encore-focus-ring${
+                    c.id === gameId ? ' summit-hub__challenge--current' : ''
+                  }`}
+                  to={`/${c.id}`}
+                  style={
+                    c.tint
+                      ? ({ '--summit-hub-tint': c.tint } as CSSProperties)
+                      : undefined
+                  }
+                  aria-current={c.id === gameId ? 'page' : undefined}
+                >
+                  <span className="summit-hub__challenge-head">
+                    <strong>{c.name}</strong>
+                    <span
+                      className={`summit-hub__challenge-status summit-hub__challenge-status--${c.status}`}
+                    >
+                      {TODAY_DASHBOARD_LABEL[c.status]}
+                    </span>
+                  </span>
+                  <span>{c.blurb}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       <section
         className="summit-hub__card"
         aria-labelledby="summit-hub-title"
@@ -89,7 +191,7 @@ export function SummitHub(props: SummitHubProps) {
             onFocus={prefetchSummitEngine}
             onClick={props.onEnter}
           >
-            {playState.phase === 'lead' ? (props.enterLabel ?? 'See today’s six') : 'Continue'}
+            {hubPrimaryLabel(playState, props.enterLabel)}
           </button>
         ) : (
           <p className="summit-hub__unsupported" role="alert">
@@ -142,21 +244,6 @@ export function SummitHub(props: SummitHubProps) {
           Free battle
         </Link>
       </nav>
-      {others.length ? (
-        <details className="summit-hub__others summit-collapse" open>
-          <summary className="encore-focus-ring">Also on today</summary>
-          <ul className="summit-hub__challenges">
-            {others.map((c) => (
-              <li key={c.id}>
-                <Link className="summit-hub__challenge encore-focus-ring" to={`/${c.id}`}>
-                  <strong>{c.name}</strong>
-                  <span>{c.blurb}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </details>
-      ) : null}
       <BadgeCase />
       <details className="summit-hub__howto">
         <summary className="encore-focus-ring">How to play</summary>

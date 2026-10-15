@@ -1,22 +1,63 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './battle-catalogue.css';
 import { Link } from 'react-router-dom';
 import { latestChallenge, summitChallengeIds } from '@encore/game-summit/challenges';
 import { BetaLockedNotice } from '../../components/beta-locked.js';
 import { SERIES_LABEL, summitCatalogEntries } from '../registry.js';
 import { useCatalogAccess } from '../../lib/beta-access.js';
-import { utcTodayIso } from '../../lib/play-state-db.js';
-import { BATTLE_REGIONS, filterBattleChallenges } from '../../lib/battle-catalogue.js';
+import { listAllPlayStates, utcTodayIso } from '../../lib/play-state-db.js';
+import {
+  BATTLE_REGIONS,
+  filterBattleChallenges,
+  loadBattleCatalogueFilters,
+  saveBattleCatalogueFilters,
+  type BattleCatalogueQuickFilter,
+} from '../../lib/battle-catalogue.js';
 import { SummitBattleCards } from '../../routes/home-summit-cards.js';
+import { useSummitPrefs } from '../../lib/game-prefs.js';
+import { getProgressEpoch, subscribeProgressEpoch } from '../../lib/progress-sync.js';
 
 export function BattleCatalogue() {
   const access = useCatalogAccess('summit');
-  const [query, setQuery] = useState('');
-  const [generation, setGeneration] = useState('all');
-  const [series, setSeries] = useState('all');
-  const [region, setRegion] = useState('all');
+  const { prefs } = useSummitPrefs();
+  const saved = loadBattleCatalogueFilters();
+  const [query, setQuery] = useState(saved.query);
+  const [generation, setGeneration] = useState(saved.generation);
+  const [series, setSeries] = useState(saved.series);
+  const [region, setRegion] = useState(saved.region);
+  const [quick, setQuick] = useState<BattleCatalogueQuickFilter>(saved.quick);
+  const [playRows, setPlayRows] = useState<ReadonlyArray<{ key: string; value: unknown }>>([]);
+  const [epoch, setEpoch] = useState(getProgressEpoch);
+  const today = utcTodayIso();
   const challenges = summitChallengeIds().map((id) => latestChallenge(id)!);
-  const filtered = filterBattleChallenges(challenges, { query, generation, series, region });
+
+  useEffect(() => subscribeProgressEpoch(() => setEpoch(getProgressEpoch())), []);
+  useEffect(() => {
+    let cancelled = false;
+    listAllPlayStates()
+      .then((rows) => {
+        if (!cancelled) setPlayRows(rows);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [epoch]);
+
+  useEffect(() => {
+    saveBattleCatalogueFilters({ query, generation, series, region, quick });
+  }, [query, generation, series, region, quick]);
+
+  const filtered = filterBattleChallenges(challenges, {
+    query,
+    generation,
+    series,
+    region,
+    quick,
+    today,
+    playRows,
+    tier: prefs.tier,
+  });
   const ids = new Set(filtered.map((challenge) => challenge.id));
   if (access === 'loading') return <p role="status">Loading battles…</p>;
   if (access === 'locked') return <BetaLockedNotice />;
@@ -35,6 +76,36 @@ export function BattleCatalogue() {
         generations. Trainer regions and battle rules can be filtered separately.
       </p>
       <div className="battle-catalogue__filters">
+        <fieldset className="battle-catalogue__quick">
+          <legend>Show</legend>
+          <label>
+            <input
+              type="radio"
+              name="battle-catalogue-quick"
+              checked={quick === 'all'}
+              onChange={() => setQuick('all')}
+            />{' '}
+            All challenges
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="battle-catalogue-quick"
+              checked={quick === 'playable-today'}
+              onChange={() => setQuick('playable-today')}
+            />{' '}
+            Playable today
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="battle-catalogue-quick"
+              checked={quick === 'unfinished'}
+              onChange={() => setQuick('unfinished')}
+            />{' '}
+            My unfinished
+          </label>
+        </fieldset>
         <label>
           Find a battle
           <input
@@ -100,7 +171,7 @@ export function BattleCatalogue() {
         <SummitBattleCards
           browseLink={false}
           entries={summitCatalogEntries().filter((entry) => ids.has(entry.id))}
-          today={utcTodayIso()}
+          today={today}
           unlocked={() => true}
           locked={() => null}
           actions={(entry) => (

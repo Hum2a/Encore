@@ -2205,6 +2205,48 @@
   font-size: 0.85rem;
   color: var(--summit-muted);
 }
+.summit-hub__dashboard {
+  margin-bottom: 1rem;
+}
+.summit-hub__dashboard-title {
+  font-family: var(--encore-font-display);
+  font-size: 1.35rem;
+  margin: 0 0 0.35rem;
+}
+.summit-hub__dashboard-lede {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  color: var(--summit-muted);
+}
+.summit-hub__challenge-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.summit-hub__challenge--current {
+  border-color: color-mix(in srgb, var(--summit-hub-tint, var(--summit-accent)) 55%, var(--summit-accent));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--summit-accent) 25%, transparent);
+}
+.summit-hub__challenge-status {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--summit-muted);
+}
+.summit-hub__challenge-status--in-progress {
+  color: var(--summit-accent);
+}
+.summit-hub__challenge-status--done {
+  color: var(--summit-pip-standing);
+}
+.summit-settings__tier-note {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--encore-text-muted, #5a6270);
+}
 .summit-result__badges {
   margin: 0 0 0.5rem;
   font-weight: 700;

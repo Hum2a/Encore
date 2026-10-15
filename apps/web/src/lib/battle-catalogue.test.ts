@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SUMMIT_CHALLENGES } from '@encore/game-summit/challenges';
+import { isChallengeDay, SUMMIT_CHALLENGES } from '@encore/game-summit/challenges';
 import { filterBattleChallenges } from './battle-catalogue.js';
 
 describe('battle catalogue filters', () => {
@@ -45,5 +45,32 @@ describe('battle catalogue filters', () => {
     expect(filterBattleChallenges(SUMMIT_CHALLENGES, { ...all, query: 'no such trainer' })).toEqual(
       [],
     );
+  });
+
+  it('filters playable today and unfinished saves', () => {
+    const today = '2026-11-04';
+    const onToday = filterBattleChallenges(SUMMIT_CHALLENGES, {
+      ...all,
+      quick: 'playable-today',
+      today,
+    });
+    expect(onToday.length).toBeGreaterThan(0);
+    expect(onToday.every((c) => isChallengeDay(c.id, today))).toBe(true);
+
+    const rows = [
+      {
+        key: 'summit-lance:daily:2026-11-02:medium',
+        value: {
+          playState: { phase: 'battle', outcome: null },
+          difficulty: 'medium',
+        },
+      },
+    ];
+    const unfinished = filterBattleChallenges(SUMMIT_CHALLENGES, {
+      ...all,
+      quick: 'unfinished',
+      playRows: rows,
+    });
+    expect(unfinished.map((c) => c.id)).toEqual(['summit-lance']);
   });
 });

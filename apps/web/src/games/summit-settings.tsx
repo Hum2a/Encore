@@ -1,4 +1,5 @@
 import { useSummitPrefs, type SummitPrefs } from '../lib/game-prefs.js';
+import { SummitTierPicker } from '../routes/summit-tier-picker.js';
 
 /** Skin ids and names (kept here so the settings route does not load skin CSS). */
 const SKIN_OPTIONS: ReadonlyArray<{ id: string; name: string }> = [
@@ -37,6 +38,18 @@ export function SummitSettingsPanel() {
     <section className="kinship-settings summit-settings">
       <h2>Battle preferences</h2>
       <p>These are saved on this device.</p>
+      <fieldset className="summit-settings__tiers">
+        <legend>Difficulty</legend>
+        <p className="summit-settings__tier-note">
+          Easy, Medium and Hard share the same six each day. Each tier keeps its own daily, streak
+          and leaderboard.
+        </p>
+        <SummitTierPicker
+          value={prefs.tier}
+          options={['easy', 'medium', 'hard']}
+          onChange={(tier) => updatePrefs({ tier: tier as SummitPrefs['tier'] })}
+        />
+      </fieldset>
       <fieldset>
         <legend>Text speed</legend>
         {(['normal', 'fast', 'turbo'] as const).map((speed) => (

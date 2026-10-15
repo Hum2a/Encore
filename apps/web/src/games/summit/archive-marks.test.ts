@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { monthGrid, shiftMonth, summitArchiveMarks } from './archive-marks.js';
+import {
+  monthGrid,
+  shiftMonth,
+  sortTodayDashboardEntries,
+  summitArchiveMarks,
+  summitHasUnfinishedBattle,
+  summitLeadHasProgress,
+  todayDashboardStatus,
+} from './archive-marks.js';
 
 const save = (phase: string, outcome: string | null = null, forfeited = false) => ({
   puzzle: {},
@@ -56,5 +64,47 @@ describe('shiftMonth', () => {
   it('crosses year boundaries', () => {
     expect(shiftMonth('2026-01', -1)).toBe('2025-12');
     expect(shiftMonth('2026-12', 1)).toBe('2027-01');
+  });
+});
+
+describe('today dashboard helpers', () => {
+  it('maps marks to hub status buckets', () => {
+    expect(todayDashboardStatus(undefined)).toBe('not-started');
+    expect(todayDashboardStatus({ status: 'unfinished', official: true, forfeited: false })).toBe(
+      'in-progress',
+    );
+    expect(todayDashboardStatus({ status: 'won', official: true, forfeited: false })).toBe('done');
+  });
+
+  it('detects lead-phase progress before the battle starts', () => {
+    expect(
+      summitLeadHasProgress({
+        phase: 'lead',
+        drafted: [0, 1, 2],
+        puzzle: { defaultLead: 0 },
+        lead: 0,
+      }),
+    ).toBe(true);
+    expect(
+      summitLeadHasProgress({ phase: 'lead', puzzle: { defaultLead: 0 }, lead: 2 }),
+    ).toBe(true);
+    expect(
+      summitLeadHasProgress({ phase: 'lead', puzzle: { defaultLead: 0 }, lead: 0 }),
+    ).toBe(false);
+  });
+
+  it('sorts not-yet-played before in progress and done', () => {
+    const sorted = sortTodayDashboardEntries([
+      { name: 'Zeta', status: 'done' },
+      { name: 'Alpha', status: 'not-started' },
+      { name: 'Beta', status: 'in-progress' },
+    ]);
+    expect(sorted.map((e) => e.name)).toEqual(['Alpha', 'Beta', 'Zeta']);
+  });
+
+  it('finds unfinished battles for catalogue filters', () => {
+    const rows = [{ key: 'summit:daily:2026-11-02:medium', value: save('battle') }];
+    expect(summitHasUnfinishedBattle('summit', rows)).toBe(true);
+    expect(summitHasUnfinishedBattle('summit-other', rows)).toBe(false);
   });
 });
