@@ -14,6 +14,8 @@ export const GITIGNORE = [
   '.output/',
   'coverage/',
   'reports/',
+  '# Summit verify engine (npm run summit:verify:engine; deployed only when opted in)',
+  'apps/api/src/summit-verify-engine.mjs',
   '',
   '# Environment & secrets',
   '.env',

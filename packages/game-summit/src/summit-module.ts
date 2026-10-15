@@ -1,11 +1,14 @@
 import type { GameModule, MoveResult } from '@encore/engine-core';
 import { decodeSummit, encodeSummit, puzzleProblem } from './encode.js';
-import { generateSummit, puzzleContext } from './generate.js';
+import { puzzleContext } from './generate.js';
+import { generateAtTier, puzzleTier } from './tier.js';
+import { isSummitTier, SUMMIT_TIERS } from './registry/difficulty.js';
 import { checkBalance } from './balance.js';
 import { summitContent, type ContentRegistry } from './registry/content.js';
 import { getRuleset } from './registry/ruleset.js';
 import { battlePuzzle, draftProblem } from './draft.js';
 import { recordProblem } from './records.js';
+import { aliveSlots, gauntletShape, stageOf, type GauntletShape } from './gauntlet.js';
 import {
   GENERATOR_VERSION,
   MAX_JOURNAL_ACTIONS,
@@ -23,7 +26,11 @@ export type SummitGameModule = GameModule<
   SummitPlayState
 >;
 
-export function initSummit(puzzle: SummitPuzzle, draftPick?: number): SummitPlayState {
+export function initSummit(
+  puzzle: SummitPuzzle,
+  draftPick?: number,
+  gauntlet?: GauntletShape,
+): SummitPlayState {
   return {
     puzzle,
     phase: 'lead',
@@ -33,6 +40,7 @@ export function initSummit(puzzle: SummitPuzzle, draftPick?: number): SummitPlay
     forfeited: false,
     voidReason: null,
     ...(draftPick ? { draftPick } : {}),
+    ...(gauntlet ? { gauntlet: { ...gauntlet }, cleared: [] } : {}),
   };
 }
 
@@ -124,14 +132,14 @@ export function applySummitMove(
       if (state.phase !== 'lead') return reject(state, 'phase');
       return result({ ...state, practice: true });
     case 'draft': {
-      if (state.phase !== 'lead') return reject(state, 'phase');
+      if (state.phase !== 'lead' || stageOf(state) > 0) return reject(state, 'phase');
       const problem = draftProblem(state, move.picks);
       if (problem) return reject(state, `bad-draft: ${problem}`);
       return result({ ...state, drafted: [...move.picks], lead: 0 });
     }
     case 'coach':
-      // Asked once, before the battle; it cannot be taken back.
-      if (state.phase !== 'lead') return reject(state, 'phase');
+      // Asked once, before the (first) battle; it cannot be taken back.
+      if (state.phase !== 'lead' || stageOf(state) > 0) return reject(state, 'phase');
       return result({ ...state, coached: true });
     case 'lead':
       if (state.phase !== 'lead') return reject(state, 'phase');
@@ -142,6 +150,10 @@ export function applySummitMove(
         move.idx >= battlePuzzle(state).teamSetIds.length
       ) {
         return reject(state, 'bad-lead');
+      }
+      // Gauntlets: a Pokémon that fainted in an earlier battle cannot lead.
+      if (stageOf(state) > 0 && !aliveSlots(state).includes(move.idx)) {
+        return reject(state, 'fainted-lead');
       }
       return result({ ...state, lead: move.idx });
     case 'start':
@@ -155,6 +167,24 @@ export function applySummitMove(
       if (problem) return reject(state, `bad-record: ${problem}`);
       const record = move.record;
       const over = record.outcome !== 'playing';
+      // Gauntlets: a won battle before the last one is filed and the next opens.
+      const battles = state.gauntlet?.battles ?? 1;
+      if (record.outcome === 'won' && stageOf(state) + 1 < battles) {
+        const cleared = [
+          ...(state.cleared ?? []),
+          { lead: state.lead, turns: [...state.turns, record] },
+        ];
+        const alive = record.snapshot.p.filter((m) => !m.fainted).map((m) => m.slot);
+        // With revives every slot can lead; keep the last battle's survivor first.
+        return result({
+          ...state,
+          cleared,
+          turns: [],
+          phase: 'lead',
+          lead: Math.min(...alive),
+          outcome: null,
+        });
+      }
       return result({
         ...state,
         turns: [...state.turns, record],
@@ -194,10 +224,18 @@ export function createSummitModule(
     id: challengeId,
     displayName: challengeId === 'summit' ? 'Summit' : `Summit: ${latest.name}`,
     generatorVersion: GENERATOR_VERSION,
-    difficulties: ['medium'],
+    difficulties: SUMMIT_TIERS,
     generate(opts) {
-      if (opts.difficulty !== 'medium') throw new Error('Summit only has a medium difficulty');
-      const { puzzle, solution } = generateSummit(content, challengeId, opts.seed, opts.date);
+      if (!isSummitTier(opts.difficulty)) {
+        throw new Error(`Unknown Summit difficulty: ${String(opts.difficulty)}`);
+      }
+      const { puzzle, solution } = generateAtTier(
+        content,
+        challengeId,
+        opts.seed,
+        opts.difficulty,
+        opts.date,
+      );
       return { puzzle, solution };
     },
     // The fair-day invariant replaces solution uniqueness (ADR 0024).
@@ -211,11 +249,12 @@ export function createSummitModule(
       // A fairer day is an easier day: 100 - balance score.
       return {
         score: 100 - balanceOf(puzzle).score,
-        band: 'medium',
+        band: puzzleTier(puzzle),
         trace: { forcedSteps: 0, backtrackDepth: 0, branchingFactor: 0 },
       };
     },
-    init: (puzzle) => initSummit(puzzle, draftPickFor(content, puzzle)),
+    init: (puzzle) =>
+      initSummit(puzzle, draftPickFor(content, puzzle), gauntletShape(content, puzzle)),
     applyMove: applySummitMove,
     isSolved: (state) => state.outcome === 'won',
     isFailed: (state) => state.outcome === 'lost' || state.outcome === 'draw',

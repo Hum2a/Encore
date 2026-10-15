@@ -1,6 +1,7 @@
 import type { Action, MoveForecast, Resolution, Snapshot } from '@encore/battle-engine';
 import {
-  battleSetup,
+  playSetup,
+  stageOf,
   createTranslator,
   turnsAfterUndo,
   type ContentRegistry,
@@ -20,7 +21,8 @@ import {
 } from './engine.js';
 import { useMessageQueue, type MessageQueueOptions } from './use-message-queue.js';
 
-export type BattleStatus = 'idle' | 'loading' | 'ready' | 'error' | 'over';
+/** `cleared`: a gauntlet battle was won and the next one waits for its lead. */
+export type BattleStatus = 'idle' | 'loading' | 'ready' | 'error' | 'over' | 'cleared';
 
 export interface BattleFault {
   code: string;
@@ -98,13 +100,16 @@ export function useBattle(options: UseBattleOptions) {
 
   const readOnly = lock !== 'none' && lock !== 'held';
 
+  // Gen 1 reads its one Special stat as such (see TranslatorOptions.generation).
+  const generation = Number(puzzle.rulesetId.slice(3)) || 3;
   const newTranslator = useCallback(() => {
     translator.current = createTranslator({
       trainerName,
+      generation,
       onUnknown: (kind) => opts.current.onUnknownProtocol?.(kind),
     });
     return translator.current;
-  }, [trainerName]);
+  }, [trainerName, generation]);
 
   const fail = useCallback((error: unknown) => {
     const next = faultOf(error);
@@ -121,8 +126,9 @@ export function useBattle(options: UseBattleOptions) {
     const { client: pending, started } = factory();
     const worker = await pending;
     client.current = worker;
+    // The play's current battle: gauntlets bring their stage, trainer and carry-over.
     const result = await worker.init({
-      ...battleSetup(opts.current.puzzle, lead, opts.current.content),
+      ...playSetup({ ...latest.current, lead }, opts.current.content),
       forecast: opts.current.forecast ?? false,
     });
     const ms = Math.round(performance.now() - started);
@@ -228,6 +234,9 @@ export function useBattle(options: UseBattleOptions) {
       setStatus('loading');
       setBusy(true);
       try {
+        // A gauntlet's next battle gets a fresh worker.
+        await client.current?.dispose().catch(() => undefined);
+        client.current = null;
         const initial = await boot(chosen);
         const words = newTranslator();
         setSnapshot(initial.state);
@@ -250,6 +259,8 @@ export function useBattle(options: UseBattleOptions) {
       if (readOnly || busy || status !== 'ready' || !client.current) return false;
       setBusy(true);
       setNotice(null);
+      const before = latest.current;
+      const lastBattle = !before.gauntlet || stageOf(before) + 1 >= before.gauntlet.battles;
       try {
         const result = await client.current.choose(action);
         if (!result.record) throw new Error('The engine returned no record');
@@ -264,7 +275,8 @@ export function useBattle(options: UseBattleOptions) {
         setSnapshot(result.state);
         setForecast(result.forecast ?? null);
         setFailures(0);
-        if (result.state.outcome !== 'playing') setStatus('over');
+        if (result.state.outcome === 'won' && !lastBattle) setStatus('cleared');
+        else if (result.state.outcome !== 'playing') setStatus('over');
         return true;
       } catch (error) {
         const next = faultOf(error);

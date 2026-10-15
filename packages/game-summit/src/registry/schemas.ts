@@ -152,6 +152,10 @@ export const trainerAiSchema = z
   .strict();
 export type TrainerAi = z.infer<typeof trainerAiSchema>;
 
+export const challengeTiersSchema = z
+  .object({ easy: trainerAiSchema.optional(), hard: trainerAiSchema.optional() })
+  .strict();
+
 export const trainerLinesSchema = z
   .object({
     intro: copySchema,
@@ -210,8 +214,40 @@ export const locationSourceSchema = z
   .strict();
 export type LocationSource = z.input<typeof locationSourceSchema>;
 
+/**
+ * Gauntlet (v2): trainers fought in order before the challenge's own trainer
+ * (the champion), with the player's HP and PP carried between battles.
+ * `restore` is the share of max HP (0-100) each surviving Pokémon gets back
+ * between battles, `revive` the share a fainted one comes back with;
+ * statuses always clear.
+ */
+export const gauntletSourceSchema = z
+  .object({
+    stages: z.array(contentRefSchema).min(1).max(6),
+    restore: z.number().int().min(0).max(100),
+    /** Fainted Pokémon return between battles with this share of max HP (0 = they stay down). */
+    revive: z.number().int().min(0).max(100).optional(),
+  })
+  .strict();
+export const frozenGauntletSchema = z
+  .object({
+    stages: z.array(resolvedRefSchema).min(1).max(6),
+    restore: z.number().int().min(0).max(100),
+    revive: z.number().int().min(0).max(100).optional(),
+  })
+  .strict();
+export type FrozenGauntlet = z.infer<typeof frozenGauntletSchema>;
+
 /** Challenge series, shown as the mode chip on cards. */
-export const SERIES = ['classic', 'draft', 'trainer-of-the-week', 'weekly-twist', 'event'] as const;
+export const SERIES = [
+  'classic',
+  'draft',
+  'trainer-of-the-week',
+  'weekly-twist',
+  'event',
+  'throwback',
+  'gauntlet',
+] as const;
 export type Series = (typeof SERIES)[number];
 
 /** Challenge ids are Encore game ids: `summit` or `summit-<name>`. */
@@ -239,6 +275,10 @@ export const challengeSourceSchema = z
     teamSize: z.number().int().min(1).max(6),
     modifiers: z.array(modifierSchema),
     schedule: scheduleSchema,
+    /** Difficulty tiers: override the default easy or hard AI (medium is the trainer's own). */
+    tiers: challengeTiersSchema.optional(),
+    /** Gauntlet: trainers before the champion (`trainer`), with HP and PP carried over. */
+    gauntlet: gauntletSourceSchema.optional(),
   })
   .strict()
   .refine((c) => strategyTeamSize(c.teamStrategy) === c.teamSize, {
@@ -364,6 +404,8 @@ export const frozenChallengeSchema = z
     teamSize: z.number().int().min(1).max(6),
     modifiers: z.array(modifierSchema),
     schedule: scheduleSchema,
+    tiers: challengeTiersSchema.optional(),
+    gauntlet: frozenGauntletSchema.optional(),
     hash: hashSchema,
   })
   .strict();

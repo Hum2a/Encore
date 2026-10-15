@@ -7,6 +7,8 @@ import {
 import { puzzleContext } from './generate.js';
 import { summitContent, toBattleSet, type ContentRegistry } from './registry/content.js';
 import { engineModifiers } from './registry/refs.js';
+import { tierAi } from './registry/difficulty.js';
+import { puzzleTier } from './tier.js';
 import type { SummitPuzzle } from './types.js';
 
 /** Showdown name for the player side; the trainer side uses the trainer's name. */
@@ -26,6 +28,8 @@ export function battleSetup(
     throw new Error(`Lead ${lead} is outside the team`);
   }
   const modifiers = engineModifiers(challenge.modifiers);
+  // The tier's level boost is already in the trainer team (puzzleContext).
+  const ai = tierAi(trainer.ai, puzzleTier(puzzle), challenge.tiers);
   return {
     engineVersion: puzzle.engineVersion,
     format: buildFormat(challenge.ruleset, modifiers),
@@ -37,8 +41,8 @@ export function battleSetup(
       team: trainer.team.map(toBattleSet),
       lead: trainer.lead.policy === 'fixed' ? trainer.lead.slot : 0,
       ai: {
-        profile: trainer.ai.profile,
-        ...(trainer.ai.params ? { params: { ...trainer.ai.params } } : {}),
+        profile: ai.profile,
+        ...(ai.params ? { params: { ...ai.params } } : {}),
         seed: puzzle.aiSeed,
       },
     },

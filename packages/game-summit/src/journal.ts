@@ -23,6 +23,12 @@ export interface SummitJournal {
   /** The coach was used (-25 score). */
   readonly coached?: true;
   readonly voidReason?: string;
+  /** Gauntlets: battles already won, in order (`lead`/`actions` are the current one). */
+  readonly cleared?: ReadonlyArray<{
+    readonly lead: number;
+    readonly actions: readonly Action[];
+    readonly hashes: readonly number[];
+  }>;
 }
 
 export function toJournal(state: SummitPlayState): SummitJournal {
@@ -40,6 +46,15 @@ export function toJournal(state: SummitPlayState): SummitJournal {
     ...journal,
     ...(state.drafted ? { draft: [...state.drafted] } : {}),
     ...(state.coached ? { coached: true as const } : {}),
+    ...(state.cleared?.length
+      ? {
+          cleared: state.cleared.map((battle) => ({
+            lead: battle.lead,
+            actions: battle.turns.map((t) => t.action),
+            hashes: battle.turns.map((t) => t.logHash),
+          })),
+        }
+      : {}),
   };
   return state.voidReason ? { ...drafted, voidReason: state.voidReason } : drafted;
 }
@@ -65,6 +80,7 @@ export function validateJournalShape(value: unknown): JournalCheck {
     'voidReason',
     'draft',
     'coached',
+    'cleared',
   ]);
   const extra = Object.keys(j).find((key) => !allowed.has(key));
   if (extra) return fail(`unexpected field "${extra}"`);
@@ -102,11 +118,44 @@ export function validateJournalShape(value: unknown): JournalCheck {
     return fail('bad draft');
   }
   if (j.coached !== undefined && j.coached !== true) return fail('bad coached flag');
+  if (j.cleared !== undefined) {
+    if (!Array.isArray(j.cleared) || j.cleared.length < 1 || j.cleared.length > 6) {
+      return fail('bad cleared battles');
+    }
+    for (const battle of j.cleared as unknown[]) {
+      const b = (battle ?? {}) as Record<string, unknown>;
+      const keys = Object.keys(b);
+      if (keys.some((k) => !['lead', 'actions', 'hashes'].includes(k))) {
+        return fail('bad cleared battle');
+      }
+      if (typeof b.lead !== 'number' || !Number.isInteger(b.lead) || b.lead < 0 || b.lead > 5) {
+        return fail('bad cleared lead');
+      }
+      if (
+        !Array.isArray(b.actions) ||
+        !Array.isArray(b.hashes) ||
+        b.actions.length < 1 ||
+        b.actions.length > MAX_JOURNAL_ACTIONS ||
+        b.actions.length !== b.hashes.length ||
+        !b.actions.every(isBattleAction) ||
+        !b.hashes.every((h) => typeof h === 'number' && Number.isSafeInteger(h) && h >= 0)
+      ) {
+        return fail('bad cleared actions');
+      }
+    }
+    if (!j.started) return fail('cleared battles before the gauntlet started');
+  }
   return { ok: true, journal: value as SummitJournal };
 }
 
 const sameAction = (a: Action, b: Action) =>
   a.type === b.type && (a as { idx?: number }).idx === (b as { idx?: number }).idx;
+
+type JournalBattle = NonNullable<SummitJournal['cleared']>[number];
+const sameBattle = (a: JournalBattle, b: JournalBattle) =>
+  a.lead === b.lead &&
+  a.actions.length === b.actions.length &&
+  a.actions.every((x, i) => sameAction(x, b.actions[i]!) && a.hashes[i] === b.hashes[i]);
 
 /**
  * True when `a` is a prefix of `b`: same puzzle, and either `a` has not
@@ -115,6 +164,26 @@ const sameAction = (a: Action, b: Action) =>
  */
 export function isPrefix(a: SummitJournal, b: SummitJournal): boolean {
   if (a.puzzle !== b.puzzle) return false;
+  // Gauntlets: a's won battles must open b's, and a battle a is still in
+  // may have been won since (b has moved on).
+  const ac = a.cleared ?? [];
+  const bc = b.cleared ?? [];
+  if (ac.length > bc.length) return false;
+  for (let i = 0; i < ac.length; i++) {
+    if (!sameBattle(ac[i]!, bc[i]!)) return false;
+  }
+  if (ac.length < bc.length) {
+    const next = bc[ac.length]!;
+    return (
+      a.outcome === null &&
+      (!a.started ||
+        (a.lead === next.lead &&
+          a.actions.length <= next.actions.length &&
+          a.actions.every(
+            (x, i) => sameAction(x, next.actions[i]!) && a.hashes[i] === next.hashes[i],
+          )))
+    );
+  }
   if (!a.started) return a.outcome === null || (a.outcome === b.outcome && !b.started);
   if (!b.started || a.lead !== b.lead || a.actions.length > b.actions.length) return false;
   if ((a.draft ?? []).join(',') !== (b.draft ?? []).join(',')) return false;

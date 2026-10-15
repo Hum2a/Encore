@@ -1,0 +1,53 @@
+Spiritomb @ Leftovers
+Ability: Pressure
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Shadow Ball
+- Sucker Punch
+- Will-O-Wisp
+- Calm Mind
+
+Roserade @ Life Orb
+Ability: Natural Cure
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Leaf Storm
+- Sludge Bomb
+- Shadow Ball
+- Sleep Powder
+
+Togekiss @ Leftovers
+Ability: Serene Grace
+EVs: 252 HP / 4 SpA / 252 Spe
+Timid Nature
+- Air Slash
+- Aura Sphere
+- Thunder Wave
+- Roost
+
+Lucario @ Life Orb
+Ability: Inner Focus
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Aura Sphere
+- Dragon Pulse
+- Flash Cannon
+- Calm Mind
+
+Milotic @ Leftovers
+Ability: Marvel Scale
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Surf
+- Ice Beam
+- Recover
+- Toxic
+
+Garchomp @ Life Orb
+Ability: Sand Veil
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Swords Dance
+- Earthquake
+- Dragon Claw
+- Stone Edge

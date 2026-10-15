@@ -33,6 +33,14 @@ export interface MoveView {
   power: number;
   accuracy: number | true;
 }
+/**
+ * A player Pokémon's state carried into the next battle of a gauntlet (v2):
+ * HP (0 = fainted) and the PP left in each move slot.
+ */
+export interface CarrySlot {
+  hp: number;
+  pp: number[];
+}
 export interface BattlerView {
   slot: number;
   species: string;
@@ -44,6 +52,8 @@ export interface BattlerView {
   item: string;
   ability: string;
   boosts: Record<string, number>;
+  /** PP left per move slot (player side, only when the setup asks for `reportPp`). */
+  pp?: number[];
 }
 export interface Snapshot {
   p: BattlerView[];
@@ -85,7 +95,16 @@ export interface BattleSetup {
   engineVersion?: string;
   format: string;
   seed: ShowdownSeed;
-  p1: { name: string; team: BattleSet[]; lead: number };
+  p1: {
+    name: string;
+    team: BattleSet[];
+    lead: number;
+    /**
+     * Gauntlets: HP and PP carried from the previous battle, by original
+     * team slot (null = fresh). Statuses do not carry. The lead must be alive.
+     */
+    carry?: Array<CarrySlot | null>;
+  };
   p2: {
     name: string;
     team: BattleSet[];
@@ -96,6 +115,8 @@ export interface BattleSetup {
   options?: { startingWeather?: Weather };
   /** Defaults to 500; may be lowered by engine consumers/tests. */
   turnCap?: number;
+  /** Report the player's PP per move slot in snapshots (gauntlets carry it forward). */
+  reportPp?: boolean;
   /**
    * Attach damage forecasts for the player's moves to each resolution.
    * Computed on detached copies: never changes the log or any RNG.

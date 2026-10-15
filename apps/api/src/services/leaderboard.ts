@@ -532,6 +532,8 @@ async function listBattleBoard(
   opts: {
     gameId: string;
     board: BattleBoard;
+    /** Difficulty tier: each tier has its own boards (0019). */
+    difficulty: string;
     date: string;
     month?: string;
     limit: number;
@@ -555,7 +557,7 @@ async function listBattleBoard(
     userId ? (entries.find((e) => e.userId === userId)?.rank ?? null) : null;
 
   if (opts.board === 'battle_daily') {
-    const params: unknown[] = [opts.gameId, opts.date];
+    const params: unknown[] = [opts.gameId, opts.date, opts.difficulty];
     const friendClause = scoped('d.user_id', params);
     const { rows } = await q(
       `WITH ranked AS (
@@ -564,7 +566,8 @@ async function listBattleBoard(
                 ROW_NUMBER() OVER (ORDER BY d.score DESC, d.turns ASC, d.completed_at ASC) AS rank
          FROM leaderboard_battle_daily d
          JOIN leaderboard_profiles p ON p.user_id = d.user_id
-         WHERE d.game_id = $1 AND d.date = $2::date AND d.hidden = false AND ${visible}
+         WHERE d.game_id = $1 AND d.date = $2::date AND d.difficulty = $3
+           AND d.hidden = false AND ${visible}
            ${friendClause}
        )
        SELECT * FROM ranked WHERE rank <= ${Number(opts.limit)}
@@ -591,7 +594,7 @@ async function listBattleBoard(
 
   if (opts.board === 'battle_season') {
     const month = opts.month ?? opts.date.slice(0, 7);
-    const params: unknown[] = [opts.gameId, month];
+    const params: unknown[] = [opts.gameId, month, opts.difficulty];
     const friendClause = scoped('s.user_id', params);
     const { rows } = await q(
       `WITH ranked AS (
@@ -601,7 +604,7 @@ async function listBattleBoard(
                 ) AS rank
          FROM leaderboard_battle_season s
          JOIN leaderboard_profiles p ON p.user_id = s.user_id
-         WHERE s.game_id = $1 AND s.month = $2 AND ${visible}
+         WHERE s.game_id = $1 AND s.month = $2 AND s.difficulty = $3 AND ${visible}
            ${friendClause}
        )
        SELECT * FROM ranked WHERE rank <= ${Number(opts.limit)}
@@ -622,7 +625,7 @@ async function listBattleBoard(
   }
 
   // All-time: total wins, then average score (hidden days excluded).
-  const params: unknown[] = [opts.gameId];
+  const params: unknown[] = [opts.gameId, opts.difficulty];
   const friendClause = scoped('d.user_id', params);
   const { rows } = await q(
     `WITH totals AS (
@@ -633,7 +636,7 @@ async function listBattleBoard(
               MAX(d.score)::int AS best_score
        FROM leaderboard_battle_daily d
        JOIN leaderboard_profiles p ON p.user_id = d.user_id
-       WHERE d.game_id = $1 AND d.hidden = false AND ${visible}
+       WHERE d.game_id = $1 AND d.difficulty = $2 AND d.hidden = false AND ${visible}
          ${friendClause}
        GROUP BY d.user_id, p.display_name
      ), ranked AS (
@@ -808,7 +811,15 @@ export async function adminHideLeaderboardUser(pool: Pool, targetUserId: string,
  */
 export async function adminHideBattleEntry(
   pool: Pool,
-  opts: { actorId: string; gameId: string; date: string; userId: string; hidden: boolean },
+  opts: {
+    actorId: string;
+    gameId: string;
+    date: string;
+    userId: string;
+    hidden: boolean;
+    /** Defaults to medium (boards are per tier since 0019). */
+    difficulty?: string;
+  },
   writeAuditRow: (
     q: QueryFn,
     actorId: string,
@@ -819,11 +830,13 @@ export async function adminHideBattleEntry(
   ) => Promise<void>,
 ): Promise<{ changed: boolean }> {
   return withAdminDb(pool, async (q) => {
+    const difficulty = opts.difficulty ?? 'medium';
     const { rows } = await q(
       `UPDATE leaderboard_battle_daily SET hidden = $4
        WHERE game_id = $1 AND date = $2::date AND user_id = $3::uuid AND hidden <> $4
+         AND difficulty = $5
        RETURNING score, outcome`,
-      [opts.gameId, opts.date, opts.userId, opts.hidden],
+      [opts.gameId, opts.date, opts.userId, opts.hidden, difficulty],
     );
     const row = rows[0];
     if (row) {
@@ -834,7 +847,7 @@ export async function adminHideBattleEntry(
            days_played = GREATEST(0, days_played + $5),
            wins = GREATEST(0, wins + $6),
            updated_at = now()
-         WHERE game_id = $1 AND month = $2 AND user_id = $3::uuid`,
+         WHERE game_id = $1 AND month = $2 AND user_id = $3::uuid AND difficulty = $7`,
         [
           opts.gameId,
           opts.date.slice(0, 7),
@@ -842,6 +855,7 @@ export async function adminHideBattleEntry(
           sign * Number(row.score),
           sign,
           row.outcome === 'won' ? sign : 0,
+          difficulty,
         ],
       );
     }
@@ -851,7 +865,7 @@ export async function adminHideBattleEntry(
       'leaderboard.battle.hide',
       'leaderboard_battle_daily',
       `${opts.gameId}:${opts.date}:${opts.userId}`,
-      { hidden: opts.hidden, changed: Boolean(row) },
+      { hidden: opts.hidden, changed: Boolean(row), difficulty },
     );
     return { changed: Boolean(row) };
   });

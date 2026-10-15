@@ -1,9 +1,18 @@
 /** What the home "Today" tile shows for a game's daily save. */
 export type DailyStatus = 'open' | 'in-progress' | 'cleared' | 'played';
 
-/** Daily saves use the game's default difficulty: Summit is `medium`, the rest `easy`. */
-export function dailyDifficulty(gameId: string): 'easy' | 'medium' {
-  return gameId === 'summit' || gameId.startsWith('summit-') ? 'medium' : 'easy';
+const isSummit = (gameId: string) => gameId === 'summit' || gameId.startsWith('summit-');
+
+/**
+ * The difficulty whose daily save the home tile reads: Summit uses the
+ * player's remembered tier (`medium` unless they picked another), the rest
+ * `easy`.
+ */
+export function dailyDifficulty(
+  gameId: string,
+  summitTier: 'easy' | 'medium' | 'hard' = 'medium',
+): 'easy' | 'medium' | 'hard' {
+  return isSummit(gameId) ? summitTier : 'easy';
 }
 
 /**
@@ -14,16 +23,17 @@ export function dailyDifficulty(gameId: string): 'easy' | 'medium' {
 export function dailyStatus(
   gameId: string,
   playState: unknown,
-  mod: { isSolved(state: unknown): boolean },
+  mod?: { isSolved(state: unknown): boolean },
 ): DailyStatus {
   if (!playState) return 'open';
-  if (mod.isSolved(playState)) return 'cleared';
-  if (dailyDifficulty(gameId) === 'medium') {
-    const phase = (playState as { phase?: string }).phase;
+  if (isSummit(gameId)) {
+    const { phase, outcome } = playState as { phase?: string; outcome?: string };
+    if (outcome === 'won') return 'cleared';
     if (phase === 'over') return 'played';
     if (phase === 'battle') return 'in-progress';
     return 'open';
   }
+  if (mod?.isSolved(playState)) return 'cleared';
   return 'open';
 }
 

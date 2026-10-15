@@ -132,9 +132,13 @@ export async function removeFriend(id: string): Promise<void> {
 }
 
 /** Summit day stats: today's figures appear once your official battle is done. */
-export async function fetchSummitDayStats(gameId: string, date: string): Promise<SummitDayStats> {
+export async function fetchSummitDayStats(
+  gameId: string,
+  date: string,
+  difficulty = 'medium',
+): Promise<SummitDayStats> {
   const json = await lbFetch<unknown>(
-    `/v1/summit/${encodeURIComponent(gameId)}/stats/${encodeURIComponent(date)}`,
+    `/v1/summit/${encodeURIComponent(gameId)}/stats/${encodeURIComponent(date)}?difficulty=${encodeURIComponent(difficulty)}`,
   );
   return summitDayStatsSchema.parse(json);
 }

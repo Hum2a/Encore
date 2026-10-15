@@ -42,7 +42,8 @@
 - **No `Math.random` / `Date.now` in `packages/battle-engine` runtime code.** Use `makeRng` forks for team, battle and AI seeds; strip simulator `|t:|` timestamp lines before hashing. Node `build/` and `scripts/` tooling are excluded from the runtime lint scope.
 - **Fair day replaces solution uniqueness for Summit only:** identical date, challenge and pinned versions produce the same six, battle RNG and AI RNG; static pure balance checks reject unsuitable teams. `solve` / `isUnique` are trivial on valid puzzles, as with Kinship; simulated balance checks run offline.
 - **Input exception:** Summit uses native buttons and keyboard controls (arrows, Enter, `S`, Esc), following the Glyph/Kinship input precedent. These dispatch the same actions; this exception does not change grid-game `usePointerInput` rules.
-- **UTC day boundary; `medium` only at launch.** Engine upgrades ship at 00:00 UTC, bump `generatorVersion`, re-pin fixtures, void old-engine in-progress official battles with a notice, and retain completed result records.
+- **UTC day boundary; difficulty tiers share the six.** `medium` only at launch; v2 adds `easy` and `hard`, which reuse the medium daily's six and seeds (only the trainer's AI and, on hard, its levels change) and keep separate dailies, streaks and boards. Engine upgrades ship at 00:00 UTC, bump `generatorVersion`, re-pin fixtures, void old-engine in-progress official battles with a notice, and retain completed result records.
+- **Optional server verification:** the simulator never enters the default API Worker bundle; re-simulation loads a separately built engine module only when `SUMMIT_SERVER_VERIFY` is on, and mismatches go to moderation (never auto-hidden).
 - **Separate engine budget (D9):** lazy `battle-engine-*` chunk has a 2.6 MB raw / 600 KB gzip limit, outside the planned 2,200 KB main bundle budget. See [ADR 0024](docs/decisions/0024-pokemon-battle-family.md).
 
 ### Auth (accounts)

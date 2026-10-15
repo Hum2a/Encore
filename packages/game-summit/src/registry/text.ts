@@ -1,4 +1,4 @@
-import { TEXT_SNAPSHOTS } from '../generated/index.js';
+import { TEXT_SNAPSHOTS } from '#summit-content';
 import type { TextKind, TextSnapshot } from './schemas.js';
 
 /** Own description text, separate from content so generation does not bundle it. */

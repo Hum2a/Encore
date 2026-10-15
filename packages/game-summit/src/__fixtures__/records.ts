@@ -11,11 +11,13 @@ export interface CraftOptions {
   /** HP fraction for every standing player Pokémon (default 1). */
   pHp?: number;
   logHash?: number;
+  /** Player PP per move slot (gauntlet snapshots report it). */
+  pp?: number[];
 }
 
 const MAXHP = 300;
 
-function side(fainted: number[], hpFraction: number): BattlerView[] {
+function side(fainted: number[], hpFraction: number, pp?: number[]): BattlerView[] {
   return Array.from({ length: 6 }, (_, slot) => ({
     slot,
     species: `mon${slot}`,
@@ -27,6 +29,7 @@ function side(fainted: number[], hpFraction: number): BattlerView[] {
     item: '',
     ability: '',
     boosts: {},
+    ...(pp ? { pp: [...pp] } : {}),
   }));
 }
 
@@ -38,7 +41,7 @@ export function craftRecord(options: CraftOptions): TurnRecord {
     logHash: options.logHash ?? options.turn * 1000,
     outcome,
     snapshot: {
-      p: side(options.pFainted ?? [], options.pHp ?? 1),
+      p: side(options.pFainted ?? [], options.pHp ?? 1, options.pp),
       r: side(options.rFainted ?? [], 1),
       pa: 0,
       ra: 0,

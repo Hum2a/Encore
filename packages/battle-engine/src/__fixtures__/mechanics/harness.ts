@@ -29,6 +29,8 @@ export interface FixtureRun {
 
 export interface MechanicsDefinition {
   id: string;
+  /** Simulator ruleset (default gen3, the launch ruleset). */
+  ruleset?: 'gen1' | 'gen3' | 'gen4';
   /** mechanics-coverage keys this fixture proves, e.g. `ability:levitate`. */
   covers: string[];
   note: string;
@@ -58,9 +60,10 @@ export function setupFor(
   sides: FixtureSides,
   seed: [number, number, number, number],
   aiSeed: string,
+  ruleset: MechanicsDefinition['ruleset'] = 'gen3',
 ): BattleSetup {
   return {
-    format: 'gen3customgame',
+    format: `${ruleset}customgame`,
     seed,
     p1: { name: 'Player', team: sides.p1, lead: 0 },
     p2: { name: 'Opponent', team: sides.p2, lead: 0, ai: { profile: 'random', seed: aiSeed } },
@@ -129,9 +132,12 @@ export function searchGolden(definition: MechanicsDefinition, attempts = 600): M
   for (let attempt = 0; attempt < attempts; attempt++) {
     const { seed, ai } = candidate(definition.id, attempt);
     try {
-      const main = runFixture(setupFor(definition.sides, seed, ai), definition.actions);
+      const main = runFixture(
+        setupFor(definition.sides, seed, ai, definition.ruleset),
+        definition.actions,
+      );
       const variant = definition.variant
-        ? runFixture(setupFor(definition.variant, seed, ai), definition.actions)
+        ? runFixture(setupFor(definition.variant, seed, ai, definition.ruleset), definition.actions)
         : undefined;
       const result = verify(definition, main, variant);
       if ('error' in result) {

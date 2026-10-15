@@ -1,0 +1,30 @@
+import type { TextTable } from '../../../src/registry/schemas.js';
+
+/** Gen 1 species blurbs, Encore voice. Types follow Gen 1. ASCII hyphens only. */
+export default {
+  alakazam: 'Psychic. Blazing fast with a towering Special; frail on the physical side.',
+  chansey: 'Normal. An enormous HP pool and Special make it a wall against special attacks.',
+  charizard: 'Fire/Flying. Quick and hard-hitting once Swords Dance is up.',
+  cloyster: 'Water/Ice. A huge Defense; Explosion makes its exit count.',
+  dodrio: 'Normal/Flying. Very fast, with a strong Drill Peck.',
+  dragonite: 'Dragon/Flying. Bulky, with Blizzard and Thunderbolt for coverage.',
+  dugtrio: 'Ground. One of the fastest Pokémon in Kanto, and Slash crits often at that speed.',
+  exeggutor: 'Grass/Psychic. Powerful special attacks and a sleep move to open with.',
+  gengar: 'Ghost/Poison. Quick, with Hypnosis to set up and Explosion to finish.',
+  golem: 'Rock/Ground. A rock wall that hits back hard; Water and Grass hit it four times as hard.',
+  hypno: 'Psychic. A high Special and Hypnosis make it a steady disabler.',
+  jolteon: 'Electric. Very fast, with Thunder Wave to slow down anything quicker.',
+  jynx: 'Ice/Psychic. Lovely Kiss and a strong Special; fragile physically.',
+  kangaskhan: 'Normal. Sturdy and quick for its size, with heavy physical hits.',
+  lapras: 'Water/Ice. Bulky on both sides, with wide special coverage.',
+  nidoking: 'Poison/Ground. A wide move pool; Water, Ice, Ground and Psychic moves hurt it.',
+  nidoqueen: 'Poison/Ground. Bulky and broad-moved, much like its partner Nidoking.',
+  persian: 'Normal. Very fast, so Slash lands critical hits often.',
+  rhydon: 'Ground/Rock. Massive Attack and Defense; Water and Grass hit it four times as hard.',
+  slowbro: 'Water/Psychic. Amnesia turns it into a special tank that hits back hard.',
+  snorlax: 'Normal. Enormous HP and a strong Body Slam; a pillar of any Gen 1 team.',
+  starmie: 'Water/Psychic. Fast, with Recover and a high Special.',
+  tauros: 'Normal. Fast and strong, with the widest physical threat in Kanto.',
+  venusaur: 'Grass/Poison. Sleep Powder and Swords Dance make it a patient sweeper.',
+  zapdos: 'Electric/Flying. Strong Thunderbolts and immune to Ground moves.',
+} satisfies TextTable;

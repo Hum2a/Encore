@@ -87,6 +87,7 @@ describe('summit:content freeze', () => {
     expect(result.written).toEqual([
       'src/generated/pool-gen3-classic-v2.json',
       'src/generated/index.ts',
+      'src/generated/lazy-index.ts',
       'content-changelog.md',
     ]);
     expect(result.changelog).toEqual([
@@ -188,6 +189,7 @@ describe('summit:content freeze', () => {
         'src/generated/challenge-summit-karen-v1.json',
         'src/generated/challenges.json',
         'src/generated/index.ts',
+        'src/generated/lazy-index.ts',
       ]),
     );
     const manifest = JSON.parse(readFileSync(generated('challenges.json'), 'utf8')) as Array<{
@@ -200,5 +202,8 @@ describe('summit:content freeze', () => {
       schedule: { kind: 'rotation' },
     });
     expect(readFileSync(generated('index.ts'), 'utf8')).toContain('challenge_summit_karen_v1');
+    const lazy = readFileSync(generated('lazy-index.ts'), 'utf8');
+    expect(lazy).toContain('challenge_summit_karen_v1');
+    expect(lazy).toContain("'trainer-karen-v1.json': () => fetchSnapshot(new URL(");
   });
 });

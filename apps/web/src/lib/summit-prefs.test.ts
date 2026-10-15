@@ -11,6 +11,7 @@ describe('summit prefs', () => {
       sound: false,
       haptics: true,
       skin: 'encore',
+      tier: 'medium',
     });
   });
 

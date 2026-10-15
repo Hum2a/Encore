@@ -1,0 +1,35 @@
+Persian
+- Slash
+- Bubble Beam
+- Thunderbolt
+- Hyper Beam
+
+Nidoking
+- Earthquake
+- Blizzard
+- Thunderbolt
+- Rock Slide
+
+Nidoqueen
+- Earthquake
+- Blizzard
+- Thunderbolt
+- Body Slam
+
+Dugtrio
+- Earthquake
+- Rock Slide
+- Slash
+- Substitute
+
+Rhydon
+- Earthquake
+- Rock Slide
+- Body Slam
+- Substitute
+
+Kangaskhan
+- Body Slam
+- Hyper Beam
+- Earthquake
+- Rock Slide

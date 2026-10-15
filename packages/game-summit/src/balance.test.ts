@@ -16,17 +16,21 @@ const sets = (...ids: string[]): CompiledSet[] =>
 const check = (team: CompiledSet[], id: BalanceCheckId) =>
   checkBalance(team, red, 3).checks.find((c) => c.id === id)!;
 
-describe('Gen 2-5 type chart', () => {
-  it('matches the simulator for every attacking and defending type', () => {
-    const dex = Dex.forGen(3);
-    const types = attackingTypes(3);
-    expect(types).toHaveLength(17);
-    for (const attack of [...types, '???']) {
+describe('type charts', () => {
+  it.each([
+    [1, 15],
+    [3, 17],
+    [4, 17],
+  ])('gen%i matches the simulator for every attacking and defending type', (gen, count) => {
+    const dex = Dex.forGen(gen);
+    const types = attackingTypes(gen);
+    expect(types).toHaveLength(count);
+    for (const attack of [...types, ...(gen === 1 ? [] : ['???'])]) {
       for (const defend of types) {
         const expected = !dex.getImmunity(attack, defend)
           ? 0
           : 2 ** dex.getEffectiveness(attack, defend);
-        expect(typeEffectiveness(3, attack, [defend]), `${attack} -> ${defend}`).toBe(expected);
+        expect(typeEffectiveness(gen, attack, [defend]), `${attack} -> ${defend}`).toBe(expected);
       }
     }
   });

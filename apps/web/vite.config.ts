@@ -1,8 +1,26 @@
 import { resolve } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { summitEngineStub } from '../../packages/battle-engine/build/vite-plugin.js';
+
+/** Compact shared JSON after the page and worker assets have been deduplicated. */
+function compactSummitContent(): Plugin {
+  return {
+    name: 'summit-compact-content',
+    generateBundle(_options, bundle) {
+      for (const asset of Object.values(bundle)) {
+        if (asset.type === 'asset' && /^assets\/summit-data-.*\.json$/.test(asset.fileName)) {
+          const source =
+            typeof asset.source === 'string'
+              ? asset.source
+              : new TextDecoder().decode(asset.source);
+          asset.source = JSON.stringify(JSON.parse(source));
+        }
+      }
+    },
+  };
+}
 
 /**
  * Summit's lazy chunks get stable names so `size` can budget them separately:
@@ -10,6 +28,10 @@ import { summitEngineStub } from '../../packages/battle-engine/build/vite-plugin
  * Naming (not manualChunks) keeps tree-shaking intact.
  */
 function chunkName(chunk: { moduleIds: readonly string[] }): string {
+  // The v2 set builder's legality data loads on demand under its own budget.
+  if (chunk.moduleIds.some((id) => /legality-gen3\.json|[/\\]set-builder\.tsx/.test(id))) {
+    return 'assets/summit-legality-[hash].js';
+  }
   if (chunk.moduleIds.some((id) => /[/\\]game-summit[/\\](dist|src)[/\\]/.test(id))) {
     return 'assets/summit-content-[hash].js';
   }
@@ -21,6 +43,9 @@ function chunkName(chunk: { moduleIds: readonly string[] }): string {
 
 /** Summit's stylesheet (every rule is scoped under `.summit-*`) joins the Summit budget too. */
 function assetName(asset: { names?: readonly string[]; source?: string | Uint8Array }): string {
+  if (asset.names?.some((name) => /^(pool|trainer|location|text)-.*\.json$/.test(name))) {
+    return 'assets/summit-data-[name]-[hash][extname]';
+  }
   const css = asset.names?.some((name) => name.endsWith('.css'));
   if (css && typeof asset.source === 'string' && asset.source.includes('.summit-root')) {
     return 'assets/summit-ui-[hash][extname]';
@@ -29,7 +54,7 @@ function assetName(asset: { names?: readonly string[]; source?: string | Uint8Ar
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), compactSummitContent()],
   // Simulator State.toRef encodes constructor.name; replay/forecast copies need stable names.
   esbuild: { keepNames: true },
   worker: {
@@ -44,10 +69,16 @@ export default defineConfig({
             ? 'assets/battle-engine-[hash].js'
             : 'assets/[name]-[hash].js',
         chunkFileNames: chunkName,
+        assetFileNames: assetName,
       },
     },
   },
   build: {
+    // Even small snapshots stay lazy, and identical files deduplicate across workers/pages.
+    assetsInlineLimit: (file) =>
+      /[/\\]game-summit[/\\].*[/\\]generated[/\\](pool|trainer|location|text)-.*\.json$/.test(file)
+        ? false
+        : undefined,
     rollupOptions: {
       output: {
         chunkFileNames: chunkName,

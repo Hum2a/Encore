@@ -49,6 +49,8 @@ export interface AiMoveInfo {
   /** Heals the user (Recover, Rest, ...). */
   heals: boolean;
   selfDestructs: boolean;
+  /** Move priority bracket (Quick Attack +1). */
+  priority: number;
 }
 
 /**

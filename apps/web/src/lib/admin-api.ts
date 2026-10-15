@@ -247,15 +247,31 @@ export const adminApi = {
       `/summit/daily?game=${encodeURIComponent(game)}&date=${encodeURIComponent(date)}`,
       { method: 'DELETE' },
     ),
-  summitLeaderboard: (game: string, date: string) =>
+  summitLeaderboard: (game: string, date: string, difficulty = 'medium') =>
     adminFetch<{ ok: true; entries: SummitBattleEntry[] }>(
-      `/summit/leaderboard?game=${encodeURIComponent(game)}&date=${encodeURIComponent(date)}`,
+      `/summit/leaderboard?game=${encodeURIComponent(game)}&date=${encodeURIComponent(date)}&difficulty=${encodeURIComponent(difficulty)}`,
     ),
-  hideBattleEntry: (game: string, date: string, userId: string, hidden: boolean) =>
+  hideBattleEntry: (
+    game: string,
+    date: string,
+    userId: string,
+    hidden: boolean,
+    difficulty = 'medium',
+  ) =>
     adminFetch<{ ok: true; hidden: boolean }>(
       `/leaderboard/battle/${encodeURIComponent(game)}/${encodeURIComponent(date)}/${encodeURIComponent(userId)}/hide`,
-      { method: 'POST', body: JSON.stringify({ hidden }) },
+      { method: 'POST', body: JSON.stringify({ hidden, difficulty }) },
     ),
+  summitVerifyIssues: () => adminFetch<{ ok: true; issues: SummitVerifyIssue[] }>('/summit/verify'),
+  summitVerifyDay: (date: string) =>
+    adminFetch<{
+      ok: true;
+      checked: number;
+      passed: number;
+      mismatch: number;
+      error: number;
+      ms: number;
+    }>('/summit/verify', { method: 'POST', body: JSON.stringify({ date }) }),
 };
 
 /** One generated (or overriding) Summit daily, as `/admin/summit` shows it. */
@@ -302,4 +318,21 @@ export interface SummitBattleEntry {
   outcome: string;
   hidden: boolean;
   playId: string;
+  difficulty?: string;
+  /** Server verification verdict (v2), null until checked. */
+  verify?: { status: string; note: string | null } | null;
+}
+
+/** A ranked battle the server re-simulation did not reproduce (v2). */
+export interface SummitVerifyIssue {
+  playId: string;
+  gameId: string;
+  date: string;
+  difficulty: string;
+  status: 'mismatch' | 'error';
+  note: string | null;
+  score: number;
+  hidden: boolean;
+  displayName: string | null;
+  userId: string | null;
 }

@@ -10,11 +10,7 @@ import { rungGameModule } from '@encore/game-rung';
 import { needleGameModule } from '@encore/game-needle';
 import { GLYPH_MODULES, isGlyphGameId } from '@encore/game-glyph';
 import { kinshipGameModule } from '@encore/game-kinship';
-import {
-  FLAGSHIP_CHALLENGE_ID,
-  latestChallenge,
-  summitChallengeIds,
-} from '@encore/game-summit/challenges';
+import { latestChallenge, summitChallengeIds } from '@encore/game-summit/challenges';
 import type { ComponentType } from 'react';
 
 let initialized = false;
@@ -47,17 +43,9 @@ export function isSummitGameId(gameId: string): boolean {
   return SUMMIT_IDS.includes(gameId);
 }
 
-// Destructure inside the import's own `.then` so Rollup can drop unused exports.
-// Keep `import().then(({ name }) => ...)` as written: Rollup only drops unused
-// exports of a dynamic import in this shape (a wrapper pulls in the whole barrel).
 const summitLoader = (id: string) => () =>
-  import('@encore/game-summit')
-    .then(
-      ({ createSummitModule, summitGameModule }) =>
-        (id === FLAGSHIP_CHALLENGE_ID
-          ? summitGameModule
-          : createSummitModule(id)) as unknown as AnyGameModule,
-    )
+  import('@encore/game-summit/lazy')
+    .then(({ loadSummitModule }) => loadSummitModule(id) as unknown as Promise<AnyGameModule>)
     .catch((err: unknown) => {
       if (isDynamicImportFetchError(err)) recoverStaleChunkOnce();
       throw err;
@@ -95,6 +83,8 @@ export const SERIES_LABEL: Readonly<Record<string, string>> = {
   'trainer-of-the-week': 'Trainer of the week',
   'weekly-twist': 'Weekly twist',
   event: 'Event',
+  throwback: 'Throwback',
+  gauntlet: 'Weekend gauntlet',
 };
 
 /**
@@ -384,10 +374,16 @@ export async function loadGameModule(gameId: string): Promise<AnyGameModule> {
   }
   const lazy = LAZY_MODULES[gameId];
   if (lazy) {
-    lazyLoaded[gameId] ??= importBoard(lazy).then((mod) => {
-      registerGame(mod);
-      return mod;
-    });
+    lazyLoaded[gameId] ??= importBoard(lazy)
+      .then((mod) => {
+        registerGame(mod);
+        return mod;
+      })
+      .catch((error: unknown) => {
+        // A transient content fetch must not poison this challenge for the session.
+        delete lazyLoaded[gameId];
+        throw error;
+      });
     return lazyLoaded[gameId];
   }
   const mod = modules[gameId];

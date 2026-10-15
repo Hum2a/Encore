@@ -19,6 +19,8 @@ export interface BattlePlayRow {
   game_id: string;
   mode: 'daily' | 'practice' | 'archive';
   date: string | null;
+  /** The play's difficulty tier (boards, stats and verification are per tier). */
+  difficulty: string;
 }
 
 export interface PublishBattleInput {
@@ -80,6 +82,7 @@ export async function publishBattleResult(
     gameId: play.game_id,
     mode: play.mode,
     date: play.date,
+    difficulty: play.difficulty,
     submission: input.battle,
     officialEncoded,
   });
@@ -92,9 +95,9 @@ export async function publishBattleResult(
   const { rows: inserted } = await q(
     `INSERT INTO battle_results (play_id, session_id, user_id, game_id, challenge_version, date,
        mode, outcome, forfeited, mons_left, hp_permille, turns, red_kos, score, score_v,
-       lead_set_id, team_set_ids, journal, engine_version, coached)
+       lead_set_id, team_set_ids, journal, engine_version, coached, difficulty)
      VALUES ($1, $2, $3, $4, $5, $6::date, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16,
-       $17::text[], $18::jsonb, $19, $20)
+       $17::text[], $18::jsonb, $19, $20, $21)
      ON CONFLICT (play_id) DO NOTHING
      RETURNING play_id`,
     [
@@ -118,6 +121,7 @@ export async function publishBattleResult(
       JSON.stringify(b.journal),
       b.engineVersion,
       b.coached,
+      play.difficulty,
     ],
   );
   // Already published (a retried request): first completion is final.
@@ -159,9 +163,9 @@ export async function publishBattleResult(
 
   const { rows: ranked } = await q(
     `INSERT INTO leaderboard_battle_daily (game_id, date, user_id, score, turns, mons_left,
-       hp_permille, red_kos, outcome, play_id, completed_at, coached)
-     VALUES ($1, $2::date, $3, $4, $5, $6, $7, $8, $9, $10, now(), $11)
-     ON CONFLICT (game_id, date, user_id) DO NOTHING
+       hp_permille, red_kos, outcome, play_id, completed_at, coached, difficulty)
+     VALUES ($1, $2::date, $3, $4, $5, $6, $7, $8, $9, $10, now(), $11, $12)
+     ON CONFLICT (game_id, date, difficulty, user_id) DO NOTHING
      RETURNING user_id`,
     [
       play.game_id,
@@ -175,19 +179,28 @@ export async function publishBattleResult(
       b.outcome,
       play.id,
       b.coached,
+      play.difficulty,
     ],
   );
   if (!ranked[0]) return { score: b.score, ranked: false };
 
   await q(
-    `INSERT INTO leaderboard_battle_season (game_id, month, user_id, points, days_played, wins, updated_at)
-     VALUES ($1, $2, $3, $4, 1, $5, now())
-     ON CONFLICT (game_id, month, user_id) DO UPDATE SET
+    `INSERT INTO leaderboard_battle_season (game_id, difficulty, month, user_id, points,
+       days_played, wins, updated_at)
+     VALUES ($1, $6, $2, $3, $4, 1, $5, now())
+     ON CONFLICT (game_id, difficulty, month, user_id) DO UPDATE SET
        points = leaderboard_battle_season.points + EXCLUDED.points,
        days_played = leaderboard_battle_season.days_played + 1,
        wins = leaderboard_battle_season.wins + EXCLUDED.wins,
        updated_at = now()`,
-    [play.game_id, play.date.slice(0, 7), userId, b.score, b.outcome === 'won' ? 1 : 0],
+    [
+      play.game_id,
+      play.date.slice(0, 7),
+      userId,
+      b.score,
+      b.outcome === 'won' ? 1 : 0,
+      play.difficulty,
+    ],
   );
   return { score: b.score, ranked: true };
 }

@@ -27,16 +27,19 @@ function markOf(value: unknown, official: boolean): DayMark | null {
 }
 
 /**
- * Day marks from local saves (`{game}:daily:{date}:medium` and
- * `{game}:archive:{date}`). The official daily wins over an archive replay
- * of the same day. Saves still at the lead pick are not marked.
+ * Day marks from local saves at one difficulty tier (`{game}:daily:{date}:{tier}`
+ * and `{game}:archive:{date}`, with `:{tier}` off medium). The official daily
+ * wins over an archive replay of the same day. Saves still at the lead pick
+ * are not marked.
  */
 export function summitArchiveMarks(
   gameId: string,
   rows: ReadonlyArray<{ key: string; value: unknown }>,
+  tier: 'easy' | 'medium' | 'hard' = 'medium',
 ): Map<string, DayMark> {
-  const daily = new RegExp(`^${gameId}:daily:(\\d{4}-\\d{2}-\\d{2}):medium$`);
-  const archive = new RegExp(`^${gameId}:archive:(\\d{4}-\\d{2}-\\d{2})$`);
+  const daily = new RegExp(`^${gameId}:daily:(\\d{4}-\\d{2}-\\d{2}):${tier}$`);
+  const suffix = tier === 'medium' ? '' : `:${tier}`;
+  const archive = new RegExp(`^${gameId}:archive:(\\d{4}-\\d{2}-\\d{2})${suffix}$`);
   const marks = new Map<string, DayMark>();
   for (const { key, value } of rows) {
     const officialDate = daily.exec(key)?.[1];

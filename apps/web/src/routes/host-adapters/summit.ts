@@ -1,4 +1,5 @@
 import { isChallengeDay, latestChallenge, nextChallengeDay } from '@encore/game-summit/challenges';
+import { loadSummitPrefs, saveSummitPrefs } from '../../lib/game-prefs.js';
 import { dailyPlayStateKey, playStateKey } from '../../lib/play-state-db.js';
 import type { GameHostAdapter } from './types.js';
 
@@ -11,6 +12,29 @@ interface SummitStateLike {
 }
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const TIERS = ['easy', 'medium', 'hard'] as const;
+type Tier = (typeof TIERS)[number];
+
+export function isSummitTierParam(value: string | null | undefined): value is Tier {
+  return (TIERS as readonly string[]).includes(value ?? '');
+}
+
+/** `:hard` / `:easy` for save keys off medium; medium keeps the unsuffixed keys. */
+export function summitTierSuffix(difficulty: string | undefined): string {
+  return difficulty && difficulty !== 'medium' && isSummitTierParam(difficulty)
+    ? `:${difficulty}`
+    : '';
+}
+
+/** The tier a Summit page opens at: `?difficulty=`, else the remembered one. */
+export function summitDefaultTier(fromQuery: string | null): Tier {
+  if (isSummitTierParam(fromQuery)) return fromQuery;
+  try {
+    return loadSummitPrefs().tier;
+  } catch {
+    return 'medium';
+  }
+}
 
 /**
  * Weekly challenges only have official battles on their days (the server
@@ -41,15 +65,36 @@ function asState(state: unknown): SummitStateLike {
  * payload) live in `games/summit/host-adapter.ts` and load with the module.
  */
 export const SUMMIT_ADAPTER: GameHostAdapter = {
-  // One difficulty; a stray ?difficulty= must not break generation.
-  defaultDifficulty: () => 'medium',
-  storageKey({ gameId, mode, searchParams }) {
+  // Difficulty tiers (v2): the same six, a different trainer mind. Unknown
+  // values fall back to the remembered tier so generation never breaks.
+  defaultDifficulty: summitDefaultTier,
+  difficultyChange(next, { gameId, mode, searchParams }) {
+    if (!isSummitTierParam(next)) return null;
+    try {
+      saveSummitPrefs({ ...loadSummitPrefs(), tier: next });
+    } catch {
+      // Remembering the tier is a convenience only.
+    }
+    // Ordinary practice shares one save slot, so a new tier starts a fresh battle.
+    if (mode === 'practice' && !summitPracticeDay(searchParams)) {
+      return {
+        navigate: `/${gameId}/practice?difficulty=${next}&token=${crypto.randomUUID()}`,
+      };
+    }
+    return 'query';
+  },
+  // Saves are per tier: off medium, practice-today and archive keys carry the
+  // tier (medium keeps the original keys, so existing saves still resume).
+  storageKey({ gameId, mode, searchParams, date, difficulty }) {
+    const tier = summitTierSuffix(difficulty);
     const day = mode === 'practice' ? summitPracticeDay(searchParams) : null;
-    return day ? playStateKey(gameId, `practice:today:${day}`) : null;
+    if (day) return playStateKey(gameId, `practice:today:${day}${tier}`);
+    if (mode === 'archive' && date && tier) return playStateKey(gameId, `archive:${date}${tier}`);
+    return null;
   },
   // A daily started but not finished is resumed from the archive for its date.
-  fallbackKeys: ({ gameId, mode, date }) =>
-    mode === 'archive' && date ? [dailyPlayStateKey(gameId, date, 'medium')] : [],
+  fallbackKeys: ({ gameId, mode, date, difficulty }) =>
+    mode === 'archive' && date ? [dailyPlayStateKey(gameId, date, difficulty)] : [],
   adoptFallback: (saved) => asState(saved.playState).phase !== 'over',
   validateSaved(saved) {
     const puzzle = saved.puzzle as { challengeId?: unknown; teamSetIds?: unknown } | null;

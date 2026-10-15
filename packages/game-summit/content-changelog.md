@@ -28,3 +28,15 @@ One line per frozen content version, written by `npm run summit:content`. Manual
 - 2026-10-14: challenge `summit-monotype` v1 (red@1, gen3-classic@1, rotation from 2026-11-02).
 - 2026-10-14: challenge `summit-random` v1 (red@1, gen3-classic@1, rotation from 2026-11-02).
 - 2026-10-14: challenge `summit-draft` v1 (red@1, gen3-classic@1, daily from 2026-11-01).
+- 2026-10-15: pool `gen1-kanto` v1 (22 sets).
+- 2026-10-15: pool `gen4-sinnoh` v1 (18 sets).
+- 2026-10-15: trainer `giovanni` v1 (6 sets).
+- 2026-10-15: location `sinnoh-league` v1 (Sinnoh League).
+- 2026-10-15: location `viridian-gym` v1 (Viridian Gym).
+- 2026-10-15: trainer `agatha` v1 (3 sets).
+- 2026-10-15: trainer `bruno` v1 (3 sets).
+- 2026-10-15: trainer `lorelei` v1 (3 sets).
+- 2026-10-15: trainer `cynthia` v1 (6 sets).
+- 2026-10-15: challenge `summit-kanto` v1 (giovanni@1, gen1-kanto@1, weekly from 2026-11-05).
+- 2026-10-15: challenge `summit-sinnoh` v1 (cynthia@1, gen4-sinnoh@1, weekly from 2026-11-03).
+- 2026-10-15: challenge `summit-gauntlet` v1 (blue@1, gen3-classic@1, weekly from 2026-11-07).

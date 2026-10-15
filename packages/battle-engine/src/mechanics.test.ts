@@ -65,11 +65,14 @@ describe.skipIf(UPDATE)('mechanics fixtures', () => {
     const pinned = golden.fixtures[id];
     expect(pinned, `run npm run summit:mechanics -- --update`).toBeDefined();
     const main = runFixture(
-      setupFor(definition.sides, pinned!.seed, pinned!.aiSeed),
+      setupFor(definition.sides, pinned!.seed, pinned!.aiSeed, definition.ruleset),
       definition.actions,
     );
     const variant = definition.variant
-      ? runFixture(setupFor(definition.variant, pinned!.seed, pinned!.aiSeed), definition.actions)
+      ? runFixture(
+          setupFor(definition.variant, pinned!.seed, pinned!.aiSeed, definition.ruleset),
+          definition.actions,
+        )
       : undefined;
     const result = verify(definition, main, variant);
     expect(result).toEqual({ matched: pinned!.matched });

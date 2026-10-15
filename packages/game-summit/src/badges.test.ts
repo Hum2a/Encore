@@ -44,7 +44,16 @@ describe('badges', () => {
   it('needs a win against every trainer for Beat them all', () => {
     const trainers = summitTrainerIds();
     expect(trainers).toEqual(
-      expect.arrayContaining(['red', 'lance', 'steven', 'wallace', 'blue', 'joey']),
+      expect.arrayContaining([
+        'red',
+        'lance',
+        'steven',
+        'wallace',
+        'blue',
+        'joey',
+        'giovanni',
+        'cynthia',
+      ]),
     );
     expect(beatEveryTrainer(['summit', 'summit-lance'])).toBe(false);
     expect(
@@ -55,6 +64,8 @@ describe('badges', () => {
         'summit-wallace',
         'summit-blue',
         'summit-little-cup',
+        'summit-kanto',
+        'summit-sinnoh',
       ]),
     ).toBe(true);
   });

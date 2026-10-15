@@ -2,6 +2,7 @@ import { aiSeedFrom, ENGINE_VERSION, showdownSeedFrom } from '@encore/battle-eng
 import { makeRng } from '@encore/engine-core';
 import { summitContent, type ContentRegistry } from './registry/content.js';
 import type {
+  CompiledSet,
   FrozenChallenge,
   FrozenPool,
   FrozenTrainer,
@@ -27,7 +28,16 @@ export interface SandboxConfig {
   lead: number;
   /** Battle and AI randomness (a fresh token per battle). */
   seed: string;
+  /**
+   * Hand-built Gen 3 sets (v2 set builder, `buildCustomSet`), ids `custom-*`.
+   * They join the chosen pool for this battle only and are picked through
+   * `setIds` like any pool set.
+   */
+  custom?: CompiledSet[];
 }
+
+/** Custom sets are Gen 3 only (the builder's legality data). */
+export const CUSTOM_SET_RULESET = 'gen3';
 
 /** Toggleable modifiers offered in the builder (weather and levels stay with challenges). */
 export const SANDBOX_MODIFIERS: ReadonlyArray<{ kind: ModifierConfig['kind']; label: string }> = [
@@ -71,7 +81,13 @@ export function sandboxProblem(
   const ids = config.setIds;
   if (ids.length < 1 || ids.length > 6) return 'pick 1 to 6 Pokémon';
   if (new Set(ids).size !== ids.length) return 'each Pokémon can be picked once';
-  const known = new Set(pool.sets.map((s) => s.id));
+  const custom = config.custom ?? [];
+  if (custom.length && pool.ruleset !== CUSTOM_SET_RULESET) {
+    return 'custom sets are for Gen 3 pools';
+  }
+  if (custom.some((set) => !set.id.startsWith('custom-'))) return 'bad custom set id';
+  if (new Set(custom.map((s) => s.id)).size !== custom.length) return 'duplicate custom set';
+  const known = new Set([...pool.sets, ...custom].map((s) => s.id));
   if (!ids.every((id) => known.has(id))) return 'a pick is not in this pool';
   if (!Number.isInteger(config.lead) || config.lead < 0 || config.lead >= ids.length) {
     return 'the lead must be one of your picks';
@@ -114,11 +130,22 @@ export function sandboxContent(
   const challenge = sandboxChallenge(config, base);
   const isSandbox = (r: string | { id: string }) =>
     (typeof r === 'string' ? r.split('@')[0] : r.id) === SANDBOX_CHALLENGE_ID;
+  // Custom sets join the chosen pool for this battle only.
+  const pool = base.get('pool', config.pool);
+  const withCustom: FrozenPool = config.custom?.length
+    ? { ...pool, sets: [...pool.sets, ...config.custom] }
+    : pool;
+  const isPool = (r: string | { id: string; version?: number }) =>
+    typeof r === 'string' ? r === ref(pool) : r.id === pool.id && r.version === pool.version;
   return {
     list: (kind) =>
       (kind === 'challenge' ? [...base.list('challenge'), challenge] : base.list(kind)) as never,
     get: (kind, r) =>
-      (kind === 'challenge' && isSandbox(r) ? challenge : base.get(kind, r)) as never,
+      (kind === 'challenge' && isSandbox(r)
+        ? challenge
+        : kind === 'pool' && isPool(r)
+          ? withCustom
+          : base.get(kind, r)) as never,
     latest: (kind, id) =>
       (kind === 'challenge' && id === SANDBOX_CHALLENGE_ID
         ? challenge

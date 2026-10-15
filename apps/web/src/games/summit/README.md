@@ -79,3 +79,22 @@ Open `/summit/dev/fixtures` in `npm run dev` to see every state for every skin; 
 - **Share.** `summitShareCard` has a `foe` side; `drawShareCard` takes `{ player, foe, trainer }` images.
 - **Home.** `routes/home-categories.tsx` (tabs) and `routes/home-summit-cards.tsx` with helpers in `lib/battle-cards.ts`; card tint and series come from the challenge manifest.
 - **Hall of Fame.** Trophy cards with `trophyTier` and `hallOfFameStats` in `hall-of-fame-store.ts`.
+
+## Lazy challenge content (S13 follow-up)
+
+`loadGameModule` and `SUMMIT_GENERATORS` call `loadSummitModule` from
+`@encore/game-summit/lazy`: a challenge loads its pinned dependencies (all
+versions for archive/restore, plus gauntlet stages), and only the page loads
+description text. `components/summit-content.tsx` gates direct-entry replay
+and leaderboard readers on that challenge's content; sandbox, Dex and Hall of
+Fame explicitly load the full catalog. It shows loading/error states, retries
+failed fetches and ignores stale completions during route changes. The dev
+fixture gallery and determinism harness prepare content too.
+
+Home daily tiles read Summit outcomes directly from saves, so listing all
+battle cards does not download their teams. A failed module load is evicted
+from the registry's promise cache so navigating back can retry it.
+
+The Vite build shares compact, hashed `summit-data-*.json` assets between the
+page and generate worker. `scripts/size.mjs` counts all of them in the existing
+Summit budget; `WEB_DIST_DIR` can point it at an isolated production build.

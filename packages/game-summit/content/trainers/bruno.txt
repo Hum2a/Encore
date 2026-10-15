@@ -1,0 +1,26 @@
+Machamp @ Leftovers
+Ability: Guts
+EVs: 252 HP / 252 Atk / 4 Def
+Adamant Nature
+- Cross Chop
+- Rock Slide
+- Earthquake
+- Bulk Up
+
+Hitmonchan @ Leftovers
+Ability: Keen Eye
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Sky Uppercut
+- Thunder Punch
+- Ice Punch
+- Mach Punch
+
+Steelix @ Leftovers
+Ability: Rock Head
+EVs: 252 HP / 252 Atk / 4 Def
+Adamant Nature
+- Earthquake
+- Iron Tail
+- Explosion
+- Roar

@@ -20,9 +20,15 @@ export interface SummitHubProps {
   howTo: readonly string[];
   /** Label for the lead-phase button (draft days say "offer"). */
   enterLabel?: string;
+  /** Gauntlets: every opponent in order (the trainer above is the champion). */
+  lineup?: readonly FrozenTrainer[];
 }
 
 function statusLabel(state: SummitPlayState): string {
+  const cleared = state.cleared?.length ?? 0;
+  if (state.gauntlet && cleared > 0 && state.phase !== 'over') {
+    return `Battle ${cleared + 1} of ${state.gauntlet.battles}`;
+  }
   if (state.phase === 'lead') return 'Not started';
   if (state.phase === 'battle') return 'In progress';
   if (state.outcome === 'won') return 'Won';
@@ -61,6 +67,17 @@ export function SummitHub(props: SummitHubProps) {
           line={trainer.lines.intro}
         />
         <p className="summit-hub__blurb">{location.blurb}</p>
+        {props.lineup ? (
+          <ol className="summit-hub__lineup" aria-label="Battles in order">
+            {props.lineup.map((opponent, i) => (
+              <li key={opponent.id}>
+                <span className="summit-hub__lineup-step">{i + 1}</span>
+                {opponent.name}
+                {i === props.lineup!.length - 1 ? ' (Champion)' : ''}
+              </li>
+            ))}
+          </ol>
+        ) : null}
         <p className="summit-hub__status" role="status">
           {statusLabel(playState)}
         </p>
@@ -108,6 +125,12 @@ export function SummitHub(props: SummitHubProps) {
           to={`/${gameId}/hall-of-fame`}
         >
           Hall of Fame
+        </Link>
+        <Link
+          className="summit-button summit-button--quiet encore-focus-ring"
+          to={`/${gameId}/dex`}
+        >
+          Dex
         </Link>
         <Link
           className="summit-button summit-button--quiet encore-focus-ring"

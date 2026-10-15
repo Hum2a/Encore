@@ -102,6 +102,88 @@
     }
   },
   {
+    "id": "summit-gauntlet",
+    "version": 1,
+    "name": "Indigo League Gauntlet",
+    "blurb": "The Elite Four, then the Champion, back to back. HP and PP carry over.",
+    "series": "gauntlet",
+    "tint": "#f6e7cf",
+    "trainer": {
+      "id": "blue",
+      "name": "Blue",
+      "sprite": "blue-gen3",
+      "team": [
+        "pidgeot",
+        "alakazam",
+        "rhydon",
+        "exeggutor",
+        "arcanine",
+        "gyarados"
+      ]
+    },
+    "location": {
+      "id": "indigo-plateau",
+      "name": "Indigo Plateau"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2026-11-07",
+      "weekdays": [
+        6,
+        0
+      ]
+    },
+    "gauntlet": [
+      {
+        "id": "lorelei",
+        "name": "Lorelei",
+        "sprite": "lorelei-gen3",
+        "team": [
+          "lapras",
+          "glalie",
+          "sneasel"
+        ]
+      },
+      {
+        "id": "bruno",
+        "name": "Bruno",
+        "sprite": "bruno-gen3",
+        "team": [
+          "machamp",
+          "hitmonchan",
+          "steelix"
+        ]
+      },
+      {
+        "id": "agatha",
+        "name": "Agatha",
+        "sprite": "agatha-gen3",
+        "team": [
+          "gengar",
+          "arbok",
+          "crobat"
+        ]
+      },
+      {
+        "id": "lance",
+        "name": "Lance",
+        "sprite": "lance-gen3",
+        "team": [
+          "dragonite",
+          "gyarados",
+          "aerodactyl",
+          "kingdra",
+          "flygon",
+          "salamence"
+        ]
+      }
+    ]
+  },
+  {
     "id": "summit-hail",
     "version": 1,
     "name": "Red's Blizzard",
@@ -175,6 +257,42 @@
       "days": 7,
       "slot": 0,
       "of": 5
+    }
+  },
+  {
+    "id": "summit-kanto",
+    "version": 1,
+    "name": "Kanto Classic",
+    "blurb": "Gen 1 rules against Giovanni: no abilities, no items, one Special stat.",
+    "series": "throwback",
+    "tint": "#e4efd8",
+    "trainer": {
+      "id": "giovanni",
+      "name": "Giovanni",
+      "sprite": "giovanni-gen1",
+      "team": [
+        "persian",
+        "nidoking",
+        "nidoqueen",
+        "dugtrio",
+        "rhydon",
+        "kangaskhan"
+      ]
+    },
+    "location": {
+      "id": "viridian-gym",
+      "name": "Viridian Gym"
+    },
+    "ruleset": "gen1",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2026-11-05",
+      "weekdays": [
+        4
+      ]
     }
   },
   {
@@ -321,6 +439,42 @@
       "days": 7,
       "slot": 3,
       "of": 5
+    }
+  },
+  {
+    "id": "summit-sinnoh",
+    "version": 1,
+    "name": "Sinnoh League",
+    "blurb": "Gen 4 rules against Cynthia: every move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#ebe2f6",
+    "trainer": {
+      "id": "cynthia",
+      "name": "Cynthia",
+      "sprite": "cynthia-gen4",
+      "team": [
+        "spiritomb",
+        "roserade",
+        "togekiss",
+        "lucario",
+        "milotic",
+        "garchomp"
+      ]
+    },
+    "location": {
+      "id": "sinnoh-league",
+      "name": "Sinnoh League"
+    },
+    "ruleset": "gen4",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2026-11-03",
+      "weekdays": [
+        2
+      ]
     }
   },
   {

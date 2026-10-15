@@ -26,6 +26,7 @@ function battlePlay(play: Record<string, unknown>): BattlePlayRow {
     game_id: String(play.game_id),
     mode: play.mode as BattlePlayRow['mode'],
     date: playDate(play.date),
+    difficulty: String(play.difficulty ?? 'medium'),
   };
 }
 

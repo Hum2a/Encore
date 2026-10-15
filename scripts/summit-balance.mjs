@@ -8,6 +8,8 @@
  *   npm run summit:balance -- --days 90 --battles 200          (committed report)
  *   npm run summit:balance -- --days 90 --battles 40 --check   (nightly CI gate)
  *   npm run summit:balance -- --challenge summit-lance        (one challenge; its official days only)
+ *   npm run summit:balance -- --difficulty hard               (a tier: same six, the tier's AI;
+ *                                                               writes to .../<tier>/, tier band)
  *   options: --start YYYY-MM-DD (default 2026-11-01, the launch date)
  *            --challenge <id> (default summit; others write to docs/summit/balance/<id>/)
  *            --floor 0.15 --ceiling 0.85 --max-outliers 0.05
@@ -23,8 +25,8 @@ import {
   balanceChartPng,
   balanceCsv,
   balanceGate,
-  DEFAULT_GATE,
   runBalance,
+  TIER_GATES,
 } from '@encore/game-summit/node';
 import { fromRoot } from './lib/paths.mjs';
 
@@ -68,18 +70,23 @@ if (!isMainThread) {
     1,
     Math.min(int('workers', Math.min(8, availableParallelism() - 1)), days),
   );
+  const tier = raw('difficulty') ?? 'medium';
+  if (!TIER_GATES[tier]) {
+    console.error('--difficulty must be easy, medium or hard');
+    process.exit(2);
+  }
+  const base = TIER_GATES[tier];
   const gate = {
-    ...DEFAULT_GATE,
-    floor: rate('floor', DEFAULT_GATE.floor),
-    ceiling: rate('ceiling', DEFAULT_GATE.ceiling),
-    maxOutlierShare: rate('max-outliers', DEFAULT_GATE.maxOutlierShare),
+    ...base,
+    floor: rate('floor', base.floor),
+    ceiling: rate('ceiling', base.ceiling),
+    maxOutlierShare: rate('max-outliers', base.maxOutlierShare),
   };
   const challengeId = raw('challenge') ?? 'summit';
+  const challengeDir =
+    challengeId === 'summit' ? 'docs/summit/balance' : `docs/summit/balance/${challengeId}`;
   const outDir =
-    raw('out') ??
-    fromRoot(
-      challengeId === 'summit' ? 'docs/summit/balance' : `docs/summit/balance/${challengeId}`,
-    );
+    raw('out') ?? fromRoot(tier === 'medium' ? challengeDir : `${challengeDir}/${tier}`);
   const check = args.includes('--check');
 
   const began = performance.now();
@@ -91,7 +98,7 @@ if (!isMainThread) {
       if (count <= 0) return Promise.resolve([]);
       return new Promise((resolve, reject) => {
         const worker = new Worker(fileURLToPath(import.meta.url), {
-          workerData: { start: addDays(start, offset), days: count, battles, challengeId },
+          workerData: { start: addDays(start, offset), days: count, battles, challengeId, tier },
         });
         worker.once('message', resolve);
         worker.once('error', reject);
@@ -109,7 +116,7 @@ if (!isMainThread) {
   const pct = (n) => `${(n * 100).toFixed(1)}%`;
   const end = addDays(start, days - 1);
   const summary = [
-    `# Summit balance report: ${challengeId}, ${start} to ${end}`,
+    `# Summit balance report: ${challengeId}${tier === 'medium' ? '' : ` (${tier})`}, ${start} to ${end}`,
     '',
     `${result.dates} official dates in ${days} days x ${battles} battles per bot (rerolled battle and AI seeds on each date's official six), ${seconds} s on ${workers} workers.`,
     '',

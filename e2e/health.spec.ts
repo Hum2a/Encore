@@ -47,7 +47,7 @@ test.describe('Encore', () => {
 
     await tabs.getByRole('tab', { name: 'Pokémon' }).click();
     await expect(panel.getByRole('heading', { name: "Red's Classic" })).toBeVisible();
-    await expect(panel.locator('.home-battle-card')).toHaveCount(11);
+    await expect(panel.locator('.home-battle-card')).toHaveCount(14);
     await expect(panel.locator('.home-battle-card').first()).toContainText('On today');
     await page.waitForTimeout(500);
     await panel.screenshot({ path: testInfo.outputPath('pokemon-tab.png') });

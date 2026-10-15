@@ -1,8 +1,10 @@
 import { dailySeed } from '@encore/engine-core';
 import { isOfficialDay } from './registry/schedule.js';
 import { battlePuzzle, draftProblem } from './draft.js';
+import { gauntletShape } from './gauntlet.js';
 import { decodeSummit, encodeSummit, puzzleProblem } from './encode.js';
-import { generateSummit } from './generate.js';
+import { isSummitTier } from './registry/difficulty.js';
+import { generateAtTier, puzzleTier, withTier } from './tier.js';
 import { validateJournalShape, type SummitJournal } from './journal.js';
 import { summitContent, type ContentRegistry } from './registry/content.js';
 import { battleScore, boundsCheck, type ScoreBreakdown } from './score.js';
@@ -49,6 +51,8 @@ export interface VerifyInput {
   mode: 'daily' | 'practice' | 'archive';
   /** The play's UTC date (daily and archive). */
   date: string | null;
+  /** The play's difficulty; the journal's puzzle must be at this tier (default medium). */
+  difficulty?: string;
   submission: BattleSubmission;
   /** A staff override for the day (`summit_daily_overrides`); otherwise the day is generated. */
   officialEncoded?: string | null;
@@ -87,6 +91,9 @@ export function verifyBattleSubmission(input: VerifyInput): VerifyResult {
   }
   const problem = puzzleProblem(content, puzzle);
   if (problem) return fail(`puzzle: ${problem}`);
+  const tier = input.difficulty ?? 'medium';
+  if (!isSummitTier(tier)) return fail(`unknown difficulty ${tier}`);
+  if (puzzleTier(puzzle) !== tier) return fail('puzzle tier does not match the play difficulty');
   if (puzzle.engineVersion !== submission.engineVersion) return fail('engine version mismatch');
   if (puzzle.contentVersion !== submission.contentVersion) return fail('content version mismatch');
 
@@ -96,16 +103,18 @@ export function verifyBattleSubmission(input: VerifyInput): VerifyResult {
     if (!isOfficialDay(input.date, versions)) {
       return fail('this challenge has no official battle on that date');
     }
-    const official =
-      input.officialEncoded ??
-      encodeSummit(
-        generateSummit(
-          content,
-          input.gameId,
-          dailySeed(input.gameId, input.date, 'medium'),
-          input.date,
-        ).puzzle,
-      );
+    // A staff override is the medium puzzle; every tier plays the same six.
+    const official = encodeSummit(
+      input.officialEncoded
+        ? withTier(decodeSummit(content, input.officialEncoded, input.gameId), tier)
+        : generateAtTier(
+            content,
+            input.gameId,
+            dailySeed(input.gameId, input.date, tier),
+            tier,
+            input.date,
+          ).puzzle,
+    );
     if (official !== journal.puzzle) return fail("puzzle is not that day's official puzzle");
   }
 
@@ -126,6 +135,21 @@ export function verifyBattleSubmission(input: VerifyInput): VerifyResult {
   const battle = battlePuzzle({ puzzle, ...(journal.draft ? { drafted: journal.draft } : {}) });
   if (journal.lead >= battle.teamSetIds.length) return fail('journal: lead is outside the team');
 
+  // Gauntlets: won battles are filed in order; only the last battle ends the run.
+  const gauntlet = gauntletShape(content, puzzle);
+  const cleared = journal.cleared ?? [];
+  if (!gauntlet && cleared.length) return fail('journal: cleared battles outside a gauntlet');
+  if (gauntlet) {
+    if (cleared.length > gauntlet.battles - 1) return fail('journal: too many cleared battles');
+    if (submission.outcome === 'won' && cleared.length !== gauntlet.battles - 1) {
+      return fail('journal: a gauntlet win must clear every battle');
+    }
+    if (cleared.some((b) => b.lead >= battle.teamSetIds.length)) {
+      return fail('journal: a cleared lead is outside the team');
+    }
+  }
+  const actions = cleared.reduce((sum, b) => sum + b.actions.length, 0) + journal.actions.length;
+
   const result = {
     outcome: submission.outcome,
     forfeited: submission.forfeited,
@@ -133,8 +157,11 @@ export function verifyBattleSubmission(input: VerifyInput): VerifyResult {
     hpPermille: submission.hpPermille,
     turns: submission.turns,
     redKos: submission.redKos,
-    journalLength: journal.actions.length,
+    journalLength: actions,
     ...(journal.coached ? { coachUsed: true } : {}),
+    ...(gauntlet
+      ? { gauntlet: { battles: gauntlet.battles, foes: gauntlet.foes, cleared: cleared.length } }
+      : {}),
   };
   const bounds = boundsCheck(result);
   if (!bounds.ok) return fail(bounds.errors.join('; '));

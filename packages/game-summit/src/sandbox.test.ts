@@ -14,11 +14,12 @@ import {
 } from './sandbox.js';
 
 const { pools, trainers } = sandboxCatalog();
-const pool = pools[0]!;
+const pool = pools.find((p) => p.id === 'gen3-classic')!;
+const red = trainers.find((t) => t.id === 'red')!;
 const config: SandboxConfig = {
   pool: `${pool.id}@${pool.version}`,
   setIds: pool.sets.slice(0, 3).map((s) => s.id),
-  trainer: `${trainers[0]!.id}@${trainers[0]!.version}`,
+  trainer: `${red.id}@${red.version}`,
   modifiers: [{ kind: 'sleepClause' }],
   lead: 1,
   seed: 'sandbox-test',
@@ -75,5 +76,46 @@ describe('sandbox', () => {
       }),
     ).toMatch(/modifier/);
     expect(() => sandboxPuzzle({ ...config, setIds: [] })).toThrow();
+  });
+});
+
+describe('sandbox custom sets (v2)', () => {
+  it('adds hand-built sets to the chosen pool for one battle', async () => {
+    const { buildCustomSet } = await import('./legality.js');
+    const mine = buildCustomSet(
+      {
+        species: 'tyranitar',
+        ability: 'sandstream',
+        item: 'leftovers',
+        nature: 'adamant',
+        evs: { hp: 252, atk: 252, def: 0, spa: 0, spd: 4, spe: 0 },
+        ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 },
+        moves: ['dragondance', 'rockslide', 'earthquake'],
+      },
+      'custom-1',
+    );
+    const withCustom: SandboxConfig = {
+      ...config,
+      setIds: ['custom-1', config.setIds[0]!],
+      lead: 0,
+      custom: [mine],
+    };
+    expect(sandboxProblem(withCustom)).toBeNull();
+    const puzzle = sandboxPuzzle(withCustom);
+    const content = sandboxContent(withCustom);
+    expect(puzzleProblem(content, puzzle)).toBeNull();
+    const setup = battleSetup(puzzle, 0, content);
+    expect(setup.p1.team[0]).toMatchObject({
+      species: 'Tyranitar',
+      item: 'Leftovers',
+      nature: 'Adamant',
+    });
+    // The frozen pool itself is untouched.
+    expect(summitContent.get('pool', config.pool).sets.some((s) => s.id === 'custom-1')).toBe(
+      false,
+    );
+    expect(sandboxProblem({ ...withCustom, custom: [{ ...mine, id: 'mine' }] })).toBe(
+      'bad custom set id',
+    );
   });
 });

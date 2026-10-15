@@ -19,9 +19,16 @@ const goldens = JSON.parse(
 const GENERIC = 'Something happened in the battle.';
 const red = { trainerName: 'Red' };
 
-function translateFixture(golden: Golden) {
+/** Gen 1 and Gen 4 fixtures carry their generation in the id (`gen1-...`). */
+const generationOf = (id: string) => Number(/^gen(\d)-/.exec(id)?.[1] ?? 3);
+
+function translateFixture(golden: Golden, id = '') {
   const unknown: string[] = [];
-  const translator = createTranslator({ ...red, onUnknown: (kind) => unknown.push(kind) });
+  const translator = createTranslator({
+    ...red,
+    generation: generationOf(id),
+    onUnknown: (kind) => unknown.push(kind),
+  });
   const events = golden.steps.flatMap((step) => translator.translate(step));
   return { events, unknown };
 }
@@ -128,8 +135,8 @@ describe('translateProtocol', () => {
 describe('mechanics fixtures (section 15)', () => {
   const entries = Object.entries(goldens.fixtures);
 
-  it.each(entries)('%s translates with no unknown kinds', (_id, golden) => {
-    const { events, unknown } = translateFixture(golden);
+  it.each(entries)('%s translates with no unknown kinds', (id, golden) => {
+    const { events, unknown } = translateFixture(golden, id);
     expect(unknown).toEqual([]);
     for (const text of mechanicTexts(events, golden.matched)) {
       expect(text).not.toBe('<missing>');
@@ -142,7 +149,7 @@ describe('mechanics fixtures (section 15)', () => {
     const texts = Object.fromEntries(
       entries.map(([id, golden]) => [
         id,
-        mechanicTexts(translateFixture(golden).events, golden.matched),
+        mechanicTexts(translateFixture(golden, id).events, golden.matched),
       ]),
     );
     expect(texts).toMatchSnapshot();
@@ -245,6 +252,9 @@ describe('mechanics fixtures (section 15)', () => {
     ],
     ['burn', ['Machamp was burned!', 'Machamp is hurt by its burn.']],
     ['struggle', ['Mew used Struggle!', 'Mew is damaged by the recoil.']],
+    ['gen1-amnesia', ['Slowbro used Amnesia!', "Slowbro's Special rose sharply!"]],
+    ['gen1-hyperbeam', ['Tauros used Hyper Beam!', 'Tauros must recharge!']],
+    ['gen4-roost', ['Togekiss used Roost!', 'Togekiss landed to rest for the turn.']],
     [
       'explosion-draw',
       [
@@ -254,7 +264,7 @@ describe('mechanics fixtures (section 15)', () => {
       ],
     ],
   ] as const)('%s reads naturally', (id, expected) => {
-    const texts = translateFixture(goldens.fixtures[id]!).events.map((e) => e.text);
+    const texts = translateFixture(goldens.fixtures[id]!, id).events.map((e) => e.text);
     let from = 0;
     for (const text of expected) {
       const index = texts.indexOf(text, from);

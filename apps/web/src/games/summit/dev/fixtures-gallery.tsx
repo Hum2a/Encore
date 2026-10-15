@@ -12,6 +12,7 @@ import {
 } from '@encore/game-summit';
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { SummitContent } from '../../../components/summit-content.js';
 import { BattleScreen } from '../battle-screen.js';
 import { applyDelta, viewFromSnapshot, type BattleView } from '../battle-view.js';
 import { listSkins } from '../skins/index.js';
@@ -187,7 +188,7 @@ function FixtureView({ fixture }: { fixture: UiFixture }) {
  * skin, with no battle running. `?fixture=<id>&skin=<id>` renders one state
  * (used by the visual regression snapshots).
  */
-export default function SummitFixturesGallery() {
+function FixturesGallery() {
   const [params] = useSearchParams();
   const only = params.get('fixture');
   const skins = params.get('skin')
@@ -221,3 +222,11 @@ export default function SummitFixturesGallery() {
 }
 
 export const FIXTURE_IDS = FIXTURES.map((f) => f.id);
+
+export default function SummitFixturesGallery() {
+  return (
+    <SummitContent game="summit">
+      <FixturesGallery />
+    </SummitContent>
+  );
+}

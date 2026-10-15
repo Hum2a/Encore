@@ -2,6 +2,7 @@ import type { TextTable } from '../../../src/registry/schemas.js';
 
 /** Gen 3 item descriptions, Encore voice. ASCII hyphens only. */
 export default {
+  sitrusberry: 'Restores 30 HP once, when HP drops to half or below (Gen 3).',
   charcoal: 'Fire moves hit 1.1x as hard.',
   choiceband:
     'Attack is 1.5x, but the holder is locked into the first move it picks until it switches out.',

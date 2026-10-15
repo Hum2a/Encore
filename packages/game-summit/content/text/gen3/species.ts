@@ -2,6 +2,10 @@ import type { TextTable } from '../../../src/registry/schemas.js';
 
 /** Gen 3 species blurbs, Encore voice. Types follow Gen 3. ASCII hyphens only. */
 export default {
+  arbok: 'Poison. Intimidates on entry and hits back with Sludge Bomb and Earthquake.',
+  glalie: 'Ice. Quick and sturdy, with Explosion as a parting shot.',
+  hitmonchan: 'Fighting. Elemental punches and a priority Mach Punch.',
+  sneasel: 'Dark/Ice. Very fast and frail; Fighting moves hit it four times as hard.',
   snorunt: 'Ice. Lays Spikes and chips foes with Ice Beam.',
   snubbull: 'Normal. Intimidating and bulky, with a hard-hitting Body Slam.',
   aron: 'Steel/Rock. A hard shell with strong physical moves; Ground and Fighting hit it four times as hard.',

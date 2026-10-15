@@ -48,6 +48,7 @@ function info(idx: number, overrides: Partial<AiMoveInfo> = {}): AiMoveInfo {
     weather: '',
     heals: false,
     selfDestructs: false,
+    priority: 0,
     ...overrides,
   };
 }
@@ -144,6 +145,21 @@ describe('heuristic AI', () => {
       type: 'move',
       idx: 1,
     });
+  });
+
+  it('sharp (hard tier): a sure KO beats setup, preferring accuracy then priority', () => {
+    const good = { self: { types: ['Water'] }, foe: { types: ['Fire'] } };
+    const moves: Array<[Partial<AiMoveInfo>, number]> = [
+      [{ id: 'swordsdance', category: 'Status', selfBoosts: { atk: 2 } }, 0],
+      [{}, 120],
+      [{ id: 'quickattack', priority: 1 }, 100],
+    ];
+    expect(heuristicAi(context({ ...good, moves }))).toEqual({ type: 'move', idx: 0 });
+    const sharp = { ...context({ ...good, moves }), params: { sharp: 1 } };
+    expect(heuristicAi(sharp)).toEqual({ type: 'move', idx: 2 });
+    // Not a sure KO (the low roll falls short): the usual rules apply.
+    const short = { ...context({ ...good, moves: [moves[0]!, [{}, 90]] }), params: { sharp: 1 } };
+    expect(heuristicAi(short)).toEqual({ type: 'move', idx: 0 });
   });
 
   it('paralyses a faster healthy foe but not an Electric or Ground one', () => {

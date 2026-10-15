@@ -190,6 +190,24 @@ export const heuristicAi: AiProfile = (context: AiContext) => {
   const mistake = context.params.mistake ?? 0;
   if (mistake > 0 && rng.next() < mistake) return move(rng.pick(usable).idx);
   const threshold = context.params.switchThreshold ?? SWITCH_OUT_MATCHUP_THRESHOLD;
+  // `sharp` (the hard difficulty tier): take a sure KO before any utility
+  // rule or switch. A sure KO is a damaging move whose lowest roll covers the
+  // foe's HP at 90% accuracy or better; the most accurate, then highest
+  // priority, then lowest slot wins. Draws no RNG.
+  if (context.params.sharp) {
+    const sure = usable
+      .filter((m) => !m.status && m.min >= m.targetHp && m.accuracy >= 90 && m.effectiveness > 0)
+      .filter((m) => {
+        const info = view.moveInfo.find((i) => i.idx === m.idx);
+        return !info?.selfDestructs && !(info?.id === 'fakeout' && !view.self.firstTurn);
+      })
+      .sort((a, b) => {
+        const pa = view.moveInfo.find((i) => i.idx === a.idx)?.priority ?? 0;
+        const pb = view.moveInfo.find((i) => i.idx === b.idx)?.priority ?? 0;
+        return b.accuracy - a.accuracy || pb - pa || a.idx - b.idx;
+      });
+    if (sure[0]) return move(sure[0].idx);
+  }
 
   const { self, foe } = view;
   const info = (idx: number) => view.moveInfo.find((m) => m.idx === idx)!;

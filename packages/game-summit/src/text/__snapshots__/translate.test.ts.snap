@@ -101,6 +101,410 @@ exports[`mechanics fixtures (section 15) > describes every mechanic (reviewed sn
     "Red's Snorlax is frozen solid!",
     "Red's Snorlax thawed out!",
   ],
+  "gen1-agility": [
+    "Zapdos used Agility!",
+    "Zapdos's Speed rose sharply!",
+  ],
+  "gen1-amnesia": [
+    "Slowbro used Amnesia!",
+    "Slowbro's Special rose sharply!",
+    "",
+  ],
+  "gen1-blizzard": [
+    "Lapras used Blizzard!",
+    "Red's Snorlax lost 45% of its health.",
+    "Red's Snorlax was frozen solid!",
+  ],
+  "gen1-bodyslam": [
+    "Tauros used Body Slam!",
+    "Red's Starmie lost 45% of its health.",
+    "Red's Starmie is paralysed! It may be unable to move!",
+  ],
+  "gen1-bubblebeam": [
+    "Persian used Bubble Beam!",
+    "It's super effective!",
+    "Red's Golem lost 84% of its health.",
+    "Red's Golem's Speed fell!",
+  ],
+  "gen1-confuseray": [
+    "Lapras used Confuse Ray!",
+    "Red's Tauros became confused!",
+  ],
+  "gen1-doublekick": [
+    "Jolteon used Double Kick!",
+    "It hit 2 times!",
+  ],
+  "gen1-drillpeck": [
+    "Dodrio used Drill Peck!",
+    "It's super effective!",
+    "Red's Exeggutor lost 71% of its health.",
+  ],
+  "gen1-earthquake": [
+    "Rhydon used Earthquake!",
+    "It doesn't affect Red's Zapdos...",
+  ],
+  "gen1-explosion": [
+    "Golem used Explosion!",
+    "Red's Snorlax lost 88% of its health.",
+    "Golem fainted!",
+  ],
+  "gen1-fireblast": [
+    "Charizard used Fire Blast!",
+    "It's super effective!",
+    "Red's Venusaur lost 85% of its health.",
+    "Red's Venusaur was burned!",
+  ],
+  "gen1-hyperbeam": [
+    "Tauros used Hyper Beam!",
+    "Red's Rattata fainted!",
+    "Tauros used Hyper Beam!",
+    "",
+    "Tauros must recharge!",
+  ],
+  "gen1-hypnosis": [
+    "Hypno used Hypnosis!",
+    "Red's Tauros fell asleep!",
+  ],
+  "gen1-icebeam": [
+    "Chansey used Ice Beam!",
+    "It's super effective!",
+    "Red's Dragonite lost 100% of its health.",
+  ],
+  "gen1-lovelykiss": [
+    "Jynx used Lovely Kiss!",
+    "Red's Tauros fell asleep!",
+  ],
+  "gen1-nightshade": [
+    "Gengar used Night Shade!",
+    "Red's Chansey lost 16% of its health.",
+  ],
+  "gen1-psychic": [
+    "Alakazam used Psychic!",
+    "Red's Snorlax lost 41% of its health.",
+    "Red's Snorlax's Special fell!",
+    "",
+  ],
+  "gen1-razorleaf": [
+    "Venusaur used Razor Leaf!",
+    "A critical hit!",
+    "It's super effective!",
+  ],
+  "gen1-recover": [
+    "Alakazam used Recover!",
+    "But it failed!",
+    "Alakazam used Recover!",
+    "Alakazam regained 125 HP.",
+  ],
+  "gen1-rest": [
+    "Red's Tauros used Body Slam!",
+    "Jynx slept and became healthy!",
+    "",
+    "Jynx is fast asleep.",
+  ],
+  "gen1-rockslide": [
+    "Golem used Rock Slide!",
+    "It's super effective!",
+    "Red's Charizard lost 100% of its health.",
+  ],
+  "gen1-seismictoss": [
+    "Alakazam used Seismic Toss!",
+    "Red's Chansey lost 16% of its health.",
+  ],
+  "gen1-selfdestruct": [
+    "Snorlax used Self-Destruct!",
+    "Red's Tauros lost 100% of its health.",
+    "Snorlax fainted!",
+  ],
+  "gen1-slash": [
+    "Persian used Slash!",
+    "A critical hit!",
+    "Red's Snorlax lost 36% of its health.",
+  ],
+  "gen1-sleeppowder": [
+    "Venusaur used Sleep Powder!",
+    "Red's Tauros fell asleep!",
+  ],
+  "gen1-softboiled": [
+    "Red's Tauros used Body Slam!",
+    "Chansey used Soft-Boiled!",
+    "Chansey regained 320 HP.",
+  ],
+  "gen1-stunspore": [
+    "Exeggutor used Stun Spore!",
+    "Red's Tauros is paralysed! It may be unable to move!",
+  ],
+  "gen1-substitute": [
+    "Rhydon used Substitute!",
+    "Rhydon put up a substitute!",
+  ],
+  "gen1-surf": [
+    "Slowbro used Surf!",
+    "It's super effective!",
+    "Red's Golem lost 100% of its health.",
+  ],
+  "gen1-swordsdance": [
+    "Venusaur used Swords Dance!",
+    "Venusaur's Attack rose sharply!",
+  ],
+  "gen1-thunderbolt": [
+    "Jolteon used Thunderbolt!",
+    "It's super effective!",
+    "Red's Slowbro lost 86% of its health.",
+  ],
+  "gen1-thunderwave": [
+    "Jolteon used Thunder Wave!",
+    "Red's Snorlax is paralysed! It may be unable to move!",
+  ],
+  "gen4-adaptability": [
+    "Porygon-Z used Tri Attack!",
+    "Red's Snorlax lost 34% of its health.",
+  ],
+  "gen4-aurasphere": [
+    "Togekiss used Aura Sphere!",
+    "It's super effective!",
+    "Red's Snorlax lost 33% of its health.",
+  ],
+  "gen4-blaze": [
+    "Infernape lost 100 HP.",
+  ],
+  "gen4-bravebird": [
+    "Honchkrow used Brave Bird!",
+    "Red's Snorlax lost 49% of its health.",
+    "Honchkrow is damaged by the recoil.",
+  ],
+  "gen4-brickbreak": [
+    "Reflect now guards Red's team against physical moves.",
+    "Electivire used Brick Break!",
+    "The Reflect was shattered!",
+  ],
+  "gen4-calmmind": [
+    "Spiritomb's Sp. Atk rose!",
+    "Spiritomb's Sp. Def rose!",
+  ],
+  "gen4-choice-band": [
+    "Scizor used X-Scissor!",
+    "Red's Snorlax lost 50% of its health.",
+  ],
+  "gen4-choice-specs": [
+    "Porygon-Z used Thunderbolt!",
+    "Red's Snorlax lost 27% of its health.",
+  ],
+  "gen4-dragonclaw": [
+    "Garchomp used Dragon Claw!",
+    "It's super effective!",
+    "Red's Dragonite lost 74% of its health.",
+  ],
+  "gen4-dragondance": [
+    "Tyranitar's Attack rose!",
+    "Tyranitar's Speed rose!",
+  ],
+  "gen4-dragonpulse": [
+    "Lucario used Dragon Pulse!",
+    "It's super effective!",
+    "Red's Garchomp lost 55% of its health.",
+  ],
+  "gen4-explosion": [
+    "Metagross used Explosion!",
+    "Red's Snorlax lost 100% of its health.",
+    "Metagross fainted!",
+  ],
+  "gen4-extremespeed": [
+    "Lucario used Extreme Speed!",
+    "Red's Jolteon lost 39% of its health.",
+  ],
+  "gen4-flareblitz": [
+    "Infernape used Flare Blitz!",
+    "Red's Snorlax lost 41% of its health.",
+    "Infernape is damaged by the recoil.",
+  ],
+  "gen4-flashcannon": [
+    "Lucario used Flash Cannon!",
+    "Red's Snorlax lost 20% of its health.",
+    "Red's Snorlax's Sp. Def fell!",
+  ],
+  "gen4-focusblast": [
+    "Gengar used Focus Blast!",
+    "It's super effective!",
+    "Red's Snorlax lost 46% of its health.",
+  ],
+  "gen4-hypnosis": [
+    "Gengar used Hypnosis!",
+    "Red's Snorlax fell asleep!",
+  ],
+  "gen4-icebeam": [
+    "Starmie used Ice Beam!",
+    "It's super effective!",
+  ],
+  "gen4-inner-focus": [
+    "Red's Ambipom used Fake Out!",
+    "Lucario used Close Combat!",
+  ],
+  "gen4-intimidate": [
+    "Gyarados intimidates the foe!",
+    "Red's Metagross's Clear Body keeps its stats from falling!",
+    "Gyarados used Waterfall!",
+    "Red's Metagross lost 32% of its health.",
+    "Red's Metagross flinched and couldn't move!",
+  ],
+  "gen4-leafstorm": [
+    "Roserade used Leaf Storm!",
+    "Red's Snorlax lost 37% of its health.",
+    "Roserade's Sp. Atk harshly fell!",
+  ],
+  "gen4-leftovers": [
+    "Swampert lost 100 HP.",
+    "Swampert restored a little HP using its Leftovers.",
+  ],
+  "gen4-levitate": [
+    "Red's Swampert used Earthquake!",
+    "Gengar's Levitate made it immune!",
+  ],
+  "gen4-life-orb": [
+    "Lucario used Close Combat!",
+    "Lucario's Defense fell!",
+    "Lucario's Sp. Def fell!",
+    "Lucario was hurt by its Life Orb.",
+  ],
+  "gen4-machpunch": [
+    "Infernape used Mach Punch!",
+    "It's super effective!",
+  ],
+  "gen4-marvel-scale": [
+    "Milotic is paralysed! It may be unable to move!",
+  ],
+  "gen4-meteormash": [
+    "Metagross used Meteor Mash!",
+    "Red's Snorlax lost 47% of its health.",
+    "Metagross's Attack rose!",
+  ],
+  "gen4-motor-drive": [
+    "Red's Jolteon used Thunderbolt!",
+    "Electivire's Motor Drive activated!",
+    "Electivire's Speed rose!",
+    "Electivire used Ice Punch!",
+  ],
+  "gen4-natural-cure": [
+    "Starmie is paralysed! It may be unable to move!",
+    "Starmie's Natural Cure cured its status.",
+  ],
+  "gen4-oblivious": [
+    "Red's Milotic used Attract!",
+  ],
+  "gen4-poison-heal": [
+    "Breloom used Seed Bomb!",
+    "Breloom was badly poisoned!",
+    "Breloom's Poison Heal restored its HP.",
+  ],
+  "gen4-pressure": [
+    "Weavile is exerting its Pressure!",
+    "Weavile used Ice Shard!",
+  ],
+  "gen4-recover": [
+    "Starmie lost 100 HP.",
+    "Starmie used Recover!",
+    "Starmie regained 100 HP.",
+  ],
+  "gen4-roost": [
+    "Togekiss used Roost!",
+    "Togekiss regained 148 HP.",
+    "Togekiss landed to rest for the turn.",
+  ],
+  "gen4-sand-stream": [
+    "Tyranitar's Sand Stream whipped up a sandstorm!",
+    "Tyranitar used Crunch!",
+    "Red's Blissey's Defense fell!",
+    "The sandstorm rages.",
+    "Red's Blissey is buffeted by the sandstorm.",
+  ],
+  "gen4-sand-veil": [
+    "Tyranitar used Crunch!",
+    "Red's Garchomp avoided the attack!",
+  ],
+  "gen4-serene-grace": [
+    "Togekiss used Air Slash!",
+    "Red's Blissey flinched and couldn't move!",
+  ],
+  "gen4-shadowball": [
+    "Gengar used Shadow Ball!",
+    "Red's Swampert lost 40% of its health.",
+  ],
+  "gen4-sleeppowder": [
+    "Roserade used Sleep Powder!",
+    "Red's Snorlax fell asleep!",
+  ],
+  "gen4-sludgebomb": [
+    "Roserade used Sludge Bomb!",
+    "Red's Swampert lost 19% of its health.",
+    "Red's Swampert was poisoned!",
+  ],
+  "gen4-snow-warning": [
+    "Abomasnow's Snow Warning brought a hailstorm!",
+    "Abomasnow used Blizzard!",
+    "Red's Blissey lost 17% of its health.",
+  ],
+  "gen4-softboiled": [
+    "Blissey lost 100 HP.",
+    "Blissey used Soft-Boiled!",
+    "Blissey regained 100 HP.",
+  ],
+  "gen4-spore": [
+    "Breloom used Spore!",
+    "Red's Snorlax fell asleep!",
+  ],
+  "gen4-stealthrock": [
+    "Stealth Rock now protects Red's team.",
+    "Red's Pichu fainted!",
+    "Red sent out Gyarados!",
+    "Red's Gyarados is hurt by Stealth Rock.",
+  ],
+  "gen4-stoneedge": [
+    "Tyranitar used Stone Edge!",
+    "It's super effective!",
+    "Red's Togekiss lost 100% of its health.",
+  ],
+  "gen4-suckerpunch": [
+    "Honchkrow used Sucker Punch!",
+    "But it failed!",
+  ],
+  "gen4-super-luck": [
+    "Honchkrow used Night Slash!",
+    "A critical hit!",
+  ],
+  "gen4-superpower": [
+    "Mamoswine used Superpower!",
+    "It's super effective!",
+    "Mamoswine's Attack fell!",
+    "Mamoswine's Defense fell!",
+  ],
+  "gen4-surf": [
+    "Starmie used Surf!",
+    "It's super effective!",
+    "Red's Tyranitar lost 44% of its health.",
+  ],
+  "gen4-swordsdance": [
+    "Lucario's Attack rose sharply!",
+  ],
+  "gen4-technician": [
+    "Scizor used Bullet Punch!",
+    "Red's Snorlax lost 28% of its health.",
+  ],
+  "gen4-thunderpunch": [
+    "Electivire used Thunder Punch!",
+    "It's super effective!",
+    "Red's Gyarados lost 100% of its health.",
+  ],
+  "gen4-torrent": [
+    "Swampert lost 100 HP.",
+  ],
+  "gen4-toxic": [
+    "Milotic used Toxic!",
+    "Red's Swampert was badly poisoned!",
+    "Red's Swampert is hurt by poison.",
+  ],
+  "gen4-willowisp": [
+    "Spiritomb used Will-O-Wisp!",
+    "Red's Snorlax was burned!",
+  ],
   "guts": [
     "Machamp was badly poisoned!",
   ],

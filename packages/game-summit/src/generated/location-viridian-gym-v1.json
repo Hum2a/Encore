@@ -1,0 +1,17 @@
+{
+  "kind": "location",
+  "id": "viridian-gym",
+  "version": 1,
+  "name": "Viridian Gym",
+  "blurb": "The last gym on the road to the league, where the old rules still hold.",
+  "stage": "arena",
+  "palette": {
+    "sky": "#2f3d2c",
+    "horizon": "#4f6646",
+    "ground": "#d9d4bd",
+    "accent": "#8fb35a",
+    "ink": "#f4f6ee"
+  },
+  "overlays": [],
+  "hash": "0c5c93c49e6a4b"
+}

@@ -4,8 +4,10 @@ import {
   practiceToday,
   puzzleProblem,
   summitContent,
+  isSummitTier,
   toJournal,
   validateJournalShape,
+  withTier,
   type SummitPlayState,
   type SummitPuzzle,
 } from '@encore/game-summit';
@@ -19,8 +21,10 @@ import {
 } from '../../routes/host-adapters/index.js';
 import { SUMMIT_ADAPTER } from '../../routes/host-adapters/summit.js';
 
-function fromEncoded(mod: AnyGameModule, encoded: string): GeneratedPuzzle {
-  const puzzle = mod.decode(encoded);
+function fromEncoded(mod: AnyGameModule, encoded: string, tier?: string): GeneratedPuzzle {
+  const decoded = mod.decode(encoded) as SummitPuzzle;
+  // Staff overrides are medium puzzles; every tier plays the same six.
+  const puzzle = tier && isSummitTier(tier) ? withTier(decoded, tier) : decoded;
   return { puzzle, solution: mod.solve(puzzle, 1)[0] ?? null };
 }
 
@@ -45,7 +49,17 @@ function validateSaved(saved: PersistedState): boolean {
 /** Hooks that need `@encore/game-summit`; merged into `SUMMIT_ADAPTER` once it loads. */
 export const summitHostHooks: Partial<GameHostAdapter> = {
   validateSaved,
-  async loadPuzzle({ gameId, mode, date, practiceToken, searchParams, token, mod, generate }) {
+  async loadPuzzle({
+    gameId,
+    mode,
+    date,
+    difficulty,
+    practiceToken,
+    searchParams,
+    token,
+    mod,
+    generate,
+  }) {
     // Curated "Summit trials": play the stored puzzle, never a regenerated one.
     if (mode === 'practice' && practiceToken && isCuratedCatalogueToken(practiceToken)) {
       const catalogue = await fetchGameCatalogue(gameId);
@@ -57,8 +71,8 @@ export const summitHostHooks: Partial<GameHostAdapter> = {
     if (day) {
       const encoded = await fetchDailyOverride(gameId, 'daily', day, 'medium');
       const daily = encoded
-        ? fromEncoded(mod, encoded)
-        : await generate({ seed: token, difficulty: 'medium', mode: 'daily', date: day });
+        ? fromEncoded(mod, encoded, difficulty)
+        : await generate({ seed: token, difficulty, mode: 'daily', date: day });
       const puzzle = practiceToday(
         daily.puzzle as SummitPuzzle,
         practiceSeed(gameId, `${day}:${token}`),
@@ -67,7 +81,7 @@ export const summitHostHooks: Partial<GameHostAdapter> = {
     }
     if ((mode === 'daily' || mode === 'archive') && date) {
       const encoded = await fetchDailyOverride(gameId, mode, date, 'medium');
-      return encoded ? fromEncoded(mod, encoded) : null;
+      return encoded ? fromEncoded(mod, encoded, difficulty) : null;
     }
     return null;
   },

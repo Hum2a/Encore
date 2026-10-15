@@ -29,6 +29,7 @@ import {
   SharedReplay,
   ChallengeRedirect,
   HallOfFame,
+  Dex,
   Sandbox,
 } from './routes/game-routes.js';
 import { GameSettingsPage } from './routes/game-settings.js';
@@ -110,6 +111,7 @@ export function App() {
       <Route path="/:game/replay/:token" element={<SharedReplay />} />
       <Route path="/:game/challenge" element={<ChallengeRedirect />} />
       <Route path="/:game/hall-of-fame" element={<HallOfFame />} />
+      <Route path="/:game/dex" element={<Dex />} />
       <Route path="/:game/sandbox" element={<Sandbox />} />
     </Routes>
   );

@@ -7,7 +7,7 @@ import { Dex, TeamValidator, type PokemonSet } from '@pkmn/sim';
 import type { ContentDex, DexMove, DexNamed, DexSpecies } from '../compiler/compile.js';
 import type { ParsedSet } from '../compiler/showdown-text.js';
 import type { Ruleset } from '../registry/ruleset.js';
-import { fillStats } from '../stat-calc.js';
+import { fillStats, GB_DEFAULT_EV, GB_DEFAULT_IV } from '../stat-calc.js';
 
 interface DexEntry {
   exists: boolean;
@@ -21,7 +21,9 @@ function available(entry: DexEntry, generation: number): boolean {
   return entry.exists && entry.gen > 0 && entry.gen <= generation && !entry.isNonstandard;
 }
 
-export function toPokemonSet(set: ParsedSet): PokemonSet {
+export function toPokemonSet(set: ParsedSet, generation = 3): PokemonSet {
+  // Gen 1-2: max DVs and stat experience by default, as the compiler stores them.
+  const gb = generation <= 2;
   const out: PokemonSet = {
     name: set.name ?? set.species,
     species: set.species,
@@ -30,8 +32,8 @@ export function toPokemonSet(set: ParsedSet): PokemonSet {
     moves: [...set.moves],
     nature: set.nature ?? '',
     gender: set.gender ?? '',
-    evs: fillStats(set.evs, 0),
-    ivs: fillStats(set.ivs, 31),
+    evs: fillStats(set.evs, gb ? GB_DEFAULT_EV : 0),
+    ivs: fillStats(set.ivs, gb ? GB_DEFAULT_IV : 31),
     level: set.level ?? 100,
   };
   if (set.shiny) out.shiny = true;
@@ -78,7 +80,7 @@ export function createSimContentDex(ruleset: Ruleset): ContentDex {
     ability: (name) => named(dex.abilities.get(name)),
     item: (name) => named(dex.items.get(name)),
     validateTeam(sets) {
-      return validator.validateTeam(sets.map(toPokemonSet)) ?? [];
+      return validator.validateTeam(sets.map((s) => toPokemonSet(s, ruleset.generation))) ?? [];
     },
   };
 }

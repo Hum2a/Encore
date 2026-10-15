@@ -1,7 +1,6 @@
 import type { BattleReport, LuckStat, MonReport } from '@encore/battle-engine';
 import {
-  battlePuzzle,
-  battleSetup,
+  playSetup,
   type ContentRegistry,
   type puzzleContext,
   type SummitPlayState,
@@ -81,7 +80,7 @@ export function BattleReportSheet({
         client = await (clientFactory ?? takeBattleClient)().client;
         if (!client.report) throw new Error('report unavailable');
         const result = await client.report(
-          battleSetup(battlePuzzle(playState), playState.lead, content),
+          playSetup(playState, content),
           playState.turns.map((t) => t.action),
         );
         if (!cancelled) setReport(result);

@@ -32,6 +32,11 @@ export interface SummitPuzzle {
   readonly defaultLead: number;
   readonly battleSeed: ShowdownSeed;
   readonly aiSeed: string;
+  /**
+   * Difficulty tier when not `medium` (absent = medium, so medium puzzles
+   * keep their original encoding). Only the trainer's AI changes.
+   */
+  readonly tier?: 'easy' | 'hard';
 }
 
 export interface SummitSolution {
@@ -42,6 +47,12 @@ export interface SummitSolution {
 }
 
 export type SummitPhase = 'lead' | 'battle' | 'over';
+
+/** A won gauntlet battle: its lead and worker records (append-only). */
+export interface ClearedBattle {
+  readonly lead: number;
+  readonly turns: readonly TurnRecord[];
+}
 export type SummitOutcome = 'won' | 'lost' | 'draw' | 'void';
 
 export interface SummitPlayState {
@@ -70,6 +81,13 @@ export interface SummitPlayState {
   readonly drafted?: readonly number[];
   /** The coach was asked for a lead (-25 score; marked on the leaderboard). */
   readonly coached?: boolean;
+  /**
+   * Gauntlets (set by the module from the challenge): battles in total and
+   * trainer Pokémon across them. Absent for a single battle.
+   */
+  readonly gauntlet?: { readonly battles: number; readonly foes: number; readonly revive?: number };
+  /** Gauntlets: battles already won, in order. `turns` is the current battle. */
+  readonly cleared?: readonly ClearedBattle[];
 }
 
 export type SummitMove =

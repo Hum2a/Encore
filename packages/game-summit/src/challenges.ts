@@ -24,6 +24,8 @@ export interface ChallengeInfo {
   teamSize: number;
   modifiers: string[];
   schedule: Schedule;
+  /** Gauntlets: the trainers before the champion (`trainer`), in order. */
+  gauntlet?: Array<{ id: string; name: string; sprite: string; team: string[] }>;
 }
 
 export const SUMMIT_CHALLENGES = MANIFEST as unknown as readonly ChallengeInfo[];

@@ -7,6 +7,7 @@ import {
   isCatalogEntryUnlocked,
   listPlayerGamesByFamily,
   loadGameModule,
+  isSummitGameId,
   type PlayerCatalogEntry,
 } from '../games/registry.js';
 import { GameIntroTeaser } from '../games/game-intros.js';
@@ -27,6 +28,7 @@ import {
   type DailyStatus,
 } from '../lib/daily-status.js';
 import { enterDelay } from '../lib/enter-delay.js';
+import { loadSummitPrefs } from '../lib/game-prefs.js';
 import {
   dailyPlayStateKey,
   isCurrentDatedSave,
@@ -72,9 +74,10 @@ function TodayTile({ gameId }: { gameId: string }) {
     let cancelled = false;
     void (async () => {
       try {
-        const difficulty = dailyDifficulty(gameId);
+        const difficulty = dailyDifficulty(gameId, loadSummitPrefs().tier);
         const [mod, saved] = await Promise.all([
-          loadGameModule(gameId),
+          // Summit status is in the save; home must not preload every challenge's teams.
+          isSummitGameId(gameId) ? undefined : loadGameModule(gameId),
           loadPlayState<PersistedPlayState>(dailyPlayStateKey(gameId, iso, difficulty)),
         ]);
         if (cancelled) return;

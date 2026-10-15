@@ -379,6 +379,8 @@ export const summitPrefsSchema = z.object({
     .string()
     .regex(/^[a-z0-9-]+$/)
     .default('encore'),
+  /** Last difficulty tier picked (v2); the daily opens at it. */
+  tier: z.enum(['easy', 'medium', 'hard']).default('medium'),
 });
 export type SummitPrefs = z.infer<typeof summitPrefsSchema>;
 export const SUMMIT_PREFS_DEFAULTS: SummitPrefs = summitPrefsSchema.parse({});

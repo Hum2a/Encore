@@ -1,5 +1,5 @@
 import type { BattleSet } from '@encore/battle-engine';
-import { FROZEN_CONTENT } from '../generated/index.js';
+import { FROZEN_CONTENT } from '#summit-content';
 import { parseContentRef, type ContentRef } from './refs.js';
 import { activeChallenges, resolveChallenge } from './schedule.js';
 import type {
@@ -54,7 +54,11 @@ function asArtifact(value: unknown): FrozenArtifact {
 /** Registry over frozen snapshots, checked on first use. */
 export function createContentRegistry(frozen: readonly unknown[]): ContentRegistry {
   let artifacts: FrozenArtifact[] | null = null;
-  const all = () => (artifacts ??= frozen.map(asArtifact));
+  const all = () => {
+    // Browser loaders append frozen versions; refresh an already-used registry.
+    if (!artifacts || artifacts.length !== frozen.length) artifacts = frozen.map(asArtifact);
+    return artifacts;
+  };
 
   const registry: ContentRegistry = {
     list(kind) {

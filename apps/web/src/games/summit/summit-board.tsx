@@ -7,7 +7,11 @@ import {
   coachAdvice,
   getRuleset,
   encodeReplayLink,
+  carryFor,
+  gauntletOpponents,
   puzzleContext,
+  puzzleTier,
+  stageOf,
   resultFromState,
   summitContent,
   hallOfFameEntry,
@@ -25,6 +29,7 @@ import { challengeLink, challengeVerdict, parseChallenge } from '../../lib/summi
 import { fetchSummitDayStats } from '../../lib/leaderboard-api.js';
 import { useSummitPrefs } from '../../lib/game-prefs.js';
 import { dailyPlayStateKey, playStateKey } from '../../lib/play-state-db.js';
+import { summitTierSuffix } from '../../routes/host-adapters/summit.js';
 import { subscribeSummitSyncNotices, takeSummitSyncNotice } from '../../lib/progress-sync.js';
 import type { GameBoardProps } from '../registry.js';
 import { BattlePanel } from './battle-panel.js';
@@ -32,6 +37,7 @@ import { CoachPanel } from './coach-panel.js';
 import { ShinySlotContext } from './shiny-context.js';
 import { DraftPicker } from './draft-picker.js';
 import { BattleReportSheet } from './battle-report.js';
+import { GauntletBreak } from './gauntlet-break.js';
 import { PreBattle } from './pre-battle.js';
 import { ReplayViewer } from './replay-viewer.js';
 import { SummitSkinProvider } from './slots/index.js';
@@ -84,6 +90,12 @@ function SummitBoardInner(props: GameBoardProps) {
     [puzzle, playState.drafted],
   );
   const context = useMemo(() => puzzleContext(summitContent, fightPuzzle), [fightPuzzle]);
+  // Gauntlets: who is next, and who was just beaten (shown while its last messages play).
+  const stage = stageOf(playState);
+  const lineup = useMemo(
+    () => (playState.gauntlet ? gauntletOpponents(summitContent, fightPuzzle) : null),
+    [playState.gauntlet, fightPuzzle],
+  );
   const offer = useMemo(
     () => (playState.draftPick ? puzzleContext(summitContent, puzzle).team : null),
     [puzzle, playState.draftPick],
@@ -98,11 +110,15 @@ function SummitBoardInner(props: GameBoardProps) {
   );
   const onMove = props.onMove as (move: SummitMove) => boolean | void;
 
+  const [finishing, setFinishing] = useState(false);
+  const foe = lineup ? lineup.opponents[finishing ? stage - 1 : stage]! : context.trainer;
+  const battleContext = useMemo(() => ({ ...context, trainer: foe }), [context, foe]);
+
   const battle = useBattle({
     puzzle: fightPuzzle,
     playState,
     onMove,
-    trainerName: context.trainer.name,
+    trainerName: foe.name,
     queue: { textSpeed: prefs.textSpeed, autoAdvance: prefs.autoAdvance },
     lockKey: mode === 'daily' && date ? `encore:summit:${gameId}:${date}` : null,
     forecast: prefs.damageRanges,
@@ -117,6 +133,11 @@ function SummitBoardInner(props: GameBoardProps) {
   });
 
   useBattleFeedback(battle.queue.state.current, battle.queue.playing, prefs);
+
+  // Keep the battle on screen until a won gauntlet battle's last messages finish.
+  useEffect(() => {
+    setFinishing(battle.status === 'cleared' && battle.queue.playing);
+  }, [battle.status, battle.queue.playing]);
 
   // One battle_end per attempt that finishes while this board is open; wins
   // also enter the Hall of Fame (and get the parade).
@@ -167,9 +188,9 @@ function SummitBoardInner(props: GameBoardProps) {
 
   const syncKey =
     mode === 'daily' && date
-      ? dailyPlayStateKey(gameId, date, 'medium')
+      ? dailyPlayStateKey(gameId, date, puzzleTier(playState.puzzle))
       : mode === 'archive' && date
-        ? playStateKey(gameId, `archive:${date}`)
+        ? playStateKey(gameId, `archive:${date}${summitTierSuffix(puzzleTier(playState.puzzle))}`)
         : null;
   const replacedBySync = useSyncNotice(syncKey);
   const [searchParams] = useSearchParams();
@@ -192,7 +213,7 @@ function SummitBoardInner(props: GameBoardProps) {
     if (!officialOver || !resultOpen || !date || playState.outcome === 'void') return;
     let cancelled = false;
     const load = (retries: number) => {
-      void fetchSummitDayStats(gameId, date)
+      void fetchSummitDayStats(gameId, date, puzzleTier(playState.puzzle))
         .then((stats) => {
           if (cancelled) return;
           if (!stats.viewer && retries > 0) {
@@ -207,7 +228,7 @@ function SummitBoardInner(props: GameBoardProps) {
     return () => {
       cancelled = true;
     };
-  }, [officialOver, resultOpen, gameId, date, playState.outcome]);
+  }, [officialOver, resultOpen, gameId, date, playState.outcome, playState.puzzle]);
   const onFinished = useCallback(() => setResultOpen(true), []);
 
   const result = resultFromState(playState);
@@ -294,6 +315,35 @@ function SummitBoardInner(props: GameBoardProps) {
     }
   };
 
+  if (playState.phase === 'lead' && stage > 0 && lineup && !finishing) {
+    return (
+      <>
+        {syncNotice}
+        {challengeBanner}
+        {battle.readOnly ? (
+          <p className="summit-notice" role="status">
+            {lockMessage(battle.lock)}
+          </p>
+        ) : null}
+        <GauntletBreak
+          opponents={lineup.opponents}
+          stage={stage}
+          team={context.team}
+          carry={carryFor(playState, lineup) ?? []}
+          restore={lineup.restore}
+          revive={lineup.revive}
+          lead={playState.lead}
+          disabled={battle.readOnly || battle.busy}
+          onLead={(slot) => onMove({ type: 'lead', idx: slot })}
+          onStart={() => {
+            track('summit_battle_start', { gameId, mode, lead: playState.lead, stage });
+            void battle.start();
+          }}
+        />
+      </>
+    );
+  }
+
   if (playState.phase === 'lead' && !entered) {
     return (
       <>
@@ -304,6 +354,7 @@ function SummitBoardInner(props: GameBoardProps) {
           trainer={context.trainer}
           location={context.location}
           playState={playState}
+          {...(lineup ? { lineup: lineup.opponents } : {})}
           onEnter={() => setEntered(true)}
           howTo={SUMMIT_HOW_TO}
           {...(playState.draftPick ? { enterLabel: 'See today’s offer' } : {})}
@@ -330,7 +381,7 @@ function SummitBoardInner(props: GameBoardProps) {
     );
   }
 
-  if (playState.phase === 'lead') {
+  if (playState.phase === 'lead' && !finishing) {
     return (
       <>
         {syncNotice}
@@ -353,7 +404,7 @@ function SummitBoardInner(props: GameBoardProps) {
         <PreBattle
           gameId={gameId}
           team={context.team}
-          trainer={context.trainer}
+          trainer={foe}
           ruleset={context.challenge.ruleset}
           lead={playState.lead}
           practice={practice}
@@ -403,7 +454,7 @@ function SummitBoardInner(props: GameBoardProps) {
       <BattlePanel
         battle={battle}
         playState={playState}
-        context={context}
+        context={battleContext}
         practice={practice}
         damageRanges={prefs.damageRanges}
         onFinished={onFinished}

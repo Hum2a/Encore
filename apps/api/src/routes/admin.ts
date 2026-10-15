@@ -65,6 +65,11 @@ import {
 } from '../services/contact.js';
 import { withAdminDb } from '../db/client.js';
 import {
+  listVerifyIssues,
+  loadVerifyEngine,
+  verifyRankedBattles,
+} from '../services/summit-verify.js';
+import {
   contactKindSchema,
   contactNotifyEmailsPutSchema,
   contactStatusSchema,
@@ -566,9 +571,20 @@ admin.post('/leaderboard/battle/:game/:date/:userId/hide', async (c) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return c.json({ error: 'Invalid date' }, 400);
   const body = await c.req.json().catch(() => ({}));
   const hidden = body.hidden !== false;
+  const difficulty = typeof body.difficulty === 'string' ? body.difficulty : 'medium';
+  if (!['easy', 'medium', 'hard'].includes(difficulty)) {
+    return c.json({ error: 'Invalid difficulty' }, 400);
+  }
   const result = await adminHideBattleEntry(
     c.get('db'),
-    { actorId, gameId: c.req.param('game'), date, userId: c.req.param('userId'), hidden },
+    {
+      actorId,
+      gameId: c.req.param('game'),
+      date,
+      userId: c.req.param('userId'),
+      hidden,
+      difficulty,
+    },
     async (q, actor, action, targetType, targetId, meta) => {
       await writeAudit(q, actor, action, targetType, targetId, meta);
     },
@@ -790,16 +806,44 @@ admin.delete('/summit/daily', async (c) => {
   }
 });
 
+/** Server verification (D10): mismatches and engine errors for moderation. */
+admin.get('/summit/verify', async (c) => {
+  return c.json({ ok: true as const, issues: await listVerifyIssues(c.get('db')) });
+});
+
+/** Run verification now for one closed day (needs the verify engine deployed). */
+admin.post('/summit/verify', async (c) => {
+  const actorId = c.get('userId');
+  if (!actorId) return c.json({ error: 'Unauthorized' }, 401);
+  const body = (await c.req.json().catch(() => ({}))) as { date?: string; limit?: number };
+  const today = new Date().toISOString().slice(0, 10);
+  if (!body.date || !ISO_DATE.test(body.date) || body.date >= today) {
+    return c.json({ error: 'Pick a closed day (before today, UTC)' }, 400);
+  }
+  const engine = await loadVerifyEngine();
+  if (!engine) return c.json({ error: 'The verify engine is not deployed' }, 503);
+  const summary = await verifyRankedBattles(c.get('db'), engine, {
+    before: today,
+    date: body.date,
+    limit: Math.min(Math.max(Number(body.limit ?? 50) || 50, 1), 200),
+  });
+  await withAdminDb(c.get('db'), (q) =>
+    writeAudit(q, actorId, 'summit.verify.run', 'summit_daily', body.date!, { ...summary }),
+  );
+  return c.json({ ok: true as const, ...summary });
+});
+
 /** Moderation: a day's battle leaderboard, hidden entries included. */
 admin.get('/summit/leaderboard', async (c) => {
   const gameId = c.req.query('game') || 'summit';
   const date = c.req.query('date') || '';
-  if (!isSummitChallengeId(gameId) || !ISO_DATE.test(date)) {
-    return c.json({ error: 'Invalid game or date' }, 400);
+  const difficulty = c.req.query('difficulty') || 'medium';
+  if (!isSummitChallengeId(gameId) || !ISO_DATE.test(date) || !DIFFS.has(difficulty)) {
+    return c.json({ error: 'Invalid game, date or difficulty' }, 400);
   }
   return c.json({
     ok: true as const,
-    entries: await listSummitBattleEntries(c.get('db'), gameId, date),
+    entries: await listSummitBattleEntries(c.get('db'), gameId, date, difficulty),
   });
 });
 

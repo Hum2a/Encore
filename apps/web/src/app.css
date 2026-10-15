@@ -6723,3 +6723,46 @@ a.admin-id-chip:hover {
   z-index: -1;
   background: #f5c518;
 }
+
+/* Summit difficulty tiers (v2): a pill radio group above the battle panel. */
+.encore-shell__main--summit {
+  flex-direction: column;
+  align-items: center;
+}
+.summit-tiers {
+  width: min(100%, 64rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.85rem;
+  margin: 0 0 0.75rem;
+}
+.summit-tiers__group {
+  display: inline-flex;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border: 1px solid var(--encore-border);
+  border-radius: 999px;
+  background: var(--encore-surface);
+}
+.summit-tiers__option {
+  min-height: 44px;
+  min-width: 4.5rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--encore-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.summit-tiers__option--active {
+  background: var(--encore-ink);
+  color: var(--encore-surface);
+}
+.summit-tiers__blurb {
+  margin: 0;
+  color: var(--encore-muted);
+  font-size: 0.9rem;
+}
