@@ -64,13 +64,13 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 
 | Id  | Item                                                                 | Size | Status | Notes                                      |
 | --- | -------------------------------------------------------------------- | ---- | ------ | ------------------------------------------ |
-| P01 | Soft recommended-lead hint without spending the coach mark           | M    | CLAIMED | Wave 3 Rules                               |
-| P02 | One-tap “same lead as last win on this challenge” when legal         | S    | CLAIMED | Wave 3 Rules                               |
+| P01 | Soft recommended-lead hint without spending the coach mark           | M    | DONE   | Merged `00b7b45`                           |
+| P02 | One-tap “same lead as last win on this challenge” when legal         | S    | DONE   | Merged `00b7b45`                           |
 | P03 | Draft: filter by type / role; sort by speed or BST                   | M    | DONE   | Merged `844cf66`                           |
 | P04 | Draft: undo last pick / clear all before lock                        | S    | DONE   | Undo / Clear all                           |
-| P05 | Draft: live defensive / coverage hole summary of the six             | M    | CLAIMED | Wave 3 Rules                               |
+| P05 | Draft: live defensive / coverage hole summary of the six             | M    | DONE   | Merged `00b7b45`                           |
 | P06 | Foe preview open by default on first play of a challenge             | S    | DONE   | Prefs + once-key                           |
-| P07 | Stronger shiny-day banner + one-line “what shiny means here”         | S    | CLAIMED | Wave 3 Rules                               |
+| P07 | Stronger shiny-day banner + one-line “what shiny means here”         | S    | DONE   | Merged `00b7b45`                           |
 | P08 | Start battle shows loading / ready on the button itself              | S    | DONE   | Loading engine / Ready badge               |
 | P09 | Prefetch engine on hub idle, not only hover                          | S    | DONE   | Idle prefetch + hub conflict resolved      |
 
@@ -81,12 +81,12 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | H01 | Today’s Summit dashboard: every live challenge + your status         | M    | DONE   | Merged `007f4a5`                           |
 | H02 | Primary CTA = Continue when an unfinished official exists            | S    | DONE   | Continue when lead progress                |
 | H03 | Tier picker also in Settings (and clearer hub copy)                  | S    | DONE   | SummitTierPicker in settings              |
-| H04 | Ruleset at a glance on hub (Gen, rain, inverse, LC, …)               | S    | CLAIMED | Wave 3 Rules                               |
+| H04 | Ruleset at a glance on hub (Gen, rain, inverse, LC, …)               | S    | DONE   | Merged `00b7b45`                           |
 | H05 | “Also on today” sorts not-yet-played first                           | S    | DONE   | Dashboard sort order                       |
 | H06 | Catalogue: “Playable today” + “My unfinished” filters                | S    | DONE   | Merged `007f4a5`                           |
 | H07 | Catalogue remembers last filters                                     | S    | DONE   | localStorage key                           |
 | H08 | Home Pokémon cards show W / L / in-progress glyph                    | S    | DONE   | Archive-style glyphs                       |
-| H09 | Off-day page: Practice CTA + next official days                      | S    | CLAIMED | Wave 3 Rules                               |
+| H09 | Off-day page: Practice CTA + next official days                      | S    | DONE   | Merged `00b7b45`                           |
 
 ### Results / share / social
 
@@ -105,8 +105,8 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 
 | Id  | Item                                                                 | Size | Status | Notes                                                                 |
 | --- | -------------------------------------------------------------------- | ---- | ------ | --------------------------------------------------------------------- |
-| G01 | Gauntlet shareable replay (or staged replays)                        | L    | CLAIMED | Wave 3 GauntletReplay                                                  |
-| G02 | Long-battle replay fallback when URL token is too long               | M    | CLAIMED | Wave 3 GauntletReplay                                                  |
+| G01 | Gauntlet shareable replay (or staged replays)                        | L    | DONE   | Merged `cbc0ce5`                                                       |
+| G02 | Long-battle replay fallback when URL token is too long               | M    | DONE   | Merged `cbc0ce5`                                                       |
 
 ### Meta (Dex / HoF / badges)
 
@@ -135,13 +135,13 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 
 | Id  | Item                                                                 | Size | Status | Notes                                      |
 | --- | -------------------------------------------------------------------- | ---- | ------ | ------------------------------------------ |
-| M01 | Battle log usable before 72rem (drawer / earlier breakpoint)         | M    | CLAIMED | Wave 3 A11yLayout                          |
-| M02 | Larger move-grid touch targets on short phones; sticky action row    | S    | CLAIMED | Wave 3 A11yLayout                          |
-| M03 | Reserve layout height while sprites / engine load                    | S    | CLAIMED | Wave 3 A11yLayout                          |
-| M04 | Clearer stale-chunk / flaky network recovery copy                    | S    | CLAIMED | Wave 3 A11yLayout                          |
+| M01 | Battle log usable before 72rem (drawer / earlier breakpoint)         | M    | DONE   | Merged `8a806b4`                           |
+| M02 | Larger move-grid touch targets on short phones; sticky action row    | S    | DONE   | Merged `8a806b4`                           |
+| M03 | Reserve layout height while sprites / engine load                    | S    | DONE   | Merged `8a806b4`                           |
+| M04 | Clearer stale-chunk / flaky network recovery copy                    | S    | DONE   | Merged `8a806b4`                           |
 | M05 | Settings: haptics + SFX test buttons                                 | S    | DONE   | Merged `e0e605d`                           |
-| M06 | Colorblind-safe type / damage cues (pattern + hue)                   | M    | CLAIMED | Wave 3 A11yLayout                          |
-| M07 | Screen-reader turn summary                                           | M    | CLAIMED | Wave 3 A11yLayout                          |
+| M06 | Colorblind-safe type / damage cues (pattern + hue)                   | M    | DONE   | Merged `8a806b4`                           |
+| M07 | Screen-reader turn summary                                           | M    | DONE   | Merged `8a806b4`                           |
 | M08 | Real-device performance pass                                          | L    | TODO   | Also listed under forum owner item 11      |
 
 ### Settings / systems
@@ -161,11 +161,11 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 
 | Id  | Item                                                                 | Size | Status | Notes                                      |
 | --- | -------------------------------------------------------------------- | ---- | ------ | ------------------------------------------ |
-| C01 | Inverse / LC / hail / rain / monotype rule cards on hub + pre-battle | S    | CLAIMED | Wave 3 Rules                               |
-| C02 | Gen 1–2 quirk callouts when they matter                              | M    | CLAIMED | Wave 3 Rules                               |
-| C03 | World Tour card: explicit no Mega / Z / Dyna / Tera                  | S    | CLAIMED | Wave 3 Rules                               |
-| C04 | Item / ability one-tap glossary from team card                       | M    | CLAIMED | Wave 3 Rules                               |
-| C05 | “Legal in this challenge” tooltips in sandbox and draft              | S    | CLAIMED | Wave 3 Rules                               |
+| C01 | Inverse / LC / hail / rain / monotype rule cards on hub + pre-battle | S    | DONE   | Merged `00b7b45`                           |
+| C02 | Gen 1–2 quirk callouts when they matter                              | M    | DONE   | Merged `00b7b45`                           |
+| C03 | World Tour card: explicit no Mega / Z / Dyna / Tera                  | S    | DONE   | Merged `00b7b45`                           |
+| C04 | Item / ability one-tap glossary from team card                       | M    | DONE   | Merged `00b7b45`                           |
+| C05 | “Legal in this challenge” tooltips in sandbox and draft              | S    | DONE   | Merged `00b7b45`                           |
 
 ### Delight (optional)
 
@@ -195,3 +195,6 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 - 2026-10-16 (manager): Wave 2 BattleDeep merged (`1cbc814`). B05 B08 B11-B14 DONE. B06 wired with panels.
 - 2026-10-16 (manager): Wave 2 Settings merged (`e0e605d`). B03 B04 S02-S06 S08 M05 DONE. Wave 2 complete.
 - 2026-10-16 (manager): Wave 3 DelightRemain merged (`bbe5783`). Z01-Z03 B10 R03-R05 R08 X06 S07(gated) DONE.
+- 2026-10-16 (manager): Wave 3 A11y merged (`8a806b4`). M01-M04 M06 M07 DONE.
+- 2026-10-16 (manager): Wave 3 Rules merged (`00b7b45`). C01-C05 H04 H09 P01 P02 P05 P07 DONE.
+- 2026-10-16 (manager): Wave 3 Gauntlet merged (`cbc0ce5`). G01 G02 DONE. Wave 3 complete.
