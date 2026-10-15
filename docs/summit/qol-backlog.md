@@ -44,21 +44,21 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 
 | Id  | Item                                                                                         | Size | Status | Notes                                                                 |
 | --- | -------------------------------------------------------------------------------------------- | ---- | ------ | --------------------------------------------------------------------- |
-| B01 | Number keys 1–4 choose moves; optional 5–6 / Shift+n for switch                              | S    | IN PROGRESS (wave1-battle, 2026-10-15) | Arrows already work in `slots/move-menu.tsx`                          |
-| B02 | Skip / hold-to-skip current message without changing global speed                            | S    | IN PROGRESS (wave1-battle, 2026-10-15) | Or “skip to end of this turn’s messages”                              |
+| B01 | Number keys 1–4 choose moves; optional 5–6 / Shift+n for switch                              | S    | DONE   | Merged `328665d`                                                      |
+| B02 | Skip / hold-to-skip current message without changing global speed                            | S    | DONE   | Hold advance + Skip turn text                                         |
 | B03 | Make remembered text speed (incl. turbo) obvious in battle chrome                            | S    | TODO   | Pref already persists                                                 |
 | B04 | Soft prompt to enable sound after first win (or reconsider default)                          | S    | TODO   | Pref `soundPromptDismissed` landed Wave 0; UI Wave 2                  |
 | B05 | Type + STAB / effectiveness chip on the move button itself                                   | M    | TODO   | Not only in collapsible move details                                  |
 | B06 | Persist collapsed panel choices (log, coach, foe preview, move details)                      | S    | TODO   | Pref `collapseOpen` landed Wave 0; wire panels in later waves         |
-| B07 | Inline “why can’t I switch?” when S / Pokémon is disabled                                    | S    | IN PROGRESS (wave1-battle, 2026-10-15) | Trapped, locked, etc.                                                 |
+| B07 | Inline “why can’t I switch?” when S / Pokémon is disabled                                    | S    | DONE   | switchDisabledHint                                                    |
 | B08 | Forced-switch UX: highlight fainted, focus first healthy, no Esc when forced                 | M    | TODO   | `slots/switch-sheet.tsx`                                              |
-| B09 | Give-up confirm shows streak risk on official                                                | S    | IN PROGRESS (wave1-battle, 2026-10-15) | “Ends today’s attempt and resets your streak”                         |
+| B09 | Give-up confirm shows streak risk on official                                                | S    | DONE   | Official streak copy                                                  |
 | B10 | Dense-turn one-liner above the text box                                                      | M    | TODO   | Helps Gen 1–2 / Gen 9 message spam                                    |
 | B11 | Compact damage range under move name when forecast pref on                                   | S    | TODO   | Less expand/collapse                                                  |
 | B12 | Speed / outspeed callout after each switch-in                                                | M    | TODO   | Pre-battle strip already exists                                       |
 | B13 | Sticky status / weather / terrain / screens chip row                                         | M    | TODO   | Avoid stealing vertical space                                         |
 | B14 | Brief pause after faint before switch sheet (phones)                                         | S    | TODO   | Respect reduced motion                                                |
-| B15 | Practice: undo last turn from battle chrome, not only result sheet                           | S    | IN PROGRESS (wave1-battle, 2026-10-15) | Official undo stays forbidden                                         |
+| B15 | Practice: undo last turn from battle chrome, not only result sheet                           | S    | DONE   | Undo turn in battle bar                                               |
 
 ### Pre-battle / lead / draft
 
@@ -189,3 +189,4 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 - 2026-10-15 (manager): Wave 1 Results merged (`d2b7aaa`). R01 R02 R06 R07 Z04 DONE.
 - 2026-10-15 (manager): Wave 1 Hub merged (`007f4a5`). H01-H03 H05-H08 DONE.
 - 2026-10-15 (manager): Wave 1 Draft merged (`844cf66`). P03 P04 P06 P08 P09 DONE.
+- 2026-10-15 (manager): Wave 1 Battle merged (`328665d`). B01 B02 B07 B09 B15 DONE. Wave 1 complete.
