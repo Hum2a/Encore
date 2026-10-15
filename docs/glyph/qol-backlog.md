@@ -62,7 +62,7 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | U04 | Hard-mode draft ghost (required letters as faint slots) | S | DONE | Faint correct-slot ghosts + unmet present cue |
 | U05 | Hard-mode reject coaching with specific letter/slot copy | S | DONE | `glyph-copy.ts` + `findHardModeViolation` |
 | U06 | Live-region: board N solved / K remain | S | DONE | Existing `.glyph-live` polite region |
-| U07 | First-run Duo tutorial (one teach moment) | M | TODO | Pref dismiss |
+| U07 | First-run Duo tutorial (one teach moment) | M | DONE | Pref dismiss `encore:glyph-duo-tutorial` |
 | U08 | Pin/focus one unsolved board on Hex+ | M | DONE | Click/tap pin; prefs via `encore:glyph-pin-board` |
 | U09 | Result narrative: which board was the killer | S | DONE | `glyphKillerNarrative` via `resultProps.narrative` |
 
@@ -76,8 +76,8 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 
 | Id | Item | Size | Status | Notes |
 | ---- | ---- | ---- | ------ | ----- |
-| D01 | Linked-answer daily mode (shared letter or staff-linked set) | M | TODO | Overrides + optional helper |
-| D02 | Surface override `note` / light theme label in admin + optional player eyebrow | S | TODO | Piggyback `note` first |
+| D01 | Linked-answer daily mode (shared letter or staff-linked set) | M | DONE | Overrides + optional helper |
+| D02 | Surface override `note` / light theme label in admin + optional player eyebrow | S | DONE | Piggyback `note` first |
 | D03 | Multi-board answer chemistry (prefer complementary letter coverage) | M | DONE | `answer-chemistry.ts`; GENERATOR_VERSION 4 |
 | D04 | Easy-band opener friendliness pass | S | TODO | After D03; version if lists change |
 
@@ -85,7 +85,7 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 
 | Id | Item | Size | Status | Notes |
 | ---- | ---- | ---- | ------ | ----- |
-| P01 | Post-mortem: remaining candidates after loss (and optional practice) | M | TODO | No mid-run spoilers on official daily |
+| P01 | Post-mortem: remaining candidates after loss (and optional practice) | M | DONE | `remainingCandidates` + VictorySheet details; no mid-run spoilers |
 | P02 | Practice drills (greens-in-3, hard-only, keyboard-only) | M | TODO | No new competitive board |
 
 ### Meta / home
@@ -108,6 +108,24 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 
 ## Log
 
+- 2026-10-16: D01/D02 - `pickLinkedAnswers` / `generateLinkedPuzzle` (opt-in
+  practice `?linked=1`; classic `GameModule.generate` / dailySeed unchanged);
+  staff overrides remain free-form. Override `note` returned on
+  `GET /v1/puzzles/:game`, player `.glyph-theme-eyebrow`, admin Theme note
+  column + clearer override form (wave3-daily).
+- 2026-10-15: D03 - multi-board answer chemistry in `pickAnswers`
+  (`answer-chemistry.ts`): after naive shuffle, if diversity is below threshold,
+  swap later boards via further RNG; classic and high-diversity sets unchanged.
+  GENERATOR_VERSION 3→4 (poor multi-board seeds rewrite); catalogues
+  `glyph-*-v4.json` via `npm run glyph:catalogue` (wave2-chem).
+- 2026-10-16: U07 - first-run Glyph Duo teach moment (`glyph-tutorial.tsx`): one
+  dismissible encore-sheet explaining one guess marks both boards; persist via
+  `encore:glyph-duo-tutorial` in `game-prefs.ts`; also dismisses on first guess;
+  wired from `glyph-board.tsx` when `gameId` is `glyph-duo` (wave3-tut).
+- 2026-10-16: P01 - post-mortem remaining candidates (`remainingCandidates` in
+  `@encore/game-glyph`): filters `VALIDITY_WORDS` against each board's marks;
+  empty while `playing`; always on loss; practice wins via `afterWin`. Victory
+  sheet expandable "Still possible" list capped at 30 + count (wave3-post).
 - 2026-10-15 (manager, Wave 2): U02/U03/U08/D03 - keyboard conflicts, Hex/Octo
   density + pin, multi-board answer chemistry (`answer-chemistry.ts`) with
   GENERATOR_VERSION 4 (naive path preserved when diversity is high).

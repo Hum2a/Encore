@@ -1,4 +1,10 @@
-import { glyphGameModule, type GlyphPlayState } from '@encore/game-glyph';
+import {
+  answersShareLetter,
+  glyphDuoGameModule,
+  glyphGameModule,
+  type GlyphPlayState,
+  type GlyphPuzzle,
+} from '@encore/game-glyph';
 import type { AnyGameModule } from '@encore/engine-core';
 import {
   practiceToday,
@@ -138,7 +144,10 @@ describe('Glyph adapter', () => {
     ).toBe(true);
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
-      json: async () => ({ encodedPuzzle: mod.encode(puzzle) }),
+      json: async () => ({
+        encodedPuzzle: mod.encode(puzzle),
+        note: '  Shared letter day  ',
+      }),
     });
     vi.stubGlobal('fetch', fetchMock);
     const loaded = await glyph.loadPuzzle!({
@@ -148,11 +157,40 @@ describe('Glyph adapter', () => {
       generate: vi.fn(),
     });
     expect(loaded?.puzzle).toEqual(puzzle);
+    expect(loaded?.note).toBe('Shared letter day');
     expect(
       await glyph.loadPuzzle!({
         ...ctx({ gameId: 'glyph', mode: 'practice' }),
         mod,
         token: 't',
+        generate: vi.fn(),
+      }),
+    ).toBeNull();
+  });
+
+  it('opts into linked practice via ?linked=1 without changing classic generate', async () => {
+    const duo = getHostAdapter('glyph-duo');
+    const duoMod = glyphDuoGameModule as unknown as AnyGameModule;
+    const linked = await duo.loadPuzzle!({
+      ...ctx({
+        gameId: 'glyph-duo',
+        mode: 'practice',
+        date: undefined,
+        searchParams: new URLSearchParams('linked=1'),
+      }),
+      mod: duoMod,
+      token: 'linked-practice-seed',
+      generate: vi.fn(),
+    });
+    expect(linked).not.toBeNull();
+    const answers = (linked!.puzzle as GlyphPuzzle).answers;
+    expect(answers).toHaveLength(2);
+    expect(answersShareLetter(answers)).toBe(true);
+    expect(
+      await duo.loadPuzzle!({
+        ...ctx({ gameId: 'glyph-duo', mode: 'practice', date: undefined }),
+        mod: duoMod,
+        token: 'linked-practice-seed',
         generate: vi.fn(),
       }),
     ).toBeNull();

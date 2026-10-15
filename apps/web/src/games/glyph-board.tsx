@@ -17,7 +17,13 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent,
 } from 'react';
+import {
+  dismissGlyphDuoTutorial,
+  isGlyphDuoTutorialDismissed,
+  shouldShowGlyphDuoTutorial,
+} from '../lib/game-prefs.js';
 import { glyphRejectCopy } from './glyph-copy.js';
+import { GlyphDuoTutorial } from './glyph-tutorial.js';
 import type { GameBoardProps } from './registry.js';
 
 const ROWS: readonly (readonly string[])[] = [
@@ -84,6 +90,7 @@ export function GlyphBoard({
   solution,
   rejectReason = null,
   tileFlip = true,
+  gameId,
 }: GameBoardProps) {
   const p = puzzle as GlyphPuzzle;
   const s = playState as GlyphPlayState;
@@ -96,6 +103,8 @@ export function GlyphBoard({
   const [pinnedBoard, setPinnedBoard] = useState<number | null>(() =>
     p.boardCount >= 6 ? loadPinnedBoardPref() : null,
   );
+  // U07: hydrate after mount so SSR / first paint does not flash the tip.
+  const [duoTipOpen, setDuoTipOpen] = useState(false);
 
   const canPin = p.boardCount >= 6 && s.status === 'playing';
   const keys = useMemo(() => keyboardKeyStates(s.guesses, s.boards), [s.guesses, s.boards]);
@@ -106,6 +115,30 @@ export function GlyphBoard({
       ? ((solution as { words?: string[] } | undefined)?.words ?? p.answers)
       : null;
   const rejectText = rejectReason ? glyphRejectCopy(rejectReason, p.wordLength) : '';
+
+  // U07: first-run Duo teach moment (pref-dismissed; never blocks after Got it).
+  useEffect(() => {
+    const isDuo = gameId === 'glyph-duo' || (gameId == null && p.boardCount === 2);
+    if (!isDuo) {
+      setDuoTipOpen(false);
+      return;
+    }
+    // First submitted guess counts as dismiss so the tip never returns.
+    if (s.guesses.length > 0 && !isGlyphDuoTutorialDismissed()) {
+      dismissGlyphDuoTutorial();
+      setDuoTipOpen(false);
+      return;
+    }
+    setDuoTipOpen(
+      shouldShowGlyphDuoTutorial({
+        gameId,
+        boardCount: p.boardCount,
+        dismissed: isGlyphDuoTutorialDismissed(),
+        status: s.status,
+        guessCount: s.guesses.length,
+      }),
+    );
+  }, [gameId, p.boardCount, s.guesses.length, s.status]);
 
   // Drop pin when the focused board solves or leaves the valid range.
   useEffect(() => {
@@ -229,6 +262,7 @@ export function GlyphBoard({
     <div
       className={`glyph-board${assistive ? ' glyph-board--assistive' : ''}${shaking ? ' glyph-board--shake' : ''}`}
     >
+      <GlyphDuoTutorial open={duoTipOpen} onDismiss={() => setDuoTipOpen(false)} />
       <p ref={liveRef} className="glyph-live" aria-live="polite" />
       <p className="glyph-reject" role="status">
         {rejectText}

@@ -6,9 +6,16 @@ import {
   improveAnswerChemistry,
   vowelSignature,
 } from './answer-chemistry.js';
-import { ANSWER_DENYLIST, ANSWER_WORDS, VALIDITY_WORDS, isValidGuess } from './dictionary/lists.js';
+import {
+  ANSWER_DENYLIST,
+  ANSWER_WORDS,
+  VALIDITY_WORDS,
+  answersForDifficulty,
+  isValidGuess,
+} from './dictionary/lists.js';
 import { decode, encode } from './encode.js';
-import { pickAnswers } from './generate.js';
+import { generateLinkedPuzzle, generatePuzzle, pickAnswers } from './generate.js';
+import { answersShareLetter, pickLinkedAnswers, sharedLetters } from './linked-answers.js';
 import {
   createGlyphModule,
   glyphDuoGameModule,
@@ -17,7 +24,6 @@ import {
   glyphTrioGameModule,
   GLYPH_MODULES,
 } from './glyph-game-module.js';
-import { GENERATOR_VERSION } from './types.js';
 import {
   findHardModeViolation,
   hardModeHintsForBoard,
@@ -34,12 +40,19 @@ import {
   glyphKillerNarrative,
 } from './board-qol.js';
 import {
+  REMAINING_CANDIDATES_DISPLAY_CAP,
+  capRemainingCandidates,
+  filterRemainingCandidates,
+  remainingCandidates,
+  wordConsistentWithBoard,
+} from './remaining-candidates.js';
+import {
   glyphScoreLabel,
   glyphShareGrid,
   glyphSolveOrder,
   glyphSolveOrderLine,
 } from './share.js';
-import type { GlyphPuzzle } from './types.js';
+import { GENERATOR_VERSION, type GlyphPuzzle } from './types.js';
 
 function submitGuess(state: ReturnType<typeof initPlay>, word: string) {
   let next = state;
@@ -401,6 +414,64 @@ describe('modules', () => {
     const { puzzle } = glyphGameModule.generate({ seed: 'hint', difficulty: 'easy' });
     expect(glyphGameModule.hint(glyphGameModule.init(puzzle))).toBeNull();
   });
+
+  it(`pins generatorVersion ${GENERATOR_VERSION} on generated puzzles`, () => {
+    const { puzzle } = glyphDuoGameModule.generate({ seed: 'glyph-ver', difficulty: 'easy' });
+    expect(puzzle.version).toBe(GENERATOR_VERSION);
+    expect(glyphDuoGameModule.encode(puzzle).startsWith(`G${GENERATOR_VERSION}|`)).toBe(true);
+  });
+});
+
+describe('answer chemistry', () => {
+  it('scores stacked letter pools below the threshold and complementary pairs above', () => {
+    expect(vowelSignature('CRANE')).toBe('AE');
+    expect(answerDiversityScore(['FLARE', 'LATER'])).toBeLessThan(ANSWER_DIVERSITY_THRESHOLD);
+    expect(answerDiversityScore(['THESE', 'ETHIC'])).toBeLessThan(ANSWER_DIVERSITY_THRESHOLD);
+    expect(answerDiversityScore(['CRANE', 'TRACE'])).toBeLessThan(ANSWER_DIVERSITY_THRESHOLD);
+    expect(answerDiversityScore(['SPARK', 'BRILL'])).toBeGreaterThanOrEqual(
+      ANSWER_DIVERSITY_THRESHOLD,
+    );
+  });
+
+  it('swaps a later board via RNG when the naive set is poor', () => {
+    const rng = makeRng('chem-improve-1');
+    const picked = ['FLARE', 'LATER'] as const;
+    const remaining = ['CHING', 'WORLD', 'MUSIC', 'ZEBRA'];
+    const before = answerDiversityScore(picked);
+    const improved = improveAnswerChemistry(rng, picked, remaining);
+    expect(improved[0]).toBe('FLARE');
+    expect(improved).not.toEqual([...picked]);
+    expect(answerDiversityScore(improved)).toBeGreaterThan(before);
+    expect(new Set(improved).size).toBe(2);
+  });
+
+  it('consumes no extra RNG when diversity is already high', () => {
+    const a = makeRng('chem-gate-ok');
+    const b = makeRng('chem-gate-ok');
+    const picked = ['SPARK', 'BRILL'] as const;
+    const remaining = ['AAAAA', 'BBBBB'];
+    expect(improveAnswerChemistry(a, picked, remaining)).toEqual([...picked]);
+    expect(a.int(0, 1000)).toBe(b.int(0, 1000));
+  });
+
+  it('keeps classic picks byte-identical to a plain shuffle slice', () => {
+    const seed = 'glyph-chem-classic';
+    const fromPick = pickAnswers(makeRng(seed), 'easy', 1);
+    const expected = makeRng(seed).shuffle(answersForDifficulty('easy')).slice(0, 1);
+    expect(fromPick).toEqual(expected);
+  });
+
+  it('is deterministic for multi-board generate', () => {
+    const seed = 'glyph-chem-duo-det';
+    const a = glyphDuoGameModule.generate({ seed, difficulty: 'medium' });
+    const b = glyphDuoGameModule.generate({ seed, difficulty: 'medium' });
+    expect(a.puzzle.answers).toEqual(b.puzzle.answers);
+    expect(new Set(a.puzzle.answers).size).toBe(2);
+    const octoA = glyphOctoGameModule.generate({ seed: 'glyph-chem-octo', difficulty: 'hard' });
+    const octoB = glyphOctoGameModule.generate({ seed: 'glyph-chem-octo', difficulty: 'hard' });
+    expect(octoA.puzzle.answers).toEqual(octoB.puzzle.answers);
+    expect(new Set(octoA.puzzle.answers).size).toBe(8);
+  });
 });
 
 describe('share', () => {
@@ -497,6 +568,79 @@ describe('board QoL (cold + killer)', () => {
   });
 });
 
+describe('remainingCandidates', () => {
+  const tinyDict = ['CRANE', 'TRACE', 'SLATE', 'PLANE', 'GRAPE', 'BRAKE'] as const;
+
+  it('keeps only words that reproduce every mark row', () => {
+    const board = {
+      solved: false,
+      marks: [markGuess('SLATE', 'CRANE')] as const,
+    };
+    expect(wordConsistentWithBoard('CRANE', ['SLATE'], board)).toBe(true);
+    expect(wordConsistentWithBoard('PLANE', ['SLATE'], board)).toBe(false);
+    const pool = filterRemainingCandidates(['SLATE'], board, tinyDict);
+    expect(pool).toContain('CRANE');
+    expect(pool).not.toContain('PLANE');
+    for (const w of pool) {
+      expect(markGuess('SLATE', w)).toEqual(board.marks[0]);
+    }
+  });
+
+  it('returns empty while playing (no mid-run spoilers)', () => {
+    let state = initPlay(puzzleOf(['CRANE']));
+    state = submitGuess(state, 'SLATE');
+    expect(state.status).toBe('playing');
+    expect(remainingCandidates(state, { words: tinyDict }).boards).toEqual([]);
+    expect(remainingCandidates(state, { afterWin: true, words: tinyDict }).boards).toEqual([]);
+  });
+
+  it('lists remaining candidates after a loss', () => {
+    let state = initPlay(puzzleOf(['CRANE'], { maxGuesses: 2 }));
+    state = submitGuess(state, 'SLATE');
+    state = submitGuess(state, 'TRACE');
+    expect(state.status).toBe('lost');
+    const result = remainingCandidates(state, { words: tinyDict });
+    expect(result.boards).toHaveLength(1);
+    expect(result.boards[0]!.boardIndex).toBe(0);
+    expect(result.boards[0]!.words).toContain('CRANE');
+    expect(result.boards[0]!.total).toBe(result.boards[0]!.words.length);
+    for (const w of result.boards[0]!.words) {
+      expect(markGuess('SLATE', w)).toEqual(state.boards[0]!.marks[0]);
+      expect(markGuess('TRACE', w)).toEqual(state.boards[0]!.marks[1]);
+    }
+  });
+
+  it('omits solved boards on a multi-board loss', () => {
+    let state = initPlay(puzzleOf(['CRANE', 'TRACE'], { maxGuesses: 2 }));
+    state = submitGuess(state, 'CRANE');
+    state = submitGuess(state, 'SLATE');
+    expect(state.status).toBe('lost');
+    const result = remainingCandidates(state, { words: tinyDict });
+    expect(result.boards.map((b) => b.boardIndex)).toEqual([1]);
+    expect(result.boards[0]!.words).toContain('TRACE');
+  });
+
+  it('stays empty after a win unless afterWin is set', () => {
+    let state = initPlay(puzzleOf(['CRANE']));
+    state = submitGuess(state, 'CRANE');
+    expect(state.status).toBe('won');
+    expect(remainingCandidates(state, { words: tinyDict }).boards).toEqual([]);
+    const practice = remainingCandidates(state, { afterWin: true, words: tinyDict });
+    expect(practice.boards).toHaveLength(1);
+    expect(practice.boards[0]!.words).toEqual(['CRANE']);
+  });
+
+  it('caps the display list and reports truncation', () => {
+    const many = Array.from({ length: REMAINING_CANDIDATES_DISPLAY_CAP + 5 }, (_, i) =>
+      `W${String(i).padStart(4, '0')}`.slice(0, 5),
+    );
+    const capped = capRemainingCandidates(many);
+    expect(capped.shown).toHaveLength(REMAINING_CANDIDATES_DISPLAY_CAP);
+    expect(capped.truncated).toBe(true);
+    expect(capRemainingCandidates(many.slice(0, 3)).truncated).toBe(false);
+  });
+});
+
 describe('validateGlyphOverride', () => {
   it('accepts unique answer-list words matching board count', () => {
     const result = validateGlyphOverride('glyph-duo', ['CRANE', 'SLATE']);
@@ -521,5 +665,42 @@ describe('validateGlyphOverride', () => {
     if (!blocked.ok) expect(blocked.code).toBe('not-answer');
     const forced = validateGlyphOverride('glyph', [blockedWord!], { allowValidityOnly: true });
     expect(forced.ok).toBe(true);
+  });
+});
+
+describe('linked answers (D01)', () => {
+  it('reports shared letters across a set', () => {
+    expect(sharedLetters(['CRANE', 'TRACE', 'BRACE']).sort()).toEqual(
+      ['A', 'C', 'E', 'R'].sort(),
+    );
+    expect(answersShareLetter(['CRANE', 'SLATE'])).toBe(true);
+    expect(answersShareLetter(['CRANE', 'FOIST'])).toBe(false);
+    expect(answersShareLetter(['CRANE'])).toBe(true);
+  });
+
+  it('pickLinkedAnswers forces a shared letter for multi-board', () => {
+    for (const seed of ['link-a', 'link-b', 'link-c', 'glyph:practice:tok']) {
+      for (const count of [2, 3, 4, 8] as const) {
+        const answers = pickLinkedAnswers(makeRng(seed), 'easy', count);
+        expect(answers).toHaveLength(count);
+        expect(new Set(answers).size).toBe(count);
+        expect(answersShareLetter(answers)).toBe(true);
+      }
+    }
+  });
+
+  it('is deterministic for the same seed', () => {
+    const a = pickLinkedAnswers(makeRng('stable-link'), 'medium', 3);
+    const b = pickLinkedAnswers(makeRng('stable-link'), 'medium', 3);
+    expect(a).toEqual(b);
+  });
+
+  it('generateLinkedPuzzle differs from default generate without changing module path', () => {
+    const opts = { seed: 'glyph:practice:linked-demo', difficulty: 'easy' as const };
+    const classic = generatePuzzle(opts, GLYPH_PRESETS.duo);
+    const linked = generateLinkedPuzzle(opts, GLYPH_PRESETS.duo);
+    expect(answersShareLetter(linked.puzzle.answers)).toBe(true);
+    // Module generate stays on classic pickAnswers (may or may not share a letter).
+    expect(glyphDuoGameModule.generate(opts).puzzle.answers).toEqual(classic.puzzle.answers);
   });
 });

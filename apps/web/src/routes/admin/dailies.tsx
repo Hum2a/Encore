@@ -201,6 +201,7 @@ export function AdminDailies() {
             <th>Date</th>
             <th>Puzzle</th>
             {isGlyph ? <th>Override</th> : null}
+            {isGlyph ? <th>Theme note</th> : null}
             <th></th>
           </tr>
         </thead>
@@ -212,6 +213,17 @@ export function AdminDailies() {
                 <code className="admin-dailies__summary">{day.summary}</code>
               </td>
               {isGlyph ? <td>{day.override ? 'Yes' : ''}</td> : null}
+              {isGlyph ? (
+                <td>
+                  {day.override?.note ? (
+                    <span className="admin-dailies__theme-note" title={day.override.note}>
+                      {day.override.note}
+                    </span>
+                  ) : (
+                    ''
+                  )}
+                </td>
+              ) : null}
               <td>
                 <Link
                   className="encore-focus-ring"
@@ -288,9 +300,18 @@ export function AdminDailies() {
               </label>
             ))}
             <label className="admin-glyph__field">
-              Note
-              <input value={note} onChange={(e) => setNote(e.target.value)} />
+              Theme note (player eyebrow)
+              <input
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                maxLength={120}
+                placeholder="e.g. Shared letter day"
+              />
             </label>
+            <p className="admin-shell__muted">
+              Shown as a light eyebrow above the Glyph board when this override is live. Leave blank
+              for a normal daily.
+            </p>
             <label className="admin-glyph__check">
               <input
                 type="checkbox"

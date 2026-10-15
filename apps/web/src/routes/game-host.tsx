@@ -77,6 +77,7 @@ import { playGameSfx, unlockGameSfx } from '../lib/game-sfx.js';
 import { SummitTierPicker } from './summit-tier-picker.js';
 import GenerateWorker from '../workers/generate.worker?worker';
 import {
+  fetchDailyOverride,
   getHostAdapter,
   glyphGameName,
   loadHostAdapter,
@@ -171,6 +172,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const [hintsUsed, setHintsUsed] = useState(0);
   const [shakeToken, setShakeToken] = useState(0);
   const [rejectReason, setRejectReason] = useState<string | null>(null);
+  /** Glyph staff override theme note - light eyebrow when daily comes from API. */
+  const [themeNote, setThemeNote] = useState<string | null>(null);
   const [deadEndMsg, setDeadEndMsg] = useState<string | null>(null);
   const [replayPath, setReplayPath] = useState<number[] | null>(null);
   const { prefs: gamePrefs, updatePrefs: updateGamePrefs } = useGamePrefs(game);
@@ -312,6 +315,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
     setShowSolution(false);
     setRunning(true);
     setRejectReason(null);
+    setThemeNote(null);
   }, [storageKey]);
 
   useEffect(() => {
@@ -477,6 +481,14 @@ export function GameHost({ mode }: { mode: GameMode }) {
           setVictoryOpen(!host.ownsResult && (alreadySolved || alreadyFailed));
           setSolution(mod.solve(saved.puzzle, 1)[0] ?? null);
           activeStorageKeyRef.current = storageKey;
+          // Soft-fetch theme note for restored Glyph override dailies.
+          if (isGlyphGameId(game) && (mode === 'daily' || mode === 'archive') && date) {
+            void fetchDailyOverride(game, mode, date, saved.difficulty || difficulty).then(
+              (override) => {
+                if (!cancelled) setThemeNote(override?.note ?? null);
+              },
+            );
+          }
           if (adoptedFrom) void clearPlayStateSynced(adoptedFrom);
           if (host.wallClock && started) wallStartRef.current = Date.now() - saved.elapsedMs;
           setLoading(false);
@@ -540,6 +552,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
         setPlayState(state);
         playStateRef.current = state;
         setSolution(result.solution ?? mod.solve(p, 1)[0] ?? null);
+        const note =
+          typeof custom?.note === 'string' && custom.note.trim() ? custom.note.trim() : null;
+        setThemeNote(note);
         setRunning(true);
         setElapsedMs(0);
         elapsedRef.current = 0;
@@ -1371,7 +1386,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       maxStreak={stats?.maxStreak ?? 0}
       wins={stats?.wins ?? 0}
       bestTimeMs={stats?.bestTimeMs ?? null}
-      {...(adapter.resultProps ? adapter.resultProps(playState, stats) : {})}
+      {...(adapter.resultProps ? adapter.resultProps(playState, stats, { mode }) : {})}
       shareUrl={shareUrl}
       playMode={mode}
       showSaveProgress={accountsEnabled}
@@ -1468,6 +1483,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
           <div
             className={`${shellPrefix}-shell__panel${isGlyph ? ` ${shellPrefix}-shell__panel--glyph` : ''}${isKinship ? ` ${shellPrefix}-shell__panel--kinship` : ''}${isAtlas ? ` ${shellPrefix}-shell__panel--atlas` : ''} encore-enter encore-enter-delay-3`}
           >
+            {isGlyph && themeNote ? (
+              <p className="glyph-theme-eyebrow">{themeNote}</p>
+            ) : null}
             <div className={`${shellPrefix}-shell__meta`} role="status" aria-label="Puzzle details">
               <span className="play-meta-tag play-meta-tag--mode">{playModeLabel}</span>
               {cataloguePuzzleId != null ? (
@@ -1512,6 +1530,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 sfx={sfxOptions}
                 rejectReason={isGlyph ? rejectReason : null}
                 tileFlip={gamePrefs.pathPulse}
+                gameId={game}
               />
             </Suspense>
 

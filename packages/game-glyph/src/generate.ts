@@ -6,6 +6,7 @@ import {
   improveAnswerChemistry,
 } from './answer-chemistry.js';
 import { answersForDifficulty } from './dictionary/lists.js';
+import { pickLinkedAnswers } from './linked-answers.js';
 import type { GlyphPreset } from './presets.js';
 import {
   GENERATOR_VERSION,
@@ -38,12 +39,10 @@ export function pickAnswers(rng: Rng, difficulty: Difficulty, count: number): st
   return improveAnswerChemistry(rng, naive, shuffled.slice(count));
 }
 
-export function generatePuzzle(
-  opts: GenerateOptions,
+function puzzleFromAnswers(
   preset: GlyphPreset,
+  answers: string[],
 ): Generated<GlyphPuzzle, GlyphSolution> {
-  const rng = makeRng(opts.seed);
-  const answers = pickAnswers(rng, opts.difficulty, preset.boardCount);
   const puzzle: GlyphPuzzle = {
     version: GENERATOR_VERSION,
     wordLength: preset.wordLength,
@@ -53,6 +52,27 @@ export function generatePuzzle(
     guessListVersion: GUESS_LIST_VERSION,
   };
   return { puzzle, solution: { words: answers } };
+}
+
+/** Classic daily / catalogue path - chemistry-aware `pickAnswers`. */
+export function generatePuzzle(
+  opts: GenerateOptions,
+  preset: GlyphPreset,
+): Generated<GlyphPuzzle, GlyphSolution> {
+  const rng = makeRng(opts.seed);
+  return puzzleFromAnswers(preset, pickAnswers(rng, opts.difficulty, preset.boardCount));
+}
+
+/**
+ * Opt-in linked-answer generate (QoL D01). Not used by `GameModule.generate` /
+ * `dailySeed` dailies - host/practice may call when the player opts in.
+ */
+export function generateLinkedPuzzle(
+  opts: GenerateOptions,
+  preset: GlyphPreset,
+): Generated<GlyphPuzzle, GlyphSolution> {
+  const rng = makeRng(opts.seed);
+  return puzzleFromAnswers(preset, pickLinkedAnswers(rng, opts.difficulty, preset.boardCount));
 }
 
 export function gradeBand(difficulty: Difficulty): { score: number } {

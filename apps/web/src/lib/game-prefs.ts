@@ -286,6 +286,37 @@ export function glyphShellDataAttrs(prefs: ZipPrefs): Record<string, string> {
   };
 }
 
+/** U07: first-run Glyph Duo teach moment (dismissed once). */
+export const GLYPH_DUO_TUTORIAL_KEY = 'encore:glyph-duo-tutorial';
+
+export function isGlyphDuoTutorialDismissed(): boolean {
+  try {
+    return localStorage.getItem(GLYPH_DUO_TUTORIAL_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function dismissGlyphDuoTutorial(): void {
+  try {
+    localStorage.setItem(GLYPH_DUO_TUTORIAL_KEY, '1');
+  } catch {
+    // ignore quota / private mode
+  }
+}
+
+/** Whether the Duo first-run tip should open for this board state. */
+export function shouldShowGlyphDuoTutorial(opts: {
+  gameId?: string;
+  boardCount: number;
+  dismissed: boolean;
+  status: string;
+  guessCount: number;
+}): boolean {
+  const isDuo = opts.gameId === 'glyph-duo' || (opts.gameId == null && opts.boardCount === 2);
+  return isDuo && !opts.dismissed && opts.status === 'playing' && opts.guessCount === 0;
+}
+
 export function useGamePrefs(gameId: string): {
   prefs: ZipPrefs;
   setPrefs: (next: ZipPrefs) => void;

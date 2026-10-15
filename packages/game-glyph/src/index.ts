@@ -35,13 +35,18 @@ export {
   type HardModeViolation,
 } from './hard-mode.js';
 export { initPlay, applyMove, isSolved, isFailed } from './play.js';
-export { generatePuzzle, pickAnswers } from './generate.js';
+export { generatePuzzle, generateLinkedPuzzle, pickAnswers } from './generate.js';
 export {
   ANSWER_DIVERSITY_THRESHOLD,
   answerDiversityScore,
   improveAnswerChemistry,
   vowelSignature,
 } from './answer-chemistry.js';
+export {
+  answersShareLetter,
+  pickLinkedAnswers,
+  sharedLetters,
+} from './linked-answers.js';
 export { encode, decode } from './encode.js';
 export {
   ANSWER_WORDS,
@@ -82,3 +87,13 @@ export {
   glyphKillerNarrative,
   type BoardColdScore,
 } from './board-qol.js';
+export {
+  REMAINING_CANDIDATES_DISPLAY_CAP,
+  wordConsistentWithBoard,
+  filterRemainingCandidates,
+  capRemainingCandidates,
+  remainingCandidates,
+  type RemainingCandidatesBoard,
+  type RemainingCandidatesResult,
+  type RemainingCandidatesOptions,
+} from './remaining-candidates.js';
