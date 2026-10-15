@@ -65,3 +65,17 @@ One line per frozen content version, written by `npm run summit:content`. Manual
 - 2026-10-15: challenge `summit-karen` v2 (karen@1, gen3-expanded@2, daily from 2026-12-01).
 - 2026-10-15: challenge `summit-steven-draft` v2 (steven@1, gen3-expanded@2, daily from 2026-12-01).
 - 2026-10-15: challenge `summit-wallace-rain` v2 (wallace@1, gen3-expanded@2, daily from 2026-12-01).
+- 2026-10-15: pool `gen1-kanto` v2 (51 sets; added blastoise, articuno, moltres, mewtwo, mew, sandslash, machamp, hitmonchan, hitmonlee, arcanine, ninetales, electabuzz, magmar, pinsir, scyther, omastar, kabutops, aerodactyl, kangaskhan, dugtrio, mr-mime, vaporeon, flareon, tentacruel, kingler, victreebel, poliwrath, gyarados, raichu).
+- 2026-10-15: pool `gen3-expanded` v3 (95 sets; added lunatone, gorebyss, huntail, relicanth, shuckle, tropius, mightyena, chimecho, xatu, girafarig, stantler, sudowoodo).
+- 2026-10-15: pool `gen4-sinnoh` v2 (51 sets; added garchomp, rotom-wash, jirachi, celebi, suicune, zapdos, raikou, latias, latios, dragonite, salamence, flygon, milotic, gliscor, hippowdon, bronzong, azelf, uxie, mesprit, empoleon, roserade, staraptor, tentacruel, aerodactyl, blastoise, charizard, blaziken, feraligatr, cresselia, registeel, regirock, mismagius, weezing).
+- 2026-10-15: pool `gen9-world-tour` v2 (61 sets; added blastoise, venusaur, feraligatr, typhlosion, torterra, infernape, empoleon, sceptile, blaziken, rotom-wash, jolteon, vaporeon, espeon, indeedee, milotic, hippowdon, weavile, flygon, latios, latias, cresselia, bronzong, bisharp, kingambit, annihilape, clodsire, azumarill, cetitan).
+- 2026-10-15: challenge `summit-diantha` v2 (diantha@1, gen9-world-tour@2, daily from 2026-12-15).
+- 2026-10-15: challenge `summit-iris` v2 (iris@1, gen9-world-tour@2, daily from 2026-12-15).
+- 2026-10-15: challenge `summit-kanto` v2 (giovanni@1, gen1-kanto@2, weekly from 2026-12-15).
+- 2026-10-15: challenge `summit-karen` v3 (karen@1, gen3-expanded@3, daily from 2026-12-15).
+- 2026-10-15: challenge `summit-kukui` v2 (kukui@1, gen9-world-tour@2, daily from 2026-12-15).
+- 2026-10-15: challenge `summit-leon` v2 (leon@1, gen9-world-tour@2, daily from 2026-12-15).
+- 2026-10-15: challenge `summit-nemona` v2 (nemona@1, gen9-world-tour@2, daily from 2026-12-15).
+- 2026-10-15: challenge `summit-sinnoh` v2 (cynthia@1, gen4-sinnoh@2, weekly from 2026-12-15).
+- 2026-10-15: challenge `summit-steven-draft` v3 (steven@1, gen3-expanded@3, daily from 2026-12-15).
+- 2026-10-15: challenge `summit-wallace-rain` v3 (wallace@1, gen3-expanded@3, daily from 2026-12-15).

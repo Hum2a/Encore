@@ -1,4 +1,4 @@
-# id: gen3-expanded | ruleset: gen3 | version: 2
+# id: gen3-expanded | ruleset: gen3 | version: 3
 
 Gyarados @ Leftovers
 Ability: Intimidate
@@ -781,3 +781,123 @@ Adamant Nature
 - Earthquake
 - Explosion
 - Thunder Wave
+
+# tags: special, wall
+Lunatone @ Leftovers
+Ability: Levitate
+EVs: 252 HP / 252 SpA / 4 Spe
+Modest Nature
+- Psychic
+- Ice Beam
+- Calm Mind
+- Explosion
+
+# tags: special, sweeper
+Gorebyss @ Leftovers
+Ability: Swift Swim
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Surf
+- Ice Beam
+- Psychic
+- Toxic
+
+# tags: special, sweeper
+Huntail @ Leftovers
+Ability: Swift Swim
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Hydro Pump
+- Ice Beam
+- Crunch
+- Rain Dance
+
+# tags: physical, wall
+Relicanth @ Leftovers
+Ability: Rock Head
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Double-Edge
+- Earthquake
+- Rock Slide
+- Rest
+
+# tags: physical, wall
+Shuckle @ Leftovers
+Ability: Sturdy
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Toxic
+- Rest
+- Protect
+- Earthquake
+
+# tags: physical, sweeper
+Tropius @ Leftovers
+Ability: Chlorophyll
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Earthquake
+- Aerial Ace
+- Body Slam
+- Swords Dance
+
+# tags: physical, wall
+Mightyena @ Leftovers
+Ability: Intimidate
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Crunch
+- Body Slam
+- Iron Tail
+- Toxic
+
+# tags: special, wall
+Chimecho @ Leftovers
+Ability: Levitate
+EVs: 252 HP / 252 SpA / 4 Spe
+Modest Nature
+- Psychic
+- Calm Mind
+- Shadow Ball
+- Toxic
+
+# tags: special, support
+Xatu @ Leftovers
+Ability: Synchronize
+EVs: 252 HP / 252 SpA / 4 Spe
+Modest Nature
+- Psychic
+- Giga Drain
+- Calm Mind
+- Thunder Wave
+
+# tags: special, mixed
+Girafarig @ Leftovers
+Ability: Inner Focus
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Psychic
+- Thunderbolt
+- Crunch
+- Calm Mind
+
+# tags: physical, support
+Stantler @ Leftovers
+Ability: Intimidate
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Body Slam
+- Earthquake
+- Double-Edge
+- Hypnosis
+
+# tags: physical, wall
+Sudowoodo @ Leftovers
+Ability: Sturdy
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Double-Edge
+- Earthquake
+- Rock Slide
+- Explosion

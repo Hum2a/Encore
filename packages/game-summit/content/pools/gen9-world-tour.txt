@@ -1,4 +1,4 @@
-# id: gen9-world-tour | ruleset: gen9 | version: 1 | name: World Tour
+# id: gen9-world-tour | ruleset: gen9 | version: 2 | name: World Tour
 
 Charizard @ Leftovers
 Ability: Blaze
@@ -296,3 +296,255 @@ Adamant Nature
 - Close Combat
 - Ice Spinner
 - Swords Dance
+
+Blastoise @ Leftovers
+Ability: Torrent
+EVs: 252 HP / 252 SpA / 4 Spe
+Modest Nature
+- Surf
+- Ice Beam
+- Dark Pulse
+- Flash Cannon
+
+Venusaur @ Leftovers
+Ability: Overgrow
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Seed Bomb
+- Earthquake
+- Body Slam
+- Swords Dance
+
+Feraligatr @ Leftovers
+Ability: Torrent
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Waterfall
+- Ice Punch
+- Earthquake
+- Dragon Dance
+
+Typhlosion @ Leftovers
+Ability: Blaze
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Flamethrower
+- Extrasensory
+- Focus Blast
+- Shadow Ball
+
+Torterra @ Leftovers
+Ability: Overgrow
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Wood Hammer
+- Earthquake
+- Stone Edge
+- Crunch
+
+Infernape @ Leftovers
+Ability: Blaze
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Flare Blitz
+- Close Combat
+- Thunder Punch
+- Mach Punch
+
+Empoleon @ Leftovers
+Ability: Torrent
+EVs: 252 HP / 252 SpA / 4 Spe
+Quiet Nature
+- Surf
+- Flash Cannon
+- Ice Beam
+- Earthquake
+
+Sceptile @ Leftovers
+Ability: Overgrow
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Leaf Blade
+- Earthquake
+- Drain Punch
+- Dragon Claw
+
+Blaziken @ Leftovers
+Ability: Blaze
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Flare Blitz
+- Close Combat
+- Thunder Punch
+- Swords Dance
+
+Rotom-Wash @ Leftovers
+Ability: Levitate
+EVs: 252 HP / 252 SpA / 4 Spe
+Modest Nature
+- Thunderbolt
+- Shadow Ball
+- Dark Pulse
+- Rest
+
+Jolteon @ Leftovers
+Ability: Volt Absorb
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Shadow Ball
+- Rest
+- Body Slam
+
+Vaporeon @ Leftovers
+Ability: Water Absorb
+EVs: 252 HP / 252 SpA / 4 Spe
+Modest Nature
+- Surf
+- Ice Beam
+- Rest
+- Body Slam
+
+Espeon @ Leftovers
+Ability: Synchronize
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psychic
+- Shadow Ball
+- Calm Mind
+- Rest
+
+Indeedee @ Leftovers
+Ability: Synchronize
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psychic
+- Shadow Ball
+- Calm Mind
+- Body Slam
+
+Milotic @ Leftovers
+Ability: Cute Charm
+EVs: 252 HP / 252 SpA / 4 Spe
+Modest Nature
+- Surf
+- Ice Beam
+- Rest
+- Dragon Pulse
+
+Hippowdon @ Leftovers
+Ability: Sand Stream
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Earthquake
+- Stone Edge
+- Rock Slide
+- Slack Off
+
+Weavile @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Night Slash
+- Ice Spinner
+- Ice Punch
+- Swords Dance
+
+Flygon @ Leftovers
+Ability: Levitate
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Earthquake
+- Dragon Claw
+- Rock Slide
+- Dragon Dance
+
+Latios @ Leftovers
+Ability: Levitate
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Dragon Pulse
+- Psychic
+- Thunderbolt
+- Calm Mind
+
+Latias @ Leftovers
+Ability: Levitate
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Dragon Pulse
+- Psychic
+- Surf
+- Calm Mind
+
+Cresselia @ Leftovers
+Ability: Levitate
+EVs: 252 HP / 252 SpA / 4 Spe
+Modest Nature
+- Psychic
+- Moonblast
+- Calm Mind
+- Moonlight
+
+Bronzong @ Leftovers
+Ability: Levitate
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Zen Headbutt
+- Earthquake
+- Iron Head
+- Rock Slide
+
+Bisharp @ Leftovers
+Ability: Inner Focus
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Iron Head
+- Night Slash
+- Swords Dance
+- Stone Edge
+
+Kingambit @ Leftovers
+Ability: Pressure
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Iron Head
+- Night Slash
+- Swords Dance
+- Stone Edge
+
+Annihilape @ Leftovers
+Ability: Inner Focus
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Drain Punch
+- Close Combat
+- Ice Punch
+- Thunder Punch
+
+Clodsire @ Leftovers
+Ability: Water Absorb
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Earthquake
+- Liquidation
+- Rock Slide
+- Body Slam
+
+Azumarill @ Leftovers
+Ability: Thick Fat
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Play Rough
+- Liquidation
+- Body Slam
+- Ice Spinner
+
+Cetitan @ Leftovers
+Ability: Thick Fat
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Ice Spinner
+- Earthquake
+- Body Slam
+- Play Rough
