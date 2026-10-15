@@ -1,4 +1,5 @@
 import { Hono } from 'hono';
+import { bodyLimit } from 'hono/body-limit';
 import { canAssignRole, healthRunRequestSchema, parseRole, roleSchema } from '@encore/shared';
 import type { ApiEnv, SessionVariables } from '../env.js';
 import { accountsEnabled } from '../env.js';
@@ -98,6 +99,15 @@ import {
   upsertSummitOverride,
 } from '../services/summit-dailies.js';
 import { isSummitChallengeId } from '../services/puzzles.js';
+import {
+  checkPoolDraft,
+  getPoolDraft,
+  listPoolDrafts,
+  PoolDraftConflictError,
+  savePoolDraft,
+  submitPoolDraft,
+} from '../services/summit-pool-drafts.js';
+import { z } from 'zod';
 
 type AdminEnv = {
   Bindings: ApiEnv;
@@ -107,6 +117,49 @@ type AdminEnv = {
 const admin = new Hono<AdminEnv>();
 
 admin.use('*', requireDb, resolveAuthRole, requireStaff);
+
+admin.get('/summit/pool-drafts', async (c) =>
+  c.json({ drafts: await listPoolDrafts(c.get('db')) }),
+);
+admin.get('/summit/pool-drafts/:id', async (c) => {
+  const id = z.string().uuid().safeParse(c.req.param('id'));
+  if (!id.success) return c.json({ error: 'Invalid draft id.' }, 400);
+  const draft = await getPoolDraft(c.get('db'), id.data);
+  return draft ? c.json({ draft }) : c.json({ error: 'Draft not found.' }, 404);
+});
+admin.post(
+  '/summit/pool-drafts',
+  bodyLimit({
+    maxSize: 800_000,
+    onError: (c) => c.json({ error: 'Pool draft request is too large.' }, 413),
+  }),
+  async (c) => {
+    let body: unknown;
+    try {
+      body = await c.req.json();
+    } catch {
+      return c.json({ error: 'Expected a JSON draft.' }, 400);
+    }
+    // Validate before entering the database transaction. Infrastructure errors remain server errors.
+    try {
+      checkPoolDraft(body);
+    } catch (error) {
+      return c.json({ error: error instanceof Error ? error.message : 'Invalid pool draft.' }, 400);
+    }
+    return c.json({ draft: await savePoolDraft(c.get('db'), c.get('userId')!, body) }, 201);
+  },
+);
+admin.post('/summit/pool-drafts/:id/submit', async (c) => {
+  const id = z.string().uuid().safeParse(c.req.param('id'));
+  if (!id.success) return c.json({ error: 'Invalid draft id.' }, 400);
+  try {
+    const draft = await submitPoolDraft(c.get('db'), c.get('userId')!, id.data);
+    return draft ? c.json({ draft }) : c.json({ error: 'Draft not found.' }, 404);
+  } catch (error) {
+    if (error instanceof PoolDraftConflictError) return c.json({ error: error.message }, 409);
+    throw error;
+  }
+});
 
 function requireDeveloper(c: { get: (k: 'role') => string | null | undefined }) {
   return parseRole(c.get('role')) === 'developer';

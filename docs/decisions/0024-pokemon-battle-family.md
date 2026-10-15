@@ -88,3 +88,10 @@ The reusable [battle-engine foundation](../../packages/battle-engine/README.md) 
 - **The set builder is sandbox-only.** Gen 3 legality (species with mirrored art, their abilities, moves learnable by them or their earlier forms, items) is a generated JSON loaded as its own lazy chunk; custom sets join the chosen pool for one unrecorded battle.
 
 **Consequences.** Three more challenges need daily-index extensions each release. The verify engine is about 2 MB raw / 430 KB gzip when deployed, and needs a paid Workers plan for the CPU.
+
+## Addendum 2026-10-15: battle catalogue, World Tour and staff drafts
+
+- The browsable battle catalogue filters trainers by region, battle ruleset and challenge type. This is separate from numbered puzzle progress.
+- A new, frozen Gen 9 rotation represents species from all nine introduction generations. Exhibition trainers keep Encore-authored sets and copy. Existing challenge versions and historical outputs stay unchanged.
+- Shared staff sources live in `summit_pool_drafts` (migration 0020), with FORCE RLS, owner-only access and audited creation/submission. Saved sources are immutable through the API. Review requests enter the existing offline content release process; the admin panel cannot inject unvalidated pools into official battles.
+- Build transport may reference identical sets in another frozen pool, provided the loader checks its hash and restores the exact frozen trainer shape before use. This reduces duplicated downloads without changing content hashes or weakening aggregate size budgets.

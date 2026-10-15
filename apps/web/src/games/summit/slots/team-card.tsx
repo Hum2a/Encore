@@ -55,67 +55,70 @@ export function TeamCard({
         </div>
         {isLead ? <span className="summit-teamcard__lead-badge">Lead</span> : null}
       </header>
-      {gb ? null : (
-        <dl className="summit-teamcard__traits">
-          <div>
-            <dt>Ability</dt>
-            <dd>
-              <strong>{set.ability.name}</strong>
-              {compact ? null : <span>{describe('abilities', set.ability.id)}</span>}
-            </dd>
-          </div>
-          <div>
-            <dt>Item</dt>
-            <dd>
-              {set.item ? (
-                <>
-                  <strong>{set.item.name}</strong>
-                  {compact ? null : <span>{describe('items', set.item.id)}</span>}
-                </>
-              ) : (
-                'None'
+      <details className="summit-collapse" open={!compact}>
+        <summary className="encore-focus-ring">Moves, stats and equipment</summary>
+        {gb ? null : (
+          <dl className="summit-teamcard__traits">
+            <div>
+              <dt>Ability</dt>
+              <dd>
+                <strong>{set.ability.name}</strong>
+                {compact ? null : <span>{describe('abilities', set.ability.id)}</span>}
+              </dd>
+            </div>
+            <div>
+              <dt>Item</dt>
+              <dd>
+                {set.item ? (
+                  <>
+                    <strong>{set.item.name}</strong>
+                    {compact ? null : <span>{describe('items', set.item.id)}</span>}
+                  </>
+                ) : (
+                  'None'
+                )}
+              </dd>
+            </div>
+          </dl>
+        )}
+        <table className="summit-teamcard__stats">
+          <caption className="summit-visually-hidden">Stats at level {set.level}</caption>
+          <thead>
+            <tr>
+              {stats.map((stat) => (
+                <th key={stat} scope="col">
+                  {label(stat)}
+                </th>
+              ))}
+              <th scope="col">BST</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              {stats.map((stat) => (
+                <td key={stat}>{set.stats[stat]}</td>
+              ))}
+              <td>{set.bst}</td>
+            </tr>
+          </tbody>
+        </table>
+        <ul className="summit-teamcard__moves">
+          {set.moves.map((move) => (
+            <li key={move.id}>
+              <span className="summit-teamcard__move-name">{move.name}</span>
+              <TypeBadge type={move.type} small />
+              <CategoryBadge category={move.category} />
+              <span className="summit-teamcard__move-stats">
+                {move.power > 0 ? `${move.power} pow` : 'Status'} /{' '}
+                {move.accuracy === true ? 'never misses' : `${move.accuracy}%`} / {move.pp} PP
+              </span>
+              {compact ? null : (
+                <span className="summit-teamcard__move-desc">{describe('moves', move.id)}</span>
               )}
-            </dd>
-          </div>
-        </dl>
-      )}
-      <table className="summit-teamcard__stats">
-        <caption className="summit-visually-hidden">Stats at level {set.level}</caption>
-        <thead>
-          <tr>
-            {stats.map((stat) => (
-              <th key={stat} scope="col">
-                {label(stat)}
-              </th>
-            ))}
-            <th scope="col">BST</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            {stats.map((stat) => (
-              <td key={stat}>{set.stats[stat]}</td>
-            ))}
-            <td>{set.bst}</td>
-          </tr>
-        </tbody>
-      </table>
-      <ul className="summit-teamcard__moves">
-        {set.moves.map((move) => (
-          <li key={move.id}>
-            <span className="summit-teamcard__move-name">{move.name}</span>
-            <TypeBadge type={move.type} small />
-            <CategoryBadge category={move.category} />
-            <span className="summit-teamcard__move-stats">
-              {move.power > 0 ? `${move.power} pow` : 'Status'} /{' '}
-              {move.accuracy === true ? 'never misses' : `${move.accuracy}%`} / {move.pp} PP
-            </span>
-            {compact ? null : (
-              <span className="summit-teamcard__move-desc">{describe('moves', move.id)}</span>
-            )}
-          </li>
-        ))}
-      </ul>
+            </li>
+          ))}
+        </ul>
+      </details>
       {onSetLead ? (
         <button
           type="button"

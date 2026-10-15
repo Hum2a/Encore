@@ -16,10 +16,8 @@ export interface CoachPanelProps {
 export function CoachPanel({ advice, practice, disabled, onAsk, onLead }: CoachPanelProps) {
   if (!advice) {
     return (
-      <section className="summit-coach" aria-labelledby="summit-coach-title">
-        <h2 id="summit-coach-title" className="summit-section-title">
-          Coach
-        </h2>
+      <details className="summit-coach summit-collapse" open>
+        <summary className="encore-focus-ring">Coach</summary>
         <p className="summit-coach__lede">
           {practice
             ? 'Not sure who to lead with? The coach can suggest one.'
@@ -33,14 +31,14 @@ export function CoachPanel({ advice, practice, disabled, onAsk, onLead }: CoachP
         >
           {practice ? 'Ask the coach' : 'Ask the coach (-25 score)'}
         </button>
-      </section>
+      </details>
     );
   }
   return (
-    <section className="summit-coach" aria-labelledby="summit-coach-title">
-      <h2 id="summit-coach-title" className="summit-section-title">
+    <details className="summit-coach summit-collapse" open>
+      <summary className="encore-focus-ring">
         Coach{advice.against ? `: leads into ${advice.against}` : ''}
-      </h2>
+      </summary>
       <ol className="summit-coach__picks">
         {advice.picks.map((pick) => (
           <li key={pick.slot}>
@@ -63,6 +61,6 @@ export function CoachPanel({ advice, practice, disabled, onAsk, onLead }: CoachP
           </li>
         ))}
       </ol>
-    </section>
+    </details>
   );
 }

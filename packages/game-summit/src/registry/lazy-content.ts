@@ -1,12 +1,34 @@
 import type { FrozenArtifact, FrozenChallenge, TextSnapshot } from './schemas.js';
+import { unpackTrainerSnapshot } from './snapshot-transport.js';
 
 export type SnapshotLoader = () => Promise<{ default: unknown }>;
 
+const snapshots = new Map<string, Promise<unknown>>();
+function readSnapshot(url: URL): Promise<unknown> {
+  const key = url.href;
+  const cached = snapshots.get(key);
+  if (cached) return cached;
+  const pending = fetch(url)
+    .then(async (response) => {
+      if (!response.ok) throw new Error(`Summit snapshot request failed (${response.status})`);
+      return response.json() as Promise<unknown>;
+    })
+    .catch((error: unknown) => {
+      snapshots.delete(key);
+      throw error;
+    });
+  snapshots.set(key, pending);
+  return pending;
+}
+
 /** Hashed JSON assets are shared by the page and generate worker. */
-export async function fetchSnapshot(url: URL): Promise<{ default: unknown }> {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`Summit snapshot request failed (${response.status})`);
-  return { default: await response.json() };
+export async function fetchSnapshot(url: URL, member?: string): Promise<{ default: unknown }> {
+  const source = await readSnapshot(url);
+  const value = member ? (source as Record<string, unknown>)[member] : source;
+  if (!value) throw new Error(`Missing Summit snapshot member: ${member}`);
+  return {
+    default: await unpackTrainerSnapshot(value, (file) => readSnapshot(new URL(file, url))),
+  };
 }
 
 /** Browser content store. Challenge metadata is small; teams and text load on demand. */

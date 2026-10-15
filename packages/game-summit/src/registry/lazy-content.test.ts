@@ -130,11 +130,29 @@ describe('lazy frozen content', () => {
 
   it('rejects failed HTTP responses and malformed JSON without marking the snapshot loaded', async () => {
     const url = new URL('../generated/pool-gen3-classic-v1.json', import.meta.url);
+    url.search = '?retry-contract';
     vi.mocked(fetch).mockResolvedValueOnce(new Response('', { status: 503 }));
     await expect(fetchSnapshot(url)).rejects.toThrow('503');
     vi.mocked(fetch).mockResolvedValueOnce(new Response('broken json'));
     await expect(fetchSnapshot(url)).rejects.toThrow();
     expect((await fetchSnapshot(url)).default).toEqual(summitContent.get('pool', 'gen3-classic@1'));
+  });
+
+  it('shares a trainer download while selecting only the requested frozen members', async () => {
+    const url = new URL(
+      '../generated/transport-trainers-gen9.json?shared-contract',
+      import.meta.url,
+    );
+    const first = await fetchSnapshot(url, 'trainer-iris-v1.json');
+    const second = await fetchSnapshot(url, 'trainer-leon-v1.json');
+    expect(first.default).toEqual(summitContent.get('trainer', 'iris@1'));
+    expect(second.default).toEqual(summitContent.get('trainer', 'leon@1'));
+    expect(
+      vi.mocked(fetch).mock.calls.filter(([request]) => String(request) === url.href),
+    ).toHaveLength(1);
+    await expect(fetchSnapshot(url, 'missing.json')).rejects.toThrow(
+      'Missing Summit snapshot member',
+    );
   });
 
   it('loads the complete catalog for sandbox and cross-challenge collections without duplicates', async () => {

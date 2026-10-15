@@ -1,0 +1,53 @@
+Gardevoir @ Leftovers
+Ability: Trace
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Psychic
+- Moonblast
+- Shadow Ball
+- Calm Mind
+
+Goodra @ Leftovers
+Ability: Hydration
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Dragon Pulse
+- Flamethrower
+- Thunderbolt
+- Surf
+
+Hawlucha @ Leftovers
+Ability: Limber
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Close Combat
+- Acrobatics
+- Rock Slide
+- Swords Dance
+
+Sylveon @ Leftovers
+Ability: Cute Charm
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Moonblast
+- Shadow Ball
+- Psychic
+- Calm Mind
+
+Greninja @ Leftovers
+Ability: Torrent
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Surf
+- Dark Pulse
+- Ice Beam
+- Extrasensory
+
+Delphox @ Leftovers
+Ability: Blaze
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Flamethrower
+- Psychic
+- Shadow Ball
+- Calm Mind

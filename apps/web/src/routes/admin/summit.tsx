@@ -1,3 +1,4 @@
+import { SummitPoolDraft } from './summit-pool-draft.js';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -149,6 +150,7 @@ export function AdminSummit() {
 
   return (
     <AdminPage title="Summit">
+      <SummitPoolDraft />
       {err && <p className="admin-page__error">{err}</p>}
       {msg && (
         <p className="admin-shell__muted" role="status">

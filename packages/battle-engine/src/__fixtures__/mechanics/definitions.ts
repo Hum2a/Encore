@@ -8,6 +8,7 @@
 import type { Action, BattleSet } from '../../types.js';
 import { GEN1_MECHANICS } from './definitions-gen1.js';
 import { GEN4_MECHANICS } from './definitions-gen4.js';
+import { createGen9Mechanics } from './definitions-gen9.js';
 import { heals, hits, hpEvents, moveOrder, ratio, type MechanicsDefinition } from './harness.js';
 
 const mon = (species: string, moves: string[], extra: Partial<BattleSet> = {}): BattleSet => ({
@@ -1016,4 +1017,5 @@ export const MECHANICS: MechanicsDefinition[] = [
   ...GEN3_MECHANICS,
   ...GEN1_MECHANICS,
   ...GEN4_MECHANICS,
+  ...createGen9Mechanics([...GEN4_MECHANICS, ...GEN3_MECHANICS]),
 ];

@@ -505,6 +505,317 @@ exports[`mechanics fixtures (section 15) > describes every mechanic (reviewed sn
     "Spiritomb used Will-O-Wisp!",
     "Red's Snorlax was burned!",
   ],
+  "gen9-acrobatics": [
+    "Hawlucha used Acrobatics!",
+    "Red's Mew lost 33% of its health.",
+  ],
+  "gen9-blaze": [
+    "Infernape lost 100 HP.",
+  ],
+  "gen9-bodypress": [
+    "Corviknight used Body Press!",
+    "Red's Mew lost 9% of its health.",
+  ],
+  "gen9-bravebird": [
+    "Honchkrow used Brave Bird!",
+    "Red's Snorlax lost 52% of its health.",
+    "Honchkrow is damaged by the recoil.",
+  ],
+  "gen9-calmmind": [
+    "Spiritomb's Sp. Atk rose!",
+    "Spiritomb's Sp. Def rose!",
+  ],
+  "gen9-chesto-rest": [
+    "Snorlax slept and became healthy!",
+    "",
+    "Snorlax ate its Chesto Berry!",
+    "Snorlax woke up!",
+  ],
+  "gen9-chlorophyll": [
+    "The sunlight turned harsh!",
+    "Exeggutor used Psychic!",
+    "Red's Starmie used Splash!",
+  ],
+  "gen9-choice-specs": [
+    "Porygon-Z used Thunderbolt!",
+    "Red's Snorlax lost 28% of its health.",
+  ],
+  "gen9-cutecharm": [
+    "Red's Mew fell in love!",
+  ],
+  "gen9-darkestlariat": [
+    "Incineroar used Darkest Lariat!",
+    "Red's Mew lost 71% of its health.",
+  ],
+  "gen9-darkpulse": [
+    "Umbreon used Dark Pulse!",
+    "Red's Mew lost 37% of its health.",
+  ],
+  "gen9-dragonclaw": [
+    "Garchomp used Dragon Claw!",
+    "It's super effective!",
+    "Red's Dragonite lost 80% of its health.",
+  ],
+  "gen9-dragondance": [
+    "Tyranitar's Attack rose!",
+    "Tyranitar's Speed rose!",
+  ],
+  "gen9-dragonpulse": [
+    "Lucario used Dragon Pulse!",
+    "It's super effective!",
+    "Red's Garchomp lost 49% of its health.",
+  ],
+  "gen9-drainpunch": [
+    "Rillaboom used Drain Punch!",
+    "Red's Mew lost 10% of its health.",
+  ],
+  "gen9-earthpower": [
+    "Skeledirge used Earth Power!",
+    "Red's Mew lost 24% of its health.",
+  ],
+  "gen9-extrasensory": [
+    "Greninja used Extrasensory!",
+    "Red's Mew lost 15% of its health.",
+  ],
+  "gen9-extremespeed": [
+    "Lucario used Extreme Speed!",
+    "Red's Jolteon lost 40% of its health.",
+  ],
+  "gen9-flareblitz": [
+    "Infernape used Flare Blitz!",
+    "Red's Snorlax lost 45% of its health.",
+    "Infernape is damaged by the recoil.",
+  ],
+  "gen9-flash-fire": [
+    "Red's Charizard used Flamethrower!",
+    "The power of Houndoom's Fire moves rose!",
+    "Houndoom used Fire Blast!",
+    "Red's Charizard lost 42% of its health.",
+  ],
+  "gen9-flashcannon": [
+    "Lucario used Flash Cannon!",
+    "Red's Snorlax lost 22% of its health.",
+    "Red's Snorlax's Sp. Def fell!",
+  ],
+  "gen9-focusblast": [
+    "Gengar used Focus Blast!",
+    "It's super effective!",
+    "Red's Snorlax lost 46% of its health.",
+  ],
+  "gen9-guts": [
+    "Machamp was badly poisoned!",
+  ],
+  "gen9-highjumpkick": [
+    "Cinderace used High Jump Kick!",
+    "Red's Mew lost 17% of its health.",
+  ],
+  "gen9-honeclaws": [
+    "Meowscarada's Attack rose!",
+    "Meowscarada's accuracy rose!",
+  ],
+  "gen9-hydration": [
+    "Goodra was badly poisoned!",
+    "Hydration activated for Goodra.",
+    "Goodra was cured of its poisoning.",
+  ],
+  "gen9-icebeam": [
+    "Starmie used Ice Beam!",
+    "It's super effective!",
+  ],
+  "gen9-icespinner": [
+    "Quaquaval used Ice Spinner!",
+    "Red's Mew lost 20% of its health.",
+  ],
+  "gen9-inner-focus": [
+    "Red's Ambipom used Fake Out!",
+    "Lucario used Close Combat!",
+  ],
+  "gen9-intimidate": [
+    "Gyarados intimidates the foe!",
+    "Red's Metagross's Clear Body keeps its stats from falling!",
+    "Gyarados used Waterfall!",
+    "Red's Metagross lost 31% of its health.",
+    "Red's Metagross flinched and couldn't move!",
+  ],
+  "gen9-ironhead": [
+    "Excadrill used Iron Head!",
+    "Red's Mew lost 37% of its health.",
+  ],
+  "gen9-keen-eye": [
+    "Red's Sandslash used Sand Attack!",
+    "Skarmory's Keen Eye keeps its accuracy from falling!",
+  ],
+  "gen9-leftovers": [
+    "Swampert lost 100 HP.",
+    "Swampert restored a little HP using its Leftovers.",
+  ],
+  "gen9-levitate": [
+    "Red's Swampert used Earthquake!",
+    "Gengar's Levitate made it immune!",
+  ],
+  "gen9-life-orb": [
+    "Lucario used Close Combat!",
+    "Lucario's Defense fell!",
+    "Lucario's Sp. Def fell!",
+    "Lucario was hurt by its Life Orb.",
+  ],
+  "gen9-limber": [
+    "Hawlucha's Limber made it immune!",
+  ],
+  "gen9-liquidation": [
+    "Quaquaval used Liquidation!",
+    "Red's Mew lost 33% of its health.",
+  ],
+  "gen9-machpunch": [
+    "Infernape used Mach Punch!",
+    "It's super effective!",
+  ],
+  "gen9-marvel-scale": [
+    "Milotic is paralysed! It may be unable to move!",
+  ],
+  "gen9-meteormash": [
+    "Metagross used Meteor Mash!",
+    "Red's Snorlax lost 43% of its health.",
+    "Metagross's Attack rose!",
+  ],
+  "gen9-moldbreaker": [
+    "Excadrill's Mold Breaker activated!",
+    "Red's Hydreigon lost 56% of its health.",
+  ],
+  "gen9-moonblast": [
+    "Gardevoir used Moonblast!",
+    "Red's Mew lost 41% of its health.",
+  ],
+  "gen9-moonlight-sand": [
+    "Umbreon used Moonlight!",
+  ],
+  "gen9-motor-drive": [
+    "Red's Jolteon used Thunderbolt!",
+    "Electivire's Motor Drive activated!",
+    "Electivire's Speed rose!",
+    "Electivire used Ice Punch!",
+  ],
+  "gen9-overgrow": [
+    "Venusaur lost 100 HP.",
+  ],
+  "gen9-phantomforce": [
+    "Dragapult used Phantom Force!",
+    "Red's Mew lost 77% of its health.",
+  ],
+  "gen9-playrough": [
+    "Meowscarada used Play Rough!",
+    "Red's Mew lost 23% of its health.",
+  ],
+  "gen9-poison-heal": [
+    "Breloom used Seed Bomb!",
+    "Breloom was badly poisoned!",
+    "Breloom's Poison Heal restored its HP.",
+  ],
+  "gen9-powergem": [
+    "Ampharos used Power Gem!",
+    "Red's Mew lost 21% of its health.",
+  ],
+  "gen9-pressure": [
+    "Weavile is exerting its Pressure!",
+    "Weavile used Ice Shard!",
+  ],
+  "gen9-roost": [
+    "Togekiss used Roost!",
+    "Togekiss regained 42 HP.",
+    "Togekiss landed to rest for the turn.",
+  ],
+  "gen9-sand-stream": [
+    "Tyranitar's Sand Stream whipped up a sandstorm!",
+    "Tyranitar used Crunch!",
+    "Red's Blissey's Defense fell!",
+    "The sandstorm rages.",
+    "Red's Blissey is buffeted by the sandstorm.",
+  ],
+  "gen9-sand-veil": [
+    "Tyranitar used Crunch!",
+    "Red's Garchomp avoided the attack!",
+  ],
+  "gen9-serene-grace": [
+    "Togekiss used Air Slash!",
+    "Red's Blissey flinched and couldn't move!",
+  ],
+  "gen9-shadowball": [
+    "Gengar used Shadow Ball!",
+    "Red's Swampert lost 41% of its health.",
+  ],
+  "gen9-slackoff": [
+    "Skeledirge lost 129 HP.",
+    "Skeledirge regained 129 HP.",
+  ],
+  "gen9-spiritshackle": [
+    "Decidueye used Spirit Shackle!",
+    "Red's Mew lost 62% of its health.",
+  ],
+  "gen9-static": [
+    "Red's Ampharos's Static paralysed Machamp!",
+  ],
+  "gen9-steel-wing": [
+    "Mew used Steel Wing!",
+    "Mew's Defense rose!",
+  ],
+  "gen9-stoneedge": [
+    "Tyranitar used Stone Edge!",
+    "It's super effective!",
+    "Red's Togekiss lost 100% of its health.",
+  ],
+  "gen9-super-luck": [
+    "Honchkrow used Night Slash!",
+    "A critical hit!",
+  ],
+  "gen9-surf": [
+    "Starmie used Surf!",
+    "It's super effective!",
+    "Red's Tyranitar lost 39% of its health.",
+  ],
+  "gen9-swordsdance": [
+    "Lucario's Attack rose sharply!",
+  ],
+  "gen9-synchronize": [
+    "Espeon is paralysed! It may be unable to move!",
+    "Synchronize activated for Espeon.",
+    "Red's Mew is paralysed! It may be unable to move!",
+  ],
+  "gen9-technician": [
+    "Scizor used Bullet Punch!",
+    "Red's Snorlax lost 26% of its health.",
+  ],
+  "gen9-thickfat": [
+    "Snorlax lost 30 HP.",
+  ],
+  "gen9-thunderpunch": [
+    "Electivire used Thunder Punch!",
+    "It's super effective!",
+    "Red's Gyarados lost 100% of its health.",
+  ],
+  "gen9-torrent": [
+    "Swampert lost 100 HP.",
+  ],
+  "gen9-trace": [
+    "Gardevoir traced Red's Gyarados's Intimidate!",
+  ],
+  "gen9-volt-absorb": [
+    "Jolteon put up a substitute!",
+    "Jolteon's Volt Absorb restored its HP.",
+    "Jolteon's Volt Absorb made it immune!",
+  ],
+  "gen9-water-absorb": [
+    "Lapras's Water Absorb made it immune!",
+    "Lapras put up a substitute!",
+    "Lapras's Water Absorb restored its HP.",
+  ],
+  "gen9-woodhammer": [
+    "Rillaboom used Wood Hammer!",
+    "Red's Mew lost 54% of its health.",
+  ],
+  "gen9-zenheadbutt": [
+    "Metagross used Zen Headbutt!",
+    "Red's Mew lost 18% of its health.",
+  ],
   "guts": [
     "Machamp was badly poisoned!",
   ],

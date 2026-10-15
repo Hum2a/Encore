@@ -627,3 +627,12 @@ CREATE POLICY user_badges_service ON user_badges FOR ALL
 GRANT SELECT, INSERT ON user_badges TO encore_app;
 REVOKE UPDATE, DELETE ON user_badges FROM encore_app;
 
+-- Staff sources never enter the play role or alter frozen battle snapshots.
+ALTER TABLE summit_pool_drafts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE summit_pool_drafts FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS summit_pool_drafts_service ON summit_pool_drafts;
+CREATE POLICY summit_pool_drafts_service ON summit_pool_drafts FOR ALL
+  USING (current_user IS DISTINCT FROM 'encore_app')
+  WITH CHECK (current_user IS DISTINCT FROM 'encore_app');
+REVOKE ALL ON summit_pool_drafts FROM PUBLIC, encore_app;
+

@@ -39,7 +39,13 @@ import {
   leaderboardStreaks,
 } from './leaderboard.js';
 // Summit tables reference plays/sessions lazily, so this cycle is safe.
-import { battleDailyStats, battleResults, summitDailyOverrides, userBadges } from './summit.js';
+import {
+  battleDailyStats,
+  battleResults,
+  summitDailyOverrides,
+  summitPoolDrafts,
+  userBadges,
+} from './summit.js';
 export {
   authAccount,
   authLoginAttempts,
@@ -74,7 +80,13 @@ export {
 } from './leaderboard.js';
 export { billingCustomers, stripeWebhookEvents, subscriptions } from './billing.js';
 export { userCatalogueProgress, userPlayStates } from './progress.js';
-export { battleDailyStats, battleResults, summitDailyOverrides, userBadges } from './summit.js';
+export {
+  battleDailyStats,
+  battleResults,
+  summitDailyOverrides,
+  summitPoolDrafts,
+  userBadges,
+} from './summit.js';
 
 export const difficultyEnum = pgEnum('difficulty', ['easy', 'medium', 'hard']);
 export const playModeEnum = pgEnum('play_mode', ['daily', 'practice', 'archive']);
@@ -227,6 +239,7 @@ export const schema = {
   battleResults,
   battleDailyStats,
   summitDailyOverrides,
+  summitPoolDrafts,
   userBadges,
   friendships,
   ...betterAuthSchema,

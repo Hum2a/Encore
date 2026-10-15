@@ -117,3 +117,5 @@ npm run db:copy:prod-to-staging -- yes
 ```
 
 Staging: `ENCORE_ENV=staging npm run db:clear:test -- yes` (never `clear:all` / `reset` on production). After a prod→staging copy, keep staging Access-gated (real PII + password hashes).
+
+Summit staff authoring uses `summit_pool_drafts` (0020): immutable saved pool sources and an idempotent review queue. Staff APIs use the owner pool and audit mutations. No grants are given to `encore_app`; ENABLE and FORCE RLS apply. Playable battle content remains in versioned build snapshots, not in this table. See [battle authoring](../../docs/summit/battle-improvements.md).

@@ -1,0 +1,20 @@
+.admin-summit-draft > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 0.65rem;
+}
+
+.admin-summit-draft textarea {
+  display: block;
+  width: 100%;
+  margin-block: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+  color: var(--encore-text);
+}
+
+.admin-summit-draft button {
+  min-height: 44px;
+}

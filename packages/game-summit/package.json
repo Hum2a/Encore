@@ -26,6 +26,10 @@
       "types": "./dist/src/lazy.d.ts",
       "import": "./dist/src/lazy.js"
     },
+    "./pool-draft": {
+      "types": "./dist/src/pool-draft.d.ts",
+      "import": "./dist/src/pool-draft.js"
+    },
     "./legality": {
       "types": "./dist/src/legality.d.ts",
       "import": "./dist/src/legality.js"

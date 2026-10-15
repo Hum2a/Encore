@@ -213,3 +213,5 @@ All Summit output, including those assets and both browser contexts, is
 **2,057,595 bytes raw / 438,877 bytes gzip**. The isolated verification build
 includes the public shell files; catalogues and sprites keep their existing
 separate accounting.
+
+World Tour adds a separate 33-set Gen 9 pool spanning all nine introduction generations and five Encore exhibitions: Iris, Diantha, Professor Kukui, Leon and Nemona. Their initial schedule starts on 2026-11-16 UTC. Existing frozen generations remain unchanged. Trainer region is distinct from battle ruleset in the browsable catalogue. Shared staff drafts and the offline release workflow are documented in [battle improvements](../../docs/summit/battle-improvements.md).

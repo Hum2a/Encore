@@ -6766,3 +6766,36 @@ a.admin-id-chip:hover {
   color: var(--encore-muted);
   font-size: 0.9rem;
 }
+
+.battle-music {
+  max-width: 72rem;
+  margin: 0.5rem auto;
+  padding: 0.5rem 1rem;
+}
+.battle-music > summary {
+  min-height: 44px;
+  cursor: pointer;
+  padding: 0.65rem 0;
+}
+.battle-music label {
+  display: block;
+  margin-block: 0.5rem;
+}
+.battle-music audio {
+  max-width: 100%;
+}
+.battle-catalogue__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.battle-catalogue__filters label {
+  display: grid;
+  gap: 0.25rem;
+}
+.battle-catalogue__filters input,
+.battle-catalogue__filters select {
+  min-height: 44px;
+  padding: 0.5rem;
+}

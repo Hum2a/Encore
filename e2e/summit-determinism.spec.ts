@@ -6,16 +6,25 @@ import { battleSetup, encodeSummit, generateSummit, summitContent } from '@encor
 type Action = { type: 'move' | 'switch'; idx: number };
 
 /**
- * 20 pinned journals (official dailies from 2026-11-01, first legal option
+ * 25 pinned journals (20 launch dailies and five Gen 9 exhibitions, first legal option
  * each turn) with the hashes Node computes. Every browser engine must match.
  */
 function pinnedJournals() {
-  return Array.from({ length: 20 }, (_, i) => {
-    const date = new Date(Date.UTC(2026, 10, 1 + i)).toISOString().slice(0, 10);
+  const cases = [
+    ...Array.from({ length: 20 }, (_, i) => ({
+      gameId: 'summit',
+      date: new Date(Date.UTC(2026, 10, 1 + i)).toISOString().slice(0, 10),
+    })),
+    ...['iris', 'diantha', 'kukui', 'leon', 'nemona'].map((trainer) => ({
+      gameId: `summit-${trainer}`,
+      date: '2026-11-16',
+    })),
+  ];
+  return cases.map(({ gameId, date }, i) => {
     const { puzzle } = generateSummit(
       summitContent,
-      'summit',
-      dailySeed('summit', date, 'medium'),
+      gameId,
+      dailySeed(gameId, date, 'medium'),
       date,
     );
     const lead = i % 6;
@@ -35,12 +44,20 @@ function pinnedJournals() {
       state = result.state;
     }
     runtime.destroy();
-    return { date, puzzle: encodeSummit(puzzle), lead, actions, hashes, outcome: state.outcome };
+    return {
+      gameId,
+      date,
+      puzzle: encodeSummit(puzzle),
+      lead,
+      actions,
+      hashes,
+      outcome: state.outcome,
+    };
   });
 }
 
 test.describe('Summit cross-engine determinism', () => {
-  test('browser workers reproduce Node log hashes for 20 pinned journals', async ({ page }) => {
+  test('browser workers reproduce Node log hashes for 25 pinned journals', async ({ page }) => {
     test.setTimeout(300_000);
     const journals = pinnedJournals();
     await page.goto('/');
@@ -57,10 +74,10 @@ test.describe('Summit cross-engine determinism', () => {
             window as unknown as {
               summitHarness: typeof import('../apps/web/src/games/summit/dev/determinism-harness.js');
             }
-          ).summitHarness.runJournal('summit', j.puzzle, j.lead, j.actions),
+          ).summitHarness.runJournal(j.gameId, j.puzzle, j.lead, j.actions),
         journal,
       );
-      expect(result.hashes, journal.date).toEqual(journal.hashes);
+      expect(result.hashes, `${journal.gameId} ${journal.date}`).toEqual(journal.hashes);
       expect(result.outcome, journal.date).toBe(journal.outcome);
     }
   });

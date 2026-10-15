@@ -1,0 +1,27 @@
+.battle-catalogue {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  font-family: var(--encore-font-ui);
+}
+
+.battle-catalogue__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.battle-catalogue h1 {
+  font-family: var(--encore-font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-block: 1rem;
+}
+
+.battle-catalogue__filters input,
+.battle-catalogue__filters select {
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+  color: var(--encore-text);
+  font: inherit;
+}

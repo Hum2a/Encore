@@ -1,0 +1,23 @@
+import type { TextTable } from '../../../src/registry/schemas.js';
+export default {
+  blaze: 'Fire moves get 1.5x stronger when HP is at 1/3 or below.',
+  thickfat: 'Halves damage from Fire and Ice attacks.',
+  innerfocus: 'Never flinches.',
+  waterabsorb: 'Water attacks heal a quarter of maximum HP instead of dealing damage.',
+  sandstream: 'Starts a sandstorm for five turns on entry.',
+  synchronize: 'If a foe burns, poisons or paralyses it, the foe gets the same status.',
+  static: 'A Pokémon that makes contact has a 1 in 3 chance to be paralysed.',
+  trace: "Copies the opposing Pokémon's ability when it enters battle.",
+  torrent: 'Water moves get 1.5x stronger when HP is at 1/3 or below.',
+  clearbody: 'Other Pokémon cannot lower its stats.',
+  sandveil: 'Raises evasion in a sandstorm and takes no sandstorm damage.',
+  moldbreaker: "The user's attacks ignore abilities that would block or weaken them.",
+  levitate: 'Floats: Ground moves miss, Spikes and Toxic Spikes do not hurt.',
+  cutecharm: 'Contact from an opposite-gender opponent can leave it infatuated.',
+  hydration: "Rain cures the user's status at the end of the turn.",
+  limber: 'Prevents paralysis.',
+  overgrow: 'At 1/3 HP or less, its Grass moves hit 1.5x as hard.',
+  keeneye: 'Its accuracy cannot be lowered.',
+  pressure: 'Moves aimed at it use 2 PP instead of 1.',
+  voltabsorb: 'Electric moves heal it by 1/4 of its max HP instead of hurting it.',
+} satisfies TextTable;

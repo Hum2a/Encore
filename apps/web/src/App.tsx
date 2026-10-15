@@ -1,3 +1,4 @@
+import { BattleMusic } from './components/battle-music.js';
 import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { AuthSignIn } from './routes/auth.js';
@@ -50,69 +51,86 @@ const SummitFixturesGallery = import.meta.env.DEV
   ? lazy(() => import('./games/summit/dev/fixtures-gallery.js'))
   : null;
 
+const BattleCatalogue = lazy(() =>
+  import('./games/summit/battle-catalogue.js').then((module) => ({
+    default: module.BattleCatalogue,
+  })),
+);
+
 export function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/privacy" element={<PrivacyPage />} />
-      <Route path="/terms" element={<TermsPage />} />
-      <Route path="/contact" element={<ContactPage />} />
-      <Route path="/whats-new" element={<WhatsNewPage />} />
-      <Route path="/account" element={<AccountPage />} />
-      <Route path="/premium" element={<PremiumPage />} />
-      <Route path="/leaderboard" element={<LeaderboardPage />} />
-      <Route path="/auth" element={<AuthSignIn />} />
-      <Route path="/auth/sign-up" element={<AuthSignUp />} />
-      <Route path="/auth/verify" element={<AuthVerify />} />
-      <Route path="/auth/forgot" element={<AuthForgot />} />
-      <Route path="/auth/reset" element={<AuthReset />} />
-      <Route path="/auth/magic" element={<AuthMagic />} />
-      <Route path="/admin" element={<AdminShell />}>
-        <Route index element={<AdminOverview />} />
-        <Route path="users" element={<AdminUsers />} />
-        <Route path="users/:id" element={<AdminUserDetail />} />
-        <Route path="online" element={<AdminOnline />} />
-        <Route path="plays" element={<AdminPlays />} />
-        <Route path="analytics" element={<AdminAnalytics />} />
-        <Route path="product" element={<AdminProduct />} />
-        <Route path="product/visitors/:id" element={<AdminVisitor />} />
-        <Route path="content" element={<AdminContent />} />
-        <Route path="dailies" element={<AdminDailies />} />
-        <Route path="glyph" element={<AdminDailies />} />
-        <Route path="summit" element={<AdminSummit />} />
-        <Route path="email" element={<AdminEmail />} />
-        <Route path="contact" element={<AdminContact />} />
-        <Route path="devtools" element={<AdminDevtools />} />
-        <Route path="audit" element={<AdminAudit />} />
-      </Route>
-      {SummitFixturesGallery ? (
+    <>
+      <BattleMusic />
+      <Routes>
         <Route
-          path="/summit/dev/fixtures"
+          path="/summit/battles"
           element={
-            <Suspense fallback={null}>
-              <SummitFixturesGallery />
+            <Suspense fallback={<p role="status">Loading battles…</p>}>
+              <BattleCatalogue />
             </Suspense>
           }
         />
-      ) : null}
-      {LEGACY_GAME_SLUGS.map((slug) => (
-        <Route key={slug} path={`/${slug}/*`} element={<LegacyGameRedirect />} />
-      ))}
-      {LEGACY_GAME_SLUGS.map((slug) => (
-        <Route key={`${slug}-exact`} path={`/${slug}`} element={<LegacyGameRedirect />} />
-      ))}
-      <Route path="/:game/catalogue" element={<CataloguePage />} />
-      <Route path="/:game/settings" element={<GameSettingsPage />} />
-      <Route path="/:game/leaderboard" element={<LeaderboardPage />} />
-      <Route path="/:game" element={<DailyGame />} />
-      <Route path="/:game/practice" element={<PracticeGame />} />
-      <Route path="/:game/archive" element={<ArchiveGame />} />
-      <Route path="/:game/d/:date" element={<ArchiveByDate />} />
-      <Route path="/:game/replay/:token" element={<SharedReplay />} />
-      <Route path="/:game/challenge" element={<ChallengeRedirect />} />
-      <Route path="/:game/hall-of-fame" element={<HallOfFame />} />
-      <Route path="/:game/dex" element={<Dex />} />
-      <Route path="/:game/sandbox" element={<Sandbox />} />
-    </Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/whats-new" element={<WhatsNewPage />} />
+        <Route path="/account" element={<AccountPage />} />
+        <Route path="/premium" element={<PremiumPage />} />
+        <Route path="/leaderboard" element={<LeaderboardPage />} />
+        <Route path="/auth" element={<AuthSignIn />} />
+        <Route path="/auth/sign-up" element={<AuthSignUp />} />
+        <Route path="/auth/verify" element={<AuthVerify />} />
+        <Route path="/auth/forgot" element={<AuthForgot />} />
+        <Route path="/auth/reset" element={<AuthReset />} />
+        <Route path="/auth/magic" element={<AuthMagic />} />
+        <Route path="/admin" element={<AdminShell />}>
+          <Route index element={<AdminOverview />} />
+          <Route path="users" element={<AdminUsers />} />
+          <Route path="users/:id" element={<AdminUserDetail />} />
+          <Route path="online" element={<AdminOnline />} />
+          <Route path="plays" element={<AdminPlays />} />
+          <Route path="analytics" element={<AdminAnalytics />} />
+          <Route path="product" element={<AdminProduct />} />
+          <Route path="product/visitors/:id" element={<AdminVisitor />} />
+          <Route path="content" element={<AdminContent />} />
+          <Route path="dailies" element={<AdminDailies />} />
+          <Route path="glyph" element={<AdminDailies />} />
+          <Route path="summit" element={<AdminSummit />} />
+          <Route path="email" element={<AdminEmail />} />
+          <Route path="contact" element={<AdminContact />} />
+          <Route path="devtools" element={<AdminDevtools />} />
+          <Route path="audit" element={<AdminAudit />} />
+        </Route>
+        {SummitFixturesGallery ? (
+          <Route
+            path="/summit/dev/fixtures"
+            element={
+              <Suspense fallback={null}>
+                <SummitFixturesGallery />
+              </Suspense>
+            }
+          />
+        ) : null}
+        {LEGACY_GAME_SLUGS.map((slug) => (
+          <Route key={slug} path={`/${slug}/*`} element={<LegacyGameRedirect />} />
+        ))}
+        {LEGACY_GAME_SLUGS.map((slug) => (
+          <Route key={`${slug}-exact`} path={`/${slug}`} element={<LegacyGameRedirect />} />
+        ))}
+        <Route path="/:game/catalogue" element={<CataloguePage />} />
+        <Route path="/:game/settings" element={<GameSettingsPage />} />
+        <Route path="/:game/leaderboard" element={<LeaderboardPage />} />
+        <Route path="/:game" element={<DailyGame />} />
+        <Route path="/:game/practice" element={<PracticeGame />} />
+        <Route path="/:game/archive" element={<ArchiveGame />} />
+        <Route path="/:game/d/:date" element={<ArchiveByDate />} />
+        <Route path="/:game/replay/:token" element={<SharedReplay />} />
+        <Route path="/:game/challenge" element={<ChallengeRedirect />} />
+        <Route path="/:game/hall-of-fame" element={<HallOfFame />} />
+        <Route path="/:game/dex" element={<Dex />} />
+        <Route path="/:game/sandbox" element={<Sandbox />} />
+      </Routes>
+    </>
   );
 }

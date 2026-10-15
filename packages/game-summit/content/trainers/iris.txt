@@ -1,0 +1,53 @@
+Haxorus @ Leftovers
+Ability: Mold Breaker
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Claw
+- Earthquake
+- Rock Slide
+- Dragon Dance
+
+Hydreigon @ Leftovers
+Ability: Levitate
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Dark Pulse
+- Dragon Pulse
+- Flamethrower
+- Flash Cannon
+
+Excadrill @ Leftovers
+Ability: Mold Breaker
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Earthquake
+- Iron Head
+- Rock Slide
+- Swords Dance
+
+Dragonite @ Leftovers
+Ability: Inner Focus
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Claw
+- Earthquake
+- Extreme Speed
+- Dragon Dance
+
+Lapras @ Leftovers
+Ability: Water Absorb
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Surf
+- Ice Beam
+- Thunderbolt
+- Rest
+
+Garchomp @ Leftovers
+Ability: Sand Veil
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Claw
+- Earthquake
+- Rock Slide
+- Swords Dance

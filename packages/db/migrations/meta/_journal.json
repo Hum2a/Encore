@@ -141,6 +141,13 @@
       "when": 19,
       "tag": "0019_summit_v2",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 20,
+      "tag": "0020_summit_pool_drafts",
+      "breakpoints": true
     }
   ]
 }

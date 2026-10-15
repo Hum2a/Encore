@@ -40,3 +40,24 @@ One line per frozen content version, written by `npm run summit:content`. Manual
 - 2026-10-15: challenge `summit-kanto` v1 (giovanni@1, gen1-kanto@1, weekly from 2026-11-05).
 - 2026-10-15: challenge `summit-sinnoh` v1 (cynthia@1, gen4-sinnoh@1, weekly from 2026-11-03).
 - 2026-10-15: challenge `summit-gauntlet` v1 (blue@1, gen3-classic@1, weekly from 2026-11-07).
+- 2026-10-15: pool `gen3-expanded` v1 (49 sets).
+- 2026-10-15: trainer `karen` v1 (6 sets).
+- 2026-10-15: challenge `summit-karen` v1 (karen@1, gen3-expanded@1, daily from 2026-11-16).
+- 2026-10-15: challenge `summit-steven-draft` v1 (steven@1, gen3-expanded@1, daily from 2026-11-16).
+- 2026-10-15: challenge `summit-wallace-rain` v1 (wallace@1, gen3-expanded@1, daily from 2026-11-16).
+- 2026-10-15: pool `gen9-world-tour` v1 (33 sets).
+- 2026-10-15: trainer `diantha` v1 (6 sets).
+- 2026-10-15: trainer `iris` v1 (6 sets).
+- 2026-10-15: trainer `kukui` v1 (6 sets).
+- 2026-10-15: trainer `leon` v1 (6 sets).
+- 2026-10-15: trainer `nemona` v1 (6 sets).
+- 2026-10-15: location `alola-league` v1 (Alola League).
+- 2026-10-15: location `kalos-league` v1 (Kalos League).
+- 2026-10-15: location `mesagoza` v1 (Mesagoza).
+- 2026-10-15: location `unova-league` v1 (Unova League).
+- 2026-10-15: location `wyndon-stadium` v1 (Wyndon Stadium).
+- 2026-10-15: challenge `summit-diantha` v1 (diantha@1, gen9-world-tour@1, daily from 2026-11-16).
+- 2026-10-15: challenge `summit-iris` v1 (iris@1, gen9-world-tour@1, daily from 2026-11-16).
+- 2026-10-15: challenge `summit-kukui` v1 (kukui@1, gen9-world-tour@1, daily from 2026-11-16).
+- 2026-10-15: challenge `summit-leon` v1 (leon@1, gen9-world-tour@1, daily from 2026-11-16).
+- 2026-10-15: challenge `summit-nemona` v1 (nemona@1, gen9-world-tour@1, daily from 2026-11-16).
