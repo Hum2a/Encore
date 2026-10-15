@@ -6484,12 +6484,26 @@ button.admin-feed__item {
   gap: 0.55rem;
 }
 
+/* U03: Hex/Octo use 2xN with larger tiles + vertical scroll-snap. */
 .glyph-boards--6,
 .glyph-boards--7,
 .glyph-boards--8 {
-  grid-template-columns: repeat(4, max-content);
-  --glyph-tile: 1.65rem;
-  gap: 0.45rem;
+  grid-template-columns: repeat(2, max-content);
+  --glyph-tile: 2.05rem;
+  gap: 0.5rem;
+  max-height: min(68vh, 34rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y proximity;
+  padding-block: 0.15rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.glyph-boards--6 .glyph-grid,
+.glyph-boards--7 .glyph-grid,
+.glyph-boards--8 .glyph-grid {
+  scroll-snap-align: start;
 }
 
 .glyph-grid {
@@ -6500,7 +6514,10 @@ button.admin-feed__item {
   padding: 0.15rem;
   outline: 2px solid transparent;
   outline-offset: 2px;
-  transition: outline-color 0.2s ease;
+  transition:
+    outline-color 0.2s ease,
+    opacity 0.2s ease,
+    filter 0.2s ease;
 }
 
 /* U01: coldest unsolved board on multi-board (subtle, no emoji). */
@@ -6508,9 +6525,34 @@ button.admin-feed__item {
   outline-color: color-mix(in srgb, var(--encore-accent, #2563eb) 45%, transparent);
 }
 
+/* U08: pin focus on Hex+ (guesses still hit every unsolved board). */
+.glyph-grid--pinable {
+  cursor: pointer;
+}
+
+.glyph-grid--pinable:focus-visible {
+  outline-color: var(--encore-accent, #2563eb);
+}
+
+.glyph-grid--pinned:not(.glyph-grid--solved) {
+  outline-color: var(--encore-accent, #2563eb);
+  outline-width: 3px;
+}
+
+.glyph-boards--has-pin .glyph-grid:not(.glyph-grid--pinned):not(.glyph-grid--solved) {
+  opacity: 0.55;
+  filter: saturate(0.85);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .glyph-grid {
     transition: none;
+  }
+
+  .glyph-boards--6,
+  .glyph-boards--7,
+  .glyph-boards--8 {
+    scroll-snap-type: none;
   }
 }
 
@@ -6654,6 +6696,19 @@ button.admin-feed__item {
   color: #f4f6fb;
 }
 
+/* U02: letter disagrees across unsolved boards (Encore accent + muted, not green/yellow). */
+.glyph-key--conflict {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--encore-accent, #2563eb),
+    var(--encore-accent, #2563eb) 5px,
+    color-mix(in srgb, var(--encore-muted, #5c6578) 70%, #0f1219) 5px,
+    color-mix(in srgb, var(--encore-muted, #5c6578) 70%, #0f1219) 10px
+  );
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(15, 18, 25, 0.75);
+}
+
 .glyph-key:disabled {
   cursor: default;
   opacity: 0.7;
@@ -6666,6 +6721,10 @@ button.admin-feed__item {
 
 .glyph-board--assistive .glyph-key {
   min-height: 52px;
+}
+
+.glyph-board--assistive .glyph-key--conflict {
+  box-shadow: inset 0 -4px 0 #1e3a8a;
 }
 
 @media (max-width: 640px) {
@@ -6693,8 +6752,10 @@ button.admin-feed__item {
   .glyph-boards--6,
   .glyph-boards--7,
   .glyph-boards--8 {
-    --glyph-tile: 1.45rem;
-    gap: 0.35rem;
+    --glyph-tile: 1.75rem;
+    gap: 0.4rem;
+    max-height: min(58vh, 28rem);
+    scroll-snap-type: y mandatory;
   }
 
   .glyph-board--assistive .glyph-tile {
