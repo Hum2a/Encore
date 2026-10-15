@@ -1878,6 +1878,54 @@
   font-size: 0.78rem;
   color: var(--summit-muted);
 }
+.summit-draft__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: flex-end;
+}
+.summit-draft__filter {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.summit-draft__filter select {
+  min-height: var(--summit-target);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--summit-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+  font: inherit;
+}
+.summit-draft__meta {
+  font-size: 0.75rem;
+  color: var(--summit-muted);
+}
+.summit-draft__empty {
+  margin: 0;
+  color: var(--summit-muted);
+}
+.summit-draft__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.summit-button--ready {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+.summit-prebattle__start {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.summit-prebattle__engine-ready {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--summit-muted);
+}
 
 /* Sandbox / Free battle */
 .summit-sandbox {

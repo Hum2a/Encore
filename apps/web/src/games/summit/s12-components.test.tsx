@@ -73,6 +73,29 @@ describe('DraftPicker', () => {
     await act(async () => keep.click());
     expect(onConfirm).toHaveBeenCalledWith([4, 1, 6]);
   });
+
+  it('undoes the last pick and clears all before lock', async () => {
+    const onConfirm = vi.fn();
+    const offer = [...context.team, ...context.team.slice(0, 2)].map((s, i) => ({
+      ...s,
+      id: `${s.id}-undo-${i}`,
+    }));
+    await render(<DraftPicker offer={offer} pick={3} onConfirm={onConfirm} />);
+    const sets = [...container.querySelectorAll<HTMLButtonElement>('.summit-draft__set')];
+    await act(async () => {
+      sets[0]!.click();
+      sets[2]!.click();
+    });
+    expect(container.textContent).toContain('(#1)');
+    await act(async () => buttons().find((b) => b.textContent === 'Undo last pick')!.click());
+    expect(container.textContent).not.toContain('(#2)');
+    await act(async () => {
+      sets[2]!.click();
+      sets[4]!.click();
+    });
+    await act(async () => buttons().find((b) => b.textContent === 'Clear all')!.click());
+    expect(buttons().find((b) => b.textContent === 'Keep these 3')!.disabled).toBe(true);
+  });
 });
 
 describe('CoachPanel', () => {

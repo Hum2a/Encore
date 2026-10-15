@@ -6,6 +6,7 @@ import { BadgeCase } from './badge-case.js';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { prefetchSummitEngine, supportsBattleEngine } from './engine.js';
+import { prefetchSummitEngineWhenIdle } from './prefetch-engine.js';
 import { useSkin } from './slots/registry.js';
 import { SummitCredits } from './summit-credits.js';
 import { formatCountdown, nextUtcMidnight } from './summit-helpers.js';
@@ -111,6 +112,9 @@ export function SummitHub(props: SummitHubProps) {
   const canRun = supportsBattleEngine();
   const tierLabel =
     prefs.tier === 'easy' ? 'Easy' : prefs.tier === 'hard' ? 'Hard' : 'Medium';
+  useEffect(() => {
+    if (canRun) prefetchSummitEngineWhenIdle();
+  }, [canRun]);
 
   return (
     <div className="summit-hub">

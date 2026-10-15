@@ -1,7 +1,13 @@
 import type { ReactNode } from 'react';
 import { summitText, type CompiledSet, type FrozenTrainer } from '@encore/game-summit';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { prefetchSummitEngine } from './engine.js';
+import { collapseOpenPref, useSummitPrefs } from '../../lib/game-prefs.js';
+import { prefetchSummitEngine, useSummitEnginePrefetch } from './engine.js';
+import {
+  initialFoePreviewOpen,
+  markFoePreviewSeen,
+} from './pre-battle-foe-preview.js';
 import { useShinySlot } from './shiny-context.js';
 import { useSkin } from './slots/registry.js';
 import { speedOrder } from './summit-helpers.js';
@@ -56,8 +62,28 @@ export interface PreBattleProps {
 export function PreBattle(props: PreBattleProps) {
   const { slots, skin } = useSkin();
   const shinySlot = useShinySlot();
+  const { prefs, updatePrefs } = useSummitPrefs();
+  const enginePrefetch = useSummitEnginePrefetch();
+  const [foePreviewOpen, setFoePreviewOpen] = useState(() =>
+    initialFoePreviewOpen(props.gameId, prefs),
+  );
+
+  useEffect(() => {
+    const saved = collapseOpenPref(prefs, 'foePreview');
+    if (saved !== undefined) setFoePreviewOpen(saved);
+  }, [prefs]);
+
+  const onFoePreviewToggle = (open: boolean) => {
+    setFoePreviewOpen(open);
+    updatePrefs({ collapseOpen: { ...prefs.collapseOpen, foePreview: open } });
+    if (!open) markFoePreviewSeen(props.gameId);
+  };
+
   const describe = (kind: 'species' | 'abilities' | 'items' | 'moves', id: string) =>
     summitText.describe(props.ruleset, kind, id);
+
+  const startDisabled = props.disabled || enginePrefetch === 'loading';
+
   return (
     <div className="summit-prebattle">
       <section aria-labelledby="summit-six-title">
@@ -96,16 +122,27 @@ export function PreBattle(props: PreBattleProps) {
         </div>
       </section>
       <div className="summit-prebattle__actions">
-        <button
-          type="button"
-          className="summit-button encore-focus-ring"
-          disabled={props.disabled}
-          onPointerEnter={prefetchSummitEngine}
-          onFocus={prefetchSummitEngine}
-          onClick={props.onStart}
-        >
-          Start battle
-        </button>
+        <div className="summit-prebattle__start">
+          <button
+            type="button"
+            className={`summit-button encore-focus-ring${enginePrefetch === 'ready' ? ' summit-button--ready' : ''}`}
+            disabled={startDisabled}
+            aria-busy={enginePrefetch === 'loading'}
+            aria-describedby={
+              enginePrefetch === 'ready' ? 'summit-prebattle-engine-ready' : undefined
+            }
+            onPointerEnter={prefetchSummitEngine}
+            onFocus={prefetchSummitEngine}
+            onClick={props.onStart}
+          >
+            {enginePrefetch === 'loading' ? 'Loading engine…' : 'Start battle'}
+          </button>
+          {enginePrefetch === 'ready' ? (
+            <span className="summit-prebattle__engine-ready" id="summit-prebattle-engine-ready" role="status">
+              Ready
+            </span>
+          ) : null}
+        </div>
         {props.practice || !props.date ? null : (
           <Link
             className="summit-button summit-button--quiet encore-focus-ring"
@@ -117,7 +154,11 @@ export function PreBattle(props: PreBattleProps) {
       </div>
       {props.coach}
       <SpeedStrip team={props.team} foes={props.trainer.team} trainerName={props.trainer.name} />
-      <details className="summit-collapse" open>
+      <details
+        className="summit-collapse"
+        open={foePreviewOpen}
+        onToggle={(e) => onFoePreviewToggle((e.currentTarget as HTMLDetailsElement).open)}
+      >
         <summary className="encore-focus-ring">{props.trainer.name}&apos;s team</summary>
         <div className="summit-cards">
           {props.trainer.team.map((set) => (

@@ -1,4 +1,5 @@
 import type { Action, BattleReport, BattleSetup, Resolution } from '@encore/battle-engine';
+import { useEffect, useState } from 'react';
 import { reloadForStaleChunk } from '../registry.js';
 
 /** What `useBattle` needs from a battle client (the real one is a Web Worker RPC). */
@@ -42,6 +43,41 @@ export function recoverEngineFault(code: string): boolean {
 export function prefetchSummitEngine(): void {
   if (typeof Worker === 'undefined') return;
   warm ??= { client: create(), started: performance.now() };
+}
+
+/** Resolves when a prefetched worker module has loaded (null if none started). */
+export function summitEngineWarmPromise(): Promise<BattleClientLike> | null {
+  return warm?.client ?? null;
+}
+
+export type SummitEnginePrefetch = 'idle' | 'loading' | 'ready';
+
+/** Prefetch on mount and report loading vs ready for pre-battle chrome (P08). */
+export function useSummitEnginePrefetch(): SummitEnginePrefetch {
+  const [state, setState] = useState<SummitEnginePrefetch>(() => {
+    if (typeof Worker === 'undefined') return 'idle';
+    return warm ? 'loading' : 'idle';
+  });
+  useEffect(() => {
+    if (typeof Worker === 'undefined') return;
+    prefetchSummitEngine();
+    const pending = summitEngineWarmPromise();
+    if (!pending) return;
+    setState('loading');
+    let cancelled = false;
+    void pending.then(
+      () => {
+        if (!cancelled) setState('ready');
+      },
+      () => {
+        if (!cancelled) setState('idle');
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  return state;
 }
 
 /** A worker for a battle: the prefetched one if any, otherwise a new one. */
