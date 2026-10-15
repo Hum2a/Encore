@@ -19,7 +19,7 @@ Claim details live in [qol-backlog.md](qol-backlog.md).
 | Wave | Status      | Notes                                      |
 | ---- | ----------- | ------------------------------------------ |
 | 0    | DONE        | Prefs schema committed `42afdb4`           |
-| 1    | IN PROGRESS | Battle / Hub / Results / Draft             |
+| 1    | IN PROGRESS | Results+Hub+Draft merged; Battle still out |
 | 2    | TODO        | BattleDeep / Practice / Meta / SettingsSys |
 | 3    | TODO        | GauntletReplay / A11y / Rules / Delight    |
 | 4    | TODO        | Integrate, tests, Whats new, morning brief |
@@ -31,3 +31,4 @@ Claim details live in [qol-backlog.md](qol-backlog.md).
 - Wave 1 agent ids: Battle `2f83b7b5-7a75-45ae-9dac-6621350ac6d8`, Hub `1ab1191b-cb75-4c34-8563-18a204b468ef`, Results `cac0a9e9-634d-4534-9800-96d79b3dbfdb`, Draft `59491393-8ceb-44e1-9cb0-65a2fd9a9bdd`.
 - 2026-10-15 (manager): Results stream merged (`915eebb` -> `d2b7aaa`). R01, R02, R06, R07, Z04 DONE. Note: e2e may need More click for Share image / Battle report.
 - 2026-10-15 (manager): Hub stream merged (`d30745c` -> `007f4a5`). H01-H03, H05-H08 DONE.
+- 2026-10-15 (manager): Draft stream merged (`c6fb7bf` -> `844cf66`) after hub conflict resolve (kept dashboard + idle prefetch). P03 P04 P06 P08 P09 DONE.

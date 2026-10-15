@@ -66,13 +66,13 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | --- | -------------------------------------------------------------------- | ---- | ------ | ------------------------------------------ |
 | P01 | Soft recommended-lead hint without spending the coach mark           | M    | TODO   | Type matchup or coach-lite                 |
 | P02 | One-tap “same lead as last win on this challenge” when legal         | S    | TODO   | Local HoF / last play                      |
-| P03 | Draft: filter by type / role; sort by speed or BST                   | M    | IN PROGRESS (wave1-draft, 2026-10-15) | `draft-picker.tsx`                         |
-| P04 | Draft: undo last pick / clear all before lock                        | S    | IN PROGRESS (wave1-draft, 2026-10-15) |                                            |
+| P03 | Draft: filter by type / role; sort by speed or BST                   | M    | DONE   | Merged `844cf66`                           |
+| P04 | Draft: undo last pick / clear all before lock                        | S    | DONE   | Undo / Clear all                           |
 | P05 | Draft: live defensive / coverage hole summary of the six             | M    | TODO   |                                            |
-| P06 | Foe preview open by default on first play of a challenge             | S    | IN PROGRESS (wave1-draft, 2026-10-15) | Collapsed afterward                        |
+| P06 | Foe preview open by default on first play of a challenge             | S    | DONE   | Prefs + once-key                           |
 | P07 | Stronger shiny-day banner + one-line “what shiny means here”         | S    | TODO   |                                            |
-| P08 | Start battle shows loading / ready on the button itself              | S    | IN PROGRESS (wave1-draft, 2026-10-15) |                                            |
-| P09 | Prefetch engine on hub idle, not only hover                          | S    | IN PROGRESS (wave1-draft, 2026-10-15) | `summit-hub.tsx`                           |
+| P08 | Start battle shows loading / ready on the button itself              | S    | DONE   | Loading engine / Ready badge               |
+| P09 | Prefetch engine on hub idle, not only hover                          | S    | DONE   | Idle prefetch + hub conflict resolved      |
 
 ### Hub / discovery
 
@@ -188,3 +188,4 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
   on branch `summit/qol-overnight`. See `qol-overnight.md`.
 - 2026-10-15 (manager): Wave 1 Results merged (`d2b7aaa`). R01 R02 R06 R07 Z04 DONE.
 - 2026-10-15 (manager): Wave 1 Hub merged (`007f4a5`). H01-H03 H05-H08 DONE.
+- 2026-10-15 (manager): Wave 1 Draft merged (`844cf66`). P03 P04 P06 P08 P09 DONE.
