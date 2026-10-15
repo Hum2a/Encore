@@ -123,13 +123,13 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 
 | Id  | Item                                                                 | Size | Status | Notes                                      |
 | --- | -------------------------------------------------------------------- | ---- | ------ | ------------------------------------------ |
-| X01 | Practice presets (today’s six, random hard, counter types)           | M    | TODO   |                                            |
-| X02 | Archive: jump to first unfinished / first loss                       | S    | TODO   |                                            |
-| X03 | Archive: tier filter + clearer void vs unfinished legend             | S    | TODO   |                                            |
-| X04 | Sandbox: save named teams locally                                    | M    | TODO   | Never post                                 |
-| X05 | Sandbox: Showdown paste import/export beyond Gen 3 custom            | L    | TODO   |                                            |
-| X06 | Sandbox: fight today’s trainer with sandbox team (practice)          | M    | TODO   |                                            |
-| X07 | Catalogue trials: cleared / best score on cards                      | S    | TODO   |                                            |
+| X01 | Practice presets (today’s six, random hard, counter types)           | M    | DONE   | Merged `752b2f6`                           |
+| X02 | Archive: jump to first unfinished / first loss                       | S    | DONE   | Merged `752b2f6`                           |
+| X03 | Archive: tier filter + clearer void vs unfinished legend             | S    | DONE   | Merged `752b2f6`                           |
+| X04 | Sandbox: save named teams locally                                    | M    | DONE   | Local only, never post                     |
+| X05 | Sandbox: Showdown paste import/export beyond Gen 3 custom            | L    | TODO   | Stretch / parked overnight                 |
+| X06 | Sandbox: fight today’s trainer with sandbox team (practice)          | M    | TODO   | Wave 3 delight remain                      |
+| X07 | Catalogue trials: cleared / best score on cards                      | S    | DONE   | Merged `752b2f6`                           |
 
 ### Mobile / a11y / performance
 
@@ -190,3 +190,5 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 - 2026-10-15 (manager): Wave 1 Hub merged (`007f4a5`). H01-H03 H05-H08 DONE.
 - 2026-10-15 (manager): Wave 1 Draft merged (`844cf66`). P03 P04 P06 P08 P09 DONE.
 - 2026-10-15 (manager): Wave 1 Battle merged (`328665d`). B01 B02 B07 B09 B15 DONE. Wave 1 complete.
+- 2026-10-16 (manager): Wave 2 Meta merged (`a96a664`). D01-D04 D06 DONE.
+- 2026-10-16 (manager): Wave 2 Practice merged (`752b2f6`). X01-X04 X07 DONE.

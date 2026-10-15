@@ -35,3 +35,4 @@ Claim details live in [qol-backlog.md](qol-backlog.md).
 - 2026-10-15 (manager): Battle stream merged (`e1acac2` -> `328665d`). B01 B02 B07 B09 B15 DONE. Wave 1 complete; launching Wave 2.
 - Wave 2 agent ids: BattleDeep `da544563-8321-4a4c-93a9-d0732715a12f`, Practice `721d8c37-779f-40ab-81e2-81cc0a52191b`, Meta `564c7373-bf00-4057-b2c6-53df594cef03`, Settings `83380031-2023-4bfb-b7b2-ca07dce73bc4`.
 - 2026-10-16 (manager): Meta stream merged (`becba15` -> `a96a664`). D01-D04 D06 DONE.
+- 2026-10-16 (manager): Practice stream merged (`8d41fdb` -> `752b2f6`). X01-X04 X07 DONE.
