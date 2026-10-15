@@ -1,5 +1,8 @@
 import type { CompiledSet } from '@encore/game-summit';
+import { getRuleset } from '@encore/game-summit';
+import { latestChallenge } from '@encore/game-summit/challenges';
 import { useMemo, useState } from 'react';
+import { draftCoverageSummary } from './coverage-summary.js';
 import {
   draftDisplayOrder,
   draftTypeOptions,
@@ -7,6 +10,7 @@ import {
   type DraftSort,
   type DraftTypeFilter,
 } from './draft-picker-utils.js';
+import { challengeLegalityHint } from './rule-cards.js';
 import { useSkin } from './slots/registry.js';
 import { TypeBadge } from './slots/type-badge.js';
 
@@ -17,6 +21,9 @@ export interface DraftPickerProps {
   initial?: readonly number[];
   disabled?: boolean;
   onConfirm: (picks: number[]) => void;
+  /** Challenge id for legality tooltips and coverage gen. */
+  gameId?: string;
+  ruleset?: string;
 }
 
 const ROLE_LABEL: Record<Exclude<DraftRoleFilter, 'all'>, string> = {
@@ -30,7 +37,15 @@ const ROLE_LABEL: Record<Exclude<DraftRoleFilter, 'all'>, string> = {
  * are kept in the order chosen, which becomes the team order. Confirming
  * saves a `draft` move; the lead is picked next, as on any day.
  */
-export function DraftPicker({ offer, pick, initial = [], disabled, onConfirm }: DraftPickerProps) {
+export function DraftPicker({
+  offer,
+  pick,
+  initial = [],
+  disabled,
+  onConfirm,
+  gameId,
+  ruleset = 'gen3',
+}: DraftPickerProps) {
   const { slots } = useSkin();
   const [picks, setPicks] = useState<number[]>([...initial]);
   const [typeFilter, setTypeFilter] = useState<DraftTypeFilter>('all');
@@ -40,6 +55,24 @@ export function DraftPicker({ offer, pick, initial = [], disabled, onConfirm }: 
   const visible = useMemo(
     () => draftDisplayOrder(offer, sort, typeFilter, roleFilter),
     [offer, sort, typeFilter, roleFilter],
+  );
+  const challenge = gameId ? latestChallenge(gameId) : null;
+  const legality = challenge
+    ? challengeLegalityHint(challenge)
+    : `Legal in this challenge: ${ruleset.replace(/^gen/i, 'Gen ')} singles.`;
+  const generation = (() => {
+    try {
+      return getRuleset(ruleset).generation;
+    } catch {
+      return 3;
+    }
+  })();
+  const coverage = useMemo(
+    () => draftCoverageSummary(
+      picks.map((i) => offer[i]!).filter(Boolean),
+      generation,
+    ),
+    [picks, offer, generation],
   );
 
   const toggle = (i: number) =>
@@ -115,6 +148,13 @@ export function DraftPicker({ offer, pick, initial = [], disabled, onConfirm }: 
           No sets match these filters.
         </p>
       ) : null}
+      {picks.length > 0 ? (
+        <div className="summit-rule-coverage" role="status" aria-live="polite">
+          {coverage.lines.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </div>
+      ) : null}
       <ul className="summit-draft__offer">
         {visible.map((i) => {
           const set = offer[i]!;
@@ -125,6 +165,7 @@ export function DraftPicker({ offer, pick, initial = [], disabled, onConfirm }: 
                 type="button"
                 className="summit-draft__set encore-focus-ring"
                 aria-pressed={picked}
+                title={legality}
                 disabled={disabled || (!picked && picks.length >= pick)}
                 onClick={() => toggle(i)}
               >

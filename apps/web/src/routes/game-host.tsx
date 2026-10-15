@@ -39,6 +39,7 @@ import {
   type GameBoardProps,
   isSummitGameId,
 } from '../games/registry.js';
+import { SummitOffDay } from '../games/summit/summit-off-day.js';
 import {
   dailyPlayStateKey,
   isCurrentDatedSave,
@@ -1220,6 +1221,17 @@ export function GameHost({ mode }: { mode: GameMode }) {
   }
 
   if (blockedReason) {
+    if (isSummitGameId(game) && mode !== 'archive') {
+      const today = utcTodayIso();
+      return (
+        <SummitOffDay
+          gameId={game}
+          date={routeDate && /^\d{4}-\d{2}-\d{2}$/.test(routeDate) ? routeDate : today}
+          today={today}
+          reason={blockedReason}
+        />
+      );
+    }
     return (
       <div className="p-8 space-y-3 encore-enter--soft">
         <p role="alert">{blockedReason}</p>

@@ -3551,3 +3551,152 @@
 }
 
 /* M07 live region is visually hidden via .summit-visually-hidden */
+/* Wave 3 Rules: rule cards, glossary, lead hints, shiny banner (C01-C05, H04, H09, P01/P02/P05/P07) */
+.summit-rule-glance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0;
+}
+.summit-rule-glance--compact {
+  margin: 0.35rem 0;
+}
+.summit-rule-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--summit-border);
+  background: var(--summit-surface-raised);
+  color: var(--summit-ink);
+}
+.summit-rule-cards {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0 0 1rem;
+}
+.summit-rule-card {
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--summit-radius);
+  border: 1px solid var(--summit-border);
+  background: color-mix(in srgb, var(--summit-surface-raised) 88%, var(--summit-accent) 12%);
+}
+.summit-rule-card__title {
+  margin: 0 0 0.35rem;
+  font-family: var(--encore-font-display, Fraunces, Georgia, serif);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.summit-rule-card__bullets {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+  color: var(--summit-muted);
+}
+.summit-rule-card__bullets li + li {
+  margin-top: 0.2rem;
+}
+.summit-rule-preamble {
+  margin-bottom: 0.75rem;
+}
+.summit-rule-shiny {
+  margin: 0 0 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--summit-radius);
+  border: 2px solid color-mix(in srgb, #c9a227 55%, var(--summit-border));
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, #f7e7a3 35%, var(--summit-surface-raised)),
+      var(--summit-surface-raised) 60%
+    );
+  box-shadow: 0 0 0 1px color-mix(in srgb, #c9a227 25%, transparent);
+}
+.summit-rule-shiny__title {
+  margin: 0 0 0.2rem;
+  font-family: var(--encore-font-display, Fraunces, Georgia, serif);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #7a5b00;
+}
+.summit-rule-shiny__body {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--summit-ink);
+}
+.summit-rule-lead-hint {
+  margin: 0 0 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--summit-radius);
+  border: 1px dashed var(--summit-border);
+  background: var(--summit-surface-raised);
+  font-size: 0.9rem;
+}
+.summit-rule-lead-hint--same {
+  border-style: solid;
+}
+.summit-rule-coverage {
+  margin: 0 0 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--summit-radius);
+  border: 1px solid var(--summit-border);
+  background: var(--summit-surface-raised);
+  font-size: 0.88rem;
+}
+.summit-rule-coverage p {
+  margin: 0;
+}
+.summit-rule-coverage p + p {
+  margin-top: 0.25rem;
+}
+.summit-rule-offday__reason {
+  margin: 0;
+  font-weight: 600;
+}
+.summit-rule-offday__lede {
+  margin: 0;
+  color: var(--summit-muted, var(--encore-muted));
+}
+.summit-rule-offday__dates {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+.summit-rule-offday__utc {
+  color: var(--summit-muted, var(--encore-muted));
+  font-size: 0.85em;
+}
+.summit-glossary {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+.summit-glossary__trigger {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.summit-glossary__panel {
+  display: block;
+  max-width: 22rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--summit-radius);
+  border: 1px solid var(--summit-border);
+  background: var(--encore-surface, #fff);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--summit-muted);
+}

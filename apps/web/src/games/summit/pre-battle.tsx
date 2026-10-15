@@ -1,13 +1,23 @@
 import type { ReactNode } from 'react';
-import { summitText, type CompiledSet, type FrozenTrainer } from '@encore/game-summit';
-import { useEffect, useState } from 'react';
+import {
+  coachAdvice,
+  getRuleset,
+  summitText,
+  type CompiledSet,
+  type FrozenTrainer,
+} from '@encore/game-summit';
+import { latestChallenge } from '@encore/game-summit/challenges';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { collapseOpenPref, useSummitPrefs } from '../../lib/game-prefs.js';
 import { prefetchSummitEngine, useSummitEnginePrefetch } from './engine.js';
+import { entryTeam, loadHallOfFame } from './hall-of-fame-store.js';
+import { softRecommendedLead, sameLeadAsLastWin } from './lead-hints.js';
 import {
   initialFoePreviewOpen,
   markFoePreviewSeen,
 } from './pre-battle-foe-preview.js';
+import { RuleCardList, RulesetGlance } from './rule-card.js';
 import { useShinySlot } from './shiny-context.js';
 import { useSkin } from './slots/registry.js';
 import { speedOrder } from './summit-helpers.js';
@@ -67,6 +77,7 @@ export function PreBattle(props: PreBattleProps) {
   const [foePreviewOpen, setFoePreviewOpen] = useState(() =>
     initialFoePreviewOpen(props.gameId, prefs),
   );
+  const challenge = latestChallenge(props.gameId);
 
   useEffect(() => {
     const saved = collapseOpenPref(prefs, 'foePreview');
@@ -84,8 +95,42 @@ export function PreBattle(props: PreBattleProps) {
 
   const startDisabled = props.disabled || enginePrefetch === 'loading';
 
+  const softHint = useMemo(() => {
+    try {
+      const gen = getRuleset(props.ruleset).generation;
+      const modifiers = challenge?.modifiers.includes('inverse')
+        ? ([{ kind: 'inverse' as const }] as const)
+        : [];
+      const advice = coachAdvice(props.team, props.trainer, gen, [...modifiers]);
+      return softRecommendedLead(advice, props.lead);
+    } catch {
+      return null;
+    }
+  }, [props.team, props.trainer, props.ruleset, props.lead, challenge]);
+
+  const sameLead = useMemo(() => {
+    try {
+      const entries = loadHallOfFame();
+      const last = entries.find((e) => e.challengeId === props.gameId);
+      if (!last) return null;
+      const team = entryTeam(last);
+      const leadSpecies = team?.find((m) => m.lead)?.species ?? null;
+      return sameLeadAsLastWin(entries, props.gameId, props.team, leadSpecies);
+    } catch {
+      return null;
+    }
+  }, [props.gameId, props.team]);
+
+  const shinySet = shinySlot !== null ? props.team[shinySlot] : null;
+
   return (
     <div className="summit-prebattle">
+      {challenge ? (
+        <section className="summit-rule-preamble" aria-label="Challenge rules">
+          <RulesetGlance challenge={challenge} />
+          <RuleCardList challenge={challenge} />
+        </section>
+      ) : null}
       <section aria-labelledby="summit-six-title">
         <h2 id="summit-six-title" className="summit-section-title">
           {props.practice
@@ -94,10 +139,14 @@ export function PreBattle(props: PreBattleProps) {
               ? `The six for ${props.date ?? 'that day'}`
               : 'Today’s six'}
         </h2>
-        {shinySlot !== null && props.team[shinySlot] ? (
-          <p className="summit-notice summit-shiny" role="status">
-            Shiny day: today your {props.team[shinySlot].species} sparkles. It is just for looks.
-          </p>
+        {shinySet ? (
+          <div className="summit-rule-shiny" role="status">
+            <p className="summit-rule-shiny__title">Shiny day</p>
+            <p className="summit-rule-shiny__body">
+              Your {shinySet.species} sparkles today. Shiny here is cosmetic only - same stats,
+              moves and battle rules.
+            </p>
+          </div>
         ) : null}
         <p className="summit-prebattle__lede">
           Pick your lead, then start. Once the battle starts the lead is locked
@@ -107,6 +156,32 @@ export function PreBattle(props: PreBattleProps) {
               ? '. Archive battles never change your streak.'
               : ' and today’s attempt cannot be restarted.'}
         </p>
+        {softHint ? (
+          <p className="summit-rule-lead-hint" role="note">
+            Soft tip (free): {softHint.species} - {softHint.reason}{' '}
+            <button
+              type="button"
+              className="summit-link-button encore-focus-ring"
+              disabled={props.disabled}
+              onClick={() => props.onLead(softHint.slot)}
+            >
+              Lead with {softHint.species}
+            </button>
+          </p>
+        ) : null}
+        {sameLead && sameLead.slot !== props.lead ? (
+          <p className="summit-rule-lead-hint summit-rule-lead-hint--same" role="note">
+            Last win on this challenge led with {sameLead.species}.{' '}
+            <button
+              type="button"
+              className="summit-link-button encore-focus-ring"
+              disabled={props.disabled}
+              onClick={() => props.onLead(sameLead.slot)}
+            >
+              Use same lead
+            </button>
+          </p>
+        ) : null}
         <div className="summit-cards">
           {props.team.map((set, slot) => (
             <slots.TeamCard

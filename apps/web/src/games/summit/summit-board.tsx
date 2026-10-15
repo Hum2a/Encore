@@ -424,6 +424,8 @@ function SummitBoardInner(props: GameBoardProps) {
           pick={playState.draftPick!}
           initial={playState.drafted ?? []}
           disabled={battle.readOnly}
+          gameId={gameId}
+          ruleset={context.challenge.ruleset}
           onConfirm={(picks) => {
             if (onMove({ type: 'draft', picks }) !== false) setDrafting(false);
           }}

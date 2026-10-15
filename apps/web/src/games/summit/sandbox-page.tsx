@@ -35,6 +35,7 @@ import {
   type SavedSandboxTeam,
 } from './sandbox-teams.js';
 import { useBattleFeedback } from './use-battle-feedback.js';
+import { rulesetLegalityHint } from './rule-cards.js';
 
 type Pip = 'standing' | 'down' | 'unknown';
 
@@ -234,6 +235,9 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
     ...(custom.length ? { custom } : {}),
   });
   const problem = sandboxProblem({ ...config(), seed: 'check' });
+  const legality = rulesetLegalityHint(pool.ruleset, [
+    ...(modifiers.has('inverse') ? ['inverse type chart'] : []),
+  ]);
 
   const toggle = (id: string) =>
     setPicks((current) =>
@@ -313,6 +317,7 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
                 type="button"
                 className="summit-sandbox__set encore-focus-ring"
                 aria-pressed={picked}
+                title={legality}
                 disabled={!picked && picks.length >= 6}
                 onClick={() => toggle(set.id)}
               >

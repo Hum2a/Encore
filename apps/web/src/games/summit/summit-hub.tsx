@@ -20,6 +20,8 @@ import {
   TODAY_DASHBOARD_LABEL,
   type TodayDashboardStatus,
 } from './archive-marks.js';
+import { RuleCardList, RulesetGlance } from './rule-card.js';
+import { rulesetGlanceTags } from './rule-cards.js';
 
 export interface SummitHubProps {
   gameId: string;
@@ -101,11 +103,13 @@ export function SummitHub(props: SummitHubProps) {
           name: c.name,
           blurb: c.blurb,
           tint: c.tint,
+          glance: rulesetGlanceTags(c),
           status: dashboardStatusForChallenge(c.id, playRows, today, prefs.tier, gameId, playState),
         })),
       ),
     [liveToday, playRows, today, prefs.tier, gameId, playState],
   );
+  const currentChallenge = latestChallenge(gameId);
 
   const next = nextUtcMidnight(now);
   const localTime = next.at.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
@@ -150,6 +154,15 @@ export function SummitHub(props: SummitHubProps) {
                       {TODAY_DASHBOARD_LABEL[c.status]}
                     </span>
                   </span>
+                  {c.glance.length > 0 ? (
+                    <ul className="summit-rule-glance summit-rule-glance--compact" aria-label="Rules">
+                      {c.glance.map((tag) => (
+                        <li key={tag} className="summit-rule-chip">
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                   <span>{c.blurb}</span>
                 </Link>
               </li>
@@ -173,6 +186,8 @@ export function SummitHub(props: SummitHubProps) {
           line={trainer.lines.intro}
         />
         <p className="summit-hub__blurb">{location.blurb}</p>
+        {currentChallenge ? <RulesetGlance challenge={currentChallenge} /> : null}
+        {currentChallenge ? <RuleCardList challenge={currentChallenge} /> : null}
         {props.lineup ? (
           <ol className="summit-hub__lineup" aria-label="Battles in order">
             {props.lineup.map((opponent, i) => (
