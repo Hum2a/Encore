@@ -33,3 +33,4 @@ Claim details live in [qol-backlog.md](qol-backlog.md).
 - 2026-10-15 (manager): Hub stream merged (`d30745c` -> `007f4a5`). H01-H03, H05-H08 DONE.
 - 2026-10-15 (manager): Draft stream merged (`c6fb7bf` -> `844cf66`) after hub conflict resolve (kept dashboard + idle prefetch). P03 P04 P06 P08 P09 DONE.
 - 2026-10-15 (manager): Battle stream merged (`e1acac2` -> `328665d`). B01 B02 B07 B09 B15 DONE. Wave 1 complete; launching Wave 2.
+- Wave 2 agent ids: BattleDeep `da544563-8321-4a4c-93a9-d0732715a12f`, Practice `721d8c37-779f-40ab-81e2-81cc0a52191b`, Meta `564c7373-bf00-4057-b2c6-53df594cef03`, Settings `83380031-2023-4bfb-b7b2-ca07dce73bc4`.
