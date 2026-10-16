@@ -114,7 +114,7 @@ function writeCatalogue(presetKey, opts) {
     generatedAt: new Date().toISOString(),
     counts: { easy: opts.easy, medium: opts.medium, hard: opts.hard, total },
     quality: {
-      note: 'qualityScore from gradeDifficulty; difficulty is answer-rarity band',
+      note: 'qualityScore from gradeDifficulty; difficulty is answer-rarity band; v4+ multi-board answer chemistry',
     },
     puzzles,
   };

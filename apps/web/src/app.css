@@ -6461,6 +6461,28 @@ button.admin-feed__item {
   color: var(--encore-danger, #b91c1c);
 }
 
+.glyph-constraints {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0 0 0.65rem;
+  padding: 0;
+  list-style: none;
+}
+
+.glyph-constraints__item {
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--encore-border);
+  border-radius: 999px;
+  background: var(--encore-surface);
+  color: var(--encore-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
 .glyph-settings__preview {
   display: flex;
   flex-direction: column;

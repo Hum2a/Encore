@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { presetForGameId } from '@encore/game-glyph';
+import { isGlyphSiblingGameId, presetForGameId } from '@encore/game-glyph';
 import { loadGameModule, type PlayerCatalogEntry } from '../games/registry.js';
 import { dailyDifficulty, dailyStatus, type DailyStatus } from '../lib/daily-status.js';
 import { enterDelay } from '../lib/enter-delay.js';
@@ -104,6 +104,7 @@ export function LetterGuessLadder({
   const ladderEntries = GLYPH_LADDER_IDS.map((id) => byId.get(id)).filter(
     (e): e is PlayerCatalogEntry => e != null,
   );
+  const siblingEntries = entries.filter((e) => isGlyphSiblingGameId(e.id));
   const recommendedId = ready ? pickTodaysRecommended(statuses) : null;
   const recommendedLabel = recommendedId ? glyphLadderStepLabel(recommendedId) : null;
 
@@ -172,6 +173,21 @@ export function LetterGuessLadder({
           />
         ))}
       </ol>
+      {siblingEntries.length > 0 ? (
+        <ol className="home-letter-grid home-letter-ladder__siblings" aria-label="Glyph siblings">
+          {siblingEntries.map((entry, index) => (
+            <LetterGuessTile
+              key={entry.id}
+              entry={entry}
+              index={ladderEntries.length + index}
+              unlocked={unlocked(entry)}
+              recommended={false}
+              clearedToday={false}
+              sibling
+            />
+          ))}
+        </ol>
+      ) : null}
     </div>
   );
 }
@@ -182,17 +198,29 @@ function LetterGuessTile({
   unlocked,
   recommended,
   clearedToday,
+  sibling = false,
 }: {
   entry: PlayerCatalogEntry;
   index: number;
   unlocked: boolean;
   recommended: boolean;
   clearedToday: boolean;
+  /** Beta siblings (Scaffold, …) - not numbered on the density ladder. */
+  sibling?: boolean;
 }) {
   const boards = presetForGameId(entry.id)?.boardCount ?? 1;
   const soonLabel = entry.status === 'beta' ? 'BETA' : 'COMING SOON';
   const soonAnnounce = entry.status === 'beta' ? 'Beta' : 'Coming soon';
-  const step = glyphLadderStepLabel(entry.id);
+  const step = sibling
+    ? entry.displayName.replace(/^Glyph\s+/i, '') || entry.displayName
+    : glyphLadderStepLabel(entry.id);
+  const meta = sibling
+    ? entry.id === 'glyph-scaffold'
+      ? 'Revealed letters - 5 guesses'
+      : entry.blurb
+    : boards === 1
+      ? '1 board'
+      : `${boards} boards`;
 
   let tileLabel: string | undefined;
   if (!unlocked) tileLabel = `${entry.displayName}, ${soonAnnounce}`;
@@ -203,7 +231,9 @@ function LetterGuessTile({
     <li
       className={`home-letter-tile encore-enter--fast${unlocked ? '' : ' home-letter-tile--soon'}${
         recommended ? ' home-letter-tile--recommended' : ''
-      }${clearedToday && !recommended ? ' home-letter-tile--cleared' : ''}`}
+      }${clearedToday && !recommended ? ' home-letter-tile--cleared' : ''}${
+        sibling ? ' home-letter-tile--sibling' : ''
+      }`}
       style={enterDelay(index)}
       aria-disabled={unlocked ? undefined : true}
       aria-label={tileLabel}
@@ -214,14 +244,17 @@ function LetterGuessTile({
           Today
         </span>
       ) : null}
+      {sibling && entry.status === 'beta' && unlocked ? (
+        <span className="home-letter-tile__ribbon" aria-hidden="true">
+          Beta
+        </span>
+      ) : null}
       <div className="home-letter-tile__copy">
         <p className="home-letter-tile__step">
-          {index + 1}. {step}
+          {sibling ? step : `${index + 1}. ${step}`}
         </p>
         <h3 className="home-letter-tile__name">{entry.displayName}</h3>
-        <p className="home-letter-tile__meta">
-          {boards === 1 ? '1 board' : `${boards} boards`}
-        </p>
+        <p className="home-letter-tile__meta">{meta}</p>
       </div>
       {unlocked ? (
         <div className="home-letter-tile__links">
