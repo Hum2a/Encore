@@ -27,7 +27,7 @@ const mon = (
     bst: 600,
     level: 100,
     tags: [],
-  }) as CompiledSet;
+  }) as unknown as CompiledSet;
 
 describe('draftCoverageSummary', () => {
   it('returns an empty summary for an empty team', () => {

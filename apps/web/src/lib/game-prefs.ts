@@ -307,7 +307,7 @@ export function dismissGlyphDuoTutorial(): void {
 
 /** Whether the Duo first-run tip should open for this board state. */
 export function shouldShowGlyphDuoTutorial(opts: {
-  gameId?: string;
+  gameId?: string | undefined;
   boardCount: number;
   dismissed: boolean;
   status: string;

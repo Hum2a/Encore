@@ -16,8 +16,8 @@ export type LetterGuessGridProps = {
   readonly isCold?: boolean;
   readonly isPinned?: boolean;
   readonly pinable?: boolean;
-  readonly onTogglePin?: () => void;
-  readonly onBoardKeyDown?: (e: ReactKeyboardEvent<HTMLDivElement>) => void;
+  readonly onTogglePin?: (() => void) | undefined;
+  readonly onBoardKeyDown?: ((e: ReactKeyboardEvent<HTMLDivElement>) => void) | undefined;
   readonly hardHints?: HardModeBoardHints | null;
   readonly unmetPresent?: readonly string[];
   readonly answer?: string | null;

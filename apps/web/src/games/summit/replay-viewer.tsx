@@ -42,7 +42,7 @@ async function resimBattle(
   try {
     const initial = await client.init(playSetup(state, content));
     const frames: Frame[] = [{ snapshot: initial.state, messages: translate(initial.protocol) }];
-    const recorded: ClearedBattle['turns'] = [];
+    const recorded: Array<ClearedBattle['turns'][number]> = [];
     for (const turn of turns) {
       const step = await client.choose(turn.action);
       if (turn.logHash >= 0 && step.record?.logHash !== turn.logHash) {

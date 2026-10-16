@@ -12,7 +12,7 @@ export function nextUnearnedBadge(earned: ReadonlySet<BadgeId>) {
 /** Optional progress line under the next-badge description. */
 export function nextBadgeProgressLine(
   badge: (typeof SUMMIT_BADGES)[number],
-  opts: { winStreak?: number; trainersBeaten?: number },
+  opts: { winStreak?: number | undefined; trainersBeaten?: number | undefined },
 ): string | null {
   if (badge.id === 'streak-3' || badge.id === 'streak-7' || badge.id === 'streak-30') {
     const target = Number(badge.id.slice(7));

@@ -1,5 +1,9 @@
+import { SUMMIT_BADGES } from '@encore/game-summit';
 import { describe, expect, it } from 'vitest';
 import { nextBadgeProgressLine, nextUnearnedBadge } from './badge-progress.js';
+
+const badge = (id: (typeof SUMMIT_BADGES)[number]['id']) =>
+  SUMMIT_BADGES.find((entry) => entry.id === id)!;
 
 describe('badge progress copy', () => {
   it('finds the first unearned badge in catalogue order', () => {
@@ -8,11 +12,11 @@ describe('badge progress copy', () => {
   });
 
   it('describes streak and trainer progress', () => {
-    expect(nextBadgeProgressLine({ id: 'streak-3', name: '', description: '' }, { winStreak: 1 })).toBe(
+    expect(nextBadgeProgressLine(badge('streak-3'), { winStreak: 1 })).toBe(
       'Win streak 1 of 3 (2 more daily wins).',
     );
-    expect(
-      nextBadgeProgressLine({ id: 'every-trainer', name: '', description: '' }, { trainersBeaten: 2 }),
-    ).toMatch(/2 of \d+ trainers beaten/);
+    expect(nextBadgeProgressLine(badge('every-trainer'), { trainersBeaten: 2 })).toMatch(
+      /2 of \d+ trainers beaten/,
+    );
   });
 });

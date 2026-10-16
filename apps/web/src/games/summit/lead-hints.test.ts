@@ -48,7 +48,7 @@ describe('softRecommendedLead', () => {
 });
 
 describe('same lead as last win', () => {
-  const entry = (partial: Partial<HallOfFameEntry>): HallOfFameEntry => ({
+  const entry = (partial: Partial<HallOfFameEntry> = {}): HallOfFameEntry => ({
     id: 'a',
     mode: 'daily',
     day: '2026-11-02',

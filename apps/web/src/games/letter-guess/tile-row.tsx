@@ -6,7 +6,7 @@ export type LetterGuessCell = {
   readonly display: string;
   readonly mark: LetterGuessTileMark;
   /** Aria mark label override (e.g. keyboard-only drill shows "guessed"). */
-  readonly ariaMark?: string;
+  readonly ariaMark?: string | undefined;
 };
 
 export type LetterGuessTileRowProps = {
@@ -63,7 +63,7 @@ export function buildLetterGuessRowCells(opts: {
   submittedMarks: readonly GlyphMark[] | undefined;
   isDraft: boolean;
   hideBoardMarks: boolean;
-  requiredCorrect?: readonly string[] | null;
+  requiredCorrect?: readonly string[] | null | undefined;
 }): LetterGuessCell[] {
   const {
     wordLength,

@@ -2,9 +2,9 @@ import { isVerifiedSignal } from '../delight-helpers.js';
 
 export interface VerifiedBadgeProps {
   /** Server re-sim status (`ok` / `mismatch` / …). Hidden unless verified. */
-  status?: string | null;
+  status?: string | null | undefined;
   /** Explicit gate; when false/undefined the badge stays hidden (S07). */
-  verified?: boolean | null;
+  verified?: boolean | null | undefined;
 }
 
 /**

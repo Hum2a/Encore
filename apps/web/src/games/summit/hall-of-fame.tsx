@@ -97,10 +97,10 @@ export function HallOfFameParade({
   team: Array<{ species: string; lead: boolean }>;
   animate: boolean;
   /** Link to the personal Hall of Fame gallery. */
-  galleryTo?: string;
-  score?: number;
-  turns?: number;
-  left?: number;
+  galleryTo?: string | undefined;
+  score?: number | undefined;
+  turns?: number | undefined;
+  left?: number | undefined;
   /** Party size for flawless (all six left). */
   teamSize?: number;
   /** When set with `animate`, confetti runs once per key for this page load. */

@@ -144,7 +144,7 @@ describe('Hall of Fame page', () => {
     const goldBtn = [...container.querySelectorAll('.summit-hof__filter')].find((b) =>
       b.textContent?.includes('Gold'),
     )!;
-    await act(async () => goldBtn.click());
+    await act(async () => (goldBtn as HTMLButtonElement).click());
     expect(container.querySelectorAll('.summit-trophy')).toHaveLength(1);
     const share = store.hallOfFameShareText(
       { ...entry('b', '2026-11-02', '2026-11-02T09:00:00Z'), score: 910, left: 6 },

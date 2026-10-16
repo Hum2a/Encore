@@ -153,7 +153,7 @@ const BATTLE_FREQS: Record<BattleSfx, number[]> = {
 /** Summit's battle cues; gated by the Summit `sound` pref. */
 export function playBattleSfx(
   cue: BattleSfx,
-  options: { enabled: boolean; volume?: number },
+  options: { enabled: boolean; volume?: number | undefined },
 ): void {
   if (!options.enabled) return;
   const audio = getCtx();

@@ -88,8 +88,6 @@ describe('ResultSheet', () => {
     render({
       outcome: 'void',
       score: null,
-      onShare: undefined,
-      onReplay: undefined,
       onPractice,
       onReport,
       onHome: vi.fn(),

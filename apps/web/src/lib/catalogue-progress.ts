@@ -34,7 +34,7 @@ export function catalogueVersionForGame(gameId: string): string {
 export interface CatalogueCompletion {
   completedAt: string;
   bestTimeMs: number;
-  bestBattleScore?: number;
+  bestBattleScore?: number | undefined;
 }
 
 export interface CatalogueBonusEntry {

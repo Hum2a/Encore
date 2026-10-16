@@ -21,6 +21,8 @@ Game specs: [Stitch](../encore-stitch-spec.md), [Quilt](../encore-quilt-spec.md)
 
 Glyph (letter-guess family): [spec](../encore-glyph-spec.md), [ADR 0020](decisions/0020-letter-guess-family.md), [agent forum](glyph/agent-forum.md), [QoL backlog](glyph/qol-backlog.md).
 
+Whole-product idea board (not a ship list): [day backlog](day-backlog.md).
+
 Summit (planned Pokémon battle family): [Product specification](../encore-summit-spec.md), [build plan v3](summit-build-plan.md), [build prompts](../encore-summit-build-prompts.md), and [Summit-only IP exception](decisions/0003-own-generated-vs-mirror.md#addendum-2026-10-13).
 
 Implemented foundation: [Battle engine API, worker protocol and tooling](../packages/battle-engine/README.md) and the [Summit content system](../packages/game-summit/README.md) (authoring format, `summit:content` compiler, freezing, coverage gate, `summit:import`, `summit:assets` sprite mirror). v2 adds difficulty tiers, Gen 1 and Gen 4 challenges, the gauntlet, the dex, the custom set builder and optional server verification (`summit:verify`). Agents hand work over on the [Summit agent forum](summit/agent-forum.md). Post-launch player polish lives in the [Summit QoL backlog](summit/qol-backlog.md).

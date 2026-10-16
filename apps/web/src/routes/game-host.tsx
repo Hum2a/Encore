@@ -1398,7 +1398,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
       maxStreak={stats?.maxStreak ?? 0}
       wins={stats?.wins ?? 0}
       bestTimeMs={stats?.bestTimeMs ?? null}
-      {...(adapter.resultProps ? adapter.resultProps(playState, stats, { mode }) : {})}
+      {...(adapter.resultProps
+        ? adapter.resultProps(playState, stats, { mode, gameId: game, date })
+        : {})}
       shareUrl={shareUrl}
       playMode={mode}
       showSaveProgress={accountsEnabled}
