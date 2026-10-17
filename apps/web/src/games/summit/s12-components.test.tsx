@@ -17,6 +17,12 @@ const api = vi.hoisted(() => ({
   })),
 }));
 vi.mock('../../lib/leaderboard-api.js', () => api);
+vi.mock('../../lib/stats.js', () => ({
+  fetchStats: vi.fn(async () => ({ currentStreak: 2, maxStreak: 2, gameId: 'summit' })),
+}));
+vi.mock('../../lib/play-state-db.js', () => ({
+  listAllPlayStates: vi.fn(async () => []),
+}));
 
 const { DraftPicker } = await import('./draft-picker.js');
 const { CoachPanel } = await import('./coach-panel.js');
@@ -73,15 +79,49 @@ describe('DraftPicker', () => {
     await act(async () => keep.click());
     expect(onConfirm).toHaveBeenCalledWith([4, 1, 6]);
   });
+
+  it('undoes the last pick and clears all before lock', async () => {
+    const onConfirm = vi.fn();
+    const offer = [...context.team, ...context.team.slice(0, 2)].map((s, i) => ({
+      ...s,
+      id: `${s.id}-undo-${i}`,
+    }));
+    await render(<DraftPicker offer={offer} pick={3} onConfirm={onConfirm} />);
+    const sets = [...container.querySelectorAll<HTMLButtonElement>('.summit-draft__set')];
+    await act(async () => {
+      sets[0]!.click();
+      sets[2]!.click();
+    });
+    expect(container.textContent).toContain('(#1)');
+    await act(async () => buttons().find((b) => b.textContent === 'Undo last pick')!.click());
+    expect(container.textContent).not.toContain('(#2)');
+    await act(async () => {
+      sets[2]!.click();
+      sets[4]!.click();
+    });
+    await act(async () => buttons().find((b) => b.textContent === 'Clear all')!.click());
+    expect(buttons().find((b) => b.textContent === 'Keep these 3')!.disabled).toBe(true);
+  });
 });
 
 describe('CoachPanel', () => {
   it('asks first (with the cost on official days), then offers the leads', async () => {
     const onAsk = vi.fn();
     const onLead = vi.fn();
-    await render(<CoachPanel advice={null} practice={false} onAsk={onAsk} onLead={onLead} />);
+    await render(
+      <CoachPanel
+        advice={null}
+        practice={false}
+        showCostTip
+        onDismissCostTip={vi.fn()}
+        onAsk={onAsk}
+        onLead={onLead}
+      />,
+    );
     expect(container.textContent).toContain('25 Battle Score');
-    await act(async () => buttons()[0]!.click());
+    await act(async () => {
+      buttons().find((b) => b.textContent?.includes('Ask the coach'))!.click();
+    });
     expect(onAsk).toHaveBeenCalled();
 
     const advice = coachAdvice(context.team, context.trainer, 3);
@@ -111,6 +151,7 @@ describe('badges on this device', () => {
   it('shows the badge case with account and local badges', async () => {
     recordLocalBadges('summit', { ...win, left: 3 }, [], '2026-11-02T00:00:00Z');
     await render(<BadgeCase />);
+    expect(container.textContent).toContain('Next badge:');
     expect(container.textContent).toContain('Badges (2 of 9)');
     const earned = container.querySelectorAll('.summit-badge--earned');
     expect([...earned].map((e) => e.getAttribute('aria-label'))).toEqual([

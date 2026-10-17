@@ -26,7 +26,8 @@ export type QueueAction =
   | { type: 'reset'; snapshot: Snapshot | null }
   | { type: 'push'; events: MessageEvent[]; final: Snapshot; instant?: boolean }
   | { type: 'advance' }
-  | { type: 'skip' };
+  | { type: 'skip' }
+  | { type: 'skipTurn' };
 
 /** Shown in the text box. Turn markers only go to the log. */
 const visible = (event: MessageEvent) =>
@@ -93,6 +94,17 @@ export function queueReducer(state: QueueState, action: QueueAction): QueueState
       }
       return next;
     }
+    case 'skipTurn': {
+      let next = state;
+      for (let guard = 0; (next.pending.length || next.final) && guard < 10_000; guard++) {
+        if (next.pending[0]?.kind === 'turn') {
+          next = step(next);
+          break;
+        }
+        next = step(next);
+      }
+      return next;
+    }
   }
 }
 
@@ -135,5 +147,6 @@ export function useMessageQueue(options: MessageQueueOptions) {
     ),
     advance: useCallback(() => dispatch({ type: 'advance' }), []),
     skip: useCallback(() => dispatch({ type: 'skip' }), []),
+    skipTurn: useCallback(() => dispatch({ type: 'skipTurn' }), []),
   };
 }

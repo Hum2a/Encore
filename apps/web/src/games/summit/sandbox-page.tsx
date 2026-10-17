@@ -18,15 +18,26 @@ import {
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useSummitPrefs } from '../../lib/game-prefs.js';
+import { utcTodayIso } from '../../lib/play-state-db.js';
 import { BattlePanel } from './battle-panel.js';
 import { BattleReportSheet } from './battle-report.js';
+import { sandboxVsTodayConfig } from './delight-helpers.js';
 import { PreBattle } from './pre-battle.js';
 import { ReplayViewer } from './replay-viewer.js';
 import { SummitSkinProvider } from './slots/index.js';
 import { useSkin } from './slots/registry.js';
 import { useBattle } from './use-battle.js';
 import { sandboxAccess, type SandboxAccess } from './summit-helpers.js';
+import { sandboxTeamTotals } from './qol-wave.js';
+import {
+  deleteSandboxTeam,
+  duplicateSandboxTeam,
+  listSandboxTeams,
+  saveSandboxTeam,
+  type SavedSandboxTeam,
+} from './sandbox-teams.js';
 import { useBattleFeedback } from './use-battle-feedback.js';
+import { rulesetLegalityHint } from './rule-cards.js';
 
 type Pip = 'standing' | 'down' | 'unknown';
 
@@ -193,7 +204,26 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
   // v2: hand-built Gen 3 sets join the pool for this battle.
   const [custom, setCustom] = useState<CompiledSet[]>([]);
   const [building, setBuilding] = useState(false);
+  const [savedTeams, setSavedTeams] = useState<SavedSandboxTeam[]>(() => listSandboxTeams());
+  const [teamName, setTeamName] = useState('');
+  const [vsTodayHint, setVsTodayHint] = useState<string | null>(null);
   const canBuild = pool.ruleset === CUSTOM_SET_RULESET;
+
+  const loadSaved = (team: SavedSandboxTeam) => {
+    setPoolRef(team.poolRef);
+    setPicks([...team.setIds]);
+    setCustom([...team.custom]);
+    setBuilding(false);
+    setModifiers(new Set());
+  };
+
+  const onSaveTeam = () => {
+    const name = teamName.trim();
+    if (!name || picks.length !== 6) return;
+    saveSandboxTeam({ name, poolRef, setIds: [...picks], custom: [...custom] });
+    setSavedTeams(listSandboxTeams());
+    setTeamName('');
+  };
 
   const config = (): SandboxConfig => ({
     pool: poolRef,
@@ -207,6 +237,9 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
     ...(custom.length ? { custom } : {}),
   });
   const problem = sandboxProblem({ ...config(), seed: 'check' });
+  const legality = rulesetLegalityHint(pool.ruleset, [
+    ...(modifiers.has('inverse') ? ['inverse type chart'] : []),
+  ]);
 
   const toggle = (id: string) =>
     setPicks((current) =>
@@ -286,6 +319,7 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
                 type="button"
                 className="summit-sandbox__set encore-focus-ring"
                 aria-pressed={picked}
+                title={legality}
                 disabled={!picked && picks.length >= 6}
                 onClick={() => toggle(set.id)}
               >
@@ -325,6 +359,87 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
           />
         </Suspense>
       ) : null}
+      {picks.length === 6 ? (
+        <section className="summit-sandbox__saved" aria-labelledby="summit-sandbox-save-title">
+          <h2 id="summit-sandbox-save-title" className="summit-section-title">
+            Save this team
+          </h2>
+          <p className="summit-sandbox__saved-lede">
+            Stored on this device only. Saved teams are never uploaded.
+          </p>
+          <div className="summit-sandbox__saved-row">
+            <label>
+              Name
+              <input
+                className="encore-focus-ring"
+                type="text"
+                maxLength={48}
+                value={teamName}
+                onChange={(e) => setTeamName(e.target.value)}
+                placeholder="My six"
+              />
+            </label>
+            <button
+              type="button"
+              className="summit-button summit-button--quiet encore-focus-ring"
+              disabled={!teamName.trim()}
+              onClick={onSaveTeam}
+            >
+              Save locally
+            </button>
+          </div>
+        </section>
+      ) : null}
+      {savedTeams.length ? (
+        <section className="summit-sandbox__saved" aria-labelledby="summit-sandbox-teams-title">
+          <h2 id="summit-sandbox-teams-title" className="summit-section-title">
+            Saved teams
+          </h2>
+          <ul className="summit-sandbox__saved-list">
+            {savedTeams.map((team) => {
+              const sets = [...pool.sets, ...team.custom].filter((set) =>
+                team.setIds.includes(set.id),
+              );
+              const totals = sandboxTeamTotals(sets);
+              return (
+                <li key={team.id}>
+                  <span>{team.name}</span>
+                  <span className="summit-sandbox__totals">
+                    {totals.types.join(' / ') || 'No types'} · Spe {totals.speed}
+                  </span>
+                  <button
+                    type="button"
+                    className="summit-button summit-button--quiet encore-focus-ring"
+                    onClick={() => {
+                      duplicateSandboxTeam(team.id);
+                      setSavedTeams(listSandboxTeams());
+                    }}
+                  >
+                    Duplicate
+                  </button>
+                  <button
+                    type="button"
+                    className="summit-button summit-button--quiet encore-focus-ring"
+                    onClick={() => loadSaved(team)}
+                  >
+                    Load
+                  </button>
+                  <button
+                    type="button"
+                    className="summit-button summit-button--quiet encore-focus-ring"
+                    onClick={() => {
+                      deleteSandboxTeam(team.id);
+                      setSavedTeams(listSandboxTeams());
+                    }}
+                  >
+                    Delete
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
       <div className="summit-sandbox__actions">
         <button
           type="button"
@@ -334,7 +449,36 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
         >
           Choose your lead
         </button>
+        <button
+          type="button"
+          className="summit-button summit-button--quiet encore-focus-ring"
+          disabled={picks.length === 0}
+          onClick={() => {
+            const base = config();
+            const vs = sandboxVsTodayConfig(
+              {
+                pool: base.pool,
+                setIds: base.setIds,
+                modifiers: base.modifiers,
+                lead: base.lead,
+                ...(base.custom?.length ? { custom: base.custom } : {}),
+                seed: `practice-vs-today:${utcTodayIso()}:${crypto.randomUUID()}`,
+              },
+              utcTodayIso(),
+            );
+            if (!vs.ok) {
+              setVsTodayHint(vs.error);
+              return;
+            }
+            // X06: practice-only sandbox path - never official.
+            setVsTodayHint(`Practice vs ${vs.trainerName} (not ranked).`);
+            onStart(vs.config);
+          }}
+        >
+          Fight today&apos;s trainer (practice)
+        </button>
         {problem && picks.length > 0 ? <p className="summit-sandbox__hint">{problem}</p> : null}
+        {vsTodayHint ? <p className="summit-sandbox__hint">{vsTodayHint}</p> : null}
       </div>
     </div>
   );

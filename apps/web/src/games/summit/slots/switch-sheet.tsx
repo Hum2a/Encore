@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { hpPercent } from '../battle-view.js';
+import { sortSwitchParty, type SwitchSort } from '../qol-wave.js';
 import { Sprite } from './sprite.js';
 import { TypeBadge } from './type-badge.js';
 
@@ -13,6 +14,7 @@ export interface SwitchOption {
   fainted: boolean;
   active: boolean;
   types: readonly string[];
+  speed?: number;
 }
 
 export interface SwitchSheetProps {
@@ -27,6 +29,8 @@ export interface SwitchSheetProps {
   mode?: 'switch' | 'view';
   /** Full summary for a slot (moves, ability, item, stats), behind an Info toggle. */
   summary?: (slot: number) => ReactNode;
+  /** Bench resist line vs the foe's last move (SU06). */
+  resistNote?: string | null;
   onPick: (slot: number) => void;
   onClose: () => void;
 }
@@ -39,18 +43,28 @@ export function SwitchSheet({
   spriteStyle,
   mode = 'switch',
   summary,
+  resistNote,
   onPick,
   onClose,
 }: SwitchSheetProps) {
   const list = useRef<HTMLUListElement | null>(null);
   const [info, setInfo] = useState<number | null>(null);
+  const [sort, setSort] = useState<SwitchSort>('party');
   const viewing = mode === 'view';
+  const ordered = useMemo(() => sortSwitchParty(party, sort), [party, sort]);
   useEffect(() => {
-    if (open)
-      list.current
-        ?.querySelector<HTMLButtonElement>('.summit-switch__option:not(:disabled)')
-        ?.focus();
-  }, [open]);
+    if (!open) return;
+    const firstHealthy = party.find((mon) => allowed.includes(mon.slot) && !mon.fainted);
+    const target =
+      firstHealthy &&
+      list.current?.querySelector<HTMLButtonElement>(
+        `.summit-switch__option[data-slot="${firstHealthy.slot}"]:not(:disabled)`,
+      );
+    (
+      target ??
+      list.current?.querySelector<HTMLButtonElement>('.summit-switch__option:not(:disabled)')
+    )?.focus();
+  }, [open, allowed, party]);
   if (!open) return null;
   return (
     <div
@@ -73,12 +87,40 @@ export function SwitchSheet({
             <p className="encore-sheet__lede">Your Pokémon fainted. Pick who goes in next.</p>
           ) : null}
         </div>
+        <div className="summit-switch__sort" role="group" aria-label="Sort the party">
+          {(
+            [
+              ['party', 'Party order'],
+              ['speed', 'Speed'],
+              ['hp', 'HP'],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              className="summit-button summit-button--quiet encore-focus-ring"
+              aria-pressed={sort === id}
+              onClick={() => setSort(id)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        {resistNote ? (
+          <p className="summit-switch__resist" role="note">
+            {resistNote}
+          </p>
+        ) : null}
         <ul className="summit-switch__list" ref={list}>
-          {party.map((mon) => (
-            <li key={mon.slot} className="summit-switch__row">
+          {ordered.map((mon) => (
+            <li
+              key={mon.slot}
+              className={`summit-switch__row${mon.fainted ? ' summit-switch__row--fainted' : ''}`}
+            >
               <button
                 type="button"
                 className="summit-switch__option encore-focus-ring"
+                data-slot={mon.slot}
                 disabled={viewing || !allowed.includes(mon.slot)}
                 onClick={() => onPick(mon.slot)}
               >

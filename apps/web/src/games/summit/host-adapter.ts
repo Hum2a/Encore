@@ -1,8 +1,11 @@
 import { practiceSeed, type AnyGameModule } from '@encore/engine-core';
 import {
   battlePayload,
+  battleScore,
+  generateSummitPractice,
   practiceToday,
   puzzleProblem,
+  resultFromState,
   summitContent,
   isSummitTier,
   toJournal,
@@ -20,6 +23,7 @@ import {
   type PersistedState,
 } from '../../routes/host-adapters/index.js';
 import { SUMMIT_ADAPTER } from '../../routes/host-adapters/summit.js';
+import { loadLastLoss, loadRematchPuzzle } from './qol-local.js';
 
 function fromEncoded(mod: AnyGameModule, encoded: string, tier?: string): GeneratedPuzzle {
   const decoded = mod.decode(encoded) as SummitPuzzle;
@@ -69,9 +73,9 @@ export const summitHostHooks: Partial<GameHostAdapter> = {
     // Practice today's six: the day's team (staff override included) on fresh seeds.
     const day = mode === 'practice' ? summitPracticeDay(searchParams) : null;
     if (day) {
-      const encoded = await fetchDailyOverride(gameId, 'daily', day, 'medium');
-      const daily = encoded
-        ? fromEncoded(mod, encoded, difficulty)
+      const override = await fetchDailyOverride(gameId, 'daily', day, 'medium');
+      const daily = override
+        ? fromEncoded(mod, override.encoded, difficulty)
         : await generate({ seed: token, difficulty, mode: 'daily', date: day });
       const puzzle = practiceToday(
         daily.puzzle as SummitPuzzle,
@@ -79,14 +83,43 @@ export const summitHostHooks: Partial<GameHostAdapter> = {
       );
       return { puzzle, solution: mod.solve(puzzle, 1)[0] ?? null };
     }
+    if (mode === 'practice' && searchParams.get('preset') === 'rematch') {
+      const puzzle = loadRematchPuzzle();
+      if (puzzle) return { puzzle, solution: mod.solve(puzzle, 1)[0] ?? null };
+    }
+    if (mode === 'practice' && searchParams.get('preset') === 'revenge') {
+      const loss = loadLastLoss();
+      if (loss) return { puzzle: loss.puzzle, solution: mod.solve(loss.puzzle, 1)[0] ?? null };
+    }
+    if (
+      mode === 'practice' &&
+      searchParams.get('preset') === 'counter-types' &&
+      !(practiceToken && isCuratedCatalogueToken(practiceToken))
+    ) {
+      const generated = generateSummitPractice(
+        summitContent,
+        gameId,
+        practiceSeed(gameId, token),
+        'role-balanced',
+      );
+      const puzzle = isSummitTier(difficulty)
+        ? withTier(generated.puzzle, difficulty)
+        : generated.puzzle;
+      return { puzzle, solution: mod.solve(puzzle, 1)[0] ?? null };
+    }
     if ((mode === 'daily' || mode === 'archive') && date) {
-      const encoded = await fetchDailyOverride(gameId, mode, date, 'medium');
-      return encoded ? fromEncoded(mod, encoded, difficulty) : null;
+      const override = await fetchDailyOverride(gameId, mode, date, 'medium');
+      return override ? fromEncoded(mod, override.encoded, difficulty) : null;
     }
     return null;
   },
   completionExtras(state) {
-    const battle = battlePayload(state as SummitPlayState);
-    return battle ? { battle } : null;
+    const play = state as SummitPlayState;
+    const battle = battlePayload(play);
+    if (!battle) return null;
+    const result = resultFromState(play);
+    const catalogueBestScore =
+      result && play.outcome === 'won' ? battleScore(result).score : undefined;
+    return catalogueBestScore !== undefined ? { battle, catalogueBestScore } : { battle };
   },
 };

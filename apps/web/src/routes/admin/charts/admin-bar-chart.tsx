@@ -33,7 +33,13 @@ export function AdminBarChart({
   const colors = useMemo(() => chartColors(wrapRef.current), [data]);
   const keys = series.map((s) => s.key);
   const rows = data.slice(0, maxRows);
-  if (!rows.length || !hasPositiveValues(rows, keys)) return null;
+  if (!rows.length || !hasPositiveValues(rows, keys)) {
+    return (
+      <AdminChartCard title={title} {...(caption ? { caption } : {})}>
+        <p className="admin-empty">No rows for this chart.</p>
+      </AdminChartCard>
+    );
+  }
 
   const horizontal = layout === 'horizontal';
   const height = Math.max(220, rows.length * (horizontal ? 28 : 18) + 60);

@@ -210,3 +210,30 @@ export function generateSummit(
   }
   return best!;
 }
+
+/** Practice-only team roll: same fair-day loop with an optional strategy override. */
+export function generateSummitPractice(
+  content: ContentRegistry,
+  challengeId: string,
+  seed: string,
+  teamStrategy?: 'random-n' | 'role-balanced',
+): SummitGenerated {
+  const base = resolveChallengeVersion(content, challengeId, undefined);
+  const challenge =
+    teamStrategy === undefined
+      ? base
+      : {
+          ...base,
+          teamStrategy:
+            teamStrategy === 'role-balanced'
+              ? ({ kind: 'role-balanced', n: 6 } as const)
+              : ({ kind: 'random-n', n: 6 } as const),
+        };
+  let best: SummitGenerated | null = null;
+  for (let attempt = 0; attempt < MAX_FAIR_DAY_ATTEMPTS; attempt++) {
+    const candidate = summitAttempt(content, challenge, seed, attempt);
+    if (candidate.balance.passed) return candidate;
+    if (!best || candidate.balance.score > best.balance.score) best = candidate;
+  }
+  return best!;
+}

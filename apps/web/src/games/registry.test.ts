@@ -63,10 +63,18 @@ describe('PLAYER_CATALOG coming soon scaffolding', () => {
       ['grid-logic', 'LinkedIn'],
       ['letter-guess', 'Wordle'],
       ['animal-guess', 'Metazooa'],
+      ['geography', 'Geography'],
       ['pokemon-battle', 'Pokémon'],
     ]);
     expect(CATALOG_FAMILIES[0]?.analog).toBe('Like LinkedIn puzzles');
     expect(CATALOG_FAMILIES[1]?.analog).toBe('Like Wordle');
+    expect(CATALOG_FAMILIES[3]?.analog).toBe('Like geography globes');
+  });
+
+  it('lists Atlas under geography', () => {
+    const geo = listPlayerGamesByFamily('geography');
+    expect(geo.map((g) => g.id)).toEqual(['atlas']);
+    expect(isCatalogEntryUnlocked(geo[0]!, false)).toBe(true);
   });
 
   it('groups Glyph variants under letter-guess', () => {
@@ -80,9 +88,18 @@ describe('PLAYER_CATALOG coming soon scaffolding', () => {
       'glyph-hex',
       'glyph-sept',
       'glyph-octo',
+      'glyph-scaffold',
+      'glyph-constraint',
     ]);
     for (const id of letters) {
       const entry = listPlayerGames().find((g) => g.id === id);
+      if (id === 'glyph-scaffold' || id === 'glyph-constraint') {
+        expect(entry?.status).toBe('beta');
+        expect(entry?.betaFlag).toBe('catalog.glyph');
+        // catalog.glyph is public - siblings are open with a beta badge.
+        expect(isCatalogEntryUnlocked(entry!, false)).toBe(true);
+        continue;
+      }
       expect(entry?.status).toBe('live');
       expect(entry?.betaFlag).toBeUndefined();
       expect(isCatalogEntryUnlocked(entry!, false)).toBe(true);

@@ -6,6 +6,9 @@ import {
 } from '@encore/game-crest';
 import { GridBoard, usePointerInput, type CellRect } from '@encore/ui-kit';
 import { useCallback, useMemo, useRef, useState } from 'react';
+import { BETA_RULES, BETA_RULES_KEYS, crestGhostCells, useBetaRules } from './beta-grids-day.js';
+import { BetaGridChrome, BetaRulesCard } from './beta-grids-chrome.js';
+import './beta-grids-day.css';
 
 export interface CrestBoardProps {
   puzzle: CrestPuzzle;
@@ -19,10 +22,13 @@ export interface CrestBoardProps {
   assistive?: boolean;
 }
 
+const CHROME = 'beta-grid-chrome__btn encore-focus-ring';
+
 export function CrestBoard({
   puzzle,
   playState,
   onMove,
+  onUndo,
   solved,
   compact,
   revealSolution,
@@ -35,6 +41,11 @@ export function CrestBoard({
     () => conflictCells(playState.board, puzzle.size),
     [playState.board, puzzle.size],
   );
+  const ghosts = useMemo(
+    () => crestGhostCells(playState.board, puzzle.size),
+    [playState.board, puzzle.size],
+  );
+  const rules = useBetaRules(BETA_RULES_KEYS.crest, playState.history.length > 0 || solved);
   const solutionGrid =
     revealSolution && solution && typeof solution === 'object' && 'grid' in solution
       ? (solution as { grid: number[] }).grid
@@ -78,6 +89,7 @@ export function CrestBoard({
               className={[
                 'crest-cell',
                 given ? 'crest-cell--given' : '',
+                ghosts.has(cell) ? 'crest-cell--ghost' : '',
                 playState.selected === cell ? 'crest-cell--selected' : '',
                 conflicts.has(cell) ? 'crest-cell--conflict' : '',
               ]
@@ -98,6 +110,17 @@ export function CrestBoard({
         className="crest-board__grid"
         aria-label="Crest puzzle board"
       />
+      <BetaGridChrome
+        buttonClass={CHROME}
+        canUndo={playState.history.length > 0}
+        solved={solved}
+        onUndo={onUndo}
+        onReset={() => onMove({ type: 'reset' })}
+        onHelp={rules.openHelp}
+      />
+      {rules.show ? (
+        <BetaRulesCard title="Crest" steps={BETA_RULES.crest} onDismiss={rules.dismiss} />
+      ) : null}
       <span className="sr-only" aria-live="polite">
         {solved ? 'Solved' : `Marks ${marks} of ${puzzle.size}`}
       </span>

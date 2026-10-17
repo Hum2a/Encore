@@ -8,11 +8,14 @@ describe('expanded battle rotation', () => {
     const original = summitContent.get('pool', 'gen3-classic@1');
     const expandedV1 = summitContent.get('pool', 'gen3-expanded@1');
     const expandedV2 = summitContent.get('pool', 'gen3-expanded@2');
+    const expandedV3 = summitContent.get('pool', 'gen3-expanded@3');
     expect(original.sets).toHaveLength(36);
     expect(expandedV1.sets).toHaveLength(49);
     expect(expandedV2.sets.length).toBeGreaterThan(expandedV1.sets.length);
+    expect(expandedV3.sets.length).toBeGreaterThan(expandedV2.sets.length);
     expect(expandedV1.sets.slice(0, original.sets.length)).toEqual(original.sets);
     expect(expandedV2.sets.slice(0, expandedV1.sets.length)).toEqual(expandedV1.sets);
+    expect(expandedV3.sets.slice(0, expandedV2.sets.length)).toEqual(expandedV2.sets);
     expect(summitContent.get('challenge', 'summit@1').pool).toEqual({
       id: 'gen3-classic',
       version: 1,
@@ -37,13 +40,44 @@ describe('expanded battle rotation', () => {
         id: 'gen3-expanded',
         version: 2,
       });
+      expect(summitContent.challengeOn(id, '2026-12-15')?.version).toBe(3);
+      expect(summitContent.challengeOn(id, '2026-12-15')?.pool).toEqual({
+        id: 'gen3-expanded',
+        version: 3,
+      });
     });
   }
+  it('grows throwback pools while retaining prior sets', () => {
+    const kantoV1 = summitContent.get('pool', 'gen1-kanto@1');
+    const kantoV2 = summitContent.get('pool', 'gen1-kanto@2');
+    const sinnohV1 = summitContent.get('pool', 'gen4-sinnoh@1');
+    const sinnohV2 = summitContent.get('pool', 'gen4-sinnoh@2');
+    expect(kantoV2.sets.length).toBeGreaterThan(kantoV1.sets.length);
+    expect(sinnohV2.sets.length).toBeGreaterThan(sinnohV1.sets.length);
+    expect(kantoV2.sets.slice(0, kantoV1.sets.length)).toEqual(kantoV1.sets);
+    expect(sinnohV2.sets.slice(0, sinnohV1.sets.length)).toEqual(sinnohV1.sets);
+    // Kanto is weekly Thursday; Sinnoh is weekly Tuesday.
+    expect(summitContent.challengeOn('summit-kanto', '2026-12-10')?.version).toBe(1);
+    expect(summitContent.challengeOn('summit-kanto', '2026-12-17')?.version).toBe(2);
+    expect(summitContent.challengeOn('summit-kanto', '2026-12-17')?.pool).toEqual({
+      id: 'gen1-kanto',
+      version: 2,
+    });
+    expect(summitContent.challengeOn('summit-sinnoh', '2026-12-08')?.version).toBe(1);
+    expect(summitContent.challengeOn('summit-sinnoh', '2026-12-15')?.version).toBe(2);
+    expect(summitContent.challengeOn('summit-sinnoh', '2026-12-15')?.pool).toEqual({
+      id: 'gen4-sinnoh',
+      version: 2,
+    });
+  });
   it('represents every introduced generation in the modern rotation', async () => {
     const { Dex } = await import('@pkmn/sim');
-    const pool = summitContent.get('pool', 'gen9-world-tour@1');
-    expect(pool.sets).toHaveLength(33);
-    expect([...new Set(pool.sets.map((set) => Dex.species.get(set.species).gen))].sort()).toEqual([
+    const poolV1 = summitContent.get('pool', 'gen9-world-tour@1');
+    const poolV2 = summitContent.get('pool', 'gen9-world-tour@2');
+    expect(poolV1.sets).toHaveLength(33);
+    expect(poolV2.sets.length).toBeGreaterThan(poolV1.sets.length);
+    expect(poolV2.sets.slice(0, poolV1.sets.length)).toEqual(poolV1.sets);
+    expect([...new Set(poolV2.sets.map((set) => Dex.species.get(set.species).gen))].sort()).toEqual([
       1, 2, 3, 4, 5, 6, 7, 8, 9,
     ]);
   });
@@ -58,7 +92,12 @@ describe('expanded battle rotation', () => {
         expect(generateSummit(summitContent, id, seed).puzzle).toEqual(result.puzzle);
       }
       expect(summitContent.challengeOn(id, '2026-11-15')).toBeNull();
-      expect(summitContent.challengeOn(id, '2026-11-16')).not.toBeNull();
+      expect(summitContent.challengeOn(id, '2026-11-16')?.version).toBe(1);
+      expect(summitContent.challengeOn(id, '2026-12-15')?.version).toBe(2);
+      expect(summitContent.challengeOn(id, '2026-12-15')?.pool).toEqual({
+        id: 'gen9-world-tour',
+        version: 2,
+      });
     });
   }
 });

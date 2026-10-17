@@ -13,6 +13,29 @@ function formatMs(ms: number): string {
   return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
+function trapSheetTab(root: HTMLElement, event: KeyboardEvent) {
+  if (event.key !== 'Tab') return;
+  const items = [
+    ...root.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])',
+    ),
+  ];
+  if (items.length === 0) {
+    event.preventDefault();
+    return;
+  }
+  const first = items[0]!;
+  const last = items[items.length - 1]!;
+  const active = document.activeElement;
+  if (event.shiftKey && (active === first || !root.contains(active))) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && (active === last || !root.contains(active))) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
 export function Timer({ running, initialMs = 0, onTick }: TimerProps) {
   const elapsedRef = useRef(initialMs);
   const onTickRef = useRef(onTick);
@@ -158,6 +181,16 @@ export function DifficultyPicker({
   );
 }
 
+/** Educational remaining-word pool for a Glyph board (post-mortem). */
+export interface VictoryCandidateSection {
+  /** e.g. "Board 2"; omit for classic single-board. */
+  label?: string;
+  /** Already capped for display. */
+  words: readonly string[];
+  /** Full filtered count (may exceed `words.length`). */
+  total: number;
+}
+
 export interface VictorySheetProps {
   open: boolean;
   elapsedMs: number;
@@ -170,7 +203,16 @@ export interface VictorySheetProps {
   guessesUsed?: number;
   maxGuesses?: number;
   answers?: readonly string[];
+  /** Optional one-line post-mortem (e.g. Glyph multi-board killer). */
+  narrative?: string;
+  /**
+   * Remaining dictionary words still consistent with marks (Glyph P01).
+   * Shown after a loss, or after a practice win when the adapter supplies them.
+   */
+  candidateSections?: readonly VictoryCandidateSection[];
   guessHistogram?: readonly number[];
+  /** Optional guesses-vs-par line (Glyph M02), shown with the histogram. */
+  efficiencyCaption?: string;
   shareUrl?: string;
   showSaveProgress?: boolean;
   onSaveProgress?: (email: string) => Promise<void>;
@@ -203,7 +245,10 @@ export function VictorySheet({
   guessesUsed,
   maxGuesses,
   answers,
+  narrative,
+  candidateSections,
   guessHistogram,
+  efficiencyCaption,
   shareUrl,
   showSaveProgress = false,
   onSaveProgress,
@@ -221,6 +266,8 @@ export function VictorySheet({
 }: VictorySheetProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const restoreRef = useRef<HTMLElement | null>(null);
   const [email, setEmail] = useState('');
   const [saveState, setSaveState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -232,12 +279,18 @@ export function VictorySheet({
       setEmail('');
       return;
     }
+    restoreRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     (onNext ? nextRef.current : closeRef.current)?.focus();
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (sheetRef.current) trapSheetTab(sheetRef.current, e);
     };
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      restoreRef.current?.focus();
+    };
   }, [open, onClose, onNext]);
 
   const submitSave = useCallback(
@@ -261,6 +314,7 @@ export function VictorySheet({
 
   return (
     <div
+      ref={sheetRef}
       className="encore-sheet-backdrop"
       role="dialog"
       aria-modal="true"
@@ -283,7 +337,38 @@ export function VictorySheet({
               Answer{answers.length > 1 ? 's' : ''}: {answers.join(', ')}
             </p>
           ) : null}
+          {narrative ? <p className="encore-sheet__lede">{narrative}</p> : null}
         </header>
+
+        {candidateSections && candidateSections.length > 0 ? (
+          <details className="encore-sheet__candidates">
+            <summary className="encore-sheet__candidates-summary encore-focus-ring">
+              {(() => {
+                const total = candidateSections.reduce((n, s) => n + s.total, 0);
+                const multi = candidateSections.length > 1;
+                return multi
+                  ? `Still possible - ${total} across ${candidateSections.length} boards`
+                  : `Still possible - ${candidateSections[0]!.total}`;
+              })()}
+            </summary>
+            <div className="encore-sheet__candidates-body">
+              {candidateSections.map((section, i) => {
+                const more = section.total - section.words.length;
+                return (
+                  <div key={section.label ?? i} className="encore-sheet__candidates-board">
+                    {section.label ? (
+                      <p className="encore-sheet__candidates-label">{section.label}</p>
+                    ) : null}
+                    <p className="encore-sheet__candidates-words">
+                      {section.words.length > 0 ? section.words.join(', ') : 'None'}
+                      {more > 0 ? ` (+${more} more)` : ''}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </details>
+        ) : null}
 
         <dl className="encore-sheet__stats">
           <div className="encore-sheet__stat">
@@ -306,23 +391,32 @@ export function VictorySheet({
           </div>
         </dl>
 
-        {guessHistogram && guessHistogram.length > 0 ? (
-          <ol className="encore-sheet__guess-dist" aria-label="Guess distribution">
-            {guessHistogram.map((count, i) => {
-              const max = Math.max(1, ...guessHistogram);
-              return (
-                <li key={i} className="encore-sheet__guess-dist-row">
-                  <span>{i + 1}</span>
-                  <span
-                    className="encore-sheet__guess-dist-bar"
-                    style={{ width: `${Math.max(12, (count / max) * 100)}%` }}
-                  >
-                    {count}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
+        {efficiencyCaption || (guessHistogram && guessHistogram.length > 0) ? (
+          <div className="encore-sheet__guess-block">
+            {efficiencyCaption ? (
+              <p className="encore-sheet__efficiency" role="status">
+                {efficiencyCaption}
+              </p>
+            ) : null}
+            {guessHistogram && guessHistogram.length > 0 ? (
+              <ol className="encore-sheet__guess-dist" aria-label="Guess distribution">
+                {guessHistogram.map((count, i) => {
+                  const max = Math.max(1, ...guessHistogram);
+                  return (
+                    <li key={i} className="encore-sheet__guess-dist-row">
+                      <span>{i + 1}</span>
+                      <span
+                        className="encore-sheet__guess-dist-bar"
+                        style={{ width: `${Math.max(12, (count / max) * 100)}%` }}
+                      >
+                        {count}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
+            ) : null}
+          </div>
         ) : null}
 
         {playMode !== 'daily' ? (
@@ -467,13 +561,18 @@ export function ShareSheet({
   useEffect(() => {
     if (!open) return;
     setCopied(false);
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     closeRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (dialogRef.current) trapSheetTab(dialogRef.current, e);
     };
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      previous?.focus();
+    };
   }, [open, onClose]);
 
   if (!open) return null;

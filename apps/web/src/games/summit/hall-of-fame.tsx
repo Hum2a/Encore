@@ -5,12 +5,15 @@ import { LuCrown, LuTrophy } from 'react-icons/lu';
 import { Link } from 'react-router-dom';
 import { listAllPlayStates } from '../../lib/play-state-db.js';
 import {
+  entryFlawless,
   entryTeam,
   hallOfFameFromPlayStates,
+  hallOfFameShareText,
   hallOfFameStats,
   loadHallOfFame,
   mergeHallOfFame,
   trophyTier,
+  type TrophyTier,
 } from './hall-of-fame-store.js';
 import { prefersReducedMotion } from './slots/motion.js';
 import { SummitSkinProvider } from './slots/index.js';
@@ -22,6 +25,19 @@ function label(entry: HallOfFameEntry): string {
 }
 
 const HOF_CONFETTI = ['#f4c44a', '#fff8dc', '#ffffff', '#9ad0ff', '#e8b86d', '#c9a227'];
+
+/** Fresh-win ceremony keys that already fired confetti (survives parade remounts). */
+const hofConfettiFired = new Set<string>();
+
+/** @internal Vitest only */
+export function resetHofConfettiForTests(): void {
+  hofConfettiFired.clear();
+}
+
+/** @internal Vitest only */
+export function hofConfettiKeysForTests(): readonly string[] {
+  return [...hofConfettiFired];
+}
 
 /** Gold-and-star confetti from the ceremony panel (skipped under reduced motion). */
 function fireHallOfFameConfetti(root: HTMLElement | null): void {
@@ -72,19 +88,34 @@ export function HallOfFameParade({
   team,
   animate,
   galleryTo,
+  score,
+  turns,
+  left,
+  teamSize,
+  ceremonyKey,
 }: {
   team: Array<{ species: string; lead: boolean }>;
   animate: boolean;
   /** Link to the personal Hall of Fame gallery. */
-  galleryTo?: string;
+  galleryTo?: string | undefined;
+  score?: number | undefined;
+  turns?: number | undefined;
+  left?: number | undefined;
+  /** Party size for flawless (all six left). */
+  teamSize?: number;
+  /** When set with `animate`, confetti runs once per key for this page load. */
+  ceremonyKey?: string;
 }) {
   const { slots } = useSkin();
   const rootRef = useRef<HTMLDivElement>(null);
+  const flawless =
+    typeof left === 'number' && typeof teamSize === 'number' && teamSize > 0 && left === teamSize;
 
   useEffect(() => {
-    if (!animate) return;
+    if (!animate || !ceremonyKey || hofConfettiFired.has(ceremonyKey)) return;
+    hofConfettiFired.add(ceremonyKey);
     fireHallOfFameConfetti(rootRef.current);
-  }, [animate]);
+  }, [animate, ceremonyKey]);
 
   return (
     <div
@@ -96,11 +127,27 @@ export function HallOfFameParade({
         <p className="summit-hof-parade__eyebrow">Champion recorded</p>
         <p className="summit-hof-parade__title">Hall of Fame</p>
         <p className="summit-hof-parade__sub">Your team takes its place among the champions.</p>
-        <ol
-          className="summit-hof-parade__line"
-          aria-label="Entered the Hall of Fame"
-          role="img"
-        >
+        {typeof score === 'number' ? (
+          <dl className="summit-hof-parade__plaque" aria-label="This win">
+            <div>
+              <dt>Score</dt>
+              <dd>{score}</dd>
+            </div>
+            {typeof turns === 'number' ? (
+              <div>
+                <dt>Turns</dt>
+                <dd>{turns}</dd>
+              </div>
+            ) : null}
+            {flawless ? (
+              <div>
+                <dt>Flawless</dt>
+                <dd>Yes</dd>
+              </div>
+            ) : null}
+          </dl>
+        ) : null}
+        <ol className="summit-hof-parade__line" aria-label="Entered the Hall of Fame" role="img">
           {team.map((mon, i) => (
             <li
               key={i}
@@ -136,12 +183,30 @@ function trainerSprite(sprite: string) {
   return `/summit/sprites/trainers/${sprite}.png`;
 }
 
-function TrophyCard({ entry, index }: { entry: HallOfFameEntry; index: number }) {
+function TrophyCard({
+  entry,
+  index,
+  pageUrl,
+  onCopied,
+}: {
+  entry: HallOfFameEntry;
+  index: number;
+  pageUrl: string;
+  onCopied: (message: string) => void;
+}) {
   const { slots } = useSkin();
   const team = entryTeam(entry);
   const info = latestChallenge(entry.challengeId);
   const tier = trophyTier(entry.score);
-  const flawless = entry.left === entry.teamSetIds.length;
+  const flawless = entryFlawless(entry);
+  const share = () => {
+    const text = hallOfFameShareText(entry, pageUrl);
+    if (!text) return;
+    void navigator.clipboard.writeText(text).then(
+      () => onCopied('Trophy copied'),
+      () => onCopied('Could not copy'),
+    );
+  };
   return (
     <li
       className={`summit-trophy summit-trophy--${tier}`}
@@ -202,16 +267,33 @@ function TrophyCard({ entry, index }: { entry: HallOfFameEntry; index: number })
               beat {info.trainer.name}
             </span>
           ) : null}
+          <button
+            type="button"
+            className="summit-button summit-button--quiet summit-trophy__share encore-focus-ring"
+            onClick={share}
+          >
+            Copy trophy
+          </button>
         </footer>
       </div>
     </li>
   );
 }
 
+type TierFilter = 'all' | TrophyTier;
+
 function HallOfFameInner({ game }: { game: string }) {
   const [entries, setEntries] = useState<HallOfFameEntry[] | null>(null);
   const [filter, setFilter] = useState<string>('all');
+  const [tierFilter, setTierFilter] = useState<TierFilter>('all');
+  const [flawlessOnly, setFlawlessOnly] = useState(false);
   const [sort, setSort] = useState<'newest' | 'best'>('newest');
+  const [trainerQuery, setTrainerQuery] = useState('');
+  const [copied, setCopied] = useState<string | null>(null);
+  const pageUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}/${game}/hall-of-fame`
+      : `/${game}/hall-of-fame`;
 
   useEffect(() => {
     let cancelled = false;
@@ -232,9 +314,18 @@ function HallOfFameInner({ game }: { game: string }) {
     [entries],
   );
   const shown = useMemo(() => {
-    const list = (entries ?? []).filter((e) => filter === 'all' || e.challengeId === filter);
+    let list = (entries ?? []).filter((e) => filter === 'all' || e.challengeId === filter);
+    if (tierFilter !== 'all') list = list.filter((e) => trophyTier(e.score) === tierFilter);
+    if (flawlessOnly) list = list.filter(entryFlawless);
+    const q = trainerQuery.trim().toLowerCase();
+    if (q) {
+      list = list.filter((entry) => {
+        const name = latestChallenge(entry.challengeId)?.trainer.name ?? '';
+        return name.toLowerCase().includes(q);
+      });
+    }
     return sort === 'best' ? [...list].sort((a, b) => b.score - a.score) : list;
-  }, [entries, filter, sort]);
+  }, [entries, filter, tierFilter, flawlessOnly, sort, trainerQuery]);
   const stats = hallOfFameStats(entries ?? []);
 
   return (
@@ -281,6 +372,21 @@ function HallOfFameInner({ game }: { game: string }) {
         </div>
       ) : (
         <>
+          {copied ? (
+            <p className="summit-notice" role="status">
+              {copied}
+            </p>
+          ) : null}
+          <label className="summit-hof__search">
+            Trainer{' '}
+            <input
+              className="encore-focus-ring"
+              type="search"
+              value={trainerQuery}
+              placeholder="Search by trainer name"
+              onChange={(e) => setTrainerQuery(e.target.value)}
+            />
+          </label>
           <div className="summit-hof__controls">
             <div className="summit-hof__filters" role="group" aria-label="Show">
               {['all', ...challengeIds].map((id) => (
@@ -294,6 +400,34 @@ function HallOfFameInner({ game }: { game: string }) {
                   {id === 'all' ? 'All wins' : (latestChallenge(id)?.name ?? id)}
                 </button>
               ))}
+            </div>
+            <div className="summit-hof__filters" role="group" aria-label="Tier">
+              {(
+                [
+                  ['all', 'All tiers'],
+                  ['gold', 'Gold'],
+                  ['silver', 'Silver'],
+                  ['bronze', 'Bronze'],
+                ] as const
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  className="summit-hof__filter encore-focus-ring"
+                  aria-pressed={tierFilter === id}
+                  onClick={() => setTierFilter(id)}
+                >
+                  {label}
+                </button>
+              ))}
+              <button
+                type="button"
+                className="summit-hof__filter encore-focus-ring"
+                aria-pressed={flawlessOnly}
+                onClick={() => setFlawlessOnly((on) => !on)}
+              >
+                Flawless only
+              </button>
             </div>
             <label className="summit-hof__sort">
               Sort{' '}
@@ -309,7 +443,13 @@ function HallOfFameInner({ game }: { game: string }) {
           </div>
           <ol className="summit-hof__list">
             {shown.map((entry, index) => (
-              <TrophyCard key={entry.id} entry={entry} index={index} />
+              <TrophyCard
+                key={entry.id}
+                entry={entry}
+                index={index}
+                pageUrl={pageUrl}
+                onCopied={setCopied}
+              />
             ))}
           </ol>
         </>

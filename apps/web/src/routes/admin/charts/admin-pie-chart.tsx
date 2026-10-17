@@ -24,7 +24,13 @@ export function AdminPieChart({
       value: Number(r[valueKey] ?? 0),
     }))
     .filter((r) => r.value > 0);
-  if (!rows.length) return null;
+  if (!rows.length) {
+    return (
+      <AdminChartCard title={title} {...(caption ? { caption } : {})}>
+        <p className="admin-empty">No rows for this chart.</p>
+      </AdminChartCard>
+    );
+  }
 
   return (
     <AdminChartCard title={title} {...(caption ? { caption } : {})}>

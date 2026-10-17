@@ -5,6 +5,20 @@ import type { BillingEntitlement } from '@encore/shared';
 import { getAuthUser } from '../lib/auth.js';
 import { fetchEntitlement, openBillingPortal, startPremiumCheckout } from '../lib/billing-api.js';
 import { track } from '../lib/analytics.js';
+import {
+  BILLING_PORTAL_ERROR,
+  GENERATE_MORE_UNLOCKS,
+  SIGNED_OUT_PREMIUM,
+  trialDaysRemaining,
+  trialRemainingLabel,
+} from './account-day.js';
+
+function premiumTrialCopy(trialEndsAt: string): string {
+  const days = trialDaysRemaining(trialEndsAt, Date.now());
+  const until = new Date(trialEndsAt).toLocaleDateString();
+  if (days == null) return `trial ends ${until}`;
+  return `${trialRemainingLabel(days)} Ends ${until}.`;
+}
 
 export function PremiumPage() {
   const navigate = useNavigate();
@@ -12,10 +26,15 @@ export function PremiumPage() {
   const [entitlement, setEntitlement] = useState<BillingEntitlement | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [portalError, setPortalError] = useState<string | null>(null);
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const checkoutResult = params.get('checkout');
 
   useEffect(() => {
     void fetchEntitlement().then(setEntitlement);
+    void getAuthUser()
+      .then((user) => setSignedIn(Boolean(user)))
+      .catch(() => setSignedIn(false));
   }, [checkoutResult]);
 
   async function onStartTrial() {
@@ -39,11 +58,12 @@ export function PremiumPage() {
   async function onManage() {
     setBusy(true);
     setError(null);
+    setPortalError(null);
     try {
       const url = await openBillingPortal();
       window.location.href = url;
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Portal unavailable');
+    } catch {
+      setPortalError(BILLING_PORTAL_ERROR);
       setBusy(false);
     }
   }
@@ -72,6 +92,12 @@ export function PremiumPage() {
         </p>
       ) : null}
 
+      {signedIn === false ? (
+        <p className="premium-page__status encore-enter" role="status">
+          {SIGNED_OUT_PREMIUM}
+        </p>
+      ) : null}
+
       <ul className="premium-page__list encore-enter encore-enter-delay-2">
         <li>Unlimited Generate more / endless catalogue puzzles</li>
         <li>Skip the “clear all curated” grind for endless mode</li>
@@ -85,11 +111,10 @@ export function PremiumPage() {
       ) : entitled ? (
         <div className="premium-page__actions encore-enter encore-enter-delay-3">
           <p className="premium-page__status">
-            You are on Premium
             {entitlement?.status === 'trialing' && entitlement.trialEndsAt
-              ? ` - trial ends ${new Date(entitlement.trialEndsAt).toLocaleDateString()}`
-              : ''}
-            {entitlement?.cancelAtPeriodEnd ? ' (cancels at period end)' : ''}.
+              ? `You are on Premium. ${premiumTrialCopy(entitlement.trialEndsAt)}`
+              : 'You are on Premium.'}
+            {entitlement?.cancelAtPeriodEnd ? ' Cancels at period end.' : ''}
           </p>
           <button
             type="button"
@@ -102,6 +127,7 @@ export function PremiumPage() {
         </div>
       ) : (
         <div className="premium-page__actions encore-enter encore-enter-delay-3">
+          <p className="premium-page__status">{GENERATE_MORE_UNLOCKS}</p>
           <button
             type="button"
             className="premium-page__cta encore-focus-ring"
@@ -115,6 +141,22 @@ export function PremiumPage() {
           </p>
         </div>
       )}
+
+      {portalError ? (
+        <div className="premium-page__actions">
+          <p className="premium-page__error" role="alert">
+            {portalError}
+          </p>
+          <button
+            type="button"
+            className="premium-page__cta encore-focus-ring"
+            disabled={busy}
+            onClick={() => void onManage()}
+          >
+            Try again
+          </button>
+        </div>
+      ) : null}
 
       {error ? (
         <p className="premium-page__error" role="alert">

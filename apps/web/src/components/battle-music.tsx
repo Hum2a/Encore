@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import './battle-music.css';
 import { useLocation } from 'react-router-dom';
+import { summitMusicVolume, useSummitPrefs } from '../lib/game-prefs.js';
 
 /** Kept above the routes so a track continues between battles. */
 export function BattleMusic() {
   const { pathname } = useLocation();
+  const { prefs } = useSummitPrefs();
   const audio = useRef<HTMLAudioElement>(null);
   const [track, setTrack] = useState<{ url: string; name: string } | null>(null);
   const [error, setError] = useState(false);
   const inBattle = /^\/summit(?:-|\/|$)/.test(pathname);
+  const gain = summitMusicVolume(prefs);
   useEffect(() => {
     if (!track) return;
     return () => URL.revokeObjectURL(track.url);
@@ -16,6 +19,12 @@ export function BattleMusic() {
   useEffect(() => {
     if (!inBattle) audio.current?.pause();
   }, [inBattle]);
+  useEffect(() => {
+    const el = audio.current;
+    if (!el) return;
+    el.volume = gain;
+    el.muted = gain <= 0;
+  }, [gain]);
   return (
     <details className="battle-music" hidden={!inBattle}>
       <summary className="encore-focus-ring">Battle music{track ? `: ${track.name}` : ''}</summary>

@@ -13,6 +13,7 @@ export function AdminSummitDex() {
   const [rulesetFilter, setRulesetFilter] = useState('');
   const [typeFilter, setTypeFilter] = useState('');
   const [selected, setSelected] = useState<SummitDexSetEntry | null>(null);
+  const [jumped, setJumped] = useState<string | null>(null);
 
   useEffect(() => {
     void adminApi
@@ -98,15 +99,24 @@ export function AdminSummitDex() {
         className="admin-toolbar"
         onSubmit={(e) => {
           e.preventDefault();
+          const needle = q.trim().toLowerCase();
+          const hit = filtered.find((s) => s.species.toLowerCase().includes(needle)) ?? filtered[0];
+          if (!hit) return;
+          const key = `${hit.poolRef}:${hit.setId}`;
+          setJumped(key);
+          document.getElementById(`dex-${key}`)?.scrollIntoView({ block: 'center' });
         }}
       >
         <input
           type="search"
-          placeholder="Search species, move, ability…"
+          placeholder="Species name"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          aria-label="Search sets"
+          aria-label="Search species"
         />
+        <button type="submit" className="admin-btn encore-focus-ring">
+          Jump to species
+        </button>
         <select
           value={poolFilter}
           onChange={(e) => setPoolFilter(e.target.value)}
@@ -155,7 +165,11 @@ export function AdminSummitDex() {
               s.ruleset === 'gen3' ? { style: 'gen3' } : undefined,
             );
             return (
-              <li key={`${s.poolRef}:${s.setId}`}>
+              <li
+                key={`${s.poolRef}:${s.setId}`}
+                id={`dex-${s.poolRef}:${s.setId}`}
+                className={jumped === `${s.poolRef}:${s.setId}` ? 'admin-day-jumped' : undefined}
+              >
                 <button
                   type="button"
                   className="admin-feed__item admin-feed__item--clickable encore-focus-ring"

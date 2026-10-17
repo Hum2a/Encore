@@ -1,4 +1,4 @@
-/* Summit battle UI. Every colour, size and timing comes from --summit-* tokens (skins). */
+﻿/* Summit battle UI. Every colour, size and timing comes from --summit-* tokens (skins). */
 
 .summit-root {
   font-family: var(--summit-font-ui);
@@ -337,6 +337,7 @@
   gap: 0.5rem;
 }
 .summit-move {
+  position: relative;
   min-height: calc(var(--summit-target) + 0.6rem);
   padding: 0.5rem 0.75rem;
   border-radius: var(--summit-radius);
@@ -349,6 +350,15 @@
   gap: 0.2rem;
   font: inherit;
   cursor: pointer;
+}
+.summit-move__key {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--summit-muted);
+  font-variant-numeric: tabular-nums;
 }
 .summit-move:disabled {
   opacity: 0.45;
@@ -483,8 +493,31 @@
 .summit-result__actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem;
   margin-top: 1rem;
+}
+.summit-result__more {
+  margin: 0;
+}
+.summit-result__more > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.summit-result__more > summary::-webkit-details-marker {
+  display: none;
+}
+.summit-result__more-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.summit-result__vs-best {
+  margin: 0.75rem 0 0;
+  font-size: 0.92rem;
+  color: var(--encore-ink-muted, #5a6278);
+  line-height: 1.4;
 }
 
 /* Team cards */
@@ -678,6 +711,18 @@
 .summit-battle__controls {
   display: grid;
   gap: var(--summit-gap);
+}
+.summit-battle__switch-wrap {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: start;
+}
+.summit-switch-hint {
+  margin: 0;
+  max-width: 16rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--summit-muted);
 }
 @media (min-width: 48rem) {
   .summit-battle__controls {
@@ -1014,6 +1059,92 @@
 .summit-archive__day--void {
   color: var(--summit-muted);
 }
+.summit-archive__jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+.summit-archive__tier {
+  border: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  font-size: 0.9rem;
+}
+.summit-archive__tier legend {
+  font-weight: 600;
+  margin-right: 0.25rem;
+}
+
+.summit-practice-picker {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2.5rem;
+  display: grid;
+  gap: 1.25rem;
+}
+.summit-practice-picker__title {
+  font-family: var(--summit-font-display);
+  margin: 0;
+}
+.summit-practice-picker__lede {
+  margin: 0;
+  color: var(--summit-muted);
+}
+.summit-practice-picker__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.summit-practice-picker__card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--encore-radius-md, 12px);
+  border: 1px solid var(--summit-border);
+  text-decoration: none;
+  color: inherit;
+}
+.summit-practice-picker__card strong {
+  font-size: 1.05rem;
+}
+.summit-practice-picker__card span {
+  font-size: 0.9rem;
+  color: var(--summit-muted);
+}
+
+.summit-sandbox__saved {
+  margin-top: 1rem;
+}
+.summit-sandbox__saved-lede {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--summit-muted);
+}
+.summit-sandbox__saved-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+.summit-sandbox__saved-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.summit-sandbox__saved-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
 
 /* Notices and credits (hub "About Summit") */
 .summit-credits {
@@ -1244,6 +1375,39 @@
   color: #c9cee0;
   font-size: 0.82rem;
   line-height: 1.35;
+}
+.summit-hof-parade__plaque {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem 1.1rem;
+  margin: 0.15rem 0 0.25rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgb(244 196 74 / 0.45);
+  background: rgb(8 12 28 / 0.55);
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+.summit-hof-parade__plaque div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+.summit-hof-parade__plaque dt {
+  margin: 0;
+  color: var(--hof-gold);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.62rem;
+}
+.summit-hof-parade__plaque dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--hof-ink);
 }
 .summit-hof-parade__line {
   display: flex;
@@ -1753,6 +1917,10 @@
   font-size: 0.78rem;
   color: #4a5163;
 }
+.summit-trophy__share {
+  margin-left: auto;
+  font-size: 0.85rem;
+}
 .summit-trophy__beaten img {
   width: 28px;
   height: 28px;
@@ -1820,6 +1988,54 @@
 }
 .summit-draft__detail {
   font-size: 0.78rem;
+  color: var(--summit-muted);
+}
+.summit-draft__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: flex-end;
+}
+.summit-draft__filter {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.summit-draft__filter select {
+  min-height: var(--summit-target);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--summit-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+  font: inherit;
+}
+.summit-draft__meta {
+  font-size: 0.75rem;
+  color: var(--summit-muted);
+}
+.summit-draft__empty {
+  margin: 0;
+  color: var(--summit-muted);
+}
+.summit-draft__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.summit-button--ready {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+.summit-prebattle__start {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.summit-prebattle__engine-ready {
+  font-size: 0.85rem;
+  font-weight: 600;
   color: var(--summit-muted);
 }
 
@@ -2102,6 +2318,12 @@
 }
 
 /* Badges and the challenge list on the hub (S12) */
+.summit-badges__next {
+  margin: 0.65rem 0 0.75rem;
+  font-size: 0.92rem;
+  color: var(--summit-muted);
+  line-height: 1.45;
+}
 .summit-badges__list,
 .summit-hub__challenges {
   display: grid;
@@ -2149,6 +2371,52 @@
   font-size: 0.85rem;
   color: var(--summit-muted);
 }
+.summit-hub__dashboard {
+  margin-bottom: 1rem;
+}
+.summit-hub__dashboard-title {
+  font-family: var(--encore-font-display);
+  font-size: 1.35rem;
+  margin: 0 0 0.35rem;
+}
+.summit-hub__dashboard-lede {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  color: var(--summit-muted);
+}
+.summit-hub__challenge-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.summit-hub__challenge--current {
+  border-color: color-mix(
+    in srgb,
+    var(--summit-hub-tint, var(--summit-accent)) 55%,
+    var(--summit-accent)
+  );
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--summit-accent) 25%, transparent);
+}
+.summit-hub__challenge-status {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--summit-muted);
+}
+.summit-hub__challenge-status--in-progress {
+  color: var(--summit-accent);
+}
+.summit-hub__challenge-status--done {
+  color: var(--summit-pip-standing);
+}
+.summit-settings__tier-note {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--encore-text-muted, #5a6270);
+}
 .summit-result__badges {
   margin: 0 0 0.5rem;
   font-weight: 700;
@@ -2160,8 +2428,90 @@
   cursor: pointer;
 }
 .summit-speed {
-  min-width: 4.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 4.75rem;
   font-variant-numeric: tabular-nums;
+}
+.summit-speed__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--summit-surface-raised, rgba(0, 0, 0, 0.06));
+}
+.summit-speed--turbo .summit-speed__mark {
+  background: var(--encore-accent-soft, rgba(180, 83, 9, 0.15));
+  color: var(--encore-accent, #b45309);
+}
+.summit-speed--turbo .summit-speed__name {
+  font-weight: 700;
+}
+.summit-notice--lock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+.summit-notice--lock p {
+  margin: 0;
+  flex: 1 1 12rem;
+}
+.summit-settings__volume label {
+  display: block;
+  margin: 0.5rem 0;
+}
+.summit-settings__tests,
+.summit-settings__data-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+.summit-settings__import input[type='file'] {
+  font-size: 0.875rem;
+}
+.summit-settings__blurb,
+.summit-settings__status {
+  margin-top: 0.75rem;
+}
+.summit-settings__blurb p {
+  margin: 0 0 0.5rem;
+}
+.summit-coach__tip {
+  margin: 0 0 0.65rem;
+  font-size: 0.925rem;
+}
+.summit-link-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+.summit-result__void-steps {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  text-align: left;
+}
+.summit-result__sound-prompt {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--summit-surface-raised, rgba(0, 0, 0, 0.04));
+}
+.summit-result__sound-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
 }
 .summit-board[data-speed='fast'] {
   --summit-hp-drain: 320ms;
@@ -2400,9 +2750,15 @@
   max-width: 40rem;
   color: var(--summit-muted);
 }
+.summit-dex__sync {
+  margin: 0;
+  max-width: 40rem;
+  font-size: 0.92rem;
+  color: var(--summit-muted);
+}
 .summit-dex__stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
   gap: 0.5rem;
   width: min(100%, 36rem);
   margin: 0;
@@ -2597,4 +2953,949 @@
 }
 .summit-stat-changes__down {
   color: var(--encore-danger, #ad3030);
+}
+
+/* Wave 2 BattleDeep: move chips, field row, switch UX */
+.summit-move__forecast {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--summit-muted);
+  font-variant-numeric: tabular-nums;
+}
+.summit-move__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.summit-move__chip {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 0.1rem 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--summit-border);
+  background: var(--summit-surface-raised);
+}
+.summit-move__chip--stab {
+  color: var(--summit-accent);
+  border-color: color-mix(in srgb, var(--summit-accent) 35%, var(--summit-border));
+}
+.summit-move__chip--super {
+  color: var(--summit-hp-high);
+  border-color: color-mix(in srgb, var(--summit-hp-high) 35%, var(--summit-border));
+}
+.summit-move__chip--weak,
+.summit-move__chip--none {
+  color: var(--summit-danger);
+  border-color: color-mix(in srgb, var(--summit-danger) 35%, var(--summit-border));
+}
+.summit-field-chips {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.35rem 0;
+  margin: 0 0 0.35rem;
+  background: color-mix(in srgb, var(--encore-surface) 92%, transparent);
+  backdrop-filter: blur(6px);
+}
+.summit-field-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--summit-border);
+  background: var(--summit-surface-raised);
+  color: var(--summit-ink);
+}
+.summit-field-chip--weather {
+  border-color: color-mix(in srgb, var(--summit-accent) 40%, var(--summit-border));
+}
+.summit-field-chip--screen {
+  border-color: color-mix(in srgb, var(--summit-muted) 50%, var(--summit-border));
+}
+.summit-field-chip--status {
+  border-color: color-mix(in srgb, var(--summit-danger) 35%, var(--summit-border));
+}
+.summit-speed-note {
+  margin: 0 0 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--summit-radius);
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: var(--summit-surface-raised);
+  border: 1px solid var(--summit-border);
+}
+.summit-speed-note--fast {
+  color: var(--encore-success, #227044);
+}
+.summit-speed-note--slow {
+  color: var(--summit-danger);
+}
+.summit-speed-note--tie {
+  color: var(--summit-muted);
+}
+.summit-switch__row--fainted {
+  opacity: 0.72;
+}
+.summit-switch__row--fainted .summit-switch__option:not(:disabled) {
+  opacity: 1;
+}
+.summit-switch__row--fainted .summit-switch__hp {
+  color: var(--summit-danger);
+  font-weight: 700;
+}
+
+/* Wave 3 DelightRemain (Z01 Z03 B10 R03-R05 R08 S07 X06) */
+.summit-delight-textbox-wrap {
+  display: grid;
+  gap: 0.35rem;
+}
+.summit-delight-dense {
+  margin: 0;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--summit-radius, 8px);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--summit-muted);
+  background: var(--summit-surface-raised, #eef2f8);
+  border: 1px solid var(--summit-border);
+}
+.summit-delight-textbox--typing .summit-textbox__text::after {
+  content: '';
+  display: inline-block;
+  width: 0.45ch;
+  margin-left: 0.1ch;
+  border-right: 2px solid currentColor;
+  animation: summit-delight-caret 0.9s step-end infinite;
+}
+.summit-delight-sprite {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.summit-delight-sprite--shake {
+  animation: summit-delight-shake 0.55s ease;
+}
+.summit-delight-sprite--lead .summit-delight-crown {
+  position: absolute;
+  top: -0.35rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.95rem;
+  line-height: 1;
+  color: #c9a227;
+  text-shadow: 0 1px 0 #fff8;
+  pointer-events: none;
+}
+.summit-delight-verified {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+  color: #065f46;
+  background: #d1fae5;
+  border: 1px solid #6ee7b7;
+}
+.summit-share-options,
+.summit-share-challenge {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem;
+  border-radius: var(--summit-radius, 8px);
+  border: 1px solid var(--summit-border);
+  background: var(--summit-surface-raised, #f8fafc);
+}
+.summit-share-options__fields {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.summit-share-options__hint,
+.summit-share-challenge__preview {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--summit-muted);
+}
+.summit-share-challenge__label {
+  margin: 0 0 0.4rem;
+  font-weight: 700;
+}
+.summit-share-challenge__beat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+.summit-share-challenge__beat input {
+  width: 5.5rem;
+}
+.summit-delight-carousel {
+  margin: 0.85rem 0 0;
+}
+.summit-delight-carousel__title {
+  margin: 0 0 0.45rem;
+  font-weight: 700;
+}
+.summit-delight-carousel__list {
+  display: flex;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.summit-delight-carousel__card {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 11rem;
+  max-width: 14rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--summit-radius, 8px);
+  border: 1px solid var(--summit-border);
+  background: var(--summit-surface, #fff);
+  text-decoration: none;
+  color: inherit;
+  scroll-snap-align: start;
+}
+.summit-delight-carousel__card span {
+  font-size: 0.85rem;
+  color: var(--summit-muted);
+}
+.summit-delight-friends-empty {
+  margin: 1rem 0;
+  padding: 1rem 1.1rem;
+  border-radius: var(--summit-radius, 8px);
+  border: 1px solid var(--summit-border);
+  background: var(--summit-surface-raised, #f8fafc);
+}
+.summit-delight-friends-empty__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--encore-font-display, Georgia, serif);
+  font-size: 1.25rem;
+}
+.summit-delight-friends-empty__steps {
+  margin: 0.5rem 0 0.75rem;
+  padding-left: 1.2rem;
+}
+@keyframes summit-delight-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-3px) rotate(-2deg);
+  }
+  40% {
+    transform: translateX(3px) rotate(2deg);
+  }
+  60% {
+    transform: translateX(-2px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+@keyframes summit-delight-caret {
+  50% {
+    border-color: transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .summit-delight-sprite--shake,
+  .summit-delight-textbox--typing .summit-textbox__text::after {
+    animation: none;
+  }
+}
+/* ==========================================================================
+   Wave 3 A11yLayout (M01-M04, M06, M07) - APPEND ONLY
+   Prefixed: .summit-a11y-* / .summit-log-drawer-* / .summit-touch-*
+   ========================================================================== */
+
+/* M03: reserve stage + control height while engine / sprites load */
+.summit-a11y-skeleton {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+}
+.summit-a11y-skeleton__stage {
+  aspect-ratio: var(--summit-stage-ratio, 16 / 10);
+  min-height: 11rem;
+  border-radius: var(--summit-radius);
+  background: linear-gradient(
+    110deg,
+    var(--summit-surface-raised) 0%,
+    var(--summit-surface) 40%,
+    var(--summit-surface-raised) 80%
+  );
+  background-size: 200% 100%;
+}
+.summit-a11y-skeleton__controls {
+  min-height: 9.5rem;
+  border-radius: var(--summit-radius);
+  background: var(--summit-surface-raised);
+  border: 1px dashed var(--summit-border);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .summit-a11y-skeleton__stage {
+    animation: summit-a11y-shimmer 1.4s ease-in-out infinite;
+  }
+}
+@keyframes summit-a11y-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* M01: battle log drawer below the side-log breakpoint */
+.summit-log-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  align-items: end;
+  background: color-mix(in srgb, var(--encore-ink, #1a1a1a) 35%, transparent);
+  padding: 0;
+}
+.summit-log-drawer {
+  max-height: min(72vh, 36rem);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0.85rem 1rem 1.1rem;
+  border-radius: var(--summit-radius) var(--summit-radius) 0 0;
+  background: var(--summit-surface, var(--encore-surface));
+  border: 1px solid var(--summit-border);
+  border-bottom: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.65rem;
+  box-shadow: 0 -8px 28px rgb(0 0 0 / 0.18);
+}
+.summit-log-drawer__header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem 0.75rem;
+  align-items: start;
+}
+.summit-log-drawer__title {
+  margin: 0;
+  font-family: var(--encore-font-display, var(--summit-font-display));
+  font-size: 1.15rem;
+}
+.summit-log-drawer__meta {
+  margin: 0;
+  grid-column: 1;
+  color: var(--summit-muted);
+  font-size: 0.88rem;
+}
+.summit-log-drawer__header .summit-button {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+.summit-log-drawer__turns {
+  max-height: none;
+  overflow: auto;
+  padding-bottom: 0.25rem;
+}
+@media (min-width: 40rem) {
+  .summit-log-drawer-backdrop {
+    align-items: center;
+    justify-items: center;
+    padding: 1.25rem;
+  }
+  .summit-log-drawer {
+    max-width: 28rem;
+    border-radius: var(--summit-radius);
+    border-bottom: 1px solid var(--summit-border);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .summit-log-drawer {
+    animation: summit-log-drawer-enter 180ms ease-out;
+  }
+}
+@keyframes summit-log-drawer-enter {
+  from {
+    transform: translateY(0.75rem);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* M02: larger move targets + sticky action row on short phones */
+@media (max-height: 48rem) {
+  .summit-touch-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    padding: 0.45rem 0 0.15rem;
+    margin: 0 -0.15rem;
+    background: color-mix(in srgb, var(--encore-surface, #fff) 94%, transparent);
+    backdrop-filter: blur(6px);
+  }
+  .summit-touch-moves .summit-touch-move,
+  .summit-touch-move {
+    min-height: max(3.25rem, calc(var(--summit-target, 44px) + 1rem));
+    padding: 0.65rem 0.75rem;
+  }
+  .summit-touch-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    padding-top: 0.35rem;
+    background: color-mix(in srgb, var(--encore-surface, #fff) 94%, transparent);
+  }
+}
+@media (max-width: 40rem) and (max-height: 52rem) {
+  .summit-touch-moves {
+    gap: 0.65rem;
+  }
+  .summit-touch-moves .summit-touch-move {
+    min-height: 3.5rem;
+  }
+}
+
+/* M06: colorblind-safe type patterns (hue + hatch) */
+.summit-a11y-type {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  gap: 0.25rem;
+}
+.summit-a11y-type__pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.28;
+  pointer-events: none;
+  z-index: 0;
+}
+.summit-a11y-type__label {
+  position: relative;
+  z-index: 1;
+}
+.summit-a11y-type--normal .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(90deg, transparent 0 3px, rgb(255 255 255 / 0.45) 3px 4px);
+}
+.summit-a11y-type--fire .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(45deg, transparent 0 4px, rgb(255 255 255 / 0.5) 4px 5px);
+}
+.summit-a11y-type--water .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgb(255 255 255 / 0.45) 3px 4px);
+}
+.summit-a11y-type--electric .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(-45deg, transparent 0 5px, rgb(0 0 0 / 0.28) 5px 6px);
+}
+.summit-a11y-type--grass .summit-a11y-type__pattern {
+  background: radial-gradient(circle at 2px 2px, rgb(255 255 255 / 0.55) 1.1px, transparent 1.3px);
+  background-size: 5px 5px;
+}
+.summit-a11y-type--ice .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(135deg, transparent 0 6px, rgb(255 255 255 / 0.5) 6px 7px);
+}
+.summit-a11y-type--fighting .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(90deg, transparent 0 2px, rgb(0 0 0 / 0.3) 2px 3px);
+}
+.summit-a11y-type--poison .summit-a11y-type__pattern {
+  background: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.5) 1px, transparent 1.2px);
+  background-size: 4px 4px;
+}
+.summit-a11y-type--ground .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(0deg, transparent 0 2px, rgb(0 0 0 / 0.25) 2px 3px);
+}
+.summit-a11y-type--flying .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(25deg, transparent 0 5px, rgb(255 255 255 / 0.45) 5px 6px);
+}
+.summit-a11y-type--psychic .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(-25deg, transparent 0 4px, rgb(255 255 255 / 0.45) 4px 5px);
+}
+.summit-a11y-type--bug .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(60deg, transparent 0 3px, rgb(0 0 0 / 0.28) 3px 4px);
+}
+.summit-a11y-type--rock .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 4px,
+    rgb(255 255 255 / 0.35) 4px 5px,
+    transparent 5px 8px,
+    rgb(0 0 0 / 0.25) 8px 9px
+  );
+}
+.summit-a11y-type--ghost .summit-a11y-type__pattern {
+  background: radial-gradient(ellipse at 30% 40%, rgb(255 255 255 / 0.35), transparent 55%);
+}
+.summit-a11y-type--dragon .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(
+    45deg,
+    transparent 0 3px,
+    rgb(255 255 255 / 0.4) 3px 4px,
+    transparent 4px 7px,
+    rgb(0 0 0 / 0.25) 7px 8px
+  );
+}
+.summit-a11y-type--dark .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(90deg, transparent 0 5px, rgb(255 255 255 / 0.22) 5px 6px);
+}
+.summit-a11y-type--steel .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(0deg, transparent 0 1px, rgb(255 255 255 / 0.4) 1px 2px);
+}
+.summit-a11y-type--fairy .summit-a11y-type__pattern {
+  background: radial-gradient(circle at 2px 2px, rgb(255 255 255 / 0.55) 1px, transparent 1.4px);
+  background-size: 6px 6px;
+}
+.summit-a11y-type--unknown .summit-a11y-type__pattern {
+  background: repeating-linear-gradient(45deg, transparent 0 6px, rgb(255 255 255 / 0.35) 6px 7px);
+}
+
+/* M06: effectiveness marks (shape + hue) */
+.summit-a11y-eff {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+.summit-a11y-eff__mark {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+}
+.summit-a11y-eff--super .summit-a11y-eff__mark {
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.summit-a11y-eff--weak .summit-a11y-eff__mark {
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.summit-a11y-eff--none .summit-a11y-eff__mark {
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+}
+.summit-a11y-eff--normal .summit-a11y-eff__mark {
+  background: currentColor;
+  border-radius: 1px;
+}
+.summit-a11y-eff--stab .summit-a11y-eff__mark {
+  display: none;
+}
+.summit-moveinfo__effect.summit-a11y-eff {
+  gap: 0.35rem;
+}
+
+/* M07 live region is visually hidden via .summit-visually-hidden */
+/* Wave 3 Rules: rule cards, glossary, lead hints, shiny banner (C01-C05, H04, H09, P01/P02/P05/P07) */
+.summit-rule-glance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0;
+}
+.summit-rule-glance--compact {
+  margin: 0.35rem 0;
+}
+.summit-rule-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--summit-border);
+  background: var(--summit-surface-raised);
+  color: var(--summit-ink);
+}
+.summit-rule-cards {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0 0 1rem;
+}
+.summit-rule-card {
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--summit-radius);
+  border: 1px solid var(--summit-border);
+  background: color-mix(in srgb, var(--summit-surface-raised) 88%, var(--summit-accent) 12%);
+}
+.summit-rule-card__title {
+  margin: 0 0 0.35rem;
+  font-family: var(--encore-font-display, Fraunces, Georgia, serif);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.summit-rule-card__bullets {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+  color: var(--summit-muted);
+}
+.summit-rule-card__bullets li + li {
+  margin-top: 0.2rem;
+}
+.summit-rule-preamble {
+  margin-bottom: 0.75rem;
+}
+.summit-rule-shiny {
+  margin: 0 0 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--summit-radius);
+  border: 2px solid color-mix(in srgb, #c9a227 55%, var(--summit-border));
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, #f7e7a3 35%, var(--summit-surface-raised)),
+    var(--summit-surface-raised) 60%
+  );
+  box-shadow: 0 0 0 1px color-mix(in srgb, #c9a227 25%, transparent);
+}
+.summit-rule-shiny__title {
+  margin: 0 0 0.2rem;
+  font-family: var(--encore-font-display, Fraunces, Georgia, serif);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #7a5b00;
+}
+.summit-rule-shiny__body {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--summit-ink);
+}
+.summit-rule-lead-hint {
+  margin: 0 0 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--summit-radius);
+  border: 1px dashed var(--summit-border);
+  background: var(--summit-surface-raised);
+  font-size: 0.9rem;
+}
+.summit-rule-lead-hint--same {
+  border-style: solid;
+}
+.summit-rule-coverage {
+  margin: 0 0 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--summit-radius);
+  border: 1px solid var(--summit-border);
+  background: var(--summit-surface-raised);
+  font-size: 0.88rem;
+}
+.summit-rule-coverage p {
+  margin: 0;
+}
+.summit-rule-coverage p + p {
+  margin-top: 0.25rem;
+}
+.summit-rule-offday__reason {
+  margin: 0;
+  font-weight: 600;
+}
+.summit-rule-offday__lede {
+  margin: 0;
+  color: var(--summit-muted, var(--encore-muted));
+}
+.summit-rule-offday__dates {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+.summit-rule-offday__utc {
+  color: var(--summit-muted, var(--encore-muted));
+  font-size: 0.85em;
+}
+.summit-glossary {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+.summit-glossary__trigger {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.summit-glossary__panel {
+  display: block;
+  max-width: 22rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--summit-radius);
+  border: 1px solid var(--summit-border);
+  background: var(--encore-surface, #fff);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--summit-muted);
+}
+/* G02 / G01: long-battle and gauntlet replay paste / load */
+.summit-replay-load {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 0.5rem 0 1.5rem;
+}
+.summit-replay-load__lede {
+  margin: 0;
+  color: var(--summit-muted);
+  line-height: 1.45;
+}
+.summit-replay-load__label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.summit-replay-load__paste {
+  width: 100%;
+  min-height: 8rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--summit-border);
+  border-radius: var(--summit-radius);
+  background: var(--summit-surface-raised);
+  color: var(--summit-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  resize: vertical;
+}
+.summit-replay-load__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.summit-replay-load__file {
+  cursor: pointer;
+}
+
+/* SU11: low HP pulse, static outline when motion is reduced */
+.summit-hpbar__fill--low {
+  animation: summit-hp-low-pulse 1.1s ease-in-out infinite;
+}
+@keyframes summit-hp-low-pulse {
+  50% {
+    filter: brightness(1.35);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .summit-hpbar__fill--low {
+    animation: none;
+    outline: 2px solid var(--summit-hp-low);
+    outline-offset: -2px;
+  }
+}
+
+.summit-battle--compact {
+  --summit-gap: 0.35rem;
+}
+.summit-battle--compact .summit-hpbox {
+  padding: 0.2rem 0.4rem;
+  font-size: 0.85rem;
+}
+.summit-battle--compact .summit-textbox {
+  min-height: 3.2rem;
+  padding: 0.45rem 2.4rem 0.45rem 0.65rem;
+}
+
+.summit-move-glossary,
+.summit-field-chip__rule,
+.summit-switch__resist {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: var(--summit-muted);
+}
+.summit-field-chip--button {
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+}
+.summit-pip--button {
+  padding: 0;
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  background-clip: content-box;
+  padding: 14px;
+}
+.summit-switch__sort,
+.summit-log-tools__filters,
+.summit-draft__tabs,
+.summit-draft__typekeys,
+.summit-lead-compare__picks,
+.summit-hub__layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+.summit-draft__typekey {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.15rem;
+  border: 1px solid var(--summit-border);
+  border-radius: var(--summit-radius);
+  background: var(--summit-surface);
+  cursor: pointer;
+}
+.summit-draft__typekey[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--summit-accent);
+}
+.summit-draft__coverage-gaps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.summit-lead-compare {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+.summit-lead-compare__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.summit-lead-compare__card {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.6rem;
+  border: 1px solid var(--summit-border);
+  border-radius: var(--summit-radius);
+  background: var(--summit-surface);
+  font-size: 0.85rem;
+}
+.summit-hub--season-spring {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #d9ead3 55%, transparent),
+    transparent 8rem
+  );
+}
+.summit-hub--season-summer {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #ffe8a3 45%, transparent),
+    transparent 8rem
+  );
+}
+.summit-hub--season-autumn {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #f3d2b3 50%, transparent),
+    transparent 8rem
+  );
+}
+.summit-hub--season-winter {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #d5e4f2 55%, transparent),
+    transparent 8rem
+  );
+}
+.summit-month-wrap {
+  margin: 0 0 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--summit-border);
+  border-radius: var(--summit-radius);
+  background: var(--summit-surface-raised);
+}
+.summit-month-wrap__title {
+  margin: 0 0 0.2rem;
+  font-size: 0.95rem;
+}
+.summit-month-wrap p {
+  margin: 0;
+  color: var(--summit-muted);
+  font-size: 0.9rem;
+}
+.summit-dex__open {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.summit-hof__search {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+.summit-hof__search input {
+  min-height: 44px;
+  flex: 1;
+  padding: 0 0.6rem;
+  border: 1px solid var(--summit-border);
+  border-radius: var(--summit-radius);
+  font: inherit;
+}
+.summit-hub__challenge-wrap--pinned .summit-hub__challenge {
+  border-color: var(--summit-accent);
+}
+.summit-sandbox__totals {
+  font-size: 0.82rem;
+  color: var(--summit-muted);
+}
+
+/* Still frame while a stage sprite loads: same sky the stage already paints. */
+.summit-stage__foe .summit-sprite,
+.summit-stage__ally .summit-sprite {
+  background-color: var(--summit-stage-sky);
+}
+
+.summit-a11y-skeleton__stage {
+  background: linear-gradient(var(--summit-stage-sky), var(--summit-stage-horizon));
+  background-size: auto;
+}
+
+@media (max-width: 22rem) {
+  .summit-archive {
+    padding-inline: 0.35rem;
+    overflow-x: clip;
+  }
+
+  .summit-archive__grid {
+    width: 100%;
+    border-spacing: 1px;
+    table-layout: fixed;
+  }
+
+  .summit-archive__day {
+    min-width: 0;
+    min-height: 44px;
+    padding: 0;
+    font-size: 0.7rem;
+  }
+}
+
+button.summit-archive__day {
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
 }

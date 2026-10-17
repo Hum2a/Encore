@@ -50,6 +50,27 @@ export type StitchPathStyle = z.infer<typeof stitchPathStyleSchema>;
 export type ZipTone = z.infer<typeof zipToneSchema>;
 export type ZipPresetId = Exclude<z.infer<typeof zipPresetSchema>, 'custom'>;
 
+/**
+ * ST14 path thickness. Stored as the existing `pathWidth` (4-12).
+ * small / medium / large are the named steps; other widths stay valid.
+ */
+export const STITCH_PATH_THICKNESS = {
+  small: 4,
+  medium: 6,
+  large: 10,
+} as const;
+export type StitchPathThickness = keyof typeof STITCH_PATH_THICKNESS;
+
+export function stitchPathThicknessForWidth(pathWidth: number): StitchPathThickness {
+  if (pathWidth <= 5) return 'small';
+  if (pathWidth >= 9) return 'large';
+  return 'medium';
+}
+
+export function stitchPathWidthForThickness(thickness: StitchPathThickness): number {
+  return STITCH_PATH_THICKNESS[thickness];
+}
+
 export const ZIP_PREFS_DEFAULTS: ZipPrefs = {
   preset: 'default',
   pathColor: '#0f1219',
@@ -286,6 +307,37 @@ export function glyphShellDataAttrs(prefs: ZipPrefs): Record<string, string> {
   };
 }
 
+/** U07: first-run Glyph Duo teach moment (dismissed once). */
+export const GLYPH_DUO_TUTORIAL_KEY = 'encore:glyph-duo-tutorial';
+
+export function isGlyphDuoTutorialDismissed(): boolean {
+  try {
+    return localStorage.getItem(GLYPH_DUO_TUTORIAL_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function dismissGlyphDuoTutorial(): void {
+  try {
+    localStorage.setItem(GLYPH_DUO_TUTORIAL_KEY, '1');
+  } catch {
+    // ignore quota / private mode
+  }
+}
+
+/** Whether the Duo first-run tip should open for this board state. */
+export function shouldShowGlyphDuoTutorial(opts: {
+  gameId?: string | undefined;
+  boardCount: number;
+  dismissed: boolean;
+  status: string;
+  guessCount: number;
+}): boolean {
+  const isDuo = opts.gameId === 'glyph-duo' || (opts.gameId == null && opts.boardCount === 2);
+  return isDuo && !opts.dismissed && opts.status === 'playing' && opts.guessCount === 0;
+}
+
 export function useGamePrefs(gameId: string): {
   prefs: ZipPrefs;
   setPrefs: (next: ZipPrefs) => void;
@@ -365,16 +417,55 @@ export function useGamePrefs(gameId: string): {
 export const SUMMIT_PREFS_KEY = 'encore:summit-prefs';
 export const SUMMIT_PREFS_EVENT = 'encore:summit-prefs';
 
+/** Named collapsible panels whose open/closed state is remembered (B06). */
+export const SUMMIT_COLLAPSE_IDS = [
+  'battleLog',
+  'coach',
+  'foePreview',
+  'moveDetails',
+  'speedCheck',
+  'statChanges',
+  'teamRemaining',
+] as const;
+export type SummitCollapseId = (typeof SUMMIT_COLLAPSE_IDS)[number];
+
+const collapseOpenSchema = z
+  .record(z.string(), z.boolean())
+  .default({})
+  .transform((raw) => {
+    const out: Partial<Record<SummitCollapseId, boolean>> = {};
+    for (const id of SUMMIT_COLLAPSE_IDS) {
+      if (typeof raw[id] === 'boolean') out[id] = raw[id];
+    }
+    return out;
+  });
+
+const volumeSchema = z.number().min(0).max(1).default(0.7);
+
 export const summitPrefsSchema = z.object({
   /** How long each battle message stays before auto-advancing. */
   textSpeed: z.enum(['normal', 'fast', 'turbo']).default('normal'),
   autoAdvance: z.boolean().default(true),
+  /** Show the full message line at once (no typewriter), even at 1x (Z01). */
+  instantText: z.boolean().default(false),
   /** HP bar and sprite animations (always off under prefers-reduced-motion). */
   animations: z.boolean().default(true),
   /** Expected damage range % on the move info panel. */
   damageRanges: z.boolean().default(true),
   sound: z.boolean().default(false),
   haptics: z.boolean().default(true),
+  /** Battle music volume when a track is selected (S02). */
+  musicVolume: volumeSchema,
+  /** Battle SFX volume when sound is on (S02). */
+  sfxVolume: volumeSchema,
+  /** True after the post-win "enable sound?" tip is dismissed (B04). */
+  soundPromptDismissed: z.boolean().default(false),
+  /** True after the one-time coach cost tip is dismissed (S04). */
+  coachTipDismissed: z.boolean().default(false),
+  /** True after the first-time tier blurb is dismissed (S08). */
+  tierBlurbSeen: z.boolean().default(false),
+  /** Remembered open/closed state for named collapsible panels (B06). */
+  collapseOpen: collapseOpenSchema,
   skin: z
     .string()
     .regex(/^[a-z0-9-]+$/)
@@ -415,6 +506,39 @@ export function saveSummitPrefs(prefs: SummitPrefs): void {
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent(SUMMIT_PREFS_EVENT, { detail: parsed }));
   }
+}
+
+/** Reset Summit prefs to defaults (S03). */
+export function resetSummitPrefs(): SummitPrefs {
+  const next = { ...SUMMIT_PREFS_DEFAULTS };
+  saveSummitPrefs(next);
+  return next;
+}
+
+/** Export current Summit prefs as JSON text (S03). */
+export function exportSummitPrefsJson(prefs: SummitPrefs = loadSummitPrefs()): string {
+  return `${JSON.stringify(parseSummitPrefs(prefs), null, 2)}\n`;
+}
+
+/** Import Summit prefs from JSON text; invalid payloads return null (S03). */
+export function importSummitPrefsJson(text: string): SummitPrefs | null {
+  try {
+    const parsed = parseSummitPrefs(JSON.parse(text) as unknown);
+    saveSummitPrefs(parsed);
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+/** Read a remembered collapse open flag; undefined means use the UI default (B06). */
+export function collapseOpenPref(prefs: SummitPrefs, id: SummitCollapseId): boolean | undefined {
+  return prefs.collapseOpen[id];
+}
+
+/** Battle music gain for `<audio>` (S01 hook; bundled track will use the same helper). */
+export function summitMusicVolume(prefs: Pick<SummitPrefs, 'musicVolume'>): number {
+  return Math.min(1, Math.max(0, prefs.musicVolume));
 }
 
 export function useSummitPrefs(): {

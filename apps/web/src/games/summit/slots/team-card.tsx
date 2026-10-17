@@ -1,4 +1,5 @@
 import { STAT_IDS, statLabel, type CompiledSet } from '@encore/game-summit';
+import { GlossaryPop } from '../glossary-pop.js';
 import { Sprite } from './sprite.js';
 import { CategoryBadge, TypeBadge } from './type-badge.js';
 
@@ -62,18 +63,22 @@ export function TeamCard({
             <div>
               <dt>Ability</dt>
               <dd>
-                <strong>{set.ability.name}</strong>
-                {compact ? null : <span>{describe('abilities', set.ability.id)}</span>}
+                <GlossaryPop
+                  kind="ability"
+                  label={set.ability.name}
+                  body={describe('abilities', set.ability.id)}
+                />
               </dd>
             </div>
             <div>
               <dt>Item</dt>
               <dd>
                 {set.item ? (
-                  <>
-                    <strong>{set.item.name}</strong>
-                    {compact ? null : <span>{describe('items', set.item.id)}</span>}
-                  </>
+                  <GlossaryPop
+                    kind="item"
+                    label={set.item.name}
+                    body={describe('items', set.item.id)}
+                  />
                 ) : (
                   'None'
                 )}

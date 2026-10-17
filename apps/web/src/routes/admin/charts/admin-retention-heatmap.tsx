@@ -24,7 +24,13 @@ export function AdminRetentionHeatmap({
     return { cohortIds, maxOffset, maxVisitors, matrix };
   }, [cohorts]);
 
-  if (!cohortIds.length) return null;
+  if (!cohortIds.length) {
+    return (
+      <AdminChartCard title={title} {...(caption ? { caption } : {})}>
+        <p className="admin-empty">No rows for this chart.</p>
+      </AdminChartCard>
+    );
+  }
 
   const offsets = Array.from({ length: maxOffset + 1 }, (_, i) => i);
 

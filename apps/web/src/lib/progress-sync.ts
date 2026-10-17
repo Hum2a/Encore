@@ -58,6 +58,25 @@ const GAMES = [
 ] as const;
 
 const LAST_USER_KEY = 'encore:last-user-id';
+const LAST_SYNC_AT_KEY = 'encore:progress-last-sync-at';
+
+function markProgressSynced(): void {
+  try {
+    localStorage.setItem(LAST_SYNC_AT_KEY, new Date().toISOString());
+  } catch {
+    /* ignore */
+  }
+}
+
+/** ISO time of the last successful account progress sync on this device. */
+export function getLastProgressSyncAt(): string | null {
+  try {
+    const raw = localStorage.getItem(LAST_SYNC_AT_KEY);
+    return raw && raw.length ? raw : null;
+  } catch {
+    return null;
+  }
+}
 
 /** Listeners notified after IDB is hydrated from the server. */
 const epochListeners = new Set<() => void>();
@@ -206,6 +225,7 @@ async function applyProgressSnapshot(snapshot: ProgressSnapshot): Promise<void> 
     if (!isPersistedPlayState(ps.payload)) continue;
     await savePlayState(ps.storageKey, ps.payload);
   }
+  markProgressSynced();
   bumpProgressEpoch();
 }
 

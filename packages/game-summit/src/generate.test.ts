@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { decodeSummit, encodeSummit } from './encode.js';
 import {
   generateSummit,
+  generateSummitPractice,
   MAX_FAIR_DAY_ATTEMPTS,
   puzzleContext,
   resolveChallengeVersion,
@@ -131,5 +132,17 @@ describe('challenge versions', () => {
     expect(old.contentVersion).toBe(1);
     expect(decodeSummit(content, encodeSummit(old))).toEqual(old);
     expect(puzzleContext(content, old).challenge.version).toBe(1);
+  });
+});
+
+describe('generateSummitPractice', () => {
+  it('role-balanced practice differs from the default random team for the same seed', () => {
+    const seed = practiceSeed('summit', 'counter-types-test');
+    const random = generateSummitPractice(summitContent, 'summit', seed).puzzle;
+    const balanced = generateSummitPractice(summitContent, 'summit', seed, 'role-balanced').puzzle;
+    expect(random.teamSetIds).not.toEqual(balanced.teamSetIds);
+    expect(generateSummitPractice(summitContent, 'summit', seed, 'role-balanced').puzzle).toEqual(
+      balanced,
+    );
   });
 });

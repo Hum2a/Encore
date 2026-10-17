@@ -5,6 +5,7 @@ import { PasswordField } from '../components/password-field.js';
 import { TurnstileField } from '../components/turnstile-field.js';
 import { fetchAuthMeta, resendVerificationEmail, signUpWithPassword } from '../lib/auth.js';
 import { ensureSession } from '../lib/session.js';
+import { PASSWORD_METER_NOTE, publicAuthFailure } from './account-day.js';
 
 const RESEND_COOLDOWN_MS = 60_000;
 
@@ -60,7 +61,7 @@ export function AuthSignUp() {
       setNow(Date.now());
     } catch (err) {
       setStatus('error');
-      setError(err instanceof Error ? err.message : 'Sign-up failed');
+      setError(publicAuthFailure(err instanceof Error ? err.message : '', 'Sign-up failed'));
     }
   }
 
@@ -75,7 +76,12 @@ export function AuthSignUp() {
       setCooldownUntil(Date.now() + RESEND_COOLDOWN_MS);
       setNow(Date.now());
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not resend verification email');
+      setError(
+        publicAuthFailure(
+          err instanceof Error ? err.message : '',
+          'Could not resend verification email',
+        ),
+      );
     } finally {
       setResendBusy(false);
     }
@@ -140,6 +146,8 @@ export function AuthSignUp() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             disabled={status === 'busy'}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? 'signup-error' : undefined}
           />
           <PasswordField
             id="signup-password"
@@ -151,7 +159,10 @@ export function AuthSignUp() {
             onChange={(e) => setPassword(e.target.value)}
             disabled={status === 'busy'}
             showStrength
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? 'signup-error' : undefined}
           />
+          <p className="auth-page__status">{PASSWORD_METER_NOTE}</p>
           <PasswordField
             id="signup-confirm"
             label="Confirm password"
@@ -161,10 +172,12 @@ export function AuthSignUp() {
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
             disabled={status === 'busy'}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? 'signup-error' : undefined}
           />
           <TurnstileField siteKey={meta?.turnstileSiteKey} onToken={setTurnstileToken} />
           {error && (
-            <p className="auth-page__error" role="alert">
+            <p id="signup-error" className="auth-page__error" role="alert">
               {error}
             </p>
           )}

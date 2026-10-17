@@ -99,11 +99,14 @@ test.describe('Glyph home families', () => {
   test('lists Letter guess and Grid logic', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByText('Daily puzzles')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Letter guess', level: 3 })).toBeVisible();
-    await expect(page.getByText('Like Wordle')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Grid logic', level: 3 })).toBeVisible();
     await expect(page.getByText('Like LinkedIn puzzles')).toBeVisible();
+    await page.getByRole('tab', { name: /Wordle/i }).click();
+    await expect(page.getByRole('heading', { name: 'Letter guess', level: 3 })).toBeVisible();
+    await expect(page.getByText('Like Wordle')).toBeVisible();
+    await expect(page.locator('.home-letter-ladder')).toBeVisible();
     await expect(page.locator('.home-letter-grid')).toBeVisible();
+    await expect(page.getByText("Today's recommended")).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Glyph Octo', level: 3 })).toBeVisible();
   });
 });
@@ -138,7 +141,7 @@ test.describe('Glyph classic', () => {
   });
 
   test('accepts a second word from the on-screen keyboard', async ({ page }) => {
-    const catalogue = await loadCatalogue(page, 'glyph-v3.json');
+    const catalogue = await loadCatalogue(page, 'glyph-v5.json');
     const first = catalogue.puzzles[0]!;
     const [answer] = answersFromEncoded(first.encoded);
     const misses = catalogue.puzzles
@@ -165,7 +168,7 @@ test.describe('Glyph classic', () => {
     await page.addInitScript(() => {
       localStorage.setItem('encore:glyph:prefs', JSON.stringify({ hardMode: true }));
     });
-    const catalogue = await loadCatalogue(page, 'glyph-v3.json');
+    const catalogue = await loadCatalogue(page, 'glyph-v5.json');
     const first = catalogue.puzzles[0]!;
     const [answer] = answersFromEncoded(first.encoded);
     const pool = catalogue.puzzles
@@ -187,7 +190,7 @@ test.describe('Glyph classic', () => {
   });
 
   test('solves a catalogue puzzle to the victory sheet', async ({ page }) => {
-    const catalogue = await loadCatalogue(page, 'glyph-v3.json');
+    const catalogue = await loadCatalogue(page, 'glyph-v5.json');
     const first = catalogue.puzzles[0]!;
     const [answer] = answersFromEncoded(first.encoded);
     expect(answer).toMatch(/^[A-Z]{5}$/);
@@ -202,7 +205,7 @@ test.describe('Glyph classic', () => {
   });
 
   test('shows the lose sheet after six misses', async ({ page }) => {
-    const catalogue = await loadCatalogue(page, 'glyph-v3.json');
+    const catalogue = await loadCatalogue(page, 'glyph-v5.json');
     const first = catalogue.puzzles[0]!;
     const [answer] = answersFromEncoded(first.encoded);
     const misses = catalogue.puzzles
@@ -301,7 +304,7 @@ test.describe('Glyph settings', () => {
 
   test('pins the keyboard on a narrow viewport', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 700 });
-    const catalogue = await loadCatalogue(page, 'glyph-v3.json');
+    const catalogue = await loadCatalogue(page, 'glyph-v5.json');
     const first = catalogue.puzzles[0]!;
     await page.goto(`/glyph/practice?token=${first.token}&difficulty=${first.difficulty}`);
     await waitForGlyphBoard(page);

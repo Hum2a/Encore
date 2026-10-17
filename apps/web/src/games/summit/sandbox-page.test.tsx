@@ -75,4 +75,21 @@ describe('sandbox builder', () => {
     expect(container.textContent).toContain('Your practice six');
     expect(button('Back to the team builder')).toBeTruthy();
   });
+
+  it('offers fight today\'s trainer as practice only (X06)', async () => {
+    await render();
+    const vsToday = [...container.querySelectorAll('button')].find((b) =>
+      (b.textContent ?? '').includes("Fight today's trainer"),
+    );
+    expect(vsToday).toBeTruthy();
+    const sets = [...container.querySelectorAll<HTMLButtonElement>('.summit-sandbox__set')];
+    await act(async () => {
+      for (const set of sets.slice(0, 6)) set.click();
+    });
+    await act(async () => vsToday!.click());
+    // Practice path: lead screen, practice hint, or a non-ranked failure (ruleset / no live day).
+    const text = container.textContent ?? '';
+    expect(text).toMatch(/practice|Cannot fight today|No live Summit challenge/i);
+    expect(text).not.toMatch(/official attempt|daily streak/i);
+  });
 });

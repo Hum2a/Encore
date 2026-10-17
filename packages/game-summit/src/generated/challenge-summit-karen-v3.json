@@ -1,0 +1,33 @@
+{
+  "kind": "challenge",
+  "id": "summit-karen",
+  "version": 3,
+  "name": "Karen's Favourites",
+  "blurb": "An expanded rotation against Johto Elite Four trainer Karen, under Gen 3 rules.",
+  "series": "trainer-of-the-week",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "karen",
+    "version": 1
+  },
+  "location": {
+    "id": "indigo-plateau",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-expanded",
+    "version": 3
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "daily",
+    "from": "2026-12-15"
+  },
+  "hash": "1c13a16a47af9a"
+}

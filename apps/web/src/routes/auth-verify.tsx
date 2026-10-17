@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { BrandHomeLink } from '../components/brand-home-link.js';
 import { afterAuthSuccess, getAuthUser } from '../lib/auth.js';
+import { writeLastAuthMethod } from './account-day.js';
 import { track } from '../lib/analytics.js';
 import { ensureSession } from '../lib/session.js';
 
@@ -41,6 +42,7 @@ export function AuthVerify() {
             return;
           }
         }
+        writeLastAuthMethod(window.localStorage, 'password');
         track('auth.verify_ok');
         if (!cancelled) navigate('/', { replace: true });
       } catch (err) {

@@ -87,7 +87,9 @@ export function summitBattleEndProps(state: SummitPlayState) {
 
 /** Why an official battle is read-only in this tab (see `useBattle` locks). */
 export function lockMessage(lock: string): string {
-  if (lock === 'taken') return 'This battle is open in another tab. Close it there to play here.';
+  if (lock === 'taken') {
+    return 'This battle is open in another tab. Use Take over this tab below, or close the other tab.';
+  }
   if (lock === 'unsupported') {
     return 'This browser cannot guard against playing the same daily in two tabs, so the battle is read-only here.';
   }

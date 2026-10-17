@@ -1,4 +1,7 @@
 import { type NeedleMove, type NeedlePlayState, type NeedlePuzzle } from '@encore/game-needle';
+import { BETA_RULES, BETA_RULES_KEYS, useBetaRules } from './beta-grids-day.js';
+import { BetaGridChrome, BetaRulesCard } from './beta-grids-chrome.js';
+import './beta-grids-day.css';
 
 export interface NeedleBoardProps {
   puzzle: NeedlePuzzle;
@@ -9,7 +12,18 @@ export interface NeedleBoardProps {
   assistive?: boolean;
 }
 
-export function NeedleBoard({ puzzle, playState, onMove, solved, assistive }: NeedleBoardProps) {
+const CHROME = 'beta-grid-chrome__btn needle-choice encore-focus-ring';
+
+export function NeedleBoard({
+  puzzle,
+  playState,
+  onMove,
+  onUndo,
+  solved,
+  assistive,
+}: NeedleBoardProps) {
+  const rules = useBetaRules(BETA_RULES_KEYS.needle, playState.history.length > 0 || solved);
+
   return (
     <div className={`needle-board${assistive ? ' needle-board--assistive' : ''}`}>
       <ul className="needle-members" aria-label="Clue words">
@@ -36,6 +50,17 @@ export function NeedleBoard({ puzzle, playState, onMove, solved, assistive }: Ne
           );
         })}
       </div>
+      <BetaGridChrome
+        buttonClass={CHROME}
+        canUndo={playState.history.length > 0}
+        solved={solved}
+        onUndo={onUndo}
+        onReset={() => onMove({ type: 'reset' })}
+        onHelp={rules.openHelp}
+      />
+      {rules.show ? (
+        <BetaRulesCard title="Needle" steps={BETA_RULES.needle} onDismiss={rules.dismiss} />
+      ) : null}
       <span className="sr-only" aria-live="polite">
         {solved ? 'Solved' : `Choices left ${puzzle.choices.length - playState.eliminated.length}`}
       </span>

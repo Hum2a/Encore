@@ -1,4 +1,10 @@
-import { glyphGameModule, type GlyphPlayState } from '@encore/game-glyph';
+import {
+  answersShareLetter,
+  glyphDuoGameModule,
+  glyphGameModule,
+  type GlyphPlayState,
+  type GlyphPuzzle,
+} from '@encore/game-glyph';
 import type { AnyGameModule } from '@encore/engine-core';
 import {
   practiceToday,
@@ -29,7 +35,12 @@ afterEach(() => {
 describe('getHostAdapter', () => {
   it('maps every game family to its adapter', () => {
     expect(getHostAdapter('kinship').counters).toBeTypeOf('function');
+    expect(getHostAdapter('atlas').counters).toBeTypeOf('function');
+    expect(getHostAdapter('atlas').catalogue).toBe(true);
     expect(getHostAdapter('glyph-duo').rejectReason).toBeTypeOf('function');
+    expect(getHostAdapter('glyph-scaffold').catalogue).toBe(false);
+    expect(getHostAdapter('glyph-constraint').catalogue).toBe(false);
+    expect(getHostAdapter('glyph').catalogue).toBe(true);
     expect(getHostAdapter('summit').ownsResult).toBe(true);
     expect(getHostAdapter('stitch').shareText).toBeTypeOf('function');
     expect(getHostAdapter('needle').catalogue).toBe(true);
@@ -41,6 +52,8 @@ describe('getHostAdapter', () => {
     expect(getHostAdapter('stitch').defaultDifficulty('hard')).toBe('hard');
     expect(getHostAdapter('glyph').defaultDifficulty(null)).toBe('easy');
     expect(getHostAdapter('stub').defaultDifficulty(null)).toBe('medium');
+    expect(getHostAdapter('atlas').defaultDifficulty(null)).toBe('medium');
+    expect(getHostAdapter('atlas').defaultDifficulty('hard')).toBe('medium');
     expect(getHostAdapter('kinship').defaultDifficulty('expert')).toBe('easy');
     expect(getHostAdapter('kinship').defaultDifficulty('hard')).toBe('hard');
     // Summit tiers (v2): a valid ?difficulty= wins, anything else is the remembered tier.
@@ -127,6 +140,32 @@ describe('Glyph adapter', () => {
     expect(glyph.prepareState!(mod, fresh, { hardMode: false, mode: 'daily' })).toBe(fresh);
   });
 
+  it('applies practice drills before the first guess and ignores them on daily', () => {
+    const fresh = mod.init(puzzle) as GlyphPlayState;
+    const greens = glyph.prepareState!(mod, fresh, {
+      hardMode: false,
+      mode: 'practice',
+      drill: 'greens-in-3',
+    }) as GlyphPlayState;
+    expect(greens.drill).toBe('greens-in-3');
+    expect(greens.hardMode).toBe(false);
+
+    const hardOnly = glyph.prepareState!(mod, fresh, {
+      hardMode: false,
+      mode: 'practice',
+      drill: 'hard-only',
+    }) as GlyphPlayState;
+    expect(hardOnly.drill).toBe('hard-only');
+    expect(hardOnly.hardMode).toBe(true);
+
+    const dailyIgnores = glyph.prepareState!(mod, fresh, {
+      hardMode: false,
+      mode: 'daily',
+      drill: 'keyboard-only',
+    }) as GlyphPlayState;
+    expect(dailyIgnores.drill).toBeNull();
+  });
+
   it('validates saves and uses a staff override for dailies', async () => {
     const state = mod.init(puzzle);
     expect(
@@ -134,7 +173,10 @@ describe('Glyph adapter', () => {
     ).toBe(true);
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
-      json: async () => ({ encodedPuzzle: mod.encode(puzzle) }),
+      json: async () => ({
+        encodedPuzzle: mod.encode(puzzle),
+        note: '  Shared letter day  ',
+      }),
     });
     vi.stubGlobal('fetch', fetchMock);
     const loaded = await glyph.loadPuzzle!({
@@ -144,11 +186,40 @@ describe('Glyph adapter', () => {
       generate: vi.fn(),
     });
     expect(loaded?.puzzle).toEqual(puzzle);
+    expect(loaded?.note).toBe('Shared letter day');
     expect(
       await glyph.loadPuzzle!({
         ...ctx({ gameId: 'glyph', mode: 'practice' }),
         mod,
         token: 't',
+        generate: vi.fn(),
+      }),
+    ).toBeNull();
+  });
+
+  it('opts into linked practice via ?linked=1 without changing classic generate', async () => {
+    const duo = getHostAdapter('glyph-duo');
+    const duoMod = glyphDuoGameModule as unknown as AnyGameModule;
+    const linked = await duo.loadPuzzle!({
+      ...ctx({
+        gameId: 'glyph-duo',
+        mode: 'practice',
+        date: undefined,
+        searchParams: new URLSearchParams('linked=1'),
+      }),
+      mod: duoMod,
+      token: 'linked-practice-seed',
+      generate: vi.fn(),
+    });
+    expect(linked).not.toBeNull();
+    const answers = (linked!.puzzle as GlyphPuzzle).answers;
+    expect(answers).toHaveLength(2);
+    expect(answersShareLetter(answers)).toBe(true);
+    expect(
+      await duo.loadPuzzle!({
+        ...ctx({ gameId: 'glyph-duo', mode: 'practice', date: undefined }),
+        mod: duoMod,
+        token: 'linked-practice-seed',
         generate: vi.fn(),
       }),
     ).toBeNull();
@@ -169,6 +240,13 @@ describe('Stitch share text', () => {
     expect(share({ ...input, solved: true })).toBe(
       'Encore Stitch · 2026-11-02\n6×6 · 1:15 · streak 3 · 1 hint',
     );
+    expect(
+      share({
+        ...input,
+        solved: true,
+        playState: { path: [0, 1, 2], puzzle: { rows: 6, cols: 6 } },
+      }),
+    ).toBe('Encore Stitch · 2026-11-02\n6×6 · 1:15 · path 3 of 36 cells · streak 3 · 1 hint');
   });
 });
 

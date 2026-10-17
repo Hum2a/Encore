@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-sinnoh",
+  "version": 2,
+  "name": "Sinnoh League",
+  "blurb": "Gen 4 rules against Cynthia: every move is physical or special on its own.",
+  "series": "throwback",
+  "tint": "#ebe2f6",
+  "ruleset": "gen4",
+  "trainer": {
+    "id": "cynthia",
+    "version": 1
+  },
+  "location": {
+    "id": "sinnoh-league",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen4-sinnoh",
+    "version": 2
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "weekly",
+    "from": "2026-12-15",
+    "weekdays": [
+      2
+    ]
+  },
+  "hash": "084edf68e5f90d"
+}

@@ -1,9 +1,9 @@
 import {
-  allConflicts,
   BOX_H,
   BOX_W,
-  hasNote,
   SIZE,
+  allConflicts,
+  hasNote,
   toCell,
   type LatticeMove,
   type LatticePlayState,
@@ -11,6 +11,16 @@ import {
 } from '@encore/game-lattice';
 import { GridBoard, usePointerInput, type CellRect } from '@encore/ui-kit';
 import { useCallback, useMemo, useRef, useState } from 'react';
+import {
+  BETA_RULES,
+  BETA_RULES_KEYS,
+  digitRemaining,
+  focusHouse,
+  sameDigitCells,
+  useBetaRules,
+} from './beta-grids-day.js';
+import { BetaGridChrome, BetaRulesCard } from './beta-grids-chrome.js';
+import './beta-grids-day.css';
 
 export interface LatticeBoardProps {
   puzzle: LatticePuzzle;
@@ -28,6 +38,8 @@ export interface LatticeBoardProps {
   sfx?: { enabled: boolean; volume: number; tone: 'soft' | 'bright' | 'arcade' };
 }
 
+const CHROME = 'beta-grid-chrome__btn lattice-tool encore-focus-ring';
+
 export function LatticeBoard({
   puzzle,
   playState,
@@ -42,6 +54,7 @@ export function LatticeBoard({
   const rectsRef = useRef<readonly CellRect[]>([]);
   const [, setRectsVersion] = useState(0);
   const conflicts = useMemo(() => allConflicts(playState.board), [playState.board]);
+  const rules = useBetaRules(BETA_RULES_KEYS.lattice, playState.history.length > 0 || solved);
 
   const solutionGrid =
     revealSolution && solution && typeof solution === 'object' && 'grid' in solution
@@ -62,6 +75,16 @@ export function LatticeBoard({
   });
 
   const selected = playState.selected;
+  const selectedDigit = selected == null ? 0 : (playState.board[selected] ?? 0);
+  const house = useMemo(() => (selected == null ? null : focusHouse(selected)), [selected]);
+  const sameDigits = useMemo(
+    () => new Set(sameDigitCells(playState.board, selectedDigit)),
+    [playState.board, selectedDigit],
+  );
+  const remaining = useMemo(
+    () => [1, 2, 3, 4, 5, 6].map((digit) => digitRemaining(playState.board, digit)),
+    [playState.board],
+  );
 
   const renderCell = (row: number, col: number) => {
     const cell = toCell(row, col);
@@ -81,6 +104,8 @@ export function LatticeBoard({
         className={[
           'lattice-cell',
           given ? 'lattice-cell--given' : '',
+          house?.has(cell) ? 'lattice-cell--house' : '',
+          sameDigits.has(cell) ? 'lattice-cell--same' : '',
           isSelected ? 'lattice-cell--selected' : '',
           inConflict ? 'lattice-cell--conflict' : '',
           thickRight ? 'lattice-cell--box-r' : '',
@@ -131,6 +156,10 @@ export function LatticeBoard({
         aria-label="Lattice grid"
       />
 
+      <p className="beta-grid-alert" role="status" aria-live="polite">
+        {conflicts.size > 0 ? 'A digit repeats in a row, column, or box.' : ''}
+      </p>
+
       <div className="lattice-toolbar" role="toolbar" aria-label="Lattice tools">
         <button
           type="button"
@@ -140,26 +169,20 @@ export function LatticeBoard({
         >
           Notes <span className="lattice-tool__state">{playState.notesMode ? 'ON' : 'OFF'}</span>
         </button>
-        <button
-          type="button"
-          className="lattice-tool encore-focus-ring"
-          onClick={() => onUndo()}
-          disabled={solved || playState.history.length === 0}
-        >
-          Undo
-        </button>
       </div>
 
       <div className="lattice-pad" role="group" aria-label="Digits">
-        {([1, 2, 3, 4, 5, 6] as const).map((d) => (
+        {([1, 2, 3, 4, 5, 6] as const).map((d, index) => (
           <button
             key={d}
             type="button"
             className="lattice-pad__btn encore-focus-ring"
             onClick={() => padDigit(d)}
             disabled={solved || selected == null}
+            aria-label={`Digit ${d}, ${remaining[index]} left`}
           >
-            {d}
+            <span>{d}</span>
+            <span className="lattice-pad__count">{remaining[index]}</span>
           </button>
         ))}
         <button
@@ -172,6 +195,19 @@ export function LatticeBoard({
           ✕
         </button>
       </div>
+
+      <BetaGridChrome
+        buttonClass={CHROME}
+        canUndo={playState.history.length > 0}
+        solved={solved}
+        onUndo={onUndo}
+        onReset={() => onMove({ type: 'reset' })}
+        onHelp={rules.openHelp}
+      />
+
+      {rules.show ? (
+        <BetaRulesCard title="Lattice" steps={BETA_RULES.lattice} onDismiss={rules.dismiss} />
+      ) : null}
     </div>
   );
 }

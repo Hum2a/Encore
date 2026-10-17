@@ -414,7 +414,7 @@ body {
 /* ── Account settings ────────────────────────────────────────────────────── */
 
 .account-page {
-  max-width: 48rem;
+  max-width: var(--encore-account-measure);
   margin: 0 auto;
   padding: calc(1.25rem + var(--encore-safe-top, 0px)) 1.25rem
     calc(2.5rem + var(--encore-safe-bottom, 0px));
@@ -1121,6 +1121,7 @@ body {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.75rem;
+  align-items: stretch;
 }
 
 .home-letter-tile {
@@ -1129,6 +1130,7 @@ body {
   flex-direction: column;
   justify-content: space-between;
   gap: 0.65rem;
+  height: 100%;
   min-height: 7.5rem;
   padding: 0.9rem 0.95rem;
   border: 1px solid var(--encore-border);
@@ -1149,6 +1151,10 @@ body {
   margin: 0.2rem 0 0;
   color: var(--encore-muted);
   font-size: 0.82rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
 }
 
 .home-letter-tile__links {
@@ -1348,6 +1354,10 @@ body {
   line-height: 1.4;
   color: var(--encore-muted);
   max-width: 28rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
 }
 
 .game-intro-teaser {
@@ -1680,8 +1690,21 @@ body {
 .home-footer__nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem 1.5rem;
+  gap: 0.75rem;
   justify-content: center;
+  align-items: center;
+}
+
+.home-footer__theme {
+  min-height: 44px;
+  padding: 0 0.15rem;
+  border: 0;
+  background: transparent;
+  color: var(--encore-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .home-footer__link {
@@ -1769,9 +1792,11 @@ body {
 
 .play-nav {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 0.5rem 0.75rem;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .brand-home-link {
@@ -1851,6 +1876,10 @@ body {
 
 .play-nav__title {
   margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 1.125rem;
   font-weight: 700;
 }
@@ -1913,7 +1942,7 @@ body {
 
 .encore-shell__header {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1rem;
@@ -1925,9 +1954,14 @@ body {
 .encore-shell__left,
 .encore-shell__right {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 0.5rem 0.75rem;
+  min-width: 0;
+}
+
+.encore-shell__right {
+  flex-shrink: 0;
 }
 
 .encore-shell__back {
@@ -1943,6 +1977,10 @@ body {
 
 .encore-shell__title {
   margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-family: var(--encore-font-display);
   font-size: 1.35rem;
   font-weight: 700;
@@ -1984,7 +2022,7 @@ body {
   padding: 0.28rem 0.65rem;
   border-radius: 999px;
   border: 1px solid var(--encore-border);
-  background: var(--encore-surface-elevated, #f4f4f5);
+  background: var(--encore-surface-elevated);
   color: var(--encore-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -2045,7 +2083,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  width: min(100%, 22rem);
+  width: min(100%, var(--encore-board-max));
   margin: 0 auto;
 }
 
@@ -2435,7 +2473,7 @@ body {
 .encore-shell__panel {
   position: relative;
   overflow: hidden;
-  width: min(100%, 28rem);
+  width: min(100%, var(--encore-board-max));
   background: var(--stitch-panel-bg, var(--encore-surface));
   border: 1px solid var(--encore-border);
   border-radius: calc(var(--encore-radius) + 0.25rem);
@@ -2633,7 +2671,7 @@ body {
 
 /* Victory celebration (gated by data-stitch-* prefs) */
 .encore-shell--celebrating[data-stitch-path-pulse='on'] .stitch-board__grid {
-  animation: stitch-path-pulse 0.9s ease-out 1;
+  animation: stitch-path-pulse var(--encore-motion) ease-out 1;
 }
 
 .encore-shell--celebrating[data-stitch-confetti='on'] .encore-shell__panel::after {
@@ -2729,7 +2767,7 @@ body {
 }
 
 .stitch-settings-page__header {
-  max-width: 36rem;
+  max-width: var(--encore-account-measure);
   margin: 0 auto 1.25rem;
   display: flex;
   flex-direction: column;
@@ -2757,7 +2795,7 @@ body {
 }
 
 .stitch-settings-page__main {
-  max-width: 36rem;
+  max-width: var(--encore-account-measure);
   margin: 0 auto;
 }
 
@@ -3624,7 +3662,9 @@ body {
 }
 
 .admin-glyph__sheet {
-  max-width: 28rem;
+  width: min(100%, var(--encore-sheet-measure));
+  max-width: var(--encore-sheet-measure);
+  border-radius: calc(var(--encore-radius) + 0.25rem);
 }
 
 .admin-glyph__field {
@@ -3641,6 +3681,26 @@ body {
   gap: 0.45rem;
   margin: 0.5rem 0 0.75rem;
   font-size: 0.88rem;
+}
+
+.glyph-theme-eyebrow {
+  margin: 0 0 0.5rem;
+  font-family: var(--encore-font-ui, 'Source Sans 3', system-ui, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--encore-muted, #5b6470);
+}
+
+.admin-dailies__theme-note {
+  display: inline-block;
+  max-width: 14rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  color: var(--encore-muted, #5b6470);
 }
 
 .admin-dailies__summary {
@@ -4773,7 +4833,7 @@ button.admin-feed__item {
   width: 100%;
   max-width: 24rem;
   border-radius: var(--encore-radius);
-  background: var(--encore-surface-2, rgba(244, 244, 245, 0.7));
+  background: var(--encore-surface-elevated);
   border: 1px solid var(--encore-border);
   padding: 0.35rem 0.65rem;
   box-sizing: border-box;
@@ -5347,7 +5407,7 @@ button.admin-feed__item {
 .weave-shell__panel {
   position: relative;
   overflow: hidden;
-  width: min(100%, 28rem);
+  width: min(100%, var(--encore-board-max));
   background: var(--weave-panel-bg, var(--encore-surface));
   border: 1px solid var(--encore-border);
   border-radius: calc(var(--encore-radius) + 0.25rem);
@@ -5530,7 +5590,7 @@ button.admin-feed__item {
 
 /* Victory celebration (gated by data-weave-* prefs) */
 .weave-shell--celebrating[data-weave-path-pulse='on'] .weave-board__grid {
-  animation: weave-path-pulse 0.9s ease-out 1;
+  animation: weave-path-pulse var(--encore-motion) ease-out 1;
 }
 
 .weave-shell--celebrating[data-weave-confetti='on'] .weave-shell__panel::after {
@@ -5612,6 +5672,10 @@ button.admin-feed__item {
 
   .weave-shell--celebrating .weave-shell__panel::after {
     display: none;
+  }
+
+  .weave-tray__active--match {
+    animation: none;
   }
 }
 
@@ -6414,6 +6478,16 @@ button.admin-feed__item {
   width: 100%;
 }
 
+/* U07: Glyph Duo first-run teach moment (compact encore-sheet). */
+.glyph-duo-tutorial {
+  width: min(100%, 20rem);
+  gap: 1rem;
+}
+
+.glyph-duo-tutorial .encore-sheet__title {
+  font-size: 1.55rem;
+}
+
 .glyph-live {
   position: absolute;
   width: 1px;
@@ -6429,6 +6503,28 @@ button.admin-feed__item {
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--encore-danger, #b91c1c);
+}
+
+.glyph-constraints {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0 0 0.65rem;
+  padding: 0;
+  list-style: none;
+}
+
+.glyph-constraints__item {
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--encore-border);
+  border-radius: 999px;
+  background: var(--encore-surface);
+  color: var(--encore-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .glyph-settings__preview {
@@ -6484,18 +6580,76 @@ button.admin-feed__item {
   gap: 0.55rem;
 }
 
+/* U03: Hex/Octo use 2xN with larger tiles + vertical scroll-snap. */
 .glyph-boards--6,
 .glyph-boards--7,
 .glyph-boards--8 {
-  grid-template-columns: repeat(4, max-content);
-  --glyph-tile: 1.65rem;
-  gap: 0.45rem;
+  grid-template-columns: repeat(2, max-content);
+  --glyph-tile: 2.05rem;
+  gap: 0.5rem;
+  max-height: min(68vh, 34rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y proximity;
+  padding-block: 0.15rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.glyph-boards--6 .glyph-grid,
+.glyph-boards--7 .glyph-grid,
+.glyph-boards--8 .glyph-grid {
+  scroll-snap-align: start;
 }
 
 .glyph-grid {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
+  border-radius: 0.45rem;
+  padding: 0.15rem;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition:
+    outline-color 0.2s ease,
+    opacity 0.2s ease,
+    filter 0.2s ease;
+}
+
+/* U01: coldest unsolved board on multi-board (subtle, no emoji). */
+.glyph-grid--cold:not(.glyph-grid--solved) {
+  outline-color: color-mix(in srgb, var(--encore-accent, #2563eb) 45%, transparent);
+}
+
+/* U08: pin focus on Hex+ (guesses still hit every unsolved board). */
+.glyph-grid--pinable {
+  cursor: pointer;
+}
+
+.glyph-grid--pinable:focus-visible {
+  outline-color: var(--encore-accent, #2563eb);
+}
+
+.glyph-grid--pinned:not(.glyph-grid--solved) {
+  outline-color: var(--encore-accent, #2563eb);
+  outline-width: 3px;
+}
+
+.glyph-boards--has-pin .glyph-grid:not(.glyph-grid--pinned):not(.glyph-grid--solved) {
+  opacity: 0.55;
+  filter: saturate(0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glyph-grid {
+    transition: none;
+  }
+
+  .glyph-boards--6,
+  .glyph-boards--7,
+  .glyph-boards--8 {
+    scroll-snap-type: none;
+  }
 }
 
 .glyph-row {
@@ -6522,6 +6676,38 @@ button.admin-feed__item {
 
 .glyph-tile--draft {
   border-color: var(--encore-ink);
+}
+
+.glyph-tile--ghost {
+  border-style: dashed;
+  border-color: var(--encore-border);
+  color: var(--encore-muted);
+  background: transparent;
+  opacity: 0.45;
+}
+
+.glyph-hard-present {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem;
+  margin: 0.2rem 0 0;
+  min-height: 1rem;
+}
+
+.glyph-hard-present__letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1rem;
+  padding: 0 0.15rem;
+  border-radius: 0.2rem;
+  border: 1px dashed var(--encore-glyph-present, var(--encore-muted));
+  color: var(--encore-glyph-present, var(--encore-muted));
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
 }
 
 .glyph-tile--correct {
@@ -6606,6 +6792,19 @@ button.admin-feed__item {
   color: #f4f6fb;
 }
 
+/* U02: letter disagrees across unsolved boards (Encore accent + muted, not green/yellow). */
+.glyph-key--conflict {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--encore-accent, #2563eb),
+    var(--encore-accent, #2563eb) 5px,
+    color-mix(in srgb, var(--encore-muted, #5c6578) 70%, #0f1219) 5px,
+    color-mix(in srgb, var(--encore-muted, #5c6578) 70%, #0f1219) 10px
+  );
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(15, 18, 25, 0.75);
+}
+
 .glyph-key:disabled {
   cursor: default;
   opacity: 0.7;
@@ -6618,6 +6817,10 @@ button.admin-feed__item {
 
 .glyph-board--assistive .glyph-key {
   min-height: 52px;
+}
+
+.glyph-board--assistive .glyph-key--conflict {
+  box-shadow: inset 0 -4px 0 #1e3a8a;
 }
 
 @media (max-width: 640px) {
@@ -6645,8 +6848,10 @@ button.admin-feed__item {
   .glyph-boards--6,
   .glyph-boards--7,
   .glyph-boards--8 {
-    --glyph-tile: 1.45rem;
-    gap: 0.35rem;
+    --glyph-tile: 1.75rem;
+    gap: 0.4rem;
+    max-height: min(58vh, 28rem);
+    scroll-snap-type: y mandatory;
   }
 
   .glyph-board--assistive .glyph-tile {
@@ -6827,11 +7032,11 @@ button.admin-feed__item {
 }
 
 .home-cats__panel--from-right {
-  animation: home-cats-in-right 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: home-cats-in-right var(--encore-motion) cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .home-cats__panel--from-left {
-  animation: home-cats-in-left 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: home-cats-in-left var(--encore-motion) cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 @keyframes home-cats-in-right {
@@ -6950,12 +7155,14 @@ button.admin-feed__item {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
   gap: 0.9rem;
+  align-items: stretch;
 }
 
 .home-battle-card {
   position: relative;
   display: grid;
   gap: 0.6rem;
+  height: 100%;
   align-content: start;
   padding: 1rem 1.05rem 1.05rem;
   overflow: hidden;
@@ -6987,7 +7194,7 @@ button.admin-feed__item {
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
   background: rgb(255 255 255 / 0.75);
-  color: #3a3f4b;
+  color: var(--encore-ink);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -6999,7 +7206,7 @@ button.admin-feed__item {
   font-family: var(--encore-font-display);
   font-size: 1.3rem;
   font-weight: 650;
-  color: #1c2030;
+  color: var(--encore-ink);
 }
 
 .home-battle-card__where {
@@ -7020,10 +7227,56 @@ button.admin-feed__item {
   object-fit: contain;
 }
 
+.home-battle-card__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.home-battle-card__today-mark {
+  min-width: 1.75rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 999px;
+  border: 1px solid #c8cdd8;
+  background: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.home-battle-card__today-mark--won {
+  border-color: #047857;
+  color: #047857;
+}
+
+.home-battle-card__today-mark--lost,
+.home-battle-card__today-mark--draw {
+  border-color: #b42318;
+  color: #b42318;
+}
+
+.home-battle-card__today-mark--unfinished {
+  border-style: dashed;
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.home-battle-card__today-mark--void {
+  color: var(--encore-muted);
+}
+
 .home-battle-card__blurb {
   margin: 0;
-  color: #3a3f4b;
+  color: var(--encore-text);
   font-size: 0.9rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
 }
 
 .home-battle-card__meta {
@@ -7099,9 +7352,11 @@ button.admin-feed__item {
 .encore-shell__main--summit {
   flex-direction: column;
   align-items: center;
+  width: min(100%, var(--encore-board-max));
+  margin-inline: auto;
 }
 .summit-tiers {
-  width: min(100%, 64rem);
+  width: min(100%, var(--encore-board-max));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -7169,4 +7424,97 @@ button.admin-feed__item {
 .battle-catalogue__filters select {
   min-height: 44px;
   padding: 0.5rem;
+}
+
+.encore-skip {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 80;
+  transform: translateY(-150%);
+  background: var(--encore-ink);
+  color: var(--encore-on-ink);
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.encore-skip:focus {
+  transform: none;
+}
+
+.encore-empty {
+  margin: 0;
+  padding: 0.85rem 0.9rem;
+  border-radius: var(--encore-radius);
+  color: var(--encore-muted);
+  background-color: var(--encore-surface);
+  background-image:
+    linear-gradient(to right, var(--encore-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--encore-border) 1px, transparent 1px);
+  background-size: 0.7rem 0.7rem;
+}
+
+.encore-skeleton {
+  display: block;
+  height: 5.5rem;
+  border-radius: var(--encore-radius);
+  background: linear-gradient(
+    100deg,
+    var(--encore-surface-elevated) 20%,
+    var(--encore-border) 40%,
+    var(--encore-surface-elevated) 60%
+  );
+  background-size: 200% 100%;
+}
+
+.archive-list__thumb {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--encore-accent);
+}
+
+.archive-list__path {
+  display: block;
+}
+
+button.archive-heat__cell {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.home-cats__tab {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+@media (max-width: 22rem) {
+  .archive-page {
+    padding-inline: 0.5rem;
+    overflow-x: clip;
+  }
+
+  .archive-heat__grid {
+    width: 100%;
+    max-width: 100%;
+    gap: 2px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .archive-heat__cell {
+    min-width: 0;
+  }
+
+  .glyph-key {
+    min-height: 44px;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 40rem) {
+  .archive-heat__cell {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }

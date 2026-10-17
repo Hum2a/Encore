@@ -1,14 +1,29 @@
 import type { CSSProperties } from 'react';
 import type { FrozenLocation, FrozenTrainer, SummitPlayState } from '@encore/game-summit';
 import { challengesOnDay, latestChallenge } from '@encore/game-summit/challenges';
-import { utcTodayIso } from '../../lib/play-state-db.js';
+import { listAllPlayStates, utcTodayIso } from '../../lib/play-state-db.js';
 import { BadgeCase } from './badge-case.js';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { prefetchSummitEngine, supportsBattleEngine } from './engine.js';
+import { prefetchSummitEngineWhenIdle } from './prefetch-engine.js';
 import { useSkin } from './slots/registry.js';
 import { SummitCredits } from './summit-credits.js';
+import { loadPinnedChallenge, savePinnedChallenge, useSummitQolPrefs } from './qol-local.js';
+import { monthlyWrapFromKeys, seasonalHubClass } from './qol-wave.js';
 import { formatCountdown, nextUtcMidnight } from './summit-helpers.js';
+import { useSummitPrefs } from '../../lib/game-prefs.js';
+import { getProgressEpoch, subscribeProgressEpoch } from '../../lib/progress-sync.js';
+import {
+  sortTodayDashboardEntries,
+  summitLeadHasProgress,
+  summitTodayMark,
+  todayDashboardStatus,
+  TODAY_DASHBOARD_LABEL,
+  type TodayDashboardStatus,
+} from './archive-marks.js';
+import { RuleCardList, RulesetGlance } from './rule-card.js';
+import { rulesetGlanceTags } from './rule-cards.js';
 
 export interface SummitHubProps {
   gameId: string;
@@ -29,6 +44,7 @@ function statusLabel(state: SummitPlayState): string {
   if (state.gauntlet && cleared > 0 && state.phase !== 'over') {
     return `Battle ${cleared + 1} of ${state.gauntlet.battles}`;
   }
+  if (state.phase === 'lead' && summitLeadHasProgress(state)) return 'In progress';
   if (state.phase === 'lead') return 'Not started';
   if (state.phase === 'battle') return 'In progress';
   if (state.outcome === 'won') return 'Won';
@@ -36,21 +52,170 @@ function statusLabel(state: SummitPlayState): string {
   return state.outcome === 'draw' ? 'Draw' : 'Lost';
 }
 
+function hubPrimaryLabel(state: SummitPlayState, enterLabel?: string): string {
+  if (summitLeadHasProgress(state) || state.phase !== 'lead') return 'Continue';
+  return enterLabel ?? 'See today’s six';
+}
+
+function dashboardStatusForChallenge(
+  gameId: string,
+  rows: ReadonlyArray<{ key: string; value: unknown }>,
+  today: string,
+  tier: 'easy' | 'medium' | 'hard',
+  currentId: string,
+  currentState: SummitPlayState,
+): TodayDashboardStatus {
+  if (gameId === currentId && summitLeadHasProgress(currentState)) return 'in-progress';
+  return todayDashboardStatus(summitTodayMark(gameId, rows, today, tier));
+}
+
 export function SummitHub(props: SummitHubProps) {
   const { slots } = useSkin();
   const { trainer, location, playState, gameId } = props;
-  const others = challengesOnDay(utcTodayIso()).filter((c) => c.id !== gameId);
+  const { prefs } = useSummitPrefs();
+  const qol = useSummitQolPrefs();
+  const [pinned, setPinned] = useState<string | null>(() => loadPinnedChallenge());
+  const [finishedOpen, setFinishedOpen] = useState(false);
+  const today = utcTodayIso();
+  const liveToday = challengesOnDay(today);
+  const [playRows, setPlayRows] = useState<ReadonlyArray<{ key: string; value: unknown }>>([]);
+  const [epoch, setEpoch] = useState(getProgressEpoch);
   const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => subscribeProgressEpoch(() => setEpoch(getProgressEpoch())), []);
+  useEffect(() => {
+    let cancelled = false;
+    listAllPlayStates()
+      .then((rows) => {
+        if (!cancelled) setPlayRows(rows);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [epoch]);
+
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 30_000);
     return () => clearInterval(timer);
   }, []);
+
+  const monthPrefix = today.slice(0, 7);
+  const monthWrap = useMemo(() => {
+    const rows = playRows.map((row) => {
+      const state = (row.value as { playState?: { outcome?: string | null } } | null)?.playState;
+      return { key: row.key, outcome: state?.outcome ?? null };
+    });
+    return monthlyWrapFromKeys(rows, monthPrefix);
+  }, [playRows, monthPrefix]);
+  const dashboard = useMemo(
+    () =>
+      sortTodayDashboardEntries(
+        liveToday.map((c) => ({
+          id: c.id,
+          name: c.name,
+          blurb: c.blurb,
+          tint: c.tint,
+          glance: rulesetGlanceTags(c),
+          status: dashboardStatusForChallenge(c.id, playRows, today, prefs.tier, gameId, playState),
+        })),
+      ),
+    [liveToday, playRows, today, prefs.tier, gameId, playState],
+  );
+  const currentChallenge = latestChallenge(gameId);
+
   const next = nextUtcMidnight(now);
   const localTime = next.at.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
   const canRun = supportsBattleEngine();
+  const tierLabel = prefs.tier === 'easy' ? 'Easy' : prefs.tier === 'hard' ? 'Hard' : 'Medium';
+  useEffect(() => {
+    if (canRun) prefetchSummitEngineWhenIdle();
+  }, [canRun]);
 
   return (
-    <div className="summit-hub">
+    <div className={`summit-hub ${seasonalHubClass(now.getUTCMonth() + 1)}`}>
+      {liveToday.length > 0 ? (
+        <section className="summit-hub__dashboard" aria-labelledby="summit-hub-dashboard-title">
+          <h2 className="summit-hub__dashboard-title" id="summit-hub-dashboard-title">
+            Live today
+          </h2>
+          <p className="summit-hub__dashboard-lede">
+            Every challenge running today at {tierLabel} difficulty. Change tier in Settings or with
+            the picker above the battle.
+          </p>
+          <section className="summit-month-wrap" aria-label="This month on this device">
+            <h3 className="summit-month-wrap__title">This month</h3>
+            <p>
+              {monthWrap.battles} finished battles, {monthWrap.wins} wins, {monthWrap.losses}{' '}
+              losses. Local counts only. No extra score.
+            </p>
+          </section>
+          <ul className="summit-hub__challenges">
+            {[...dashboard]
+              .sort((a, b) => Number(b.id === pinned) - Number(a.id === pinned))
+              .filter((c) => c.status !== 'done' || finishedOpen || c.id === pinned)
+              .map((c) => (
+                <li
+                  key={c.id}
+                  className={c.id === pinned ? 'summit-hub__challenge-wrap--pinned' : undefined}
+                >
+                  <Link
+                    className={`summit-hub__challenge encore-focus-ring${
+                      c.id === gameId ? ' summit-hub__challenge--current' : ''
+                    }`}
+                    to={`/${c.id}`}
+                    style={c.tint ? ({ '--summit-hub-tint': c.tint } as CSSProperties) : undefined}
+                    aria-current={c.id === gameId ? 'page' : undefined}
+                  >
+                    <span className="summit-hub__challenge-head">
+                      <strong>{c.name}</strong>
+                      <span
+                        className={`summit-hub__challenge-status summit-hub__challenge-status--${c.status}`}
+                      >
+                        {TODAY_DASHBOARD_LABEL[c.status]}
+                      </span>
+                    </span>
+                    {c.glance.length > 0 ? (
+                      <ul
+                        className="summit-rule-glance summit-rule-glance--compact"
+                        aria-label="Rules"
+                      >
+                        {c.glance.map((tag) => (
+                          <li key={tag} className="summit-rule-chip">
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                    <span>{c.blurb}</span>
+                  </Link>
+                  <button
+                    type="button"
+                    className="summit-link-button encore-focus-ring"
+                    aria-pressed={c.id === pinned}
+                    onClick={() => {
+                      const next = c.id === pinned ? null : c.id;
+                      savePinnedChallenge(next);
+                      setPinned(next);
+                    }}
+                  >
+                    {c.id === pinned ? 'Pinned: I will play this first' : 'I will play this first'}
+                  </button>
+                </li>
+              ))}
+          </ul>
+          {dashboard.some((c) => c.status === 'done') ? (
+            <button
+              type="button"
+              className="summit-button summit-button--quiet encore-focus-ring"
+              aria-expanded={finishedOpen}
+              onClick={() => setFinishedOpen((open) => !open)}
+            >
+              {finishedOpen ? 'Hide finished challenges' : 'Show finished challenges'}
+            </button>
+          ) : null}
+        </section>
+      ) : null}
       <section
         className="summit-hub__card"
         aria-labelledby="summit-hub-title"
@@ -67,6 +232,29 @@ export function SummitHub(props: SummitHubProps) {
           line={trainer.lines.intro}
         />
         <p className="summit-hub__blurb">{location.blurb}</p>
+        <fieldset className="summit-hub__layout">
+          <legend>Battle layout</legend>
+          <label>
+            <input
+              type="radio"
+              name="summit-density"
+              checked={qol.prefs.battleDensity === 'comfortable'}
+              onChange={() => qol.update({ battleDensity: 'comfortable' })}
+            />{' '}
+            Comfortable
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="summit-density"
+              checked={qol.prefs.battleDensity === 'compact'}
+              onChange={() => qol.update({ battleDensity: 'compact' })}
+            />{' '}
+            Compact
+          </label>
+        </fieldset>
+        {currentChallenge ? <RulesetGlance challenge={currentChallenge} /> : null}
+        {currentChallenge ? <RuleCardList challenge={currentChallenge} /> : null}
         {props.lineup ? (
           <ol className="summit-hub__lineup" aria-label="Battles in order">
             {props.lineup.map((opponent, i) => (
@@ -89,7 +277,7 @@ export function SummitHub(props: SummitHubProps) {
             onFocus={prefetchSummitEngine}
             onClick={props.onEnter}
           >
-            {playState.phase === 'lead' ? (props.enterLabel ?? 'See today’s six') : 'Continue'}
+            {hubPrimaryLabel(playState, props.enterLabel)}
           </button>
         ) : (
           <p className="summit-hub__unsupported" role="alert">
@@ -142,21 +330,6 @@ export function SummitHub(props: SummitHubProps) {
           Free battle
         </Link>
       </nav>
-      {others.length ? (
-        <details className="summit-hub__others summit-collapse" open>
-          <summary className="encore-focus-ring">Also on today</summary>
-          <ul className="summit-hub__challenges">
-            {others.map((c) => (
-              <li key={c.id}>
-                <Link className="summit-hub__challenge encore-focus-ring" to={`/${c.id}`}>
-                  <strong>{c.name}</strong>
-                  <span>{c.blurb}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </details>
-      ) : null}
       <BadgeCase />
       <details className="summit-hub__howto">
         <summary className="encore-focus-ring">How to play</summary>

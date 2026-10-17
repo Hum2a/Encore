@@ -9,6 +9,16 @@ import {
 import { withAdminDb, withRls } from '../db/client.js';
 import { writeAudit } from './admin.js';
 
+/** Soft cap for player-facing theme eyebrows (staff note field). */
+export const GLYPH_THEME_NOTE_MAX = 120;
+
+export function clipGlyphThemeNote(note: string | null | undefined): string | null {
+  if (typeof note !== 'string') return null;
+  const trimmed = note.trim();
+  if (!trimmed) return null;
+  return trimmed.slice(0, GLYPH_THEME_NOTE_MAX);
+}
+
 export interface GlyphOverridePayload {
   gameId: string;
   difficulty: string;
@@ -17,6 +27,8 @@ export interface GlyphOverridePayload {
   seed: string | null;
   source: 'glyph_override';
   date: string;
+  /** Staff theme note when set - light player eyebrow. */
+  note: string | null;
 }
 
 export async function fetchGlyphOverride(
@@ -30,13 +42,13 @@ export async function fetchGlyphOverride(
   if (!isGlyphGameId(gameId)) return null;
   return withRls(pool, sessionId, userId, async (q) => {
     const { rows } = await q(
-      `SELECT encoded
+      `SELECT encoded, note
        FROM glyph_daily_overrides
        WHERE game_id = $1 AND play_date = $2 AND difficulty = $3
        LIMIT 1`,
       [gameId, date, difficulty],
     );
-    const row = rows[0] as { encoded: string } | undefined;
+    const row = rows[0] as { encoded: string; note: string | null } | undefined;
     if (!row) return null;
     const mod = GLYPH_MODULES[gameId as keyof typeof GLYPH_MODULES];
     return {
@@ -47,6 +59,7 @@ export async function fetchGlyphOverride(
       seed: dailySeed(gameId, date, difficulty),
       source: 'glyph_override' as const,
       date,
+      note: clipGlyphThemeNote(row.note),
     };
   });
 }
@@ -98,7 +111,7 @@ export async function listGlyphCalendar(
         {
           answers: r.answers as string[],
           encoded: String(r.encoded),
-          note: (r.note as string | null) ?? null,
+          note: clipGlyphThemeNote(r.note as string | null),
           updatedAt: String(r.updated_at),
           updatedBy: (r.updated_by as string | null) ?? null,
         },
@@ -163,7 +176,7 @@ export async function upsertGlyphOverride(
         input.difficulty,
         checked.answers,
         checked.encoded,
-        input.note ?? null,
+        clipGlyphThemeNote(input.note),
         actorUserId,
       ],
     );
@@ -171,6 +184,7 @@ export async function upsertGlyphOverride(
       date: input.date,
       difficulty: input.difficulty,
       answers: checked.answers,
+      note: clipGlyphThemeNote(input.note),
     });
   });
   return { ok: true as const, encoded: checked.encoded, answers: checked.answers };

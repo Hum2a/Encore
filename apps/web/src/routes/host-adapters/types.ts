@@ -30,6 +30,8 @@ export interface HostContext {
 export interface GeneratedPuzzle {
   puzzle: unknown;
   solution: unknown;
+  /** Staff override theme note (Glyph) - light player eyebrow when set. */
+  note?: string | null;
 }
 
 export interface GenerateRequest {
@@ -59,7 +61,15 @@ export interface ShareInput extends HostContext {
 export type ResultProps = Partial<
   Pick<
     VictorySheetProps,
-    'outcome' | 'failureLabel' | 'guessesUsed' | 'maxGuesses' | 'answers' | 'guessHistogram'
+    | 'outcome'
+    | 'failureLabel'
+    | 'guessesUsed'
+    | 'maxGuesses'
+    | 'answers'
+    | 'narrative'
+    | 'candidateSections'
+    | 'guessHistogram'
+    | 'efficiencyCaption'
   >
 >;
 
@@ -87,7 +97,7 @@ export interface GameHostAdapter {
   prepareState?(
     mod: AnyGameModule,
     state: unknown,
-    prefs: { hardMode: boolean; mode: GameMode },
+    prefs: { hardMode: boolean; mode: GameMode; drill?: string | null },
   ): unknown;
   /** A custom puzzle source; null falls through to the generate worker. */
   loadPuzzle?(input: LoadPuzzleInput): Promise<GeneratedPuzzle | null>;
@@ -104,8 +114,12 @@ export interface GameHostAdapter {
   ownsResult?: boolean;
   /** No visible timer: elapsed time is measured from the wall clock while playing. */
   wallClock?: boolean;
-  /** Victory sheet fields beyond time and streaks. */
-  resultProps?(state: unknown, stats: StatsResponse | null): ResultProps;
+  /** Victory sheet fields beyond time and streaks. `mode` gates practice-only post-mortem. */
+  resultProps?(
+    state: unknown,
+    stats: StatsResponse | null,
+    ctx?: Pick<HostContext, 'mode' | 'gameId' | 'date'>,
+  ): ResultProps;
   shareText?(input: ShareInput): string | undefined;
   /** A rejected move's reason to show on the board, or null. */
   rejectReason?(reason: string | undefined): string | null;

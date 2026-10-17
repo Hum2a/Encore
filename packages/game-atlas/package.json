@@ -1,0 +1,28 @@
+{
+  "name": "@encore/game-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --pretty",
+    "test:unit": "vitest run",
+    "data": "node scripts/build-atlas-data.mjs"
+  },
+  "dependencies": {
+    "@encore/engine-core": "*",
+    "topojson-client": "^3.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  }
+}

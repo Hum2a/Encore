@@ -81,6 +81,12 @@ describe('message queue', () => {
     ]);
   });
 
+  it('skipTurn advances through messages until the turn marker is logged', () => {
+    const afterSkip = queueReducer(batch(), { type: 'skipTurn' });
+    expect(afterSkip.log.some((e) => e.text === 'Turn 2')).toBe(true);
+    expect(afterSkip.current?.text).toBe('Red sent out Espeon!');
+  });
+
   it('announces the whole batch at once, assertively when something fainted', () => {
     const state = batch();
     expect(state.announcement).toBe(

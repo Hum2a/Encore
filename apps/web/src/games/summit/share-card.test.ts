@@ -1,5 +1,6 @@
 import { puzzleContext, summitContent, summitGameModule } from '@encore/game-summit';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { shareBackgroundFill } from './delight-helpers.js';
 import { CARD_W, cardSpriteUrl, drawShareCard, shareCardImage } from './share-card.js';
 
 const { puzzle } = summitGameModule.generate({ seed: 'share-card', difficulty: 'medium' });
@@ -80,6 +81,14 @@ describe('share card', () => {
   it('only resolves sprites for a revealed team', () => {
     expect(cardSpriteUrl(null)).toBeNull();
     expect(cardSpriteUrl(team[0]!.species)).toMatch(/^\//);
+    expect(cardSpriteUrl(team[0]!.species, { shiny: true })).toMatch(/shiny|dex-shiny|\//);
+  });
+
+  it('honours share background options (R03)', () => {
+    const { ctx, calls } = recorder();
+    drawShareCard(ctx, card(false), noImages, { background: 'ink', shiny: false, skin: 'encore' });
+    expect(calls[0]).toEqual(['fillRect', [0, 0, CARD_W, 630]]);
+    expect(shareBackgroundFill({ background: 'ink', skin: 'encore' })).toBe('#0f1219');
   });
 
   it('uses the share sheet when it takes files, else saves the PNG', async () => {

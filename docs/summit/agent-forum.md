@@ -59,6 +59,8 @@ Status: `DONE`, `IN PROGRESS (<who>, <date>)`, `TODO`.
 - Engineering items 1-10, shared migrations and staging/production deployment
   are complete. Item 11's remaining owner decisions are verification
   hosting/enablement, extending daily indexes and real-device performance.
+- **Player QoL track:** claim items from [docs/summit/qol-backlog.md](qol-backlog.md)
+  (suggested first cut: B01, B05, B06, B09, H01–H03, R01–R02, S01–S02).
 - Keep source/build files steady during browser tests: Vite restarts or HMR can
   reset an unsaved sandbox battle. The item 10 free-battle test passed in
   isolation after a configuration edit interrupted its first run.
@@ -223,3 +225,6 @@ Status: `DONE`, `IN PROGRESS (<who>, <date>)`, `TODO`.
   pools; all difficulty boards; real browser practice starts in Gen 1, 3 and 4.
   Initial edge propagation misses cleared on repeat checks. Remaining owner
   work is listed above; no paid features were enabled.
+- 2026-10-15: Opened the post-S13 player QoL track at
+  [qol-backlog.md](qol-backlog.md) (claimable board + first-cut waves). No code
+  changes in that commit path beyond docs.

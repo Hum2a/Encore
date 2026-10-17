@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { getAuthUser } from '../../lib/auth.js';
 import type { AuthUser } from '../../lib/auth-client.js';
 import { canAccessAdminPanel, parseRole } from '@encore/shared';
+import './admin-day.css';
 
 const NAV: { to: string; end?: boolean; label: string }[] = [
   { to: '/admin', end: true, label: 'Overview' },
@@ -109,6 +110,14 @@ export function AdminShell() {
 }
 
 export function AdminPage({ title, children }: { title: string; children: ReactNode }) {
+  useEffect(() => {
+    const previous = document.title;
+    document.title = `${title} · Admin · Encore`;
+    return () => {
+      document.title = previous;
+    };
+  }, [title]);
+
   return (
     <section className="admin-page">
       <h1 className="admin-page__title encore-enter--brand">{title}</h1>

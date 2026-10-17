@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import {
   ZIP_PREFS_DEFAULTS,
   glyphShellCssVars,
@@ -6,6 +7,9 @@ import {
   useGamePrefs,
 } from '../lib/game-prefs.js';
 import { playGameSfx, unlockGameSfx, type SfxEvent } from '../lib/game-sfx.js';
+import { GlyphDrillPicker } from './glyph-drill-picker.js';
+import { GLYPH_DRILL_IDS, GLYPH_DRILL_META } from './glyph-drills.js';
+import { readDrillBests } from './letter-guess/qol.js';
 
 const PRESETS: { id: ZipPresetId; label: string }[] = [
   { id: 'default', label: 'Default' },
@@ -44,12 +48,14 @@ function PreviewBoard({
   absentFill,
   boardBg,
   assistive,
+  hardMode,
 }: {
   correctFill: string;
   presentFill: string;
   absentFill: string;
   boardBg: string;
   assistive: boolean;
+  hardMode: boolean;
 }) {
   const tiles: { ch: string; mark: 'correct' | 'present' | 'absent' | 'empty' }[] = [
     { ch: 'G', mark: 'correct' },
@@ -66,51 +72,76 @@ function PreviewBoard({
   };
 
   return (
-    <div className="glyph-settings__preview" style={{ background: boardBg }} aria-hidden>
-      <div className="glyph-settings__preview-row">
-        {tiles.map((tile, i) => (
-          <span
-            key={`${tile.ch}-${i}`}
-            className={`glyph-tile glyph-tile--${tile.mark}${assistive && tile.mark !== 'empty' ? ' glyph-tile--assistive' : ''}`}
-            style={{
-              background: fill[tile.mark],
-              borderColor: tile.mark === 'empty' ? undefined : fill[tile.mark],
-              color: tile.mark === 'empty' ? undefined : '#fff',
-            }}
-          >
-            {tile.ch}
-          </span>
-        ))}
-      </div>
-      <div className="glyph-settings__preview-keys">
-        {(['G', 'L', 'Y'] as const).map((ch, i) => {
-          const mark = tiles[i]!.mark;
-          return (
+    <div>
+      <div className="glyph-settings__preview" style={{ background: boardBg }} aria-hidden>
+        <div className="glyph-settings__preview-row">
+          {tiles.map((tile, i) => (
             <span
-              key={ch}
-              className={`glyph-key glyph-key--${mark}`}
+              key={`${tile.ch}-${i}`}
+              className={`glyph-tile glyph-tile--${tile.mark}${assistive && tile.mark !== 'empty' ? ' glyph-tile--assistive' : ''}`}
               style={{
-                background: fill[mark],
-                color: '#fff',
-                flex: '0 0 2.4rem',
+                background: fill[tile.mark],
+                borderColor: tile.mark === 'empty' ? undefined : fill[tile.mark],
+                color: tile.mark === 'empty' ? undefined : '#fff',
               }}
             >
-              {ch}
+              {tile.ch}
             </span>
-          );
-        })}
+          ))}
+        </div>
+        <div className="glyph-settings__preview-keys">
+          {(['G', 'L', 'Y'] as const).map((ch, i) => {
+            const mark = tiles[i]!.mark;
+            return (
+              <span
+                key={ch}
+                className={`glyph-key glyph-key--${mark}`}
+                style={{
+                  background: fill[mark],
+                  color: '#fff',
+                  flex: '0 0 2.4rem',
+                }}
+              >
+                {ch}
+              </span>
+            );
+          })}
+        </div>
       </div>
+      {hardMode ? (
+        <div className="glyph-settings__preview" style={{ background: boardBg }}>
+          <p className="glyph-settings__hint">Ghost tiles before the next run</p>
+          <div className="glyph-settings__preview-row" aria-hidden>
+            {(['G', '', '', '', 'P'] as const).map((ch, i) => (
+              <span
+                key={`ghost-${i}`}
+                className={ch ? 'glyph-tile glyph-tile--ghost' : 'glyph-tile glyph-tile--empty'}
+              >
+                {ch}
+              </span>
+            ))}
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
 
 export function GlyphSettingsPanel({ gameId }: { gameId: string }) {
   const { prefs, updatePrefs, applyPreset, resetPrefs } = useGamePrefs(gameId);
+  const [drillBests, setDrillBests] = useState(() => readDrillBests());
   const sfx = {
     enabled: prefs.soundsEnabled,
     volume: prefs.volume,
     tone: prefs.tone,
   };
+
+  useEffect(() => {
+    const refresh = () => setDrillBests(readDrillBests());
+    refresh();
+    window.addEventListener('focus', refresh);
+    return () => window.removeEventListener('focus', refresh);
+  }, []);
 
   return (
     <div className="stitch-settings" style={glyphShellCssVars(prefs)}>
@@ -122,6 +153,7 @@ export function GlyphSettingsPanel({ gameId }: { gameId: string }) {
           absentFill={prefs.absentFill}
           boardBg={prefs.boardBg}
           assistive={prefs.assistive}
+          hardMode={prefs.hardMode}
         />
       </section>
 
@@ -176,6 +208,25 @@ export function GlyphSettingsPanel({ gameId }: { gameId: string }) {
           Revealed correct letters stay in place, and every present letter must appear in later
           guesses. Changing this applies to the next puzzle, not a game already in progress.
         </p>
+      </section>
+
+      <section className="stitch-settings__section" aria-labelledby="glyph-settings-drills">
+        <h2 id="glyph-settings-drills">Practice drills</h2>
+        <p className="glyph-settings__hint">
+          Practice only - no streaks, no new daily board. Opens a fresh practice puzzle with the
+          drill rules applied.
+        </p>
+        <GlyphDrillPicker gameId={gameId} />
+        <ul className="glyph-settings__hint" aria-label="Drill personal bests">
+          {GLYPH_DRILL_IDS.map((id) => {
+            const best = drillBests[id];
+            return (
+              <li key={id}>
+                {GLYPH_DRILL_META[id].title}: {best != null ? `${best} guesses` : 'none yet'}
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       <section className="stitch-settings__section" aria-labelledby="glyph-settings-effects">

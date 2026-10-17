@@ -14,6 +14,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   holdBattleLock,
   recoverEngineFault,
+  requestBattleLockTakeover,
   takeBattleClient,
   type BattleClientLike,
   type LockManagerLike,
@@ -349,6 +350,10 @@ export function useBattle(options: UseBattleOptions) {
     }
   }, [boot, busy, fail, newTranslator, queue, readOnly]);
 
+  const takeover = useCallback(() => {
+    if (options.lockKey) requestBattleLockTakeover(options.lockKey);
+  }, [options.lockKey]);
+
   return {
     status,
     snapshot,
@@ -369,6 +374,7 @@ export function useBattle(options: UseBattleOptions) {
     reload,
     canUndo,
     undo,
+    takeover,
     puzzle,
   };
 }

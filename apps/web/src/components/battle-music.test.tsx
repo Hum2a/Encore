@@ -2,7 +2,13 @@ import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter, useNavigate } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
-import { BattleMusic } from './battle-music.js';
+
+vi.mock('../lib/game-prefs.js', () => ({
+  summitMusicVolume: () => 0.7,
+  useSummitPrefs: () => ({ prefs: { musicVolume: 0.7 }, updatePrefs: vi.fn() }),
+}));
+
+const { BattleMusic } = await import('./battle-music.js');
 
 // @ts-expect-error React act testing environment flag for jsdom
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;

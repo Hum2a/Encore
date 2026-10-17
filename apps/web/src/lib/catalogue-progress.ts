@@ -18,6 +18,7 @@ export const SUMMIT_CATALOGUE_VERSION = 'summit-v1';
 
 export function catalogueVersionForGame(gameId: string): string {
   if (gameId === 'kinship') return 'kinship-v1';
+  if (gameId === 'atlas') return 'atlas-v1';
   if (gameId === 'weave') return WEAVE_CATALOGUE_VERSION;
   if (gameId === 'quilt') return QUILT_CATALOGUE_VERSION;
   if (gameId === 'lattice') return LATTICE_CATALOGUE_VERSION;
@@ -33,6 +34,7 @@ export function catalogueVersionForGame(gameId: string): string {
 export interface CatalogueCompletion {
   completedAt: string;
   bestTimeMs: number;
+  bestBattleScore?: number | undefined;
 }
 
 export interface CatalogueBonusEntry {
@@ -170,14 +172,20 @@ export async function markCatalogueCompleted(
   catalogVersion: string,
   token: string,
   elapsedMs: number,
+  bestBattleScore?: number,
 ): Promise<CatalogueProgress> {
   const progress = await getCatalogueProgress(gameId, catalogVersion);
   const prev = progress.completed[token];
   const bestTimeMs =
     prev && typeof prev.bestTimeMs === 'number' ? Math.min(prev.bestTimeMs, elapsedMs) : elapsedMs;
+  const nextScore =
+    bestBattleScore !== undefined
+      ? Math.max(prev?.bestBattleScore ?? 0, bestBattleScore)
+      : prev?.bestBattleScore;
   progress.completed[token] = {
     completedAt: prev?.completedAt ?? new Date().toISOString(),
     bestTimeMs,
+    ...(nextScore !== undefined ? { bestBattleScore: nextScore } : {}),
   };
   await saveCatalogueProgressLocal(gameId, catalogVersion, progress);
   void (async () => {

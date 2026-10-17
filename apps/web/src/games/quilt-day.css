@@ -1,0 +1,182 @@
+/* Quilt day QoL. Colours and type follow --encore-* tokens. */
+
+.quilt-day__coach {
+  width: 100%;
+  max-width: 26rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--encore-border);
+  border-radius: calc(var(--encore-radius) + 0.15rem);
+  background: var(--encore-surface, #fff);
+  color: var(--encore-ink);
+}
+
+.quilt-day__coach-step {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--encore-muted);
+}
+
+.quilt-day__coach p {
+  margin: 0;
+  flex: 1 1 12rem;
+  font-size: 0.9rem;
+}
+
+.quilt-day__coach-dismiss {
+  min-height: 44px;
+  padding: 0.35rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--encore-ink);
+  color: var(--encore-bg, #fff);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quilt-day__preview {
+  margin: 0;
+  min-height: 1.25rem;
+  width: 100%;
+  max-width: 26rem;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--encore-ink);
+}
+
+.quilt-day__keys {
+  margin: 0;
+  width: 100%;
+  max-width: 26rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--encore-muted);
+}
+
+.quilt-day__tray {
+  width: 100%;
+  max-width: 26rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.quilt-day__chip {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--encore-border);
+  border-radius: 999px;
+  background: var(--encore-surface, #fff);
+  color: var(--encore-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quilt-day__chip-swatch {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 2px;
+  background: var(--quilt-region, var(--encore-ink));
+}
+
+.quilt-day__chip--selected {
+  box-shadow: 0 0 0 2px var(--quilt-region, var(--encore-ink));
+}
+
+.quilt-day__chip--placed {
+  opacity: 0.4;
+}
+
+.quilt-day__tools {
+  width: 100%;
+  max-width: 26rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.quilt-day__undo {
+  min-height: 44px;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid var(--encore-border);
+  border-radius: 999px;
+  background: var(--encore-surface, #fff);
+  color: var(--encore-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quilt-day__undo:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.quilt-day__shade {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-size: 0.875rem;
+  color: var(--encore-ink);
+  cursor: pointer;
+}
+
+.quilt-day__status {
+  width: 100%;
+  max-width: 26rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.quilt-day__share {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  color: var(--encore-ink);
+  white-space: pre;
+}
+
+.quilt-cell--shade {
+  background: color-mix(in srgb, var(--quilt-region, var(--encore-ink)) 28%, white);
+}
+
+@media (max-width: 48rem) {
+  .quilt-day__tray {
+    position: sticky;
+    bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    z-index: 6;
+    padding: 0.45rem 0.35rem;
+    background: var(--encore-bg, #f4f6f8);
+    border-radius: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quilt-day__coach,
+  .quilt-day__chip,
+  .quilt-day__undo {
+    transition: none;
+  }
+}

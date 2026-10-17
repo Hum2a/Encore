@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ROLES } from '@encore/shared';
 import { adminApi } from '../../lib/admin-api.js';
+import { useAdminConfirm } from './admin-confirm.js';
 import { formatWhen, initialFrom, roleBadgeClass } from './admin-ui.js';
 import { AdminPage } from './shell.js';
 
@@ -16,6 +17,8 @@ export function AdminUsers() {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const { ask, sheet } = useAdminConfirm();
 
   function load(search = q, role = roleFilter, beta = betaOnly) {
     setErr(null);
@@ -52,7 +55,12 @@ export function AdminUsers() {
   async function saveRole(userId: string, email: string, fromRole: string) {
     const next = drafts[userId] ?? fromRole;
     if (next === fromRole) return;
-    if (!window.confirm(`Change role for ${email}?\n\n${fromRole} → ${next}`)) {
+    const ok = await ask({
+      title: 'Change role',
+      body: `Change role for ${email} from ${fromRole} to ${next}?`,
+      confirmLabel: 'Save role',
+    });
+    if (!ok) {
       setDrafts((d) => ({ ...d, [userId]: fromRole }));
       return;
     }
@@ -84,13 +92,16 @@ export function AdminUsers() {
           load();
         }}
       >
-        <input
-          type="search"
-          placeholder="Search email"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          aria-label="Search email"
-        />
+        <label className="admin-field">
+          <span className="admin-field__label">Search by email</span>
+          <input
+            type="search"
+            placeholder="Email address"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            aria-label="Search by email"
+          />
+        </label>
         <button type="submit" className="admin-btn encore-focus-ring">
           Search
         </button>
@@ -174,6 +185,21 @@ export function AdminUsers() {
                       ·
                     </span>
                     <span>Joined {formatWhen(u.created_at, 10)}</span>
+                    <span className="admin-feed__meta-sep" aria-hidden>
+                      ·
+                    </span>
+                    <button
+                      type="button"
+                      className="admin-btn encore-focus-ring"
+                      onClick={() => {
+                        void navigator.clipboard.writeText(id).then(
+                          () => setCopiedId(id),
+                          () => setErr('Could not copy the user id'),
+                        );
+                      }}
+                    >
+                      {copiedId === id ? 'Copied id' : 'Copy id'}
+                    </button>
                   </p>
                 </div>
                 <div className="admin-feed__side">
@@ -224,6 +250,7 @@ export function AdminUsers() {
           })}
         </ul>
       )}
+      {sheet}
     </AdminPage>
   );
 }

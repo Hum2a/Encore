@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { BrandHomeLink } from '../components/brand-home-link.js';
 import { afterAuthSuccess } from '../lib/auth.js';
+import { writeLastAuthMethod } from './account-day.js';
 import { track } from '../lib/analytics.js';
 import { safeNextPath } from '../lib/safe-next.js';
 import { ensureSession } from '../lib/session.js';
@@ -25,6 +26,7 @@ export function AuthMagic() {
         }
         if (cancelled) return;
         if (user) {
+          writeLastAuthMethod(window.localStorage, 'magic');
           track('auth.magic_ok');
           navigate(next, { replace: true });
           return;

@@ -6,7 +6,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
-import { LuGrid3X3, LuPawPrint, LuSpellCheck, LuSwords } from 'react-icons/lu';
+import { LuGlobe, LuGrid3X3, LuPawPrint, LuSpellCheck, LuSwords } from 'react-icons/lu';
 import type { CatalogFamily } from '../games/registry.js';
 
 /** One home category tab and its panel of games. */
@@ -22,6 +22,7 @@ const ICONS: Record<CatalogFamily, ReactNode> = {
   'grid-logic': <LuGrid3X3 aria-hidden="true" />,
   'letter-guess': <LuSpellCheck aria-hidden="true" />,
   'animal-guess': <LuPawPrint aria-hidden="true" />,
+  geography: <LuGlobe aria-hidden="true" />,
   'pokemon-battle': <LuSwords aria-hidden="true" />,
 };
 
@@ -41,14 +42,23 @@ function readTab(ids: readonly string[]): string {
  * Home categories as horizontal tabs with a sliding indicator (WAI-ARIA tabs:
  * arrow keys, Home and End). The panel slides in from the side of the tab
  * you moved towards; reduced motion turns that off in CSS. Each category
- * has its own card identity (`home-cat--<family>`).
+ * has its own card identity (`home-cat--<family>`). Letter-guess content is
+ * the Glyph density ladder (see `LetterGuessLadder` / M03).
  */
-export function HomeCategories({ categories }: { categories: readonly HomeCategory[] }) {
+export function HomeCategories({
+  categories,
+  startCue = null,
+}: {
+  categories: readonly HomeCategory[];
+  /** First visit with no streak yet: one sentence in place of the analog line. */
+  startCue?: string | null;
+}) {
   const ids: readonly string[] = categories.map((c) => c.id);
   const [active, setActive] = useState(() => readTab(ids));
   const [direction, setDirection] = useState<'left' | 'right'>('right');
   const bar = useRef<HTMLDivElement>(null);
   const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
+  const [indicatorInstant, setIndicatorInstant] = useState(true);
 
   const select = (id: string, focus = false) => {
     if (id === active) return;
@@ -68,6 +78,28 @@ export function HomeCategories({ categories }: { categories: readonly HomeCatego
     if (!tab) return;
     setIndicator({ left: tab.offsetLeft, width: tab.offsetWidth });
     tab.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  }, [active]);
+  useEffect(() => {
+    if (!indicator || !indicatorInstant) return;
+    const id = window.requestAnimationFrame(() => setIndicatorInstant(false));
+    return () => window.cancelAnimationFrame(id);
+  }, [indicator, indicatorInstant]);
+  useEffect(() => {
+    const key = `encore:home-scroll:${active}`;
+    let saved = 0;
+    try {
+      saved = Number(sessionStorage.getItem(key) || '0');
+    } catch {
+      saved = 0;
+    }
+    if (saved > 0) window.scrollTo(0, saved);
+    return () => {
+      try {
+        sessionStorage.setItem(key, String(window.scrollY));
+      } catch {
+        /* ignore */
+      }
+    };
   }, [active]);
   useEffect(() => {
     const onResize = () => {
@@ -108,7 +140,9 @@ export function HomeCategories({ categories }: { categories: readonly HomeCatego
         >
           {indicator ? (
             <span
-              className={`home-cats__indicator home-cats__indicator--${active}`}
+              className={`home-cats__indicator home-cats__indicator--${active}${
+                indicatorInstant ? ' home-cats__indicator--instant' : ''
+              }`}
               aria-hidden="true"
               style={{ transform: `translateX(${indicator.left}px)`, width: indicator.width }}
             />
@@ -140,7 +174,7 @@ export function HomeCategories({ categories }: { categories: readonly HomeCatego
       >
         <header className="home-cats__head">
           <h3 className="home-cats__title">{current.title}</h3>
-          <p className="home-cats__analog">{current.analog}</p>
+          <p className="home-cats__analog">{startCue ?? current.analog}</p>
         </header>
         {current.content}
       </section>

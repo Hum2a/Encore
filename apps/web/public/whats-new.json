@@ -1,5 +1,28 @@
 [
   {
+    "version": "0.3.4",
+    "date": "2026-10-16",
+    "added": [
+      "Summit quality-of-life pass - clearer battle chrome, hub rules at a glance, practice and sandbox helpers, better shares and replay fallbacks, and tighter settings (volumes, instant text, prefs reset)"
+    ]
+  },
+  {
+    "version": "0.3.3",
+    "date": "2026-10-16",
+    "added": [
+      "Letter-guess family passport - track Duo through Octo daily clears for the UTC week on Home",
+      "Glyph result sheet shows guesses vs par next to your guess distribution",
+      "Glyph practice drills - greens in 3, hard only, and keyboard only (practice only, no streaks)"
+    ]
+  },
+  {
+    "version": "0.3.2",
+    "date": "2026-10-15",
+    "added": [
+      "Atlas - guess the mystery country on a heat-coloured globe (Geography category)"
+    ]
+  },
+  {
     "version": "0.3.1",
     "date": "2026-10-15",
     "changed": [

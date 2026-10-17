@@ -2,55 +2,75 @@
 import { fetchSnapshot } from '../registry/lazy-content.js';
 import challenge_summit_blue_v1 from './challenge-summit-blue-v1.json' with { type: 'json' };
 import challenge_summit_diantha_v1 from './challenge-summit-diantha-v1.json' with { type: 'json' };
+import challenge_summit_diantha_v2 from './challenge-summit-diantha-v2.json' with { type: 'json' };
 import challenge_summit_draft_v1 from './challenge-summit-draft-v1.json' with { type: 'json' };
 import challenge_summit_gauntlet_v1 from './challenge-summit-gauntlet-v1.json' with { type: 'json' };
 import challenge_summit_hail_v1 from './challenge-summit-hail-v1.json' with { type: 'json' };
 import challenge_summit_inverse_v1 from './challenge-summit-inverse-v1.json' with { type: 'json' };
 import challenge_summit_iris_v1 from './challenge-summit-iris-v1.json' with { type: 'json' };
+import challenge_summit_iris_v2 from './challenge-summit-iris-v2.json' with { type: 'json' };
 import challenge_summit_kanto_v1 from './challenge-summit-kanto-v1.json' with { type: 'json' };
+import challenge_summit_kanto_v2 from './challenge-summit-kanto-v2.json' with { type: 'json' };
 import challenge_summit_karen_v1 from './challenge-summit-karen-v1.json' with { type: 'json' };
 import challenge_summit_karen_v2 from './challenge-summit-karen-v2.json' with { type: 'json' };
+import challenge_summit_karen_v3 from './challenge-summit-karen-v3.json' with { type: 'json' };
 import challenge_summit_kukui_v1 from './challenge-summit-kukui-v1.json' with { type: 'json' };
+import challenge_summit_kukui_v2 from './challenge-summit-kukui-v2.json' with { type: 'json' };
 import challenge_summit_lance_v1 from './challenge-summit-lance-v1.json' with { type: 'json' };
 import challenge_summit_leon_v1 from './challenge-summit-leon-v1.json' with { type: 'json' };
+import challenge_summit_leon_v2 from './challenge-summit-leon-v2.json' with { type: 'json' };
 import challenge_summit_little_cup_v1 from './challenge-summit-little-cup-v1.json' with { type: 'json' };
 import challenge_summit_monotype_v1 from './challenge-summit-monotype-v1.json' with { type: 'json' };
 import challenge_summit_nemona_v1 from './challenge-summit-nemona-v1.json' with { type: 'json' };
+import challenge_summit_nemona_v2 from './challenge-summit-nemona-v2.json' with { type: 'json' };
 import challenge_summit_random_v1 from './challenge-summit-random-v1.json' with { type: 'json' };
 import challenge_summit_sinnoh_v1 from './challenge-summit-sinnoh-v1.json' with { type: 'json' };
+import challenge_summit_sinnoh_v2 from './challenge-summit-sinnoh-v2.json' with { type: 'json' };
 import challenge_summit_steven_draft_v1 from './challenge-summit-steven-draft-v1.json' with { type: 'json' };
 import challenge_summit_steven_draft_v2 from './challenge-summit-steven-draft-v2.json' with { type: 'json' };
+import challenge_summit_steven_draft_v3 from './challenge-summit-steven-draft-v3.json' with { type: 'json' };
 import challenge_summit_steven_v1 from './challenge-summit-steven-v1.json' with { type: 'json' };
 import challenge_summit_v1 from './challenge-summit-v1.json' with { type: 'json' };
 import challenge_summit_wallace_rain_v1 from './challenge-summit-wallace-rain-v1.json' with { type: 'json' };
 import challenge_summit_wallace_rain_v2 from './challenge-summit-wallace-rain-v2.json' with { type: 'json' };
+import challenge_summit_wallace_rain_v3 from './challenge-summit-wallace-rain-v3.json' with { type: 'json' };
 import challenge_summit_wallace_v1 from './challenge-summit-wallace-v1.json' with { type: 'json' };
 
 export const CHALLENGES = [
   challenge_summit_blue_v1,
   challenge_summit_diantha_v1,
+  challenge_summit_diantha_v2,
   challenge_summit_draft_v1,
   challenge_summit_gauntlet_v1,
   challenge_summit_hail_v1,
   challenge_summit_inverse_v1,
   challenge_summit_iris_v1,
+  challenge_summit_iris_v2,
   challenge_summit_kanto_v1,
+  challenge_summit_kanto_v2,
   challenge_summit_karen_v1,
   challenge_summit_karen_v2,
+  challenge_summit_karen_v3,
   challenge_summit_kukui_v1,
+  challenge_summit_kukui_v2,
   challenge_summit_lance_v1,
   challenge_summit_leon_v1,
+  challenge_summit_leon_v2,
   challenge_summit_little_cup_v1,
   challenge_summit_monotype_v1,
   challenge_summit_nemona_v1,
+  challenge_summit_nemona_v2,
   challenge_summit_random_v1,
   challenge_summit_sinnoh_v1,
+  challenge_summit_sinnoh_v2,
   challenge_summit_steven_draft_v1,
   challenge_summit_steven_draft_v2,
+  challenge_summit_steven_draft_v3,
   challenge_summit_steven_v1,
   challenge_summit_v1,
   challenge_summit_wallace_rain_v1,
   challenge_summit_wallace_rain_v2,
+  challenge_summit_wallace_rain_v3,
   challenge_summit_wallace_v1,
 ];
 // prettier-ignore
@@ -69,12 +89,16 @@ export const ARTIFACT_LOADERS = {
   'location-viridian-gym-v1.json': () => fetchSnapshot(new URL('./location-viridian-gym-v1.json', import.meta.url)),
   'location-wyndon-stadium-v1.json': () => fetchSnapshot(new URL('./location-wyndon-stadium-v1.json', import.meta.url)),
   'pool-gen1-kanto-v1.json': () => fetchSnapshot(new URL('./pool-gen1-kanto-v1.json', import.meta.url)),
+  'pool-gen1-kanto-v2.json': () => fetchSnapshot(new URL('./pool-gen1-kanto-v2.json', import.meta.url)),
   'pool-gen3-classic-v1.json': () => fetchSnapshot(new URL('./pool-gen3-classic-v1.json', import.meta.url)),
   'pool-gen3-expanded-v1.json': () => fetchSnapshot(new URL('./pool-gen3-expanded-v1.json', import.meta.url)),
   'pool-gen3-expanded-v2.json': () => fetchSnapshot(new URL('./pool-gen3-expanded-v2.json', import.meta.url)),
+  'pool-gen3-expanded-v3.json': () => fetchSnapshot(new URL('./pool-gen3-expanded-v3.json', import.meta.url)),
   'pool-gen3-little-cup-v1.json': () => fetchSnapshot(new URL('./pool-gen3-little-cup-v1.json', import.meta.url)),
   'pool-gen4-sinnoh-v1.json': () => fetchSnapshot(new URL('./pool-gen4-sinnoh-v1.json', import.meta.url)),
+  'pool-gen4-sinnoh-v2.json': () => fetchSnapshot(new URL('./pool-gen4-sinnoh-v2.json', import.meta.url)),
   'pool-gen9-world-tour-v1.json': () => fetchSnapshot(new URL('./pool-gen9-world-tour-v1.json', import.meta.url)),
+  'pool-gen9-world-tour-v2.json': () => fetchSnapshot(new URL('./pool-gen9-world-tour-v2.json', import.meta.url)),
   'trainer-agatha-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen3.json', import.meta.url), 'trainer-agatha-v1.json'),
   'trainer-blue-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen3.json', import.meta.url), 'trainer-blue-v1.json'),
   'trainer-bruno-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen3.json', import.meta.url), 'trainer-bruno-v1.json'),

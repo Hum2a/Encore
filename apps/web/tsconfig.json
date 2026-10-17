@@ -25,6 +25,7 @@
     { "path": "../../packages/game-needle" },
     { "path": "../../packages/game-glyph" },
     { "path": "../../packages/game-kinship" },
+    { "path": "../../packages/game-atlas" },
     { "path": "../../packages/game-summit" },
     { "path": "../../packages/ui-kit" }
   ]

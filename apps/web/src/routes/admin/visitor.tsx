@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { adminApi } from '../../lib/admin-api.js';
+import { useAdminConfirm } from './admin-confirm.js';
 import { AdminPage } from './shell.js';
 
 export function AdminVisitor() {
@@ -9,6 +10,7 @@ export function AdminVisitor() {
   const [path, setPath] = useState<Record<string, unknown> | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
+  const { ask, sheet } = useAdminConfirm();
 
   useEffect(() => {
     void adminApi
@@ -140,11 +142,18 @@ export function AdminVisitor() {
           type="button"
           className="admin-btn admin-btn--danger encore-focus-ring"
           onClick={() => {
-            if (!confirm('Delete all analytics for this visitor?')) return;
-            void adminApi
-              .productVisitorDelete(id)
-              .then(() => setMsg('Deleted'))
-              .catch((e: Error) => setErr(e.message));
+            void ask({
+              title: 'Delete analytics',
+              body: 'Delete all analytics for this visitor?',
+              confirmLabel: 'Delete analytics',
+              danger: true,
+            }).then((ok) => {
+              if (!ok) return;
+              void adminApi
+                .productVisitorDelete(id)
+                .then(() => setMsg('Deleted'))
+                .catch((e: Error) => setErr(e.message));
+            });
           }}
         >
           Delete analytics
@@ -167,7 +176,8 @@ export function AdminVisitor() {
                   </div>
                   <div className="admin-feed__main">
                     <p className="admin-feed__title">
-                      {[d.os, d.browser].filter(Boolean).map(String).join(' · ') || 'Unknown device'}
+                      {[d.os, d.browser].filter(Boolean).map(String).join(' · ') ||
+                        'Unknown device'}
                     </p>
                     <p className="admin-feed__meta">
                       <span className="admin-mono">{String(d.screen ?? '-')}</span>
@@ -178,7 +188,10 @@ export function AdminVisitor() {
                       <span className="admin-feed__meta-sep" aria-hidden>
                         ·
                       </span>
-                      <time dateTime={String(d.lastSeenAt ?? '')} title={String(d.lastSeenAt ?? '')}>
+                      <time
+                        dateTime={String(d.lastSeenAt ?? '')}
+                        title={String(d.lastSeenAt ?? '')}
+                      >
                         {formatRelative(String(d.lastSeenAt ?? ''))}
                       </time>
                     </p>
@@ -277,6 +290,7 @@ export function AdminVisitor() {
           </ul>
         )}
       </section>
+      {sheet}
     </AdminPage>
   );
 }

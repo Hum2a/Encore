@@ -1,8 +1,17 @@
 import { spriteFor, summitSprites, type ShareCard } from '@encore/game-summit';
+import {
+  SHARE_BG_DEFAULTS,
+  shareBackgroundFill,
+  shareInkForBackground,
+  type ShareExportOptions,
+} from './delight-helpers.js';
 
 /** Open Graph size, so the image previews well in chat apps. */
 export const CARD_W = 1200;
 export const CARD_H = 630;
+
+export type { ShareExportOptions };
+export { SHARE_BG_DEFAULTS };
 
 /** Encore tokens (`tokens.css`); a canvas cannot read CSS variables per pixel. */
 const COLORS = {
@@ -35,9 +44,12 @@ type Ctx = Pick<
 >;
 
 /** Sprite URL for a slot, or null (hidden team or no mirrored sprite). */
-export function cardSpriteUrl(species: string | null): string | null {
+export function cardSpriteUrl(
+  species: string | null,
+  options?: { shiny?: boolean },
+): string | null {
   if (!species) return null;
-  const sprite = spriteFor(species, { style: 'gen3' });
+  const sprite = spriteFor(species, { style: 'gen3', shiny: !!options?.shiny });
   return sprite.ok ? sprite.url : null;
 }
 
@@ -82,16 +94,23 @@ function drawSix(
  * with its six (yours as tiles on today's official battle), the result and
  * the Battle Score.
  */
-export function drawShareCard(ctx: Ctx, card: ShareCard, images: CardImages): void {
-  ctx.fillStyle = COLORS.bg;
+export function drawShareCard(
+  ctx: Ctx,
+  card: ShareCard,
+  images: CardImages,
+  options: ShareExportOptions = SHARE_BG_DEFAULTS,
+): void {
+  const bg = shareBackgroundFill(options);
+  const tones = shareInkForBackground(options.background);
+  ctx.fillStyle = bg;
   ctx.fillRect(0, 0, CARD_W, CARD_H);
 
   ctx.textAlign = 'left';
-  ctx.fillStyle = COLORS.muted;
+  ctx.fillStyle = tones.muted;
   ctx.font = `600 28px ${UI}`;
   ctx.fillText(card.title, 64, 76);
   ctx.fillStyle =
-    card.variant === 'won' ? COLORS.won : card.variant === 'void' ? COLORS.muted : COLORS.lost;
+    card.variant === 'won' ? COLORS.won : card.variant === 'void' ? tones.muted : COLORS.lost;
   ctx.font = `700 46px ${DISPLAY}`;
   ctx.fillText(card.headline, 64, 134, CARD_W - 128);
 
@@ -126,16 +145,16 @@ export function drawShareCard(ctx: Ctx, card: ShareCard, images: CardImages): vo
   }
 
   ctx.textAlign = 'center';
-  ctx.fillStyle = COLORS.ink;
+  ctx.fillStyle = tones.ink;
   ctx.font = `800 64px ${DISPLAY}`;
   ctx.fillText('VS', CARD_W / 2, panelY + panelH / 2 + 22);
 
   ctx.textAlign = 'left';
-  ctx.fillStyle = COLORS.ink;
+  ctx.fillStyle = tones.ink;
   ctx.font = `700 52px ${DISPLAY}`;
   ctx.fillText(card.score === null ? 'No score' : `Battle Score ${card.score}`, 64, 572);
   ctx.textAlign = 'right';
-  ctx.fillStyle = COLORS.muted;
+  ctx.fillStyle = tones.muted;
   ctx.font = `600 28px ${UI}`;
   ctx.fillText('encore.casa/summit', CARD_W - 64, 572);
 }
@@ -150,7 +169,10 @@ function loadImage(url: string): Promise<HTMLImageElement | null> {
 }
 
 /** Renders the card to a PNG blob (sprites are same-origin, so the canvas stays clean). */
-export async function renderShareCard(card: ShareCard): Promise<Blob> {
+export async function renderShareCard(
+  card: ShareCard,
+  options: ShareExportOptions = SHARE_BG_DEFAULTS,
+): Promise<Blob> {
   const canvas = document.createElement('canvas');
   canvas.width = CARD_W;
   canvas.height = CARD_H;
@@ -160,7 +182,7 @@ export async function renderShareCard(card: ShareCard): Promise<Blob> {
   const sprites = (mons: ShareCard['team']) =>
     Promise.all(
       mons.map((mon) => {
-        const url = cardSpriteUrl(mon.species);
+        const url = cardSpriteUrl(mon.species, { shiny: options.shiny });
         return url ? loadImage(url) : Promise.resolve(null);
       }),
     );
@@ -170,7 +192,7 @@ export async function renderShareCard(card: ShareCard): Promise<Blob> {
     sprites(card.foe.team),
     trainer.ok ? loadImage(trainer.url) : Promise.resolve(null),
   ]);
-  drawShareCard(ctx, card, { player, foe, trainer: trainerImage });
+  drawShareCard(ctx, card, { player, foe, trainer: trainerImage }, options);
   return new Promise((resolve, reject) =>
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('No image'))), 'image/png'),
   );

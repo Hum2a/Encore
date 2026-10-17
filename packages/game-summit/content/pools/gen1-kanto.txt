@@ -1,4 +1,4 @@
-# id: gen1-kanto | ruleset: gen1 | version: 1 | name: Kanto Classic
+# id: gen1-kanto | ruleset: gen1 | version: 2 | name: Kanto Classic
 
 Tauros
 - Body Slam
@@ -131,3 +131,177 @@ Nidoking
 - Blizzard
 - Thunderbolt
 - Rock Slide
+
+Blastoise
+- Surf
+- Blizzard
+- Earthquake
+- Body Slam
+
+Articuno
+- Blizzard
+- Ice Beam
+- Hyper Beam
+- Rest
+
+Moltres
+- Fire Blast
+- Agility
+- Hyper Beam
+- Rest
+
+Mewtwo
+- Amnesia
+- Psychic
+- Thunderbolt
+- Recover
+
+Mew
+- Soft-Boiled
+- Psychic
+- Thunder Wave
+- Thunderbolt
+
+Sandslash
+- Earthquake
+- Rock Slide
+- Swords Dance
+- Body Slam
+
+Machamp
+- Body Slam
+- Earthquake
+- Rock Slide
+- Hyper Beam
+
+Hitmonchan
+- Body Slam
+- Seismic Toss
+- Agility
+- Substitute
+
+Hitmonlee
+- Body Slam
+- Seismic Toss
+- Double Kick
+- Rest
+
+Arcanine
+- Fire Blast
+- Body Slam
+- Hyper Beam
+- Agility
+
+Ninetales
+- Fire Blast
+- Confuse Ray
+- Body Slam
+- Hyper Beam
+
+Electabuzz
+- Thunderbolt
+- Psychic
+- Seismic Toss
+- Thunder Wave
+
+Magmar
+- Fire Blast
+- Psychic
+- Body Slam
+- Confuse Ray
+
+Pinsir
+- Slash
+- Swords Dance
+- Body Slam
+- Hyper Beam
+
+Scyther
+- Slash
+- Swords Dance
+- Agility
+- Hyper Beam
+
+Omastar
+- Surf
+- Blizzard
+- Body Slam
+- Rest
+
+Kabutops
+- Slash
+- Swords Dance
+- Body Slam
+- Hyper Beam
+
+Aerodactyl
+- Hyper Beam
+- Fire Blast
+- Agility
+- Rest
+
+Kangaskhan
+- Body Slam
+- Hyper Beam
+- Earthquake
+- Rock Slide
+
+Dugtrio
+- Earthquake
+- Rock Slide
+- Slash
+- Body Slam
+
+Mr. Mime
+- Psychic
+- Thunder Wave
+- Thunderbolt
+- Seismic Toss
+
+Vaporeon
+- Surf
+- Blizzard
+- Body Slam
+- Rest
+
+Flareon
+- Fire Blast
+- Body Slam
+- Hyper Beam
+- Rest
+
+Tentacruel
+- Surf
+- Blizzard
+- Hyper Beam
+- Rest
+
+Kingler
+- Body Slam
+- Hyper Beam
+- Surf
+- Swords Dance
+
+Victreebel
+- Sleep Powder
+- Razor Leaf
+- Body Slam
+- Stun Spore
+
+Poliwrath
+- Amnesia
+- Surf
+- Body Slam
+- Blizzard
+
+Gyarados
+- Body Slam
+- Hyper Beam
+- Thunderbolt
+- Blizzard
+
+Raichu
+- Thunderbolt
+- Thunder Wave
+- Surf
+- Body Slam

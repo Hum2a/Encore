@@ -7,6 +7,7 @@ import {
   type HallOfFameEntry,
   type SummitPlayState,
 } from '@encore/game-summit';
+import { latestChallenge } from '@encore/game-summit/challenges';
 
 /** Wins recorded on this device (practice wins have no other home). */
 export const HALL_OF_FAME_KEY = 'encore:summit-hall-of-fame';
@@ -115,6 +116,19 @@ export interface HallOfFameStats {
   challenges: number;
 }
 
+/** Best Battle Score recorded for a challenge on this device (local HoF). */
+export function bestScoreForChallenge(
+  entries: readonly HallOfFameEntry[],
+  challengeId: string,
+): number | null {
+  let best: number | null = null;
+  for (const e of entries) {
+    if (e.challengeId !== challengeId) continue;
+    if (best === null || e.score > best) best = e.score;
+  }
+  return best;
+}
+
 /** Headline numbers for the Hall of Fame. */
 export function hallOfFameStats(entries: readonly HallOfFameEntry[]): HallOfFameStats {
   return {
@@ -124,4 +138,32 @@ export function hallOfFameStats(entries: readonly HallOfFameEntry[]): HallOfFame
     flawless: entries.filter((e) => e.left === e.teamSetIds.length).length,
     challenges: new Set(entries.map((e) => e.challengeId)).size,
   };
+}
+
+function hofEntryLabel(entry: HallOfFameEntry): string {
+  if (entry.mode === 'practice') return 'Practice';
+  return entry.mode === 'archive' ? `${entry.day} (archive)` : (entry.day ?? 'Daily');
+}
+
+/** Spoiler-light clipboard text for a trophy card. */
+export function hallOfFameShareText(entry: HallOfFameEntry, pageUrl: string): string | null {
+  const team = entryTeam(entry);
+  if (!team) return null;
+  const challenge = latestChallenge(entry.challengeId);
+  const tier = trophyTier(entry.score);
+  const flawless = entry.left === entry.teamSetIds.length;
+  const names = team.map((m) => (m.lead ? `${m.species} (lead)` : m.species)).join(', ');
+  const lines = [
+    'Summit Hall of Fame',
+    `${challenge?.name ?? entry.challengeId} - ${hofEntryLabel(entry)}`,
+    `Battle Score ${entry.score} (${tier})`,
+    `${entry.turns} turns, ${entry.left} left${flawless ? ', flawless' : ''}`,
+    `Team: ${names}`,
+    pageUrl,
+  ];
+  return lines.join('\n');
+}
+
+export function entryFlawless(entry: HallOfFameEntry): boolean {
+  return entry.left === entry.teamSetIds.length;
 }

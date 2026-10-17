@@ -1,4 +1,5 @@
 import type { MoveView } from '@encore/battle-engine';
+import { forecastEstimateLabel } from '../qol-wave.js';
 import { effectivenessLabel } from './labels.js';
 import { CategoryBadge, TypeBadge } from './type-badge.js';
 
@@ -44,11 +45,12 @@ export function MoveInfo({ move, effectiveness, damageRange, description }: Move
       </dl>
       {damaging && effectiveness !== null ? (
         <p
-          className={`summit-moveinfo__effect summit-moveinfo__effect--${effectClass(effectiveness)}`}
+          className={`summit-moveinfo__effect summit-moveinfo__effect--${effectClass(effectiveness)} summit-a11y-eff summit-a11y-eff--${effectClass(effectiveness)}`}
         >
+          <span className="summit-a11y-eff__mark" aria-hidden="true" />
           {effectivenessLabel(effectiveness)}
           {damageRange && effectiveness > 0
-            ? `: about ${damageRange.min}-${damageRange.max}% of its HP`
+            ? `. Estimate: ${forecastEstimateLabel(damageRange.min, damageRange.max)} of its HP, not a promise`
             : ''}
         </p>
       ) : null}

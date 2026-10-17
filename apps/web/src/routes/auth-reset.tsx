@@ -4,6 +4,7 @@ import { BrandHomeLink } from '../components/brand-home-link.js';
 import { PasswordField } from '../components/password-field.js';
 import { TurnstileField } from '../components/turnstile-field.js';
 import { fetchAuthMeta, resetPassword } from '../lib/auth.js';
+import { PASSWORD_METER_NOTE, publicAuthFailure } from './account-day.js';
 
 export function AuthReset() {
   const [params, setParams] = useSearchParams();
@@ -53,7 +54,7 @@ export function AuthReset() {
       navigate('/auth', { replace: true });
     } catch (err) {
       setStatus('error');
-      setError(err instanceof Error ? err.message : 'Reset failed');
+      setError(publicAuthFailure(err instanceof Error ? err.message : '', 'Reset failed'));
     }
   }
 
@@ -75,7 +76,10 @@ export function AuthReset() {
           onChange={(e) => setPassword(e.target.value)}
           disabled={status === 'busy'}
           showStrength
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? 'reset-error' : undefined}
         />
+        <p className="auth-page__status">{PASSWORD_METER_NOTE}</p>
         <PasswordField
           id="reset-confirm"
           label="Confirm password"
@@ -85,10 +89,12 @@ export function AuthReset() {
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
           disabled={status === 'busy'}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? 'reset-error' : undefined}
         />
         <TurnstileField siteKey={meta?.turnstileSiteKey} onToken={setTurnstileToken} />
         {error && (
-          <p className="auth-page__error" role="alert">
+          <p id="reset-error" className="auth-page__error" role="alert">
             {error}
           </p>
         )}

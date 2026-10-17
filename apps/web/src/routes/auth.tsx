@@ -13,6 +13,18 @@ import {
 } from '../lib/auth.js';
 import { safeNextPath } from '../lib/safe-next.js';
 import { ensureSession } from '../lib/session.js';
+import {
+  CLAIM_ONCE_WARNING,
+  lastAuthMethodCopy,
+  magicInboxCopy,
+  magicResendLabel,
+  publicAuthFailure,
+  readLastAuthMethod,
+  writeLastAuthMethod,
+  type AuthMethod,
+} from './account-day.js';
+
+const MAGIC_RESEND_COOLDOWN_MS = 60_000;
 
 type Tab = 'password' | 'magic';
 
@@ -32,10 +44,24 @@ export function AuthSignIn() {
     googleEnabled: boolean;
   } | null>(null);
   const [resendMsg, setResendMsg] = useState<string | null>(null);
+  const [lastMethod] = useState<AuthMethod | null>(() =>
+    typeof window === 'undefined' ? null : readLastAuthMethod(window.localStorage),
+  );
+  const [magicCooldownUntil, setMagicCooldownUntil] = useState(0);
+  const [magicNow, setMagicNow] = useState(() => Date.now());
+  const [magicResendBusy, setMagicResendBusy] = useState(false);
 
   useEffect(() => {
     void fetchAuthMeta().then(setMeta);
   }, []);
+
+  useEffect(() => {
+    if (status !== 'sent' || magicCooldownUntil <= Date.now()) return;
+    const id = window.setInterval(() => setMagicNow(Date.now()), 250);
+    return () => window.clearInterval(id);
+  }, [status, magicCooldownUntil]);
+
+  const magicCooldownSec = Math.max(0, Math.ceil((magicCooldownUntil - magicNow) / 1000));
 
   if (meta && !meta.accountsEnabled) {
     return <Navigate to="/" replace />;
@@ -48,11 +74,12 @@ export function AuthSignIn() {
     try {
       await ensureSession().catch(() => undefined);
       await signInWithPassword(email.trim(), password, { turnstileToken, next });
+      writeLastAuthMethod(window.localStorage, 'password');
       await afterAuthSuccess();
       navigate(next, { replace: true });
     } catch (err) {
       setStatus('error');
-      setError(err instanceof Error ? err.message : 'Sign-in failed');
+      setError(publicAuthFailure(err instanceof Error ? err.message : '', 'Sign-in failed'));
     }
   }
 
@@ -64,9 +91,26 @@ export function AuthSignIn() {
       await ensureSession().catch(() => undefined);
       await signInWithMagicLink(email.trim(), { turnstileToken, next });
       setStatus('sent');
+      setMagicCooldownUntil(Date.now() + MAGIC_RESEND_COOLDOWN_MS);
+      setMagicNow(Date.now());
     } catch (err) {
       setStatus('error');
-      setError(err instanceof Error ? err.message : 'Could not send link');
+      setError(publicAuthFailure(err instanceof Error ? err.message : '', 'Could not send link'));
+    }
+  }
+
+  async function onMagicResend() {
+    if (magicCooldownSec > 0 || magicResendBusy) return;
+    setMagicResendBusy(true);
+    setError(null);
+    try {
+      await signInWithMagicLink(email.trim(), { turnstileToken, next });
+      setMagicCooldownUntil(Date.now() + MAGIC_RESEND_COOLDOWN_MS);
+      setMagicNow(Date.now());
+    } catch (err) {
+      setError(publicAuthFailure(err instanceof Error ? err.message : '', 'Could not send link'));
+    } finally {
+      setMagicResendBusy(false);
     }
   }
 
@@ -78,6 +122,12 @@ export function AuthSignIn() {
         Guests can play anytime. Sign in to keep streaks, catalogue clears, and in-progress boards
         across devices.
       </p>
+      <p className="auth-page__status">{CLAIM_ONCE_WARNING}</p>
+      {lastMethod ? (
+        <p className="auth-page__status" role="status">
+          {lastAuthMethodCopy(lastMethod)}
+        </p>
+      ) : null}
 
       {meta?.googleEnabled ? (
         <button
@@ -123,9 +173,25 @@ export function AuthSignIn() {
       </div>
 
       {tab === 'magic' && status === 'sent' ? (
-        <p className="auth-page__status encore-enter" role="status">
-          Check your inbox for a sign-in link from magic@encore.casa. It expires in 15 minutes.
-        </p>
+        <div className="auth-page__sent encore-enter">
+          <p className="auth-page__status" role="status">
+            {magicInboxCopy(email)}
+          </p>
+          {error && (
+            <p className="auth-page__error" role="alert">
+              {error}
+            </p>
+          )}
+          <TurnstileField siteKey={meta?.turnstileSiteKey} onToken={setTurnstileToken} />
+          <button
+            type="button"
+            className="auth-page__secondary encore-focus-ring"
+            disabled={magicCooldownSec > 0 || magicResendBusy}
+            onClick={() => void onMagicResend()}
+          >
+            {magicResendLabel(magicCooldownSec, magicResendBusy)}
+          </button>
+        </div>
       ) : tab === 'password' ? (
         <form
           className="auth-page__form encore-enter encore-enter-delay-2"
@@ -140,6 +206,8 @@ export function AuthSignIn() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             disabled={status === 'busy'}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? 'auth-password-error' : undefined}
           />
           <PasswordField
             id="auth-password"
@@ -150,10 +218,12 @@ export function AuthSignIn() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             disabled={status === 'busy'}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? 'auth-password-error' : undefined}
           />
           <TurnstileField siteKey={meta?.turnstileSiteKey} onToken={setTurnstileToken} />
           {error && (
-            <p className="auth-page__error" role="alert">
+            <p id="auth-password-error" className="auth-page__error" role="alert">
               {error}
             </p>
           )}
@@ -169,7 +239,7 @@ export function AuthSignIn() {
                 .then(() =>
                   setResendMsg('If the account needs verification, a new email was sent.'),
                 )
-                .catch((ex: Error) => setError(ex.message))
+                .catch((ex: Error) => setError(publicAuthFailure(ex.message, 'Could not resend')))
             }
           >
             Resend verification email
@@ -194,10 +264,12 @@ export function AuthSignIn() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             disabled={status === 'busy'}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? 'auth-magic-error' : undefined}
           />
           <TurnstileField siteKey={meta?.turnstileSiteKey} onToken={setTurnstileToken} />
           {error && (
-            <p className="auth-page__error" role="alert">
+            <p id="auth-magic-error" className="auth-page__error" role="alert">
               {error}
             </p>
           )}

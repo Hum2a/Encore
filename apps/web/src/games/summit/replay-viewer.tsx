@@ -3,6 +3,7 @@ import {
   playSetup,
   createTranslator,
   getRuleset,
+  type ClearedBattle,
   type ContentRegistry,
   type puzzleContext,
   type SummitPlayState,
@@ -30,6 +31,33 @@ export interface ReplayViewerProps {
   clientFactory?: () => { client: Promise<BattleClientLike>; started: number };
 }
 
+async function resimBattle(
+  clientFactory: () => { client: Promise<BattleClientLike>; started: number },
+  state: SummitPlayState,
+  content: ContentRegistry | undefined,
+  turns: ClearedBattle['turns'],
+  translate: (lines: string[]) => string[],
+): Promise<{ frames: Frame[]; cleared: ClearedBattle }> {
+  const client = await clientFactory().client;
+  try {
+    const initial = await client.init(playSetup(state, content));
+    const frames: Frame[] = [{ snapshot: initial.state, messages: translate(initial.protocol) }];
+    const recorded: Array<ClearedBattle['turns'][number]> = [];
+    for (const turn of turns) {
+      const step = await client.choose(turn.action);
+      if (turn.logHash >= 0 && step.record?.logHash !== turn.logHash) {
+        throw new Error('replay_rejected');
+      }
+      if (!step.record) throw new Error('replay_rejected');
+      recorded.push(step.record);
+      frames.push({ snapshot: step.state, messages: translate(step.protocol) });
+    }
+    return { frames, cleared: { lead: state.lead, turns: recorded } };
+  } finally {
+    void client.dispose().catch(() => {});
+  }
+}
+
 /** Re-simulate a finished journal locally (one worker step per action) and scrub through it. */
 export function ReplayViewer({
   playState,
@@ -47,13 +75,12 @@ export function ReplayViewer({
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<1 | 2 | 4>(1);
   const dialog = useRef<HTMLDivElement>(null);
+  const factory = clientFactory ?? takeBattleClient;
 
   useEffect(() => {
-    let client: BattleClientLike | null = null;
     let cancelled = false;
     (async () => {
       try {
-        client = await (clientFactory ?? takeBattleClient)().client;
         const translator = createTranslator({
           trainerName: context.trainer.name,
           generation: getRuleset(context.challenge.ruleset).generation,
@@ -63,23 +90,41 @@ export function ReplayViewer({
             .translate(lines)
             .filter((e) => e.kind !== 'quiet' && e.kind !== 'turn' && e.text)
             .map((e) => e.text);
-        const initial = await client.init(playSetup(playState, content));
-        const out: Frame[] = [{ snapshot: initial.state, messages: text(initial.protocol) }];
-        for (const turn of playState.turns) {
-          const step = await client.choose(turn.action);
-          // A negative hash means "not recorded" (replay links keep only the final hash).
-          if (turn.logHash >= 0 && step.record?.logHash !== turn.logHash) {
-            throw new Error('replay_rejected');
-          }
-          out.push({ snapshot: step.state, messages: text(step.protocol) });
+
+        // Gauntlets: re-sim prior battles so carry-over HP/PP matches the share.
+        const prior: ClearedBattle[] = [];
+        for (const battle of playState.cleared ?? []) {
+          const setupState: SummitPlayState = {
+            ...playState,
+            cleared: prior,
+            lead: battle.lead,
+            turns: [],
+            phase: 'battle',
+            outcome: null,
+            forfeited: false,
+            voidReason: null,
+          };
+          const step = await resimBattle(factory, setupState, content, battle.turns, text);
+          prior.push(step.cleared);
+          if (cancelled) return;
         }
+
+        const current: SummitPlayState = {
+          ...playState,
+          cleared: prior,
+        };
+        const { frames: out } = await resimBattle(
+          factory,
+          current,
+          content,
+          playState.turns,
+          text,
+        );
         if (!cancelled) setFrames(out);
       } catch (error) {
         if (cancelled) return;
         setFailed('This battle could not be replayed with the current battle engine.');
         if ((error as Error).message === 'replay_rejected') onRejected?.();
-      } finally {
-        void client?.dispose().catch(() => {});
       }
     })();
     return () => {
@@ -89,7 +134,7 @@ export function ReplayViewer({
     playState,
     context.trainer.name,
     context.challenge.ruleset,
-    clientFactory,
+    factory,
     onRejected,
     content,
   ]);
