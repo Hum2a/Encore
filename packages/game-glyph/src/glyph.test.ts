@@ -45,11 +45,7 @@ import {
 } from './drills.js';
 import { applyMove, initPlay, isFailed, isSolved } from './play.js';
 import { GLYPH_GAME_IDS, GLYPH_PRESETS, isGlyphGameId } from './presets.js';
-import {
-  boardColdScore,
-  coldBoardIndex,
-  glyphKillerNarrative,
-} from './board-qol.js';
+import { boardColdScore, coldBoardIndex, glyphKillerNarrative } from './board-qol.js';
 import { guessEfficiency, parGuesses } from './guess-efficiency.js';
 import {
   REMAINING_CANDIDATES_DISPLAY_CAP,
@@ -59,6 +55,7 @@ import {
   wordConsistentWithBoard,
 } from './remaining-candidates.js';
 import {
+  glyphMultiBoardShareLine,
   glyphScoreLabel,
   glyphShareGrid,
   glyphSolveOrder,
@@ -228,9 +225,7 @@ describe('keyboardKeyStates (conflict aggregation)', () => {
         marks: [['correct', 'absent', 'present', 'absent', 'absent'] as const],
       },
     ];
-    expect(keyboardKeyStates(['CRANE'], boards)).toEqual(
-      keyboardMarks(['CRANE'], boards),
-    );
+    expect(keyboardKeyStates(['CRANE'], boards)).toEqual(keyboardMarks(['CRANE'], boards));
   });
 });
 
@@ -632,6 +627,22 @@ describe('share', () => {
     expect(glyphSolveOrder(state)).toEqual([]);
     expect(glyphSolveOrderLine(state)).toBeUndefined();
   });
+
+  it('prints scaffold revealed letters as fixed marks in the share grid', () => {
+    let state = initPlay(puzzleOf(['CRANE'], { revealed: ['', 'R', '', '', 'E'] }));
+    state = submitGuess(state, 'TRACE');
+    expect(glyphShareGrid(state)).toBe('⬛R🟩🟨E');
+    expect(glyphMultiBoardShareLine(state)).toBeUndefined();
+  });
+
+  it('puts board count and guess count on one line for multi-board', () => {
+    let state = initPlay(puzzleOf(['CRANE', 'TRACE'], { maxGuesses: 2 }));
+    state = submitGuess(state, 'CRANE');
+    state = submitGuess(state, 'SLATE');
+    expect(state.status).toBe('lost');
+    expect(glyphShareGrid(state).split('\n').at(-1)).toBe('2 boards, 2 guesses');
+    expect(glyphScoreLabel(state)).toBe('X/2');
+  });
 });
 
 describe('board QoL (cold + killer)', () => {
@@ -812,9 +823,7 @@ describe('guess efficiency (M02)', () => {
 
 describe('linked answers (D01)', () => {
   it('reports shared letters across a set', () => {
-    expect(sharedLetters(['CRANE', 'TRACE', 'BRACE']).sort()).toEqual(
-      ['A', 'C', 'E', 'R'].sort(),
-    );
+    expect(sharedLetters(['CRANE', 'TRACE', 'BRACE']).sort()).toEqual(['A', 'C', 'E', 'R'].sort());
     expect(answersShareLetter(['CRANE', 'SLATE'])).toBe(true);
     expect(answersShareLetter(['CRANE', 'FOIST'])).toBe(false);
     expect(answersShareLetter(['CRANE'])).toBe(true);

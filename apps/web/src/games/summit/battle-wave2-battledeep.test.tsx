@@ -17,10 +17,7 @@ const { MoveMenu } = await import('./slots/move-menu.js');
 const { SwitchSheet } = await import('./slots/switch-sheet.js');
 const { BattleScreen } = await import('./battle-screen.js');
 const { SummitSkinProvider } = await import('./slots/index.js');
-const {
-  effectivenessChipLabel,
-  moveHasStab,
-} = await import('./slots/labels.js');
+const { effectivenessChipLabel, moveHasStab } = await import('./slots/labels.js');
 
 // @ts-expect-error React act testing environment flag for jsdom
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -120,7 +117,7 @@ describe('move menu chips (B05, B11)', () => {
     );
     expect(html.textContent).toContain('STAB');
     expect(html.textContent).toContain('2x');
-    expect(html.textContent).toContain('40-55% HP');
+    expect(html.textContent).toContain('est. 40-55%');
     act(() => r.unmount());
   });
 
@@ -179,7 +176,10 @@ describe('SwitchSheet forced UX (B08)', () => {
 describe('BattleScreen field and speed (B12, B13)', () => {
   it('renders sticky field chips and a speed note after active slots change', async () => {
     vi.useFakeTimers();
-    const { puzzle } = summitGameModule.generate({ seed: 'wave2-battledeep', difficulty: 'medium' });
+    const { puzzle } = summitGameModule.generate({
+      seed: 'wave2-battledeep',
+      difficulty: 'medium',
+    });
     const context = puzzleContext(summitContent, puzzle);
     const team = context.team;
     const foeTeam = context.trainer.team;

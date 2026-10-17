@@ -1,12 +1,6 @@
-import {
-  useEffect,
-  useState,
-  type KeyboardEvent as ReactKeyboardEvent,
-} from 'react';
-import {
-  LETTER_GUESS_PIN_MIN_BOARDS,
-  LETTER_GUESS_PIN_STORAGE_KEY,
-} from './constants.js';
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { LETTER_GUESS_PIN_MIN_BOARDS, LETTER_GUESS_PIN_STORAGE_KEY } from './constants.js';
+import { jumpUnsolvedIndex } from './qol.js';
 
 export function loadPinnedBoardPref(
   storageKey: string = LETTER_GUESS_PIN_STORAGE_KEY,
@@ -46,6 +40,7 @@ export type UsePinnedBoardResult = {
   readonly canPin: boolean;
   readonly hasPin: boolean;
   readonly togglePin: (boardIdx: number) => void;
+  readonly jumpBoard: (direction: 1 | -1) => void;
   readonly onBoardKeyDown: (boardIdx: number, e: ReactKeyboardEvent<HTMLDivElement>) => void;
 };
 
@@ -61,6 +56,7 @@ export function usePinnedBoard({
   );
 
   const canPin = boardCount >= LETTER_GUESS_PIN_MIN_BOARDS && playing;
+  const jumpCursor = useRef<number | null>(null);
 
   useEffect(() => {
     if (pinnedBoard == null) return;
@@ -75,7 +71,7 @@ export function usePinnedBoard({
     boardCount >= LETTER_GUESS_PIN_MIN_BOARDS &&
     pinnedBoard != null &&
     pinnedBoard < boardCount &&
-    !(boards[pinnedBoard]?.solved);
+    !boards[pinnedBoard]?.solved;
 
   const togglePin = (boardIdx: number) => {
     if (!canPin || boards[boardIdx]?.solved) return;
@@ -85,6 +81,33 @@ export function usePinnedBoard({
       return next;
     });
   };
+
+  const jumpBoard = (direction: 1 | -1) => {
+    if (boardCount < LETTER_GUESS_PIN_MIN_BOARDS || !playing) return;
+    const current = hasPin ? pinnedBoard : jumpCursor.current;
+    const next = jumpUnsolvedIndex(boards, current, direction);
+    if (next == null) return;
+    jumpCursor.current = next;
+    if (hasPin && canPin && !boards[next]?.solved) {
+      setPinnedBoard(next);
+      savePinnedBoardPref(next, storageKey);
+    }
+    const el = document.getElementById(`letter-guess-board-${next}`);
+    el?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
+
+  useEffect(() => {
+    if (!hasPin || pinnedBoard == null) return;
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const onResize = () => {
+      document
+        .getElementById(`letter-guess-board-${pinnedBoard}`)
+        ?.scrollIntoView({ block: 'center', inline: 'nearest' });
+    };
+    vv.addEventListener('resize', onResize);
+    return () => vv.removeEventListener('resize', onResize);
+  }, [hasPin, pinnedBoard]);
 
   const onBoardKeyDown = (boardIdx: number, e: ReactKeyboardEvent<HTMLDivElement>) => {
     if (!canPin || boards[boardIdx]?.solved) return;
@@ -96,5 +119,5 @@ export function usePinnedBoard({
     }
   };
 
-  return { pinnedBoard, canPin, hasPin, togglePin, onBoardKeyDown };
+  return { pinnedBoard, canPin, hasPin, togglePin, jumpBoard, onBoardKeyDown };
 }

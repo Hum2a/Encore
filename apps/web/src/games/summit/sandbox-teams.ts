@@ -53,3 +53,15 @@ export function saveSandboxTeam(entry: Omit<SavedSandboxTeam, 'id' | 'savedAt'>)
 export function deleteSandboxTeam(id: string): void {
   writeAll(readAll().filter((t) => t.id !== id));
 }
+
+/** SU24: a second local copy of a saved six. */
+export function duplicateSandboxTeam(id: string): SavedSandboxTeam | null {
+  const source = readAll().find((team) => team.id === id);
+  if (!source) return null;
+  return saveSandboxTeam({
+    name: `${source.name} copy`,
+    poolRef: source.poolRef,
+    setIds: [...source.setIds],
+    custom: source.custom.map((set) => ({ ...set })),
+  });
+}

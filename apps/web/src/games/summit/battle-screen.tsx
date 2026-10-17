@@ -1,11 +1,9 @@
 import type { MoveView } from '@encore/battle-engine';
-import {
-  defensiveMultiplier,
-  statStageMultiplier,
-  type CompiledSet,
-} from '@encore/game-summit';
+import { defensiveMultiplier, statStageMultiplier, type CompiledSet } from '@encore/game-summit';
 import { useEffect, useRef, useState } from 'react';
 import { collapseOpenPref, useSummitPrefs } from '../../lib/game-prefs.js';
+import { useSummitQolPrefs } from './qol-local.js';
+import { fieldRuleLine, speedCalloutCopy, switchAnnouncement } from './qol-wave.js';
 import { StatChanges } from './stat-changes.js';
 import type { BattleView } from './battle-view.js';
 import { useShinySlot } from './shiny-context.js';
@@ -46,6 +44,10 @@ export interface BattleScreenProps {
   moveEffectiveness?: (idx: number) => number | null;
   /** Show compact damage on move buttons (damage-ranges pref). */
   showMoveForecast?: boolean;
+  /** Trick Room is active, so the speed note flips (SU03). */
+  trickRoom?: boolean;
+  /** Tap a fainted party pip to scroll the log (SU02). */
+  onFaintedPip?: (name: string) => void;
 }
 
 const STATUS_CHIP: Record<string, string> = {
@@ -75,16 +77,6 @@ function effectiveSpeed(
   return Math.floor(set.stats.spe * statStageMultiplier('spe', stage, generation));
 }
 
-function speedCallout(
-  you: number,
-  foe: number,
-  foeName: string,
-): { text: string; tone: 'fast' | 'slow' | 'tie' } {
-  if (you > foe) return { text: `You outspeed ${foeName}.`, tone: 'fast' };
-  if (you < foe) return { text: `${foeName} outspeeds you.`, tone: 'slow' };
-  return { text: 'Speed is tied (random tiebreak in battle).', tone: 'tie' };
-}
-
 function BattleFieldChips({
   view,
   trainerName,
@@ -102,13 +94,19 @@ function BattleFieldChips({
     chips.push({ key: 'weather', label, kind: 'weather' });
   }
   for (const condition of view.conditions.p) {
-    chips.push({ key: `p-${condition}`, label: `Your ${condition}`, kind: 'screen' });
+    const terrain = fieldRuleLine(condition) ? condition : null;
+    chips.push({
+      key: `p-${condition}`,
+      label: terrain ?? `Your ${condition}`,
+      kind: terrain ? 'weather' : 'screen',
+    });
   }
   for (const condition of view.conditions.r) {
+    const terrain = fieldRuleLine(condition) ? condition : null;
     chips.push({
       key: `r-${condition}`,
-      label: `${trainerName} ${condition}`,
-      kind: 'screen',
+      label: terrain ?? `${trainerName} ${condition}`,
+      kind: terrain ? 'weather' : 'screen',
     });
   }
   if (ally?.status && STATUS_CHIP[ally.status]) {
@@ -125,14 +123,42 @@ function BattleFieldChips({
       kind: 'status',
     });
   }
+  const [openRule, setOpenRule] = useState<string | null>(null);
   if (!chips.length) return null;
+  const rule = openRule ? fieldRuleLine(openRule) : null;
   return (
     <div className="summit-field-chips" role="list" aria-label="Field effects">
-      {chips.map((chip) => (
-        <span key={chip.key} className={`summit-field-chip summit-field-chip--${chip.kind}`} role="listitem">
-          {chip.label}
-        </span>
-      ))}
+      {chips.map((chip) => {
+        const line = fieldRuleLine(chip.label);
+        if (!line) {
+          return (
+            <span
+              key={chip.key}
+              className={`summit-field-chip summit-field-chip--${chip.kind}`}
+              role="listitem"
+            >
+              {chip.label}
+            </span>
+          );
+        }
+        return (
+          <button
+            key={chip.key}
+            type="button"
+            className={`summit-field-chip summit-field-chip--${chip.kind} summit-field-chip--button encore-focus-ring`}
+            role="listitem"
+            aria-expanded={openRule === chip.label}
+            onClick={() => setOpenRule((current) => (current === chip.label ? null : chip.label))}
+          >
+            {chip.label}
+          </button>
+        );
+      })}
+      {rule ? (
+        <p className="summit-field-chip__rule" role="note">
+          {rule}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -159,19 +185,18 @@ export function BattleScreen(props: BattleScreenProps) {
   const { Stage, Sprite, HpBox, PartyPips, TextBox, MoveMenu, MoveInfo } = slots;
   const { view, team, foeTeam } = props;
   const { prefs, updatePrefs } = useSummitPrefs();
+  const qol = useSummitQolPrefs();
   const [focused, setFocused] = useState(0);
-  const [teamOpen, setTeamOpen] = useState(
-    () => collapseOpenPref(prefs, 'teamRemaining') ?? false,
-  );
+  const [teamOpen, setTeamOpen] = useState(() => collapseOpenPref(prefs, 'teamRemaining') ?? false);
   const [moveDetailsOpen, setMoveDetailsOpen] = useState(
     () => collapseOpenPref(prefs, 'moveDetails') ?? true,
   );
-  const [statOpen, setStatOpen] = useState(
-    () => collapseOpenPref(prefs, 'statChanges') ?? true,
-  );
-  const [speedNote, setSpeedNote] = useState<{ text: string; tone: 'fast' | 'slow' | 'tie' } | null>(
-    null,
-  );
+  const [statOpen, setStatOpen] = useState(() => collapseOpenPref(prefs, 'statChanges') ?? true);
+  const [speedNote, setSpeedNote] = useState<{
+    text: string;
+    tone: 'fast' | 'slow' | 'tie';
+  } | null>(null);
+  const [switchLive, setSwitchLive] = useState('');
   /** Z03: brief crown / ball-shake on switch-in (off under reduced motion). */
   const [switchFx, setSwitchFx] = useState<{ ally: boolean; foe: boolean }>({
     ally: false,
@@ -221,8 +246,11 @@ export function BattleScreen(props: BattleScreenProps) {
     if (switched && ally && foe) {
       const you = effectiveSpeed(allySet, ally, props.generation);
       const them = effectiveSpeed(foeSet, foe, props.generation);
-      if (you !== null && them !== null) setSpeedNote(speedCallout(you, them, foe.name));
+      if (you !== null && them !== null) {
+        setSpeedNote(speedCalloutCopy(you, them, foe.name, props.trickRoom === true));
+      }
     }
+    if (allySwitched && ally) setSwitchLive(switchAnnouncement(ally.name));
     return () => {
       if (fxTimer !== undefined) window.clearTimeout(fxTimer);
     };
@@ -236,6 +264,7 @@ export function BattleScreen(props: BattleScreenProps) {
     allySet,
     foeSet,
     props.generation,
+    props.trickRoom,
     motionOk,
   ]);
 
@@ -260,13 +289,13 @@ export function BattleScreen(props: BattleScreenProps) {
   const moveEffectiveness = (idx: number) => {
     const m = props.moves[idx];
     if (!m || m.category === 'Status' || !foeSet) return null;
-    return (
-      props.moveEffectiveness?.(idx) ?? defensiveMultiplier(props.generation, foeSet, m.type)
-    );
+    return props.moveEffectiveness?.(idx) ?? defensiveMultiplier(props.generation, foeSet, m.type);
   };
 
   return (
-    <div className="summit-battle">
+    <div
+      className={`summit-battle${qol.prefs.battleDensity === 'compact' ? ' summit-battle--compact' : ''}`}
+    >
       <Stage
         location={props.location}
         weather={view.weather}
@@ -320,6 +349,7 @@ export function BattleScreen(props: BattleScreenProps) {
               maxhp={foe.maxhp}
               status={foe.status}
               exact={false}
+              numericPercent={qol.prefs.hpNumericPercent}
             />
           ) : null
         }
@@ -333,6 +363,7 @@ export function BattleScreen(props: BattleScreenProps) {
               maxhp={ally.maxhp}
               status={ally.status}
               exact
+              numericPercent={qol.prefs.hpNumericPercent}
             />
           ) : null
         }
@@ -387,13 +418,17 @@ export function BattleScreen(props: BattleScreenProps) {
         <div className="summit-battle__pips">
           <PartyPips
             label="Your team"
+            names={view.p.map((mon) => mon.name)}
             pips={view.p.map((mon) => (mon.fainted ? 'down' : 'standing'))}
+            {...(props.onFaintedPip ? { onFainted: (_i, name) => props.onFaintedPip?.(name) } : {})}
           />
           <PartyPips
             label={`${props.trainerName}'s team`}
+            names={view.r.map((mon) => mon.name)}
             pips={view.r.map((mon) =>
               mon.fainted ? 'down' : props.seen.has(mon.slot) ? 'standing' : 'unknown',
             )}
+            {...(props.onFaintedPip ? { onFainted: (_i, name) => props.onFaintedPip?.(name) } : {})}
           />
         </div>
       </details>
@@ -420,6 +455,10 @@ export function BattleScreen(props: BattleScreenProps) {
           {...(props.showMoveForecast && props.damageRange
             ? { damageRange: props.damageRange }
             : {})}
+          glossary={(idx) => {
+            const id = props.moves[idx]?.id;
+            return id ? (props.describeMove?.(id) ?? null) : null;
+          }}
         />
         <details
           className="summit-collapse"
@@ -458,6 +497,9 @@ export function BattleScreen(props: BattleScreenProps) {
           </div>
         ) : null}
       </div>
+      <p className="summit-visually-hidden" role="status" aria-live="polite">
+        {switchLive}
+      </p>
     </div>
   );
 }

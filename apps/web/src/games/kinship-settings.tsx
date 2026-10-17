@@ -1,12 +1,44 @@
+import { useSyncExternalStore } from 'react';
 import { useGamePrefs } from '../lib/game-prefs.js';
+import {
+  readKinshipNameStyle,
+  subscribeKinshipNameStyle,
+  writeKinshipNameStyle,
+} from './kinship-name-pref.js';
 import './kinship-board.css';
 
 export function KinshipSettingsPanel() {
   const { prefs, updatePrefs: update, resetPrefs: reset } = useGamePrefs('kinship');
+  const nameStyle = useSyncExternalStore(
+    subscribeKinshipNameStyle,
+    readKinshipNameStyle,
+    () => 'common' as const,
+  );
   return (
     <section className="kinship-settings">
       <h2>Play preferences</h2>
       <p>Choose difficulty on the puzzle page. These preferences are saved on this device.</p>
+      <fieldset className="kinship-name-pref">
+        <legend>Species names</legend>
+        <label>
+          <input
+            type="radio"
+            name="kinship-names"
+            checked={nameStyle === 'common'}
+            onChange={() => writeKinshipNameStyle('common')}
+          />{' '}
+          Common names
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="kinship-names"
+            checked={nameStyle === 'scientific'}
+            onChange={() => writeKinshipNameStyle('scientific')}
+          />{' '}
+          Scientific names
+        </label>
+      </fieldset>
       <label>
         <input
           type="checkbox"
@@ -39,7 +71,14 @@ export function KinshipSettingsPanel() {
         />{' '}
         Haptic feedback
       </label>
-      <button type="button" className="encore-shell-action encore-focus-ring" onClick={reset}>
+      <button
+        type="button"
+        className="encore-shell-action encore-focus-ring"
+        onClick={() => {
+          reset();
+          writeKinshipNameStyle('common');
+        }}
+      >
         Reset preferences
       </button>
     </section>

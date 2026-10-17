@@ -107,7 +107,18 @@ function isValidLatticeSaved(saved: PersistedState): boolean {
   return true;
 }
 
+function stitchPathNote(playState: unknown): string {
+  if (!playState || typeof playState !== 'object') return '';
+  const state = playState as StitchPlayState;
+  const pathLength = Array.isArray(state.path) ? state.path.length : undefined;
+  const rows = state.puzzle?.rows;
+  const cols = state.puzzle?.cols;
+  if (pathLength == null || typeof rows !== 'number' || typeof cols !== 'number') return '';
+  return ` · path ${pathLength} of ${rows * cols} cells`;
+}
+
 function stitchShareText({
+  playState,
   solved,
   elapsedMs,
   currentStreak,
@@ -121,7 +132,7 @@ function stitchShareText({
   const s = (total % 60).toString().padStart(2, '0');
   const day = date ?? utcTodayIso();
   const grid = difficulty === 'hard' ? '7×7' : difficulty === 'medium' ? '6×6' : '5×5';
-  return `Encore Stitch · ${day}\n${grid} · ${m}:${s}${currentStreak ? ` · streak ${currentStreak}` : ''}${hintsUsed ? ` · ${hintsUsed} hint${hintsUsed === 1 ? '' : 's'}` : ''}`;
+  return `Encore Stitch · ${day}\n${grid} · ${m}:${s}${stitchPathNote(playState)}${currentStreak ? ` · streak ${currentStreak}` : ''}${hintsUsed ? ` · ${hintsUsed} hint${hintsUsed === 1 ? '' : 's'}` : ''}`;
 }
 
 function gridAdapter(

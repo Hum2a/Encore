@@ -24,6 +24,7 @@ export type LetterGuessGridProps = {
   readonly hideBoardMarks?: boolean;
   readonly flippingRow?: number | null;
   readonly tileFlip?: boolean;
+  readonly flipStaggerMs?: number;
   readonly assistive?: boolean;
   readonly shaking?: boolean;
 };
@@ -50,6 +51,7 @@ export function LetterGuessGrid({
   hideBoardMarks = false,
   flippingRow = null,
   tileFlip = true,
+  flipStaggerMs,
   assistive = false,
   shaking = false,
 }: LetterGuessGridProps) {
@@ -65,6 +67,7 @@ export function LetterGuessGrid({
 
   return (
     <div
+      id={`letter-guess-board-${boardIdx}`}
       className={letterGuessGridClass({
         solved,
         cold: isCold,
@@ -97,6 +100,7 @@ export function LetterGuessGrid({
             assistive={assistive}
             flip={flipRow}
             shaking={isDraft && shaking}
+            {...(flipStaggerMs != null ? { flipStaggerMs } : {})}
           />
         );
       })}

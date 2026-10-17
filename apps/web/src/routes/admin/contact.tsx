@@ -5,6 +5,24 @@ import { adminApi } from '../../lib/admin-api.js';
 import { formatWhen, initialFrom, statusBadgeClass } from './admin-ui.js';
 import { AdminPage } from './shell.js';
 
+const CONTACT_READ_KEY = 'encore.admin.contact.read';
+
+function readContactIds(): string[] {
+  try {
+    const raw = localStorage.getItem(CONTACT_READ_KEY);
+    const parsed = raw ? (JSON.parse(raw) as unknown) : [];
+    return Array.isArray(parsed) ? parsed.map(String) : [];
+  } catch {
+    return [];
+  }
+}
+
+function rememberContactRead(id: string) {
+  const next = readContactIds();
+  if (next.includes(id)) return;
+  localStorage.setItem(CONTACT_READ_KEY, JSON.stringify([...next, id].slice(-400)));
+}
+
 export function AdminContact() {
   const [params, setParams] = useSearchParams();
   const kind = (params.get('kind') as ContactKind | null) ?? 'enquiry';
@@ -20,6 +38,7 @@ export function AdminContact() {
   const [bugDraft, setBugDraft] = useState('');
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [readIds, setReadIds] = useState<string[]>(() => readContactIds());
 
   function loadList(nextKind = kind) {
     setErr(null);
@@ -56,6 +75,8 @@ export function AdminContact() {
       setDetail(null);
       return;
     }
+    rememberContactRead(detailId);
+    setReadIds(readContactIds());
     void adminApi
       .contactGet(detailId)
       .then((r) => setDetail(r.submission))
@@ -150,7 +171,11 @@ export function AdminContact() {
                     onChange={(e) => setDraft(e.target.value)}
                     aria-label={`Add ${k} notify email`}
                   />
-                  <button type="button" className="admin-btn encore-focus-ring" onClick={() => addEmail(k)}>
+                  <button
+                    type="button"
+                    className="admin-btn encore-focus-ring"
+                    onClick={() => addEmail(k)}
+                  >
                     Add
                   </button>
                 </div>
@@ -159,7 +184,11 @@ export function AdminContact() {
           })}
         </div>
         <div className="admin-toolbar">
-          <button type="button" className="admin-btn admin-btn--primary encore-focus-ring" onClick={() => void saveNotify()}>
+          <button
+            type="button"
+            className="admin-btn admin-btn--primary encore-focus-ring"
+            onClick={() => void saveNotify()}
+          >
             Save notify emails
           </button>
         </div>
@@ -296,7 +325,9 @@ export function AdminContact() {
               <li key={id}>
                 <button
                   type="button"
-                  className="admin-feed__item admin-feed__item--clickable encore-focus-ring"
+                  className={`admin-feed__item admin-feed__item--clickable encore-focus-ring${
+                    readIds.includes(id) ? ' admin-day-read' : ' admin-day-unread'
+                  }`}
                   onClick={() => openDetail(id)}
                 >
                   <div className="admin-feed__avatar" aria-hidden>

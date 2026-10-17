@@ -107,14 +107,14 @@ export function ReplayScrubber(props: ReplayScrubberProps) {
         min={0}
         max={length}
         value={position}
-        aria-label="Replay position"
-        aria-valuetext={`Action ${position} of ${length}`}
+        aria-label="Replay turn index"
+        aria-valuetext={`Turn index ${position} of ${length}`}
         onChange={(event) => props.onSeek(Number(event.target.value))}
       />
       <button
         type="button"
         className="summit-button summit-button--quiet encore-focus-ring"
-        aria-label={`Speed ${speed}x, change`}
+        aria-label={`Playback speed ${speed}x, independent of battle text speed`}
         onClick={() => props.onSpeed(speed === 1 ? 2 : speed === 2 ? 4 : 1)}
       >
         {speed}x

@@ -42,6 +42,7 @@ export function PasswordField({
   disabled,
   showStrength = false,
   value,
+  'aria-describedby': describedBy,
   ...inputProps
 }: PasswordFieldProps) {
   const genId = useId();
@@ -63,7 +64,9 @@ export function PasswordField({
           type={visible ? 'text' : 'password'}
           disabled={disabled}
           className="password-field__input"
-          aria-describedby={showMeter ? strengthId : undefined}
+          aria-describedby={
+            [showMeter ? strengthId : null, describedBy].filter(Boolean).join(' ') || undefined
+          }
         />
         <button
           type="button"

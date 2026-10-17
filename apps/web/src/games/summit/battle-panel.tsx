@@ -9,17 +9,23 @@ import {
 } from '@encore/game-summit';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { track } from '../../lib/analytics.js';
-import {
-  engineRecoveryCopy,
-  staleChunkReloadTried,
-  turnSummaryText,
-} from './a11y-helpers.js';
+import { engineRecoveryCopy, staleChunkReloadTried, turnSummaryText } from './a11y-helpers.js';
 import { moveHotkeyIndex, switchDisabledHint, switchHotkeySlot } from './battle-input.js';
+import { BattleLogList } from './battle-log-list.js';
 import { BattleScreen } from './battle-screen.js';
+import { retrySummitEngineModule } from './engine.js';
+import { loadLockDeviceHint, useSummitQolPrefs } from './qol-local.js';
+import {
+  lastFoeMoveName,
+  lockCopy,
+  officialGiveUpCopy,
+  practiceGiveUpCopy,
+  resistSummary,
+  trickRoomFromLog,
+} from './qol-wave.js';
 import { viewFromSnapshot } from './battle-view.js';
 import { denseTurnLine } from './delight-helpers.js';
 import { useSkin } from './slots/registry.js';
-import { lockMessage } from './summit-helpers.js';
 import { groupLog, seenSlots } from './summit-helpers.js';
 import type { BattleController } from './use-battle.js';
 
@@ -53,6 +59,7 @@ export function BattlePanel({
   const [switchOpen, setSwitchOpen] = useState(false);
   const [teamOpen, setTeamOpen] = useState(false);
   const { prefs, updatePrefs } = useSummitPrefs();
+  const qol = useSummitQolPrefs();
   const [logOpen, setLogOpen] = useState<boolean | null>(() => {
     const saved = collapseOpenPref(prefs, 'battleLog');
     return saved !== undefined ? saved : null;
@@ -80,17 +87,13 @@ export function BattlePanel({
   const seen = useMemo(() => seenSlots(playState, snapshot), [playState, snapshot]);
   const denseLine = useMemo(() => {
     if (!playing) return null;
-    const batch = [
-      ...(queue.state.current ? [queue.state.current] : []),
-      ...queue.state.pending,
-    ];
+    const batch = [...(queue.state.current ? [queue.state.current] : []), ...queue.state.pending];
     return denseTurnLine(batch);
   }, [playing, queue.state.current, queue.state.pending]);
   const logGroups = useMemo(() => groupLog(queue.state.log), [queue.state.log]);
   const recovery = useMemo(() => {
     if (!battle.fault) return null;
-    const offline =
-      typeof navigator !== 'undefined' && navigator.onLine === false;
+    const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
     return engineRecoveryCopy(battle.fault.code, {
       offline,
       reloadAlreadyTried: staleChunkReloadTried(),
@@ -240,8 +243,8 @@ export function BattlePanel({
               type="button"
               className="summit-button encore-focus-ring"
               onClick={() => {
-                if (loadingFault.preferPageReload) window.location.reload();
-                else battle.reload();
+                const retry = retrySummitEngineModule();
+                if (retry !== 'page') battle.reload();
               }}
             >
               {loadingFault.action}
@@ -273,12 +276,37 @@ export function BattlePanel({
   };
   const youLeft = view.p.filter((m) => !m.fainted).length;
   const foeLeft = view.r.filter((m) => !m.fainted).length;
+  const logLines = logGroups.flatMap(([, lines]) => lines);
+  const trickRoom = trickRoomFromLog(logLines);
+  const foeNames = context.trainer.team.map((set) => set.name ?? set.species);
+  const foeMove = lastFoeMoveName(logLines, foeNames);
+  const foeMoveType =
+    context.trainer.team.flatMap((set) => set.moves).find((move) => move.name === foeMove)?.type ??
+    null;
+  const resistNote = resistSummary(
+    view.p.map((mon) => ({
+      name: mon.name,
+      fainted: mon.fainted,
+      types: context.team[mon.slot]?.types ?? [],
+      ...(context.team[mon.slot] ? { set: context.team[mon.slot] } : {}),
+    })),
+    generation,
+    foeMoveType,
+  );
+  const logNames = [...view.p, ...view.r].map((mon) => mon.name);
+  const scrollToKo = (name: string) => {
+    if (!wide) setLogDrawerOpen(true);
+    window.setTimeout(() => {
+      const node = document.querySelector(`[data-ko="${CSS.escape(name)}"]`);
+      node?.scrollIntoView({ block: 'nearest' });
+    }, 40);
+  };
 
   return (
     <div className="summit-panel" ref={root} onKeyDown={onKeyDown}>
       {battle.readOnly && battle.lock !== 'none' ? (
         <div className="summit-notice summit-notice--lock" role="status">
-          <p>{lockMessage(battle.lock)}</p>
+          <p>{lockCopy(battle.lock, loadLockDeviceHint())}</p>
           {battle.lock === 'taken' ? (
             <button
               type="button"
@@ -304,8 +332,8 @@ export function BattlePanel({
             type="button"
             className="summit-button encore-focus-ring"
             onClick={() => {
-              if (recovery.preferPageReload) window.location.reload();
-              else battle.reload();
+              const retry = retrySummitEngineModule();
+              if (retry !== 'page') battle.reload();
             }}
           >
             {recovery.action}
@@ -355,6 +383,8 @@ export function BattlePanel({
         damageRange={forecastFor}
         moveEffectiveness={effectivenessFor}
         showMoveForecast={damageRanges}
+        trickRoom={trickRoom}
+        onFaintedPip={scrollToKo}
       />
       <div className="summit-panel__bar summit-touch-bar">
         {!wide ? (
@@ -389,6 +419,26 @@ export function BattlePanel({
           <span className="summit-speed__name">
             {prefs.textSpeed === 'turbo' ? 'Turbo' : speed.label}
           </span>
+        </button>
+        <button
+          type="button"
+          className="summit-button summit-button--quiet encore-focus-ring"
+          aria-pressed={qol.prefs.battleDensity === 'compact'}
+          onClick={() =>
+            qol.update({
+              battleDensity: qol.prefs.battleDensity === 'compact' ? 'comfortable' : 'compact',
+            })
+          }
+        >
+          {qol.prefs.battleDensity === 'compact' ? 'Compact layout' : 'Comfortable layout'}
+        </button>
+        <button
+          type="button"
+          className="summit-button summit-button--quiet encore-focus-ring"
+          aria-pressed={qol.prefs.hpNumericPercent}
+          onClick={() => qol.update({ hpNumericPercent: !qol.prefs.hpNumericPercent })}
+        >
+          {qol.prefs.hpNumericPercent ? 'HP percent on' : 'HP percent off'}
         </button>
         {battle.waiting ? (
           <span className="summit-panel__waiting" role="status">
@@ -440,18 +490,7 @@ export function BattlePanel({
           <summary className="encore-focus-ring">
             Battle log: turn {view.turn}, you {youLeft} left, {context.trainer.name} {foeLeft} left
           </summary>
-          <ol className="summit-log__turns" ref={logEnd}>
-            {logGroups.map(([turn, lines]) => (
-              <li key={turn}>
-                <span className="summit-log__turn">{turn === 0 ? 'Start' : `Turn ${turn}`}</span>
-                <ul>
-                  {lines.map((line, i) => (
-                    <li key={i}>{line}</li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
+          <BattleLogList groups={logGroups} listRef={logEnd} names={logNames} />
         </details>
       ) : null}
       {!wide && logDrawerOpen ? (
@@ -492,18 +531,7 @@ export function BattlePanel({
                 Close
               </button>
             </div>
-            <ol className="summit-log__turns summit-log-drawer__turns" ref={logEnd}>
-              {logGroups.map(([turn, lines]) => (
-                <li key={turn}>
-                  <span className="summit-log__turn">{turn === 0 ? 'Start' : `Turn ${turn}`}</span>
-                  <ul>
-                    {lines.map((line, i) => (
-                      <li key={i}>{line}</li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ol>
+            <BattleLogList groups={logGroups} listRef={logEnd} names={logNames} />
           </div>
         </div>
       ) : null}
@@ -523,10 +551,12 @@ export function BattlePanel({
         }
         spriteStyle={skin.spriteStyle}
         allowed={switchOpen ? (snapshot?.switches ?? []) : []}
+        resistNote={resistNote}
         party={view.p.map((mon) => ({
           ...mon,
           active: mon.slot === view.pa,
           types: context.team[mon.slot]?.types ?? [],
+          speed: context.team[mon.slot]?.stats.spe ?? 0,
         }))}
         onPick={pickSwitch}
         onClose={() => {
@@ -552,9 +582,7 @@ export function BattlePanel({
                 Give up?
               </h2>
               <p className="encore-sheet__lede">
-                {practice
-                  ? 'This is practice, so nothing is recorded.'
-                  : "Ends today's attempt and resets your streak. This cannot be undone."}
+                {practice ? practiceGiveUpCopy() : officialGiveUpCopy()}
               </p>
             </div>
             <div className="summit-result__actions">

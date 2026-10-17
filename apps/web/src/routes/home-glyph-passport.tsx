@@ -7,6 +7,7 @@ import {
   type PassportSnapshot,
 } from '../lib/glyph-passport.js';
 import { listAllPlayStates, utcTodayIso } from '../lib/play-state-db.js';
+import { consecutiveWeekStreak, LADDER_WEEKS_KEY, readJson } from '../lib/shell-day.js';
 import { useProgressEpoch } from '../lib/use-progress-epoch.js';
 
 /**
@@ -16,6 +17,7 @@ import { useProgressEpoch } from '../lib/use-progress-epoch.js';
 export function GlyphPassportStrip() {
   const progressEpoch = useProgressEpoch();
   const [snap, setSnap] = useState<PassportSnapshot>(() => passportSnapshot(utcTodayIso()));
+  const [weekStreak, setWeekStreak] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -25,7 +27,25 @@ export function GlyphPassportStrip() {
         if (cancelled) return;
         const stamps = passportStampsFromPlayStates(rows, today);
         mergePassportClears(stamps);
-        setSnap(passportSnapshot(today));
+        const next = passportSnapshot(today);
+        setSnap(next);
+        if (next.complete) {
+          try {
+            const weeks = readJson<string[]>(localStorage.getItem(LADDER_WEEKS_KEY), []);
+            const merged = weeks.includes(next.weekStart) ? weeks : [...weeks, next.weekStart];
+            localStorage.setItem(LADDER_WEEKS_KEY, JSON.stringify(merged));
+            setWeekStreak(consecutiveWeekStreak(merged, next.weekStart));
+          } catch {
+            setWeekStreak(1);
+          }
+        } else {
+          try {
+            const weeks = readJson<string[]>(localStorage.getItem(LADDER_WEEKS_KEY), []);
+            setWeekStreak(consecutiveWeekStreak(weeks, next.weekStart));
+          } catch {
+            setWeekStreak(0);
+          }
+        }
       })
       .catch(() => {
         if (!cancelled) setSnap(passportSnapshot(today));
@@ -51,7 +71,10 @@ export function GlyphPassportStrip() {
           {snap.clearedCount}/{snap.total}
         </span>
       </div>
-      <p className="home-glyph-passport__hint">Daily clears · UTC week</p>
+      <p className="home-glyph-passport__hint">
+        Daily clears · UTC week
+        {weekStreak > 0 ? ` · ${weekStreak} week streak` : ''}
+      </p>
       <ul className="home-glyph-passport__slots">
         {snap.slots.map((slot) => (
           <li key={slot.gameId}>

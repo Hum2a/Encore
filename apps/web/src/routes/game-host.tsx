@@ -76,6 +76,22 @@ import {
 } from '../lib/game-prefs.js';
 import { playGameSfx, unlockGameSfx } from '../lib/game-sfx.js';
 import { SummitTierPicker } from './summit-tier-picker.js';
+import { HostSheet, ShellChrome, SheetBridge, UnknownGame } from './shell-chrome.js';
+import './shell-day.css';
+import {
+  emptyBests,
+  foldPersonalBest,
+  formatEncoreTitle,
+  formatMsShort,
+  localTimeNote,
+  playUiClick,
+  readJson,
+  rememberRecent,
+  spoilerFreeShare,
+  TIMER_KEY,
+  undoDepth,
+  type PersonalBests,
+} from '../lib/shell-day.js';
 import GenerateWorker from '../workers/generate.worker?worker';
 import {
   fetchDailyOverride,
@@ -165,9 +181,18 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const adapter = loadedAdapter?.game === game ? loadedAdapter.adapter : baseAdapter;
   const adapterRef = useRef(adapter);
   adapterRef.current = adapter;
-  const [difficulty, setDifficulty] = useState(() =>
-    getHostAdapter(game).defaultDifficulty(searchParams.get('difficulty')),
-  );
+  const [difficulty, setDifficulty] = useState(() => {
+    const query = searchParams.get('difficulty');
+    const adapterDifficulty = getHostAdapter(game).defaultDifficulty(query);
+    if (query) return adapterDifficulty;
+    try {
+      const saved = localStorage.getItem(`encore:last-difficulty:${game}`);
+      if (saved) return getHostAdapter(game).defaultDifficulty(saved);
+    } catch {
+      /* ignore */
+    }
+    return adapterDifficulty;
+  });
   const practiceSeedParam = searchParams.get('seed');
   const [puzzle, setPuzzle] = useState<unknown>(null);
   const [hintsUsed, setHintsUsed] = useState(0);
@@ -200,6 +225,17 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const [BoardComponent, setBoardComponent] = useState<ComponentType<GameBoardProps> | null>(null);
   const [generationEpoch, setGenerationEpoch] = useState(0);
   const [howtoOpen, setHowtoOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const [hintAsk, setHintAsk] = useState(false);
+  const [hintRemember, setHintRemember] = useState(true);
+  const [mistap, setMistap] = useState(false);
+  const [showTimer, setShowTimer] = useState(false);
+  const [tabHidden, setTabHidden] = useState(false);
+  const [shownMs, setShownMs] = useState(0);
+  const [bests, setBests] = useState<PersonalBests>(emptyBests);
+  const [tomorrowNote, setTomorrowNote] = useState(false);
+  const [milestone, setMilestone] = useState<7 | 30 | null>(null);
+  const [shareLocal, setShareLocal] = useState(false);
   const [solution, setSolution] = useState<unknown>(null);
   const [showSolution, setShowSolution] = useState(false);
   const [nextBusy, setNextBusy] = useState(false);
@@ -291,8 +327,22 @@ export function GameHost({ mode }: { mode: GameMode }) {
   }, [mode, baseAdapter]);
 
   useEffect(() => {
-    setDifficulty(baseAdapter.defaultDifficulty(searchParams.get('difficulty')));
-  }, [baseAdapter, searchParams]);
+    const query = searchParams.get('difficulty');
+    if (query) {
+      setDifficulty(baseAdapter.defaultDifficulty(query));
+      return;
+    }
+    try {
+      const saved = localStorage.getItem(`encore:last-difficulty:${game}`);
+      if (saved) {
+        setDifficulty(baseAdapter.defaultDifficulty(saved));
+        return;
+      }
+    } catch {
+      /* ignore */
+    }
+    setDifficulty(baseAdapter.defaultDifficulty(null));
+  }, [baseAdapter, searchParams, game]);
 
   // Clear in-memory play as soon as the storage identity changes so the save
   // effect cannot write the previous puzzle/timer under the new key (catalogue Next).
@@ -721,6 +771,22 @@ export function GameHost({ mode }: { mode: GameMode }) {
       if (m.type === 'extend' || m.type === 'setRect' || m.type === 'submit') {
         moveCountRef.current += 1;
       }
+      const gridCommit =
+        game === 'stitch' ||
+        game === 'weave' ||
+        game === 'quilt' ||
+        game === 'lattice' ||
+        isBetaGrid(game);
+      const quietMove =
+        m.type === 'undo' ||
+        m.type === 'reset' ||
+        m.type === 'backtrack' ||
+        m.type === 'hint' ||
+        m.type === 'backspace';
+      if (gridCommit && !quietMove && !result.solved) {
+        setMistap(true);
+        window.setTimeout(() => setMistap(false), 2000);
+      }
       // Attempts that start after load (Summit's Start battle) are recorded now.
       if (host.playStarted && !host.playStarted(current) && host.playStarted(result.state)) {
         if (host.wallClock) wallStartRef.current = Date.now();
@@ -1098,6 +1164,20 @@ export function GameHost({ mode }: { mode: GameMode }) {
     }
   }, [applyMove, gamePrefs.coachHints, gamePrefs.soundsEnabled, gamePrefs.tone, gamePrefs.volume]);
 
+  const requestHint = useCallback(() => {
+    let skip = false;
+    try {
+      skip = localStorage.getItem(`encore:hint-confirm:${game}`) === 'skip';
+    } catch {
+      skip = false;
+    }
+    if (skip) {
+      onHint();
+      return;
+    }
+    setHintAsk(true);
+  }, [game, onHint]);
+
   const onDifficultyChange = useCallback(
     (next: string) => {
       if (next === difficulty) return;
@@ -1107,6 +1187,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
         return;
       }
       if (handled === 'query') {
+        try {
+          localStorage.setItem(`encore:last-difficulty:${game}`, next);
+        } catch {
+          /* ignore */
+        }
         setSearchParams((previous) => {
           const updated = new URLSearchParams(previous);
           updated.set('difficulty', next);
@@ -1115,8 +1200,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
         return;
       }
       setDifficulty(next);
+      try {
+        localStorage.setItem(`encore:last-difficulty:${game}`, next);
+      } catch {
+        /* ignore */
+      }
     },
-    [adapter, hostContext, difficulty, navigate, setSearchParams],
+    [adapter, hostContext, difficulty, game, navigate, setSearchParams],
   );
 
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
@@ -1139,9 +1229,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
-      if (e.key === 'h' || e.key === 'H') {
+      if (e.key === '?') {
         e.preventDefault();
-        onHint();
+        setHelpOpen(true);
+        playUiClick(gamePrefs.soundsEnabled);
+      } else if (e.key === 'h' || e.key === 'H') {
+        e.preventDefault();
+        requestHint();
       } else if (e.key === 'u' || e.key === 'U') {
         e.preventDefault();
         onUndo();
@@ -1149,7 +1243,136 @@ export function GameHost({ mode }: { mode: GameMode }) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isPathShell, isGlyph, isKinship, isAtlas, solved, onHint, onUndo]);
+  }, [
+    isPathShell,
+    isGlyph,
+    isKinship,
+    isAtlas,
+    solved,
+    requestHint,
+    onUndo,
+    gamePrefs.soundsEnabled,
+  ]);
+
+  useEffect(() => {
+    try {
+      setShowTimer(localStorage.getItem(TIMER_KEY) === '1');
+    } catch {
+      setShowTimer(false);
+    }
+    const onVis = () => setTabHidden(document.hidden);
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
+
+  useEffect(() => {
+    if (!tabHidden) setShownMs(elapsedMs);
+  }, [elapsedMs, tabHidden]);
+
+  useEffect(() => {
+    if (!gameModule) return;
+    const kind = mode === 'daily' ? 'Daily' : mode === 'archive' ? 'Archive' : 'Practice';
+    const previous = document.title;
+    document.title = formatEncoreTitle(gameModule.displayName, kind);
+    return () => {
+      document.title = previous;
+    };
+  }, [gameModule, mode]);
+
+  useEffect(() => {
+    if (!victoryOpen) return;
+    const apply = () => {
+      const title = document.querySelector('.encore-sheet--victory .encore-sheet__title');
+      if (!title) return;
+      const failedNow = Boolean(gameModuleRef.current?.isFailed?.(playStateRef.current));
+      const next = failedNow
+        ? 'Next time'
+        : mode === 'practice'
+          ? 'Practice clear'
+          : mode === 'archive'
+            ? 'Archive clear'
+            : 'Daily clear';
+      if (title.textContent !== next) title.textContent = next;
+    };
+    apply();
+    const id = window.setInterval(apply, 400);
+    return () => window.clearInterval(id);
+  }, [victoryOpen, mode]);
+
+  useEffect(() => {
+    if (!gameModule || loading) return;
+    rememberRecent({
+      gameId: game,
+      name: gameModule.displayName,
+      href: window.location.pathname + window.location.search,
+      label: mode === 'daily' ? 'Today' : mode === 'archive' ? 'Archive' : 'Practice',
+      finished: Boolean(solved),
+      at: Date.now(),
+    });
+  }, [game, gameModule, loading, mode, solved]);
+
+  useEffect(() => {
+    if (!solved || !gameModule) return;
+    const key = `encore:bests:${game}`;
+    let raw: string | null = null;
+    try {
+      raw = localStorage.getItem(key);
+    } catch {
+      raw = null;
+    }
+    const prev = readJson<PersonalBests>(raw, emptyBests());
+    const guesses =
+      playState &&
+      typeof playState === 'object' &&
+      Array.isArray((playState as { guesses?: unknown }).guesses)
+        ? (playState as { guesses: unknown[] }).guesses.length
+        : null;
+    const next = foldPersonalBest(prev, {
+      timeMs: elapsedRef.current || elapsedMs,
+      guesses,
+      hints: hintsUsedRef.current,
+    });
+    setBests(next);
+    try {
+      localStorage.setItem(key, JSON.stringify(next));
+    } catch {
+      /* ignore */
+    }
+    if (mode === 'daily' && date) {
+      const toastKey = `encore:tomorrow:${game}:${date}`;
+      try {
+        if (localStorage.getItem(toastKey) !== '1') {
+          localStorage.setItem(toastKey, '1');
+          setTomorrowNote(true);
+        }
+      } catch {
+        setTomorrowNote(true);
+      }
+    }
+    const streak = stats?.currentStreak ?? 0;
+    if (streak === 7 || streak === 30) {
+      const markKey = `encore:streak-milestone:${game}:${streak}`;
+      try {
+        if (localStorage.getItem(markKey) !== '1') {
+          localStorage.setItem(markKey, '1');
+          setMilestone(streak);
+          playUiClick(gamePrefs.soundsEnabled);
+        }
+      } catch {
+        setMilestone(streak);
+      }
+    }
+  }, [
+    solved,
+    game,
+    gameModule,
+    mode,
+    date,
+    elapsedMs,
+    playState,
+    stats?.currentStreak,
+    gamePrefs.soundsEnabled,
+  ]);
 
   const modeNav = (
     <div
@@ -1168,6 +1391,17 @@ export function GameHost({ mode }: { mode: GameMode }) {
         to={`/${game}/practice`}
         className={`play-nav__mode encore-focus-ring${mode === 'practice' && !practiceToken ? ' play-nav__mode--active' : ''}`}
         aria-current={mode === 'practice' && !practiceToken ? 'page' : undefined}
+        onClick={(event) => {
+          if (
+            mode === 'practice' &&
+            playState &&
+            !solved &&
+            undoDepth(game, playState) > 0 &&
+            !window.confirm('This practice board is unfinished. Start another?')
+          ) {
+            event.preventDefault();
+          }
+        }}
       >
         Practice
       </Link>
@@ -1213,7 +1447,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
         </p>
       );
     }
-    return <p className="p-8 encore-enter--soft">Unknown game: {game}</p>;
+    return <UnknownGame id={game} />;
   }
 
   if (catalogLocked) {
@@ -1289,6 +1523,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
   if (isSummitGameId(game)) {
     return (
       <div className="encore-shell summit-shell">
+        <a className="shell-day-skip encore-focus-ring" href="#play-board">
+          Skip to board
+        </a>
+        <ShellChrome />
+        {accountsEnabled && !authUser ? (
+          <p className="shell-day-guest">Progress stays on this browser until you sign in.</p>
+        ) : null}
         <header className="encore-shell__header">
           <div className="encore-shell__left">
             <BrandHomeLink
@@ -1315,7 +1556,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
             options={gameModule.difficulties}
             onChange={onDifficultyChange}
           />
-          <div className="encore-shell__panel encore-shell__panel--summit encore-enter encore-enter-delay-3">
+          <div
+            id="play-board"
+            className="encore-shell__panel encore-shell__panel--summit encore-enter encore-enter-delay-3"
+          >
             <Suspense fallback={<p role="status">Loading battle…</p>}>
               <Board
                 puzzle={puzzle}
@@ -1450,6 +1694,166 @@ export function GameHost({ mode }: { mode: GameMode }) {
     />
   );
 
+  const failed = Boolean(playState && gameModule.isFailed?.(playState));
+  const notedShare = shareText
+    ? shareLocal
+      ? `${shareText}\n${localTimeNote(
+          new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }),
+        )}`
+      : shareText
+    : '';
+  const hostExtras = (
+    <>
+      {mistap ? (
+        <p className="shell-day-toast" role="status">
+          Undo that?
+          <button
+            type="button"
+            className="encore-focus-ring"
+            onClick={() => {
+              onUndo();
+              setMistap(false);
+            }}
+          >
+            Undo
+          </button>
+        </p>
+      ) : null}
+      {tomorrowNote ? (
+        <p className="shell-day-toast" role="status">
+          Coming back tomorrow keeps the streak going.
+          <button
+            type="button"
+            className="encore-focus-ring"
+            onClick={() => setTomorrowNote(false)}
+          >
+            OK
+          </button>
+        </p>
+      ) : null}
+      <HostSheet
+        open={hintAsk}
+        title="Use a hint?"
+        label="Hint confirm"
+        onClose={() => setHintAsk(false)}
+      >
+        <p>A hint is recorded on this result.</p>
+        <label>
+          <input
+            type="checkbox"
+            checked={hintRemember}
+            onChange={(event) => setHintRemember(event.target.checked)}
+          />{' '}
+          Do not ask again for this game
+        </label>
+        <div className="shell-day-sheet__actions">
+          <button
+            type="button"
+            className="encore-focus-ring"
+            onClick={() => {
+              if (hintRemember) {
+                try {
+                  localStorage.setItem(`encore:hint-confirm:${game}`, 'skip');
+                } catch {
+                  /* ignore */
+                }
+              }
+              setHintAsk(false);
+              onHint();
+            }}
+          >
+            Use hint
+          </button>
+          <button type="button" className="encore-focus-ring" onClick={() => setHintAsk(false)}>
+            Cancel
+          </button>
+        </div>
+      </HostSheet>
+      <HostSheet
+        open={helpOpen}
+        title="Keys"
+        label="Keyboard help"
+        onClose={() => setHelpOpen(false)}
+      >
+        <p>U undo, H hint, question mark opens this list. Arrows and Enter move on path boards.</p>
+        <button type="button" className="encore-focus-ring" onClick={() => setHelpOpen(false)}>
+          Close
+        </button>
+      </HostSheet>
+      <HostSheet
+        open={milestone != null}
+        title={`${milestone} day streak`}
+        label="Streak milestone"
+        onClose={() => setMilestone(null)}
+      >
+        <p>That is a {milestone} day daily streak on this game, saved on this browser.</p>
+        <button type="button" className="encore-focus-ring" onClick={() => setMilestone(null)}>
+          Close
+        </button>
+      </HostSheet>
+      <SheetBridge open={victoryOpen}>
+        <dl className="encore-sheet__stats">
+          <div className="encore-sheet__stat">
+            <dt className="encore-sheet__stat-label">Best guesses</dt>
+            <dd className="encore-sheet__stat-value">{bests.fewestGuesses ?? '-'}</dd>
+          </div>
+          <div className="encore-sheet__stat">
+            <dt className="encore-sheet__stat-label">Best time</dt>
+            <dd className="encore-sheet__stat-value">{formatMsShort(bests.bestTimeMs)}</dd>
+          </div>
+          <div className="encore-sheet__stat">
+            <dt className="encore-sheet__stat-label">Fewest hints</dt>
+            <dd className="encore-sheet__stat-value">{bests.fewestHints ?? '-'}</dd>
+          </div>
+          <div className="encore-sheet__stat">
+            <dt className="encore-sheet__stat-label">This hints</dt>
+            <dd className="encore-sheet__stat-value">{hintsUsed}</dd>
+          </div>
+        </dl>
+        <div className="shell-day-sheet__actions">
+          <button
+            type="button"
+            className="encore-sheet__btn encore-focus-ring"
+            onClick={() => {
+              void navigator.clipboard
+                .writeText(spoilerFreeShare(notedShare))
+                .catch(() => undefined);
+            }}
+          >
+            Copy spoiler-free
+          </button>
+          <button
+            type="button"
+            className="encore-sheet__btn encore-focus-ring"
+            onClick={() => {
+              void navigator.clipboard.writeText(notedShare).catch(() => undefined);
+            }}
+          >
+            Copy with path
+          </button>
+          {failed ? (
+            <>
+              <Link className="encore-sheet__btn encore-focus-ring" to={`/${game}/practice`}>
+                Practice
+              </Link>
+              <Link className="encore-sheet__btn encore-focus-ring" to={`/${game}/archive`}>
+                Archive
+              </Link>
+            </>
+          ) : null}
+        </div>
+        <label>
+          <input
+            type="checkbox"
+            checked={shareLocal}
+            onChange={(event) => setShareLocal(event.target.checked)}
+          />{' '}
+          Add a local time note
+        </label>
+      </SheetBridge>
+    </>
+  );
+
   if (isPathShell) {
     return (
       <div
@@ -1457,6 +1861,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
         style={shellCss}
         {...shellData}
       >
+        <a className="shell-day-skip encore-focus-ring" href="#play-board">
+          Skip to board
+        </a>
+        <ShellChrome />
+        {accountsEnabled && !authUser ? (
+          <p className="shell-day-guest">Progress stays on this browser until you sign in.</p>
+        ) : null}
         <header className={`${shellPrefix}-shell__header`}>
           <div className={`${shellPrefix}-shell__left`}>
             <BrandHomeLink
@@ -1467,14 +1878,38 @@ export function GameHost({ mode }: { mode: GameMode }) {
             {modeNav}
           </div>
           <div className={`${shellPrefix}-shell__right encore-enter encore-enter-delay-2`}>
-            <Timer
-              running={running}
-              initialMs={elapsedMs}
-              onTick={(ms) => {
-                elapsedRef.current = ms;
-                setElapsedMs(ms);
+            <span className="shell-day-score-timer">
+              <Timer
+                running={running}
+                initialMs={elapsedMs}
+                onTick={(ms) => {
+                  elapsedRef.current = ms;
+                  setElapsedMs(ms);
+                }}
+              />
+            </span>
+            {showTimer ? (
+              <span className="tabular-nums text-lg font-semibold" aria-label="Timer">
+                {formatMsShort(tabHidden ? shownMs : elapsedMs)}
+              </span>
+            ) : null}
+            <button
+              type="button"
+              className="shell-day-chip encore-focus-ring"
+              onClick={() => {
+                setShowTimer((value) => {
+                  const next = !value;
+                  try {
+                    localStorage.setItem(TIMER_KEY, next ? '1' : '0');
+                  } catch {
+                    /* ignore */
+                  }
+                  return next;
+                });
               }}
-            />
+            >
+              {showTimer ? 'Hide timer' : 'Timer'}
+            </button>
             <StreakBadge count={stats?.currentStreak ?? 0} />
             <Link
               to={`/${game}/settings`}
@@ -1495,11 +1930,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
         <main className={`${shellPrefix}-shell__main`}>
           <div
+            id="play-board"
             className={`${shellPrefix}-shell__panel${isGlyph ? ` ${shellPrefix}-shell__panel--glyph` : ''}${isKinship ? ` ${shellPrefix}-shell__panel--kinship` : ''}${isAtlas ? ` ${shellPrefix}-shell__panel--atlas` : ''} encore-enter encore-enter-delay-3`}
           >
-            {isGlyph && themeNote ? (
-              <p className="glyph-theme-eyebrow">{themeNote}</p>
-            ) : null}
+            {isGlyph && themeNote ? <p className="glyph-theme-eyebrow">{themeNote}</p> : null}
             <div className={`${shellPrefix}-shell__meta`} role="status" aria-label="Puzzle details">
               <span className="play-meta-tag play-meta-tag--mode">{playModeLabel}</span>
               {cataloguePuzzleId != null ? (
@@ -1515,6 +1949,20 @@ export function GameHost({ mode }: { mode: GameMode }) {
               ) : null}
               {glyphState?.hardMode ? (
                 <span className="play-meta-tag play-meta-tag--hard-mode">Hard mode</span>
+              ) : null}
+              {mode === 'practice' && practiceToken ? (
+                <span className="shell-day-practice-token">
+                  <code title={practiceToken}>{practiceToken}</code>
+                  <button
+                    type="button"
+                    className="shell-day-chip encore-focus-ring"
+                    onClick={() => {
+                      void navigator.clipboard.writeText(practiceToken).catch(() => undefined);
+                    }}
+                  >
+                    Copy
+                  </button>
+                </span>
               ) : null}
               {isKinship && (
                 <DifficultyPicker
@@ -1561,17 +2009,18 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 onClick={() => {
                   unlockGameSfx();
                   onUndo();
+                  setMistap(false);
                 }}
                 disabled={!canUndoGame(game, playState)}
                 hidden={isKinship || isAtlas}
               >
-                Undo
+                Undo{undoDepth(game, playState) > 0 ? ` (${undoDepth(game, playState)})` : ''}
               </button>
               {isGlyph ? null : (
                 <button
                   type="button"
                   className={`${shellPrefix}-action ${shellPrefix}-action--primary encore-focus-ring`}
-                  onClick={onHint}
+                  onClick={requestHint}
                   disabled={
                     solved ||
                     ((isKinship || isAtlas) &&
@@ -1684,6 +2133,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
         </main>
 
         {victory}
+        {hostExtras}
         <ShareSheet
           open={shareOpen}
           url={shareUrl}
@@ -1699,7 +2149,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
   const chrome = (
     <>
-      <HintButton onClick={onHint} disabled={!playState || solved} />
+      <HintButton onClick={requestHint} disabled={!playState || solved} />
       <UndoResetButtons
         onUndo={onUndo}
         onReset={onReset}
@@ -1718,6 +2168,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
   return (
     <>
+      <a className="shell-day-skip encore-focus-ring" href="#play-board">
+        Skip to board
+      </a>
+      <ShellChrome />
+      {accountsEnabled && !authUser ? (
+        <p className="shell-day-guest">Progress stays on this browser until you sign in.</p>
+      ) : null}
       <AppShell
         header={
           <div className="flex items-center justify-between gap-4 flex-wrap">
@@ -1727,20 +2184,22 @@ export function GameHost({ mode }: { mode: GameMode }) {
               {modeNav}
             </div>
             <div className="flex items-center gap-3 encore-enter encore-enter-delay-2">
-              <Timer
-                running={running}
-                initialMs={elapsedMs}
-                onTick={(ms) => {
-                  elapsedRef.current = ms;
-                  setElapsedMs(ms);
-                }}
-              />
+              <span className="shell-day-score-timer">
+                <Timer
+                  running={running}
+                  initialMs={elapsedMs}
+                  onTick={(ms) => {
+                    elapsedRef.current = ms;
+                    setElapsedMs(ms);
+                  }}
+                />
+              </span>
               <StreakBadge count={stats?.currentStreak ?? 0} />
             </div>
           </div>
         }
         board={
-          <div className="encore-enter encore-enter-delay-3">
+          <div id="play-board" className="encore-enter encore-enter-delay-3">
             <Suspense fallback={<p role="status">Loading board…</p>}>
               <Board
                 puzzle={puzzle}
@@ -1776,6 +2235,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
         }
       />
       {victory}
+      {hostExtras}
       <ShareSheet open={shareOpen} url={shareUrl} onClose={() => setShareOpen(false)} />
     </>
   );

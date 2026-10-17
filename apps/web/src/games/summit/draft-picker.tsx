@@ -3,6 +3,7 @@ import { getRuleset } from '@encore/game-summit';
 import { latestChallenge } from '@encore/game-summit/challenges';
 import { useMemo, useState } from 'react';
 import { draftCoverageSummary } from './coverage-summary.js';
+import { quadWeaknessWarning, sharedQuadWeaknesses } from './qol-wave.js';
 import {
   draftDisplayOrder,
   draftTypeOptions,
@@ -51,6 +52,7 @@ export function DraftPicker({
   const [typeFilter, setTypeFilter] = useState<DraftTypeFilter>('all');
   const [roleFilter, setRoleFilter] = useState<DraftRoleFilter>('all');
   const [sort, setSort] = useState<DraftSort>('offer');
+  const [draftTab, setDraftTab] = useState<'offer' | 'coverage'>('offer');
   const typeOptions = useMemo(() => draftTypeOptions(offer), [offer]);
   const visible = useMemo(
     () => draftDisplayOrder(offer, sort, typeFilter, roleFilter),
@@ -68,11 +70,13 @@ export function DraftPicker({
     }
   })();
   const coverage = useMemo(
-    () => draftCoverageSummary(
-      picks.map((i) => offer[i]!).filter(Boolean),
-      generation,
-    ),
+    () => draftCoverageSummary(picks.map((i) => offer[i]!).filter(Boolean), generation),
     [picks, offer, generation],
+  );
+  const pickedSets = picks.map((i) => offer[i]!).filter(Boolean);
+  const quad = useMemo(
+    () => quadWeaknessWarning(sharedQuadWeaknesses(pickedSets, generation)),
+    [pickedSets, generation],
   );
 
   const toggle = (i: number) =>
@@ -96,23 +100,67 @@ export function DraftPicker({
         Keep {pick} of the {offer.length} on offer ({picks.length} of {pick} picked). The order you
         pick is your team order.
       </p>
+      <div className="summit-draft__tabs" role="tablist" aria-label="Draft view">
+        <button
+          type="button"
+          className="summit-lb__tab encore-focus-ring"
+          role="tab"
+          aria-selected={draftTab === 'offer'}
+          onClick={() => setDraftTab('offer')}
+        >
+          Offer
+        </button>
+        <button
+          type="button"
+          className="summit-lb__tab encore-focus-ring"
+          role="tab"
+          aria-selected={draftTab === 'coverage'}
+          onClick={() => setDraftTab('coverage')}
+        >
+          Coverage
+        </button>
+      </div>
+      {draftTab === 'coverage' ? (
+        <div className="summit-rule-coverage" role="status">
+          <p>Types you cannot hit super-effectively:</p>
+          {coverage.coverageGaps.length ? (
+            <ul className="summit-draft__coverage-gaps">
+              {coverage.coverageGaps.map((type) => (
+                <li key={type}>
+                  <TypeBadge type={type} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>Every listed type has a super-effective answer on this draft.</p>
+          )}
+          {quad ? <p>{quad}</p> : null}
+        </div>
+      ) : null}
       <div className="summit-draft__toolbar">
-        <label className="summit-draft__filter">
-          <span>Type</span>
-          <select
-            className="encore-focus-ring"
-            value={typeFilter}
+        <div className="summit-draft__typekeys" role="group" aria-label="Type keyboard">
+          <button
+            type="button"
+            className="summit-draft__typekey encore-focus-ring"
+            aria-pressed={typeFilter === 'all'}
             disabled={disabled}
-            onChange={(e) => setTypeFilter(e.target.value as DraftTypeFilter)}
+            onClick={() => setTypeFilter('all')}
           >
-            <option value="all">All types</option>
-            {typeOptions.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
-        </label>
+            All
+          </button>
+          {typeOptions.map((t) => (
+            <button
+              key={t}
+              type="button"
+              className="summit-draft__typekey encore-focus-ring"
+              aria-pressed={typeFilter === t}
+              disabled={disabled}
+              onClick={() => setTypeFilter(t)}
+            >
+              <TypeBadge type={t} small />
+            </button>
+          ))}
+        </div>
         <label className="summit-draft__filter">
           <span>Role</span>
           <select
@@ -148,12 +196,10 @@ export function DraftPicker({
           No sets match these filters.
         </p>
       ) : null}
-      {picks.length > 0 ? (
-        <div className="summit-rule-coverage" role="status" aria-live="polite">
-          {coverage.lines.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
-        </div>
+      {picks.length > 0 && quad && draftTab !== 'coverage' ? (
+        <p className="summit-rule-coverage" role="status">
+          {quad}
+        </p>
       ) : null}
       <ul className="summit-draft__offer">
         {visible.map((i) => {

@@ -22,6 +22,16 @@ export interface KinshipTreeNode {
   subtreeBreadth: number;
   x: number;
   y: number;
+  /** Off the shared path: descendants are hidden so the branch stays in frame. */
+  collapsed?: boolean | undefined;
+  collapsedCount?: number | undefined;
+}
+
+export interface TreeFrame {
+  minX: number;
+  minY: number;
+  maxX: number;
+  maxY: number;
 }
 
 export interface TreeConnector {
@@ -392,4 +402,130 @@ export function layoutKinshipTree(
   const height = Math.max(300, maxY + CANVAS_PADDING);
 
   return { nodes: flatNodes, connectors, width, height };
+}
+
+/** Ids on the path to the latest shared group, plus the mystery or target card. */
+export function focusKeepIds(root: KinshipTreeNode, anchorId: string): Set<string> {
+  const index = new Map<string, KinshipTreeNode>();
+  const walk = (node: KinshipTreeNode) => {
+    index.set(node.id, node);
+    for (const child of node.children) walk(child);
+  };
+  walk(root);
+  const ids = new Set<string>();
+  const addChain = (id: string | null) => {
+    const seen = new Set<string>();
+    let current = id ? index.get(id) : undefined;
+    while (current && !seen.has(current.id)) {
+      seen.add(current.id);
+      ids.add(current.id);
+      current = current.parentId ? index.get(current.parentId) : undefined;
+    }
+  };
+  addChain(anchorId);
+  for (const node of index.values()) {
+    if (node.isMystery || node.isTarget) addChain(node.id);
+  }
+  const anchor = index.get(anchorId);
+  if (anchor) {
+    for (const child of anchor.children) {
+      if (child.guessed || child.isMystery || child.isTarget) ids.add(child.id);
+    }
+  }
+  if (ids.size === 0) ids.add(root.id);
+  return ids;
+}
+
+function cladeHits(node: KinshipTreeNode, keep: ReadonlySet<string>): boolean {
+  if (keep.has(node.id)) return true;
+  return node.children.some((child) => cladeHits(child, keep));
+}
+
+/**
+ * Fold guesses that leave the shared path into a single collapsed card
+ * when several sit under the same group. One distant leaf stays, without descendants.
+ */
+export function collapseDistantClades(
+  root: KinshipTreeNode,
+  keep: ReadonlySet<string>,
+): KinshipTreeNode {
+  const visit = (node: KinshipTreeNode): KinshipTreeNode => {
+    const near: KinshipTreeNode[] = [];
+    const far: KinshipTreeNode[] = [];
+    for (const child of node.children) {
+      if (cladeHits(child, keep)) near.push(visit(child));
+      else far.push(child);
+    }
+    const children = [...near];
+    if (far.length >= 2) {
+      const sample = far[0]!;
+      children.push({
+        ...sample,
+        id: `${node.id}:distant`,
+        name: `${far.length} other branches`,
+        commonName: `${far.length} other branches`,
+        guessed: false,
+        shared: false,
+        isMystery: false,
+        isTarget: false,
+        parentId: node.id,
+        children: [],
+        collapsed: true,
+        collapsedCount: far.length,
+        guessIndex: undefined,
+      });
+    } else if (far.length === 1) {
+      const only = far[0]!;
+      children.push({
+        ...only,
+        parentId: node.id,
+        children: [],
+        collapsed: only.children.length > 0,
+        collapsedCount: only.children.length,
+      });
+    }
+    return { ...node, children, collapsed: false, collapsedCount: 0 };
+  };
+  return visit(root);
+}
+
+export function focusFrame(
+  nodes: readonly KinshipTreeNode[],
+  keep: ReadonlySet<string>,
+): TreeFrame | null {
+  const picked = nodes.filter((node) => keep.has(node.id));
+  if (!picked.length) return null;
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (const node of picked) {
+    minX = Math.min(minX, node.x);
+    minY = Math.min(minY, node.y);
+    maxX = Math.max(maxX, node.x + node.width);
+    maxY = Math.max(maxY, node.y + node.height);
+  }
+  return { minX, minY, maxX, maxY };
+}
+
+/** Camera that fits the shared-branch frame inside the tree viewport. */
+export function cameraForFrame(
+  viewport: { width: number; height: number },
+  frame: TreeFrame,
+  maxScale = 1.35,
+): { x: number; y: number; scale: number } {
+  const pad = 32;
+  const frameWidth = Math.max(1, frame.maxX - frame.minX + pad * 2);
+  const frameHeight = Math.max(1, frame.maxY - frame.minY + pad * 2);
+  const scale = Math.max(
+    0.2,
+    Math.min(maxScale, viewport.width / frameWidth, viewport.height / frameHeight),
+  );
+  const centerX = (frame.minX + frame.maxX) / 2;
+  const centerY = (frame.minY + frame.maxY) / 2;
+  return {
+    scale,
+    x: viewport.width / 2 - centerX * scale,
+    y: viewport.height / 2 - centerY * scale,
+  };
 }

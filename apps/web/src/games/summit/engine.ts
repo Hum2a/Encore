@@ -25,15 +25,39 @@ function create(): Promise<BattleClientLike> {
     });
 }
 
+/** Module re-imports tried in this page load before a full reload (SU28). */
+let engineModuleRetries = 0;
+
 /**
- * Worker faults that mean the engine chunk is stale (its script never
- * loaded) trigger the one-shot reload used for game boards. Returns true when
- * the page is reloading.
+ * Drop the warm worker so the next battle imports the engine module again
+ * (SU28). A full page reload stays available when that import already failed.
+ */
+export function resetSummitEngineCache(): void {
+  warm = null;
+}
+
+/**
+ * Retry a stale engine chunk by re-importing the module. The first try does
+ * not reload the page. A later try uses the one-shot page reload.
+ */
+export function retrySummitEngineModule(): 'module' | 'page' | 'offline' {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return 'offline';
+  resetSummitEngineCache();
+  engineModuleRetries += 1;
+  if (engineModuleRetries === 1) return 'module';
+  reloadForStaleChunk();
+  return 'page';
+}
+
+/**
+ * Worker faults that mean the engine chunk is stale. Does not reload the page
+ * itself: the retry button re-imports the module first (SU28).
  */
 export function recoverEngineFault(code: string): boolean {
   if (code !== 'engine_unavailable') return false;
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
-  return reloadForStaleChunk();
+  resetSummitEngineCache();
+  return false;
 }
 
 /**

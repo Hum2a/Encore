@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { SummitPoolDraftGapReport, SummitPoolDraftSummary } from '@encore/shared';
 import { adminApi } from '../../lib/admin-api.js';
+import { sourceDiffSummary } from './admin-day.js';
 import './summit-pool-draft.css';
 
 const STARTER_HEADER =
@@ -18,6 +19,7 @@ export function SummitPoolDraft() {
   const [note, setNote] = useState('');
   const [drafts, setDrafts] = useState<SummitPoolDraftSummary[] | null>(null);
   const [gaps, setGaps] = useState<SummitPoolDraftGapReport | null>(null);
+  const [savedSource, setSavedSource] = useState<string | null>(null);
 
   async function loadSource(id: string) {
     setError(null);
@@ -25,6 +27,7 @@ export function SummitPoolDraft() {
     try {
       const { draft } = await adminApi.summitPoolDraft(id);
       setText(draft.source);
+      setSavedSource(draft.source);
       setNote(draft.note);
       setGaps(null);
       setMessage('Loaded saved source. Edits will become a new draft.');
@@ -53,6 +56,7 @@ export function SummitPoolDraft() {
     setBusy(true);
     try {
       const { draft } = await adminApi.saveSummitPoolDraft(text, note);
+      setSavedSource(text);
       setDrafts((current) => [draft, ...(current ?? [])]);
       setMessage('Draft saved for all staff. Load shared drafts to see the full list.');
     } catch (e) {
@@ -252,6 +256,11 @@ export function SummitPoolDraft() {
           }}
         />
       </label>
+      {savedSource != null ? (
+        <p className="admin-shell__muted" role="status">
+          Compared with the loaded source: {sourceDiffSummary(savedSource, text)}
+        </p>
+      ) : null}
       <label>
         Notes for staff
         <textarea
@@ -307,9 +316,7 @@ export function SummitPoolDraft() {
             Gaps for {gaps.poolId} v{gaps.draftVersion}
           </h3>
           <ul className="admin-kpi-list">
-            <li>
-              Added sets: {gaps.addedSetIds.length ? gaps.addedSetIds.join(', ') : 'none'}
-            </li>
+            <li>Added sets: {gaps.addedSetIds.length ? gaps.addedSetIds.join(', ') : 'none'}</li>
             <li>
               Removed sets: {gaps.removedSetIds.length ? gaps.removedSetIds.join(', ') : 'none'}
             </li>
@@ -347,8 +354,8 @@ export function SummitPoolDraft() {
 
       <p>
         Exporting does not publish a rotation. Drop the file into{' '}
-        <code>packages/game-summit/content/pools/</code>, then follow the README checklist
-        (assets, content, challenge cut-over, daily-index, balance).
+        <code>packages/game-summit/content/pools/</code>, then follow the README checklist (assets,
+        content, challenge cut-over, daily-index, balance).
       </p>
       <button
         type="button"

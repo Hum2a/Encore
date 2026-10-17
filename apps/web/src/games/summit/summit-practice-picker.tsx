@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { BrandHomeLink } from '../../components/brand-home-link.js';
 import { utcTodayIso } from '../../lib/play-state-db.js';
 import { useSummitPrefs } from '../../lib/game-prefs.js';
+import { loadLastLoss } from './qol-local.js';
 import { summitPracticePresetUrl } from './practice-presets.js';
 import { SummitSkinProvider } from './slots/index.js';
 
@@ -21,12 +22,18 @@ const PRESETS = [
     title: 'Counter types',
     detail: 'A role-balanced six that spreads attacking types across the team.',
   },
+  {
+    id: 'revenge' as const,
+    title: 'Revenge of my last loss',
+    detail: 'Practice against the same foe six as your last loss.',
+  },
 ];
 
 /** `/summit/practice` landing when no token, seed, or today param is set. */
 export function SummitPracticePicker({ gameId }: { gameId: string }) {
   const { prefs } = useSummitPrefs();
   const today = utcTodayIso();
+  const lastLoss = loadLastLoss();
 
   return (
     <SummitSkinProvider skinId={prefs.skin}>
@@ -43,17 +50,30 @@ export function SummitPracticePicker({ gameId }: { gameId: string }) {
           </p>
         </header>
         <ul className="summit-practice-picker__list">
-          {PRESETS.map((preset) => (
-            <li key={preset.id}>
-              <Link
-                className="summit-practice-picker__card encore-focus-ring"
-                to={summitPracticePresetUrl(gameId, preset.id, today)}
-              >
-                <strong>{preset.title}</strong>
-                <span>{preset.detail}</span>
-              </Link>
-            </li>
-          ))}
+          {PRESETS.map((preset) => {
+            const blocked = preset.id === 'revenge' && !lastLoss;
+            return (
+              <li key={preset.id}>
+                {blocked ? (
+                  <p className="summit-practice-picker__card">
+                    <strong>{preset.title}</strong>
+                    <span>No loss is saved on this device yet.</span>
+                  </p>
+                ) : (
+                  <Link
+                    className="summit-practice-picker__card encore-focus-ring"
+                    to={summitPracticePresetUrl(gameId, preset.id, today)}
+                  >
+                    <strong>{preset.title}</strong>
+                    <span>
+                      {preset.detail}
+                      {preset.id === 'revenge' && lastLoss ? ` Foe: ${lastLoss.trainerName}.` : ''}
+                    </span>
+                  </Link>
+                )}
+              </li>
+            );
+          })}
         </ul>
         <nav className="summit-hub__links" aria-label="Summit">
           <Link className="summit-button summit-button--quiet encore-focus-ring" to={`/${gameId}`}>

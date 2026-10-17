@@ -10,6 +10,7 @@ import {
 } from '../../lib/admin-api.js';
 import { latestChallenge, summitChallengeIds } from '@encore/game-summit/challenges';
 import { utcTodayIso } from '../../lib/play-state-db.js';
+import { useAdminConfirm } from './admin-confirm.js';
 import { AdminPage } from './shell.js';
 import { BAND, effectiveDay, formatWinRate, winRateOutOfBand } from './summit-helpers.js';
 
@@ -46,6 +47,7 @@ export function AdminSummit() {
   const [entries, setEntries] = useState<SummitBattleEntry[] | null>(null);
   const [modTier, setModTier] = useState('medium');
   const [issues, setIssues] = useState<SummitVerifyIssue[] | null>(null);
+  const { ask, sheet } = useAdminConfirm();
 
   async function loadDays() {
     setBusy(true);
@@ -107,17 +109,25 @@ export function AdminSummit() {
   }
 
   function clear() {
-    if (!editing || !window.confirm(`Clear the override for ${editing.date}?`)) return;
-    setBusy(true);
-    void adminApi
-      .summitClearOverride(gameId, editing.date)
-      .then(() => {
-        setMsg(`Cleared ${editing.date}`);
-        setEditing(null);
-        void loadDays();
-      })
-      .catch((e: Error) => setErr(e.message))
-      .finally(() => setBusy(false));
+    if (!editing) return;
+    void ask({
+      title: 'Clear override',
+      body: `Clear the override for ${editing.date}?`,
+      confirmLabel: 'Clear override',
+      danger: true,
+    }).then((ok) => {
+      if (!ok || !editing) return;
+      setBusy(true);
+      void adminApi
+        .summitClearOverride(gameId, editing.date)
+        .then(() => {
+          setMsg(`Cleared ${editing.date}`);
+          setEditing(null);
+          void loadDays();
+        })
+        .catch((e: Error) => setErr(e.message))
+        .finally(() => setBusy(false));
+    });
   }
 
   function verifyDay(date: string) {
@@ -176,7 +186,8 @@ export function AdminSummit() {
         </label>
       </div>
       {busy ? <p className="admin-shell__muted">Loading…</p> : null}
-      <table className="admin-table admin-summit__table">
+      <p className="admin-count">{days.length} days</p>
+      <table className="admin-table admin-table--sticky admin-summit__table">
         <thead>
           <tr>
             <th>Date</th>
@@ -266,46 +277,49 @@ export function AdminSummit() {
         entries.length === 0 ? (
           <p className="admin-shell__muted">No ranked battles for {modDate}.</p>
         ) : (
-          <table className="admin-table">
-            <thead>
-              <tr>
-                <th>Player</th>
-                <th>Score</th>
-                <th>Turns</th>
-                <th>Result</th>
-                <th>Status</th>
-                <th>Verified</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              {entries.map((entry) => (
-                <tr key={entry.userId}>
-                  <td>
-                    <Link className="encore-focus-ring" to={`/admin/users/${entry.userId}`}>
-                      {entry.displayName || entry.userId}
-                    </Link>
-                  </td>
-                  <td>{entry.score}</td>
-                  <td>{entry.turns}</td>
-                  <td>{entry.outcome}</td>
-                  <td>{entry.hidden ? 'Hidden' : 'Shown'}</td>
-                  <td title={entry.verify?.note ?? undefined}>
-                    {entry.verify?.status ?? 'Not yet'}
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      className="encore-focus-ring"
-                      onClick={() => toggleHidden(entry)}
-                    >
-                      {entry.hidden ? 'Unhide' : 'Hide'}
-                    </button>
-                  </td>
+          <>
+            <p className="admin-count">{entries.length} entries</p>
+            <table className="admin-table admin-table--sticky">
+              <thead>
+                <tr>
+                  <th>Player</th>
+                  <th>Score</th>
+                  <th>Turns</th>
+                  <th>Result</th>
+                  <th>Status</th>
+                  <th>Verified</th>
+                  <th></th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {entries.map((entry) => (
+                  <tr key={entry.userId}>
+                    <td>
+                      <Link className="encore-focus-ring" to={`/admin/users/${entry.userId}`}>
+                        {entry.displayName || entry.userId}
+                      </Link>
+                    </td>
+                    <td>{entry.score}</td>
+                    <td>{entry.turns}</td>
+                    <td>{entry.outcome}</td>
+                    <td>{entry.hidden ? 'Hidden' : 'Shown'}</td>
+                    <td title={entry.verify?.note ?? undefined}>
+                      {entry.verify?.status ?? 'Not yet'}
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        className="encore-focus-ring"
+                        onClick={() => toggleHidden(entry)}
+                      >
+                        {entry.hidden ? 'Unhide' : 'Hide'}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
         )
       ) : null}
 
@@ -324,43 +338,46 @@ export function AdminSummit() {
         issues.length === 0 ? (
           <p className="admin-shell__muted">No mismatches.</p>
         ) : (
-          <table className="admin-table">
-            <thead>
-              <tr>
-                <th>Day</th>
-                <th>Challenge</th>
-                <th>Player</th>
-                <th>Score</th>
-                <th>Verdict</th>
-                <th>Board</th>
-              </tr>
-            </thead>
-            <tbody>
-              {issues.map((issue) => (
-                <tr key={issue.playId}>
-                  <td>{issue.date}</td>
-                  <td>
-                    {issue.gameId} ({issue.difficulty})
-                  </td>
-                  <td>
-                    {issue.userId ? (
-                      <Link className="encore-focus-ring" to={`/admin/users/${issue.userId}`}>
-                        {issue.displayName || issue.userId}
-                      </Link>
-                    ) : (
-                      'Guest'
-                    )}
-                  </td>
-                  <td>{issue.score}</td>
-                  <td title={issue.note ?? undefined}>
-                    {issue.status}
-                    {issue.note ? `: ${issue.note}` : ''}
-                  </td>
-                  <td>{issue.hidden ? 'Hidden' : 'Shown'}</td>
+          <>
+            <p className="admin-count">{issues.length} issues</p>
+            <table className="admin-table admin-table--sticky">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Challenge</th>
+                  <th>Player</th>
+                  <th>Score</th>
+                  <th>Verdict</th>
+                  <th>Board</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {issues.map((issue) => (
+                  <tr key={issue.playId}>
+                    <td>{issue.date}</td>
+                    <td>
+                      {issue.gameId} ({issue.difficulty})
+                    </td>
+                    <td>
+                      {issue.userId ? (
+                        <Link className="encore-focus-ring" to={`/admin/users/${issue.userId}`}>
+                          {issue.displayName || issue.userId}
+                        </Link>
+                      ) : (
+                        'Guest'
+                      )}
+                    </td>
+                    <td>{issue.score}</td>
+                    <td title={issue.note ?? undefined}>
+                      {issue.status}
+                      {issue.note ? `: ${issue.note}` : ''}
+                    </td>
+                    <td>{issue.hidden ? 'Hidden' : 'Shown'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
         )
       ) : null}
 
@@ -457,6 +474,7 @@ export function AdminSummit() {
           </div>
         </div>
       ) : null}
+      {sheet}
     </AdminPage>
   );
 }

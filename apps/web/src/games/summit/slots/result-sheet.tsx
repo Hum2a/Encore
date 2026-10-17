@@ -34,6 +34,9 @@ export interface ResultSheetProps {
   onPractice?: () => void;
   /** Practice: start a fresh practice battle. */
   onNewBattle?: () => void;
+  /** Practice rematch on the same seed (SU40). */
+  onRematch?: () => void;
+  rematchNote?: string | null;
   /** Back to the Encore home page. */
   onHome?: () => void;
   /** Copy a challenge link with this score to beat (daily and archive). */
@@ -95,7 +98,10 @@ function challengeBestCopy(
   return `Your best on this challenge is ${prior}.`;
 }
 
-function buildActions(props: ResultSheetProps, voided: boolean): {
+function buildActions(
+  props: ResultSheetProps,
+  voided: boolean,
+): {
   primary: ResultAction[];
   secondary: ResultAction[];
 } {
@@ -108,7 +114,12 @@ function buildActions(props: ResultSheetProps, voided: boolean): {
   if (voided) {
     if (props.onPractice) {
       push(
-        { key: 'practice', label: "Practice today's six", onClick: props.onPractice, primary: true },
+        {
+          key: 'practice',
+          label: "Practice today's six",
+          onClick: props.onPractice,
+          primary: true,
+        },
         'primary',
       );
     }
@@ -126,7 +137,13 @@ function buildActions(props: ResultSheetProps, voided: boolean): {
     push({ key: 'copy', label: 'Copy result', onClick: props.onShare, primary: true }, 'primary');
   }
   if (!voided && props.onReplay) {
-    push({ key: 'replay', label: 'View replay', onClick: props.onReplay, primary: true }, 'primary');
+    push(
+      { key: 'replay', label: 'View replay', onClick: props.onReplay, primary: true },
+      'primary',
+    );
+  }
+  if (props.onRematch) {
+    push({ key: 'rematch', label: 'Rematch', onClick: props.onRematch, primary: true }, 'primary');
   }
   if (props.onNewBattle) {
     push(
@@ -142,7 +159,10 @@ function buildActions(props: ResultSheetProps, voided: boolean): {
     push({ key: 'image', label: 'Share image', onClick: props.onShareImage }, 'secondary');
   }
   if (props.onPractice) {
-    push({ key: 'practice', label: "Practice today's six", onClick: props.onPractice }, 'secondary');
+    push(
+      { key: 'practice', label: "Practice today's six", onClick: props.onPractice },
+      'secondary',
+    );
   }
   if (!voided && props.onChallenge && !props.challengeEditor) {
     push(
@@ -151,7 +171,10 @@ function buildActions(props: ResultSheetProps, voided: boolean): {
     );
   }
   if (!voided && props.onShareReplay) {
-    push({ key: 'replay-link', label: 'Copy replay link', onClick: props.onShareReplay }, 'secondary');
+    push(
+      { key: 'replay-link', label: 'Copy replay link', onClick: props.onShareReplay },
+      'secondary',
+    );
   }
   if (!voided && props.onReport) {
     push({ key: 'report', label: 'Battle report', onClick: props.onReport }, 'secondary');
@@ -197,7 +220,11 @@ export function ResultSheet(props: ResultSheetProps) {
                 <li>Report a problem if this keeps happening after a refresh.</li>
               </ul>
             </>
-          ) : forfeited && !props.practice ? (
+          ) : forfeited && props.practice ? (
+            <p className="encore-sheet__lede">
+              Giving up in practice is not recorded and does not change your official streak.
+            </p>
+          ) : forfeited ? (
             <p className="encore-sheet__lede">
               Giving up records a loss on this official attempt and resets your daily win streak to
               0. You cannot replay this battle.
@@ -226,6 +253,14 @@ export function ResultSheet(props: ResultSheetProps) {
             </div>
           </div>
         ) : null}
+        {props.rematchNote ? (
+          <p className="summit-result__vs-best" role="status">
+            {props.rematchNote}
+          </p>
+        ) : null}
+        <p className="summit-visually-hidden" role="status" aria-live="polite">
+          {TITLES[outcome](trainerName, forfeited)}
+        </p>
         {voided ? null : (
           <div className="summit-result__body">
             <div className="summit-result__rows">
@@ -283,9 +318,7 @@ export function ResultSheet(props: ResultSheetProps) {
                     max={1000}
                     className="encore-focus-ring"
                     value={props.challengeEditor.beat}
-                    onChange={(e) =>
-                      props.challengeEditor?.onBeatChange(Number(e.target.value))
-                    }
+                    onChange={(e) => props.challengeEditor?.onBeatChange(Number(e.target.value))}
                   />
                 </label>
                 <p className="summit-share-challenge__preview">{props.challengeEditor.preview}</p>
@@ -304,7 +337,10 @@ export function ResultSheet(props: ResultSheetProps) {
                 <ul className="summit-delight-carousel__list">
                   {props.moreChallenges.map((c) => (
                     <li key={c.id}>
-                      <Link to={`/${c.id}`} className="summit-delight-carousel__card encore-focus-ring">
+                      <Link
+                        to={`/${c.id}`}
+                        className="summit-delight-carousel__card encore-focus-ring"
+                      >
                         <strong>{c.name}</strong>
                         <span>{c.blurb}</span>
                       </Link>
@@ -328,7 +364,9 @@ export function ResultSheet(props: ResultSheetProps) {
           ))}
           {secondary.length ? (
             <details className="summit-result__more">
-              <summary className="summit-button summit-button--quiet encore-focus-ring">More</summary>
+              <summary className="summit-button summit-button--quiet encore-focus-ring">
+                More
+              </summary>
               <div className="summit-result__more-actions">
                 {secondary.map((action) => (
                   <button

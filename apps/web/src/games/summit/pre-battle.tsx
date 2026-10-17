@@ -13,10 +13,7 @@ import { collapseOpenPref, useSummitPrefs } from '../../lib/game-prefs.js';
 import { prefetchSummitEngine, useSummitEnginePrefetch } from './engine.js';
 import { entryTeam, loadHallOfFame } from './hall-of-fame-store.js';
 import { softRecommendedLead, sameLeadAsLastWin } from './lead-hints.js';
-import {
-  initialFoePreviewOpen,
-  markFoePreviewSeen,
-} from './pre-battle-foe-preview.js';
+import { initialFoePreviewOpen, markFoePreviewSeen } from './pre-battle-foe-preview.js';
 import { RuleCardList, RulesetGlance } from './rule-card.js';
 import { useShinySlot } from './shiny-context.js';
 import { useSkin } from './slots/registry.js';
@@ -77,6 +74,8 @@ export function PreBattle(props: PreBattleProps) {
   const [foePreviewOpen, setFoePreviewOpen] = useState(() =>
     initialFoePreviewOpen(props.gameId, prefs),
   );
+  const [compareA, setCompareA] = useState(0);
+  const [compareB, setCompareB] = useState(Math.min(1, Math.max(0, props.team.length - 1)));
   const challenge = latestChallenge(props.gameId);
 
   useEffect(() => {
@@ -182,6 +181,57 @@ export function PreBattle(props: PreBattleProps) {
             </button>
           </p>
         ) : null}
+        {props.team.length > 1 ? (
+          <div className="summit-lead-compare" role="group" aria-label="Compare two party members">
+            <p className="summit-lead-compare__title">Compare</p>
+            <div className="summit-lead-compare__picks">
+              <label>
+                Left{' '}
+                <select
+                  className="encore-focus-ring"
+                  value={compareA}
+                  onChange={(e) => setCompareA(Number(e.target.value))}
+                >
+                  {props.team.map((set, slot) => (
+                    <option key={set.id} value={slot}>
+                      {set.name ?? set.species}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Right{' '}
+                <select
+                  className="encore-focus-ring"
+                  value={compareB}
+                  onChange={(e) => setCompareB(Number(e.target.value))}
+                >
+                  {props.team.map((set, slot) => (
+                    <option key={set.id} value={slot}>
+                      {set.name ?? set.species}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <div className="summit-lead-compare__grid">
+              {[compareA, compareB].map((slot) => {
+                const set = props.team[slot];
+                if (!set) return null;
+                return (
+                  <div key={`${set.id}-${slot}`} className="summit-lead-compare__card">
+                    <strong>{set.name ?? set.species}</strong>
+                    <span>{set.types.join(' / ')}</span>
+                    <span>
+                      Spe {set.stats.spe} · HP {set.stats.hp}
+                    </span>
+                    <span>{set.moves.map((move) => move.name).join(', ')}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ) : null}
         <div className="summit-cards">
           {props.team.map((set, slot) => (
             <slots.TeamCard
@@ -213,7 +263,11 @@ export function PreBattle(props: PreBattleProps) {
             {enginePrefetch === 'loading' ? 'Loading engine…' : 'Start battle'}
           </button>
           {enginePrefetch === 'ready' ? (
-            <span className="summit-prebattle__engine-ready" id="summit-prebattle-engine-ready" role="status">
+            <span
+              className="summit-prebattle__engine-ready"
+              id="summit-prebattle-engine-ready"
+              role="status"
+            >
               Ready
             </span>
           ) : null}

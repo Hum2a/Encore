@@ -1,8 +1,14 @@
 import { getCountry, type GuessFeedback } from '@encore/game-atlas';
 import { geoOrthographic, geoPath, type GeoPermissibleObjects } from 'd3-geo';
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 import { feature } from 'topojson-client';
-import { heatFill } from './atlas-prefs.js';
+import { heatFill, heatStep } from './atlas-prefs.js';
 
 type Topology = {
   type: 'Topology';
@@ -14,10 +20,18 @@ interface AtlasGlobeProps {
   guesses: readonly GuessFeedback[];
   colourBlind: boolean;
   focusId?: string | null;
+  /** Stroke the answer after give-up or an explicit reveal. */
+  outlineId?: string | null;
   disabled?: boolean;
 }
 
-export function AtlasGlobe({ guesses, colourBlind, focusId, disabled }: AtlasGlobeProps) {
+export function AtlasGlobe({
+  guesses,
+  colourBlind,
+  focusId,
+  outlineId,
+  disabled,
+}: AtlasGlobeProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const [topo, setTopo] = useState<Topology | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -62,10 +76,7 @@ export function AtlasGlobe({ guesses, colourBlind, focusId, disabled }: AtlasGlo
   const countries = useMemo(() => {
     if (!topo) return [];
     // world-atlas TopoJSON is loosely typed; cast through unknown for the feature collection.
-    const collection = feature(
-      topo as never,
-      topo.objects.countries as never,
-    ) as unknown as {
+    const collection = feature(topo as never, topo.objects.countries as never) as unknown as {
       features: {
         id?: string;
         properties?: { encoreId?: string | null };
@@ -140,26 +151,44 @@ export function AtlasGlobe({ guesses, colourBlind, focusId, disabled }: AtlasGlo
       onPointerCancel={onPointerUp}
       onWheel={onWheel}
     >
-      <circle
-        cx={width / 2}
-        cy={height / 2}
-        r={180 * scale}
-        className="atlas-globe__ocean"
-      />
+      <circle cx={width / 2} cy={height / 2} r={180 * scale} className="atlas-globe__ocean" />
       {countries.map((c) => {
         const d = path(c.geometry);
         if (!d) return null;
         const guess = guessMap.get(c.id);
+        const outlined = outlineId === c.id;
         const fill = guess
           ? heatFill(guess.proximity01, colourBlind, guess.correct)
           : 'var(--atlas-land)';
+        const stepLabel = colourBlind && guess ? heatStep(guess.proximity01) : null;
+        let xy: [number, number] | null = null;
+        if (stepLabel) {
+          try {
+            const projected = projection(getCountry(c.id).centroid as [number, number]);
+            if (projected) xy = [projected[0], projected[1]];
+          } catch {
+            xy = null;
+          }
+        }
         return (
-          <path
-            key={c.id}
-            d={d}
-            className={`atlas-globe__country${guess ? ' atlas-globe__country--guessed' : ''}${guess?.correct ? ' atlas-globe__country--correct' : ''}`}
-            style={{ fill }}
-          />
+          <g key={c.id}>
+            <path
+              d={d}
+              className={`atlas-globe__country${guess ? ' atlas-globe__country--guessed' : ''}${guess?.correct ? ' atlas-globe__country--correct' : ''}${outlined ? ' atlas-globe__country--answer' : ''}`}
+              style={{ fill }}
+            />
+            {stepLabel && xy ? (
+              <text
+                x={xy[0]}
+                y={xy[1]}
+                className="atlas-globe__step"
+                textAnchor="middle"
+                dominantBaseline="middle"
+              >
+                {stepLabel}
+              </text>
+            ) : null}
+          </g>
         );
       })}
       <circle

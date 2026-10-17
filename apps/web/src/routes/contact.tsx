@@ -5,6 +5,8 @@ import { CONTACT_KINDS, type ContactKind } from '@encore/shared';
 import { TurnstileField } from '../components/turnstile-field.js';
 import { fetchAuthMeta } from '../lib/auth.js';
 import { apiUrl } from '../lib/session.js';
+import { ShellChrome } from './shell-chrome.js';
+import './shell-day.css';
 
 export function ContactPage() {
   const [kind, setKind] = useState<ContactKind>('enquiry');
@@ -55,6 +57,7 @@ export function ContactPage() {
 
   return (
     <div className="auth-page">
+      <ShellChrome />
       <BrandHomeLink back className="auth-page__back encore-focus-ring encore-enter--soft" />
       <h1 className="auth-page__title encore-enter--brand">Contact us</h1>
       <p className="auth-page__lead encore-enter encore-enter-delay-1">
@@ -62,7 +65,7 @@ export function ContactPage() {
       </p>
 
       {status === 'sent' ? (
-        <div className="auth-page__status encore-enter encore-enter-delay-1" role="status">
+        <div className="shell-day-success encore-enter encore-enter-delay-1" role="status">
           <p>Thanks - your message is in.</p>
           {ticketNumber && (
             <p>

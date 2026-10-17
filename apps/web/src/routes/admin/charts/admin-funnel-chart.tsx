@@ -22,7 +22,13 @@ export function AdminFunnelChart({
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const colors = useMemo(() => chartColors(wrapRef.current), [steps]);
-  if (!steps.some((s) => s.visitors > 0 || s.events > 0)) return null;
+  if (!steps.some((s) => s.visitors > 0 || s.events > 0)) {
+    return (
+      <AdminChartCard title={title} {...(caption ? { caption } : {})}>
+        <p className="admin-empty">No rows for this chart.</p>
+      </AdminChartCard>
+    );
+  }
 
   return (
     <AdminChartCard title={title} {...(caption ? { caption } : {})}>

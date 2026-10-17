@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { letterGuessBoardsClass } from './classes.js';
+import './glyph-day.css';
 
 export type LetterGuessBoardsProps = {
   readonly boardCount: number;

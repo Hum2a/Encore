@@ -28,8 +28,10 @@ import { SummitSkinProvider } from './slots/index.js';
 import { useSkin } from './slots/registry.js';
 import { useBattle } from './use-battle.js';
 import { sandboxAccess, type SandboxAccess } from './summit-helpers.js';
+import { sandboxTeamTotals } from './qol-wave.js';
 import {
   deleteSandboxTeam,
+  duplicateSandboxTeam,
   listSandboxTeams,
   saveSandboxTeam,
   type SavedSandboxTeam,
@@ -394,28 +396,47 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
             Saved teams
           </h2>
           <ul className="summit-sandbox__saved-list">
-            {savedTeams.map((team) => (
-              <li key={team.id}>
-                <span>{team.name}</span>
-                <button
-                  type="button"
-                  className="summit-button summit-button--quiet encore-focus-ring"
-                  onClick={() => loadSaved(team)}
-                >
-                  Load
-                </button>
-                <button
-                  type="button"
-                  className="summit-button summit-button--quiet encore-focus-ring"
-                  onClick={() => {
-                    deleteSandboxTeam(team.id);
-                    setSavedTeams(listSandboxTeams());
-                  }}
-                >
-                  Delete
-                </button>
-              </li>
-            ))}
+            {savedTeams.map((team) => {
+              const sets = [...pool.sets, ...team.custom].filter((set) =>
+                team.setIds.includes(set.id),
+              );
+              const totals = sandboxTeamTotals(sets);
+              return (
+                <li key={team.id}>
+                  <span>{team.name}</span>
+                  <span className="summit-sandbox__totals">
+                    {totals.types.join(' / ') || 'No types'} · Spe {totals.speed}
+                  </span>
+                  <button
+                    type="button"
+                    className="summit-button summit-button--quiet encore-focus-ring"
+                    onClick={() => {
+                      duplicateSandboxTeam(team.id);
+                      setSavedTeams(listSandboxTeams());
+                    }}
+                  >
+                    Duplicate
+                  </button>
+                  <button
+                    type="button"
+                    className="summit-button summit-button--quiet encore-focus-ring"
+                    onClick={() => loadSaved(team)}
+                  >
+                    Load
+                  </button>
+                  <button
+                    type="button"
+                    className="summit-button summit-button--quiet encore-focus-ring"
+                    onClick={() => {
+                      deleteSandboxTeam(team.id);
+                      setSavedTeams(listSandboxTeams());
+                    }}
+                  >
+                    Delete
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ) : null}

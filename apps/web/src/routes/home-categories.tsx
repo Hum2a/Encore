@@ -45,12 +45,20 @@ function readTab(ids: readonly string[]): string {
  * has its own card identity (`home-cat--<family>`). Letter-guess content is
  * the Glyph density ladder (see `LetterGuessLadder` / M03).
  */
-export function HomeCategories({ categories }: { categories: readonly HomeCategory[] }) {
+export function HomeCategories({
+  categories,
+  startCue = null,
+}: {
+  categories: readonly HomeCategory[];
+  /** First visit with no streak yet: one sentence in place of the analog line. */
+  startCue?: string | null;
+}) {
   const ids: readonly string[] = categories.map((c) => c.id);
   const [active, setActive] = useState(() => readTab(ids));
   const [direction, setDirection] = useState<'left' | 'right'>('right');
   const bar = useRef<HTMLDivElement>(null);
   const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
+  const [indicatorInstant, setIndicatorInstant] = useState(true);
 
   const select = (id: string, focus = false) => {
     if (id === active) return;
@@ -70,6 +78,28 @@ export function HomeCategories({ categories }: { categories: readonly HomeCatego
     if (!tab) return;
     setIndicator({ left: tab.offsetLeft, width: tab.offsetWidth });
     tab.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  }, [active]);
+  useEffect(() => {
+    if (!indicator || !indicatorInstant) return;
+    const id = window.requestAnimationFrame(() => setIndicatorInstant(false));
+    return () => window.cancelAnimationFrame(id);
+  }, [indicator, indicatorInstant]);
+  useEffect(() => {
+    const key = `encore:home-scroll:${active}`;
+    let saved = 0;
+    try {
+      saved = Number(sessionStorage.getItem(key) || '0');
+    } catch {
+      saved = 0;
+    }
+    if (saved > 0) window.scrollTo(0, saved);
+    return () => {
+      try {
+        sessionStorage.setItem(key, String(window.scrollY));
+      } catch {
+        /* ignore */
+      }
+    };
   }, [active]);
   useEffect(() => {
     const onResize = () => {
@@ -110,7 +140,9 @@ export function HomeCategories({ categories }: { categories: readonly HomeCatego
         >
           {indicator ? (
             <span
-              className={`home-cats__indicator home-cats__indicator--${active}`}
+              className={`home-cats__indicator home-cats__indicator--${active}${
+                indicatorInstant ? ' home-cats__indicator--instant' : ''
+              }`}
               aria-hidden="true"
               style={{ transform: `translateX(${indicator.left}px)`, width: indicator.width }}
             />
@@ -142,7 +174,7 @@ export function HomeCategories({ categories }: { categories: readonly HomeCatego
       >
         <header className="home-cats__head">
           <h3 className="home-cats__title">{current.title}</h3>
-          <p className="home-cats__analog">{current.analog}</p>
+          <p className="home-cats__analog">{startCue ?? current.analog}</p>
         </header>
         {current.content}
       </section>

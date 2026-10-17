@@ -545,12 +545,174 @@
     font-size: 0.7rem;
   }
 }
+.kinship-pane-tabs {
+  display: none;
+}
+.kinship-recent {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0 0 0.65rem;
+  padding: 0;
+}
+.kinship-recent__chip {
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--encore-border);
+  border-radius: 999px;
+  font: inherit;
+  color: var(--encore-text);
+  background: var(--encore-bg);
+  cursor: pointer;
+}
+.kinship-class-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.65rem;
+}
+.kinship-class-filter .kinship-button {
+  min-height: 44px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+}
+.kinship-coach,
+.kinship-wiki,
+.kinship-ladder {
+  margin: 0.75rem 0;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+}
+.kinship-coach p,
+.kinship-wiki p,
+.kinship-ladder p {
+  margin: 0 0 0.5rem;
+}
+.kinship-ladder ol {
+  margin: 0 0 0.65rem;
+  padding-left: 1.2rem;
+}
+.kinship-par,
+.kinship-par-line,
+.kinship-softness {
+  color: var(--encore-muted);
+  font-size: 0.85rem;
+}
+.kinship-rank-letter {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  margin-inline-end: 0.3rem;
+  border-radius: 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.kinship-board--contrast .kinship-rank-letter,
+.kinship-board--assistive .kinship-rank-letter {
+  display: inline-flex;
+}
+.kinship-rank-letter--kingdom {
+  background: var(--encore-kinship-root);
+  color: var(--encore-surface);
+}
+.kinship-rank-letter--phylum {
+  background: var(--encore-accent);
+  color: var(--encore-surface);
+}
+.kinship-rank-letter--class {
+  background: var(--encore-success);
+  color: var(--encore-surface);
+}
+.kinship-rank-letter--order {
+  background: var(--encore-kinship-leaf);
+  color: var(--encore-surface);
+}
+.kinship-rank-letter--family {
+  background: var(--encore-ink);
+  color: var(--encore-surface);
+}
+.kinship-rank-letter--genus {
+  background: var(--encore-muted);
+  color: var(--encore-surface);
+}
+.kinship-rank-letter--species {
+  background: var(--encore-text);
+  color: var(--encore-surface);
+}
+.kinship-board--contrast .kinship-history-feed__status[data-rank] {
+  border: 2px solid var(--encore-ink);
+}
+button.kinship-tree__node {
+  font: inherit;
+  cursor: pointer;
+}
+.kinship-tree__node--collapsed {
+  border-style: dashed;
+  opacity: 0.85;
+}
+.kinship-tree__node--shake {
+  animation: kinship-wrong-shake 420ms ease;
+}
+.kinship-name-pref {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.kinship-name-pref legend {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+@keyframes kinship-wrong-shake {
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+@media (max-width: 850px) {
+  .kinship-pane-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .kinship-board--pane-list .kinship-diagram {
+    display: none;
+  }
+  .kinship-board--pane-tree .kinship-controls {
+    display: none;
+  }
+}
+@media (prefers-contrast: more), (forced-colors: active) {
+  .kinship-rank-letter {
+    display: inline-flex;
+    border: 1px solid CanvasText;
+  }
+  .kinship-history-feed__status[data-rank] {
+    border: 2px solid CanvasText;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .kinship-tree__world,
   .kinship-button {
     transition: none;
   }
-  .kinship-tree__node {
+  .kinship-tree__node,
+  .kinship-tree__node--shake {
     animation: none;
   }
 }

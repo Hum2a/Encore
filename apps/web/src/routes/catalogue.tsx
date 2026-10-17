@@ -26,6 +26,10 @@ import { GlyphDrillPicker } from '../games/glyph-drill-picker.js';
 import { isGlyphGameId, isSummitGameId, listPlayerGames } from '../games/registry.js';
 import { useCatalogAccess } from '../lib/beta-access.js';
 import { useProgressEpoch } from '../lib/use-progress-epoch.js';
+import { relativeDayLabel, sortCatalogue, type CatalogueSort } from '../lib/shell-day.js';
+import { utcTodayIso } from '../lib/play-state-db.js';
+import { ShellChrome } from './shell-chrome.js';
+import './shell-day.css';
 
 function catalogueVersion(gameId: string): string {
   return catalogueVersionForGame(gameId);
@@ -55,6 +59,7 @@ export function CataloguePage() {
   const [progress, setProgress] = useState<CatalogueProgress | null>(null);
   const [inProgress, setInProgress] = useState<Record<string, boolean>>({});
   const [filter, setFilter] = useState<Filter>('all');
+  const [sort, setSort] = useState<CatalogueSort>('unsolved');
   const [page, setPage] = useState(0);
   const [premiumEntitled, setPremiumEntitled] = useState(false);
   const [billingEnabled, setBillingEnabled] = useState(false);
@@ -133,12 +138,13 @@ export function CataloguePage() {
 
   const filtered = useMemo(() => {
     if (!catalog || !progress) return [];
-    return catalog.puzzles.filter((p) => {
+    const rows = catalog.puzzles.filter((p) => {
       if (filter === 'uncleared') return !progress.completed[p.token];
       if (filter === 'all') return true;
       return p.difficulty === filter;
     });
-  }, [catalog, filter, progress]);
+    return sortCatalogue(rows, sort, (token) => Boolean(progress.completed[token]));
+  }, [catalog, filter, progress, sort]);
 
   /** Next uncleared curated puzzle in catalogue order (id ascending); resume in-progress first. */
   const nextChronological = useMemo(() => {
@@ -189,7 +195,8 @@ export function CataloguePage() {
   if (loading || catalogAccess === 'loading') {
     return (
       <p className="p-8 encore-enter--soft" role="status">
-        Loading catalogue…
+        <span className="encore-skeleton" aria-hidden="true" />
+        <span className="sr-only">Loading catalogue…</span>
       </p>
     );
   }
@@ -207,6 +214,7 @@ export function CataloguePage() {
 
   return (
     <main className="catalogue">
+      <ShellChrome />
       <header className="catalogue__header">
         <p className="encore-enter--soft">
           <BrandHomeLink back className="catalogue__back encore-focus-ring" />
@@ -319,6 +327,25 @@ export function CataloguePage() {
           </button>
         ))}
       </div>
+      <div className="catalogue__filters" role="group" aria-label="Sort puzzles">
+        {(
+          [
+            ['unsolved', 'Unsolved'],
+            ['newest', 'Newest'],
+            ['difficulty', 'Difficulty'],
+          ] as const
+        ).map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            className={`catalogue__chip encore-focus-ring${sort === value ? ' catalogue__chip--active' : ''}`}
+            onClick={() => setSort(value)}
+            aria-pressed={sort === value}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
 
       {nextChronological ? (
         <div className="catalogue__next-bar encore-enter encore-enter-delay-4">
@@ -346,6 +373,15 @@ export function CataloguePage() {
       ) : clearedAll ? (
         <p className="catalogue__next-bar catalogue__next-bar--done encore-enter encore-enter-delay-4">
           Catalogue cleared - generate more above, or replay any row.
+        </p>
+      ) : null}
+
+      {catalog.puzzles.length === 0 ? (
+        <p className="catalogue__next-bar">
+          Nothing is in this catalogue yet.{' '}
+          <Link className="encore-focus-ring" to="/">
+            Back home
+          </Link>
         </p>
       ) : null}
 
@@ -377,8 +413,8 @@ export function CataloguePage() {
                 <span className="catalogue__status">
                   {done
                     ? showBattleScore
-                      ? `Cleared${bestScore != null ? ` · best ${bestScore}` : ''}${best != null ? ` · ${formatMs(best)}` : ''}`
-                      : `Cleared${best != null ? ` · ${formatMs(best)}` : ''}`
+                      ? `Cleared ${relativeDayLabel(completion?.completedAt ?? utcTodayIso(), utcTodayIso())}${bestScore != null ? ` · best ${bestScore}` : ''}${best != null ? ` · ${formatMs(best)}` : ''}`
+                      : `Cleared ${relativeDayLabel(completion?.completedAt ?? utcTodayIso(), utcTodayIso())}${best != null ? ` · ${formatMs(best)}` : ''}`
                     : mid
                       ? 'In progress'
                       : 'New'}

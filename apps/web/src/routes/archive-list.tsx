@@ -1,26 +1,80 @@
 import { lazy, Suspense, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { BrandHomeLink } from '../components/brand-home-link.js';
-import type { ArchiveEntry, Difficulty } from '@encore/shared';
+import type { ArchiveEntry, Difficulty, StatsResponse } from '@encore/shared';
 import { fetchArchive } from '../lib/archive.js';
 import { enterDelay } from '../lib/enter-delay.js';
 import { ensureSession } from '../lib/session.js';
-import { isKnownGame, isSummitGameId } from '../games/registry.js';
+import { fetchStats } from '../lib/stats.js';
+import { isKnownGame, isSummitGameId, listPlayerGames } from '../games/registry.js';
+import {
+  adjacentMiss,
+  archiveMark,
+  formatMsShort,
+  monthClearsAndBest,
+  readJson,
+  streakMissLine,
+  SWEEP_KEY,
+} from '../lib/shell-day.js';
+import { ShellChrome, UnknownGame } from './shell-chrome.js';
+import './shell-day.css';
 
 const SummitArchive = lazy(() =>
   import('../games/summit/summit-archive.js').then((m) => ({ default: m.SummitArchive })),
 );
 
 function formatMs(ms: number | null): string {
-  if (ms === null) return '-';
-  const total = Math.floor(ms / 1000);
-  const m = Math.floor(total / 60);
-  const s = total % 60;
-  return `${m}:${s.toString().padStart(2, '0')}`;
+  return formatMsShort(ms);
 }
+
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
 
 function todayIso(): string {
   return new Date().toISOString().slice(0, 10);
+}
+
+function fullDateName(iso: string): string {
+  const [year, month, day] = iso.split('-');
+  const name = MONTHS[Number(month) - 1] ?? month;
+  return `${name} ${Number(day)}, ${year}`;
+}
+
+/** Path-shaped mark. Archive rows do not carry the day's route. */
+function StitchPathMark() {
+  return (
+    <span className="archive-list__thumb" title="Path mark, not this day's route">
+      <svg
+        className="archive-list__path"
+        viewBox="0 0 24 24"
+        width="28"
+        height="28"
+        aria-hidden="true"
+      >
+        <path
+          d="M4 18 L4 8 L12 8 L12 16 L20 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+        />
+      </svg>
+      <span className="sr-only">Path-shaped mark, not this day's route.</span>
+    </span>
+  );
 }
 
 function shiftIso(iso: string, days: number): string {
@@ -42,14 +96,6 @@ function recentLocalEntries(count: number, difficulty: Difficulty = 'easy'): Arc
     });
   }
   return out;
-}
-
-function heatLevel(completed: boolean, elapsedMs: number | null): number {
-  if (!completed) return 0;
-  if (elapsedMs == null) return 2;
-  if (elapsedMs < 60_000) return 4;
-  if (elapsedMs < 180_000) return 3;
-  return 2;
 }
 
 export function ArchiveList() {
@@ -76,7 +122,9 @@ function GridArchiveList({ game }: { game: string }) {
   const [loading, setLoading] = useState(true);
   const [offline, setOffline] = useState(false);
   const [pickDate, setPickDate] = useState(todayIso());
+  const [stats, setStats] = useState<StatsResponse | null>(null);
   const known = isKnownGame(game);
+  const displayName = listPlayerGames().find((entry) => entry.id === game)?.displayName ?? game;
 
   useEffect(() => {
     if (!known) return;
@@ -103,6 +151,11 @@ function GridArchiveList({ game }: { game: string }) {
     }
 
     void load();
+    void fetchStats(game)
+      .then((data) => {
+        if (!cancelled) setStats(data);
+      })
+      .catch(() => undefined);
     return () => {
       cancelled = true;
     };
@@ -110,15 +163,32 @@ function GridArchiveList({ game }: { game: string }) {
 
   const heatmap = useMemo(() => {
     const byDate = new Map(entries.map((e) => [e.date, e]));
-    const cells: { date: string; level: number }[] = [];
+    const cells: { date: string; mark: ReturnType<typeof archiveMark>; sweep: boolean }[] = [];
     const today = todayIso();
+    let sweeps: string[] = [];
+    try {
+      sweeps = readJson<string[]>(localStorage.getItem(SWEEP_KEY), []);
+    } catch {
+      sweeps = [];
+    }
     for (let i = 83; i >= 0; i--) {
       const date = shiftIso(today, -i);
-      const e = byDate.get(date);
-      cells.push({ date, level: e ? heatLevel(e.completed, e.elapsedMs) : 0 });
+      cells.push({
+        date,
+        mark: archiveMark(date, today, byDate.get(date)),
+        sweep: sweeps.includes(date),
+      });
     }
     return cells;
   }, [entries]);
+
+  const misses = heatmap.filter((cell) => cell.mark === 'miss').map((cell) => cell.date);
+  const jump = adjacentMiss(misses, pickDate || todayIso());
+  const month = monthClearsAndBest(entries, todayIso().slice(0, 7));
+  const yesterday = shiftIso(todayIso(), -1);
+  const missLine = streakMissLine(
+    Boolean(entries.find((entry) => entry.date === yesterday)?.completed),
+  );
 
   function onPlayDate(e: FormEvent) {
     e.preventDefault();
@@ -127,13 +197,15 @@ function GridArchiveList({ game }: { game: string }) {
   }
 
   if (!known) {
-    return (
+    return game === 'stub' ? (
       <p className="p-8 encore-enter--soft">
-        {game === 'stub' ? 'Stub is not available in production. ' : `Unknown game: ${game}. `}
+        Stub is not available in production.{' '}
         <Link to="/" className="encore-focus-ring">
           Back home
         </Link>
       </p>
+    ) : (
+      <UnknownGame id={game} />
     );
   }
 
@@ -147,11 +219,12 @@ function GridArchiveList({ game }: { game: string }) {
 
   return (
     <main className="archive-page mx-auto max-w-lg p-6 space-y-6">
+      <ShellChrome />
       <header className="space-y-2">
         <p className="encore-enter--soft">
           <BrandHomeLink className="play-nav__home encore-focus-ring text-sm" />
         </p>
-        <h1 className="text-2xl font-bold capitalize encore-enter--brand">{game} archive</h1>
+        <h1 className="text-2xl font-bold capitalize encore-enter--brand">{displayName} archive</h1>
         <p className="text-sm text-[var(--encore-muted)] encore-enter encore-enter-delay-1">
           Replay any past daily. Seeds are deterministic - every date is playable even offline.
         </p>
@@ -176,14 +249,63 @@ function GridArchiveList({ game }: { game: string }) {
 
       <section className="archive-heat encore-enter encore-enter-delay-3" aria-label="Recent days">
         <h2 className="text-sm font-semibold mb-2">Last 12 weeks</h2>
+        <dl className="shell-day-summary">
+          <div>
+            <dt>Clears this month</dt>
+            <dd>{month.clears}</dd>
+          </div>
+          <div>
+            <dt>Best</dt>
+            <dd>{formatMs(month.bestMs)}</dd>
+          </div>
+          <div>
+            <dt>Current streak</dt>
+            <dd>{stats?.currentStreak ?? '-'}</dd>
+          </div>
+        </dl>
+        {missLine ? <p className="text-sm text-[var(--encore-muted)]">{missLine}</p> : null}
+        <div className="shell-day-legend" aria-hidden="true">
+          <span>
+            <i className="archive-heat__cell--clear" /> Clear
+          </span>
+          <span>
+            <i className="archive-heat__cell--loss" /> Loss
+          </span>
+          <span>
+            <i className="archive-heat__cell--miss" /> Missed
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-2 mb-2">
+          <button
+            type="button"
+            className="shell-day-chip encore-focus-ring"
+            disabled={!jump.prev}
+            onClick={() => jump.prev && navigate(`/${game}/d/${jump.prev}`)}
+          >
+            Previous miss
+          </button>
+          <button
+            type="button"
+            className="shell-day-chip encore-focus-ring"
+            disabled={!jump.next}
+            onClick={() => jump.next && navigate(`/${game}/d/${jump.next}`)}
+          >
+            Next miss
+          </button>
+        </div>
         <div className="archive-heat__grid">
           {heatmap.map((c) => (
-            <Link
+            <button
               key={c.date}
-              to={`/${game}/d/${c.date}`}
-              className={`archive-heat__cell archive-heat__cell--l${c.level} encore-focus-ring`}
-              title={c.date}
-              aria-label={`${c.date}${c.level ? ', cleared' : ''}`}
+              type="button"
+              className={`archive-heat__cell archive-heat__cell--${c.mark}${
+                c.sweep ? ' archive-heat__cell--sweep' : ''
+              } encore-focus-ring`}
+              title={
+                c.sweep ? `${fullDateName(c.date)}, every family cleared` : fullDateName(c.date)
+              }
+              aria-label={fullDateName(c.date)}
+              onClick={() => navigate(`/${game}/d/${c.date}`)}
             />
           ))}
         </div>
@@ -225,6 +347,7 @@ function GridArchiveList({ game }: { game: string }) {
               to={`/${game}/d/${entry.date}`}
               className={`archive-list__row encore-focus-ring${entry.completed ? ' archive-list__row--cleared' : ''}`}
             >
+              {game === 'stitch' ? <StitchPathMark /> : null}
               <span className="font-medium">{entry.date}</span>
               <span className="archive-list__meta">
                 {entry.completed ? `Cleared · ${formatMs(entry.elapsedMs)}` : 'Play'} ·{' '}

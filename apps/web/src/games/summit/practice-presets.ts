@@ -1,5 +1,5 @@
 /** Summit practice picker presets (X01). */
-export type SummitPracticePresetId = 'today' | 'random-hard' | 'counter-types';
+export type SummitPracticePresetId = 'today' | 'random-hard' | 'counter-types' | 'revenge';
 
 export function summitPracticeNeedsPicker(searchParams: URLSearchParams): boolean {
   if (searchParams.get('token')) return false;
@@ -22,5 +22,7 @@ export function summitPracticePresetUrl(
       return `/${gameId}/practice?difficulty=hard&token=${encodeURIComponent(token)}`;
     case 'counter-types':
       return `/${gameId}/practice?preset=counter-types&token=${encodeURIComponent(token)}`;
+    case 'revenge':
+      return `/${gameId}/practice?preset=revenge&token=${encodeURIComponent(token)}`;
   }
 }

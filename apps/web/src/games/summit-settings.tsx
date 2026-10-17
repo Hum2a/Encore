@@ -9,6 +9,7 @@ import {
 } from '../lib/game-prefs.js';
 import { playBattleSfx, unlockGameSfx } from '../lib/game-sfx.js';
 import { SummitTierPicker } from '../routes/summit-tier-picker.js';
+import { useSummitQolPrefs } from './summit/qol-local.js';
 
 /** Skin ids and names (kept here so the settings route does not load skin CSS). */
 const SKIN_OPTIONS: ReadonlyArray<{ id: string; name: string }> = [
@@ -56,6 +57,7 @@ function fromPct(value: number): number {
 
 export function SummitSettingsPanel() {
   const { prefs, updatePrefs } = useSummitPrefs();
+  const qol = useSummitQolPrefs();
   const importRef = useRef<HTMLInputElement>(null);
   const [importStatus, setImportStatus] = useState<string | null>(null);
   const [tierBlurbOpen, setTierBlurbOpen] = useState(false);
@@ -129,6 +131,27 @@ export function SummitSettingsPanel() {
         ) : null}
       </fieldset>
       <fieldset>
+        <legend>Battle layout</legend>
+        <label>
+          <input
+            type="radio"
+            name="summit-density"
+            checked={qol.prefs.battleDensity === 'comfortable'}
+            onChange={() => qol.update({ battleDensity: 'comfortable' })}
+          />{' '}
+          Comfortable
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="summit-density"
+            checked={qol.prefs.battleDensity === 'compact'}
+            onChange={() => qol.update({ battleDensity: 'compact' })}
+          />{' '}
+          Compact
+        </label>
+      </fieldset>
+      <fieldset>
         <legend>Text speed</legend>
         {(['normal', 'fast', 'turbo'] as const).map((speed) => (
           <label key={speed}>
@@ -164,8 +187,7 @@ export function SummitSettingsPanel() {
             value={pct(prefs.musicVolume)}
             onChange={(event) => updatePrefs({ musicVolume: fromPct(Number(event.target.value)) })}
           />{' '}
-          {pct(prefs.musicVolume)}%
-          <small> Applies to battle music from your device.</small>
+          {pct(prefs.musicVolume)}%<small> Applies to battle music from your device.</small>
         </label>
         <label>
           Sound effects{' '}
@@ -179,7 +201,11 @@ export function SummitSettingsPanel() {
           {pct(prefs.sfxVolume)}%
         </label>
         <div className="summit-settings__tests">
-          <button type="button" className="summit-button summit-button--quiet encore-focus-ring" onClick={testSfx}>
+          <button
+            type="button"
+            className="summit-button summit-button--quiet encore-focus-ring"
+            onClick={testSfx}
+          >
             Test sound effect
           </button>
           <button
@@ -205,7 +231,11 @@ export function SummitSettingsPanel() {
         <legend>Backup</legend>
         <p>Copy or restore these prefs on another device.</p>
         <div className="summit-settings__data-actions">
-          <button type="button" className="summit-button summit-button--quiet encore-focus-ring" onClick={copyPrefs}>
+          <button
+            type="button"
+            className="summit-button summit-button--quiet encore-focus-ring"
+            onClick={copyPrefs}
+          >
             Copy prefs JSON
           </button>
           <label className="summit-settings__import">

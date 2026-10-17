@@ -53,38 +53,44 @@ export function AdminOverview() {
       </p>
 
       <div className="admin-kpi-grid">
-        <div className="admin-kpi">
+        <Link to="/admin/users" className="admin-kpi encore-focus-ring">
           <span>Users</span>
           <strong>{users.total}</strong>
-        </div>
-        <div className="admin-kpi admin-kpi--ok">
+        </Link>
+        <Link to="/admin/users" className="admin-kpi admin-kpi--ok encore-focus-ring">
           <span>Verified</span>
           <strong>{users.verified}</strong>
-        </div>
-        <div className="admin-kpi">
+        </Link>
+        <Link to="/admin/users" className="admin-kpi encore-focus-ring">
           <span>Staff</span>
           <strong>{users.staff}</strong>
-        </div>
-        <div className={`admin-kpi${online > 0 ? ' admin-kpi--ok' : ''}`}>
+        </Link>
+        <Link
+          to="/admin/online"
+          className={`admin-kpi encore-focus-ring${online > 0 ? ' admin-kpi--ok' : ''}`}
+        >
           <span>Online</span>
           <strong>{online}</strong>
-        </div>
-        <div className="admin-kpi">
+        </Link>
+        <Link to="/admin/plays" className="admin-kpi encore-focus-ring">
           <span>Plays today</span>
           <strong>{plays.today}</strong>
-        </div>
-        <div className="admin-kpi">
+        </Link>
+        <Link to="/admin/plays" className="admin-kpi encore-focus-ring">
           <span>Plays 7d</span>
           <strong>{plays.week}</strong>
-        </div>
-        <div className="admin-kpi admin-kpi--ok">
+        </Link>
+        <Link to="/admin/plays" className="admin-kpi admin-kpi--ok encore-focus-ring">
           <span>Completed 7d</span>
           <strong>{plays.completedWeek}</strong>
-        </div>
-        <div className={`admin-kpi${email24h === 0 ? ' admin-kpi--warn' : ''}`}>
+        </Link>
+        <Link
+          to="/admin/email"
+          className={`admin-kpi encore-focus-ring${email24h === 0 ? ' admin-kpi--warn' : ''}`}
+        >
           <span>Email 24h</span>
           <strong>{email24h}</strong>
-        </div>
+        </Link>
       </div>
 
       <section className="admin-panel">

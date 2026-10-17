@@ -3,6 +3,7 @@ import { Link, Navigate } from 'react-router-dom';
 import { BrandHomeLink } from '../components/brand-home-link.js';
 import { TurnstileField } from '../components/turnstile-field.js';
 import { fetchAuthMeta, requestPasswordReset } from '../lib/auth.js';
+import { publicAuthFailure } from './account-day.js';
 
 export function AuthForgot() {
   const [email, setEmail] = useState('');
@@ -29,7 +30,7 @@ export function AuthForgot() {
       setStatus('sent');
     } catch (err) {
       setStatus('error');
-      setError(err instanceof Error ? err.message : 'Request failed');
+      setError(publicAuthFailure(err instanceof Error ? err.message : '', 'Request failed'));
     }
   }
 
@@ -54,10 +55,12 @@ export function AuthForgot() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             disabled={status === 'busy'}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? 'forgot-error' : undefined}
           />
           <TurnstileField siteKey={meta?.turnstileSiteKey} onToken={setTurnstileToken} />
           {error && (
-            <p className="auth-page__error" role="alert">
+            <p id="forgot-error" className="auth-page__error" role="alert">
               {error}
             </p>
           )}

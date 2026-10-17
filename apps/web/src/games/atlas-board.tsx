@@ -2,15 +2,38 @@ import {
   getCountry,
   nextHint,
   resolveCountryQuery,
-  searchCountries,
   type AtlasMove,
   type AtlasPlayState,
   type AtlasPuzzle,
+  type GuessFeedback,
 } from '@encore/game-atlas';
 import { usePointerInput } from '@encore/ui-kit';
-import { useEffect, useId, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type MouseEvent as ReactMouseEvent,
+} from 'react';
 import { AtlasGlobe } from './atlas-globe.js';
-import { heatFill, useAtlasPrefs } from './atlas-prefs.js';
+import {
+  ATLAS_CONTINENTS,
+  atlasCompassShareText,
+  closestMiss,
+  coachDismissed,
+  compassMarks,
+  dismissCoach,
+  distanceBand,
+  filterCountrySuggestions,
+  heatFill,
+  heatStep,
+  isAtlasPracticePath,
+  rememberWeekSolved,
+  useAtlasPrefs,
+  useWeekSolved,
+  type CompassPoint,
+} from './atlas-prefs.js';
 import './atlas-board.css';
 
 interface AtlasBoardProps {
@@ -21,6 +44,17 @@ interface AtlasBoardProps {
   assistive?: boolean;
   revealSolution?: boolean;
 }
+
+const COMPASS_ANGLE: Record<CompassPoint, number> = {
+  N: -90,
+  NE: -45,
+  E: 0,
+  SE: 45,
+  S: 90,
+  SW: 135,
+  W: 180,
+  NW: -135,
+};
 
 export function AtlasBoard({
   puzzle,
@@ -33,20 +67,34 @@ export function AtlasBoard({
   const input = useRef<HTMLInputElement>(null);
   const id = useId();
   const { prefs } = useAtlasPrefs();
+  const weekSolved = useWeekSolved();
   const [query, setQuery] = useState('');
+  const [continent, setContinent] = useState<string | null>(null);
   const [active, setActive] = useState(-1);
   const [message, setMessage] = useState('');
   const [confirmGiveUp, setConfirmGiveUp] = useState(false);
   const [focusId, setFocusId] = useState<string | null>(null);
+  const [coachOn, setCoachOn] = useState(() => !coachDismissed());
+  const [shareNames, setShareNames] = useState(false);
+  const practice = isAtlasPracticePath(
+    typeof window === 'undefined' ? '' : window.location.pathname,
+  );
 
   const guessedIds = useMemo(
     () => new Set(playState.guesses.map((g) => g.countryId)),
     [playState.guesses],
   );
-  const suggestions = useMemo(() => {
-    if (!query.trim()) return [];
-    return searchCountries(query, 8).filter((c) => !guessedIds.has(c.id));
-  }, [query, guessedIds]);
+  const suggestionExclude = useMemo(() => {
+    const ids = new Set(guessedIds);
+    if (practice && prefs.excludeWeekSolved) {
+      for (const countryId of weekSolved) ids.add(countryId);
+    }
+    return ids;
+  }, [guessedIds, practice, prefs.excludeWeekSolved, weekSolved]);
+  const suggestions = useMemo(
+    () => filterCountrySuggestions(query, continent, suggestionExclude),
+    [query, continent, suggestionExclude],
+  );
 
   const playing = playState.status === 'playing';
   const sortedGuesses = useMemo(
@@ -57,11 +105,26 @@ export function AtlasBoard({
       }),
     [playState.guesses],
   );
+  const miss = useMemo(() => closestMiss(playState.guesses), [playState.guesses]);
 
   useEffect(() => {
+    if (playState.gaveUp) {
+      setFocusId(puzzle.targetId);
+      return;
+    }
     const last = playState.guesses[playState.guesses.length - 1];
     if (last) setFocusId(last.countryId);
-  }, [playState.guesses]);
+  }, [playState.guesses, playState.gaveUp, puzzle.targetId]);
+
+  useEffect(() => {
+    if (playState.status !== 'won' || !practice) return;
+    rememberWeekSolved(puzzle.targetId);
+  }, [playState.status, practice, puzzle.targetId]);
+
+  useEffect(() => {
+    if (active < 0) return;
+    document.getElementById(`${id}-opt-${active}`)?.scrollIntoView({ block: 'nearest' });
+  }, [active, id, suggestions]);
 
   const submit = (countryId: string) => {
     if (!playing) return;
@@ -77,7 +140,8 @@ export function AtlasBoard({
   };
 
   const trySubmitQuery = () => {
-    const resolved = resolveCountryQuery(query) ?? suggestions[active] ?? suggestions[0];
+    const picked = active >= 0 ? suggestions[active] : undefined;
+    const resolved = picked ?? resolveCountryQuery(query) ?? suggestions[0];
     if (!resolved) {
       setMessage('Pick a country from the list.');
       return;
@@ -93,7 +157,24 @@ export function AtlasBoard({
       onMove({ type: 'give-up' });
       setConfirmGiveUp(false);
     } else if (value === 'cancel-give-up') setConfirmGiveUp(false);
-    else if (value.startsWith('suggest:')) submit(value.slice('suggest:'.length));
+    else if (value === 'dismiss-coach') {
+      dismissCoach();
+      setCoachOn(false);
+    } else if (value === 'share-names') setShareNames((on) => !on);
+    else if (value === 'share-copy') {
+      const text = atlasCompassShareText(playState.guesses, puzzle.targetId, shareNames);
+      void navigator.clipboard?.writeText(text).then(
+        () => setMessage('Share copied.'),
+        () => setMessage('Could not copy the share text.'),
+      );
+    } else if (value === 'continent:') {
+      setContinent(null);
+      setActive(-1);
+    } else if (value.startsWith('continent:')) {
+      const name = value.slice('continent:'.length);
+      setContinent((current) => (current === name ? null : name));
+      setActive(-1);
+    } else if (value.startsWith('suggest:')) submit(value.slice('suggest:'.length));
     else if (value.startsWith('focus:')) setFocusId(value.slice('focus:'.length));
   }
 
@@ -134,9 +215,8 @@ export function AtlasBoard({
 
   const hintAvailable = Boolean(nextHint(playState));
   const answerName =
-    playState.status !== 'playing' || revealSolution
-      ? getCountry(puzzle.targetId).name
-      : null;
+    playState.status !== 'playing' || revealSolution ? getCountry(puzzle.targetId).name : null;
+  const outlineId = playState.gaveUp || revealSolution ? puzzle.targetId : null;
 
   return (
     <div
@@ -156,11 +236,62 @@ export function AtlasBoard({
         </div>
       </header>
 
+      {coachOn ? (
+        <section className="atlas-coach" aria-label="Heat lesson">
+          <p className="atlas-eyebrow">First look</p>
+          <p>One nearby guess and one far guess. Hotter means closer.</p>
+          <ul className="atlas-coach__samples">
+            <li>
+              <span
+                className="atlas-history__swatch"
+                style={{ background: heatFill(0.92, prefs.colourBlind) }}
+              />
+              Nearby
+            </li>
+            <li>
+              <span
+                className="atlas-history__swatch"
+                style={{ background: heatFill(0.05, prefs.colourBlind) }}
+              />
+              Far
+            </li>
+          </ul>
+          <button
+            type="button"
+            className="atlas-button atlas-button--primary encore-focus-ring"
+            {...buttonProps('dismiss-coach')}
+          >
+            Got it
+          </button>
+        </section>
+      ) : null}
+
       <div className="atlas-grid">
         <aside className="atlas-controls" aria-label="Guesses and clues">
           {playing ? (
             <div className="atlas-search">
               <label htmlFor={`${id}-search`}>Country</label>
+              <div className="atlas-chips" role="group" aria-label="Continent">
+                <button
+                  type="button"
+                  className="atlas-chip encore-focus-ring"
+                  aria-pressed={continent === null}
+                  {...buttonProps('continent:')}
+                >
+                  All
+                </button>
+                {ATLAS_CONTINENTS.map((name) => (
+                  <button
+                    key={name}
+                    type="button"
+                    className="atlas-chip encore-focus-ring"
+                    aria-pressed={continent === name}
+                    {...buttonProps(`continent:${name}`)}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
               <div className="atlas-search-row">
                 <input
                   ref={input}
@@ -173,9 +304,7 @@ export function AtlasBoard({
                   aria-expanded={suggestions.length > 0}
                   aria-controls={`${id}-suggestions`}
                   aria-autocomplete="list"
-                  aria-activedescendant={
-                    active >= 0 ? `${id}-opt-${active}` : undefined
-                  }
+                  aria-activedescendant={active >= 0 ? `${id}-opt-${active}` : undefined}
                   value={query}
                   disabled={!playing}
                   onChange={(e) => {
@@ -209,12 +338,13 @@ export function AtlasBoard({
                   Guess
                 </button>
               </div>
+              {practice && prefs.excludeWeekSolved ? (
+                <p className="atlas-search-note">
+                  Suggestions skip countries you solved this week.
+                </p>
+              ) : null}
               {suggestions.length > 0 ? (
-                <ul
-                  id={`${id}-suggestions`}
-                  className="atlas-suggestions"
-                  role="listbox"
-                >
+                <ul id={`${id}-suggestions`} className="atlas-suggestions" role="listbox">
                   {suggestions.map((country, index) => (
                     <li key={country.id} role="presentation">
                       <button
@@ -231,18 +361,12 @@ export function AtlasBoard({
                   ))}
                 </ul>
               ) : null}
-              {message ? (
-                <p className="atlas-message" role="alert">
-                  {message}
-                </p>
-              ) : null}
             </div>
           ) : (
             <div className="atlas-answer" role="status">
-              <p className="atlas-eyebrow">
-                {playState.status === 'won' ? 'Found' : 'Revealed'}
-              </p>
+              <p className="atlas-eyebrow">{playState.status === 'won' ? 'Found' : 'Revealed'}</p>
               <strong>{answerName}</strong>
+              {playState.gaveUp ? <p>The answer is outlined on the globe.</p> : null}
               <p>
                 {playState.status === 'won'
                   ? `${playState.guesses.length} guess${playState.guesses.length === 1 ? '' : 'es'}`
@@ -250,6 +374,14 @@ export function AtlasBoard({
               </p>
             </div>
           )}
+
+          {!playing ? (
+            <AtlasResult
+              guesses={playState.guesses}
+              miss={miss}
+              distanceWords={prefs.distanceWords}
+            />
+          ) : null}
 
           {playState.hints.length > 0 ? (
             <div className="atlas-clue" role="status">
@@ -266,29 +398,35 @@ export function AtlasBoard({
             <ul className="atlas-history__list">
               {sortedGuesses.map((guess, index) => {
                 const country = getCountry(guess.countryId);
+                const step = heatStep(guess.proximity01);
+                const closest = !playing && miss?.countryId === guess.countryId;
                 return (
                   <li key={guess.countryId}>
                     <button
                       type="button"
-                      className="atlas-history__btn encore-focus-ring"
+                      className={`atlas-history__btn encore-focus-ring${closest ? ' atlas-history__btn--closest' : ''}`}
                       {...buttonProps(`focus:${guess.countryId}`)}
                       onClick={() => setFocusId(guess.countryId)}
                     >
                       <span
                         className="atlas-history__swatch"
                         style={{
-                          background: heatFill(
-                            guess.proximity01,
-                            prefs.colourBlind,
-                            guess.correct,
-                          ),
+                          background: heatFill(guess.proximity01, prefs.colourBlind, guess.correct),
                         }}
-                      />
+                      >
+                        {prefs.colourBlind ? step : null}
+                      </span>
                       <span className="atlas-history__name">
                         #{index + 1} {country.name}
+                        {closest ? <span className="atlas-history__tag">Closest miss</span> : null}
                       </span>
                       <span className="atlas-history__dist">
                         {guess.correct ? 'Found' : `${guess.distanceKm.toLocaleString()} km`}
+                        {prefs.distanceWords && !guess.correct ? (
+                          <span className="atlas-history__band">
+                            {distanceBand(guess.distanceKm)}
+                          </span>
+                        ) : null}
                       </span>
                     </button>
                   </li>
@@ -296,6 +434,21 @@ export function AtlasBoard({
               })}
             </ul>
           </div>
+
+          {!playing ? (
+            <AtlasShare
+              guesses={playState.guesses}
+              targetId={puzzle.targetId}
+              showNames={shareNames}
+              buttonProps={buttonProps}
+            />
+          ) : null}
+
+          {message ? (
+            <p className="atlas-message" role="status">
+              {message}
+            </p>
+          ) : null}
 
           {playing ? (
             <div className="atlas-actions">
@@ -349,8 +502,10 @@ export function AtlasBoard({
             guesses={playState.guesses}
             colourBlind={prefs.colourBlind}
             focusId={focusId}
+            outlineId={outlineId}
             disabled={!playing}
           />
+          <HeatLegend colourBlind={prefs.colourBlind} />
           <p className="atlas-globe-help">
             Drag to rotate. Scroll to zoom. Click a guess to centre it.
           </p>
@@ -358,9 +513,166 @@ export function AtlasBoard({
       </div>
 
       <p className="atlas-source">
-        Map data from Natural Earth (public domain). Distances are shortest land-border
-        approaches in kilometres.
+        Map data from Natural Earth (public domain). Distances are shortest land-border approaches
+        in kilometres.
       </p>
     </div>
+  );
+}
+
+function HeatLegend({ colourBlind }: { colourBlind: boolean }) {
+  if (colourBlind) {
+    return (
+      <div className="atlas-legend" aria-label="Heat scale">
+        <ol className="atlas-legend__steps">
+          {([1, 2, 3, 4, 5] as const).map((step) => (
+            <li key={step}>
+              <span
+                className="atlas-history__swatch"
+                style={{ background: heatFill((step - 1) / 4, true) }}
+              >
+                {step}
+              </span>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
+        <p>Hotter means closer. 1 is far, 5 is close.</p>
+      </div>
+    );
+  }
+  return (
+    <div className="atlas-legend" aria-label="Heat scale">
+      <div className="atlas-legend__bar" />
+      <div className="atlas-legend__ends">
+        <span>Far</span>
+        <span>Close</span>
+      </div>
+      <p>Hotter means closer.</p>
+    </div>
+  );
+}
+
+function AtlasResult({
+  guesses,
+  miss,
+  distanceWords,
+}: {
+  guesses: readonly GuessFeedback[];
+  miss: GuessFeedback | null;
+  distanceWords: boolean;
+}) {
+  const count = guesses.length;
+  return (
+    <section className="atlas-result" aria-label="Result">
+      <p>
+        {count} guess{count === 1 ? '' : 'es'}
+      </p>
+      {miss ? (
+        <p>
+          Closest miss: {getCountry(miss.countryId).name}, {miss.distanceKm.toLocaleString()} km
+          {distanceWords ? ` (${distanceBand(miss.distanceKm)})` : ''}
+        </p>
+      ) : (
+        <p>Closest miss: none</p>
+      )}
+    </section>
+  );
+}
+
+function AtlasShare({
+  guesses,
+  targetId,
+  showNames,
+  buttonProps,
+}: {
+  guesses: readonly GuessFeedback[];
+  targetId: string;
+  showNames: boolean;
+  buttonProps: (value: string) => {
+    'data-atlas-action': string;
+    onClick: (event: ReactMouseEvent<HTMLButtonElement>) => void;
+  };
+}) {
+  const marks = compassMarks(guesses, targetId).filter((mark) => !mark.correct);
+  const grouped = new Map<CompassPoint, typeof marks>();
+  for (const mark of marks) {
+    const list = grouped.get(mark.point) ?? [];
+    list.push(mark);
+    grouped.set(mark.point, list);
+  }
+  const size = 168;
+  const center = size / 2;
+  return (
+    <section className="atlas-share" aria-label="Share">
+      <div className="atlas-history__header">
+        <span>Share</span>
+      </div>
+      <svg
+        className="atlas-rose"
+        viewBox={`0 0 ${size} ${size}`}
+        role="img"
+        aria-label="Compass rose of guess bearings"
+      >
+        <circle cx={center} cy={center} r={62} className="atlas-rose__ring" />
+        {(Object.keys(COMPASS_ANGLE) as CompassPoint[]).map((point) => {
+          const rad = (COMPASS_ANGLE[point] * Math.PI) / 180;
+          const lx = center + Math.cos(rad) * 74;
+          const ly = center + Math.sin(rad) * 74;
+          return (
+            <text
+              key={point}
+              x={lx}
+              y={ly}
+              className="atlas-rose__label"
+              textAnchor="middle"
+              dominantBaseline="middle"
+            >
+              {point}
+            </text>
+          );
+        })}
+        {[...grouped.entries()].map(([point, list]) =>
+          list.map((mark, index) => {
+            const rad = (COMPASS_ANGLE[point] * Math.PI) / 180;
+            const radius = 48 - index * 12;
+            const x = center + Math.cos(rad) * radius;
+            const y = center + Math.sin(rad) * radius;
+            return (
+              <circle key={mark.countryId} cx={x} cy={y} r={5} className="atlas-rose__mark">
+                <title>{showNames ? `${point} ${mark.name}` : point}</title>
+              </circle>
+            );
+          }),
+        )}
+      </svg>
+      {showNames ? (
+        <ul className="atlas-share__names">
+          {marks.map((mark) => (
+            <li key={mark.countryId}>
+              {mark.point} {mark.name}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="atlas-share__hidden">Country names stay hidden.</p>
+      )}
+      <div className="atlas-actions">
+        <button
+          type="button"
+          className="atlas-button encore-focus-ring"
+          {...buttonProps('share-names')}
+        >
+          {showNames ? 'Hide country names' : 'Show country names'}
+        </button>
+        <button
+          type="button"
+          className="atlas-button atlas-button--primary encore-focus-ring"
+          {...buttonProps('share-copy')}
+        >
+          Copy share
+        </button>
+      </div>
+    </section>
   );
 }

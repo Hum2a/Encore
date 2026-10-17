@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { isChallengeDay } from '@encore/game-summit/challenges';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { BrandHomeLink } from '../../components/brand-home-link.js';
 import { useSummitPrefs } from '../../lib/game-prefs.js';
 import { addUtcDays, listAllPlayStates, utcTodayIso } from '../../lib/play-state-db.js';
@@ -25,6 +25,26 @@ const SPOKEN: Record<DayStatus, string> = {
 };
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+function fullDateName(iso: string): string {
+  const [year, month, day] = iso.split('-');
+  const name = MONTHS[Number(month) - 1] ?? month;
+  return `${name} ${Number(day)}, ${year}`;
+}
 
 function monthLabel(month: string): string {
   return new Date(`${month}-01T12:00:00Z`).toLocaleDateString(undefined, {
@@ -35,9 +55,10 @@ function monthLabel(month: string): string {
 }
 
 function dayLabel(date: string, mark: DayMark | undefined): string {
-  if (!mark) return `${date}, not played`;
+  const when = fullDateName(date);
+  if (!mark) return when;
   const kind = mark.official ? 'daily' : 'archive replay';
-  return `${date}, ${SPOKEN[mark.status]}${mark.forfeited ? ' (gave up)' : ''}, ${kind}`;
+  return `${when}, ${SPOKEN[mark.status]}${mark.forfeited ? ' (gave up)' : ''}, ${kind}`;
 }
 
 /**
@@ -46,6 +67,7 @@ function dayLabel(date: string, mark: DayMark | undefined): string {
  * with an unfinished battle link straight back into it.
  */
 export function SummitArchive({ game }: { game: string }) {
+  const navigate = useNavigate();
   const { prefs } = useSummitPrefs();
   const today = utcTodayIso();
   const yesterday = addUtcDays(today, -1);
@@ -214,11 +236,12 @@ export function SummitArchive({ game }: { game: string }) {
                     }
                     return (
                       <td key={date}>
-                        <Link
-                          to={`/${game}/d/${date}`}
+                        <button
+                          type="button"
                           data-archive-date={date}
                           className={`summit-archive__day encore-focus-ring${mark ? ` summit-archive__day--${mark.status}` : ''}`}
                           aria-label={dayLabel(date, mark)}
+                          onClick={() => navigate(`/${game}/d/${date}`)}
                         >
                           <span>{day}</span>
                           {mark ? (
@@ -226,7 +249,7 @@ export function SummitArchive({ game }: { game: string }) {
                               {ARCHIVE_MARK_SHORT[mark.status]}
                             </span>
                           ) : null}
-                        </Link>
+                        </button>
                       </td>
                     );
                   })}

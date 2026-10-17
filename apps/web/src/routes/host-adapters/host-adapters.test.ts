@@ -240,6 +240,13 @@ describe('Stitch share text', () => {
     expect(share({ ...input, solved: true })).toBe(
       'Encore Stitch · 2026-11-02\n6×6 · 1:15 · streak 3 · 1 hint',
     );
+    expect(
+      share({
+        ...input,
+        solved: true,
+        playState: { path: [0, 1, 2], puzzle: { rows: 6, cols: 6 } },
+      }),
+    ).toBe('Encore Stitch · 2026-11-02\n6×6 · 1:15 · path 3 of 36 cells · streak 3 · 1 hint');
   });
 });
 

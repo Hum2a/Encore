@@ -2391,7 +2391,11 @@
   gap: 0.5rem;
 }
 .summit-hub__challenge--current {
-  border-color: color-mix(in srgb, var(--summit-hub-tint, var(--summit-accent)) 55%, var(--summit-accent));
+  border-color: color-mix(
+    in srgb,
+    var(--summit-hub-tint, var(--summit-accent)) 55%,
+    var(--summit-accent)
+  );
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--summit-accent) 25%, transparent);
 }
 .summit-hub__challenge-status {
@@ -3228,13 +3232,12 @@
   aspect-ratio: var(--summit-stage-ratio, 16 / 10);
   min-height: 11rem;
   border-radius: var(--summit-radius);
-  background:
-    linear-gradient(
-      110deg,
-      var(--summit-surface-raised) 0%,
-      var(--summit-surface) 40%,
-      var(--summit-surface-raised) 80%
-    );
+  background: linear-gradient(
+    110deg,
+    var(--summit-surface-raised) 0%,
+    var(--summit-surface) 40%,
+    var(--summit-surface-raised) 80%
+  );
   background-size: 200% 100%;
 }
 .summit-a11y-skeleton__controls {
@@ -3390,82 +3393,42 @@
   z-index: 1;
 }
 .summit-a11y-type--normal .summit-a11y-type__pattern {
-  background: repeating-linear-gradient(
-    90deg,
-    transparent 0 3px,
-    rgb(255 255 255 / 0.45) 3px 4px
-  );
+  background: repeating-linear-gradient(90deg, transparent 0 3px, rgb(255 255 255 / 0.45) 3px 4px);
 }
 .summit-a11y-type--fire .summit-a11y-type__pattern {
-  background: repeating-linear-gradient(
-    45deg,
-    transparent 0 4px,
-    rgb(255 255 255 / 0.5) 4px 5px
-  );
+  background: repeating-linear-gradient(45deg, transparent 0 4px, rgb(255 255 255 / 0.5) 4px 5px);
 }
 .summit-a11y-type--water .summit-a11y-type__pattern {
-  background: repeating-linear-gradient(
-    0deg,
-    transparent 0 3px,
-    rgb(255 255 255 / 0.45) 3px 4px
-  );
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgb(255 255 255 / 0.45) 3px 4px);
 }
 .summit-a11y-type--electric .summit-a11y-type__pattern {
-  background: repeating-linear-gradient(
-    -45deg,
-    transparent 0 5px,
-    rgb(0 0 0 / 0.28) 5px 6px
-  );
+  background: repeating-linear-gradient(-45deg, transparent 0 5px, rgb(0 0 0 / 0.28) 5px 6px);
 }
 .summit-a11y-type--grass .summit-a11y-type__pattern {
   background: radial-gradient(circle at 2px 2px, rgb(255 255 255 / 0.55) 1.1px, transparent 1.3px);
   background-size: 5px 5px;
 }
 .summit-a11y-type--ice .summit-a11y-type__pattern {
-  background: repeating-linear-gradient(
-    135deg,
-    transparent 0 6px,
-    rgb(255 255 255 / 0.5) 6px 7px
-  );
+  background: repeating-linear-gradient(135deg, transparent 0 6px, rgb(255 255 255 / 0.5) 6px 7px);
 }
 .summit-a11y-type--fighting .summit-a11y-type__pattern {
-  background: repeating-linear-gradient(
-    90deg,
-    transparent 0 2px,
-    rgb(0 0 0 / 0.3) 2px 3px
-  );
+  background: repeating-linear-gradient(90deg, transparent 0 2px, rgb(0 0 0 / 0.3) 2px 3px);
 }
 .summit-a11y-type--poison .summit-a11y-type__pattern {
   background: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.5) 1px, transparent 1.2px);
   background-size: 4px 4px;
 }
 .summit-a11y-type--ground .summit-a11y-type__pattern {
-  background: repeating-linear-gradient(
-    0deg,
-    transparent 0 2px,
-    rgb(0 0 0 / 0.25) 2px 3px
-  );
+  background: repeating-linear-gradient(0deg, transparent 0 2px, rgb(0 0 0 / 0.25) 2px 3px);
 }
 .summit-a11y-type--flying .summit-a11y-type__pattern {
-  background: repeating-linear-gradient(
-    25deg,
-    transparent 0 5px,
-    rgb(255 255 255 / 0.45) 5px 6px
-  );
+  background: repeating-linear-gradient(25deg, transparent 0 5px, rgb(255 255 255 / 0.45) 5px 6px);
 }
 .summit-a11y-type--psychic .summit-a11y-type__pattern {
-  background: repeating-linear-gradient(
-    -25deg,
-    transparent 0 4px,
-    rgb(255 255 255 / 0.45) 4px 5px
-  );
+  background: repeating-linear-gradient(-25deg, transparent 0 4px, rgb(255 255 255 / 0.45) 4px 5px);
 }
 .summit-a11y-type--bug .summit-a11y-type__pattern {
-  background: repeating-linear-gradient(
-    60deg,
-    transparent 0 3px,
-    rgb(0 0 0 / 0.28) 3px 4px
-  );
+  background: repeating-linear-gradient(60deg, transparent 0 3px, rgb(0 0 0 / 0.28) 3px 4px);
 }
 .summit-a11y-type--rock .summit-a11y-type__pattern {
   background: repeating-linear-gradient(
@@ -3489,29 +3452,17 @@
   );
 }
 .summit-a11y-type--dark .summit-a11y-type__pattern {
-  background: repeating-linear-gradient(
-    90deg,
-    transparent 0 5px,
-    rgb(255 255 255 / 0.22) 5px 6px
-  );
+  background: repeating-linear-gradient(90deg, transparent 0 5px, rgb(255 255 255 / 0.22) 5px 6px);
 }
 .summit-a11y-type--steel .summit-a11y-type__pattern {
-  background: repeating-linear-gradient(
-    0deg,
-    transparent 0 1px,
-    rgb(255 255 255 / 0.4) 1px 2px
-  );
+  background: repeating-linear-gradient(0deg, transparent 0 1px, rgb(255 255 255 / 0.4) 1px 2px);
 }
 .summit-a11y-type--fairy .summit-a11y-type__pattern {
   background: radial-gradient(circle at 2px 2px, rgb(255 255 255 / 0.55) 1px, transparent 1.4px);
   background-size: 6px 6px;
 }
 .summit-a11y-type--unknown .summit-a11y-type__pattern {
-  background: repeating-linear-gradient(
-    45deg,
-    transparent 0 6px,
-    rgb(255 255 255 / 0.35) 6px 7px
-  );
+  background: repeating-linear-gradient(45deg, transparent 0 6px, rgb(255 255 255 / 0.35) 6px 7px);
 }
 
 /* M06: effectiveness marks (shape + hue) */
@@ -3608,12 +3559,11 @@
   padding: 0.75rem 0.9rem;
   border-radius: var(--summit-radius);
   border: 2px solid color-mix(in srgb, #c9a227 55%, var(--summit-border));
-  background:
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, #f7e7a3 35%, var(--summit-surface-raised)),
-      var(--summit-surface-raised) 60%
-    );
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, #f7e7a3 35%, var(--summit-surface-raised)),
+    var(--summit-surface-raised) 60%
+  );
   box-shadow: 0 0 0 1px color-mix(in srgb, #c9a227 25%, transparent);
 }
 .summit-rule-shiny__title {
@@ -3736,5 +3686,216 @@
   gap: 0.5rem;
 }
 .summit-replay-load__file {
+  cursor: pointer;
+}
+
+/* SU11: low HP pulse, static outline when motion is reduced */
+.summit-hpbar__fill--low {
+  animation: summit-hp-low-pulse 1.1s ease-in-out infinite;
+}
+@keyframes summit-hp-low-pulse {
+  50% {
+    filter: brightness(1.35);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .summit-hpbar__fill--low {
+    animation: none;
+    outline: 2px solid var(--summit-hp-low);
+    outline-offset: -2px;
+  }
+}
+
+.summit-battle--compact {
+  --summit-gap: 0.35rem;
+}
+.summit-battle--compact .summit-hpbox {
+  padding: 0.2rem 0.4rem;
+  font-size: 0.85rem;
+}
+.summit-battle--compact .summit-textbox {
+  min-height: 3.2rem;
+  padding: 0.45rem 2.4rem 0.45rem 0.65rem;
+}
+
+.summit-move-glossary,
+.summit-field-chip__rule,
+.summit-switch__resist {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: var(--summit-muted);
+}
+.summit-field-chip--button {
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+}
+.summit-pip--button {
+  padding: 0;
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  background-clip: content-box;
+  padding: 14px;
+}
+.summit-switch__sort,
+.summit-log-tools__filters,
+.summit-draft__tabs,
+.summit-draft__typekeys,
+.summit-lead-compare__picks,
+.summit-hub__layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+.summit-draft__typekey {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.15rem;
+  border: 1px solid var(--summit-border);
+  border-radius: var(--summit-radius);
+  background: var(--summit-surface);
+  cursor: pointer;
+}
+.summit-draft__typekey[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--summit-accent);
+}
+.summit-draft__coverage-gaps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.summit-lead-compare {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+.summit-lead-compare__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.summit-lead-compare__card {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.6rem;
+  border: 1px solid var(--summit-border);
+  border-radius: var(--summit-radius);
+  background: var(--summit-surface);
+  font-size: 0.85rem;
+}
+.summit-hub--season-spring {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #d9ead3 55%, transparent),
+    transparent 8rem
+  );
+}
+.summit-hub--season-summer {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #ffe8a3 45%, transparent),
+    transparent 8rem
+  );
+}
+.summit-hub--season-autumn {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #f3d2b3 50%, transparent),
+    transparent 8rem
+  );
+}
+.summit-hub--season-winter {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, #d5e4f2 55%, transparent),
+    transparent 8rem
+  );
+}
+.summit-month-wrap {
+  margin: 0 0 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--summit-border);
+  border-radius: var(--summit-radius);
+  background: var(--summit-surface-raised);
+}
+.summit-month-wrap__title {
+  margin: 0 0 0.2rem;
+  font-size: 0.95rem;
+}
+.summit-month-wrap p {
+  margin: 0;
+  color: var(--summit-muted);
+  font-size: 0.9rem;
+}
+.summit-dex__open {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.summit-hof__search {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+.summit-hof__search input {
+  min-height: 44px;
+  flex: 1;
+  padding: 0 0.6rem;
+  border: 1px solid var(--summit-border);
+  border-radius: var(--summit-radius);
+  font: inherit;
+}
+.summit-hub__challenge-wrap--pinned .summit-hub__challenge {
+  border-color: var(--summit-accent);
+}
+.summit-sandbox__totals {
+  font-size: 0.82rem;
+  color: var(--summit-muted);
+}
+
+/* Still frame while a stage sprite loads: same sky the stage already paints. */
+.summit-stage__foe .summit-sprite,
+.summit-stage__ally .summit-sprite {
+  background-color: var(--summit-stage-sky);
+}
+
+.summit-a11y-skeleton__stage {
+  background: linear-gradient(var(--summit-stage-sky), var(--summit-stage-horizon));
+  background-size: auto;
+}
+
+@media (max-width: 22rem) {
+  .summit-archive {
+    padding-inline: 0.35rem;
+    overflow-x: clip;
+  }
+
+  .summit-archive__grid {
+    width: 100%;
+    border-spacing: 1px;
+    table-layout: fixed;
+  }
+
+  .summit-archive__day {
+    min-width: 0;
+    min-height: 44px;
+    padding: 0;
+    font-size: 0.7rem;
+  }
+}
+
+button.summit-archive__day {
+  width: 100%;
+  font: inherit;
   cursor: pointer;
 }

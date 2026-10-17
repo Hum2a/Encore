@@ -34,7 +34,13 @@ export function AdminLineChart({
   const wrapRef = useRef<HTMLDivElement>(null);
   const colors = useMemo(() => chartColors(wrapRef.current), [data]);
   const keys = series.map((s) => s.key);
-  if (!data.length || !hasPositiveValues(data, keys)) return null;
+  if (!data.length || !hasPositiveValues(data, keys)) {
+    return (
+      <AdminChartCard title={title} {...(caption ? { caption } : {})}>
+        <p className="admin-empty">No rows for this chart.</p>
+      </AdminChartCard>
+    );
+  }
 
   const Chart = area ? AreaChart : LineChart;
 

@@ -2,9 +2,12 @@ import type { KeyboardKeyState } from '@encore/game-glyph';
 import type { MouseEvent } from 'react';
 import { letterGuessKeyClass } from './classes.js';
 import { LETTER_GUESS_KEYBOARD_ROWS } from './constants.js';
+import './glyph-day.css';
 
 export type LetterGuessKeyboardProps = {
   readonly keyStates: Readonly<Partial<Record<string, KeyboardKeyState>>>;
+  /** Letters that can still occur twice get a double pip. */
+  readonly repeatLetters?: ReadonlySet<string>;
   readonly disabled: boolean;
   readonly onType: (letter: string) => void;
   readonly onSubmit: () => void;
@@ -14,6 +17,7 @@ export type LetterGuessKeyboardProps = {
 /** On-screen QWERTY chrome shared by Glyph and future letter-guess siblings. */
 export function LetterGuessKeyboard({
   keyStates,
+  repeatLetters,
   disabled,
   onType,
   onSubmit,
@@ -57,16 +61,29 @@ export function LetterGuessKeyboard({
               );
             }
             const mark = keyStates[key];
+            const repeat = repeatLetters?.has(key) ?? false;
+            const aria = [
+              mark === 'conflict' ? `${key}, conflict across boards` : null,
+              repeat ? (mark === 'conflict' ? 'can repeat' : `${key}, can repeat`) : null,
+            ]
+              .filter(Boolean)
+              .join(', ');
             return (
               <button
                 key={key}
                 type="button"
-                className={letterGuessKeyClass(mark)}
+                className={letterGuessKeyClass(mark, repeat)}
                 onClick={(event) => send(() => onType(key), event)}
                 disabled={disabled}
-                aria-label={mark === 'conflict' ? `${key}, conflict across boards` : undefined}
+                aria-label={aria || undefined}
               >
                 {key}
+                {repeat ? (
+                  <span className="glyph-key__pips" aria-hidden="true">
+                    <i />
+                    <i />
+                  </span>
+                ) : null}
               </button>
             );
           })}

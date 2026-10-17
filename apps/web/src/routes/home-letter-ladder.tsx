@@ -17,6 +17,7 @@ import {
   utcTodayIso,
   type PersistedPlayState,
 } from '../lib/play-state-db.js';
+import { LADDER_GREY_KEY } from '../lib/shell-day.js';
 import { useProgressEpoch } from '../lib/use-progress-epoch.js';
 
 function KeepOutTape({ label }: { label: string }) {
@@ -100,6 +101,14 @@ export function LetterGuessLadder({
   unlocked: (entry: PlayerCatalogEntry) => boolean;
 }) {
   const { statuses, ready } = useGlyphLadderStatuses();
+  const [greyUntilPrev, setGreyUntilPrev] = useState(false);
+  useEffect(() => {
+    try {
+      setGreyUntilPrev(localStorage.getItem(LADDER_GREY_KEY) === '1');
+    } catch {
+      setGreyUntilPrev(false);
+    }
+  }, []);
   const byId = new Map(entries.map((e) => [e.id, e]));
   const ladderEntries = GLYPH_LADDER_IDS.map((id) => byId.get(id)).filter(
     (e): e is PlayerCatalogEntry => e != null,
@@ -125,17 +134,35 @@ export function LetterGuessLadder({
           <span className="home-letter-ladder__cue-kicker">Today's recommended</span>
         )}
       </div>
+      <label className="home-letter-ladder__grey">
+        <input
+          type="checkbox"
+          checked={greyUntilPrev}
+          onChange={(event) => {
+            const next = event.target.checked;
+            setGreyUntilPrev(next);
+            try {
+              localStorage.setItem(LADDER_GREY_KEY, next ? '1' : '0');
+            } catch {
+              /* ignore */
+            }
+          }}
+        />{' '}
+        Grey a rung until the previous daily is cleared
+      </label>
       <ol className="home-letter-ladder__strip" aria-label="Glyph ladder">
-        {ladderEntries.map((entry) => {
+        {ladderEntries.map((entry, stepIndex) => {
           const step = glyphLadderStepLabel(entry.id);
           const isRec = entry.id === recommendedId;
           const done = isGlyphDailyDone(statuses[entry.id]);
+          const prev = stepIndex > 0 ? ladderEntries[stepIndex - 1] : undefined;
+          const waiting = greyUntilPrev && prev != null && !isGlyphDailyDone(statuses[prev.id]);
           return (
             <li
               key={entry.id}
               className={`home-letter-ladder__step${isRec ? ' home-letter-ladder__step--recommended' : ''}${
                 done ? ' home-letter-ladder__step--done' : ''
-              }`}
+              }${waiting ? ' home-letter-ladder__step--wait' : ''}`}
             >
               {unlocked(entry) ? (
                 <Link
@@ -143,11 +170,7 @@ export function LetterGuessLadder({
                   to={`/${entry.id}`}
                   aria-current={isRec ? 'true' : undefined}
                   aria-label={
-                    isRec
-                      ? `${step}, today's recommended`
-                      : done
-                        ? `${step}, cleared today`
-                        : step
+                    isRec ? `${step}, today's recommended` : done ? `${step}, cleared today` : step
                   }
                 >
                   {step}
@@ -250,9 +273,7 @@ function LetterGuessTile({
         </span>
       ) : null}
       <div className="home-letter-tile__copy">
-        <p className="home-letter-tile__step">
-          {sibling ? step : `${index + 1}. ${step}`}
-        </p>
+        <p className="home-letter-tile__step">{sibling ? step : `${index + 1}. ${step}`}</p>
         <h3 className="home-letter-tile__name">{entry.displayName}</h3>
         <p className="home-letter-tile__meta">{meta}</p>
       </div>

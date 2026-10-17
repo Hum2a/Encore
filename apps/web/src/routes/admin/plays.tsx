@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { adminApi } from '../../lib/admin-api.js';
+import { playMatchesFilters } from './admin-day.js';
 import { formatWhen, statusBadgeClass } from './admin-ui.js';
 import { AdminPage } from './shell.js';
 
 export function AdminPlays() {
   const [game, setGame] = useState('');
   const [status, setStatus] = useState('');
+  const [day, setDay] = useState('');
   const [rows, setRows] = useState<Record<string, unknown>[]>([]);
   const [err, setErr] = useState<string | null>(null);
 
@@ -24,9 +26,17 @@ export function AdminPlays() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const shown = useMemo(
+    () => rows.filter((p) => playMatchesFilters(p, { game, day, outcome: status })),
+    [rows, game, day, status],
+  );
+
   return (
     <AdminPage title="Plays">
-      <p className="admin-shell__muted">Recent play attempts across games. Filter by game id or status.</p>
+      <p className="admin-shell__muted">
+        Recent play attempts. Game and outcome reload this page from the server. Day filters the
+        rows already loaded.
+      </p>
       <form
         className="admin-toolbar"
         onSubmit={(e) => {
@@ -38,10 +48,11 @@ export function AdminPlays() {
           placeholder="game id"
           value={game}
           onChange={(e) => setGame(e.target.value)}
-          aria-label="Game id"
+          aria-label="Game"
         />
-        <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Status">
-          <option value="">any status</option>
+        <input type="date" value={day} onChange={(e) => setDay(e.target.value)} aria-label="Day" />
+        <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Outcome">
+          <option value="">any outcome</option>
           <option value="started">started</option>
           <option value="completed">completed</option>
           <option value="failed">failed</option>
@@ -51,13 +62,13 @@ export function AdminPlays() {
         </button>
       </form>
       {err && <p className="admin-page__error">{err}</p>}
-      <p className="admin-count">{rows.length} plays</p>
+      <p className="admin-count">{shown.length} plays</p>
 
-      {rows.length === 0 ? (
+      {shown.length === 0 ? (
         <p className="admin-empty">No plays match these filters.</p>
       ) : (
         <ul className="admin-feed">
-          {rows.map((p) => {
+          {shown.map((p) => {
             const gameId = String(p.game_id);
             const playStatus = String(p.status);
             const mode = String(p.mode);

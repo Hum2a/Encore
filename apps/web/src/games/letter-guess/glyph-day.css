@@ -1,0 +1,134 @@
+/* Glyph day QoL. Own tokens only (not third-party greens or yellows). */
+
+.glyph-theme-eyebrow {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.glyph-qol-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  width: min(100%, 36rem);
+  margin: 0;
+}
+
+.glyph-qol-note {
+  margin: 0;
+  width: min(100%, 36rem);
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--encore-muted, #5b6470);
+}
+
+.glyph-qol-chip {
+  min-height: 44px;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--encore-border);
+  border-radius: 999px;
+  background: var(--encore-surface);
+  color: var(--encore-ink);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.glyph-constraint-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.15rem 0.15rem 0.15rem 0.75rem;
+  border: 1px solid var(--encore-border);
+  border-radius: 999px;
+  background: var(--encore-surface);
+  color: var(--encore-ink);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.glyph-constraint-chip__dismiss {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--encore-muted, #5b6470);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.glyph-rules-card {
+  width: min(100%, 36rem);
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--encore-ink);
+}
+
+.glyph-rules-card summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.glyph-rules-card ul {
+  margin: 0.25rem 0 0.5rem;
+  padding-left: 1.1rem;
+}
+
+.glyph-key--repeat {
+  position: relative;
+}
+
+.glyph-key__pips {
+  position: absolute;
+  top: 0.22rem;
+  right: 0.16rem;
+  display: flex;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.glyph-key__pips i {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+/* Pinned board stays clear of the on-screen keyboard (iOS visual viewport). */
+.glyph-grid--pinned {
+  position: sticky;
+  top: 0.35rem;
+  z-index: 2;
+  scroll-margin-top: 0.75rem;
+  scroll-margin-bottom: max(8rem, env(keyboard-inset-height, 0px));
+  background: var(--stitch-panel-bg, var(--encore-surface, #fff));
+}
+
+.glyph-boards--has-pin {
+  scroll-padding-bottom: max(8rem, env(keyboard-inset-height, 0px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glyph-board .glyph-tile--flip {
+    animation-duration: var(--glyph-flip-ms, 0.45s);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glyph-board .glyph-tile--flip {
+    animation: none;
+  }
+}

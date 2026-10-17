@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { HealthCheckCatalogEntry, HealthCheckResult, HealthRunResponse } from '@encore/shared';
+import { listPlayerGames } from '../../games/registry.js';
 import { adminApi } from '../../lib/admin-api.js';
 import { statusBadgeClass } from './admin-ui.js';
 import { AdminPage } from './shell.js';
@@ -205,6 +206,30 @@ export function AdminDevtools() {
             {busy === 'smoke' ? 'Sending…' : 'Send email smoke'}
           </button>
         </form>
+      </section>
+
+      <section className="admin-panel">
+        <div className="admin-panel__header">
+          <h2 className="admin-panel__title">Registered games</h2>
+          <p className="admin-panel__lede">Catalog ids already registered for the web shell.</p>
+        </div>
+        <p className="admin-count">{listPlayerGames().length} games</p>
+        <table className="admin-table admin-table--sticky">
+          <thead>
+            <tr>
+              <th>Id</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {listPlayerGames().map((game) => (
+              <tr key={game.id}>
+                <td className="admin-mono">{game.id}</td>
+                <td>{game.status}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
 
       <section className="admin-panel">

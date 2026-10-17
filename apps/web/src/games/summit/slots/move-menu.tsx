@@ -1,10 +1,8 @@
 import type { MoveView } from '@encore/battle-engine';
 import { typeIconId } from '@encore/game-summit';
-import { useRef, type KeyboardEvent } from 'react';
-import {
-  effectivenessChipLabel,
-  moveHasStab,
-} from './labels.js';
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { forecastEstimateLabel } from '../qol-wave.js';
+import { effectivenessChipLabel, moveHasStab } from './labels.js';
 import { TypeBadge } from './type-badge.js';
 
 export interface MoveMenuProps {
@@ -20,6 +18,8 @@ export interface MoveMenuProps {
   effectiveness?: (idx: number) => number | null;
   /** Expected damage % when the damage-ranges pref is on (B11). */
   damageRange?: (idx: number) => { min: number; max: number } | null;
+  /** Move glossary text. Long-press opens it without choosing the move (SU01). */
+  glossary?: (idx: number) => string | null;
 }
 
 const STEP: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -2, ArrowDown: 2 };
@@ -40,8 +40,25 @@ export function MoveMenu({
   userTypes = [],
   effectiveness,
   damageRange,
+  glossary,
 }: MoveMenuProps) {
   const buttons = useRef<Array<HTMLButtonElement | null>>([]);
+  const hold = useRef<number | null>(null);
+  const held = useRef(false);
+  const [glossaryIdx, setGlossaryIdx] = useState<number | null>(null);
+  const clearHold = () => {
+    if (hold.current !== null) window.clearTimeout(hold.current);
+    hold.current = null;
+  };
+  const onPointerDown = (idx: number) => (event: PointerEvent<HTMLButtonElement>) => {
+    if (event.button !== 0) return;
+    held.current = false;
+    clearHold();
+    hold.current = window.setTimeout(() => {
+      held.current = true;
+      setGlossaryIdx(idx);
+    }, 450);
+  };
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const delta = STEP[event.key];
     if (delta === undefined) return;
@@ -58,8 +75,7 @@ export function MoveMenu({
       onKeyDown={onKeyDown}
     >
       {moves.map((move, idx) => {
-        const eff =
-          move.category !== 'Status' && effectiveness ? effectiveness(idx) : null;
+        const eff = move.category !== 'Status' && effectiveness ? effectiveness(idx) : null;
         const effKind = eff !== null ? effectClass(eff) : null;
         const effLabel = eff !== null ? effectivenessChipLabel(eff) : null;
         const stab =
@@ -78,20 +94,33 @@ export function MoveMenu({
             style={{ borderColor: `var(--summit-type-${typeIconId(move.type)})` }}
             disabled={disabled || move.disabled}
             tabIndex={idx === focused ? 0 : -1}
-            aria-describedby={
-              stab || effLabel ? `${chipId} summit-move-info` : 'summit-move-info'
-            }
+            aria-describedby={stab || effLabel ? `${chipId} summit-move-info` : 'summit-move-info'}
             onFocus={() => onFocusMove(idx)}
             onMouseEnter={() => onFocusMove(idx)}
-            onClick={() => onChoose(idx)}
+            onPointerDown={onPointerDown(idx)}
+            onPointerUp={clearHold}
+            onPointerLeave={clearHold}
+            onPointerCancel={clearHold}
+            onContextMenu={(event) => {
+              if (!glossary) return;
+              event.preventDefault();
+              setGlossaryIdx(idx);
+            }}
+            onClick={() => {
+              if (held.current) {
+                held.current = false;
+                return;
+              }
+              onChoose(idx);
+            }}
           >
             <span className="summit-move__key" aria-hidden="true">
               {idx + 1}
             </span>
             <span className="summit-move__name">{move.name}</span>
             {range ? (
-              <span className="summit-move__forecast">
-                {range.min}-{range.max}% HP
+              <span className="summit-move__forecast" title="Estimate, not a promised roll">
+                {forecastEstimateLabel(range.min, range.max)}
               </span>
             ) : null}
             <span className="summit-move__meta">
@@ -120,6 +149,19 @@ export function MoveMenu({
           </button>
         );
       })}
+      {glossaryIdx !== null && glossary?.(glossaryIdx) ? (
+        <p className="summit-move-glossary" role="note">
+          <span className="summit-move-glossary__label">{moves[glossaryIdx]?.name}</span>{' '}
+          {glossary(glossaryIdx)}{' '}
+          <button
+            type="button"
+            className="summit-link-button encore-focus-ring"
+            onClick={() => setGlossaryIdx(null)}
+          >
+            Close glossary
+          </button>
+        </p>
+      ) : null}
     </div>
   );
 }

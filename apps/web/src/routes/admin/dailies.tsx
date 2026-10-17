@@ -11,6 +11,7 @@ import {
   loadGameModule,
   type GameBoardProps,
 } from '../../games/registry.js';
+import { useAdminConfirm } from './admin-confirm.js';
 import { AdminPage } from './shell.js';
 
 type GlyphOverride = {
@@ -60,6 +61,7 @@ export function AdminDailies() {
   const [draft, setDraft] = useState<string[]>([]);
   const [note, setNote] = useState('');
   const [forceValidity, setForceValidity] = useState(false);
+  const { ask, sheet } = useAdminConfirm();
 
   const isGlyph = isGlyphGameId(gameId);
   const boardCount = presetForGameId(gameId)?.boardCount ?? 1;
@@ -195,7 +197,8 @@ export function AdminDailies() {
         ))}
       </div>
       {busy ? <p className="admin-shell__muted">Loading calendar…</p> : null}
-      <table className="admin-table">
+      <p className="admin-count">{days.length} days</p>
+      <table className="admin-table admin-table--sticky">
         <thead>
           <tr>
             <th>Date</th>
@@ -301,13 +304,18 @@ export function AdminDailies() {
             ))}
             <label className="admin-glyph__field">
               Theme note (player eyebrow)
+              <span className="admin-day__note-count">{note.length}/120</span>
               <input
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 maxLength={120}
                 placeholder="e.g. Shared letter day"
+                aria-describedby="glyph-theme-note-count"
               />
             </label>
+            <p id="glyph-theme-note-count" className="admin-shell__muted">
+              {note.length} of 120 characters.
+            </p>
             <p className="admin-shell__muted">
               Shown as a light eyebrow above the Glyph board when this override is live. Leave blank
               for a normal daily.
@@ -354,17 +362,24 @@ export function AdminDailies() {
                   className="encore-sheet__btn encore-focus-ring"
                   disabled={busy}
                   onClick={() => {
-                    if (!window.confirm(`Clear override for ${editing.date}?`)) return;
-                    setBusy(true);
-                    void adminApi
-                      .glyphClearOverride(gameId, editing.date, difficulty)
-                      .then(() => {
-                        setMsg(`Cleared ${editing.date}`);
-                        setEditing(null);
-                        void loadDays();
-                      })
-                      .catch((e: Error) => setErr(e.message))
-                      .finally(() => setBusy(false));
+                    void ask({
+                      title: 'Clear override',
+                      body: `Clear override for ${editing.date}?`,
+                      confirmLabel: 'Clear override',
+                      danger: true,
+                    }).then((ok) => {
+                      if (!ok) return;
+                      setBusy(true);
+                      void adminApi
+                        .glyphClearOverride(gameId, editing.date, difficulty)
+                        .then(() => {
+                          setMsg(`Cleared ${editing.date}`);
+                          setEditing(null);
+                          void loadDays();
+                        })
+                        .catch((e: Error) => setErr(e.message))
+                        .finally(() => setBusy(false));
+                    });
                   }}
                 >
                   Clear override
@@ -381,6 +396,7 @@ export function AdminDailies() {
           </div>
         </div>
       ) : null}
+      {sheet}
     </AdminPage>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { adminApi } from '../../lib/admin-api.js';
+import { useAdminConfirm } from './admin-confirm.js';
 import { AdminPage } from './shell.js';
 
 export function AdminContent() {
@@ -8,6 +9,7 @@ export function AdminContent() {
   const [form, setForm] = useState({ gameId: 'stitch', date: '', difficulty: 'medium', seed: '' });
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const { ask, sheet } = useAdminConfirm();
 
   function reload() {
     void adminApi
@@ -61,14 +63,21 @@ export function AdminContent() {
           type="button"
           className="admin-btn admin-btn--danger encore-focus-ring"
           onClick={() => {
-            if (!window.confirm('Wipe entire puzzle pool? Developer only.')) return;
-            void adminApi
-              .wipePool()
-              .then(() => {
-                setMsg('Pool wiped');
-                reload();
-              })
-              .catch((e: Error) => setErr(e.message));
+            void ask({
+              title: 'Wipe pool',
+              body: 'Wipe entire puzzle pool? Developer only.',
+              confirmLabel: 'Wipe pool',
+              danger: true,
+            }).then((ok) => {
+              if (!ok) return;
+              void adminApi
+                .wipePool()
+                .then(() => {
+                  setMsg('Pool wiped');
+                  reload();
+                })
+                .catch((e: Error) => setErr(e.message));
+            });
           }}
         >
           Wipe pool (developer)
@@ -78,7 +87,9 @@ export function AdminContent() {
       <section className="admin-panel">
         <div className="admin-panel__header">
           <h2 className="admin-panel__title">Upsert daily index</h2>
-          <p className="admin-panel__lede">Pin or override a daily seed for a game / date / difficulty.</p>
+          <p className="admin-panel__lede">
+            Pin or override a daily seed for a game / date / difficulty.
+          </p>
         </div>
         <form
           className="admin-toolbar"
@@ -165,6 +176,7 @@ export function AdminContent() {
           </ul>
         )}
       </section>
+      {sheet}
     </AdminPage>
   );
 }

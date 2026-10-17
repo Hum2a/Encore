@@ -29,7 +29,7 @@
     rgba(37, 99, 235, 0.15) 3px,
     rgba(37, 99, 235, 0.15) 6px
   );
-  --encore-cell-selected: #7c3aed;
+  --encore-cell-selected: var(--encore-accent);
   --encore-cell-selected-pattern: repeating-linear-gradient(
     90deg,
     transparent,
@@ -40,6 +40,39 @@
   --encore-radius: 0.75rem;
   --encore-safe-bottom: env(safe-area-inset-bottom, 0px);
   --encore-safe-top: env(safe-area-inset-top, 0px);
+  --encore-on-ink: #fff;
+  --encore-sheet-measure: 22rem;
+  --encore-board-max: 40rem;
+  --encore-account-measure: 48rem;
+  --encore-motion: 280ms;
+}
+
+/* Dark paper. Default stays the light set above. */
+.encore-theme-dark {
+  color-scheme: dark;
+  --encore-bg: #12151c;
+  --encore-surface: #1c2130;
+  --encore-surface-elevated: #262c3d;
+  --encore-text: #e7ebf5;
+  --encore-ink: #f4f6fb;
+  --encore-muted: #a8b0c2;
+  --encore-accent: #60a5fa;
+  --encore-accent-hover: #93c5fd;
+  --encore-highlight: #93c5fd;
+  --encore-success: #34d399;
+  --encore-danger: #f87171;
+  --encore-border: #343b4e;
+  --encore-focus: #fbbf24;
+  --encore-on-ink: #12151c;
+  --encore-cell-open: #1e2433;
+  --encore-cell-wall: #5c677d;
+  --encore-cell-trace: #60a5fa;
+  --encore-kinship-canvas: #141a18;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--encore-accent) 35%, transparent);
+  color: var(--encore-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -135,7 +168,7 @@
 }
 
 .encore-sheet {
-  width: min(100%, 22rem);
+  width: min(100%, var(--encore-sheet-measure));
   max-height: min(90dvh, 40rem);
   overflow: auto;
   border-radius: calc(var(--encore-radius) + 0.25rem);
@@ -149,7 +182,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
-  animation: encore-sheet-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: encore-sheet-in var(--encore-motion) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .encore-sheet--victory {
@@ -350,7 +383,7 @@
   padding: 0 0.4rem;
   border-radius: 0.25rem;
   background: var(--encore-ink);
-  color: #fff;
+  color: var(--encore-on-ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -421,7 +454,12 @@
 .encore-sheet__btn--primary {
   border-color: var(--encore-ink);
   background: var(--encore-ink);
-  color: #fff;
+  color: var(--encore-on-ink);
+}
+
+.encore-sheet__actions
+  .encore-sheet__btn:not(.encore-sheet__btn--primary):not(.encore-sheet__btn--accent) {
+  background: transparent;
 }
 
 .encore-sheet__btn--primary:hover:not(:disabled) {
@@ -432,7 +470,14 @@
 .encore-sheet__btn--accent {
   border-color: var(--encore-accent);
   background: var(--encore-accent);
-  color: #fff;
+  color: var(--encore-on-ink);
+}
+
+.encore-sheet__btn--primary:focus-visible,
+.encore-sheet__btn--accent:focus-visible {
+  outline: 2px solid var(--encore-focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--encore-bg);
 }
 
 .encore-sheet__btn--accent:hover:not(:disabled) {

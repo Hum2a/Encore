@@ -20,15 +20,14 @@ export function letterGuessTileClass(
   return extra ? `${base} ${extra}` : base;
 }
 
-export function letterGuessKeyClass(mark: KeyboardKeyState | undefined): string {
-  const base = 'glyph-key encore-focus-ring';
-  return mark ? `${base} glyph-key--${mark}` : base;
+export function letterGuessKeyClass(mark: KeyboardKeyState | undefined, repeat = false): string {
+  const parts = ['glyph-key encore-focus-ring'];
+  if (mark) parts.push(`glyph-key--${mark}`);
+  if (repeat) parts.push('glyph-key--repeat');
+  return parts.join(' ');
 }
 
-export function letterGuessBoardClass(opts: {
-  assistive?: boolean;
-  shaking?: boolean;
-}): string {
+export function letterGuessBoardClass(opts: { assistive?: boolean; shaking?: boolean }): string {
   const parts = ['glyph-board'];
   if (opts.assistive) parts.push('glyph-board--assistive');
   if (opts.shaking) parts.push('glyph-board--shake');

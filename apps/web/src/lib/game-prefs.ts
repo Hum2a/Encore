@@ -50,6 +50,27 @@ export type StitchPathStyle = z.infer<typeof stitchPathStyleSchema>;
 export type ZipTone = z.infer<typeof zipToneSchema>;
 export type ZipPresetId = Exclude<z.infer<typeof zipPresetSchema>, 'custom'>;
 
+/**
+ * ST14 path thickness. Stored as the existing `pathWidth` (4-12).
+ * small / medium / large are the named steps; other widths stay valid.
+ */
+export const STITCH_PATH_THICKNESS = {
+  small: 4,
+  medium: 6,
+  large: 10,
+} as const;
+export type StitchPathThickness = keyof typeof STITCH_PATH_THICKNESS;
+
+export function stitchPathThicknessForWidth(pathWidth: number): StitchPathThickness {
+  if (pathWidth <= 5) return 'small';
+  if (pathWidth >= 9) return 'large';
+  return 'medium';
+}
+
+export function stitchPathWidthForThickness(thickness: StitchPathThickness): number {
+  return STITCH_PATH_THICKNESS[thickness];
+}
+
 export const ZIP_PREFS_DEFAULTS: ZipPrefs = {
   preset: 'default',
   pathColor: '#0f1219',
@@ -511,10 +532,7 @@ export function importSummitPrefsJson(text: string): SummitPrefs | null {
 }
 
 /** Read a remembered collapse open flag; undefined means use the UI default (B06). */
-export function collapseOpenPref(
-  prefs: SummitPrefs,
-  id: SummitCollapseId,
-): boolean | undefined {
+export function collapseOpenPref(prefs: SummitPrefs, id: SummitCollapseId): boolean | undefined {
   return prefs.collapseOpen[id];
 }
 

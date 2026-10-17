@@ -1,4 +1,5 @@
 import type { CoachAdvice } from '@encore/game-summit';
+import { COACH_COST_EXAMPLE } from './qol-wave.js';
 
 export interface CoachPanelProps {
   /** Advice once the coach has been asked (null before). */
@@ -37,6 +38,7 @@ export function CoachPanel({
         {!practice && showCostTip ? (
           <p className="summit-coach__tip" role="note">
             Official tip: asking the coach costs 25 Battle Score and marks your result as coached.{' '}
+            {COACH_COST_EXAMPLE}{' '}
             <button
               type="button"
               className="summit-link-button encore-focus-ring"

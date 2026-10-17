@@ -3,7 +3,8 @@ import { Link, useOutletContext, useParams } from 'react-router-dom';
 import { ROLES, type BillingEntitlement } from '@encore/shared';
 import type { AuthUser } from '../../lib/auth-client.js';
 import { adminApi } from '../../lib/admin-api.js';
-import { formatWhen, statusBadgeClass } from './admin-ui.js';
+import { useAdminConfirm } from './admin-confirm.js';
+import { formatWhen, initialFrom, statusBadgeClass } from './admin-ui.js';
 import { AdminPage } from './shell.js';
 
 export function AdminUserDetail() {
@@ -18,6 +19,8 @@ export function AdminUserDetail() {
   const [busy, setBusy] = useState(false);
   const [giftDays, setGiftDays] = useState('30');
   const [betaTester, setBetaTester] = useState(false);
+  const [audit, setAudit] = useState<Record<string, unknown>[]>([]);
+  const { ask, sheet } = useAdminConfirm();
 
   function reload() {
     void adminApi
@@ -33,6 +36,16 @@ export function AdminUserDetail() {
       .leaderboardProfile(id)
       .then((p) => setLb(p as Record<string, unknown>))
       .catch(() => setLb(null));
+    void adminApi
+      .audit('limit=50')
+      .then((r) => {
+        setAudit(
+          r.events.filter(
+            (ev) => String(ev.target_id ?? '') === id || String(ev.actor_user_id ?? '') === id,
+          ),
+        );
+      })
+      .catch(() => setAudit([]));
   }
 
   useEffect(() => {
@@ -85,7 +98,12 @@ export function AdminUserDetail() {
       days == null
         ? 'lifetime (until revoked) complimentary Premium'
         : `${days}-day complimentary Premium`;
-    if (!window.confirm(`Gift ${label} to ${String(user.email)}?`)) return;
+    const gifted = await ask({
+      title: 'Gift Premium',
+      body: `Gift ${label} to ${String(user.email)}?`,
+      confirmLabel: 'Gift',
+    });
+    if (!gifted) return;
     setBusy(true);
     setMsg(null);
     setErr(null);
@@ -105,13 +123,13 @@ export function AdminUserDetail() {
   }
 
   async function revokeComp() {
-    if (
-      !window.confirm(
-        `Revoke complimentary Premium for ${String(user.email)}?\n\nStripe subscriptions are not affected.`,
-      )
-    ) {
-      return;
-    }
+    const revoked = await ask({
+      title: 'Revoke complimentary Premium',
+      body: `Revoke complimentary Premium for ${String(user.email)}? Stripe subscriptions are not affected.`,
+      confirmLabel: 'Revoke',
+      danger: true,
+    });
+    if (!revoked) return;
     setBusy(true);
     setMsg(null);
     setErr(null);
@@ -132,7 +150,12 @@ export function AdminUserDetail() {
       setErr('You cannot demote your own account to user (would lock you out of admin).');
       return;
     }
-    if (!window.confirm(`Change role for ${String(user.email)}?\n\n${currentRole} → ${role}`)) {
+    const changed = await ask({
+      title: 'Change role',
+      body: `Change role for ${String(user.email)} from ${currentRole} to ${role}?`,
+      confirmLabel: 'Save role',
+    });
+    if (!changed) {
       setRole(currentRole);
       return;
     }
@@ -152,8 +175,14 @@ export function AdminUserDetail() {
   }
 
   async function saveBeta(next: boolean) {
-    const label = next ? 'grant beta tester access' : 'revoke beta tester access';
-    if (!window.confirm(`${label} for ${String(user.email)}?`)) return;
+    const label = next ? 'Grant beta tester access' : 'Revoke beta tester access';
+    const updated = await ask({
+      title: label,
+      body: `${label} for ${String(user.email)}? Staff do not inherit beta access from the admin or developer role.`,
+      confirmLabel: next ? 'Grant beta' : 'Revoke beta',
+      danger: !next,
+    });
+    if (!updated) return;
     setBusy(true);
     setMsg(null);
     setErr(null);
@@ -449,14 +478,21 @@ export function AdminUserDetail() {
                 className="admin-btn admin-btn--danger encore-focus-ring"
                 disabled={busy}
                 onClick={() => {
-                  if (!window.confirm('Force opt-out and purge rankings for this user?')) return;
-                  void adminApi
-                    .leaderboardForceOptOut(id)
-                    .then(() => {
-                      setMsg('Forced opt-out + rankings purged');
-                      reload();
-                    })
-                    .catch((e: Error) => setErr(e.message));
+                  void ask({
+                    title: 'Force opt-out',
+                    body: 'Force opt-out and purge rankings for this user?',
+                    confirmLabel: 'Force opt-out',
+                    danger: true,
+                  }).then((ok) => {
+                    if (!ok) return;
+                    void adminApi
+                      .leaderboardForceOptOut(id)
+                      .then(() => {
+                        setMsg('Forced opt-out + rankings purged');
+                        reload();
+                      })
+                      .catch((e: Error) => setErr(e.message));
+                  });
                 }}
               >
                 Force opt-out
@@ -527,7 +563,46 @@ export function AdminUserDetail() {
             </ul>
           )}
         </section>
+
+        <section className="admin-panel">
+          <div className="admin-panel__header">
+            <h2 className="admin-panel__title">Audit</h2>
+            <p className="admin-panel__lede">
+              Events in the latest audit page where this id is the actor or the target.
+            </p>
+          </div>
+          <p className="admin-count">{audit.length} events</p>
+          {audit.length === 0 ? (
+            <p className="admin-empty">No audit events for this user in the latest log.</p>
+          ) : (
+            <ul className="admin-feed">
+              {audit.map((ev) => {
+                const actor = ev.actor_email
+                  ? String(ev.actor_email)
+                  : String(ev.actor_user_id).slice(0, 8);
+                return (
+                  <li key={String(ev.id)} className="admin-feed__item admin-feed__item--timeline">
+                    <div className="admin-feed__avatar" aria-hidden>
+                      {initialFrom(actor)}
+                    </div>
+                    <div className="admin-feed__main">
+                      <p className="admin-feed__title">{String(ev.action)}</p>
+                      <p className="admin-feed__meta">
+                        <span>{actor}</span>
+                        <span className="admin-feed__meta-sep" aria-hidden>
+                          ·
+                        </span>
+                        <span>{formatWhen(ev.created_at)}</span>
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
       </div>
+      {sheet}
     </AdminPage>
   );
 }

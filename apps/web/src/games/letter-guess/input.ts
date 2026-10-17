@@ -11,6 +11,10 @@ export type LetterGuessKeyHandlers = {
   readonly onType: (letter: string) => void;
   readonly onSubmit: () => void;
   readonly onBackspace: () => void;
+  /** Hex and up: previous unsolved board. */
+  readonly onPrevBoard?: (() => void) | undefined;
+  /** Hex and up: next unsolved board. */
+  readonly onNextBoard?: (() => void) | undefined;
 };
 
 /**
@@ -23,13 +27,19 @@ export function useLetterGuessKeys({
   onType,
   onSubmit,
   onBackspace,
+  onPrevBoard,
+  onNextBoard,
 }: LetterGuessKeyHandlers): void {
   const onTypeRef = useRef(onType);
   const onSubmitRef = useRef(onSubmit);
   const onBackspaceRef = useRef(onBackspace);
+  const onPrevRef = useRef(onPrevBoard);
+  const onNextRef = useRef(onNextBoard);
   onTypeRef.current = onType;
   onSubmitRef.current = onSubmit;
   onBackspaceRef.current = onBackspace;
+  onPrevRef.current = onPrevBoard;
+  onNextRef.current = onNextBoard;
 
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => {
@@ -43,6 +53,16 @@ export function useLetterGuessKeys({
       if (e.key === 'Backspace') {
         e.preventDefault();
         onBackspaceRef.current();
+        return;
+      }
+      if (e.key === ']' && onNextRef.current) {
+        e.preventDefault();
+        onNextRef.current();
+        return;
+      }
+      if (e.key === '[' && onPrevRef.current) {
+        e.preventDefault();
+        onPrevRef.current();
         return;
       }
       if (/^[a-zA-Z]$/.test(e.key)) {

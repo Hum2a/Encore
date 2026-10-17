@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { HiOutlineCalendarDays, HiOutlineTrophy } from 'react-icons/hi2';
 import { LuDumbbell } from 'react-icons/lu';
@@ -40,6 +40,9 @@ import {
 import { useProgressEpoch } from '../lib/use-progress-epoch.js';
 import { canAccessAdminPanel, parseRole } from '@encore/shared';
 import { getLastSeenWhatsNew, type WhatsNewEntry } from '../lib/whats-new.js';
+import { HOME_VISITED_KEY, readJson, SWEEP_KEY, timeOfDayGreeting } from '../lib/shell-day.js';
+import { ContinueStrip, DailyChecklist, FooterTip, ShellChrome } from './shell-chrome.js';
+import './shell-day.css';
 
 /** Match game-host / archive daily date (UTC calendar day). */
 function todayIso(): string {
@@ -97,7 +100,7 @@ function TodayTile({ gameId }: { gameId: string }) {
     return () => {
       cancelled = true;
     };
-  }, [gameId, progressEpoch]);
+  }, [gameId, iso, progressEpoch]);
 
   const cleared = status === 'cleared' || status === 'played';
   const label = status === null ? { badge: '…', word: 'loading' } : DAILY_STATUS_LABEL[status];
@@ -238,10 +241,12 @@ function GameRow({
   entry,
   index,
   unlocked,
+  mark,
 }: {
   entry: PlayerCatalogEntry;
   index: number;
   unlocked: boolean;
+  mark: 'clear' | 'loss' | 'open' | 'progress';
 }) {
   const soonLabel = entry.status === 'beta' ? 'BETA' : 'COMING SOON';
   const soonAnnounce = entry.status === 'beta' ? 'Beta' : 'Coming soon';
@@ -256,7 +261,13 @@ function GameRow({
       {!unlocked ? <KeepOutTape label={soonLabel} /> : null}
       <div className="home-game-row__copy">
         <div className="home-game-row__titles">
-          <h3 className="home-game-row__name">{entry.displayName}</h3>
+          <h3 className="home-game-row__name">
+            <i
+              className={`shell-day-mark shell-day-mark--${mark === 'progress' ? 'open' : mark}`}
+              aria-hidden="true"
+            />
+            {entry.displayName}
+          </h3>
           <span className="home-game-row__genre">{entry.genre}</span>
         </div>
         <p className="home-game-row__blurb">{entry.blurb}</p>
@@ -271,12 +282,49 @@ function GameRow({
   );
 }
 
+const THEME_KEY = 'encore:theme-dark';
+
+function ThemePaperButton() {
+  const [dark, setDark] = useState(() => {
+    try {
+      return localStorage.getItem(THEME_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  return (
+    <button
+      type="button"
+      className="home-footer__theme encore-focus-ring"
+      aria-pressed={dark}
+      onClick={() => {
+        const next = !dark;
+        setDark(next);
+        try {
+          localStorage.setItem(THEME_KEY, next ? '1' : '0');
+        } catch {
+          /* private mode */
+        }
+        document.documentElement.classList.toggle('encore-theme-dark', next);
+      }}
+    >
+      {dark ? 'Light paper' : 'Dark paper'}
+    </button>
+  );
+}
+
 export function Home() {
   const [accountEmail, setAccountEmail] = useState<string | null>(null);
   const [isStaff, setIsStaff] = useState(false);
   const [isBetaTester, setIsBetaTester] = useState(false);
   const [accountsEnabled, setAccountsEnabled] = useState(true);
   const [whatsNewUnread, setWhatsNewUnread] = useState(false);
+  const [catalogQuery, setCatalogQuery] = useState('');
+  const [startCue, setStartCue] = useState<string | null>(null);
+  const [marks, setMarks] = useState<Record<string, 'clear' | 'loss' | 'open' | 'progress'>>({});
+  const progressEpoch = useProgressEpoch();
+  const greeting = timeOfDayGreeting(new Date().getHours());
 
   useEffect(() => {
     void fetchAuthMeta()
@@ -307,11 +355,86 @@ export function Home() {
       .catch(() => undefined);
   }, []);
 
+  const catalogIds = useMemo(() => {
+    const ids: string[] = [];
+    for (const family of CATALOG_FAMILIES) {
+      for (const entry of listPlayerGamesByFamily(family.id)) {
+        if (isCatalogEntryUnlocked(entry, isBetaTester)) ids.push(entry.id);
+      }
+    }
+    return ids;
+  }, [isBetaTester]);
+
+  useEffect(() => {
+    try {
+      if (!localStorage.getItem(HOME_VISITED_KEY)) {
+        setStartCue('Pick a game and clear today. That is how a streak starts.');
+        localStorage.setItem(HOME_VISITED_KEY, '1');
+      }
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    const iso = todayIso();
+    void (async () => {
+      const next: Record<string, 'clear' | 'loss' | 'open' | 'progress'> = {};
+      await Promise.all(
+        catalogIds.map(async (gameId) => {
+          try {
+            const difficulty = dailyDifficulty(gameId, loadSummitPrefs().tier);
+            const [mod, saved] = await Promise.all([
+              isSummitGameId(gameId) ? undefined : loadGameModule(gameId),
+              loadPlayState<PersistedPlayState>(dailyPlayStateKey(gameId, iso, difficulty)),
+            ]);
+            if (
+              !saved?.playState ||
+              !isCurrentDatedSave(saved, iso, saved.difficulty || difficulty, { requireDate: true })
+            ) {
+              next[gameId] = 'open';
+              return;
+            }
+            const status = dailyStatus(gameId, saved.playState, mod);
+            const failed = Boolean(mod?.isFailed?.(saved.playState));
+            if (status === 'cleared') next[gameId] = 'clear';
+            else if (status === 'played' || failed) next[gameId] = 'loss';
+            else if (status === 'in-progress') next[gameId] = 'progress';
+            else next[gameId] = 'open';
+          } catch {
+            next[gameId] = 'open';
+          }
+        }),
+      );
+      if (cancelled) return;
+      setMarks(next);
+      const familiesCleared = CATALOG_FAMILIES.every((family) =>
+        listPlayerGamesByFamily(family.id).some(
+          (entry) => isCatalogEntryUnlocked(entry, isBetaTester) && next[entry.id] === 'clear',
+        ),
+      );
+      if (familiesCleared) {
+        try {
+          const days = readJson<string[]>(localStorage.getItem(SWEEP_KEY), []);
+          if (!days.includes(iso)) localStorage.setItem(SWEEP_KEY, JSON.stringify([...days, iso]));
+        } catch {
+          /* ignore */
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [catalogIds, isBetaTester, progressEpoch]);
+
   return (
     <div className="home">
       <div className="home-atmosphere" aria-hidden="true" />
+      <ShellChrome showSearch onSearch={setCatalogQuery} />
+      <ContinueStrip />
 
-      <div className="home-account encore-enter--soft">
+      <nav className="home-account encore-enter--soft" aria-label="Account">
         {accountEmail ? (
           <>
             {isStaff ? (
@@ -346,10 +469,10 @@ export function Home() {
             Sign in
           </Link>
         ) : null}
-      </div>
+      </nav>
 
       <header className="home-hero">
-        <p className="home-hero__eyebrow encore-enter--soft">Daily puzzles</p>
+        <p className="home-hero__eyebrow encore-enter--soft">{greeting}. Daily puzzles</p>
         <h1 className="home-hero__brand encore-enter--brand">
           <img
             className="home-hero__wordmark"
@@ -382,13 +505,38 @@ export function Home() {
         </div>
       </header>
 
+      <section className="shell-day-today" aria-label="Today by family">
+        {CATALOG_FAMILIES.map((family) => {
+          const entries = listPlayerGamesByFamily(family.id).filter((entry) =>
+            isCatalogEntryUnlocked(entry, isBetaTester),
+          );
+          const states = entries.map((entry) => marks[entry.id] ?? 'open');
+          const status =
+            states.length > 0 && states.every((state) => state === 'clear')
+              ? 'clear'
+              : states.some((state) => state === 'loss')
+                ? 'loss'
+                : 'open';
+          return (
+            <div key={family.id} className="shell-day-today__col">
+              <h3>{family.title}</h3>
+              <p>{status}</p>
+            </div>
+          );
+        })}
+      </section>
+
       <section id="games" className="home-games" aria-labelledby="games-heading">
         <h2 id="games-heading" className="home-games__heading encore-enter encore-enter-delay-3">
           Select game
         </h2>
         <HomeCategories
+          startCue={startCue}
           categories={CATALOG_FAMILIES.map((family) => {
-            const entries = listPlayerGamesByFamily(family.id);
+            const q = catalogQuery.trim().toLowerCase();
+            const entries = listPlayerGamesByFamily(family.id).filter(
+              (entry) => !q || entry.displayName.toLowerCase().includes(q),
+            );
             const unlocked = (entry: PlayerCatalogEntry) =>
               isCatalogEntryUnlocked(entry, isBetaTester);
             let content: ReactNode;
@@ -422,6 +570,7 @@ export function Home() {
                       entry={entry}
                       index={index}
                       unlocked={unlocked(entry)}
+                      mark={marks[entry.id] ?? 'open'}
                     />
                   ))}
                 </ul>
@@ -449,7 +598,21 @@ export function Home() {
           <Link to="/contact" className="home-footer__link encore-focus-ring">
             Contact
           </Link>
+          <ThemePaperButton />
         </nav>
+        <p className="home-footer__hint">Press g, then l, w, m, g, or p to switch category.</p>
+        <FooterTip />
+        <DailyChecklist
+          items={CATALOG_FAMILIES.flatMap((family) =>
+            listPlayerGamesByFamily(family.id)
+              .filter((entry) => entry.status === 'live')
+              .map((entry) => ({
+                id: entry.id,
+                name: entry.displayName,
+                done: marks[entry.id] === 'clear',
+              })),
+          )}
+        />
       </footer>
     </div>
   );

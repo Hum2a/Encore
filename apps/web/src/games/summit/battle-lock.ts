@@ -1,3 +1,5 @@
+import { storeLockDeviceHint } from './qol-local.js';
+
 export interface LockManagerLike {
   request(
     name: string,
@@ -57,6 +59,11 @@ export function holdBattleLock(
   const hold = async () => {
     if (released) return;
     onState('held');
+    try {
+      storeLockDeviceHint();
+    } catch {
+      // Storage can throw in private mode. The lock still holds.
+    }
     await held;
   };
   const failed = () => {

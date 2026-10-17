@@ -17,12 +17,13 @@ import {
   subscribeProgressEpoch,
 } from '../../lib/progress-sync.js';
 import { dexSyncStatusCopy } from './dex-sync-copy.js';
+import { compareDexRows, type DexSort } from './qol-wave.js';
 import { SummitSkinProvider } from './slots/index.js';
 import { Sprite } from './slots/sprite.js';
 import { useSkin } from './slots/registry.js';
 
 type Filter = 'all' | 'used' | 'unused' | 'never-won';
-type Sort = 'used' | 'won' | 'mvp' | 'name';
+type Sort = DexSort;
 
 /** Finished Summit attempts in the play-state store (daily, archive and practice saves). */
 function finishedAttempts(
@@ -46,10 +47,52 @@ function finishedAttempts(
 
 const percent = (n: number, of: number) => (of ? `${Math.round((n * 100) / of)}%` : '-');
 
-function matchesFilter(
-  filter: Filter,
-  stats: DexSpecies | null,
-): boolean {
+function SpeciesPanel({
+  row,
+  onClose,
+}: {
+  row: {
+    species: string;
+    types: string[];
+    rulesets: string[];
+    stats: DexSpecies | null;
+  } | null;
+  onClose: () => void;
+}) {
+  if (!row) return null;
+  return (
+    <div className="encore-sheet-backdrop summit-sheet-backdrop">
+      <div
+        className="encore-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="summit-dex-species"
+      >
+        <div className="encore-sheet__header">
+          <h2 className="encore-sheet__title" id="summit-dex-species">
+            {row.species}
+          </h2>
+          <p className="encore-sheet__lede">{row.types.join(' / ')}</p>
+        </div>
+        <dl className="summit-dex__numbers">
+          <div>
+            <dt>Used</dt>
+            <dd>{row.stats?.used ?? 0}</dd>
+          </div>
+          <div>
+            <dt>Wins</dt>
+            <dd>{row.stats?.won ?? 0}</dd>
+          </div>
+        </dl>
+        <button type="button" className="summit-button encore-focus-ring" onClick={onClose}>
+          Close
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function matchesFilter(filter: Filter, stats: DexSpecies | null): boolean {
   if (filter === 'all') return true;
   if (filter === 'used') return Boolean(stats);
   if (filter === 'unused') return !stats;
@@ -64,6 +107,7 @@ function DexInner({ game }: { game: string }) {
   }> | null>(null);
   const [filter, setFilter] = useState<Filter>('all');
   const [sort, setSort] = useState<Sort>('used');
+  const [speciesId, setSpeciesId] = useState<string | null>(null);
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(() => getLastProgressSyncAt());
   const [syncEpoch, setSyncEpoch] = useState(getProgressEpoch);
@@ -103,13 +147,18 @@ function DexInner({ game }: { game: string }) {
     const seen = new Map((dex?.species ?? []).map((s) => [s.speciesId, s]));
     const all = catalog.map((entry) => ({ ...entry, stats: seen.get(entry.speciesId) ?? null }));
     const kept = all.filter((row) => matchesFilter(filter, row.stats));
+    if (sort === 'never' || sort === 'type' || sort === 'generation' || sort === 'name') {
+      return kept.sort((a, b) =>
+        compareDexRows(
+          sort,
+          { species: a.species, types: a.types, rulesets: a.rulesets, used: a.stats?.used ?? 0 },
+          { species: b.species, types: b.types, rulesets: b.rulesets, used: b.stats?.used ?? 0 },
+        ),
+      );
+    }
     const key = (s: DexSpecies | null) =>
       !s ? -1 : sort === 'won' ? s.won : sort === 'mvp' ? s.mvp : s.used;
-    return kept.sort((a, b) =>
-      sort === 'name'
-        ? a.species.localeCompare(b.species)
-        : key(b.stats) - key(a.stats) || a.species.localeCompare(b.species),
-    );
+    return kept.sort((a, b) => key(b.stats) - key(a.stats) || a.species.localeCompare(b.species));
   }, [catalog, dex, filter, sort]);
 
   const used = dex?.species.length ?? 0;
@@ -117,8 +166,7 @@ function DexInner({ game }: { game: string }) {
     (best, s) => (s.mvp > 0 && (!best || s.mvp > best.mvp) ? s : best),
     null,
   );
-  const syncCopy =
-    signedIn === null ? null : dexSyncStatusCopy(signedIn, lastSyncedAt);
+  const syncCopy = signedIn === null ? null : dexSyncStatusCopy(signedIn, lastSyncedAt);
 
   return (
     <main className="summit-dex">
@@ -194,6 +242,9 @@ function DexInner({ game }: { game: string }) {
             <option value="won">Most wins</option>
             <option value="mvp">Most MVPs</option>
             <option value="name">Name</option>
+            <option value="never">Never used</option>
+            <option value="type">Type</option>
+            <option value="generation">Generation</option>
           </select>
         </label>
       </div>
@@ -204,6 +255,13 @@ function DexInner({ game }: { game: string }) {
             key={speciesId}
             className={`summit-dex__card${stats ? '' : ' summit-dex__card--unseen'}`}
           >
+            <button
+              type="button"
+              className="summit-dex__open encore-focus-ring"
+              onClick={() => setSpeciesId(speciesId)}
+            >
+              Open {species}
+            </button>
             <Sprite species={species} style={skin.spriteStyle} scale={1} decorative />
             <h2 className="summit-dex__name">{species}</h2>
             <p className="summit-dex__types">{types.join(' / ')}</p>
@@ -240,6 +298,12 @@ function DexInner({ game }: { game: string }) {
         ))}
       </ul>
 
+      {speciesId ? (
+        <SpeciesPanel
+          row={rows.find((row) => row.speciesId === speciesId) ?? null}
+          onClose={() => setSpeciesId(null)}
+        />
+      ) : null}
       {dex && dex.byChallenge.length ? (
         <section className="summit-dex__challenges" aria-labelledby="summit-dex-challenges">
           <h2 id="summit-dex-challenges" className="summit-section-title">

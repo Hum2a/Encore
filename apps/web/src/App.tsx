@@ -1,5 +1,5 @@
 import { BattleMusic } from './components/battle-music.js';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { AuthSignIn } from './routes/auth.js';
 import { AuthForgot } from './routes/auth-forgot.js';
@@ -58,9 +58,38 @@ const BattleCatalogue = lazy(() =>
   })),
 );
 
+const THEME_KEY = 'encore:theme-dark';
+
 export function App() {
+  useEffect(() => {
+    try {
+      document.documentElement.classList.toggle(
+        'encore-theme-dark',
+        localStorage.getItem(THEME_KEY) === '1',
+      );
+    } catch {
+      /* private mode */
+    }
+  }, []);
+
   return (
     <>
+      <a
+        className="encore-skip encore-focus-ring"
+        href="#main"
+        onClick={(event) => {
+          const target =
+            document.querySelector('main') ??
+            document.querySelector('#root h1') ??
+            document.getElementById('root');
+          if (!(target instanceof HTMLElement)) return;
+          event.preventDefault();
+          if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+          target.focus();
+        }}
+      >
+        Skip to content
+      </a>
       <BattleMusic />
       <Routes>
         <Route

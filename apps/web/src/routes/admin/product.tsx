@@ -9,6 +9,7 @@ import {
   AdminRetentionHeatmap,
   type FunnelStep,
 } from './charts/index.js';
+import { useAdminConfirm } from './admin-confirm.js';
 import { AdminPage } from './shell.js';
 
 type Tab = 'live' | 'acquisition' | 'funnels' | 'games' | 'retention' | 'people' | 'ops';
@@ -39,6 +40,7 @@ export function AdminProduct() {
   const [digest, setDigest] = useState<Record<string, unknown> | null>(null);
   const [timeseries, setTimeseries] = useState<TimeseriesDay[]>([]);
   const [opsMsg, setOpsMsg] = useState<string | null>(null);
+  const { ask, sheet } = useAdminConfirm();
 
   useEffect(() => {
     let cancelled = false;
@@ -467,8 +469,7 @@ export function AdminProduct() {
               <ul className="admin-feed">
                 {visitors.map((v) => {
                   const id = String(v.id);
-                  const email =
-                    v.email != null && String(v.email) !== '' ? String(v.email) : null;
+                  const email = v.email != null && String(v.email) !== '' ? String(v.email) : null;
                   const last = String(v.lastSeenAt ?? '');
                   const device = v.lastDeviceClass != null ? String(v.lastDeviceClass) : null;
                   const visits = Number(v.visitCount ?? 0);
@@ -494,9 +495,7 @@ export function AdminProduct() {
                               <span className="admin-feed__meta-sep" aria-hidden>
                                 ·
                               </span>
-                              <span>
-                                {[device, os, browser].filter(Boolean).join(' · ')}
-                              </span>
+                              <span>{[device, os, browser].filter(Boolean).join(' · ')}</span>
                             </>
                           ) : null}
                           {geo ? (
@@ -526,7 +525,9 @@ export function AdminProduct() {
                             <span className="admin-badge admin-badge--warn">staff</span>
                           ) : null}
                           {device ? (
-                            <span className={`admin-badge${deviceBadgeClass(device)}`}>{device}</span>
+                            <span className={`admin-badge${deviceBadgeClass(device)}`}>
+                              {device}
+                            </span>
                           ) : null}
                           {visits > 0 ? <span className="admin-badge">{visits} visits</span> : null}
                         </div>
@@ -626,17 +627,18 @@ export function AdminProduct() {
                 type="button"
                 className="admin-btn admin-btn--danger encore-focus-ring"
                 onClick={() => {
-                  if (
-                    !confirm(
-                      'Delete unclaimed orphan visitors (≤1 event, last seen ≥1 day ago)? Dry-run first if unsure.',
-                    )
-                  ) {
-                    return;
-                  }
-                  void adminApi
-                    .productCleanup({ dryRun: false, olderThanDays: 1, orphans: true })
-                    .then((r) => setOpsMsg(`Cleanup done: ${JSON.stringify(r.deleted ?? r)}`))
-                    .catch((e: Error) => setErr(e.message));
+                  void ask({
+                    title: 'Delete orphan visitors',
+                    body: 'Delete unclaimed orphan visitors (1 event or fewer, last seen at least 1 day ago)? Dry-run first if unsure.',
+                    confirmLabel: 'Delete orphans',
+                    danger: true,
+                  }).then((ok) => {
+                    if (!ok) return;
+                    void adminApi
+                      .productCleanup({ dryRun: false, olderThanDays: 1, orphans: true })
+                      .then((r) => setOpsMsg(`Cleanup done: ${JSON.stringify(r.deleted ?? r)}`))
+                      .catch((e: Error) => setErr(e.message));
+                  });
                 }}
               >
                 Purge orphan visitors
@@ -672,6 +674,7 @@ export function AdminProduct() {
           </section>
         </>
       )}
+      {sheet}
     </AdminPage>
   );
 }
@@ -753,49 +756,52 @@ function SimpleTable({
   pctCols?: string[];
 }) {
   if (rows.length === 0) {
-    return <p className="admin-shell__muted">No rows.</p>;
+    return <p className="admin-empty">No rows.</p>;
   }
   return (
-    <table className="admin-table admin-table--flush">
-      <thead>
-        <tr>
-          {cols.map((c) => (
-            <th key={c}>{humanizeCol(c)}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((r, i) => (
-          <tr key={i}>
-            {cols.map((c) => {
-              const raw = r[c];
-              if (pctCols.includes(c)) {
-                if (raw === '-' || raw == null || raw === '') {
-                  return <td key={c}>-</td>;
-                }
-                const n = typeof raw === 'number' ? raw : Number(raw);
-                if (Number.isFinite(n)) {
-                  // API returns percent already (e.g. 45.5), not a 0-1 fraction.
-                  const pct = Math.round(n);
-                  const tone =
-                    pct >= 50
-                      ? 'admin-badge--ok'
-                      : pct >= 20
-                        ? 'admin-badge--warn'
-                        : 'admin-badge--fail';
-                  return (
-                    <td key={c}>
-                      <span className={`admin-badge ${tone}`}>{pct}%</span>
-                    </td>
-                  );
-                }
-              }
-              return <td key={c}>{String(raw ?? '')}</td>;
-            })}
+    <>
+      <p className="admin-count">{rows.length} rows</p>
+      <table className="admin-table admin-table--flush admin-table--sticky">
+        <thead>
+          <tr>
+            {cols.map((c) => (
+              <th key={c}>{humanizeCol(c)}</th>
+            ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i}>
+              {cols.map((c) => {
+                const raw = r[c];
+                if (pctCols.includes(c)) {
+                  if (raw === '-' || raw == null || raw === '') {
+                    return <td key={c}>-</td>;
+                  }
+                  const n = typeof raw === 'number' ? raw : Number(raw);
+                  if (Number.isFinite(n)) {
+                    // API returns percent already (e.g. 45.5), not a 0-1 fraction.
+                    const pct = Math.round(n);
+                    const tone =
+                      pct >= 50
+                        ? 'admin-badge--ok'
+                        : pct >= 20
+                          ? 'admin-badge--warn'
+                          : 'admin-badge--fail';
+                    return (
+                      <td key={c}>
+                        <span className={`admin-badge ${tone}`}>{pct}%</span>
+                      </td>
+                    );
+                  }
+                }
+                return <td key={c}>{String(raw ?? '')}</td>;
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
   );
 }
 

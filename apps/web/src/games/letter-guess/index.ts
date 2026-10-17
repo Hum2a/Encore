@@ -25,6 +25,7 @@ export {
 export { LetterGuessBoards, type LetterGuessBoardsProps } from './boards.js';
 
 export {
+  useLetterGuessFlipTiming,
   useLetterGuessRowFlip,
   useLetterGuessShake,
   useLetterGuessSolvedLive,
@@ -39,6 +40,15 @@ export {
 } from './input.js';
 
 export { LetterGuessKeyboard, type LetterGuessKeyboardProps } from './keyboard.js';
+
+export {
+  CONSTRAINT_GLOSSARY,
+  classicLossFrequencyLine,
+  duoGuessHelpLine,
+  lettersThatCanRepeat,
+  readDrillBests,
+  recordDrillBest,
+} from './qol.js';
 
 export {
   loadPinnedBoardPref,

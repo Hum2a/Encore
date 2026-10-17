@@ -4,6 +4,7 @@ import {
   LETTER_GUESS_FLIP_STAGGER_MS,
   LETTER_GUESS_SHAKE_MS,
 } from './constants.js';
+import { letterGuessFlipTiming, parseLetterGuessSpeed, type LetterGuessSpeed } from './qol.js';
 
 /** Shake the draft row when the host bumps `shakeToken`. */
 export function useLetterGuessShake(shakeToken: number): boolean {
@@ -22,13 +23,21 @@ export function useLetterGuessShake(shakeToken: number): boolean {
   return shaking;
 }
 
-/** Flip animation for the newest submitted row. */
+/** Flip animation for the newest submitted row. Duration follows motion and speed. */
 export function useLetterGuessRowFlip(opts: {
   guessCount: number;
   wordLength: number;
   tileFlip: boolean;
+  durationMs?: number;
+  staggerMs?: number;
 }): number | null {
-  const { guessCount, wordLength, tileFlip } = opts;
+  const {
+    guessCount,
+    wordLength,
+    tileFlip,
+    durationMs = LETTER_GUESS_FLIP_MS,
+    staggerMs = LETTER_GUESS_FLIP_STAGGER_MS,
+  } = opts;
   const prevGuessCount = useRef(guessCount);
   const [flippingRow, setFlippingRow] = useState<number | null>(null);
 
@@ -36,22 +45,58 @@ export function useLetterGuessRowFlip(opts: {
     if (guessCount > prevGuessCount.current) {
       const row = guessCount - 1;
       prevGuessCount.current = guessCount;
-      if (!tileFlip) {
+      if (!tileFlip || durationMs <= 0) {
         setFlippingRow(null);
         return;
       }
       setFlippingRow(row);
       const timer = window.setTimeout(
         () => setFlippingRow(null),
-        LETTER_GUESS_FLIP_MS + wordLength * LETTER_GUESS_FLIP_STAGGER_MS,
+        durationMs + wordLength * staggerMs,
       );
       return () => window.clearTimeout(timer);
     }
     prevGuessCount.current = guessCount;
     return undefined;
-  }, [guessCount, tileFlip, wordLength]);
+  }, [durationMs, guessCount, staggerMs, tileFlip, wordLength]);
 
   return flippingRow;
+}
+
+function readSpeedAttr(): LetterGuessSpeed {
+  if (typeof document === 'undefined') return 'normal';
+  return parseLetterGuessSpeed(document.querySelector('[data-speed]')?.getAttribute('data-speed'));
+}
+
+/** Reduced motion shortens the flip to nothing; fast/turbo data-speed scales it. */
+export function useLetterGuessFlipTiming(): { durationMs: number; staggerMs: number } {
+  const [timing, setTiming] = useState(() =>
+    letterGuessFlipTiming({
+      reducedMotion: false,
+      speed: 'normal',
+      durationMs: LETTER_GUESS_FLIP_MS,
+      staggerMs: LETTER_GUESS_FLIP_STAGGER_MS,
+    }),
+  );
+
+  useEffect(() => {
+    const media = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    const read = () => {
+      setTiming(
+        letterGuessFlipTiming({
+          reducedMotion: media?.matches === true,
+          speed: readSpeedAttr(),
+          durationMs: LETTER_GUESS_FLIP_MS,
+          staggerMs: LETTER_GUESS_FLIP_STAGGER_MS,
+        }),
+      );
+    };
+    read();
+    media?.addEventListener?.('change', read);
+    return () => media?.removeEventListener?.('change', read);
+  }, []);
+
+  return timing;
 }
 
 function solvedBoardMask(boards: readonly { readonly solved: boolean }[]): boolean[] {

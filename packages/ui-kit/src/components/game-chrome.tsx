@@ -13,6 +13,29 @@ function formatMs(ms: number): string {
   return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
+function trapSheetTab(root: HTMLElement, event: KeyboardEvent) {
+  if (event.key !== 'Tab') return;
+  const items = [
+    ...root.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])',
+    ),
+  ];
+  if (items.length === 0) {
+    event.preventDefault();
+    return;
+  }
+  const first = items[0]!;
+  const last = items[items.length - 1]!;
+  const active = document.activeElement;
+  if (event.shiftKey && (active === first || !root.contains(active))) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && (active === last || !root.contains(active))) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
 export function Timer({ running, initialMs = 0, onTick }: TimerProps) {
   const elapsedRef = useRef(initialMs);
   const onTickRef = useRef(onTick);
@@ -243,6 +266,8 @@ export function VictorySheet({
 }: VictorySheetProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const restoreRef = useRef<HTMLElement | null>(null);
   const [email, setEmail] = useState('');
   const [saveState, setSaveState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -254,12 +279,18 @@ export function VictorySheet({
       setEmail('');
       return;
     }
+    restoreRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     (onNext ? nextRef.current : closeRef.current)?.focus();
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (sheetRef.current) trapSheetTab(sheetRef.current, e);
     };
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      restoreRef.current?.focus();
+    };
   }, [open, onClose, onNext]);
 
   const submitSave = useCallback(
@@ -283,6 +314,7 @@ export function VictorySheet({
 
   return (
     <div
+      ref={sheetRef}
       className="encore-sheet-backdrop"
       role="dialog"
       aria-modal="true"
@@ -529,13 +561,18 @@ export function ShareSheet({
   useEffect(() => {
     if (!open) return;
     setCopied(false);
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     closeRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (dialogRef.current) trapSheetTab(dialogRef.current, e);
     };
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      previous?.focus();
+    };
   }, [open, onClose]);
 
   if (!open) return null;

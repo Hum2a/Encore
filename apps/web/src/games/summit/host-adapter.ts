@@ -23,6 +23,7 @@ import {
   type PersistedState,
 } from '../../routes/host-adapters/index.js';
 import { SUMMIT_ADAPTER } from '../../routes/host-adapters/summit.js';
+import { loadLastLoss, loadRematchPuzzle } from './qol-local.js';
 
 function fromEncoded(mod: AnyGameModule, encoded: string, tier?: string): GeneratedPuzzle {
   const decoded = mod.decode(encoded) as SummitPuzzle;
@@ -81,6 +82,14 @@ export const summitHostHooks: Partial<GameHostAdapter> = {
         practiceSeed(gameId, `${day}:${token}`),
       );
       return { puzzle, solution: mod.solve(puzzle, 1)[0] ?? null };
+    }
+    if (mode === 'practice' && searchParams.get('preset') === 'rematch') {
+      const puzzle = loadRematchPuzzle();
+      if (puzzle) return { puzzle, solution: mod.solve(puzzle, 1)[0] ?? null };
+    }
+    if (mode === 'practice' && searchParams.get('preset') === 'revenge') {
+      const loss = loadLastLoss();
+      if (loss) return { puzzle: loss.puzzle, solution: mod.solve(loss.puzzle, 1)[0] ?? null };
     }
     if (
       mode === 'practice' &&

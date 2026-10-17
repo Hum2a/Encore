@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { deleteSandboxTeam, listSandboxTeams, saveSandboxTeam } from './sandbox-teams.js';
 
-const KEY = 'encore:summit:sandbox-teams:v1';
 const store = new Map<string, string>();
 
 beforeEach(() => {

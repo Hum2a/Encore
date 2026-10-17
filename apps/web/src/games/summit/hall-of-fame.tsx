@@ -147,11 +147,7 @@ export function HallOfFameParade({
             ) : null}
           </dl>
         ) : null}
-        <ol
-          className="summit-hof-parade__line"
-          aria-label="Entered the Hall of Fame"
-          role="img"
-        >
+        <ol className="summit-hof-parade__line" aria-label="Entered the Hall of Fame" role="img">
           {team.map((mon, i) => (
             <li
               key={i}
@@ -292,9 +288,12 @@ function HallOfFameInner({ game }: { game: string }) {
   const [tierFilter, setTierFilter] = useState<TierFilter>('all');
   const [flawlessOnly, setFlawlessOnly] = useState(false);
   const [sort, setSort] = useState<'newest' | 'best'>('newest');
+  const [trainerQuery, setTrainerQuery] = useState('');
   const [copied, setCopied] = useState<string | null>(null);
   const pageUrl =
-    typeof window !== 'undefined' ? `${window.location.origin}/${game}/hall-of-fame` : `/${game}/hall-of-fame`;
+    typeof window !== 'undefined'
+      ? `${window.location.origin}/${game}/hall-of-fame`
+      : `/${game}/hall-of-fame`;
 
   useEffect(() => {
     let cancelled = false;
@@ -318,8 +317,15 @@ function HallOfFameInner({ game }: { game: string }) {
     let list = (entries ?? []).filter((e) => filter === 'all' || e.challengeId === filter);
     if (tierFilter !== 'all') list = list.filter((e) => trophyTier(e.score) === tierFilter);
     if (flawlessOnly) list = list.filter(entryFlawless);
+    const q = trainerQuery.trim().toLowerCase();
+    if (q) {
+      list = list.filter((entry) => {
+        const name = latestChallenge(entry.challengeId)?.trainer.name ?? '';
+        return name.toLowerCase().includes(q);
+      });
+    }
     return sort === 'best' ? [...list].sort((a, b) => b.score - a.score) : list;
-  }, [entries, filter, tierFilter, flawlessOnly, sort]);
+  }, [entries, filter, tierFilter, flawlessOnly, sort, trainerQuery]);
   const stats = hallOfFameStats(entries ?? []);
 
   return (
@@ -371,6 +377,16 @@ function HallOfFameInner({ game }: { game: string }) {
               {copied}
             </p>
           ) : null}
+          <label className="summit-hof__search">
+            Trainer{' '}
+            <input
+              className="encore-focus-ring"
+              type="search"
+              value={trainerQuery}
+              placeholder="Search by trainer name"
+              onChange={(e) => setTrainerQuery(e.target.value)}
+            />
+          </label>
           <div className="summit-hof__controls">
             <div className="summit-hof__filters" role="group" aria-label="Show">
               {['all', ...challengeIds].map((id) => (

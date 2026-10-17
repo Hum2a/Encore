@@ -9,6 +9,8 @@ import { prefetchSummitEngine, supportsBattleEngine } from './engine.js';
 import { prefetchSummitEngineWhenIdle } from './prefetch-engine.js';
 import { useSkin } from './slots/registry.js';
 import { SummitCredits } from './summit-credits.js';
+import { loadPinnedChallenge, savePinnedChallenge, useSummitQolPrefs } from './qol-local.js';
+import { monthlyWrapFromKeys, seasonalHubClass } from './qol-wave.js';
 import { formatCountdown, nextUtcMidnight } from './summit-helpers.js';
 import { useSummitPrefs } from '../../lib/game-prefs.js';
 import { getProgressEpoch, subscribeProgressEpoch } from '../../lib/progress-sync.js';
@@ -71,6 +73,9 @@ export function SummitHub(props: SummitHubProps) {
   const { slots } = useSkin();
   const { trainer, location, playState, gameId } = props;
   const { prefs } = useSummitPrefs();
+  const qol = useSummitQolPrefs();
+  const [pinned, setPinned] = useState<string | null>(() => loadPinnedChallenge());
+  const [finishedOpen, setFinishedOpen] = useState(false);
   const today = utcTodayIso();
   const liveToday = challengesOnDay(today);
   const [playRows, setPlayRows] = useState<ReadonlyArray<{ key: string; value: unknown }>>([]);
@@ -95,6 +100,14 @@ export function SummitHub(props: SummitHubProps) {
     return () => clearInterval(timer);
   }, []);
 
+  const monthPrefix = today.slice(0, 7);
+  const monthWrap = useMemo(() => {
+    const rows = playRows.map((row) => {
+      const state = (row.value as { playState?: { outcome?: string | null } } | null)?.playState;
+      return { key: row.key, outcome: state?.outcome ?? null };
+    });
+    return monthlyWrapFromKeys(rows, monthPrefix);
+  }, [playRows, monthPrefix]);
   const dashboard = useMemo(
     () =>
       sortTodayDashboardEntries(
@@ -114,14 +127,13 @@ export function SummitHub(props: SummitHubProps) {
   const next = nextUtcMidnight(now);
   const localTime = next.at.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
   const canRun = supportsBattleEngine();
-  const tierLabel =
-    prefs.tier === 'easy' ? 'Easy' : prefs.tier === 'hard' ? 'Hard' : 'Medium';
+  const tierLabel = prefs.tier === 'easy' ? 'Easy' : prefs.tier === 'hard' ? 'Hard' : 'Medium';
   useEffect(() => {
     if (canRun) prefetchSummitEngineWhenIdle();
   }, [canRun]);
 
   return (
-    <div className="summit-hub">
+    <div className={`summit-hub ${seasonalHubClass(now.getUTCMonth() + 1)}`}>
       {liveToday.length > 0 ? (
         <section className="summit-hub__dashboard" aria-labelledby="summit-hub-dashboard-title">
           <h2 className="summit-hub__dashboard-title" id="summit-hub-dashboard-title">
@@ -131,43 +143,77 @@ export function SummitHub(props: SummitHubProps) {
             Every challenge running today at {tierLabel} difficulty. Change tier in Settings or with
             the picker above the battle.
           </p>
+          <section className="summit-month-wrap" aria-label="This month on this device">
+            <h3 className="summit-month-wrap__title">This month</h3>
+            <p>
+              {monthWrap.battles} finished battles, {monthWrap.wins} wins, {monthWrap.losses}{' '}
+              losses. Local counts only. No extra score.
+            </p>
+          </section>
           <ul className="summit-hub__challenges">
-            {dashboard.map((c) => (
-              <li key={c.id}>
-                <Link
-                  className={`summit-hub__challenge encore-focus-ring${
-                    c.id === gameId ? ' summit-hub__challenge--current' : ''
-                  }`}
-                  to={`/${c.id}`}
-                  style={
-                    c.tint
-                      ? ({ '--summit-hub-tint': c.tint } as CSSProperties)
-                      : undefined
-                  }
-                  aria-current={c.id === gameId ? 'page' : undefined}
+            {[...dashboard]
+              .sort((a, b) => Number(b.id === pinned) - Number(a.id === pinned))
+              .filter((c) => c.status !== 'done' || finishedOpen || c.id === pinned)
+              .map((c) => (
+                <li
+                  key={c.id}
+                  className={c.id === pinned ? 'summit-hub__challenge-wrap--pinned' : undefined}
                 >
-                  <span className="summit-hub__challenge-head">
-                    <strong>{c.name}</strong>
-                    <span
-                      className={`summit-hub__challenge-status summit-hub__challenge-status--${c.status}`}
-                    >
-                      {TODAY_DASHBOARD_LABEL[c.status]}
+                  <Link
+                    className={`summit-hub__challenge encore-focus-ring${
+                      c.id === gameId ? ' summit-hub__challenge--current' : ''
+                    }`}
+                    to={`/${c.id}`}
+                    style={c.tint ? ({ '--summit-hub-tint': c.tint } as CSSProperties) : undefined}
+                    aria-current={c.id === gameId ? 'page' : undefined}
+                  >
+                    <span className="summit-hub__challenge-head">
+                      <strong>{c.name}</strong>
+                      <span
+                        className={`summit-hub__challenge-status summit-hub__challenge-status--${c.status}`}
+                      >
+                        {TODAY_DASHBOARD_LABEL[c.status]}
+                      </span>
                     </span>
-                  </span>
-                  {c.glance.length > 0 ? (
-                    <ul className="summit-rule-glance summit-rule-glance--compact" aria-label="Rules">
-                      {c.glance.map((tag) => (
-                        <li key={tag} className="summit-rule-chip">
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                  <span>{c.blurb}</span>
-                </Link>
-              </li>
-            ))}
+                    {c.glance.length > 0 ? (
+                      <ul
+                        className="summit-rule-glance summit-rule-glance--compact"
+                        aria-label="Rules"
+                      >
+                        {c.glance.map((tag) => (
+                          <li key={tag} className="summit-rule-chip">
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                    <span>{c.blurb}</span>
+                  </Link>
+                  <button
+                    type="button"
+                    className="summit-link-button encore-focus-ring"
+                    aria-pressed={c.id === pinned}
+                    onClick={() => {
+                      const next = c.id === pinned ? null : c.id;
+                      savePinnedChallenge(next);
+                      setPinned(next);
+                    }}
+                  >
+                    {c.id === pinned ? 'Pinned: I will play this first' : 'I will play this first'}
+                  </button>
+                </li>
+              ))}
           </ul>
+          {dashboard.some((c) => c.status === 'done') ? (
+            <button
+              type="button"
+              className="summit-button summit-button--quiet encore-focus-ring"
+              aria-expanded={finishedOpen}
+              onClick={() => setFinishedOpen((open) => !open)}
+            >
+              {finishedOpen ? 'Hide finished challenges' : 'Show finished challenges'}
+            </button>
+          ) : null}
         </section>
       ) : null}
       <section
@@ -186,6 +232,27 @@ export function SummitHub(props: SummitHubProps) {
           line={trainer.lines.intro}
         />
         <p className="summit-hub__blurb">{location.blurb}</p>
+        <fieldset className="summit-hub__layout">
+          <legend>Battle layout</legend>
+          <label>
+            <input
+              type="radio"
+              name="summit-density"
+              checked={qol.prefs.battleDensity === 'comfortable'}
+              onChange={() => qol.update({ battleDensity: 'comfortable' })}
+            />{' '}
+            Comfortable
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="summit-density"
+              checked={qol.prefs.battleDensity === 'compact'}
+              onChange={() => qol.update({ battleDensity: 'compact' })}
+            />{' '}
+            Compact
+          </label>
+        </fieldset>
         {currentChallenge ? <RulesetGlance challenge={currentChallenge} /> : null}
         {currentChallenge ? <RuleCardList challenge={currentChallenge} /> : null}
         {props.lineup ? (

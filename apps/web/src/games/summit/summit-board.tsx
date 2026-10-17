@@ -57,7 +57,9 @@ import { SummitSkinProvider } from './slots/index.js';
 import { useSkin } from './slots/registry.js';
 import { topPercent } from './leaderboard-helpers.js';
 import { TodayStatsPanel } from './today-stats.js';
-import { lockMessage, SUMMIT_HOW_TO, summitBattleEndProps } from './summit-helpers.js';
+import { loadLockDeviceHint, rememberLastLoss, rememberRematchPuzzle } from './qol-local.js';
+import { lockCopy, outcomeStingDelayMs, REMATCH_SEED_COPY, resultVoiceLine } from './qol-wave.js';
+import { SUMMIT_HOW_TO, summitBattleEndProps } from './summit-helpers.js';
 import { SummitHub } from './summit-hub.js';
 import { useBattle } from './use-battle.js';
 import { useBattleFeedback } from './use-battle-feedback.js';
@@ -267,8 +269,32 @@ function SummitBoardInner(props: GameBoardProps) {
     const key = `${gameId}:${date ?? 'x'}:${playState.turns.length}:${playState.outcome}`;
     if (stingKey.current === key) return;
     stingKey.current = key;
-    playOutcomeSting(playState.outcome, prefs);
-  }, [resultOpen, playState.phase, playState.outcome, playState.turns.length, gameId, date, prefs]);
+    const voice = resultVoiceLine(playState.outcome, context.trainer.name, playState.forfeited);
+    const timer = window.setTimeout(
+      () => playOutcomeSting(playState.outcome!, prefs),
+      outcomeStingDelayMs(voice),
+    );
+    return () => window.clearTimeout(timer);
+  }, [
+    resultOpen,
+    playState.phase,
+    playState.outcome,
+    playState.forfeited,
+    playState.turns.length,
+    gameId,
+    date,
+    prefs,
+    context.trainer.name,
+  ]);
+
+  useEffect(() => {
+    if (playState.phase !== 'over' || playState.outcome !== 'lost') return;
+    rememberLastLoss({
+      puzzle: playState.puzzle,
+      trainerName: context.trainer.name,
+      foeSetIds: context.trainer.team.map((set) => set.id),
+    });
+  }, [playState.phase, playState.outcome, playState.puzzle, context.trainer]);
 
   const result = resultFromState(playState);
   const score = result ? battleScore(result) : null;
@@ -415,7 +441,7 @@ function SummitBoardInner(props: GameBoardProps) {
         {challengeBanner}
         {battle.readOnly ? (
           <p className="summit-notice" role="status">
-            {lockMessage(battle.lock)}
+            {lockCopy(battle.lock, loadLockDeviceHint())}
           </p>
         ) : null}
         <GauntletBreak
@@ -493,7 +519,7 @@ function SummitBoardInner(props: GameBoardProps) {
         ) : null}
         {battle.readOnly ? (
           <p className="summit-notice" role="status">
-            {lockMessage(battle.lock)}
+            {lockCopy(battle.lock, loadLockDeviceHint())}
           </p>
         ) : null}
         <PreBattle
@@ -697,6 +723,19 @@ function SummitBoardInner(props: GameBoardProps) {
               onUndo: () => {
                 setResultOpen(false);
                 void battle.undo();
+              },
+            }
+          : {})}
+        {...(practice
+          ? {
+              rematchNote: REMATCH_SEED_COPY,
+              onRematch: () => {
+                rememberRematchPuzzle(playState.puzzle);
+                setResultOpen(false);
+                const token = crypto.randomUUID();
+                navigate(`/${gameId}/practice?preset=rematch&token=${encodeURIComponent(token)}`, {
+                  replace: true,
+                });
               },
             }
           : {})}

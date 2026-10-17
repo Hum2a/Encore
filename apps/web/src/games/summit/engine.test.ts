@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 const reloadForStaleChunk = vi.fn(() => true);
 vi.mock('../registry.js', () => ({ reloadForStaleChunk }));
 
-const { recoverEngineFault } = await import('./engine.js');
+const { recoverEngineFault, retrySummitEngineModule } = await import('./engine.js');
 
 afterEach(() => {
   vi.clearAllMocks();
@@ -11,8 +11,12 @@ afterEach(() => {
 });
 
 describe('recoverEngineFault', () => {
-  it('reloads once when the engine script never loaded', () => {
-    expect(recoverEngineFault('engine_unavailable')).toBe(true);
+  it('clears the warm module without a full reload on the first fault', () => {
+    expect(recoverEngineFault('engine_unavailable')).toBe(false);
+    expect(reloadForStaleChunk).not.toHaveBeenCalled();
+    expect(retrySummitEngineModule()).toBe('module');
+    expect(reloadForStaleChunk).not.toHaveBeenCalled();
+    expect(retrySummitEngineModule()).toBe('page');
     expect(reloadForStaleChunk).toHaveBeenCalledTimes(1);
   });
 

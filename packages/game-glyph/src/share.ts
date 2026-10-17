@@ -6,17 +6,42 @@ const SHARE_SQUARE: Record<GlyphMark, string> = {
   absent: '⬛',
 };
 
+/**
+ * Scaffold locks render as the letter itself so the share grid stays readable.
+ * Display only: does not change answers or generator version.
+ */
+function shareCell(mark: GlyphMark, revealed: string | undefined): string {
+  if (revealed) return revealed;
+  return SHARE_SQUARE[mark];
+}
+
 export function glyphShareGrid(state: GlyphPlayState): string {
-  return state.boards
-    .map((board) => board.marks.map((row) => row.map((m) => SHARE_SQUARE[m]).join('')).join('\n'))
+  const revealed = state.puzzle.revealed;
+  const grid = state.boards
+    .map((board) =>
+      board.marks
+        .map((row) => row.map((m, i) => shareCell(m, revealed?.[i] || undefined)).join(''))
+        .join('\n'),
+    )
     .join('\n\n');
+  const summary = glyphMultiBoardShareLine(state);
+  return summary ? `${grid}\n${summary}` : grid;
+}
+
+/** Multi-board only: board count and guess count on one line. */
+export function glyphMultiBoardShareLine(state: GlyphPlayState): string | undefined {
+  const boards = state.puzzle.boardCount;
+  if (boards < 2) return undefined;
+  const n = state.guesses.length;
+  return `${boards} boards, ${n} ${n === 1 ? 'guess' : 'guesses'}`;
 }
 
 /**
  * Constraint sibling: share must never list unused (or any) constraint labels.
  * Grid + score only - remaining facts stay private to the run.
  */
-export function glyphShareIncludesConstraints(_state: GlyphPlayState): false {
+export function glyphShareIncludesConstraints(state: GlyphPlayState): false {
+  void state.guesses;
   return false;
 }
 
