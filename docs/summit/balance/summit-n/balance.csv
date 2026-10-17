@@ -1,0 +1,7 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-04-06,greedy,40,7,33,0,0.175,12.6,darmanitan swanna klinklang hydreigon druddigon scolipede
+2028-04-06,heuristic,40,15,25,0,0.375,15.6,darmanitan swanna klinklang hydreigon druddigon scolipede
+2028-04-11,greedy,40,14,26,0,0.350,14.6,basculin cryogonal landorus victini musharna garbodor
+2028-04-11,heuristic,40,32,8,0,0.800,14.2,basculin cryogonal landorus victini musharna garbodor
+2028-04-16,greedy,40,24,16,0,0.600,11.9,haxorus galvantula emboar tornadus amoonguss garbodor
+2028-04-16,heuristic,40,6,34,0,0.150,16.3,haxorus galvantula emboar tornadus amoonguss garbodor

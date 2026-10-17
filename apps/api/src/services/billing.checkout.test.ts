@@ -1,30 +1,52 @@
-import { describe, expect, it, vi } from 'vitest';
-import { TRIAL_DAYS } from '../lib/stripe.js';
-
-describe('Premium Checkout session shape', () => {
-  it('requests a 7-day trial on subscription_data', async () => {
-    const create = vi.fn().mockResolvedValue({ url: 'https://checkout.test' });
-    const args = {
-      mode: 'subscription',
-      customer: 'cus_test',
-      client_reference_id: 'user-1',
-      success_url: 'https://encore.casa/premium?checkout=success',
-      cancel_url: 'https://encore.casa/premium?checkout=cancel',
-      line_items: [{ price: 'price_test', quantity: 1 }],
-      subscription_data: {
-        trial_period_days: TRIAL_DAYS,
-        metadata: { userId: 'user-1' },
-      },
-      metadata: { userId: 'user-1' },
-    };
-    await create(args);
-    expect(create).toHaveBeenCalledWith(
-      expect.objectContaining({
-        mode: 'subscription',
-        subscription_data: expect.objectContaining({ trial_period_days: 7 }),
-      }),
+import { describe, expect, it } from 'vitest';
+import type Stripe from 'stripe';
+import { blocksNewCheckout, checkoutParams, publicOffer } from './billing-checkout.js';
+const input = {
+  customerId: 'cus_test',
+  userId: 'user-1',
+  priceId: 'price_test',
+  origin: 'https://encore.casa',
+  trialEligible: true,
+};
+describe('Premium Checkout', () => {
+  it('adds a trial only for eligible accounts and uses a verifiable return URL', () => {
+    const params = checkoutParams(input);
+    expect(params.subscription_data?.trial_period_days).toBe(7);
+    expect(params.payment_method_collection).toBe('always');
+    expect(params.success_url).toContain('session_id={CHECKOUT_SESSION_ID}');
+    expect(params).not.toHaveProperty('payment_method_types');
+    expect(checkoutParams({ ...input, trialEligible: false }).subscription_data).not.toHaveProperty(
+      'trial_period_days',
     );
-    // Guardrail: never hardcode payment_method_types (dynamic PMs).
-    expect(args).not.toHaveProperty('payment_method_types');
+  });
+  it('prevents duplicate subscriptions even when payment is incomplete or paused', () => {
+    for (const status of [
+      'active',
+      'trialing',
+      'past_due',
+      'unpaid',
+      'incomplete',
+      'paused',
+    ] as const)
+      expect(blocksNewCheckout(status)).toBe(true);
+    expect(blocksNewCheckout('canceled')).toBe(false);
+    expect(blocksNewCheckout('incomplete_expired')).toBe(false);
+  });
+  it('publishes the configured Stripe price and rejects unsupported billing schedules', () => {
+    const price = {
+      active: true,
+      type: 'recurring',
+      unit_amount: 199,
+      currency: 'gbp',
+      recurring: { interval: 'month', interval_count: 1, usage_type: 'licensed' },
+    } as Stripe.Price;
+    expect(publicOffer(price)).toMatchObject({
+      trialDays: 7,
+      monthly: { amount: 199, currency: 'gbp' },
+    });
+    expect(() => publicOffer({ ...price, active: false })).toThrow();
+    expect(() =>
+      publicOffer({ ...price, recurring: { ...price.recurring!, interval: 'year' } }),
+    ).toThrow();
   });
 });

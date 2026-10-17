@@ -1,0 +1,641 @@
+# id: gen8-galar | ruleset: gen8 | version: 1 | name: Galar League
+
+# tags: special, gen8
+Alcremie @ Life Orb
+Ability: Sweet Veil
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Dazzling Gleam
+- Draining Kiss
+- Energy Ball
+- Calm Mind
+
+# tags: support, gen8
+Appletun @ Leftovers
+Ability: Ripen
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Energy Ball
+- Dragon Pulse
+- Apple Acid
+- Growth
+
+# tags: support, gen8
+Arctovish @ Leftovers
+Ability: Water Absorb
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Fishious Rend
+- Liquidation
+- Waterfall
+- Icicle Crash
+
+# tags: support, gen8
+Arctozolt @ Leftovers
+Ability: Volt Absorb
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Bolt Beak
+- Wild Charge
+- Thunder Punch
+- Icicle Crash
+
+# tags: special, gen8
+Articuno-Galar @ Life Orb
+Ability: Competitive
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Dream Eater
+- Freezing Glare
+- Psychic
+- Calm Mind
+
+# tags: physical, gen8
+Barraskewda @ Choice Scarf
+Ability: Swift Swim
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Liquidation
+- Close Combat
+- Waterfall
+- Double-Edge
+
+# tags: special, gen8
+Boltund @ Choice Scarf
+Ability: Strong Jaw
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Discharge
+- Rising Voltage
+- Volt Switch
+
+# tags: special, gen8
+Calyrex @ Life Orb
+Ability: Unnerve
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Leaf Storm
+- Energy Ball
+- Psychic
+- Calm Mind
+
+# tags: physical, gen8
+Centiskorch @ Life Orb
+Ability: Flash Fire
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Fire Lash
+- Leech Life
+- Lunge
+- Coil
+
+# tags: physical, gen8
+Cinderace @ Life Orb
+Ability: Libero
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Pyro Ball
+- Double-Edge
+- Fire Punch
+- Bulk Up
+
+# tags: support, gen8
+Coalossal @ Leftovers
+Ability: Flash Fire
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Burn Up
+- Overheat
+- Fire Blast
+- Flamethrower
+
+# tags: support, gen8
+Copperajah @ Leftovers
+Ability: Sheer Force
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Steel Roller
+- Iron Head
+- Superpower
+- Double-Edge
+
+# tags: physical, gen8
+Corviknight @ Life Orb
+Ability: Pressure
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Drill Peck
+- Iron Head
+- Pluck
+- Bulk Up
+
+# tags: special, gen8
+Cramorant @ Choice Specs
+Ability: Gulp Missile
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hydro Pump
+- Surf
+- Scald
+- Hurricane
+
+# tags: special, gen8
+Cursola @ Life Orb
+Ability: Weak Armor
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Hex
+- Hydro Pump
+- Earth Power
+- Calm Mind
+
+# tags: physical, gen8
+Darmanitan-Galar @ Life Orb
+Ability: Gorilla Tactics
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Flare Blitz
+- Ice Punch
+- Icicle Crash
+- Bulk Up
+
+# tags: physical, gen8
+Dracovish @ Choice Band
+Ability: Strong Jaw
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Fishious Rend
+- Liquidation
+- Waterfall
+- Earthquake
+
+# tags: physical, gen8
+Dracozolt @ Choice Band
+Ability: Volt Absorb
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Bolt Beak
+- Wild Charge
+- Dragon Claw
+- Thunder Punch
+
+# tags: physical, gen8
+Dragapult @ Life Orb
+Ability: Infiltrator
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Double-Edge
+- Breaking Swipe
+- Dragon Rush
+- Dragon Dance
+
+# tags: physical, gen8
+Drednaw @ Life Orb
+Ability: Strong Jaw
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Liquidation
+- Stone Edge
+- Superpower
+- Swords Dance
+
+# tags: physical, gen8
+Dubwool @ Life Orb
+Ability: Bulletproof
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Body Slam
+- Mega Kick
+- Facade
+- Swords Dance
+
+# tags: special, gen8
+Duraludon @ Choice Specs
+Ability: Light Metal
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Steel Beam
+- Draco Meteor
+- Dragon Pulse
+- Flash Cannon
+
+# tags: support, gen8
+Eiscue @ Leftovers
+Ability: Ice Face
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Head Smash
+- Double-Edge
+- Ice Punch
+- Icicle Crash
+
+# tags: support, gen8
+Eldegoss @ Leftovers
+Ability: Regenerator
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Energy Ball
+- Giga Drain
+- Magical Leaf
+- Growth
+
+# tags: special, gen8
+Eternatus @ Choice Scarf
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Draco Meteor
+- Dynamax Cannon
+- Sludge Wave
+- Sludge Bomb
+
+# tags: physical, gen8
+Falinks @ Life Orb
+Ability: Battle Armor
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Superpower
+- Brick Break
+- Megahorn
+- Swords Dance
+
+# tags: physical, gen8
+Flapple @ Life Orb
+Ability: Ripen
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Seed Bomb
+- Grassy Glide
+- Dragon Rush
+- Dragon Dance
+
+# tags: special, gen8
+Frosmoth @ Life Orb
+Ability: Shield Dust
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Ice Beam
+- Aurora Beam
+- Blizzard
+- Quiver Dance
+
+# tags: support, gen8
+Glastrier @ Leftovers
+Ability: Chilling Neigh
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Superpower
+- Double-Edge
+- Icicle Crash
+- Swords Dance
+
+# tags: support, gen8
+Grapploct @ Leftovers
+Ability: Technician
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Superpower
+- Brick Break
+- Drain Punch
+- Bulk Up
+
+# tags: support, gen8
+Greedent @ Leftovers
+Ability: Cheek Pouch
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Superpower
+- Facade
+- Covet
+- Swords Dance
+
+# tags: physical, gen8
+Grimmsnarl @ Life Orb
+Ability: Prankster
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Darkest Lariat
+- Sucker Punch
+- Crunch
+- Bulk Up
+
+# tags: special, gen8
+Hatterene @ Life Orb
+Ability: Magic Bounce
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Misty Explosion
+- Psychic
+- Dazzling Gleam
+- Calm Mind
+
+# tags: special, gen8
+Indeedee @ Life Orb
+Ability: Inner Focus
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hyper Voice
+- Psychic
+- Expanding Force
+- Calm Mind
+
+# tags: special, gen8
+Inteleon @ Choice Scarf
+Ability: Torrent
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hydro Pump
+- Surf
+- Scald
+- Snipe Shot
+
+# tags: special, gen8
+Moltres-Galar @ Life Orb
+Ability: Berserk
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Dark Pulse
+- Hurricane
+- Air Slash
+- Nasty Plot
+
+# tags: physical, gen8
+Morpeko @ Choice Band
+Ability: Hunger Switch
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Aura Wheel
+- Foul Play
+- Wild Charge
+- Crunch
+
+# tags: special, gen8
+Mr. Rime @ Life Orb
+Ability: Tangled Feet
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Dream Eater
+- Ice Beam
+- Psychic
+- Nasty Plot
+
+# tags: physical, gen8
+Obstagoon @ Life Orb
+Ability: Reckless
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Body Slam
+- Close Combat
+- Throat Chop
+- Bulk Up
+
+# tags: special, gen8
+Orbeetle @ Life Orb
+Ability: Swarm
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Bug Buzz
+- Psychic
+- Expanding Force
+- Calm Mind
+
+# tags: support, gen8
+Perrserker @ Leftovers
+Ability: Tough Claws
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Iron Head
+- Double-Edge
+- Gunk Shot
+- Swords Dance
+
+# tags: support, gen8
+Pincurchin @ Leftovers
+Ability: Lightning Rod
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Zing Zap
+- Spark
+- Liquidation
+- Sucker Punch
+
+# tags: special, gen8
+Polteageist @ Life Orb
+Ability: Weak Armor
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Hex
+- Psychic
+- Dark Pulse
+- Nasty Plot
+
+# tags: physical, gen8
+Rapidash-Galar @ Life Orb
+Ability: Run Away
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Double-Edge
+- Psycho Cut
+- Megahorn
+- Swords Dance
+
+# tags: special, gen8
+Regidrago @ Choice Specs
+Ability: Dragon's Maw
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Dragon Energy
+- Draco Meteor
+- Dragon Pulse
+- Dragon Breath
+
+# tags: special, gen8
+Regieleki @ Choice Scarf
+Ability: Transistor
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Zap Cannon
+- Rising Voltage
+- Volt Switch
+
+# tags: physical, gen8
+Rillaboom @ Life Orb
+Ability: Overgrow
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Wood Hammer
+- Drum Beating
+- Superpower
+- Swords Dance
+
+# tags: support, gen8
+Runerigus @ Leftovers
+Ability: Wandering Spirit
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Earthquake
+- Poltergeist
+- Shadow Claw
+- Bulldoze
+
+# tags: physical, gen8
+Sandaconda @ Life Orb
+Ability: Sand Spit
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- High Horsepower
+- Drill Run
+- Bulldoze
+- Coil
+
+# tags: physical, gen8
+Sirfetch’d @ Life Orb
+Ability: Steadfast
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Superpower
+- Solar Blade
+- Brave Bird
+- Swords Dance
+
+# tags: support, gen8
+Slowbro-Galar @ Black Sludge
+Ability: Regenerator
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Sludge Wave
+- Psychic
+- Shell Side Arm
+- Nasty Plot
+
+# tags: support, gen8
+Slowking-Galar @ Black Sludge
+Ability: Regenerator
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Sludge Wave
+- Psychic
+- Sludge Bomb
+- Nasty Plot
+
+# tags: special, gen8
+Spectrier @ Life Orb
+Ability: Grim Neigh
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hex
+- Uproar
+- Dark Pulse
+- Nasty Plot
+
+# tags: physical, gen8
+Stonjourner @ Choice Band
+Ability: Power Spot
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Stone Edge
+- Superpower
+- Earthquake
+- Rock Slide
+
+# tags: support, gen8
+Stunfisk-Galar @ Leftovers
+Ability: Mimicry
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Earthquake
+- Stomping Tantrum
+- Bulldoze
+- Foul Play
+
+# tags: special, gen8
+Thievul @ Life Orb
+Ability: Unburden
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psychic
+- Shadow Ball
+- Snarl
+- Nasty Plot
+
+# tags: special, gen8
+Toxtricity @ Choice Specs
+Ability: Punk Rock
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Boomburst
+- Sludge Wave
+- Sludge Bomb
+- Thunderbolt
+
+# tags: physical, gen8
+Urshifu @ Life Orb
+Ability: Unseen Fist
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Foul Play
+- Darkest Lariat
+- Bulk Up
+
+# tags: physical, gen8
+Urshifu-Rapid-Strike @ Life Orb
+Ability: Unseen Fist
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Liquidation
+- Body Press
+- Bulk Up
+
+# tags: support, gen8
+Weezing-Galar @ Black Sludge
+Ability: Neutralizing Gas
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Play Rough
+- Facade
+- Headbutt
+- Assurance
+
+# tags: physical, gen8
+Zacian @ Life Orb
+Ability: Intrepid Sword
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Close Combat
+- Play Rough
+- Sacred Sword
+- Swords Dance
+
+# tags: physical, gen8
+Zamazenta @ Choice Scarf
+Ability: Dauntless Shield
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Close Combat
+- Revenge
+- Psychic Fangs
+- Wild Charge
+
+# tags: physical, gen8
+Zapdos-Galar @ Life Orb
+Ability: Defiant
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Brave Bird
+- Thunderous Kick
+- Bulk Up
+
+# tags: physical, gen8
+Zarude @ Life Orb
+Ability: Leaf Guard
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Power Whip
+- Darkest Lariat
+- Close Combat
+- Bulk Up

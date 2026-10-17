@@ -1,0 +1,143 @@
+.admin-set-builder__modes,
+.admin-set-builder__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.admin-set-builder__modes {
+  margin: 0.75rem 0;
+}
+
+.admin-set-builder__hits,
+.admin-set-builder__cart {
+  list-style: none;
+  margin: 0.5rem 0 1rem;
+  padding: 0;
+}
+
+.admin-set-builder__hits {
+  max-height: 16rem;
+  overflow: auto;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+}
+
+.admin-set-builder__hit,
+.admin-set-builder__cart li,
+.admin-set-builder__smogon {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--encore-border);
+  background: var(--encore-surface);
+}
+
+.admin-set-builder__hit {
+  display: block;
+  width: 100%;
+  text-align: left;
+  min-height: 44px;
+  border: 0;
+  border-bottom: 1px solid var(--encore-border);
+  border-radius: 0;
+  color: var(--encore-text);
+  cursor: pointer;
+}
+
+.admin-set-builder__hit--on {
+  background: color-mix(in srgb, var(--encore-accent) 12%, var(--encore-surface));
+}
+
+.admin-set-builder__panel {
+  margin: 0.5rem 0 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+}
+
+.admin-set-builder__panel h2,
+.admin-set-builder__draft h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--encore-font-display);
+  font-size: 1.15rem;
+}
+
+.admin-set-builder__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem;
+}
+
+.admin-set-builder label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.95rem;
+}
+
+.admin-set-builder select,
+.admin-set-builder input,
+.admin-set-builder textarea {
+  min-height: 44px;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-bg);
+  color: var(--encore-text);
+}
+
+.admin-set-builder textarea {
+  width: 100%;
+  min-height: 8rem;
+}
+
+.admin-set-builder__moves,
+.admin-set-builder__evs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+  border: 0;
+  padding: 0;
+}
+
+.admin-set-builder__problems {
+  margin: 0.5rem 0;
+  color: var(--encore-danger, #9b2c2c);
+}
+
+.admin-set-builder pre {
+  white-space: pre-wrap;
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.admin-set-builder .admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+.admin-set-builder .admin-set-builder__check {
+  flex-direction: row;
+  align-items: center;
+}
+.admin-set-builder__check input {
+  min-height: 0;
+}
+.admin-set-builder__cart > li > .admin-btn {
+  margin: 0.5rem 0.5rem 0 0;
+}
+.admin-set-builder__cart .admin-set-builder__grid {
+  margin-top: 0.75rem;
+}
+.admin-set-builder__grid > label {
+  min-width: 0;
+}
+.admin-set-builder input,
+.admin-set-builder select {
+  max-width: 100%;
+}

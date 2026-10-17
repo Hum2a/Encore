@@ -1,0 +1,53 @@
+Stonjourner @ Choice Band
+Ability: Power Spot
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Stone Edge
+- Superpower
+- Earthquake
+- Rock Slide
+
+Coalossal @ Leftovers
+Ability: Flash Fire
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Burn Up
+- Overheat
+- Fire Blast
+- Flamethrower
+
+Drednaw @ Life Orb
+Ability: Strong Jaw
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Liquidation
+- Stone Edge
+- Superpower
+- Swords Dance
+
+Eiscue @ Leftovers
+Ability: Ice Face
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Head Smash
+- Double-Edge
+- Ice Punch
+- Icicle Crash
+
+Sandaconda @ Life Orb
+Ability: Sand Spit
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- High Horsepower
+- Drill Run
+- Bulldoze
+- Coil
+
+Runerigus @ Leftovers
+Ability: Wandering Spirit
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Earthquake
+- Poltergeist
+- Shadow Claw
+- Bulldoze

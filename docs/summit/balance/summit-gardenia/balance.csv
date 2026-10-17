@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-06-15,greedy,40,40,0,0,1.000,10.4,swampert typhlosion charizard abomasnow latios jirachi
+2027-06-15,heuristic,40,28,12,0,0.700,16.3,swampert typhlosion charizard abomasnow latios jirachi
+2027-06-23,greedy,40,40,0,0,1.000,11.2,flygon tentacruel mamoswine shaymin raikou bronzong
+2027-06-23,heuristic,40,38,2,0,0.950,22.7,flygon tentacruel mamoswine shaymin raikou bronzong

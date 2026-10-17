@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-05-06,greedy,40,5,35,0,0.125,15.8,talonflame greninja diggersby noivern aegislash sylveon
+2028-05-06,heuristic,40,6,34,0,0.150,15.8,talonflame greninja diggersby noivern aegislash sylveon
+2028-05-12,greedy,40,7,33,0,0.175,16.3,furfrou goodra chesnaught heliolisk aegislash greninja
+2028-05-12,heuristic,40,23,17,0,0.575,15.8,furfrou goodra chesnaught heliolisk aegislash greninja

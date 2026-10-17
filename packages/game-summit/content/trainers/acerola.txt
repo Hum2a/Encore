@@ -1,0 +1,53 @@
+Mimikyu @ Life Orb
+Ability: Disguise
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Wood Hammer
+- Shadow Claw
+- Shadow Sneak
+- Swords Dance
+
+Decidueye @ Life Orb
+Ability: Overgrow
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Seed Bomb
+- Spirit Shackle
+- Brave Bird
+- Swords Dance
+
+Dhelmise @ Leftovers
+Ability: Steelworker
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Shadow Claw
+- Earthquake
+- Anchor Shot
+- Swords Dance
+
+Lunala @ Life Orb
+Ability: Shadow Shield
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Moongeist Beam
+- Psychic
+- Psyshock
+- Calm Mind
+
+Palossand @ Leftovers
+Ability: Water Compaction
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Earth Power
+- Shadow Ball
+- Energy Ball
+- Psychic
+
+Marowak-Alola @ Leftovers
+Ability: Cursed Body
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Shadow Bone
+- Fire Punch
+- Double-Edge
+- Swords Dance

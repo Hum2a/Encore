@@ -120,6 +120,11 @@ export async function exportIdentityBundle(pool: Pool, userId: string) {
           [email],
         )
       : { rows: [] };
+    const { rows: feedbackTickets } = await q(
+      `SELECT ticket_number, kind, status, body, diagnostics, created_at
+       FROM contact_submissions WHERE user_id = $1 ORDER BY created_at DESC`,
+      [userId],
+    );
     const analytics = await exportUserAnalytics(pool, userId);
     const { rows: catalogue } = await q(
       `SELECT game_id, catalog_version, progress, updated_at
@@ -150,6 +155,7 @@ export async function exportIdentityBundle(pool: Pool, userId: string) {
       streaks,
       summitBattles: battles,
       emailEvents: emails,
+      feedbackTickets,
       analytics,
       catalogueProgress: catalogue,
       playStateKeys: playStates.map((r) => ({
@@ -184,6 +190,7 @@ export async function hardPurgeUser(pool: Pool, userId: string, env?: ApiEnv): P
     await q(`UPDATE plays SET user_id = NULL WHERE user_id = $1`, [userId]);
     await q(`UPDATE battle_results SET user_id = NULL WHERE user_id = $1`, [userId]);
     await q(`UPDATE streaks SET user_id = NULL WHERE user_id = $1`, [userId]);
+    await q(`DELETE FROM contact_submissions WHERE user_id = $1`, [userId]);
     await q(`UPDATE sessions SET user_id = NULL WHERE user_id = $1`, [userId]);
     await q(`DELETE FROM auth_session WHERE user_id = $1`, [userId]);
     await q(`DELETE FROM auth_account WHERE user_id = $1`, [userId]);

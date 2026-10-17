@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-03-07,greedy,40,26,14,0,0.650,18.1,cloyster mr-mime tauros articuno venusaur vaporeon
+2027-03-07,heuristic,40,26,14,0,0.650,25.6,cloyster mr-mime tauros articuno venusaur vaporeon
+2027-03-14,greedy,40,31,9,0,0.775,19.7,golem mr-mime machamp articuno zapdos electabuzz
+2027-03-14,heuristic,40,38,2,0,0.950,21.6,golem mr-mime machamp articuno zapdos electabuzz

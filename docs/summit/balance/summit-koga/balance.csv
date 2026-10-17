@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-03-05,greedy,40,35,4,1,0.875,15.1,dugtrio electabuzz flareon blastoise slowbro hitmonchan
+2027-03-05,heuristic,40,32,5,3,0.800,23.1,dugtrio electabuzz flareon blastoise slowbro hitmonchan
+2027-03-12,greedy,40,37,3,0,0.925,14.4,dugtrio omastar kingler electabuzz aerodactyl machamp
+2027-03-12,heuristic,40,24,14,2,0.600,17.5,dugtrio omastar kingler electabuzz aerodactyl machamp

@@ -1,0 +1,53 @@
+Leavanny @ Life Orb
+Ability: Chlorophyll
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Seed Bomb
+- X-Scissor
+- Bug Bite
+- Swords Dance
+
+Accelgor @ Choice Scarf
+Ability: Unburden
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Bug Buzz
+- Signal Beam
+- Sludge Bomb
+- Energy Ball
+
+Scolipede @ Life Orb
+Ability: Poison Point
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Poison Jab
+- Superpower
+- X-Scissor
+- Swords Dance
+
+Crustle @ Leftovers
+Ability: Sturdy
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- X-Scissor
+- Bug Bite
+- Earthquake
+- Swords Dance
+
+Escavalier @ Leftovers
+Ability: Swarm
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Iron Head
+- X-Scissor
+- Double-Edge
+- Swords Dance
+
+Durant @ Life Orb
+Ability: Swarm
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- X-Scissor
+- Bug Bite
+- Hone Claws

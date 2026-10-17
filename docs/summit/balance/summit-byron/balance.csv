@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-06-19,greedy,40,38,2,0,0.950,12.3,garchomp azelf gyarados regice celebi flygon
+2027-06-19,heuristic,40,37,3,0,0.925,13.8,garchomp azelf gyarados regice celebi flygon
+2027-06-27,greedy,40,32,8,0,0.800,17.1,garchomp dialga tyranitar mewtwo moltres suicune
+2027-06-27,heuristic,40,39,1,0,0.975,27.1,garchomp dialga tyranitar mewtwo moltres suicune

@@ -1,0 +1,53 @@
+Greninja @ Choice Scarf
+Ability: Protean
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hydro Pump
+- Surf
+- Dark Pulse
+- Scald
+
+Aegislash @ Leftovers
+Ability: Stance Change
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Flash Cannon
+- Shadow Ball
+- Round
+- Shock Wave
+
+Talonflame @ Life Orb
+Ability: Gale Wings
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Flare Blitz
+- Aerial Ace
+- Acrobatics
+- Swords Dance
+
+Sylveon @ Leftovers
+Ability: Pixilate
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Dazzling Gleam
+- Draining Kiss
+- Hyper Voice
+- Calm Mind
+
+Dragalge @ Black Sludge
+Ability: Adaptability
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Draco Meteor
+- Sludge Wave
+- Sludge Bomb
+- Dragon Pulse
+
+Hawlucha @ Life Orb
+Ability: Unburden
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- High Jump Kick
+- Brick Break
+- Drain Punch
+- Swords Dance

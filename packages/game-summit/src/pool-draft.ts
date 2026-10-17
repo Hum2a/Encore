@@ -26,6 +26,40 @@ export interface AppendSetMeta {
   weight?: number;
 }
 
+/** Append a cart atomically, allocating distinct ids for alternate species sets. */
+export function appendSetsToPoolDraft(
+  poolText: string,
+  entries: readonly { showdown: string; meta: AppendSetMeta }[],
+): string {
+  const parsed = parseShowdownText(poolText, 'pool-draft.txt');
+  poolHeaderSchema.parse(headerObject(parsed));
+  const used = new Set(
+    parsed.sets.map((set) => set.id ?? set.species.toLowerCase().replace(/[^a-z0-9]+/g, '')),
+  );
+  let next = poolText;
+  for (const entry of entries) {
+    const incoming = parseShowdownText(entry.showdown, 'cart.txt').sets;
+    if (incoming.length !== 1) throw new Error('Each cart entry must contain exactly one set.');
+    const set = incoming[0]!;
+    const explicit = entry.meta.id?.trim() || set.id;
+    const base = set.species.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'set';
+    let id = explicit || base;
+    if (explicit && used.has(id))
+      throw new Error(`Set id "${id}" is already in this draft or cart. Choose a different id.`);
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))
+      throw new Error('Set ids must be lowercase kebab-case.');
+    for (let suffix = 2; used.has(id); suffix++) id = `${base}-${suffix}`;
+    if (
+      entry.meta.weight !== undefined &&
+      (!Number.isFinite(entry.meta.weight) || entry.meta.weight <= 0)
+    )
+      throw new Error('Weight must be a positive number.');
+    used.add(id);
+    next = appendSetToPoolDraft(next, entry.showdown, { ...entry.meta, id });
+  }
+  return next;
+}
+
 /**
  * Append one Showdown set (with optional Summit metadata comments) to a pool draft.
  * Validates the set alone; the resulting pool still needs `inspectPoolDraft`.

@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-04-12,greedy,40,40,0,0,1.000,25.7,machamp gengar quagsire starmie raichu typhlosion
+2027-04-12,heuristic,40,40,0,0,1.000,27.3,machamp gengar quagsire starmie raichu typhlosion
+2027-04-20,greedy,40,33,7,0,0.825,31.1,scizor gengar machamp charizard meganium forretress
+2027-04-20,heuristic,40,36,4,0,0.900,45.2,scizor gengar machamp charizard meganium forretress

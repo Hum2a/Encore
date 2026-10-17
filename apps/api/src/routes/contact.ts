@@ -1,10 +1,12 @@
+import { parseUserAgent } from '@encore/analytics';
+import { bodyLimit } from 'hono/body-limit';
 import { Hono } from 'hono';
 import { getCookie } from 'hono/cookie';
-import { contactSubmitSchema } from '@encore/shared';
+import { contactSubmitSchema, ticketSubmitSchema } from '@encore/shared';
 import type { Pool } from '@neondatabase/serverless';
 import type { ApiEnv, SessionVariables } from '../env.js';
 import { accountsEnabled } from '../env.js';
-import { requireDb } from '../middleware/session.js';
+import { requireDb, requireSession } from '../middleware/session.js';
 import { rateLimitContact } from '../middleware/rate-limit.js';
 import { verifyTurnstile } from '../services/turnstile.js';
 import { createAuth } from '../auth/auth.js';
@@ -23,6 +25,55 @@ type ContactEnv = {
 };
 
 const contact = new Hono<ContactEnv>();
+
+contact.post(
+  '/tickets',
+  bodyLimit({ maxSize: 16384 }),
+  requireDb,
+  rateLimitContact,
+  requireSession,
+  async (c) => {
+    const parsed = ticketSubmitSchema.safeParse(await c.req.json().catch(() => null));
+    if (!parsed.success) return c.json({ error: 'Invalid ticket' }, 400);
+    const ip = c.req.header('cf-connecting-ip') ?? null;
+    const check = await verifyTurnstile(c.env, parsed.data.turnstileToken, ip);
+    if (!check.ok) return c.json({ error: check.error ?? 'Verification failed' }, 403);
+    const userId = c.get('userId');
+    // Resolve identity on the server; client-supplied account information is never trusted.
+    const profile = userId
+      ? (await c.get('db').query('SELECT email, name FROM users WHERE id = $1::uuid', [userId]))
+          .rows[0]
+      : null;
+    const ticket = await createContactSubmission(
+      c.get('db'),
+      {
+        kind: parsed.data.kind,
+        body: parsed.data.body,
+        subject: parsed.data.body.slice(0, 120),
+        email: profile?.email ?? '',
+        name: profile?.name ?? null,
+      },
+      {
+        userId,
+        sessionId: c.get('sessionId'),
+        ip,
+        userAgent: c.req.header('user-agent') ?? null,
+        diagnostics: {
+          client: parsed.data.context,
+          device: parseUserAgent(c.req.header('user-agent')),
+          request: {
+            appVersion: c.env.VERSION ?? null,
+            country: c.req.raw.cf?.country ?? null,
+            region: c.req.raw.cf?.region ?? null,
+            colo: c.req.raw.cf?.colo ?? null,
+            ray: c.req.header('cf-ray') ?? null,
+          },
+        },
+      },
+    );
+    return c.json({ ok: true, ticketNumber: ticket.ticketNumber }, 201);
+  },
+);
 
 contact.post('/', requireDb, rateLimitContact, async (c) => {
   const body = await c.req.json().catch(() => ({}));

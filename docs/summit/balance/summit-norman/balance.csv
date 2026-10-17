@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-05-21,greedy,40,20,20,0,0.500,14.2,feraligatr girafarig medicham arcanine blissey tyranitar
+2027-05-21,heuristic,40,17,23,0,0.425,15.5,feraligatr girafarig medicham arcanine blissey tyranitar
+2027-05-29,greedy,40,22,17,1,0.550,12.2,machamp magneton sudowoodo gorebyss espeon chimecho
+2027-05-29,heuristic,40,23,17,0,0.575,17.3,machamp magneton sudowoodo gorebyss espeon chimecho

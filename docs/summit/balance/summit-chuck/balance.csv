@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-04-16,greedy,40,14,26,0,0.350,27.2,nidoking jynx kingdra houndoom meganium charizard
+2027-04-16,heuristic,40,11,29,0,0.275,30.4,nidoking jynx kingdra houndoom meganium charizard
+2027-04-24,greedy,40,16,24,0,0.400,30.5,crobat charizard umbreon alakazam misdreavus feraligatr
+2027-04-24,heuristic,40,15,25,0,0.375,58.8,crobat charizard umbreon alakazam misdreavus feraligatr

@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-06-18,greedy,40,39,1,0,0.975,16.3,electivire dialga scizor starmie raikou charizard
+2027-06-18,heuristic,40,39,1,0,0.975,17.0,electivire dialga scizor starmie raikou charizard
+2027-06-26,greedy,40,36,4,0,0.900,13.4,charizard tentacruel dragonite regice celebi lucario
+2027-06-26,heuristic,40,34,5,1,0.850,15.8,charizard tentacruel dragonite regice celebi lucario

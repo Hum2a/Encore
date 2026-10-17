@@ -1,3 +1,4 @@
+import { FeedbackButton } from '../components/feedback-button.js';
 import type { StatsResponse } from '@encore/shared';
 import { dailySeed, type AnyGameModule, type StubPlayState } from '@encore/engine-core';
 import { legalExtends, type StitchPlayState } from '@encore/game-stitch';
@@ -1493,6 +1494,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
   if (error) {
     return (
       <div className="p-8 space-y-3 encore-enter--soft">
+        <div className="feedback-fallback">
+          <FeedbackButton gameId={game} />
+        </div>
         <p className="text-[var(--encore-danger)]">{error}</p>
         <Link to="/" className="text-[var(--encore-accent)] underline">
           Back to Encore
@@ -1503,27 +1507,32 @@ export function GameHost({ mode }: { mode: GameMode }) {
 
   if (loading || !BoardComponent || !gameModule || !puzzle || !playState) {
     return (
-      <p className="p-8 encore-enter--soft" role="status">
-        {isStitch
-          ? 'Generating Stitch…'
-          : isWeave
-            ? 'Generating Weave…'
-            : isQuilt
-              ? 'Generating Quilt…'
-              : isLattice
-                ? 'Generating Lattice…'
-                : isPolar
-                  ? 'Generating Polar…'
-                  : isCrest
-                    ? 'Generating Crest…'
-                    : isRung
-                      ? 'Generating Rung…'
-                      : isNeedle
-                        ? 'Generating Needle…'
-                        : isGlyph
-                          ? 'Generating Glyph…'
-                          : 'Loading puzzle…'}
-      </p>
+      <div>
+        <div className="feedback-fallback">
+          <FeedbackButton gameId={game} />
+        </div>
+        <p className="p-8 encore-enter--soft" role="status">
+          {isStitch
+            ? 'Generating Stitch…'
+            : isWeave
+              ? 'Generating Weave…'
+              : isQuilt
+                ? 'Generating Quilt…'
+                : isLattice
+                  ? 'Generating Lattice…'
+                  : isPolar
+                    ? 'Generating Polar…'
+                    : isCrest
+                      ? 'Generating Crest…'
+                      : isRung
+                        ? 'Generating Rung…'
+                        : isNeedle
+                          ? 'Generating Needle…'
+                          : isGlyph
+                            ? 'Generating Glyph…'
+                            : 'Loading puzzle…'}
+        </p>
+      </div>
     );
   }
 
@@ -1546,6 +1555,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
           </div>
           <div className="encore-shell__right encore-enter encore-enter-delay-2">
             <StreakBadge count={stats?.currentStreak ?? 0} />
+            <FeedbackButton
+              gameId={game}
+              puzzle={{ difficulty, mode, generatorVersion: gameModule.generatorVersion, date }}
+            />
             <Link
               to={`/${game}/settings`}
               className="encore-shell__settings encore-focus-ring"
@@ -1887,6 +1900,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
             {modeNav}
           </div>
           <div className={`${shellPrefix}-shell__right encore-enter encore-enter-delay-2`}>
+            <FeedbackButton
+              gameId={game}
+              puzzle={{ difficulty, mode, generatorVersion: gameModule.generatorVersion, date }}
+            />
             <span className="shell-day-score-timer">
               <Timer
                 running={running}
@@ -1920,6 +1937,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
               {showTimer ? 'Hide timer' : 'Timer'}
             </button>
             <StreakBadge count={stats?.currentStreak ?? 0} />
+            <FeedbackButton
+              gameId={game}
+              puzzle={{ difficulty, mode, generatorVersion: gameModule.generatorVersion, date }}
+            />
             <Link
               to={`/${game}/settings`}
               className={`${shellPrefix}-shell__settings encore-focus-ring`}
@@ -2224,6 +2245,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
                   />
                 </span>
                 <StreakBadge count={stats?.currentStreak ?? 0} />
+                <FeedbackButton
+                  gameId={game}
+                  puzzle={{ difficulty, mode, generatorVersion: gameModule.generatorVersion, date }}
+                />
               </div>
             </div>
             <ShellChrome />

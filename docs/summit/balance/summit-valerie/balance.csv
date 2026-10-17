@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-08-14,greedy,40,11,29,0,0.275,19.2,malamar clawitzer gourgeist pyroar dragalge hawlucha
+2027-08-14,heuristic,40,8,32,0,0.200,18.7,malamar clawitzer gourgeist pyroar dragalge hawlucha
+2027-08-22,greedy,40,31,9,0,0.775,16.9,malamar klefki furfrou hoopa aromatisse yveltal
+2027-08-22,heuristic,40,29,11,0,0.725,16.9,malamar klefki furfrou hoopa aromatisse yveltal

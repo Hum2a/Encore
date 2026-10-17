@@ -1,0 +1,35 @@
+Scizor
+- Wing Attack
+- Steel Wing
+- Return
+- Swords Dance
+
+Heracross
+- Megahorn
+- Earthquake
+- Return
+- Rest
+
+Forretress
+- Explosion
+- Giga Drain
+- Return
+- Rest
+
+Crobat
+- Wing Attack
+- Giga Drain
+- Return
+- Steel Wing
+
+Meganium
+- Giga Drain
+- Swords Dance
+- Rest
+- Return
+
+Exeggutor
+- Psychic
+- Giga Drain
+- Sleep Powder
+- Hypnosis

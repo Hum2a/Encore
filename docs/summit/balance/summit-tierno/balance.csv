@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-05-03,greedy,40,7,33,0,0.175,16.1,diggersby delphox gourgeist slurpuff dragalge klefki
+2028-05-03,heuristic,40,14,26,0,0.350,16.7,diggersby delphox gourgeist slurpuff dragalge klefki
+2028-05-09,greedy,40,30,10,0,0.750,12.2,gogoat pyroar malamar goodra avalugg vivillon
+2028-05-09,heuristic,40,14,26,0,0.350,14.1,gogoat pyroar malamar goodra avalugg vivillon

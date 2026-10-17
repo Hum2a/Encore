@@ -381,3 +381,53 @@ One line per frozen content version, written by `npm run summit:content`. Manual
 - 2026-10-17: challenge `summit-valerie` v1 (valerie@1, gen6-kalos@1, rotation from 2027-08-09).
 - 2026-10-17: challenge `summit-viola` v1 (viola@1, gen6-kalos@1, rotation from 2027-08-09).
 - 2026-10-17: challenge `summit-wulfric` v1 (wulfric@1, gen6-kalos@1, rotation from 2027-08-09).
+- 2026-10-17: trainer `avery` v1 (6 sets).
+- 2026-10-17: trainer `bede` v1 (6 sets).
+- 2026-10-17: trainer `benga` v1 (6 sets).
+- 2026-10-17: trainer `bianca` v1 (6 sets).
+- 2026-10-17: trainer `carmine` v1 (6 sets).
+- 2026-10-17: trainer `cheren` v1 (6 sets).
+- 2026-10-17: trainer `dexio` v1 (6 sets).
+- 2026-10-17: trainer `gladion` v1 (6 sets).
+- 2026-10-17: trainer `hau` v1 (6 sets).
+- 2026-10-17: trainer `hop` v1 (6 sets).
+- 2026-10-17: trainer `hugh` v1 (6 sets).
+- 2026-10-17: trainer `kieran` v1 (6 sets).
+- 2026-10-17: trainer `klara` v1 (6 sets).
+- 2026-10-17: trainer `lillie` v1 (6 sets).
+- 2026-10-17: trainer `marnie` v1 (6 sets).
+- 2026-10-17: trainer `n` v1 (6 sets).
+- 2026-10-17: trainer `penny` v1 (6 sets).
+- 2026-10-17: trainer `serena` v1 (6 sets).
+- 2026-10-17: trainer `shauna` v1 (6 sets).
+- 2026-10-17: trainer `sina` v1 (6 sets).
+- 2026-10-17: trainer `tierno` v1 (6 sets).
+- 2026-10-17: trainer `trevor` v1 (6 sets).
+- 2026-10-17: location `cabo-poco` v1 (Cabo Poco).
+- 2026-10-17: location `iki-town` v1 (Iki Town).
+- 2026-10-17: location `nuvema-town` v1 (Nuvema Town).
+- 2026-10-17: location `postwick` v1 (Postwick).
+- 2026-10-17: location `vaniville-town` v1 (Vaniville Town).
+- 2026-10-17: challenge `summit-avery` v1 (avery@1, gen8-galar@1, rotation from 2028-07-03).
+- 2026-10-17: challenge `summit-bede` v1 (bede@1, gen8-galar@1, rotation from 2028-07-03).
+- 2026-10-17: challenge `summit-benga` v1 (benga@1, gen5-unova@1, rotation from 2028-04-03).
+- 2026-10-17: challenge `summit-bianca` v1 (bianca@1, gen5-unova@1, rotation from 2028-04-03).
+- 2026-10-17: challenge `summit-carmine` v1 (carmine@1, gen9-paldea@1, rotation from 2028-08-07).
+- 2026-10-17: challenge `summit-cheren` v1 (cheren@1, gen5-unova@1, rotation from 2028-04-03).
+- 2026-10-17: challenge `summit-dexio` v1 (dexio@1, gen6-kalos@1, rotation from 2028-05-01).
+- 2026-10-17: challenge `summit-gladion` v1 (gladion@1, gen7-alola@1, rotation from 2028-06-05).
+- 2026-10-17: challenge `summit-hau` v1 (hau@1, gen7-alola@1, rotation from 2028-06-05).
+- 2026-10-17: challenge `summit-hop` v1 (hop@1, gen8-galar@1, rotation from 2028-07-03).
+- 2026-10-17: challenge `summit-hugh` v1 (hugh@1, gen5-unova@1, rotation from 2028-04-03).
+- 2026-10-17: challenge `summit-kieran` v1 (kieran@1, gen9-paldea@1, rotation from 2028-08-07).
+- 2026-10-17: challenge `summit-klara` v1 (klara@1, gen8-galar@1, rotation from 2028-07-03).
+- 2026-10-17: challenge `summit-lillie` v1 (lillie@1, gen7-alola@1, rotation from 2028-06-05).
+- 2026-10-17: challenge `summit-marnie` v1 (marnie@1, gen8-galar@1, rotation from 2028-07-03).
+- 2026-10-17: challenge `summit-n` v1 (n@1, gen5-unova@1, rotation from 2028-04-03).
+- 2026-10-17: challenge `summit-nemona-rival` v1 (nemona@1, gen9-paldea@1, rotation from 2028-08-07).
+- 2026-10-17: challenge `summit-penny` v1 (penny@1, gen9-paldea@1, rotation from 2028-08-07).
+- 2026-10-17: challenge `summit-serena` v1 (serena@1, gen6-kalos@1, rotation from 2028-05-01).
+- 2026-10-17: challenge `summit-shauna` v1 (shauna@1, gen6-kalos@1, rotation from 2028-05-01).
+- 2026-10-17: challenge `summit-sina` v1 (sina@1, gen6-kalos@1, rotation from 2028-05-01).
+- 2026-10-17: challenge `summit-tierno` v1 (tierno@1, gen6-kalos@1, rotation from 2028-05-01).
+- 2026-10-17: challenge `summit-trevor` v1 (trevor@1, gen6-kalos@1, rotation from 2028-05-01).

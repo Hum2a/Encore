@@ -22,7 +22,18 @@ export type BillingEntitlement = {
   cancelAtPeriodEnd: boolean;
   /** How Premium was granted, when entitled. */
   source: 'stripe' | 'comp' | 'none';
+  /** Whether this account has previously used a Stripe subscription or trial. */
+  trialEligible?: boolean;
+  /** A Stripe customer exists, including after a subscription ends. */
+  canManageBilling?: boolean;
 };
+
+/** Public checkout offer. Amounts are minor currency units from Stripe. */
+export interface BillingOffer {
+  billingEnabled: boolean;
+  trialDays: number;
+  monthly: { amount: number; currency: string; interval: 'month'; intervalCount: number } | null;
+}
 
 /** Days of Premium access while Stripe status is past_due. */
 export const PAST_DUE_GRACE_MS = 3 * 24 * 60 * 60 * 1000;

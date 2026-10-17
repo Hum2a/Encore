@@ -1,0 +1,35 @@
+Dragonite
+- Wing Attack
+- Extreme Speed
+- Return
+- Agility
+
+Kingdra
+- Surf
+- Dragon Breath
+- Ice Beam
+- Rest
+
+Gyarados
+- Surf
+- Thunderbolt
+- Flamethrower
+- Return
+
+Charizard
+- Flamethrower
+- Wing Attack
+- Earthquake
+- Return
+
+Tyranitar
+- Earthquake
+- Rock Slide
+- Crunch
+- Flamethrower
+
+Arcanine
+- Flamethrower
+- Extreme Speed
+- Return
+- Agility

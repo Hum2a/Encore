@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-07-15,greedy,40,14,26,0,0.350,13.9,eelektross maractus emboar accelgor ferrothorn druddigon
+2027-07-15,heuristic,40,15,25,0,0.375,17.4,eelektross maractus emboar accelgor ferrothorn druddigon
+2027-07-25,greedy,40,40,0,0,1.000,13.8,eelektross reshiram unfezant maractus jellicent emolga
+2027-07-25,heuristic,40,40,0,0,1.000,17.5,eelektross reshiram unfezant maractus jellicent emolga

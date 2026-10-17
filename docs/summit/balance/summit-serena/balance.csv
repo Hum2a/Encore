@@ -1,0 +1,7 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-05-02,greedy,40,1,39,0,0.025,16.0,hawlucha greninja tyrantrum slurpuff avalugg gourgeist
+2028-05-02,heuristic,40,1,39,0,0.025,14.6,hawlucha greninja tyrantrum slurpuff avalugg gourgeist
+2028-05-08,greedy,40,14,26,0,0.350,14.3,pangoro noivern gogoat clawitzer diancie dedenne
+2028-05-08,heuristic,40,23,17,0,0.575,20.9,pangoro noivern gogoat clawitzer diancie dedenne
+2028-05-14,greedy,40,7,33,0,0.175,16.3,hawlucha delphox gogoat florges avalugg tyrantrum
+2028-05-14,heuristic,40,29,11,0,0.725,18.2,hawlucha delphox gogoat florges avalugg tyrantrum

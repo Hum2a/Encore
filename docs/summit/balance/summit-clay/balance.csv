@@ -1,0 +1,3 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-07-18,greedy,40,33,7,0,0.825,15.4,haxorus swoobat basculin zoroark bouffalant amoonguss
+2027-07-18,heuristic,40,28,12,0,0.700,17.1,haxorus swoobat basculin zoroark bouffalant amoonguss

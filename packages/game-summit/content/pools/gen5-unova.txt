@@ -1,0 +1,821 @@
+# id: gen5-unova | ruleset: gen5 | version: 1 | name: Unova League
+
+# tags: special, gen5
+Accelgor @ Choice Scarf
+Ability: Unburden
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Bug Buzz
+- Signal Beam
+- Sludge Bomb
+- Energy Ball
+
+# tags: physical, gen5
+Alomomola @ Choice Band
+Ability: Regenerator
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Waterfall
+- Aqua Jet
+- Facade
+- Wake-Up Slap
+
+# tags: support, gen5
+Amoonguss @ Black Sludge
+Ability: Regenerator
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Energy Ball
+- Giga Drain
+- Venoshock
+- Growth
+
+# tags: physical, gen5
+Archeops @ Life Orb
+Ability: Defeatist
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Stone Edge
+- Aerial Ace
+- Earthquake
+- Hone Claws
+
+# tags: support, gen5
+Audino @ Leftovers
+Ability: Regenerator
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Uproar
+- Fire Blast
+- Round
+- Calm Mind
+
+# tags: physical, gen5
+Basculin @ Life Orb
+Ability: Adaptability
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Waterfall
+- Aqua Tail
+- Double-Edge
+- Agility
+
+# tags: support, gen5
+Beartic @ Leftovers
+Ability: Swift Swim
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Ice Punch
+- Icicle Crash
+- Avalanche
+- Swords Dance
+
+# tags: support, gen5
+Beheeyem @ Leftovers
+Ability: Telepathy
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Psyshock
+- Psybeam
+- Thunderbolt
+- Nasty Plot
+
+# tags: physical, gen5
+Bisharp @ Life Orb
+Ability: Defiant
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Sucker Punch
+- Iron Head
+- Night Slash
+- Swords Dance
+
+# tags: support, gen5
+Bouffalant @ Leftovers
+Ability: Sap Sipper
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Strength
+- Superpower
+- Rock Climb
+- Swords Dance
+
+# tags: physical, gen5
+Braviary @ Life Orb
+Ability: Sheer Force
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Strength
+- Superpower
+- Facade
+- Bulk Up
+
+# tags: support, gen5
+Carracosta @ Leftovers
+Ability: Swift Swim
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Superpower
+- Waterfall
+- Aqua Tail
+- Shell Smash
+
+# tags: special, gen5
+Chandelure @ Life Orb
+Ability: Flash Fire
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Fire Blast
+- Flamethrower
+- Heat Wave
+- Calm Mind
+
+# tags: physical, gen5
+Cinccino @ Choice Scarf
+Ability: Technician
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Facade
+- Retaliate
+- Covet
+- Seed Bomb
+
+# tags: special, gen5
+Cobalion @ Life Orb
+Ability: Justified
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Focus Blast
+- Volt Switch
+- Round
+- Calm Mind
+
+# tags: support, gen5
+Cofagrigus @ Leftovers
+Ability: Mummy
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Ominous Wind
+- Hex
+- Psychic
+- Nasty Plot
+
+# tags: support, gen5
+Conkeldurr @ Leftovers
+Ability: Sheer Force
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Hammer Arm
+- Brick Break
+- Drain Punch
+- Bulk Up
+
+# tags: support, gen5
+Crustle @ Leftovers
+Ability: Sturdy
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- X-Scissor
+- Bug Bite
+- Earthquake
+- Swords Dance
+
+# tags: special, gen5
+Cryogonal @ Choice Scarf
+Ability: Levitate
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Ice Beam
+- Blizzard
+- Aurora Beam
+- Flash Cannon
+
+# tags: physical, gen5
+Darmanitan @ Life Orb
+Ability: Sheer Force
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Fire Punch
+- Earthquake
+- Bulk Up
+
+# tags: support, gen5
+Druddigon @ Leftovers
+Ability: Sheer Force
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Superpower
+- Earthquake
+- Sucker Punch
+- Hone Claws
+
+# tags: physical, gen5
+Durant @ Life Orb
+Ability: Swarm
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- X-Scissor
+- Bug Bite
+- Hone Claws
+
+# tags: physical, gen5
+Eelektross @ Life Orb
+Ability: Levitate
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Superpower
+- Thunder Punch
+- Spark
+- Coil
+
+# tags: physical, gen5
+Emboar @ Life Orb
+Ability: Blaze
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Flare Blitz
+- Head Smash
+- Hammer Arm
+- Bulk Up
+
+# tags: special, gen5
+Emolga @ Choice Specs
+Ability: Motor Drive
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Discharge
+- Thunder
+- Volt Switch
+
+# tags: support, gen5
+Escavalier @ Leftovers
+Ability: Swarm
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Iron Head
+- X-Scissor
+- Double-Edge
+- Swords Dance
+
+# tags: physical, gen5
+Excadrill @ Life Orb
+Ability: Sand Rush
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Iron Head
+- Drill Run
+- Bulldoze
+- Swords Dance
+
+# tags: support, gen5
+Ferrothorn @ Leftovers
+Ability: Iron Barbs
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Iron Head
+- Seed Bomb
+- Poison Jab
+- Swords Dance
+
+# tags: special, gen5
+Galvantula @ Choice Scarf
+Ability: Compound Eyes
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Bug Buzz
+- Discharge
+- Signal Beam
+
+# tags: physical, gen5
+Garbodor @ Life Orb
+Ability: Stench
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Body Slam
+- Seed Bomb
+- Drain Punch
+- Rock Polish
+
+# tags: special, gen5
+Genesect @ Choice Specs
+Ability: Download
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Bug Buzz
+- Flash Cannon
+- Signal Beam
+- Flamethrower
+
+# tags: support, gen5
+Gigalith @ Leftovers
+Ability: Sturdy
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Superpower
+- Earthquake
+- Rock Slide
+- Rock Polish
+
+# tags: support, gen5
+Golurk @ Leftovers
+Ability: Iron Fist
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Superpower
+- Bulldoze
+- Shadow Punch
+- Rock Polish
+
+# tags: special, gen5
+Gothitelle @ Life Orb
+Ability: Frisk
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Psychic
+- Psyshock
+- Psybeam
+- Calm Mind
+
+# tags: physical, gen5
+Haxorus @ Life Orb
+Ability: Mold Breaker
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Earthquake
+- Dragon Tail
+- Swords Dance
+
+# tags: special, gen5
+Heatmor @ Choice Specs
+Ability: Flash Fire
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Fire Blast
+- Flamethrower
+- Heat Wave
+- Flame Burst
+
+# tags: special, gen5
+Hydreigon @ Choice Specs
+Ability: Levitate
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Draco Meteor
+- Dragon Pulse
+- Dark Pulse
+- Fire Blast
+
+# tags: support, gen5
+Jellicent @ Leftovers
+Ability: Water Absorb
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Water Spout
+- Hydro Pump
+- Surf
+- Scald
+
+# tags: special, gen5
+Keldeo @ Life Orb
+Ability: Justified
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Surf
+- Secret Sword
+- Scald
+- Calm Mind
+
+# tags: physical, gen5
+Klinklang @ Life Orb
+Ability: Plus
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Gear Grind
+- Facade
+- Vise Grip
+- Shift Gear
+
+# tags: physical, gen5
+Krookodile @ Life Orb
+Ability: Intimidate
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Foul Play
+- Crunch
+- Superpower
+- Bulk Up
+
+# tags: special, gen5
+Kyurem @ Choice Specs
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Draco Meteor
+- Ice Beam
+- Dragon Pulse
+- Blizzard
+
+# tags: physical, gen5
+Landorus @ Life Orb
+Ability: Sheer Force
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Bulldoze
+- Hammer Arm
+- Swords Dance
+
+# tags: physical, gen5
+Leavanny @ Life Orb
+Ability: Chlorophyll
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Seed Bomb
+- X-Scissor
+- Bug Bite
+- Swords Dance
+
+# tags: special, gen5
+Liepard @ Life Orb
+Ability: Prankster
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hyper Voice
+- Shadow Ball
+- Snarl
+- Nasty Plot
+
+# tags: special, gen5
+Lilligant @ Life Orb
+Ability: Chlorophyll
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Energy Ball
+- Giga Drain
+- Magical Leaf
+- Quiver Dance
+
+# tags: physical, gen5
+Mandibuzz @ Choice Band
+Ability: Big Pecks
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- Foul Play
+- Aerial Ace
+- Feint Attack
+
+# tags: special, gen5
+Maractus @ Life Orb
+Ability: Chlorophyll
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Giga Drain
+- Hyper Voice
+- Uproar
+- Growth
+
+# tags: special, gen5
+Meloetta @ Life Orb
+Ability: Serene Grace
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psychic
+- Uproar
+- Psyshock
+- Calm Mind
+
+# tags: physical, gen5
+Mienshao @ Life Orb
+Ability: Regenerator
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Jump Kick
+- Brick Break
+- Drain Punch
+- Swords Dance
+
+# tags: support, gen5
+Musharna @ Leftovers
+Ability: Forewarn
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Psychic
+- Psyshock
+- Psybeam
+- Calm Mind
+
+# tags: special, gen5
+Reshiram @ Choice Specs
+Ability: Turboblaze
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Draco Meteor
+- Overheat
+- Blue Flare
+- Fire Blast
+
+# tags: support, gen5
+Reuniclus @ Leftovers
+Ability: Regenerator
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Psychic
+- Psyshock
+- Energy Ball
+- Calm Mind
+
+# tags: special, gen5
+Samurott @ Choice Specs
+Ability: Torrent
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Hydro Pump
+- Surf
+- Scald
+- Brine
+
+# tags: physical, gen5
+Sawk @ Life Orb
+Ability: Mold Breaker
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Brick Break
+- Earthquake
+- Bulk Up
+
+# tags: physical, gen5
+Sawsbuck @ Life Orb
+Ability: Chlorophyll
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Seed Bomb
+- Horn Leech
+- Facade
+- Swords Dance
+
+# tags: physical, gen5
+Scolipede @ Life Orb
+Ability: Poison Point
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Poison Jab
+- Superpower
+- X-Scissor
+- Swords Dance
+
+# tags: support, gen5
+Scrafty @ Leftovers
+Ability: Intimidate
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Foul Play
+- Head Smash
+- Crunch
+- Dragon Dance
+
+# tags: special, gen5
+Seismitoad @ Choice Specs
+Ability: Swift Swim
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Hydro Pump
+- Surf
+- Earth Power
+- Muddy Water
+
+# tags: special, gen5
+Serperior @ Life Orb
+Ability: Overgrow
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Energy Ball
+- Giga Drain
+- Magical Leaf
+- Calm Mind
+
+# tags: special, gen5
+Sigilyph @ Life Orb
+Ability: Magic Guard
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psyshock
+- Psybeam
+- Air Slash
+- Calm Mind
+
+# tags: special, gen5
+Simipour @ Life Orb
+Ability: Gluttony
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Surf
+- Scald
+- Brine
+- Nasty Plot
+
+# tags: special, gen5
+Simisage @ Life Orb
+Ability: Gluttony
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Energy Ball
+- Giga Drain
+- Magical Leaf
+- Nasty Plot
+
+# tags: special, gen5
+Simisear @ Life Orb
+Ability: Gluttony
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Fire Blast
+- Flamethrower
+- Heat Wave
+- Nasty Plot
+
+# tags: physical, gen5
+Stoutland @ Choice Band
+Ability: Intimidate
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Strength
+- Superpower
+- Facade
+- Retaliate
+
+# tags: support, gen5
+Stunfisk @ Leftovers
+Ability: Static
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Thunderbolt
+- Earth Power
+- Discharge
+- Thunder
+
+# tags: special, gen5
+Swanna @ Choice Specs
+Ability: Keen Eye
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Surf
+- Scald
+- Hurricane
+- Bubble Beam
+
+# tags: special, gen5
+Swoobat @ Life Orb
+Ability: Unaware
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psychic
+- Psyshock
+- Air Slash
+- Calm Mind
+
+# tags: physical, gen5
+Terrakion @ Life Orb
+Ability: Justified
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Sacred Sword
+- Stone Edge
+- Swords Dance
+
+# tags: support, gen5
+Throh @ Leftovers
+Ability: Mold Breaker
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Brick Break
+- Vital Throw
+- Earthquake
+- Bulk Up
+
+# tags: special, gen5
+Thundurus @ Life Orb
+Ability: Prankster
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Discharge
+- Thunder
+- Volt Switch
+- Nasty Plot
+
+# tags: special, gen5
+Tornadus @ Choice Scarf
+Ability: Prankster
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hurricane
+- Air Slash
+- Sludge Wave
+- Psychic
+
+# tags: physical, gen5
+Unfezant @ Choice Band
+Ability: Big Pecks
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Facade
+- Aerial Ace
+- Pluck
+- Quick Attack
+
+# tags: special, gen5
+Vanilluxe @ Choice Specs
+Ability: Ice Body
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Ice Beam
+- Blizzard
+- Uproar
+- Flash Cannon
+
+# tags: special, gen5
+Victini @ Choice Specs
+Ability: Victory Star
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Overheat
+- Blue Flare
+- Fire Blast
+- Searing Shot
+
+# tags: special, gen5
+Virizion @ Life Orb
+Ability: Justified
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Focus Blast
+- Giga Drain
+- Magical Leaf
+- Calm Mind
+
+# tags: special, gen5
+Volcarona @ Life Orb
+Ability: Flame Body
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Fire Blast
+- Flamethrower
+- Bug Buzz
+- Quiver Dance
+
+# tags: physical, gen5
+Watchog @ Life Orb
+Ability: Illuminate
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Facade
+- Retaliate
+- Hyper Fang
+- Swords Dance
+
+# tags: special, gen5
+Whimsicott @ Life Orb
+Ability: Prankster
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Giga Drain
+- Psychic
+- Mega Drain
+- Growth
+
+# tags: physical, gen5
+Zebstrika @ Life Orb
+Ability: Lightning Rod
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Double-Edge
+- Spark
+- Facade
+- Agility
+
+# tags: physical, gen5
+Zekrom @ Life Orb
+Ability: Teravolt
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Fusion Bolt
+- Wild Charge
+- Dragon Claw
+- Hone Claws
+
+# tags: special, gen5
+Zoroark @ Life Orb
+Ability: Illusion
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Night Daze
+- Flamethrower
+- Hyper Voice
+- Nasty Plot

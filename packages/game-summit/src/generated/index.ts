@@ -2,7 +2,11 @@
 import challenge_summit_acerola_v1 from './challenge-summit-acerola-v1.json' with { type: 'json' };
 import challenge_summit_allister_v1 from './challenge-summit-allister-v1.json' with { type: 'json' };
 import challenge_summit_alola_v1 from './challenge-summit-alola-v1.json' with { type: 'json' };
+import challenge_summit_avery_v1 from './challenge-summit-avery-v1.json' with { type: 'json' };
 import challenge_summit_bea_v1 from './challenge-summit-bea-v1.json' with { type: 'json' };
+import challenge_summit_bede_v1 from './challenge-summit-bede-v1.json' with { type: 'json' };
+import challenge_summit_benga_v1 from './challenge-summit-benga-v1.json' with { type: 'json' };
+import challenge_summit_bianca_v1 from './challenge-summit-bianca-v1.json' with { type: 'json' };
 import challenge_summit_blaine_v1 from './challenge-summit-blaine-v1.json' with { type: 'json' };
 import challenge_summit_blue_v1 from './challenge-summit-blue-v1.json' with { type: 'json' };
 import challenge_summit_blue_v2 from './challenge-summit-blue-v2.json' with { type: 'json' };
@@ -15,6 +19,8 @@ import challenge_summit_bugsy_v1 from './challenge-summit-bugsy-v1.json' with { 
 import challenge_summit_burgh_v1 from './challenge-summit-burgh-v1.json' with { type: 'json' };
 import challenge_summit_byron_v1 from './challenge-summit-byron-v1.json' with { type: 'json' };
 import challenge_summit_candice_v1 from './challenge-summit-candice-v1.json' with { type: 'json' };
+import challenge_summit_carmine_v1 from './challenge-summit-carmine-v1.json' with { type: 'json' };
+import challenge_summit_cheren_v1 from './challenge-summit-cheren-v1.json' with { type: 'json' };
 import challenge_summit_chili_v1 from './challenge-summit-chili-v1.json' with { type: 'json' };
 import challenge_summit_chuck_v1 from './challenge-summit-chuck-v1.json' with { type: 'json' };
 import challenge_summit_cilan_v1 from './challenge-summit-cilan-v1.json' with { type: 'json' };
@@ -23,6 +29,7 @@ import challenge_summit_clay_v1 from './challenge-summit-clay-v1.json' with { ty
 import challenge_summit_clemont_v1 from './challenge-summit-clemont-v1.json' with { type: 'json' };
 import challenge_summit_crasherwake_v1 from './challenge-summit-crasherwake-v1.json' with { type: 'json' };
 import challenge_summit_cress_v1 from './challenge-summit-cress-v1.json' with { type: 'json' };
+import challenge_summit_dexio_v1 from './challenge-summit-dexio-v1.json' with { type: 'json' };
 import challenge_summit_diantha_v1 from './challenge-summit-diantha-v1.json' with { type: 'json' };
 import challenge_summit_diantha_v2 from './challenge-summit-diantha-v2.json' with { type: 'json' };
 import challenge_summit_diantha_v3 from './challenge-summit-diantha-v3.json' with { type: 'json' };
@@ -42,6 +49,7 @@ import challenge_summit_gardenia_v1 from './challenge-summit-gardenia-v1.json' w
 import challenge_summit_gauntlet_v1 from './challenge-summit-gauntlet-v1.json' with { type: 'json' };
 import challenge_summit_gauntlet_v2 from './challenge-summit-gauntlet-v2.json' with { type: 'json' };
 import challenge_summit_gauntlet_v3 from './challenge-summit-gauntlet-v3.json' with { type: 'json' };
+import challenge_summit_gladion_v1 from './challenge-summit-gladion-v1.json' with { type: 'json' };
 import challenge_summit_gordie_v1 from './challenge-summit-gordie-v1.json' with { type: 'json' };
 import challenge_summit_grant_v1 from './challenge-summit-grant-v1.json' with { type: 'json' };
 import challenge_summit_grusha_v1 from './challenge-summit-grusha-v1.json' with { type: 'json' };
@@ -50,6 +58,9 @@ import challenge_summit_hail_v2 from './challenge-summit-hail-v2.json' with { ty
 import challenge_summit_hail_v3 from './challenge-summit-hail-v3.json' with { type: 'json' };
 import challenge_summit_hala_v1 from './challenge-summit-hala-v1.json' with { type: 'json' };
 import challenge_summit_hapu_v1 from './challenge-summit-hapu-v1.json' with { type: 'json' };
+import challenge_summit_hau_v1 from './challenge-summit-hau-v1.json' with { type: 'json' };
+import challenge_summit_hop_v1 from './challenge-summit-hop-v1.json' with { type: 'json' };
+import challenge_summit_hugh_v1 from './challenge-summit-hugh-v1.json' with { type: 'json' };
 import challenge_summit_ilima_v1 from './challenge-summit-ilima-v1.json' with { type: 'json' };
 import challenge_summit_inverse_v1 from './challenge-summit-inverse-v1.json' with { type: 'json' };
 import challenge_summit_inverse_v2 from './challenge-summit-inverse-v2.json' with { type: 'json' };
@@ -72,6 +83,8 @@ import challenge_summit_karen_v3 from './challenge-summit-karen-v3.json' with { 
 import challenge_summit_karen_v4 from './challenge-summit-karen-v4.json' with { type: 'json' };
 import challenge_summit_katy_v1 from './challenge-summit-katy-v1.json' with { type: 'json' };
 import challenge_summit_kiawe_v1 from './challenge-summit-kiawe-v1.json' with { type: 'json' };
+import challenge_summit_kieran_v1 from './challenge-summit-kieran-v1.json' with { type: 'json' };
+import challenge_summit_klara_v1 from './challenge-summit-klara-v1.json' with { type: 'json' };
 import challenge_summit_kofu_v1 from './challenge-summit-kofu-v1.json' with { type: 'json' };
 import challenge_summit_koga_v1 from './challenge-summit-koga-v1.json' with { type: 'json' };
 import challenge_summit_korrina_v1 from './challenge-summit-korrina-v1.json' with { type: 'json' };
@@ -91,10 +104,12 @@ import challenge_summit_leon_v2 from './challenge-summit-leon-v2.json' with { ty
 import challenge_summit_leon_v3 from './challenge-summit-leon-v3.json' with { type: 'json' };
 import challenge_summit_leon_v4 from './challenge-summit-leon-v4.json' with { type: 'json' };
 import challenge_summit_leon_v5 from './challenge-summit-leon-v5.json' with { type: 'json' };
+import challenge_summit_lillie_v1 from './challenge-summit-lillie-v1.json' with { type: 'json' };
 import challenge_summit_little_cup_v1 from './challenge-summit-little-cup-v1.json' with { type: 'json' };
 import challenge_summit_little_cup_v2 from './challenge-summit-little-cup-v2.json' with { type: 'json' };
 import challenge_summit_ltsurge_v1 from './challenge-summit-ltsurge-v1.json' with { type: 'json' };
 import challenge_summit_mallow_v1 from './challenge-summit-mallow-v1.json' with { type: 'json' };
+import challenge_summit_marnie_v1 from './challenge-summit-marnie-v1.json' with { type: 'json' };
 import challenge_summit_maylene_v1 from './challenge-summit-maylene-v1.json' with { type: 'json' };
 import challenge_summit_melony_v1 from './challenge-summit-melony-v1.json' with { type: 'json' };
 import challenge_summit_milo_v1 from './challenge-summit-milo-v1.json' with { type: 'json' };
@@ -105,7 +120,9 @@ import challenge_summit_monotype_v2 from './challenge-summit-monotype-v2.json' w
 import challenge_summit_monotype_v3 from './challenge-summit-monotype-v3.json' with { type: 'json' };
 import challenge_summit_morty_v1 from './challenge-summit-morty-v1.json' with { type: 'json' };
 import challenge_summit_mythical_v1 from './challenge-summit-mythical-v1.json' with { type: 'json' };
+import challenge_summit_n_v1 from './challenge-summit-n-v1.json' with { type: 'json' };
 import challenge_summit_nanu_v1 from './challenge-summit-nanu-v1.json' with { type: 'json' };
+import challenge_summit_nemona_rival_v1 from './challenge-summit-nemona-rival-v1.json' with { type: 'json' };
 import challenge_summit_nemona_v1 from './challenge-summit-nemona-v1.json' with { type: 'json' };
 import challenge_summit_nemona_v2 from './challenge-summit-nemona-v2.json' with { type: 'json' };
 import challenge_summit_nemona_v3 from './challenge-summit-nemona-v3.json' with { type: 'json' };
@@ -117,6 +134,7 @@ import challenge_summit_olivia_v1 from './challenge-summit-olivia-v1.json' with 
 import challenge_summit_olympia_v1 from './challenge-summit-olympia-v1.json' with { type: 'json' };
 import challenge_summit_opal_v1 from './challenge-summit-opal-v1.json' with { type: 'json' };
 import challenge_summit_paldea_v1 from './challenge-summit-paldea-v1.json' with { type: 'json' };
+import challenge_summit_penny_v1 from './challenge-summit-penny-v1.json' with { type: 'json' };
 import challenge_summit_piers_v1 from './challenge-summit-piers-v1.json' with { type: 'json' };
 import challenge_summit_pryce_v1 from './challenge-summit-pryce-v1.json' with { type: 'json' };
 import challenge_summit_raihan_v1 from './challenge-summit-raihan-v1.json' with { type: 'json' };
@@ -130,6 +148,9 @@ import challenge_summit_ryme_v1 from './challenge-summit-ryme-v1.json' with { ty
 import challenge_summit_sabrina_v1 from './challenge-summit-sabrina-v1.json' with { type: 'json' };
 import challenge_summit_sabrina_v2 from './challenge-summit-sabrina-v2.json' with { type: 'json' };
 import challenge_summit_sabrina_v3 from './challenge-summit-sabrina-v3.json' with { type: 'json' };
+import challenge_summit_serena_v1 from './challenge-summit-serena-v1.json' with { type: 'json' };
+import challenge_summit_shauna_v1 from './challenge-summit-shauna-v1.json' with { type: 'json' };
+import challenge_summit_sina_v1 from './challenge-summit-sina-v1.json' with { type: 'json' };
 import challenge_summit_sinnoh_v1 from './challenge-summit-sinnoh-v1.json' with { type: 'json' };
 import challenge_summit_sinnoh_v2 from './challenge-summit-sinnoh-v2.json' with { type: 'json' };
 import challenge_summit_sinnoh_v3 from './challenge-summit-sinnoh-v3.json' with { type: 'json' };
@@ -144,6 +165,8 @@ import challenge_summit_steven_v1 from './challenge-summit-steven-v1.json' with 
 import challenge_summit_steven_v2 from './challenge-summit-steven-v2.json' with { type: 'json' };
 import challenge_summit_steven_v3 from './challenge-summit-steven-v3.json' with { type: 'json' };
 import challenge_summit_tateandliza_v1 from './challenge-summit-tateandliza-v1.json' with { type: 'json' };
+import challenge_summit_tierno_v1 from './challenge-summit-tierno-v1.json' with { type: 'json' };
+import challenge_summit_trevor_v1 from './challenge-summit-trevor-v1.json' with { type: 'json' };
 import challenge_summit_tulip_v1 from './challenge-summit-tulip-v1.json' with { type: 'json' };
 import challenge_summit_unova_v1 from './challenge-summit-unova-v1.json' with { type: 'json' };
 import challenge_summit_v1 from './challenge-summit-v1.json' with { type: 'json' };
@@ -170,6 +193,7 @@ import location_artazon_gym_v1 from './location-artazon-gym-v1.json' with { type
 import location_azalea_gym_v1 from './location-azalea-gym-v1.json' with { type: 'json' };
 import location_ballonlea_gym_v1 from './location-ballonlea-gym-v1.json' with { type: 'json' };
 import location_brooklet_trial_v1 from './location-brooklet-trial-v1.json' with { type: 'json' };
+import location_cabo_poco_v1 from './location-cabo-poco-v1.json' with { type: 'json' };
 import location_canalave_gym_v1 from './location-canalave-gym-v1.json' with { type: 'json' };
 import location_cascarrafa_gym_v1 from './location-cascarrafa-gym-v1.json' with { type: 'json' };
 import location_castelia_gym_v1 from './location-castelia-gym-v1.json' with { type: 'json' };
@@ -196,6 +220,7 @@ import location_hearthome_gym_v1 from './location-hearthome-gym-v1.json' with { 
 import location_hokulani_trial_v1 from './location-hokulani-trial-v1.json' with { type: 'json' };
 import location_hulbury_gym_v1 from './location-hulbury-gym-v1.json' with { type: 'json' };
 import location_icirrus_gym_v1 from './location-icirrus-gym-v1.json' with { type: 'json' };
+import location_iki_town_v1 from './location-iki-town-v1.json' with { type: 'json' };
 import location_ilima_trial_v1 from './location-ilima-trial-v1.json' with { type: 'json' };
 import location_indigo_plateau_v1 from './location-indigo-plateau-v1.json' with { type: 'json' };
 import location_kalos_league_v1 from './location-kalos-league-v1.json' with { type: 'json' };
@@ -217,6 +242,7 @@ import location_motostoke_gym_v1 from './location-motostoke-gym-v1.json' with { 
 import location_mt_silver_v1 from './location-mt-silver-v1.json' with { type: 'json' };
 import location_nacrene_gym_v1 from './location-nacrene-gym-v1.json' with { type: 'json' };
 import location_nimbasa_gym_v1 from './location-nimbasa-gym-v1.json' with { type: 'json' };
+import location_nuvema_town_v1 from './location-nuvema-town-v1.json' with { type: 'json' };
 import location_olivine_gym_v1 from './location-olivine-gym-v1.json' with { type: 'json' };
 import location_opelucid_gym_v1 from './location-opelucid-gym-v1.json' with { type: 'json' };
 import location_oreburgh_gym_v1 from './location-oreburgh-gym-v1.json' with { type: 'json' };
@@ -225,6 +251,7 @@ import location_petalburg_gym_v1 from './location-petalburg-gym-v1.json' with { 
 import location_pewter_gym_v1 from './location-pewter-gym-v1.json' with { type: 'json' };
 import location_po_town_v1 from './location-po-town-v1.json' with { type: 'json' };
 import location_poni_canyon_v1 from './location-poni-canyon-v1.json' with { type: 'json' };
+import location_postwick_v1 from './location-postwick-v1.json' with { type: 'json' };
 import location_route_30_v1 from './location-route-30-v1.json' with { type: 'json' };
 import location_ruins_trial_v1 from './location-ruins-trial-v1.json' with { type: 'json' };
 import location_rustboro_gym_v1 from './location-rustboro-gym-v1.json' with { type: 'json' };
@@ -242,6 +269,7 @@ import location_striaton_gym_v1 from './location-striaton-gym-v1.json' with { ty
 import location_sunyshore_gym_v1 from './location-sunyshore-gym-v1.json' with { type: 'json' };
 import location_turffield_gym_v1 from './location-turffield-gym-v1.json' with { type: 'json' };
 import location_unova_league_v1 from './location-unova-league-v1.json' with { type: 'json' };
+import location_vaniville_town_v1 from './location-vaniville-town-v1.json' with { type: 'json' };
 import location_veilstone_gym_v1 from './location-veilstone-gym-v1.json' with { type: 'json' };
 import location_vermilion_gym_v1 from './location-vermilion-gym-v1.json' with { type: 'json' };
 import location_violet_gym_v1 from './location-violet-gym-v1.json' with { type: 'json' };
@@ -279,7 +307,11 @@ import trainer_acerola_v1 from './trainer-acerola-v1.json' with { type: 'json' }
 import trainer_agatha_v1 from './trainer-agatha-v1.json' with { type: 'json' };
 import trainer_alder_v1 from './trainer-alder-v1.json' with { type: 'json' };
 import trainer_allister_v1 from './trainer-allister-v1.json' with { type: 'json' };
+import trainer_avery_v1 from './trainer-avery-v1.json' with { type: 'json' };
 import trainer_bea_v1 from './trainer-bea-v1.json' with { type: 'json' };
+import trainer_bede_v1 from './trainer-bede-v1.json' with { type: 'json' };
+import trainer_benga_v1 from './trainer-benga-v1.json' with { type: 'json' };
+import trainer_bianca_v1 from './trainer-bianca-v1.json' with { type: 'json' };
 import trainer_blaine_v1 from './trainer-blaine-v1.json' with { type: 'json' };
 import trainer_blue_v1 from './trainer-blue-v1.json' with { type: 'json' };
 import trainer_brassius_v1 from './trainer-brassius-v1.json' with { type: 'json' };
@@ -291,6 +323,8 @@ import trainer_bugsy_v1 from './trainer-bugsy-v1.json' with { type: 'json' };
 import trainer_burgh_v1 from './trainer-burgh-v1.json' with { type: 'json' };
 import trainer_byron_v1 from './trainer-byron-v1.json' with { type: 'json' };
 import trainer_candice_v1 from './trainer-candice-v1.json' with { type: 'json' };
+import trainer_carmine_v1 from './trainer-carmine-v1.json' with { type: 'json' };
+import trainer_cheren_v1 from './trainer-cheren-v1.json' with { type: 'json' };
 import trainer_chili_v1 from './trainer-chili-v1.json' with { type: 'json' };
 import trainer_chuck_v1 from './trainer-chuck-v1.json' with { type: 'json' };
 import trainer_cilan_v1 from './trainer-cilan-v1.json' with { type: 'json' };
@@ -300,6 +334,7 @@ import trainer_clemont_v1 from './trainer-clemont-v1.json' with { type: 'json' }
 import trainer_crasherwake_v1 from './trainer-crasherwake-v1.json' with { type: 'json' };
 import trainer_cress_v1 from './trainer-cress-v1.json' with { type: 'json' };
 import trainer_cynthia_v1 from './trainer-cynthia-v1.json' with { type: 'json' };
+import trainer_dexio_v1 from './trainer-dexio-v1.json' with { type: 'json' };
 import trainer_diantha_kalos_v1 from './trainer-diantha-kalos-v1.json' with { type: 'json' };
 import trainer_diantha_v1 from './trainer-diantha-v1.json' with { type: 'json' };
 import trainer_drayden_v1 from './trainer-drayden-v1.json' with { type: 'json' };
@@ -311,11 +346,15 @@ import trainer_flannery_v1 from './trainer-flannery-v1.json' with { type: 'json'
 import trainer_gardenia_v1 from './trainer-gardenia-v1.json' with { type: 'json' };
 import trainer_geeta_paldea_v1 from './trainer-geeta-paldea-v1.json' with { type: 'json' };
 import trainer_giovanni_v1 from './trainer-giovanni-v1.json' with { type: 'json' };
+import trainer_gladion_v1 from './trainer-gladion-v1.json' with { type: 'json' };
 import trainer_gordie_v1 from './trainer-gordie-v1.json' with { type: 'json' };
 import trainer_grant_v1 from './trainer-grant-v1.json' with { type: 'json' };
 import trainer_grusha_v1 from './trainer-grusha-v1.json' with { type: 'json' };
 import trainer_hala_v1 from './trainer-hala-v1.json' with { type: 'json' };
 import trainer_hapu_v1 from './trainer-hapu-v1.json' with { type: 'json' };
+import trainer_hau_v1 from './trainer-hau-v1.json' with { type: 'json' };
+import trainer_hop_v1 from './trainer-hop-v1.json' with { type: 'json' };
+import trainer_hugh_v1 from './trainer-hugh-v1.json' with { type: 'json' };
 import trainer_ilima_v1 from './trainer-ilima-v1.json' with { type: 'json' };
 import trainer_iono_v1 from './trainer-iono-v1.json' with { type: 'json' };
 import trainer_iris_v1 from './trainer-iris-v1.json' with { type: 'json' };
@@ -326,6 +365,8 @@ import trainer_kabu_v1 from './trainer-kabu-v1.json' with { type: 'json' };
 import trainer_karen_v1 from './trainer-karen-v1.json' with { type: 'json' };
 import trainer_katy_v1 from './trainer-katy-v1.json' with { type: 'json' };
 import trainer_kiawe_v1 from './trainer-kiawe-v1.json' with { type: 'json' };
+import trainer_kieran_v1 from './trainer-kieran-v1.json' with { type: 'json' };
+import trainer_klara_v1 from './trainer-klara-v1.json' with { type: 'json' };
 import trainer_kofu_v1 from './trainer-kofu-v1.json' with { type: 'json' };
 import trainer_koga_v1 from './trainer-koga-v1.json' with { type: 'json' };
 import trainer_korrina_v1 from './trainer-korrina-v1.json' with { type: 'json' };
@@ -337,15 +378,18 @@ import trainer_larry_v1 from './trainer-larry-v1.json' with { type: 'json' };
 import trainer_lenora_v1 from './trainer-lenora-v1.json' with { type: 'json' };
 import trainer_leon_galar_v1 from './trainer-leon-galar-v1.json' with { type: 'json' };
 import trainer_leon_v1 from './trainer-leon-v1.json' with { type: 'json' };
+import trainer_lillie_v1 from './trainer-lillie-v1.json' with { type: 'json' };
 import trainer_lorelei_v1 from './trainer-lorelei-v1.json' with { type: 'json' };
 import trainer_ltsurge_v1 from './trainer-ltsurge-v1.json' with { type: 'json' };
 import trainer_mallow_v1 from './trainer-mallow-v1.json' with { type: 'json' };
+import trainer_marnie_v1 from './trainer-marnie-v1.json' with { type: 'json' };
 import trainer_maylene_v1 from './trainer-maylene-v1.json' with { type: 'json' };
 import trainer_melony_v1 from './trainer-melony-v1.json' with { type: 'json' };
 import trainer_milo_v1 from './trainer-milo-v1.json' with { type: 'json' };
 import trainer_mina_v1 from './trainer-mina-v1.json' with { type: 'json' };
 import trainer_misty_v1 from './trainer-misty-v1.json' with { type: 'json' };
 import trainer_morty_v1 from './trainer-morty-v1.json' with { type: 'json' };
+import trainer_n_v1 from './trainer-n-v1.json' with { type: 'json' };
 import trainer_nanu_v1 from './trainer-nanu-v1.json' with { type: 'json' };
 import trainer_nemona_v1 from './trainer-nemona-v1.json' with { type: 'json' };
 import trainer_nessa_v1 from './trainer-nessa-v1.json' with { type: 'json' };
@@ -353,6 +397,7 @@ import trainer_norman_v1 from './trainer-norman-v1.json' with { type: 'json' };
 import trainer_olivia_v1 from './trainer-olivia-v1.json' with { type: 'json' };
 import trainer_olympia_v1 from './trainer-olympia-v1.json' with { type: 'json' };
 import trainer_opal_v1 from './trainer-opal-v1.json' with { type: 'json' };
+import trainer_penny_v1 from './trainer-penny-v1.json' with { type: 'json' };
 import trainer_piers_v1 from './trainer-piers-v1.json' with { type: 'json' };
 import trainer_pryce_v1 from './trainer-pryce-v1.json' with { type: 'json' };
 import trainer_raihan_v1 from './trainer-raihan-v1.json' with { type: 'json' };
@@ -364,10 +409,15 @@ import trainer_ryme_v1 from './trainer-ryme-v1.json' with { type: 'json' };
 import trainer_sabrina_v1 from './trainer-sabrina-v1.json' with { type: 'json' };
 import trainer_sabrina_v2 from './trainer-sabrina-v2.json' with { type: 'json' };
 import trainer_sabrina_v3 from './trainer-sabrina-v3.json' with { type: 'json' };
+import trainer_serena_v1 from './trainer-serena-v1.json' with { type: 'json' };
+import trainer_shauna_v1 from './trainer-shauna-v1.json' with { type: 'json' };
+import trainer_sina_v1 from './trainer-sina-v1.json' with { type: 'json' };
 import trainer_skyla_v1 from './trainer-skyla-v1.json' with { type: 'json' };
 import trainer_sophocles_v1 from './trainer-sophocles-v1.json' with { type: 'json' };
 import trainer_steven_v1 from './trainer-steven-v1.json' with { type: 'json' };
 import trainer_tateandliza_v1 from './trainer-tateandliza-v1.json' with { type: 'json' };
+import trainer_tierno_v1 from './trainer-tierno-v1.json' with { type: 'json' };
+import trainer_trevor_v1 from './trainer-trevor-v1.json' with { type: 'json' };
 import trainer_tulip_v1 from './trainer-tulip-v1.json' with { type: 'json' };
 import trainer_valerie_v1 from './trainer-valerie-v1.json' with { type: 'json' };
 import trainer_viola_v1 from './trainer-viola-v1.json' with { type: 'json' };
@@ -392,7 +442,11 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   challenge_summit_acerola_v1,
   challenge_summit_allister_v1,
   challenge_summit_alola_v1,
+  challenge_summit_avery_v1,
   challenge_summit_bea_v1,
+  challenge_summit_bede_v1,
+  challenge_summit_benga_v1,
+  challenge_summit_bianca_v1,
   challenge_summit_blaine_v1,
   challenge_summit_blue_v1,
   challenge_summit_blue_v2,
@@ -405,6 +459,8 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   challenge_summit_burgh_v1,
   challenge_summit_byron_v1,
   challenge_summit_candice_v1,
+  challenge_summit_carmine_v1,
+  challenge_summit_cheren_v1,
   challenge_summit_chili_v1,
   challenge_summit_chuck_v1,
   challenge_summit_cilan_v1,
@@ -413,6 +469,7 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   challenge_summit_clemont_v1,
   challenge_summit_crasherwake_v1,
   challenge_summit_cress_v1,
+  challenge_summit_dexio_v1,
   challenge_summit_diantha_v1,
   challenge_summit_diantha_v2,
   challenge_summit_diantha_v3,
@@ -432,6 +489,7 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   challenge_summit_gauntlet_v1,
   challenge_summit_gauntlet_v2,
   challenge_summit_gauntlet_v3,
+  challenge_summit_gladion_v1,
   challenge_summit_gordie_v1,
   challenge_summit_grant_v1,
   challenge_summit_grusha_v1,
@@ -440,6 +498,9 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   challenge_summit_hail_v3,
   challenge_summit_hala_v1,
   challenge_summit_hapu_v1,
+  challenge_summit_hau_v1,
+  challenge_summit_hop_v1,
+  challenge_summit_hugh_v1,
   challenge_summit_ilima_v1,
   challenge_summit_inverse_v1,
   challenge_summit_inverse_v2,
@@ -462,6 +523,8 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   challenge_summit_karen_v4,
   challenge_summit_katy_v1,
   challenge_summit_kiawe_v1,
+  challenge_summit_kieran_v1,
+  challenge_summit_klara_v1,
   challenge_summit_kofu_v1,
   challenge_summit_koga_v1,
   challenge_summit_korrina_v1,
@@ -481,10 +544,12 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   challenge_summit_leon_v3,
   challenge_summit_leon_v4,
   challenge_summit_leon_v5,
+  challenge_summit_lillie_v1,
   challenge_summit_little_cup_v1,
   challenge_summit_little_cup_v2,
   challenge_summit_ltsurge_v1,
   challenge_summit_mallow_v1,
+  challenge_summit_marnie_v1,
   challenge_summit_maylene_v1,
   challenge_summit_melony_v1,
   challenge_summit_milo_v1,
@@ -495,7 +560,9 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   challenge_summit_monotype_v3,
   challenge_summit_morty_v1,
   challenge_summit_mythical_v1,
+  challenge_summit_n_v1,
   challenge_summit_nanu_v1,
+  challenge_summit_nemona_rival_v1,
   challenge_summit_nemona_v1,
   challenge_summit_nemona_v2,
   challenge_summit_nemona_v3,
@@ -507,6 +574,7 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   challenge_summit_olympia_v1,
   challenge_summit_opal_v1,
   challenge_summit_paldea_v1,
+  challenge_summit_penny_v1,
   challenge_summit_piers_v1,
   challenge_summit_pryce_v1,
   challenge_summit_raihan_v1,
@@ -520,6 +588,9 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   challenge_summit_sabrina_v1,
   challenge_summit_sabrina_v2,
   challenge_summit_sabrina_v3,
+  challenge_summit_serena_v1,
+  challenge_summit_shauna_v1,
+  challenge_summit_sina_v1,
   challenge_summit_sinnoh_v1,
   challenge_summit_sinnoh_v2,
   challenge_summit_sinnoh_v3,
@@ -534,6 +605,8 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   challenge_summit_steven_v2,
   challenge_summit_steven_v3,
   challenge_summit_tateandliza_v1,
+  challenge_summit_tierno_v1,
+  challenge_summit_trevor_v1,
   challenge_summit_tulip_v1,
   challenge_summit_unova_v1,
   challenge_summit_v1,
@@ -560,6 +633,7 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   location_azalea_gym_v1,
   location_ballonlea_gym_v1,
   location_brooklet_trial_v1,
+  location_cabo_poco_v1,
   location_canalave_gym_v1,
   location_cascarrafa_gym_v1,
   location_castelia_gym_v1,
@@ -586,6 +660,7 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   location_hokulani_trial_v1,
   location_hulbury_gym_v1,
   location_icirrus_gym_v1,
+  location_iki_town_v1,
   location_ilima_trial_v1,
   location_indigo_plateau_v1,
   location_kalos_league_v1,
@@ -607,6 +682,7 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   location_mt_silver_v1,
   location_nacrene_gym_v1,
   location_nimbasa_gym_v1,
+  location_nuvema_town_v1,
   location_olivine_gym_v1,
   location_opelucid_gym_v1,
   location_oreburgh_gym_v1,
@@ -615,6 +691,7 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   location_pewter_gym_v1,
   location_po_town_v1,
   location_poni_canyon_v1,
+  location_postwick_v1,
   location_route_30_v1,
   location_ruins_trial_v1,
   location_rustboro_gym_v1,
@@ -632,6 +709,7 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   location_sunyshore_gym_v1,
   location_turffield_gym_v1,
   location_unova_league_v1,
+  location_vaniville_town_v1,
   location_veilstone_gym_v1,
   location_vermilion_gym_v1,
   location_violet_gym_v1,
@@ -669,7 +747,11 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   trainer_agatha_v1,
   trainer_alder_v1,
   trainer_allister_v1,
+  trainer_avery_v1,
   trainer_bea_v1,
+  trainer_bede_v1,
+  trainer_benga_v1,
+  trainer_bianca_v1,
   trainer_blaine_v1,
   trainer_blue_v1,
   trainer_brassius_v1,
@@ -681,6 +763,8 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   trainer_burgh_v1,
   trainer_byron_v1,
   trainer_candice_v1,
+  trainer_carmine_v1,
+  trainer_cheren_v1,
   trainer_chili_v1,
   trainer_chuck_v1,
   trainer_cilan_v1,
@@ -690,6 +774,7 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   trainer_crasherwake_v1,
   trainer_cress_v1,
   trainer_cynthia_v1,
+  trainer_dexio_v1,
   trainer_diantha_kalos_v1,
   trainer_diantha_v1,
   trainer_drayden_v1,
@@ -701,11 +786,15 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   trainer_gardenia_v1,
   trainer_geeta_paldea_v1,
   trainer_giovanni_v1,
+  trainer_gladion_v1,
   trainer_gordie_v1,
   trainer_grant_v1,
   trainer_grusha_v1,
   trainer_hala_v1,
   trainer_hapu_v1,
+  trainer_hau_v1,
+  trainer_hop_v1,
+  trainer_hugh_v1,
   trainer_ilima_v1,
   trainer_iono_v1,
   trainer_iris_v1,
@@ -716,6 +805,8 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   trainer_karen_v1,
   trainer_katy_v1,
   trainer_kiawe_v1,
+  trainer_kieran_v1,
+  trainer_klara_v1,
   trainer_kofu_v1,
   trainer_koga_v1,
   trainer_korrina_v1,
@@ -727,15 +818,18 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   trainer_lenora_v1,
   trainer_leon_galar_v1,
   trainer_leon_v1,
+  trainer_lillie_v1,
   trainer_lorelei_v1,
   trainer_ltsurge_v1,
   trainer_mallow_v1,
+  trainer_marnie_v1,
   trainer_maylene_v1,
   trainer_melony_v1,
   trainer_milo_v1,
   trainer_mina_v1,
   trainer_misty_v1,
   trainer_morty_v1,
+  trainer_n_v1,
   trainer_nanu_v1,
   trainer_nemona_v1,
   trainer_nessa_v1,
@@ -743,6 +837,7 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   trainer_olivia_v1,
   trainer_olympia_v1,
   trainer_opal_v1,
+  trainer_penny_v1,
   trainer_piers_v1,
   trainer_pryce_v1,
   trainer_raihan_v1,
@@ -754,10 +849,15 @@ export const FROZEN_CONTENT: readonly unknown[] = [
   trainer_sabrina_v1,
   trainer_sabrina_v2,
   trainer_sabrina_v3,
+  trainer_serena_v1,
+  trainer_shauna_v1,
+  trainer_sina_v1,
   trainer_skyla_v1,
   trainer_sophocles_v1,
   trainer_steven_v1,
   trainer_tateandliza_v1,
+  trainer_tierno_v1,
+  trainer_trevor_v1,
   trainer_tulip_v1,
   trainer_valerie_v1,
   trainer_viola_v1,

@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-06-16,greedy,40,35,2,3,0.875,11.8,garchomp mesprit honchkrow blastoise bronzong deoxys
+2027-06-16,heuristic,40,28,12,0,0.700,13.0,garchomp mesprit honchkrow blastoise bronzong deoxys
+2027-06-24,greedy,40,38,2,0,0.950,10.3,charizard blastoise lucario tentacruel rotom-wash deoxys
+2027-06-24,heuristic,40,28,12,0,0.700,13.4,charizard blastoise lucario tentacruel rotom-wash deoxys

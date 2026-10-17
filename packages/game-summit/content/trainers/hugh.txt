@@ -1,0 +1,53 @@
+Terrakion @ Life Orb
+Ability: Justified
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Sacred Sword
+- Stone Edge
+- Swords Dance
+
+Sawk @ Life Orb
+Ability: Mold Breaker
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Brick Break
+- Earthquake
+- Bulk Up
+
+Throh @ Leftovers
+Ability: Mold Breaker
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Brick Break
+- Vital Throw
+- Earthquake
+- Bulk Up
+
+Scrafty @ Leftovers
+Ability: Intimidate
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Foul Play
+- Head Smash
+- Crunch
+- Dragon Dance
+
+Emboar @ Life Orb
+Ability: Blaze
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Flare Blitz
+- Head Smash
+- Hammer Arm
+- Bulk Up
+
+Darmanitan @ Life Orb
+Ability: Sheer Force
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Fire Punch
+- Earthquake
+- Bulk Up

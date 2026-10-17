@@ -1,0 +1,836 @@
+:root {
+  /* High-contrast taxonomic rank palette */
+  --rank-kingdom-color: #1e40af; /* Deep Indigo / Navy */
+  --rank-kingdom-bg: #eff6ff;
+  --rank-kingdom-border: #93c5fd;
+
+  --rank-phylum-color: #0284c7; /* Electric Cyan / Sky */
+  --rank-phylum-bg: #f0f9ff;
+  --rank-phylum-border: #7dd3fc;
+
+  --rank-class-color: #059669; /* Vivid Emerald Green */
+  --rank-class-bg: #ecfdf5;
+  --rank-class-border: #6ee7b7;
+
+  --rank-order-color: #d97706; /* Golden Amber / Ochre */
+  --rank-order-bg: #fffbeb;
+  --rank-order-border: #fcd34d;
+
+  --rank-family-color: #7c3aed; /* Royal Violet / Purple */
+  --rank-family-bg: #f5f3ff;
+  --rank-family-border: #c4b5fd;
+
+  --rank-genus-color: #e11d48; /* Crimson / Rose */
+  --rank-genus-bg: #fff1f2;
+  --rank-genus-border: #fda4af;
+
+  --rank-species-color: #0d9488; /* Dark Teal / Pine */
+  --rank-species-bg: #f0fdfa;
+  --rank-species-border: #5eead4;
+
+  --rank-mystery-color: #2563eb; /* Encore Brand Accent */
+  --rank-mystery-bg: #eff6ff;
+  --rank-mystery-border: #60a5fa;
+}
+
+.grove-tree {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+  overflow: hidden;
+  margin-block: 1rem;
+}
+
+.grove-tree-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--encore-bg);
+  border-bottom: 1px solid var(--encore-border);
+}
+
+.grove-tree-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.grove-tree-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--encore-font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--encore-text);
+  background: var(--encore-surface);
+  border: 1px solid var(--encore-border);
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  min-height: 32px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.grove-tree-btn:hover {
+  background: var(--encore-surface-elevated);
+  border-color: var(--encore-accent);
+}
+
+.grove-tree-btn--toggle {
+  font-size: 0.75rem;
+  padding-inline: 0.75rem;
+}
+
+/* ── Taxonomic Rank Hierarchy Legend ── */
+
+.grove-tree-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.75rem;
+  background: var(--encore-surface-elevated);
+  border-bottom: 1px solid var(--encore-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-family: var(--encore-font-ui);
+}
+
+.grove-tree-legend::-webkit-scrollbar {
+  display: none;
+}
+
+.grove-legend-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--encore-muted);
+  white-space: nowrap;
+  margin-right: 0.25rem;
+}
+
+.grove-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: var(--encore-surface);
+  border: 1px solid var(--encore-border);
+  white-space: nowrap;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--encore-text);
+  user-select: none;
+}
+
+.grove-legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.grove-legend-dot--kingdom {
+  background: var(--rank-kingdom-color);
+}
+.grove-legend-dot--phylum {
+  background: var(--rank-phylum-color);
+}
+.grove-legend-dot--class {
+  background: var(--rank-class-color);
+}
+.grove-legend-dot--order {
+  background: var(--rank-order-color);
+}
+.grove-legend-dot--family {
+  background: var(--rank-family-color);
+}
+.grove-legend-dot--genus {
+  background: var(--rank-genus-color);
+}
+.grove-legend-dot--species {
+  background: var(--rank-species-color);
+}
+
+.grove-legend-arrow {
+  font-size: 0.65rem;
+  color: var(--encore-muted);
+  user-select: none;
+}
+
+/* ── SVG Canvas Area ── */
+
+.grove-tree-canvas-container {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  background: var(--encore-surface);
+  overflow: hidden;
+}
+
+.grove-tree-canvas-container.grove-tree--dragging {
+  cursor: grabbing;
+}
+
+.grove-tree-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── SVG Node Cards ── */
+
+.grove-tree-node {
+  cursor: pointer;
+  outline: none;
+  pointer-events: all;
+}
+
+.grove-card-bg {
+  fill: var(--encore-surface);
+  stroke: var(--encore-border);
+  stroke-width: 1.25px;
+  transition:
+    stroke 0.2s ease,
+    stroke-width 0.2s ease,
+    filter 0.2s ease;
+}
+
+/* Left Accent Indicator Bar */
+.grove-card-accent-bar {
+  pointer-events: none;
+}
+.grove-card-accent-bar--kingdom {
+  fill: var(--rank-kingdom-color);
+}
+.grove-card-accent-bar--phylum {
+  fill: var(--rank-phylum-color);
+}
+.grove-card-accent-bar--class {
+  fill: var(--rank-class-color);
+}
+.grove-card-accent-bar--order {
+  fill: var(--rank-order-color);
+}
+.grove-card-accent-bar--family {
+  fill: var(--rank-family-color);
+}
+.grove-card-accent-bar--genus {
+  fill: var(--rank-genus-color);
+}
+.grove-card-accent-bar--species {
+  fill: var(--rank-species-color);
+}
+.grove-card-accent-bar--mystery {
+  fill: var(--rank-mystery-color);
+}
+
+/* Distinct Card Border Tints by Category */
+.grove-node-card--rank-kingdom .grove-card-bg {
+  stroke: var(--rank-kingdom-border);
+}
+.grove-node-card--rank-phylum .grove-card-bg {
+  stroke: var(--rank-phylum-border);
+}
+.grove-node-card--rank-class .grove-card-bg {
+  stroke: var(--rank-class-border);
+}
+.grove-node-card--rank-order .grove-card-bg {
+  stroke: var(--rank-order-border);
+}
+.grove-node-card--rank-family .grove-card-bg {
+  stroke: var(--rank-family-border);
+}
+.grove-node-card--rank-genus .grove-card-bg {
+  stroke: var(--rank-genus-border);
+}
+.grove-node-card--rank-species .grove-card-bg {
+  stroke: var(--rank-species-border);
+}
+
+/* Status Highlights */
+.grove-node-card--shared .grove-card-bg {
+  stroke: var(--encore-accent);
+  stroke-width: 2px;
+}
+
+.grove-node-card--mystery .grove-card-bg {
+  stroke: var(--encore-accent);
+  stroke-dasharray: 5 4;
+  stroke-width: 2px;
+  animation: grove-pulse-border 2.5s infinite ease-in-out;
+}
+
+.grove-node-card--target .grove-card-bg {
+  stroke: var(--encore-success);
+  stroke-width: 2.5px;
+}
+
+/* Hover and Selection */
+.grove-node-card:hover .grove-card-bg {
+  stroke-width: 2px;
+  filter: drop-shadow(0 4px 10px rgba(15, 18, 25, 0.12));
+}
+
+.grove-node-card--selected .grove-card-bg {
+  stroke-width: 2.5px;
+  stroke: var(--encore-accent) !important;
+}
+
+.grove-node-card--rank-kingdom:hover .grove-card-bg {
+  stroke: var(--rank-kingdom-color);
+}
+.grove-node-card--rank-phylum:hover .grove-card-bg {
+  stroke: var(--rank-phylum-color);
+}
+.grove-node-card--rank-class:hover .grove-card-bg {
+  stroke: var(--rank-class-color);
+}
+.grove-node-card--rank-order:hover .grove-card-bg {
+  stroke: var(--rank-order-color);
+}
+.grove-node-card--rank-family:hover .grove-card-bg {
+  stroke: var(--rank-family-color);
+}
+.grove-node-card--rank-genus:hover .grove-card-bg {
+  stroke: var(--rank-genus-color);
+}
+.grove-node-card--rank-species:hover .grove-card-bg {
+  stroke: var(--rank-species-color);
+}
+
+/* ── Solid High-Contrast Rank Pill Badges ── */
+
+.grove-rank-badge {
+  pointer-events: none;
+}
+
+.grove-rank-badge--kingdom {
+  fill: var(--rank-kingdom-color);
+}
+.grove-rank-badge--phylum {
+  fill: var(--rank-phylum-color);
+}
+.grove-rank-badge--class {
+  fill: var(--rank-class-color);
+}
+.grove-rank-badge--order {
+  fill: var(--rank-order-color);
+}
+.grove-rank-badge--family {
+  fill: var(--rank-family-color);
+}
+.grove-rank-badge--genus {
+  fill: var(--rank-genus-color);
+}
+.grove-rank-badge--species {
+  fill: var(--rank-species-color);
+}
+.grove-rank-badge--mystery {
+  fill: var(--rank-mystery-color);
+}
+
+.grove-rank-text {
+  font-family: var(--encore-font-ui);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: #ffffff;
+  pointer-events: none;
+}
+
+/* Status Badges */
+.grove-status-badge--shared {
+  fill: var(--encore-accent);
+}
+
+.grove-status-badge--shared + .grove-status-text {
+  fill: #ffffff;
+}
+
+.grove-status-badge--guessed {
+  fill: var(--encore-surface-elevated);
+}
+
+.grove-status-badge--guessed + .grove-status-text {
+  fill: var(--encore-muted);
+}
+
+.grove-status-badge--target {
+  fill: var(--encore-success);
+}
+
+.grove-status-badge--target + .grove-status-text {
+  fill: #ffffff;
+}
+
+.grove-status-text {
+  font-family: var(--encore-font-ui);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+/* Card Typography */
+.grove-node-title {
+  font-family: var(--encore-font-display);
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--encore-text);
+  pointer-events: none;
+}
+
+.grove-node-title--species {
+  font-family: var(--encore-font-ui);
+  font-size: 13.5px;
+  font-weight: 700;
+  fill: var(--encore-ink);
+}
+
+.grove-node-scientific {
+  font-family: var(--encore-font-ui);
+  font-size: 11px;
+  font-style: italic;
+  fill: var(--encore-muted);
+  pointer-events: none;
+}
+
+/* Info Icon Affordance on Card */
+.grove-card-info-affordance {
+  opacity: 0.65;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.grove-tree-node:hover .grove-card-info-affordance {
+  opacity: 1;
+}
+
+.grove-info-icon-bg {
+  fill: var(--encore-surface-elevated);
+  stroke: var(--encore-border);
+  stroke-width: 1px;
+}
+
+.grove-info-icon-text {
+  font-family: var(--encore-font-ui);
+  font-size: 9px;
+  font-weight: 700;
+  fill: var(--encore-muted);
+}
+
+/* Mystery Target Emblem */
+.grove-mystery-emblem {
+  fill: var(--encore-accent);
+}
+
+.grove-mystery-emblem-text {
+  font-family: var(--encore-font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  fill: #ffffff;
+  pointer-events: none;
+}
+
+/* ── Branch Connector Lines ── */
+
+.grove-branch {
+  transition:
+    stroke 0.2s ease,
+    stroke-width 0.2s ease;
+}
+
+.grove-branch--shared {
+  stroke-width: 3px;
+}
+
+.grove-branch--diverged {
+  stroke: var(--encore-border);
+  stroke-width: 2px;
+}
+
+.grove-branch--mystery {
+  stroke-width: 2.5px;
+  animation: grove-dash-pulse 1.8s linear infinite;
+}
+
+/* ── Detail Popup Modal (Encore Sheet) ── */
+
+.grove-detail-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(15, 18, 25, 0.52);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1rem;
+  padding-bottom: calc(1rem + var(--encore-safe-bottom));
+}
+
+@media (min-width: 640px) {
+  .grove-detail-backdrop {
+    align-items: center;
+  }
+}
+
+.grove-detail-sheet {
+  width: min(100%, 28rem);
+  max-height: min(90dvh, 42rem);
+  overflow-y: auto;
+  border-radius: calc(var(--encore-radius) + 0.35rem);
+  border: 1px solid var(--encore-border);
+  background: var(--encore-surface);
+  color: var(--encore-ink);
+  padding: 1.35rem;
+  box-shadow:
+    0 1px 3px rgba(15, 18, 25, 0.08),
+    0 24px 48px rgba(15, 18, 25, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  animation: encore-sheet-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.grove-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.grove-detail-badge-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.grove-rank-badge-pill {
+  font-family: var(--encore-font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #ffffff;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+
+.grove-rank-badge-pill--kingdom {
+  background: var(--rank-kingdom-color);
+}
+.grove-rank-badge-pill--phylum {
+  background: var(--rank-phylum-color);
+}
+.grove-rank-badge-pill--class {
+  background: var(--rank-class-color);
+}
+.grove-rank-badge-pill--order {
+  background: var(--rank-order-color);
+}
+.grove-rank-badge-pill--family {
+  background: var(--rank-family-color);
+}
+.grove-rank-badge-pill--genus {
+  background: var(--rank-genus-color);
+}
+.grove-rank-badge-pill--species {
+  background: var(--rank-species-color);
+}
+.grove-rank-badge-pill--mystery {
+  background: var(--rank-mystery-color);
+}
+
+.grove-status-badge-pill {
+  font-family: var(--encore-font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  line-height: 1.2;
+}
+
+.grove-status-badge-pill--shared {
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--encore-accent);
+}
+
+.grove-status-badge-pill--guessed {
+  background: var(--encore-surface-elevated);
+  color: var(--encore-muted);
+}
+
+.grove-status-badge-pill--target {
+  background: rgba(4, 120, 87, 0.12);
+  color: var(--encore-success);
+}
+
+.grove-detail-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--encore-border);
+  background: var(--encore-surface-elevated);
+  color: var(--encore-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.grove-detail-close-btn:hover {
+  background: var(--encore-border);
+  color: var(--encore-ink);
+}
+
+/* Modal Title */
+.grove-detail-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.grove-detail-title {
+  margin: 0;
+  font-family: var(--encore-font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--encore-ink);
+}
+
+.grove-detail-scientific {
+  margin: 0;
+  font-family: var(--encore-font-ui);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--encore-muted);
+}
+
+.grove-detail-subtitle {
+  margin: 0.15rem 0 0;
+  font-family: var(--encore-font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--encore-text);
+  opacity: 0.8;
+}
+
+/* Media Box */
+.grove-detail-media {
+  width: 100%;
+  height: 190px;
+  border-radius: var(--encore-radius);
+  overflow: hidden;
+  background: var(--encore-surface-elevated);
+  border: 1px solid var(--encore-border);
+  position: relative;
+}
+
+.grove-detail-image-box {
+  width: 100%;
+  height: 100%;
+}
+
+.grove-detail-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.grove-detail-mystery-box,
+.grove-detail-placeholder-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(238, 242, 248, 0.9));
+}
+
+.grove-detail-mystery-icon {
+  font-family: var(--encore-font-ui);
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--encore-accent);
+}
+
+.grove-detail-mystery-sub,
+.grove-detail-placeholder-sub {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--encore-muted);
+}
+
+.grove-detail-placeholder-icon {
+  font-size: 2.5rem;
+}
+
+/* Skeleton Loading */
+.grove-detail-skeleton {
+  width: 100%;
+  height: 100%;
+  background: var(--encore-surface-elevated);
+  position: relative;
+  overflow: hidden;
+}
+
+.grove-skeleton-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  animation: grove-shimmer 1.5s infinite;
+}
+
+@keyframes grove-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.grove-detail-text-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-block: 0.5rem;
+}
+
+.grove-skeleton-line {
+  height: 14px;
+  border-radius: 4px;
+  background: var(--encore-surface-elevated);
+  width: 100%;
+}
+
+.grove-skeleton-line--short {
+  width: 65%;
+}
+
+/* Extract Body */
+.grove-detail-body {
+  font-family: var(--encore-font-ui);
+}
+
+.grove-detail-extract {
+  margin: 0;
+  font-size: 0.925rem;
+  line-height: 1.55;
+  color: var(--encore-text);
+}
+
+/* 2x2 Stats */
+.grove-detail-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin: 0;
+}
+
+/* Actions */
+.grove-detail-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+.grove-detail-wiki-link {
+  font-family: var(--encore-font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--encore-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.grove-detail-wiki-link:hover {
+  color: var(--encore-ink);
+}
+
+/* ── Keyframes & Animations ── */
+
+@keyframes grove-pulse-border {
+  0%,
+  100% {
+    stroke-opacity: 0.7;
+  }
+  50% {
+    stroke-opacity: 1;
+  }
+}
+
+@keyframes grove-dash-pulse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 20;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grove-node-card--mystery .grove-card-bg,
+  .grove-branch--mystery,
+  .grove-skeleton-shimmer {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .grove-tree-canvas-container {
+    height: 400px;
+  }
+  .grove-tree-toolbar {
+    padding: 0.35rem 0.5rem;
+  }
+  .grove-tree-btn {
+    font-size: 0.75rem;
+    min-height: 30px;
+    padding: 0.2rem 0.5rem;
+  }
+  .grove-tree-legend {
+    padding: 0.35rem 0.5rem;
+  }
+  .grove-detail-media {
+    height: 160px;
+  }
+}
+
+@media (min-width: 960px) {
+  .grove-tree-canvas-container {
+    height: clamp(560px, 68vh, 760px);
+  }
+}

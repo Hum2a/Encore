@@ -1,0 +1,7 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-04-03,greedy,40,17,23,0,0.425,16.7,cinccino vanilluxe krookodile accelgor jellicent throh
+2028-04-03,heuristic,40,32,8,0,0.800,16.9,cinccino vanilluxe krookodile accelgor jellicent throh
+2028-04-08,greedy,40,23,17,0,0.575,16.1,mandibuzz reshiram leavanny seismitoad cofagrigus virizion
+2028-04-08,heuristic,40,32,8,0,0.800,17.2,mandibuzz reshiram leavanny seismitoad cofagrigus virizion
+2028-04-13,greedy,40,28,12,0,0.700,14.9,mandibuzz seismitoad zebstrika whimsicott gigalith unfezant
+2028-04-13,heuristic,40,12,28,0,0.300,15.7,mandibuzz seismitoad zebstrika whimsicott gigalith unfezant

@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-06-14,greedy,40,17,23,0,0.425,13.9,infernape empoleon breloom articuno raikou venusaur
+2027-06-14,heuristic,40,14,26,0,0.350,15.1,infernape empoleon breloom articuno raikou venusaur
+2027-06-22,greedy,40,33,7,0,0.825,13.0,gyarados azelf torterra typhlosion moltres venusaur
+2027-06-22,heuristic,40,20,20,0,0.500,12.3,gyarados azelf torterra typhlosion moltres venusaur

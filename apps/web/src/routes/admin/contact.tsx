@@ -125,10 +125,11 @@ export function AdminContact() {
   }
 
   return (
-    <AdminPage title="Contact">
+    <AdminPage title="Feedback and contact">
       <p className="admin-shell__muted">
-        Enquiries and bug reports from /contact. From addresses are fixed ( enquiry@encore.casa /
-        bugreport@encore.casa). Configure who gets notified below.
+        Bug reports, feature requests and enquiries. Feedback includes reporter and diagnostic
+        details. Notifications below apply to the full contact form; quick feedback appears directly
+        in this inbox.
       </p>
 
       <section className="admin-panel">
@@ -137,7 +138,7 @@ export function AdminContact() {
           <p className="admin-panel__lede">Who receives new enquiry and bug-report alerts.</p>
         </div>
         <div className="admin-contact-notify">
-          {CONTACT_KINDS.map((k) => {
+          {CONTACT_KINDS.filter((k) => k !== 'feature').map((k) => {
             const list = k === 'enquiry' ? enquiryEmails : bugEmails;
             const draft = k === 'enquiry' ? enquiryDraft : bugDraft;
             const setDraft = k === 'enquiry' ? setEnquiryDraft : setBugDraft;
@@ -209,7 +210,7 @@ export function AdminContact() {
             className={`admin-chip${kind === k ? ' admin-chip--active' : ''}`}
             onClick={() => setKindTab(k)}
           >
-            {k === 'enquiry' ? 'Enquiries' : 'Bug reports'}
+            {k === 'enquiry' ? 'Enquiries' : k === 'feature' ? 'Feature requests' : 'Bug reports'}
           </button>
         ))}
       </div>
@@ -275,7 +276,7 @@ export function AdminContact() {
             <dt>From</dt>
             <dd>
               {detail.name ? `${String(detail.name)} · ` : ''}
-              {String(detail.email)}
+              {String(detail.email || 'Guest')}
             </dd>
             <dt>Subject</dt>
             <dd>{String(detail.subject)}</dd>
@@ -287,6 +288,26 @@ export function AdminContact() {
             <dd>{formatWhen(detail.created_at)}</dd>
           </dl>
           <pre className="admin-pre">{String(detail.body)}</pre>
+          <h3>Reporter and diagnostics</h3>
+          <dl className="admin-dl">
+            <dt>Account</dt>
+            <dd>
+              {detail.user_id ? (
+                <a href={`/admin/users/${String(detail.user_id)}`}>{String(detail.user_id)}</a>
+              ) : (
+                'Guest'
+              )}
+            </dd>
+            <dt>Session</dt>
+            <dd>{String(detail.session_id ?? 'Unavailable')}</dd>
+            <dt>Browser / device</dt>
+            <dd>{String(detail.user_agent ?? 'Unavailable')}</dd>
+            <dt>IP hash</dt>
+            <dd>{String(detail.ip_hash ?? 'Unavailable')}</dd>
+          </dl>
+          {detail.diagnostics != null && (
+            <pre className="admin-pre">{JSON.stringify(detail.diagnostics, null, 2)}</pre>
+          )}
           <div className="admin-toolbar">
             {CONTACT_STATUSES.map((s) => (
               <button

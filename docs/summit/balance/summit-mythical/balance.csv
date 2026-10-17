@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-03-07,greedy,40,11,29,0,0.275,16.2,phione mew volcanion deoxys diancie manaphy
+2027-03-07,heuristic,40,25,15,0,0.625,16.7,phione mew volcanion deoxys diancie manaphy
+2027-03-14,greedy,40,13,27,0,0.325,18.3,diancie manaphy volcanion mew deoxys phione
+2027-03-14,heuristic,40,31,9,0,0.775,17.7,diancie manaphy volcanion mew deoxys phione

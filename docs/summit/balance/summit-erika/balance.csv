@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-03-04,greedy,40,40,0,0,1.000,20.8,machamp charizard dragonite mr-mime venusaur jynx
+2027-03-04,heuristic,40,34,6,0,0.850,27.1,machamp charizard dragonite mr-mime venusaur jynx
+2027-03-11,greedy,40,35,5,0,0.875,21.1,poliwrath charizard kangaskhan mr-mime zapdos exeggutor
+2027-03-11,heuristic,40,30,8,2,0.750,27.0,poliwrath charizard kangaskhan mr-mime zapdos exeggutor

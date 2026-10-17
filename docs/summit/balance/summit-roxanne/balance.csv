@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-05-17,greedy,40,33,6,1,0.825,12.4,dragonite houndoom pidgeot meganium milotic girafarig
+2027-05-17,heuristic,40,26,13,1,0.650,16.2,dragonite houndoom pidgeot meganium milotic girafarig
+2027-05-25,greedy,40,20,19,1,0.500,15.4,medicham houndoom stantler gengar skarmory machamp
+2027-05-25,heuristic,40,35,5,0,0.875,20.8,medicham houndoom stantler gengar skarmory machamp

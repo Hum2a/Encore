@@ -1,0 +1,3 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-07-21,greedy,40,4,36,0,0.100,13.6,klinklang swoobat sawk victini amoonguss scolipede
+2027-07-21,heuristic,40,1,39,0,0.025,11.3,klinklang swoobat sawk victini amoonguss scolipede

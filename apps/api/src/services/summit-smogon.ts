@@ -11,7 +11,7 @@ const dumps = new Map<string, { expires: number; data: unknown }>();
 export class SmogonLookupError extends Error {
   constructor(
     message: string,
-    readonly status: number,
+    readonly status: 400 | 404 | 502,
   ) {
     super(message);
     this.name = 'SmogonLookupError';

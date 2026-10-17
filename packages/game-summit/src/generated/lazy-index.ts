@@ -3,7 +3,11 @@ import { fetchSnapshot } from '../registry/lazy-content.js';
 import challenge_summit_acerola_v1 from './challenge-summit-acerola-v1.json' with { type: 'json' };
 import challenge_summit_allister_v1 from './challenge-summit-allister-v1.json' with { type: 'json' };
 import challenge_summit_alola_v1 from './challenge-summit-alola-v1.json' with { type: 'json' };
+import challenge_summit_avery_v1 from './challenge-summit-avery-v1.json' with { type: 'json' };
 import challenge_summit_bea_v1 from './challenge-summit-bea-v1.json' with { type: 'json' };
+import challenge_summit_bede_v1 from './challenge-summit-bede-v1.json' with { type: 'json' };
+import challenge_summit_benga_v1 from './challenge-summit-benga-v1.json' with { type: 'json' };
+import challenge_summit_bianca_v1 from './challenge-summit-bianca-v1.json' with { type: 'json' };
 import challenge_summit_blaine_v1 from './challenge-summit-blaine-v1.json' with { type: 'json' };
 import challenge_summit_blue_v1 from './challenge-summit-blue-v1.json' with { type: 'json' };
 import challenge_summit_blue_v2 from './challenge-summit-blue-v2.json' with { type: 'json' };
@@ -16,6 +20,8 @@ import challenge_summit_bugsy_v1 from './challenge-summit-bugsy-v1.json' with { 
 import challenge_summit_burgh_v1 from './challenge-summit-burgh-v1.json' with { type: 'json' };
 import challenge_summit_byron_v1 from './challenge-summit-byron-v1.json' with { type: 'json' };
 import challenge_summit_candice_v1 from './challenge-summit-candice-v1.json' with { type: 'json' };
+import challenge_summit_carmine_v1 from './challenge-summit-carmine-v1.json' with { type: 'json' };
+import challenge_summit_cheren_v1 from './challenge-summit-cheren-v1.json' with { type: 'json' };
 import challenge_summit_chili_v1 from './challenge-summit-chili-v1.json' with { type: 'json' };
 import challenge_summit_chuck_v1 from './challenge-summit-chuck-v1.json' with { type: 'json' };
 import challenge_summit_cilan_v1 from './challenge-summit-cilan-v1.json' with { type: 'json' };
@@ -24,6 +30,7 @@ import challenge_summit_clay_v1 from './challenge-summit-clay-v1.json' with { ty
 import challenge_summit_clemont_v1 from './challenge-summit-clemont-v1.json' with { type: 'json' };
 import challenge_summit_crasherwake_v1 from './challenge-summit-crasherwake-v1.json' with { type: 'json' };
 import challenge_summit_cress_v1 from './challenge-summit-cress-v1.json' with { type: 'json' };
+import challenge_summit_dexio_v1 from './challenge-summit-dexio-v1.json' with { type: 'json' };
 import challenge_summit_diantha_v1 from './challenge-summit-diantha-v1.json' with { type: 'json' };
 import challenge_summit_diantha_v2 from './challenge-summit-diantha-v2.json' with { type: 'json' };
 import challenge_summit_diantha_v3 from './challenge-summit-diantha-v3.json' with { type: 'json' };
@@ -43,6 +50,7 @@ import challenge_summit_gardenia_v1 from './challenge-summit-gardenia-v1.json' w
 import challenge_summit_gauntlet_v1 from './challenge-summit-gauntlet-v1.json' with { type: 'json' };
 import challenge_summit_gauntlet_v2 from './challenge-summit-gauntlet-v2.json' with { type: 'json' };
 import challenge_summit_gauntlet_v3 from './challenge-summit-gauntlet-v3.json' with { type: 'json' };
+import challenge_summit_gladion_v1 from './challenge-summit-gladion-v1.json' with { type: 'json' };
 import challenge_summit_gordie_v1 from './challenge-summit-gordie-v1.json' with { type: 'json' };
 import challenge_summit_grant_v1 from './challenge-summit-grant-v1.json' with { type: 'json' };
 import challenge_summit_grusha_v1 from './challenge-summit-grusha-v1.json' with { type: 'json' };
@@ -51,6 +59,9 @@ import challenge_summit_hail_v2 from './challenge-summit-hail-v2.json' with { ty
 import challenge_summit_hail_v3 from './challenge-summit-hail-v3.json' with { type: 'json' };
 import challenge_summit_hala_v1 from './challenge-summit-hala-v1.json' with { type: 'json' };
 import challenge_summit_hapu_v1 from './challenge-summit-hapu-v1.json' with { type: 'json' };
+import challenge_summit_hau_v1 from './challenge-summit-hau-v1.json' with { type: 'json' };
+import challenge_summit_hop_v1 from './challenge-summit-hop-v1.json' with { type: 'json' };
+import challenge_summit_hugh_v1 from './challenge-summit-hugh-v1.json' with { type: 'json' };
 import challenge_summit_ilima_v1 from './challenge-summit-ilima-v1.json' with { type: 'json' };
 import challenge_summit_inverse_v1 from './challenge-summit-inverse-v1.json' with { type: 'json' };
 import challenge_summit_inverse_v2 from './challenge-summit-inverse-v2.json' with { type: 'json' };
@@ -73,6 +84,8 @@ import challenge_summit_karen_v3 from './challenge-summit-karen-v3.json' with { 
 import challenge_summit_karen_v4 from './challenge-summit-karen-v4.json' with { type: 'json' };
 import challenge_summit_katy_v1 from './challenge-summit-katy-v1.json' with { type: 'json' };
 import challenge_summit_kiawe_v1 from './challenge-summit-kiawe-v1.json' with { type: 'json' };
+import challenge_summit_kieran_v1 from './challenge-summit-kieran-v1.json' with { type: 'json' };
+import challenge_summit_klara_v1 from './challenge-summit-klara-v1.json' with { type: 'json' };
 import challenge_summit_kofu_v1 from './challenge-summit-kofu-v1.json' with { type: 'json' };
 import challenge_summit_koga_v1 from './challenge-summit-koga-v1.json' with { type: 'json' };
 import challenge_summit_korrina_v1 from './challenge-summit-korrina-v1.json' with { type: 'json' };
@@ -92,10 +105,12 @@ import challenge_summit_leon_v2 from './challenge-summit-leon-v2.json' with { ty
 import challenge_summit_leon_v3 from './challenge-summit-leon-v3.json' with { type: 'json' };
 import challenge_summit_leon_v4 from './challenge-summit-leon-v4.json' with { type: 'json' };
 import challenge_summit_leon_v5 from './challenge-summit-leon-v5.json' with { type: 'json' };
+import challenge_summit_lillie_v1 from './challenge-summit-lillie-v1.json' with { type: 'json' };
 import challenge_summit_little_cup_v1 from './challenge-summit-little-cup-v1.json' with { type: 'json' };
 import challenge_summit_little_cup_v2 from './challenge-summit-little-cup-v2.json' with { type: 'json' };
 import challenge_summit_ltsurge_v1 from './challenge-summit-ltsurge-v1.json' with { type: 'json' };
 import challenge_summit_mallow_v1 from './challenge-summit-mallow-v1.json' with { type: 'json' };
+import challenge_summit_marnie_v1 from './challenge-summit-marnie-v1.json' with { type: 'json' };
 import challenge_summit_maylene_v1 from './challenge-summit-maylene-v1.json' with { type: 'json' };
 import challenge_summit_melony_v1 from './challenge-summit-melony-v1.json' with { type: 'json' };
 import challenge_summit_milo_v1 from './challenge-summit-milo-v1.json' with { type: 'json' };
@@ -106,7 +121,9 @@ import challenge_summit_monotype_v2 from './challenge-summit-monotype-v2.json' w
 import challenge_summit_monotype_v3 from './challenge-summit-monotype-v3.json' with { type: 'json' };
 import challenge_summit_morty_v1 from './challenge-summit-morty-v1.json' with { type: 'json' };
 import challenge_summit_mythical_v1 from './challenge-summit-mythical-v1.json' with { type: 'json' };
+import challenge_summit_n_v1 from './challenge-summit-n-v1.json' with { type: 'json' };
 import challenge_summit_nanu_v1 from './challenge-summit-nanu-v1.json' with { type: 'json' };
+import challenge_summit_nemona_rival_v1 from './challenge-summit-nemona-rival-v1.json' with { type: 'json' };
 import challenge_summit_nemona_v1 from './challenge-summit-nemona-v1.json' with { type: 'json' };
 import challenge_summit_nemona_v2 from './challenge-summit-nemona-v2.json' with { type: 'json' };
 import challenge_summit_nemona_v3 from './challenge-summit-nemona-v3.json' with { type: 'json' };
@@ -118,6 +135,7 @@ import challenge_summit_olivia_v1 from './challenge-summit-olivia-v1.json' with 
 import challenge_summit_olympia_v1 from './challenge-summit-olympia-v1.json' with { type: 'json' };
 import challenge_summit_opal_v1 from './challenge-summit-opal-v1.json' with { type: 'json' };
 import challenge_summit_paldea_v1 from './challenge-summit-paldea-v1.json' with { type: 'json' };
+import challenge_summit_penny_v1 from './challenge-summit-penny-v1.json' with { type: 'json' };
 import challenge_summit_piers_v1 from './challenge-summit-piers-v1.json' with { type: 'json' };
 import challenge_summit_pryce_v1 from './challenge-summit-pryce-v1.json' with { type: 'json' };
 import challenge_summit_raihan_v1 from './challenge-summit-raihan-v1.json' with { type: 'json' };
@@ -131,6 +149,9 @@ import challenge_summit_ryme_v1 from './challenge-summit-ryme-v1.json' with { ty
 import challenge_summit_sabrina_v1 from './challenge-summit-sabrina-v1.json' with { type: 'json' };
 import challenge_summit_sabrina_v2 from './challenge-summit-sabrina-v2.json' with { type: 'json' };
 import challenge_summit_sabrina_v3 from './challenge-summit-sabrina-v3.json' with { type: 'json' };
+import challenge_summit_serena_v1 from './challenge-summit-serena-v1.json' with { type: 'json' };
+import challenge_summit_shauna_v1 from './challenge-summit-shauna-v1.json' with { type: 'json' };
+import challenge_summit_sina_v1 from './challenge-summit-sina-v1.json' with { type: 'json' };
 import challenge_summit_sinnoh_v1 from './challenge-summit-sinnoh-v1.json' with { type: 'json' };
 import challenge_summit_sinnoh_v2 from './challenge-summit-sinnoh-v2.json' with { type: 'json' };
 import challenge_summit_sinnoh_v3 from './challenge-summit-sinnoh-v3.json' with { type: 'json' };
@@ -145,6 +166,8 @@ import challenge_summit_steven_v1 from './challenge-summit-steven-v1.json' with 
 import challenge_summit_steven_v2 from './challenge-summit-steven-v2.json' with { type: 'json' };
 import challenge_summit_steven_v3 from './challenge-summit-steven-v3.json' with { type: 'json' };
 import challenge_summit_tateandliza_v1 from './challenge-summit-tateandliza-v1.json' with { type: 'json' };
+import challenge_summit_tierno_v1 from './challenge-summit-tierno-v1.json' with { type: 'json' };
+import challenge_summit_trevor_v1 from './challenge-summit-trevor-v1.json' with { type: 'json' };
 import challenge_summit_tulip_v1 from './challenge-summit-tulip-v1.json' with { type: 'json' };
 import challenge_summit_unova_v1 from './challenge-summit-unova-v1.json' with { type: 'json' };
 import challenge_summit_v1 from './challenge-summit-v1.json' with { type: 'json' };
@@ -169,7 +192,11 @@ export const CHALLENGES = [
   challenge_summit_acerola_v1,
   challenge_summit_allister_v1,
   challenge_summit_alola_v1,
+  challenge_summit_avery_v1,
   challenge_summit_bea_v1,
+  challenge_summit_bede_v1,
+  challenge_summit_benga_v1,
+  challenge_summit_bianca_v1,
   challenge_summit_blaine_v1,
   challenge_summit_blue_v1,
   challenge_summit_blue_v2,
@@ -182,6 +209,8 @@ export const CHALLENGES = [
   challenge_summit_burgh_v1,
   challenge_summit_byron_v1,
   challenge_summit_candice_v1,
+  challenge_summit_carmine_v1,
+  challenge_summit_cheren_v1,
   challenge_summit_chili_v1,
   challenge_summit_chuck_v1,
   challenge_summit_cilan_v1,
@@ -190,6 +219,7 @@ export const CHALLENGES = [
   challenge_summit_clemont_v1,
   challenge_summit_crasherwake_v1,
   challenge_summit_cress_v1,
+  challenge_summit_dexio_v1,
   challenge_summit_diantha_v1,
   challenge_summit_diantha_v2,
   challenge_summit_diantha_v3,
@@ -209,6 +239,7 @@ export const CHALLENGES = [
   challenge_summit_gauntlet_v1,
   challenge_summit_gauntlet_v2,
   challenge_summit_gauntlet_v3,
+  challenge_summit_gladion_v1,
   challenge_summit_gordie_v1,
   challenge_summit_grant_v1,
   challenge_summit_grusha_v1,
@@ -217,6 +248,9 @@ export const CHALLENGES = [
   challenge_summit_hail_v3,
   challenge_summit_hala_v1,
   challenge_summit_hapu_v1,
+  challenge_summit_hau_v1,
+  challenge_summit_hop_v1,
+  challenge_summit_hugh_v1,
   challenge_summit_ilima_v1,
   challenge_summit_inverse_v1,
   challenge_summit_inverse_v2,
@@ -239,6 +273,8 @@ export const CHALLENGES = [
   challenge_summit_karen_v4,
   challenge_summit_katy_v1,
   challenge_summit_kiawe_v1,
+  challenge_summit_kieran_v1,
+  challenge_summit_klara_v1,
   challenge_summit_kofu_v1,
   challenge_summit_koga_v1,
   challenge_summit_korrina_v1,
@@ -258,10 +294,12 @@ export const CHALLENGES = [
   challenge_summit_leon_v3,
   challenge_summit_leon_v4,
   challenge_summit_leon_v5,
+  challenge_summit_lillie_v1,
   challenge_summit_little_cup_v1,
   challenge_summit_little_cup_v2,
   challenge_summit_ltsurge_v1,
   challenge_summit_mallow_v1,
+  challenge_summit_marnie_v1,
   challenge_summit_maylene_v1,
   challenge_summit_melony_v1,
   challenge_summit_milo_v1,
@@ -272,7 +310,9 @@ export const CHALLENGES = [
   challenge_summit_monotype_v3,
   challenge_summit_morty_v1,
   challenge_summit_mythical_v1,
+  challenge_summit_n_v1,
   challenge_summit_nanu_v1,
+  challenge_summit_nemona_rival_v1,
   challenge_summit_nemona_v1,
   challenge_summit_nemona_v2,
   challenge_summit_nemona_v3,
@@ -284,6 +324,7 @@ export const CHALLENGES = [
   challenge_summit_olympia_v1,
   challenge_summit_opal_v1,
   challenge_summit_paldea_v1,
+  challenge_summit_penny_v1,
   challenge_summit_piers_v1,
   challenge_summit_pryce_v1,
   challenge_summit_raihan_v1,
@@ -297,6 +338,9 @@ export const CHALLENGES = [
   challenge_summit_sabrina_v1,
   challenge_summit_sabrina_v2,
   challenge_summit_sabrina_v3,
+  challenge_summit_serena_v1,
+  challenge_summit_shauna_v1,
+  challenge_summit_sina_v1,
   challenge_summit_sinnoh_v1,
   challenge_summit_sinnoh_v2,
   challenge_summit_sinnoh_v3,
@@ -311,6 +355,8 @@ export const CHALLENGES = [
   challenge_summit_steven_v2,
   challenge_summit_steven_v3,
   challenge_summit_tateandliza_v1,
+  challenge_summit_tierno_v1,
+  challenge_summit_trevor_v1,
   challenge_summit_tulip_v1,
   challenge_summit_unova_v1,
   challenge_summit_v1,
@@ -340,6 +386,7 @@ export const ARTIFACT_LOADERS = {
   'location-azalea-gym-v1.json': () => fetchSnapshot(new URL('./location-azalea-gym-v1.json', import.meta.url)),
   'location-ballonlea-gym-v1.json': () => fetchSnapshot(new URL('./location-ballonlea-gym-v1.json', import.meta.url)),
   'location-brooklet-trial-v1.json': () => fetchSnapshot(new URL('./location-brooklet-trial-v1.json', import.meta.url)),
+  'location-cabo-poco-v1.json': () => fetchSnapshot(new URL('./location-cabo-poco-v1.json', import.meta.url)),
   'location-canalave-gym-v1.json': () => fetchSnapshot(new URL('./location-canalave-gym-v1.json', import.meta.url)),
   'location-cascarrafa-gym-v1.json': () => fetchSnapshot(new URL('./location-cascarrafa-gym-v1.json', import.meta.url)),
   'location-castelia-gym-v1.json': () => fetchSnapshot(new URL('./location-castelia-gym-v1.json', import.meta.url)),
@@ -366,6 +413,7 @@ export const ARTIFACT_LOADERS = {
   'location-hokulani-trial-v1.json': () => fetchSnapshot(new URL('./location-hokulani-trial-v1.json', import.meta.url)),
   'location-hulbury-gym-v1.json': () => fetchSnapshot(new URL('./location-hulbury-gym-v1.json', import.meta.url)),
   'location-icirrus-gym-v1.json': () => fetchSnapshot(new URL('./location-icirrus-gym-v1.json', import.meta.url)),
+  'location-iki-town-v1.json': () => fetchSnapshot(new URL('./location-iki-town-v1.json', import.meta.url)),
   'location-ilima-trial-v1.json': () => fetchSnapshot(new URL('./location-ilima-trial-v1.json', import.meta.url)),
   'location-indigo-plateau-v1.json': () => fetchSnapshot(new URL('./location-indigo-plateau-v1.json', import.meta.url)),
   'location-kalos-league-v1.json': () => fetchSnapshot(new URL('./location-kalos-league-v1.json', import.meta.url)),
@@ -387,6 +435,7 @@ export const ARTIFACT_LOADERS = {
   'location-mt-silver-v1.json': () => fetchSnapshot(new URL('./location-mt-silver-v1.json', import.meta.url)),
   'location-nacrene-gym-v1.json': () => fetchSnapshot(new URL('./location-nacrene-gym-v1.json', import.meta.url)),
   'location-nimbasa-gym-v1.json': () => fetchSnapshot(new URL('./location-nimbasa-gym-v1.json', import.meta.url)),
+  'location-nuvema-town-v1.json': () => fetchSnapshot(new URL('./location-nuvema-town-v1.json', import.meta.url)),
   'location-olivine-gym-v1.json': () => fetchSnapshot(new URL('./location-olivine-gym-v1.json', import.meta.url)),
   'location-opelucid-gym-v1.json': () => fetchSnapshot(new URL('./location-opelucid-gym-v1.json', import.meta.url)),
   'location-oreburgh-gym-v1.json': () => fetchSnapshot(new URL('./location-oreburgh-gym-v1.json', import.meta.url)),
@@ -395,6 +444,7 @@ export const ARTIFACT_LOADERS = {
   'location-pewter-gym-v1.json': () => fetchSnapshot(new URL('./location-pewter-gym-v1.json', import.meta.url)),
   'location-po-town-v1.json': () => fetchSnapshot(new URL('./location-po-town-v1.json', import.meta.url)),
   'location-poni-canyon-v1.json': () => fetchSnapshot(new URL('./location-poni-canyon-v1.json', import.meta.url)),
+  'location-postwick-v1.json': () => fetchSnapshot(new URL('./location-postwick-v1.json', import.meta.url)),
   'location-route-30-v1.json': () => fetchSnapshot(new URL('./location-route-30-v1.json', import.meta.url)),
   'location-ruins-trial-v1.json': () => fetchSnapshot(new URL('./location-ruins-trial-v1.json', import.meta.url)),
   'location-rustboro-gym-v1.json': () => fetchSnapshot(new URL('./location-rustboro-gym-v1.json', import.meta.url)),
@@ -412,6 +462,7 @@ export const ARTIFACT_LOADERS = {
   'location-sunyshore-gym-v1.json': () => fetchSnapshot(new URL('./location-sunyshore-gym-v1.json', import.meta.url)),
   'location-turffield-gym-v1.json': () => fetchSnapshot(new URL('./location-turffield-gym-v1.json', import.meta.url)),
   'location-unova-league-v1.json': () => fetchSnapshot(new URL('./location-unova-league-v1.json', import.meta.url)),
+  'location-vaniville-town-v1.json': () => fetchSnapshot(new URL('./location-vaniville-town-v1.json', import.meta.url)),
   'location-veilstone-gym-v1.json': () => fetchSnapshot(new URL('./location-veilstone-gym-v1.json', import.meta.url)),
   'location-vermilion-gym-v1.json': () => fetchSnapshot(new URL('./location-vermilion-gym-v1.json', import.meta.url)),
   'location-violet-gym-v1.json': () => fetchSnapshot(new URL('./location-violet-gym-v1.json', import.meta.url)),
@@ -449,7 +500,11 @@ export const ARTIFACT_LOADERS = {
   'trainer-agatha-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen3.json', import.meta.url), 'trainer-agatha-v1.json'),
   'trainer-alder-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen5.json', import.meta.url), 'trainer-alder-v1.json'),
   'trainer-allister-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen8.json', import.meta.url), 'trainer-allister-v1.json'),
+  'trainer-avery-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen8.json', import.meta.url), 'trainer-avery-v1.json'),
   'trainer-bea-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen8.json', import.meta.url), 'trainer-bea-v1.json'),
+  'trainer-bede-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen8.json', import.meta.url), 'trainer-bede-v1.json'),
+  'trainer-benga-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen5.json', import.meta.url), 'trainer-benga-v1.json'),
+  'trainer-bianca-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen5.json', import.meta.url), 'trainer-bianca-v1.json'),
   'trainer-blaine-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen1.json', import.meta.url), 'trainer-blaine-v1.json'),
   'trainer-blue-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen3.json', import.meta.url), 'trainer-blue-v1.json'),
   'trainer-brassius-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen9.json', import.meta.url), 'trainer-brassius-v1.json'),
@@ -461,6 +516,8 @@ export const ARTIFACT_LOADERS = {
   'trainer-burgh-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen5.json', import.meta.url), 'trainer-burgh-v1.json'),
   'trainer-byron-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen4.json', import.meta.url), 'trainer-byron-v1.json'),
   'trainer-candice-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen4.json', import.meta.url), 'trainer-candice-v1.json'),
+  'trainer-carmine-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen9.json', import.meta.url), 'trainer-carmine-v1.json'),
+  'trainer-cheren-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen5.json', import.meta.url), 'trainer-cheren-v1.json'),
   'trainer-chili-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen5.json', import.meta.url), 'trainer-chili-v1.json'),
   'trainer-chuck-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen2.json', import.meta.url), 'trainer-chuck-v1.json'),
   'trainer-cilan-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen5.json', import.meta.url), 'trainer-cilan-v1.json'),
@@ -470,6 +527,7 @@ export const ARTIFACT_LOADERS = {
   'trainer-crasherwake-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen4.json', import.meta.url), 'trainer-crasherwake-v1.json'),
   'trainer-cress-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen5.json', import.meta.url), 'trainer-cress-v1.json'),
   'trainer-cynthia-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen4.json', import.meta.url), 'trainer-cynthia-v1.json'),
+  'trainer-dexio-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen6.json', import.meta.url), 'trainer-dexio-v1.json'),
   'trainer-diantha-kalos-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen6.json', import.meta.url), 'trainer-diantha-kalos-v1.json'),
   'trainer-diantha-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen9.json', import.meta.url), 'trainer-diantha-v1.json'),
   'trainer-drayden-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen5.json', import.meta.url), 'trainer-drayden-v1.json'),
@@ -481,11 +539,15 @@ export const ARTIFACT_LOADERS = {
   'trainer-gardenia-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen4.json', import.meta.url), 'trainer-gardenia-v1.json'),
   'trainer-geeta-paldea-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen9.json', import.meta.url), 'trainer-geeta-paldea-v1.json'),
   'trainer-giovanni-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen1.json', import.meta.url), 'trainer-giovanni-v1.json'),
+  'trainer-gladion-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen7.json', import.meta.url), 'trainer-gladion-v1.json'),
   'trainer-gordie-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen8.json', import.meta.url), 'trainer-gordie-v1.json'),
   'trainer-grant-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen6.json', import.meta.url), 'trainer-grant-v1.json'),
   'trainer-grusha-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen9.json', import.meta.url), 'trainer-grusha-v1.json'),
   'trainer-hala-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen7.json', import.meta.url), 'trainer-hala-v1.json'),
   'trainer-hapu-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen7.json', import.meta.url), 'trainer-hapu-v1.json'),
+  'trainer-hau-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen7.json', import.meta.url), 'trainer-hau-v1.json'),
+  'trainer-hop-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen8.json', import.meta.url), 'trainer-hop-v1.json'),
+  'trainer-hugh-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen5.json', import.meta.url), 'trainer-hugh-v1.json'),
   'trainer-ilima-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen7.json', import.meta.url), 'trainer-ilima-v1.json'),
   'trainer-iono-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen9.json', import.meta.url), 'trainer-iono-v1.json'),
   'trainer-iris-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen9.json', import.meta.url), 'trainer-iris-v1.json'),
@@ -496,6 +558,8 @@ export const ARTIFACT_LOADERS = {
   'trainer-karen-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen3.json', import.meta.url), 'trainer-karen-v1.json'),
   'trainer-katy-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen9.json', import.meta.url), 'trainer-katy-v1.json'),
   'trainer-kiawe-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen7.json', import.meta.url), 'trainer-kiawe-v1.json'),
+  'trainer-kieran-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen9.json', import.meta.url), 'trainer-kieran-v1.json'),
+  'trainer-klara-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen8.json', import.meta.url), 'trainer-klara-v1.json'),
   'trainer-kofu-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen9.json', import.meta.url), 'trainer-kofu-v1.json'),
   'trainer-koga-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen1.json', import.meta.url), 'trainer-koga-v1.json'),
   'trainer-korrina-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen6.json', import.meta.url), 'trainer-korrina-v1.json'),
@@ -507,15 +571,18 @@ export const ARTIFACT_LOADERS = {
   'trainer-lenora-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen5.json', import.meta.url), 'trainer-lenora-v1.json'),
   'trainer-leon-galar-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen8.json', import.meta.url), 'trainer-leon-galar-v1.json'),
   'trainer-leon-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen9.json', import.meta.url), 'trainer-leon-v1.json'),
+  'trainer-lillie-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen7.json', import.meta.url), 'trainer-lillie-v1.json'),
   'trainer-lorelei-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen3.json', import.meta.url), 'trainer-lorelei-v1.json'),
   'trainer-ltsurge-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen1.json', import.meta.url), 'trainer-ltsurge-v1.json'),
   'trainer-mallow-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen7.json', import.meta.url), 'trainer-mallow-v1.json'),
+  'trainer-marnie-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen8.json', import.meta.url), 'trainer-marnie-v1.json'),
   'trainer-maylene-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen4.json', import.meta.url), 'trainer-maylene-v1.json'),
   'trainer-melony-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen8.json', import.meta.url), 'trainer-melony-v1.json'),
   'trainer-milo-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen8.json', import.meta.url), 'trainer-milo-v1.json'),
   'trainer-mina-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen7.json', import.meta.url), 'trainer-mina-v1.json'),
   'trainer-misty-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen1.json', import.meta.url), 'trainer-misty-v1.json'),
   'trainer-morty-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen2.json', import.meta.url), 'trainer-morty-v1.json'),
+  'trainer-n-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen5.json', import.meta.url), 'trainer-n-v1.json'),
   'trainer-nanu-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen7.json', import.meta.url), 'trainer-nanu-v1.json'),
   'trainer-nemona-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen9.json', import.meta.url), 'trainer-nemona-v1.json'),
   'trainer-nessa-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen8.json', import.meta.url), 'trainer-nessa-v1.json'),
@@ -523,6 +590,7 @@ export const ARTIFACT_LOADERS = {
   'trainer-olivia-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen7.json', import.meta.url), 'trainer-olivia-v1.json'),
   'trainer-olympia-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen6.json', import.meta.url), 'trainer-olympia-v1.json'),
   'trainer-opal-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen8.json', import.meta.url), 'trainer-opal-v1.json'),
+  'trainer-penny-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen9.json', import.meta.url), 'trainer-penny-v1.json'),
   'trainer-piers-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen8.json', import.meta.url), 'trainer-piers-v1.json'),
   'trainer-pryce-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen2.json', import.meta.url), 'trainer-pryce-v1.json'),
   'trainer-raihan-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen8.json', import.meta.url), 'trainer-raihan-v1.json'),
@@ -534,10 +602,15 @@ export const ARTIFACT_LOADERS = {
   'trainer-sabrina-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen1.json', import.meta.url), 'trainer-sabrina-v1.json'),
   'trainer-sabrina-v2.json': () => fetchSnapshot(new URL('./transport-trainers-gen1.json', import.meta.url), 'trainer-sabrina-v2.json'),
   'trainer-sabrina-v3.json': () => fetchSnapshot(new URL('./transport-trainers-gen1.json', import.meta.url), 'trainer-sabrina-v3.json'),
+  'trainer-serena-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen6.json', import.meta.url), 'trainer-serena-v1.json'),
+  'trainer-shauna-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen6.json', import.meta.url), 'trainer-shauna-v1.json'),
+  'trainer-sina-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen6.json', import.meta.url), 'trainer-sina-v1.json'),
   'trainer-skyla-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen5.json', import.meta.url), 'trainer-skyla-v1.json'),
   'trainer-sophocles-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen7.json', import.meta.url), 'trainer-sophocles-v1.json'),
   'trainer-steven-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen3.json', import.meta.url), 'trainer-steven-v1.json'),
   'trainer-tateandliza-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen3.json', import.meta.url), 'trainer-tateandliza-v1.json'),
+  'trainer-tierno-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen6.json', import.meta.url), 'trainer-tierno-v1.json'),
+  'trainer-trevor-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen6.json', import.meta.url), 'trainer-trevor-v1.json'),
   'trainer-tulip-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen9.json', import.meta.url), 'trainer-tulip-v1.json'),
   'trainer-valerie-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen6.json', import.meta.url), 'trainer-valerie-v1.json'),
   'trainer-viola-v1.json': () => fetchSnapshot(new URL('./transport-trainers-gen6.json', import.meta.url), 'trainer-viola-v1.json'),

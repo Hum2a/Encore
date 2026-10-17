@@ -1,5 +1,14 @@
 # Summit web client
 
+The staff set builder supports bulk review/add, exact-duplicate skipping, per-set
+metadata, cart filtering and export, one-step cart undo, text-file imports, EV
+presets and explicit IV controls. Cart, import text and draft fields recover from
+`encore:admin-set-builder:v1` on the same device; unavailable storage is reported.
+Switching rulesets asks before clearing work. Smogon responses are cached for the
+page session and ignored after changing species or format. Appending assigns unique
+ids to unnamed alternate sets; explicit id conflicts and invalid weights leave the
+cart intact. All publication validation remains in the offline pipeline.
+
 The Summit battle UI for `apps/web`. Game rules live in `@encore/game-summit`; the simulator runs only in the lazy `@encore/battle-engine` worker. Everything here is lazy-loaded with the board, so none of it lands in the main bundle; the `summit-board-*`, `summit-content-*`, `summit-ui-*` (shared web modules and the stylesheet), `summit-archive-*` and `summit-credits-*` files have their own budget in `scripts/size.mjs`. Settings live in `../summit-settings.tsx` and the intro in `../game-intros.tsx`.
 
 ## Pieces

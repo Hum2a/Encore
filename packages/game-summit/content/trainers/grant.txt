@@ -1,0 +1,53 @@
+Tyrantrum @ Life Orb
+Ability: Strong Jaw
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Stone Edge
+- Dragon Claw
+- Superpower
+- Dragon Dance
+
+Barbaracle @ Life Orb
+Ability: Tough Claws
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Superpower
+- Earthquake
+- Razor Shell
+- Swords Dance
+
+Carbink @ Leftovers
+Ability: Clear Body
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Dazzling Gleam
+- Power Gem
+- Ancient Power
+- Calm Mind
+
+Diancie @ Leftovers
+Ability: Clear Body
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Dazzling Gleam
+- Ancient Power
+- Earth Power
+- Calm Mind
+
+Aurorus @ Leftovers
+Ability: Refrigerate
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Freeze-Dry
+- Aurora Beam
+- Blizzard
+- Calm Mind
+
+Zygarde @ Life Orb
+Ability: Aura Break
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Land's Wrath
+- Superpower
+- Bulldoze
+- Dragon Dance

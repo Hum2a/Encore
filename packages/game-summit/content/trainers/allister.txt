@@ -1,0 +1,53 @@
+Polteageist @ Life Orb
+Ability: Weak Armor
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Hex
+- Psychic
+- Dark Pulse
+- Nasty Plot
+
+Cursola @ Life Orb
+Ability: Weak Armor
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Hex
+- Hydro Pump
+- Earth Power
+- Calm Mind
+
+Spectrier @ Life Orb
+Ability: Grim Neigh
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hex
+- Uproar
+- Dark Pulse
+- Nasty Plot
+
+Runerigus @ Leftovers
+Ability: Wandering Spirit
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Earthquake
+- Poltergeist
+- Shadow Claw
+- Bulldoze
+
+Dragapult @ Life Orb
+Ability: Infiltrator
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Double-Edge
+- Breaking Swipe
+- Dragon Rush
+- Dragon Dance
+
+Thievul @ Life Orb
+Ability: Unburden
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psychic
+- Shadow Ball
+- Snarl
+- Nasty Plot

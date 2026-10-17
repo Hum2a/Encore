@@ -1,0 +1,11 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-06-05,greedy,40,40,0,0,1.000,10.5,tsareena nihilego bruxish comfey muk-alola decidueye
+2028-06-05,heuristic,40,40,0,0,1.000,10.5,tsareena nihilego bruxish comfey muk-alola decidueye
+2028-06-08,greedy,40,36,4,0,0.900,12.3,komala salazzle sandslash-alola pheromosa guzzlord minior
+2028-06-08,heuristic,40,28,12,0,0.700,11.5,komala salazzle sandslash-alola pheromosa guzzlord minior
+2028-06-11,greedy,40,36,4,0,0.900,13.8,mimikyu tapu-fini tapu-bulu naganadel golisopod sandslash-alola
+2028-06-11,heuristic,40,38,2,0,0.950,14.7,mimikyu tapu-fini tapu-bulu naganadel golisopod sandslash-alola
+2028-06-14,greedy,40,39,1,0,0.975,11.4,solgaleo exeggutor-alola raticate-alola raichu-alola araquanid decidueye
+2028-06-14,heuristic,40,27,13,0,0.675,12.8,solgaleo exeggutor-alola raticate-alola raichu-alola araquanid decidueye
+2028-06-17,greedy,40,35,5,0,0.875,13.4,tapu-bulu necrozma marshadow celesteela pyukumuku muk-alola
+2028-06-17,heuristic,40,28,12,0,0.700,17.0,tapu-bulu necrozma marshadow celesteela pyukumuku muk-alola

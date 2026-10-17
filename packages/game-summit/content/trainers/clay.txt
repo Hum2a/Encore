@@ -1,0 +1,53 @@
+Excadrill @ Life Orb
+Ability: Sand Rush
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Iron Head
+- Drill Run
+- Bulldoze
+- Swords Dance
+
+Krookodile @ Life Orb
+Ability: Intimidate
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Foul Play
+- Crunch
+- Superpower
+- Bulk Up
+
+Golurk @ Leftovers
+Ability: Iron Fist
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Superpower
+- Bulldoze
+- Shadow Punch
+- Rock Polish
+
+Landorus @ Life Orb
+Ability: Sheer Force
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Bulldoze
+- Hammer Arm
+- Swords Dance
+
+Seismitoad @ Choice Specs
+Ability: Swift Swim
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Hydro Pump
+- Surf
+- Earth Power
+- Muddy Water
+
+Stunfisk @ Leftovers
+Ability: Static
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Thunderbolt
+- Earth Power
+- Discharge
+- Thunder

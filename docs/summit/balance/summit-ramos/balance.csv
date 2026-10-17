@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-08-12,greedy,40,38,2,0,0.950,13.4,pangoro volcanion tyrantrum florges avalugg gourgeist
+2027-08-12,heuristic,40,37,3,0,0.925,15.2,pangoro volcanion tyrantrum florges avalugg gourgeist
+2027-08-20,greedy,40,13,27,0,0.325,14.4,malamar clawitzer barbaracle vivillon avalugg trevenant
+2027-08-20,heuristic,40,8,32,0,0.200,12.2,malamar clawitzer barbaracle vivillon avalugg trevenant

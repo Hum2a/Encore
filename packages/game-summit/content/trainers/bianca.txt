@@ -1,0 +1,53 @@
+Sawsbuck @ Life Orb
+Ability: Chlorophyll
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Seed Bomb
+- Horn Leech
+- Facade
+- Swords Dance
+
+Musharna @ Leftovers
+Ability: Forewarn
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Psychic
+- Psyshock
+- Psybeam
+- Calm Mind
+
+Maractus @ Life Orb
+Ability: Chlorophyll
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Giga Drain
+- Hyper Voice
+- Uproar
+- Growth
+
+Whimsicott @ Life Orb
+Ability: Prankster
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Giga Drain
+- Psychic
+- Mega Drain
+- Growth
+
+Liepard @ Life Orb
+Ability: Prankster
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hyper Voice
+- Shadow Ball
+- Snarl
+- Nasty Plot
+
+Zoroark @ Life Orb
+Ability: Illusion
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Night Daze
+- Flamethrower
+- Hyper Voice
+- Nasty Plot

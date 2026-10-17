@@ -88,8 +88,7 @@ describe('account-day copy', () => {
     expect(BILLING_PORTAL_ERROR).toBe('We could not open the billing page. Try again.');
     expect(BILLING_PORTAL_ERROR.toLowerCase()).not.toContain('stripe');
     expect(GENERATE_MORE_UNLOCKS).toMatch(/endless random catalogue puzzles/);
-    expect(SIGNED_OUT_PREMIUM).toContain('£1.99/month');
-    expect(SIGNED_OUT_PREMIUM).toMatch(/7 days free/);
+    expect(SIGNED_OUT_PREMIUM).toContain('pricing and trial eligibility');
     expect(SIGNED_OUT_PREMIUM).toMatch(/stay free/);
     const seen = formatLastSeen('2026-10-16T15:04:00.000Z');
     expect(seen.startsWith('Last seen ')).toBe(true);

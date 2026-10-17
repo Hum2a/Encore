@@ -14,7 +14,7 @@ export const GENERATE_MORE_UNLOCKS =
   'Generate more unlocks endless random catalogue puzzles, including before the curated set is cleared. Daily puzzles and the curated catalogue stay free.';
 
 export const SIGNED_OUT_PREMIUM =
-  'Signed out. 7 days free, then £1.99/month. Daily puzzles and the curated catalogue stay free. Sign in, then checkout confirms the trial.';
+  'Sign in to explore Premium. Daily puzzles and the curated catalogue stay free. Current pricing and trial eligibility are confirmed before checkout.';
 
 export const BILLING_PORTAL_ERROR = 'We could not open the billing page. Try again.';
 

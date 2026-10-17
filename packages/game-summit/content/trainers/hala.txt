@@ -1,0 +1,53 @@
+Crabominable @ Leftovers
+Ability: Hyper Cutter
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Superpower
+- Ice Hammer
+- Brick Break
+- Bulk Up
+
+Passimian @ Life Orb
+Ability: Receiver
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Brick Break
+- Double-Edge
+- Bulk Up
+
+Kommo-o @ Life Orb
+Ability: Bulletproof
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Dragon Claw
+- Brick Break
+- Swords Dance
+
+Buzzwole @ Life Orb
+Ability: Beast Boost
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Hammer Arm
+- Leech Life
+- Lunge
+- Bulk Up
+
+Pheromosa @ Life Orb
+Ability: Beast Boost
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Focus Blast
+- Signal Beam
+- Silver Wind
+- Quiver Dance
+
+Marshadow @ Life Orb
+Ability: Technician
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Spectral Thief
+- Jump Kick
+- Bulk Up

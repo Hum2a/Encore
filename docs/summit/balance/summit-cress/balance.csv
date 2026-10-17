@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-07-14,greedy,40,3,37,0,0.075,10.2,scolipede zoroark emboar liepard ferrothorn stunfisk
+2027-07-14,heuristic,40,27,13,0,0.675,11.9,scolipede zoroark emboar liepard ferrothorn stunfisk
+2027-07-24,greedy,40,40,0,0,1.000,7.5,zekrom serperior archeops genesect gigalith cryogonal
+2027-07-24,heuristic,40,40,0,0,1.000,9.1,zekrom serperior archeops genesect gigalith cryogonal

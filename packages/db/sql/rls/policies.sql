@@ -177,6 +177,7 @@ CREATE POLICY email_events_service ON email_events FOR ALL USING (true) WITH CHE
 CREATE POLICY email_events_deny_app ON email_events AS RESTRICTIVE FOR ALL TO encore_app
   USING (false) WITH CHECK (false);
 
+-- Feedback diagnostics inherit staff-only contact access; no play-role grants.
 ALTER TABLE contact_submissions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE contact_submissions FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS contact_submissions_service ON contact_submissions;

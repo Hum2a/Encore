@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-05-20,greedy,40,14,26,0,0.350,13.7,scizor venusaur feraligatr alakazam gardevoir stantler
+2027-05-20,heuristic,40,10,30,0,0.250,16.0,scizor venusaur feraligatr alakazam gardevoir stantler
+2027-05-28,greedy,40,28,12,0,0.700,13.0,flygon blastoise mawile venusaur xatu huntail
+2027-05-28,heuristic,40,37,3,0,0.925,12.2,flygon blastoise mawile venusaur xatu huntail

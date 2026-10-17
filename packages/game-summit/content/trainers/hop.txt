@@ -1,0 +1,53 @@
+Dubwool @ Life Orb
+Ability: Bulletproof
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Body Slam
+- Mega Kick
+- Facade
+- Swords Dance
+
+Cinderace @ Life Orb
+Ability: Libero
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Pyro Ball
+- Double-Edge
+- Fire Punch
+- Bulk Up
+
+Boltund @ Choice Scarf
+Ability: Strong Jaw
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Discharge
+- Rising Voltage
+- Volt Switch
+
+Greedent @ Leftovers
+Ability: Cheek Pouch
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Superpower
+- Facade
+- Covet
+- Swords Dance
+
+Sirfetch’d @ Life Orb
+Ability: Steadfast
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Superpower
+- Solar Blade
+- Brave Bird
+- Swords Dance
+
+Barraskewda @ Choice Scarf
+Ability: Swift Swim
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Liquidation
+- Close Combat
+- Waterfall
+- Double-Edge

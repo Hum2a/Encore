@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-08-09,greedy,40,25,15,0,0.625,15.1,malamar slurpuff talonflame heliolisk avalugg yveltal
+2027-08-09,heuristic,40,21,19,0,0.525,17.9,malamar slurpuff talonflame heliolisk avalugg yveltal
+2027-08-17,greedy,40,26,14,0,0.650,16.9,hawlucha florges tyrantrum greninja diancie furfrou
+2027-08-17,heuristic,40,35,5,0,0.875,15.6,hawlucha florges tyrantrum greninja diancie furfrou

@@ -1,0 +1,247 @@
+# id: gen2-johto | ruleset: gen2 | version: 1 | name: Johto Classic
+
+Pidgeot
+- Wing Attack
+- Steel Wing
+- Return
+- Agility
+
+Noctowl
+- Hypnosis
+- Rest
+- Return
+- Wing Attack
+
+Skarmory
+- Steel Wing
+- Return
+- Agility
+- Rest
+
+Crobat
+- Wing Attack
+- Giga Drain
+- Return
+- Steel Wing
+
+Scizor
+- Wing Attack
+- Steel Wing
+- Return
+- Swords Dance
+
+Heracross
+- Megahorn
+- Earthquake
+- Return
+- Rest
+
+Forretress
+- Explosion
+- Giga Drain
+- Return
+- Rest
+
+Miltank
+- Return
+- Earthquake
+- Shadow Ball
+- Rest
+
+Ursaring
+- Return
+- Earthquake
+- Crunch
+- Rest
+
+Snorlax
+- Return
+- Earthquake
+- Shadow Ball
+- Rest
+
+Porygon2
+- Thunderbolt
+- Ice Beam
+- Psychic
+- Recover
+
+Gengar
+- Shadow Ball
+- Thunderbolt
+- Hypnosis
+- Giga Drain
+
+Misdreavus
+- Shadow Ball
+- Psychic
+- Hypnosis
+- Rest
+
+Machamp
+- Cross Chop
+- Earthquake
+- Return
+- Flamethrower
+
+Primeape
+- Cross Chop
+- Rock Slide
+- Return
+- Iron Tail
+
+Steelix
+- Earthquake
+- Iron Tail
+- Rock Slide
+- Crunch
+
+Ampharos
+- Thunderbolt
+- Thunder Wave
+- Rest
+- Iron Tail
+
+Piloswine
+- Earthquake
+- Ice Beam
+- Return
+- Rock Slide
+
+Lapras
+- Surf
+- Ice Beam
+- Thunderbolt
+- Return
+
+Kingdra
+- Surf
+- Dragon Breath
+- Ice Beam
+- Rest
+
+Dragonite
+- Wing Attack
+- Extreme Speed
+- Thunderbolt
+- Ice Beam
+
+Typhlosion
+- Flamethrower
+- Earthquake
+- Return
+- Iron Tail
+
+Feraligatr
+- Surf
+- Ice Beam
+- Earthquake
+- Crunch
+
+Meganium
+- Giga Drain
+- Swords Dance
+- Rest
+- Return
+
+Espeon
+- Psychic
+- Shadow Ball
+- Return
+- Rest
+
+Umbreon
+- Return
+- Shadow Ball
+- Psychic
+- Rest
+
+Tyranitar
+- Earthquake
+- Rock Slide
+- Crunch
+- Flamethrower
+
+Alakazam
+- Psychic
+- Recover
+- Shadow Ball
+- Return
+
+Starmie
+- Surf
+- Thunderbolt
+- Psychic
+- Recover
+
+Exeggutor
+- Psychic
+- Giga Drain
+- Sleep Powder
+- Hypnosis
+
+Blastoise
+- Surf
+- Ice Beam
+- Earthquake
+- Return
+
+Houndoom
+- Flamethrower
+- Crunch
+- Shadow Ball
+- Return
+
+Nidoking
+- Earthquake
+- Thunderbolt
+- Ice Beam
+- Return
+
+Golem
+- Earthquake
+- Rock Slide
+- Explosion
+- Flamethrower
+
+Raichu
+- Thunderbolt
+- Thunder Wave
+- Return
+- Agility
+
+Quagsire
+- Surf
+- Earthquake
+- Ice Beam
+- Return
+
+Gyarados
+- Surf
+- Thunderbolt
+- Flamethrower
+- Return
+
+Charizard
+- Flamethrower
+- Wing Attack
+- Earthquake
+- Return
+
+Arcanine
+- Flamethrower
+- Extreme Speed
+- Return
+- Agility
+
+Jynx
+- Ice Beam
+- Psychic
+- Shadow Ball
+- Rest
+
+Magneton
+- Thunderbolt
+- Thunder Wave
+- Rest
+- Agility

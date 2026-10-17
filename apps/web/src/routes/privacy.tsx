@@ -41,6 +41,28 @@ export function PrivacyPage() {
           deletes them.
         </p>
         <p>
+          Feedback tickets include your message, account identity when signed in or anonymous play
+          session, submission time, page and game context, browser user agent, screen and viewport
+          sizes, language, timezone, accessibility preferences, network status, approximate region,
+          and a hashed IP address. Only staff can access tickets. Cookies, passwords and browser
+          storage are not attached. Guest tickets do not identify a named person.
+        </p>
+        <p>
+          If you subscribe to Premium, Stripe hosts checkout and subscription management. Encore
+          stores your Stripe customer and subscription identifiers, subscription status and billing
+          dates to provide access. Payment card details are handled by Stripe and are not stored by
+          Encore. See{' '}
+          <a
+            href="https://stripe.com/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="encore-focus-ring"
+          >
+            Stripe's privacy policy
+          </a>
+          .
+        </p>
+        <p>
           General contact: use the{' '}
           <Link to="/contact" className="encore-focus-ring">
             Contact us

@@ -1,0 +1,53 @@
+Mudsdale @ Leftovers
+Ability: Own Tempo
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Earthquake
+- High Horsepower
+- Superpower
+- Close Combat
+
+Dugtrio-Alola @ Choice Scarf
+Ability: Sand Veil
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Earthquake
+- Iron Head
+- Stomping Tantrum
+- Bulldoze
+
+Palossand @ Leftovers
+Ability: Water Compaction
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Earth Power
+- Shadow Ball
+- Energy Ball
+- Psychic
+
+Sandslash-Alola @ Life Orb
+Ability: Slush Rush
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Ice Punch
+- Icicle Crash
+- Earthquake
+- Swords Dance
+
+Dhelmise @ Leftovers
+Ability: Steelworker
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Shadow Claw
+- Earthquake
+- Anchor Shot
+- Swords Dance
+
+Komala @ Life Orb
+Ability: Comatose
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Wood Hammer
+- Facade
+- Earthquake
+- Swords Dance

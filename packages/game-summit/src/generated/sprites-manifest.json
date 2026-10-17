@@ -1909,6 +1909,14 @@
       "fallbackFrom": "gen5-shiny"
     }
   },
+  "avery": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/avery.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "bcffc6bc3c5ee7bfea10edb2b4b23aeecd8847f264958b2991ce85840941015e"
+    }
+  },
   "azelf": {
     "dex": {
       "path": "/summit/sprites/dex/azelf.png",
@@ -2329,6 +2337,14 @@
       "sha256": "52a9011260db6ac85b9b3e93e0f57eebcdcbd9004b35ec135df5e50942d52a30"
     }
   },
+  "bede": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/bede.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "a47086921dd6cccef8046a3386f625bcd0bf8972ef8f06c5d81d96f71acb3ec0"
+    }
+  },
   "beheeyem": {
     "gen3": {
       "path": "/summit/sprites/gen3/beheeyem.png",
@@ -2441,6 +2457,14 @@
       "fallbackFrom": "gen5-shiny"
     }
   },
+  "benga": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/benga.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "b0d159f26c0a6d3d4c86657ee1e1875de1d607438558a3a6e7bf2937848647e8"
+    }
+  },
   "bewear": {
     "dex": {
       "path": "/summit/sprites/dex/bewear.png",
@@ -2495,6 +2519,14 @@
       "h": 96,
       "sha256": "1b90c9295315d41037fbc76625d2d3ef3dd2052ae463c29da1c876063cee8e87",
       "fallbackFrom": "gen5-shiny"
+    }
+  },
+  "bianca": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/bianca.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "0787ee2c041570c717bf6c5452fa2fb5ff5246572cd1446691175abde9462d45"
     }
   },
   "bisharp": {
@@ -3831,6 +3863,14 @@
       "fallbackFrom": "gen5-shiny"
     }
   },
+  "carmine": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/carmine.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "7e19b72108259160862f0fa6f6c5fe804b9ad9b4fbb10cccd688d6abca29c53a"
+    }
+  },
   "carracosta": {
     "gen3": {
       "path": "/summit/sprites/gen3/carracosta.png",
@@ -4501,6 +4541,14 @@
       "w": 41,
       "h": 42,
       "sha256": "978610a0aeade4642e09151eea7a15aa1b571f4c108407bfc2c6c4f56b71bb54"
+    }
+  },
+  "cheren": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/cheren.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "be067c89c6fdcc4d26c783b1e3e74d063edfa4e965c70e2eb21849ae2787c370"
     }
   },
   "chesnaught": {
@@ -6572,6 +6620,14 @@
       "w": 96,
       "h": 96,
       "sha256": "ef9bbe0da139db46c427372f654219082d2b42fd22daf4f2fcc1272d70523173"
+    }
+  },
+  "dexio": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/dexio.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "f0cfeda496fba1ee366375b92f7d7d3b05715976c7bae9764bb2f4ed9943a5db"
     }
   },
   "dhelmise": {
@@ -10972,6 +11028,14 @@
       "sha256": "493c7638228f3c14aa8762cd0bcb45a9970ed8f9c3b1b234f56b80cb55ad54f5"
     }
   },
+  "gladion": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/gladion.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "4e61fd0689d972abe611d37ecd51eea1a702478fd447e68049c608c0a11f86d0"
+    }
+  },
   "glalie": {
     "gen3": {
       "path": "/summit/sprites/gen3/glalie.png",
@@ -12512,6 +12576,14 @@
       "fallbackFrom": "gen5-shiny"
     }
   },
+  "hau": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/hau.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "dc38258195869fe68b8d5fcd2dd97839ea72b6b17a84dd8cdc1b9b975cf1183d"
+    }
+  },
   "hawlucha": {
     "dex": {
       "path": "/summit/sprites/dex/hawlucha.png",
@@ -13259,6 +13331,14 @@
       "fallbackFrom": "gen5-shiny"
     }
   },
+  "hop": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/hop.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "ee0f354518dcf4889a05742f13ae823c392afeb1a2d99ae7339f2a08115680f3"
+    }
+  },
   "houndoom": {
     "gen2": {
       "path": "/summit/sprites/gen2/houndoom.png",
@@ -13439,6 +13519,14 @@
       "h": 96,
       "sha256": "90dc773ce65a807177d396f9d3a5e0862d2fdc56974d8e6902cf1d8f955907db",
       "fallbackFrom": "gen5-shiny"
+    }
+  },
+  "hugh": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/hugh.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "e17e70eb2347ca8fb50715eb192e2586ff286815d18b944651af4b80f124fea9"
     }
   },
   "huntail": {
@@ -15161,6 +15249,14 @@
       "sha256": "b3f2ea882526f0da5670ad9235f9e4c4ae0e41b7196ac2d5d3fd8f01e74b1810"
     }
   },
+  "kieran": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/kieran.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "f1d3c87506f3c911f924eec2fe25a8e726b4d7e21720e6f248e374854609849a"
+    }
+  },
   "kilowattrel": {
     "dex": {
       "path": "/summit/sprites/dex/kilowattrel.png",
@@ -15401,6 +15497,14 @@
       "w": 96,
       "h": 96,
       "sha256": "03f3884543e79eed05382fba3d6116983c080f48d0dbde5b779aed5fde18ee3f"
+    }
+  },
+  "klara": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/klara.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "54d3eee8ee17469edb94e665942bab5d752e0ec224fca8f4ba626164b3105283"
     }
   },
   "klawf": {
@@ -16543,6 +16647,14 @@
       "w": 24,
       "h": 24,
       "sha256": "3afc03297eb61674161c53b3569f2dfb8afadbdf0cc1d0f6233332797be8c8ad"
+    }
+  },
+  "lillie": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/lillie.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "98de85c240df2fc359748ea5100e2814f70836a74423d64a08a56064d130623e"
     }
   },
   "lilligant": {
@@ -17907,6 +18019,14 @@
       "w": 96,
       "h": 96,
       "sha256": "8a551fe48402f3517e5b861496a5ce8bdb64bc4d519ebe583164025981068f1c"
+    }
+  },
+  "marnie": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/marnie.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "2733d6a01e4066a02ad1890e92bdc441ac6b0d335cd547110efd505313aa99a5"
     }
   },
   "marowak": {
@@ -19999,6 +20119,14 @@
       "sha256": "1d7b02d4b0b0058415d65e984dbd0ac3bdb96ef05af5a08ee8c5e230889331db"
     }
   },
+  "n": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/n.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "ff80c0e3086614328c983629e3f39766dee225405c245ba0f1900bbbcfe9a57a"
+    }
+  },
   "naganadel": {
     "dex": {
       "path": "/summit/sprites/dex/naganadel.png",
@@ -21831,6 +21959,14 @@
       "h": 96,
       "sha256": "8980937f47e26401b944dd209d3e0afb3d17a1a6d1b33d6750bea80dbf88750f",
       "fallbackFrom": "gen5-shiny"
+    }
+  },
+  "penny": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/penny.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "628c7c71a2b23b809f54608a55f1f4afb19744b51fff1e9e4f60eead7481f37b"
     }
   },
   "perrserker": {
@@ -25647,6 +25783,14 @@
       "sha256": "90bc6c32648f4edd398ea0e0a6a3e8f917f68617b26351c5beb1a3a5f0208a63"
     }
   },
+  "serena": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/serena.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "6af2586ee0ae130f499869b9f810c719db6906697b86dbe6f24cbf7fa24bd874"
+    }
+  },
   "serperior": {
     "dex": {
       "path": "/summit/sprites/dex/serperior.png",
@@ -25725,6 +25869,14 @@
       "w": 96,
       "h": 96,
       "sha256": "4de091cc18c3244dcf81e0f5782df14f0d8d84c4ceb38754828077d6dcf40cd7"
+    }
+  },
+  "shauna": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/shauna.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "49cd430fb6fb3e2873a2c96d4c6e474dc36fbf3cadbc5e21594f2b1043f1d0f5"
     }
   },
   "shaymin": {
@@ -26159,6 +26311,14 @@
       "w": 96,
       "h": 96,
       "sha256": "fa0a90ed827eed1117a825edd3e4b4b95139e2911c76b27a11ae237695d2b23c"
+    }
+  },
+  "sina": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/sina.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "c9ce37b8f9039ab30ceb257a11ac94197e9ce27205e01756645632c3601c143b"
     }
   },
   "sinistcha": {
@@ -29414,6 +29574,14 @@
       "sha256": "10dda32f7499a8d4e2a6ff506bee785a11bbd6b83a7cb8cfa693fe8a5ffde623"
     }
   },
+  "tierno": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/tierno.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "286401162e361ff601c6bfc1d683c90ec24898577ba676cba79b50794178b934"
+    }
+  },
   "tinglu": {
     "dex": {
       "path": "/summit/sprites/dex/tinglu.png",
@@ -30166,6 +30334,14 @@
       "h": 96,
       "sha256": "daafcf81629ddeeb3f13f1ef4a3ae470eca3c878bf5a81ee1bcc7c7df4859d41",
       "fallbackFrom": "gen5-shiny"
+    }
+  },
+  "trevor": {
+    "trainers": {
+      "path": "/summit/sprites/trainers/trevor.png",
+      "w": 80,
+      "h": 80,
+      "sha256": "59c0a7a7642a47a84cf1d4883b2a8ee277ce5763134dd38c977e1950b82db0cf"
     }
   },
   "tropius": {

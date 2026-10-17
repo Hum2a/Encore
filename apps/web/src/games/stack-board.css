@@ -1,0 +1,88 @@
+/* Kinship supplies the layout, typography, colours and interaction styling. */
+.stack-board .kinship-view-controls {
+  flex-wrap: wrap;
+}
+.stack-tree__pan {
+  position: absolute;
+  inset: 0;
+}
+.stack-tree__world {
+  pointer-events: none;
+}
+.stack-tree__world button {
+  pointer-events: auto;
+}
+.stack-tree__world .kinship-tree__node {
+  box-sizing: border-box;
+}
+.stack-finished-search {
+  display: none;
+}
+.stack-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.stack-reference {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--encore-border);
+  color: var(--encore-muted);
+  font-size: 0.85rem;
+}
+.stack-reference summary {
+  min-height: 44px;
+  padding-block: 0.6rem;
+  cursor: pointer;
+}
+.stack-reference label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.stack-reference input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  color: var(--encore-text);
+  background: var(--encore-surface);
+}
+.stack-reference small {
+  color: var(--encore-muted);
+  font-size: 0.75rem;
+}
+.stack-reference__tree,
+.stack-reference__tree ul {
+  list-style: none;
+  padding-left: 1rem;
+}
+.stack-reference__tree {
+  padding-left: 0;
+}
+.stack-reference__tree a,
+.stack-reference__results a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+.stack-reference__results {
+  max-height: 30rem;
+  overflow-y: auto;
+  padding-left: 1.25rem;
+}
+.stack-reference__results p {
+  font-size: 0.8rem;
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}

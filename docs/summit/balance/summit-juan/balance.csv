@@ -1,0 +1,3 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-05-24,greedy,40,4,36,0,0.100,18.4,swampert arcanine kabutops charizard xatu magneton
+2027-05-24,heuristic,40,9,31,0,0.225,23.0,swampert arcanine kabutops charizard xatu magneton

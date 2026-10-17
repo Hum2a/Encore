@@ -8,7 +8,7 @@ import {
   type BillingSubscriptionStatus,
 } from '@encore/shared';
 import type { ApiEnv } from '../env.js';
-import { withAdminDb } from '../db/client.js';
+import { withAdminDb, type QueryFn } from '../db/client.js';
 import { createStripe, TRIAL_DAYS } from '../lib/stripe.js';
 import { writeAudit } from './admin.js';
 
@@ -71,36 +71,49 @@ export async function getEntitlement(
            ELSE 3
          END,
          updated_at DESC
-       LIMIT 1`,
+       `,
       [userId],
     );
-    return rows[0] as
-      | {
-          status: string;
-          current_period_end: string | null;
-          trial_end: string | null;
-          cancel_at_period_end: boolean;
-          stripe_subscription_id: string;
-          stripe_price_id: string;
-        }
-      | undefined;
+    return rows as {
+      status: string;
+      current_period_end: string | null;
+      trial_end: string | null;
+      cancel_at_period_end: boolean;
+      stripe_subscription_id: string;
+      stripe_price_id: string;
+    }[];
   });
 
-  if (!row) return emptyEntitlement(billingOn);
+  const customerId = await getStripeCustomerId(pool, userId);
+  const trialEligible = !row.some(
+    (item) =>
+      !isCompSubscription(item.stripe_subscription_id, item.stripe_price_id) &&
+      !['incomplete', 'incomplete_expired'].includes(item.status),
+  );
+  const selected =
+    row.find((item) =>
+      isPremiumEntitled(item.status, item.current_period_end, Date.now(), {
+        comp: isCompSubscription(item.stripe_subscription_id, item.stripe_price_id),
+      }),
+    ) ?? row[0];
+  if (!selected)
+    return { ...emptyEntitlement(billingOn), trialEligible, canManageBilling: Boolean(customerId) };
 
-  const status = asStatus(row.status);
-  const comp = isCompSubscription(row.stripe_subscription_id, row.stripe_price_id);
-  const entitled = isPremiumEntitled(status, row.current_period_end, Date.now(), { comp });
+  const status = asStatus(selected.status);
+  const comp = isCompSubscription(selected.stripe_subscription_id, selected.stripe_price_id);
+  const entitled = isPremiumEntitled(status, selected.current_period_end, Date.now(), { comp });
   const plan: BillingPlan = entitled ? 'premium' : 'free';
   return {
     billingEnabled: billingOn,
     plan,
     status,
     entitled,
-    trialEndsAt: row.trial_end,
-    renewsAt: row.current_period_end,
-    cancelAtPeriodEnd: Boolean(row.cancel_at_period_end),
+    trialEndsAt: selected.trial_end,
+    renewsAt: selected.current_period_end,
+    cancelAtPeriodEnd: Boolean(selected.cancel_at_period_end),
     source: entitled ? (comp ? 'comp' : 'stripe') : 'none',
+    trialEligible,
+    canManageBilling: Boolean(customerId),
   };
 }
 
@@ -191,10 +204,13 @@ export async function ensureStripeCustomer(
   if (existing) return existing;
 
   const stripe = createStripe(env);
-  const customer = await stripe.customers.create({
-    email,
-    metadata: { userId },
-  });
+  const customer = await stripe.customers.create(
+    {
+      email,
+      metadata: { userId },
+    },
+    { idempotencyKey: `encore-customer-${userId}` },
+  );
 
   await withAdminDb(pool, async (q) => {
     await q(
@@ -214,7 +230,7 @@ function unixToIso(sec: number | null | undefined): string | null {
   return new Date(sec * 1000).toISOString();
 }
 
-type LooseSubscription = {
+export type LooseSubscription = {
   id: string;
   status: string;
   items?: {
@@ -226,6 +242,7 @@ type LooseSubscription = {
   current_period_end?: number | null;
   trial_end?: number | null;
   cancel_at_period_end?: boolean | null;
+  cancel_at?: number | null;
 };
 
 function periodEndUnix(sub: LooseSubscription): number | null {
@@ -239,10 +256,17 @@ export async function upsertSubscriptionFromStripe(
   userId: string,
   sub: LooseSubscription,
 ): Promise<void> {
+  await withAdminDb(pool, (q) => writeStripeSubscription(q, userId, sub));
+}
+
+export async function writeStripeSubscription(
+  q: QueryFn,
+  userId: string,
+  sub: LooseSubscription,
+): Promise<void> {
   const priceId = sub.items?.data?.[0]?.price?.id ?? '';
-  await withAdminDb(pool, async (q) => {
-    await q(
-      `INSERT INTO subscriptions (
+  await q(
+    `INSERT INTO subscriptions (
          user_id, stripe_subscription_id, stripe_price_id, status,
          current_period_end, trial_end, cancel_at_period_end, created_at, updated_at
        ) VALUES ($1, $2, $3, $4, $5, $6, $7, now(), now())
@@ -254,23 +278,24 @@ export async function upsertSubscriptionFromStripe(
          trial_end = EXCLUDED.trial_end,
          cancel_at_period_end = EXCLUDED.cancel_at_period_end,
          updated_at = now()`,
-      [
-        userId,
-        sub.id,
-        priceId,
-        sub.status,
-        unixToIso(periodEndUnix(sub)),
-        unixToIso(sub.trial_end ?? null),
-        Boolean(sub.cancel_at_period_end),
-      ],
-    );
-  });
+    [
+      userId,
+      sub.id,
+      priceId,
+      sub.status,
+      unixToIso(sub.cancel_at ?? periodEndUnix(sub)),
+      unixToIso(sub.trial_end ?? null),
+      Boolean(sub.cancel_at_period_end || sub.cancel_at),
+    ],
+  );
 }
 
-export async function markWebhookProcessed(
+/** The receipt and subscription write commit together; failures remain retryable. */
+export async function processBillingWebhook(
   pool: Pool,
   eventId: string,
   type: string,
+  handle: (query: QueryFn) => Promise<void>,
 ): Promise<boolean> {
   return withAdminDb(pool, async (q) => {
     const { rows } = await q(
@@ -280,7 +305,9 @@ export async function markWebhookProcessed(
        RETURNING id`,
       [eventId, type],
     );
-    return rows.length > 0;
+    if (!rows.length) return false;
+    await handle(q);
+    return true;
   });
 }
 

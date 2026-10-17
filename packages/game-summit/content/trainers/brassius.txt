@@ -1,0 +1,53 @@
+Arboliva @ Leftovers
+Ability: Seed Sower
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Energy Ball
+- Hyper Voice
+- Giga Drain
+- Growth
+
+Meowscarada @ Life Orb
+Ability: Protean
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Petal Blizzard
+- Sucker Punch
+- Seed Bomb
+- Hone Claws
+
+Ogerpon @ Life Orb
+Ability: Defiant
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Wood Hammer
+- Power Whip
+- Ivy Cudgel
+- Swords Dance
+
+Scovillain @ Life Orb
+Ability: Chlorophyll
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Overheat
+- Fire Blast
+- Energy Ball
+- Growth
+
+Hydrapple @ Leftovers
+Ability: Regenerator
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Leaf Storm
+- Energy Ball
+- Dragon Pulse
+- Nasty Plot
+
+Brute Bonnet @ Leftovers
+Ability: Protosynthesis
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Sucker Punch
+- Close Combat
+- Crunch
+- Seed Bomb

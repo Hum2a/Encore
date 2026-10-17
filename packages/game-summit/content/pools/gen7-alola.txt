@@ -1,0 +1,651 @@
+# id: gen7-alola | ruleset: gen7 | version: 1 | name: Alola League
+
+# tags: support, gen7
+Araquanid @ Leftovers
+Ability: Water Bubble
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Liquidation
+- Leech Life
+- Lunge
+- Waterfall
+
+# tags: support, gen7
+Bewear @ Leftovers
+Ability: Fluffy
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Double-Edge
+- Hammer Arm
+- Brick Break
+- Swords Dance
+
+# tags: special, gen7
+Blacephalon @ Life Orb
+Ability: Beast Boost
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Overheat
+- Fire Blast
+- Flamethrower
+- Calm Mind
+
+# tags: physical, gen7
+Bruxish @ Life Orb
+Ability: Strong Jaw
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Psychic Fangs
+- Waterfall
+- Aqua Tail
+- Swords Dance
+
+# tags: physical, gen7
+Buzzwole @ Life Orb
+Ability: Beast Boost
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Hammer Arm
+- Leech Life
+- Lunge
+- Bulk Up
+
+# tags: special, gen7
+Celesteela @ Choice Specs
+Ability: Beast Boost
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Flash Cannon
+- Air Slash
+- Fire Blast
+- Energy Ball
+
+# tags: special, gen7
+Comfey @ Life Orb
+Ability: Triage
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Draining Kiss
+- Energy Ball
+- Giga Drain
+- Calm Mind
+
+# tags: support, gen7
+Crabominable @ Leftovers
+Ability: Hyper Cutter
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Superpower
+- Ice Hammer
+- Brick Break
+- Bulk Up
+
+# tags: physical, gen7
+Decidueye @ Life Orb
+Ability: Overgrow
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Seed Bomb
+- Spirit Shackle
+- Brave Bird
+- Swords Dance
+
+# tags: support, gen7
+Dhelmise @ Leftovers
+Ability: Steelworker
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Shadow Claw
+- Earthquake
+- Anchor Shot
+- Swords Dance
+
+# tags: support, gen7
+Drampa @ Leftovers
+Ability: Sap Sipper
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Hyper Voice
+- Uproar
+- Dragon Pulse
+- Calm Mind
+
+# tags: physical, gen7
+Dugtrio-Alola @ Choice Scarf
+Ability: Sand Veil
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Earthquake
+- Iron Head
+- Stomping Tantrum
+- Bulldoze
+
+# tags: special, gen7
+Exeggutor-Alola @ Choice Specs
+Ability: Frisk
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Draco Meteor
+- Leaf Storm
+- Energy Ball
+- Dragon Pulse
+
+# tags: support, gen7
+Golem-Alola @ Leftovers
+Ability: Galvanize
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Stone Edge
+- Wild Charge
+- Superpower
+- Double-Edge
+
+# tags: support, gen7
+Golisopod @ Leftovers
+Ability: Emergency Exit
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Liquidation
+- Leech Life
+- Waterfall
+- Swords Dance
+
+# tags: physical, gen7
+Gumshoos @ Choice Band
+Ability: Adaptability
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Facade
+- Take Down
+- Hyper Fang
+- Earthquake
+
+# tags: support, gen7
+Guzzlord @ Leftovers
+Ability: Beast Boost
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Crunch
+- Dragon Claw
+- Knock Off
+- Bite
+
+# tags: support, gen7
+Incineroar @ Leftovers
+Ability: Intimidate
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Darkest Lariat
+- Superpower
+- Throat Chop
+- Swords Dance
+
+# tags: physical, gen7
+Kartana @ Life Orb
+Ability: Beast Boost
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Smart Strike
+- Sacred Sword
+- Razor Leaf
+- Swords Dance
+
+# tags: physical, gen7
+Komala @ Life Orb
+Ability: Comatose
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Wood Hammer
+- Facade
+- Earthquake
+- Swords Dance
+
+# tags: physical, gen7
+Kommo-o @ Life Orb
+Ability: Bulletproof
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Dragon Claw
+- Brick Break
+- Swords Dance
+
+# tags: special, gen7
+Lunala @ Life Orb
+Ability: Shadow Shield
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Moongeist Beam
+- Psychic
+- Psyshock
+- Calm Mind
+
+# tags: support, gen7
+Lurantis @ Leftovers
+Ability: Contrary
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Leaf Blade
+- Petal Blizzard
+- Seed Bomb
+- Swords Dance
+
+# tags: physical, gen7
+Lycanroc @ Life Orb
+Ability: Keen Eye
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Rock Slide
+- Accelerock
+- Rock Tomb
+- Swords Dance
+
+# tags: special, gen7
+Magearna @ Life Orb
+Ability: Soul-Heart
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Dazzling Gleam
+- Flash Cannon
+- Energy Ball
+- Calm Mind
+
+# tags: support, gen7
+Marowak-Alola @ Leftovers
+Ability: Cursed Body
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Shadow Bone
+- Fire Punch
+- Double-Edge
+- Swords Dance
+
+# tags: physical, gen7
+Marshadow @ Life Orb
+Ability: Technician
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Spectral Thief
+- Jump Kick
+- Bulk Up
+
+# tags: physical, gen7
+Mimikyu @ Life Orb
+Ability: Disguise
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Wood Hammer
+- Shadow Claw
+- Shadow Sneak
+- Swords Dance
+
+# tags: special, gen7
+Minior @ Life Orb
+Ability: Shields Down
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Ancient Power
+- Psychic
+- Dazzling Gleam
+- Calm Mind
+
+# tags: support, gen7
+Mudsdale @ Leftovers
+Ability: Own Tempo
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Earthquake
+- High Horsepower
+- Superpower
+- Close Combat
+
+# tags: support, gen7
+Muk-Alola @ Black Sludge
+Ability: Poison Touch
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Gunk Shot
+- Crunch
+- Poison Jab
+- Knock Off
+
+# tags: special, gen7
+Naganadel @ Life Orb
+Ability: Beast Boost
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Sludge Wave
+- Sludge Bomb
+- Dragon Pulse
+- Nasty Plot
+
+# tags: special, gen7
+Necrozma @ Life Orb
+Ability: Prism Armor
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Psychic
+- Psyshock
+- Confusion
+- Calm Mind
+
+# tags: special, gen7
+Nihilego @ Choice Specs
+Ability: Beast Boost
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Sludge Wave
+- Sludge Bomb
+- Power Gem
+- Venoshock
+
+# tags: special, gen7
+Ninetales-Alola @ Life Orb
+Ability: Snow Warning
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Ice Beam
+- Dazzling Gleam
+- Freeze-Dry
+- Nasty Plot
+
+# tags: support, gen7
+Oranguru @ Leftovers
+Ability: Inner Focus
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Dream Eater
+- Psychic
+- Extrasensory
+- Nasty Plot
+
+# tags: special, gen7
+Oricorio @ Life Orb
+Ability: Dancer
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Air Slash
+- Revelation Dance
+- Air Cutter
+- Calm Mind
+
+# tags: support, gen7
+Palossand @ Leftovers
+Ability: Water Compaction
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Earth Power
+- Shadow Ball
+- Energy Ball
+- Psychic
+
+# tags: physical, gen7
+Passimian @ Life Orb
+Ability: Receiver
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Brick Break
+- Double-Edge
+- Bulk Up
+
+# tags: special, gen7
+Persian-Alola @ Life Orb
+Ability: Technician
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Dream Eater
+- Hyper Voice
+- Thunderbolt
+- Nasty Plot
+
+# tags: special, gen7
+Pheromosa @ Life Orb
+Ability: Beast Boost
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Focus Blast
+- Signal Beam
+- Silver Wind
+- Quiver Dance
+
+# tags: support, gen7
+Primarina @ Leftovers
+Ability: Liquid Voice
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Hydro Pump
+- Moonblast
+- Sparkling Aria
+- Surf
+
+# tags: support, gen7
+Pyukumuku @ Leftovers
+Ability: Innards Out
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Toxic
+- Recover
+- Protect
+- Substitute
+
+# tags: special, gen7
+Raichu-Alola @ Life Orb
+Ability: Surge Surfer
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Psyshock
+- Discharge
+- Nasty Plot
+
+# tags: physical, gen7
+Raticate-Alola @ Life Orb
+Ability: Thick Fat
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Sucker Punch
+- Crunch
+- Throat Chop
+- Swords Dance
+
+# tags: special, gen7
+Ribombee @ Life Orb
+Ability: Honey Gather
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Bug Buzz
+- Pollen Puff
+- Dazzling Gleam
+- Quiver Dance
+
+# tags: special, gen7
+Salazzle @ Life Orb
+Ability: Corrosion
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Fire Blast
+- Sludge Wave
+- Flamethrower
+- Nasty Plot
+
+# tags: physical, gen7
+Sandslash-Alola @ Life Orb
+Ability: Slush Rush
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Ice Punch
+- Icicle Crash
+- Earthquake
+- Swords Dance
+
+# tags: support, gen7
+Shiinotic @ Leftovers
+Ability: Illuminate
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Energy Ball
+- Dazzling Gleam
+- Giga Drain
+- Growth
+
+# tags: special, gen7
+Silvally @ Choice Specs
+Ability: RKS System
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hyper Voice
+- Tri Attack
+- Draco Meteor
+- Round
+
+# tags: physical, gen7
+Solgaleo @ Choice Band
+Ability: Full Metal Body
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Sunsteel Strike
+- Iron Head
+- Superpower
+- Flare Blitz
+
+# tags: support, gen7
+Stakataka @ Leftovers
+Ability: Beast Boost
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Stone Edge
+- Iron Head
+- Superpower
+- Double-Edge
+
+# tags: physical, gen7
+Tapu Bulu @ Life Orb
+Ability: Grassy Surge
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Seed Bomb
+- Superpower
+- Horn Leech
+- Swords Dance
+
+# tags: special, gen7
+Tapu Fini @ Life Orb
+Ability: Misty Surge
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Moonblast
+- Surf
+- Dazzling Gleam
+- Calm Mind
+
+# tags: physical, gen7
+Tapu Koko @ Choice Scarf
+Ability: Electric Surge
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Wild Charge
+- Brave Bird
+- Thunder Punch
+- Spark
+
+# tags: special, gen7
+Tapu Lele @ Life Orb
+Ability: Psychic Surge
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psychic
+- Dazzling Gleam
+- Extrasensory
+- Calm Mind
+
+# tags: physical, gen7
+Togedemaru @ Choice Band
+Ability: Iron Barbs
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Wild Charge
+- Iron Head
+- Zing Zap
+- Spark
+
+# tags: physical, gen7
+Toucannon @ Life Orb
+Ability: Skill Link
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Drill Peck
+- Gunk Shot
+- Aerial Ace
+- Swords Dance
+
+# tags: support, gen7
+Toxapex @ Black Sludge
+Ability: Regenerator
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Gunk Shot
+- Liquidation
+- Poison Jab
+- Facade
+
+# tags: physical, gen7
+Tsareena @ Choice Band
+Ability: Queenly Majesty
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Power Whip
+- Seed Bomb
+- High Jump Kick
+- Trop Kick
+
+# tags: support, gen7
+Turtonator @ Leftovers
+Ability: Shell Armor
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Draco Meteor
+- Overheat
+- Fire Blast
+- Flamethrower
+
+# tags: special, gen7
+Vikavolt @ Choice Specs
+Ability: Levitate
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Bug Buzz
+- Thunderbolt
+- Discharge
+- Signal Beam
+
+# tags: support, gen7
+Wishiwashi @ Leftovers
+Ability: Schooling
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Hydro Pump
+- Surf
+- Scald
+- Muddy Water
+
+# tags: special, gen7
+Xurkitree @ Life Orb
+Ability: Beast Boost
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Discharge
+- Zap Cannon
+- Volt Switch
+- Calm Mind
+
+# tags: physical, gen7
+Zeraora @ Life Orb
+Ability: Volt Absorb
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Wild Charge
+- Close Combat
+- Superpower
+- Bulk Up

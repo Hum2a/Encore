@@ -1,0 +1,53 @@
+Cetitan @ Choice Band
+Ability: Sheer Force
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Ice Spinner
+- Superpower
+- Double-Edge
+- Ice Punch
+
+Baxcalibur @ Life Orb
+Ability: Thermal Exchange
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Dragon Claw
+- Double-Edge
+- Icicle Crash
+- Swords Dance
+
+Chien-Pao @ Life Orb
+Ability: Sword of Ruin
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Crunch
+- Ice Spinner
+- Throat Chop
+- Swords Dance
+
+Iron Bundle @ Choice Scarf
+Ability: Quark Drive
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hydro Pump
+- Ice Beam
+- Freeze-Dry
+- Blizzard
+
+Garganacl @ Leftovers
+Ability: Purifying Salt
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Stone Edge
+- Double-Edge
+- Earthquake
+- Rock Slide
+
+Kingambit @ Leftovers
+Ability: Supreme Overlord
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Kowtow Cleave
+- Sucker Punch
+- Iron Head
+- Swords Dance

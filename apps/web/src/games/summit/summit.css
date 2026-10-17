@@ -1526,12 +1526,19 @@
   align-content: start;
   gap: 0;
 }
-@media (min-width: 720px) {
+.summit-result.summit-result--hof {
+  box-sizing: border-box;
+  width: min(100%, 70rem);
+  max-height: 92dvh;
+}
+.summit-result--hof .summit-hof-parade__line {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+@media (min-width: 1100px) {
   .summit-result.summit-result--hof {
-    width: min(100%, 46rem);
-    max-height: min(92dvh, 34rem);
     display: grid;
-    grid-template-columns: minmax(15.5rem, 1fr) minmax(20rem, 1.35fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
     grid-template-areas:
       'header hof'
       'body hof'

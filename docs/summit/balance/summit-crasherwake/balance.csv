@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-06-17,greedy,40,34,6,0,0.850,14.8,lucario palkia electivire abomasnow jirachi blastoise
+2027-06-17,heuristic,40,34,6,0,0.850,15.2,lucario palkia electivire abomasnow jirachi blastoise
+2027-06-25,greedy,40,25,15,0,0.625,15.0,flygon abomasnow charizard shaymin rotom-wash staraptor
+2027-06-25,heuristic,40,18,22,0,0.450,15.8,flygon abomasnow charizard shaymin rotom-wash staraptor

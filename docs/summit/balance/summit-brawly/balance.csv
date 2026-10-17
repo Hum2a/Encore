@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-05-18,greedy,40,8,32,0,0.200,12.3,dragonite girafarig mawile ludicolo xatu gardevoir
+2027-05-18,heuristic,40,37,3,0,0.925,8.3,dragonite girafarig mawile ludicolo xatu gardevoir
+2027-05-26,greedy,40,23,17,0,0.575,12.7,claydol ludicolo relicanth charizard ampharos flygon
+2027-05-26,heuristic,40,40,0,0,1.000,16.0,claydol ludicolo relicanth charizard ampharos flygon

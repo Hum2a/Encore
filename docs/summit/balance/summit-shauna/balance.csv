@@ -1,0 +1,7 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-05-01,greedy,40,40,0,0,1.000,17.3,zygarde yveltal barbaracle heliolisk aegislash gourgeist
+2028-05-01,heuristic,40,40,0,0,1.000,17.0,zygarde yveltal barbaracle heliolisk aegislash gourgeist
+2028-05-07,greedy,40,40,0,0,1.000,16.6,diggersby meowstic talonflame xerneas aegislash avalugg
+2028-05-07,heuristic,40,33,7,0,0.825,16.3,diggersby meowstic talonflame xerneas aegislash avalugg
+2028-05-13,greedy,40,36,4,0,0.900,14.6,talonflame dedenne gourgeist florges dragalge tyrantrum
+2028-05-13,heuristic,40,38,2,0,0.950,12.8,talonflame dedenne gourgeist florges dragalge tyrantrum

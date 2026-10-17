@@ -1,0 +1,53 @@
+Pawmot @ Life Orb
+Ability: Volt Absorb
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Double Shock
+- Supercell Slam
+- Wild Charge
+- Bulk Up
+
+Bellibolt @ Leftovers
+Ability: Electromorphosis
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Thunderbolt
+- Discharge
+- Zap Cannon
+- Volt Switch
+
+Kilowattrel @ Choice Scarf
+Ability: Wind Power
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Discharge
+- Volt Switch
+- Hurricane
+
+Miraidon @ Life Orb
+Ability: Hadron Engine
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Electro Drift
+- Thunderbolt
+- Dragon Pulse
+- Calm Mind
+
+Sandy Shocks @ Choice Specs
+Ability: Protosynthesis
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Earth Power
+- Thunderbolt
+- Discharge
+- Zap Cannon
+
+Iron Hands @ Leftovers
+Ability: Quark Drive
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Supercell Slam
+- Wild Charge
+- Body Press
+- Swords Dance

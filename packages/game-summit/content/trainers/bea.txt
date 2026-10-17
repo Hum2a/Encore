@@ -1,0 +1,53 @@
+Falinks @ Life Orb
+Ability: Battle Armor
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Superpower
+- Brick Break
+- Megahorn
+- Swords Dance
+
+Grapploct @ Leftovers
+Ability: Technician
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Superpower
+- Brick Break
+- Drain Punch
+- Bulk Up
+
+Sirfetch’d @ Life Orb
+Ability: Steadfast
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Superpower
+- Solar Blade
+- Brave Bird
+- Swords Dance
+
+Urshifu @ Life Orb
+Ability: Unseen Fist
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Foul Play
+- Darkest Lariat
+- Bulk Up
+
+Zamazenta @ Choice Scarf
+Ability: Dauntless Shield
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Close Combat
+- Revenge
+- Psychic Fangs
+- Wild Charge
+
+Zapdos-Galar @ Life Orb
+Ability: Defiant
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Brave Bird
+- Thunderous Kick
+- Bulk Up

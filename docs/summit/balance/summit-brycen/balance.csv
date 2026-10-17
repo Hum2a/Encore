@@ -1,0 +1,3 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-07-20,greedy,40,23,17,0,0.575,14.4,basculin tornadus stoutland gothitelle throh stunfisk
+2027-07-20,heuristic,40,17,23,0,0.425,15.9,basculin tornadus stoutland gothitelle throh stunfisk

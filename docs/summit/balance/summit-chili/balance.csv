@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-07-13,greedy,40,40,0,0,1.000,9.0,sawsbuck accelgor landorus swanna reuniclus kyurem
+2027-07-13,heuristic,40,28,12,0,0.700,11.3,sawsbuck accelgor landorus swanna reuniclus kyurem
+2027-07-23,greedy,40,39,1,0,0.975,8.4,haxorus kyurem stoutland thundurus throh genesect
+2027-07-23,heuristic,40,21,19,0,0.525,12.9,haxorus kyurem stoutland thundurus throh genesect

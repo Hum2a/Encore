@@ -1,0 +1,53 @@
+Carracosta @ Leftovers
+Ability: Swift Swim
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Superpower
+- Waterfall
+- Aqua Tail
+- Shell Smash
+
+Garbodor @ Life Orb
+Ability: Stench
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Body Slam
+- Seed Bomb
+- Drain Punch
+- Rock Polish
+
+Conkeldurr @ Leftovers
+Ability: Sheer Force
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Hammer Arm
+- Brick Break
+- Drain Punch
+- Bulk Up
+
+Bouffalant @ Leftovers
+Ability: Sap Sipper
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Strength
+- Superpower
+- Rock Climb
+- Swords Dance
+
+Unfezant @ Choice Band
+Ability: Big Pecks
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Facade
+- Aerial Ace
+- Pluck
+- Quick Attack
+
+Leavanny @ Life Orb
+Ability: Chlorophyll
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Seed Bomb
+- X-Scissor
+- Bug Bite
+- Swords Dance

@@ -1,0 +1,3 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-09-10,greedy,40,39,1,0,0.975,9.9,toucannon comfey raticate-alola vikavolt stakataka marshadow
+2027-09-10,heuristic,40,34,6,0,0.850,15.5,toucannon comfey raticate-alola vikavolt stakataka marshadow

@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-03-03,greedy,40,9,31,0,0.225,19.1,poliwrath omastar dugtrio gengar mew tentacruel
+2027-03-03,heuristic,40,13,27,0,0.325,22.9,poliwrath omastar dugtrio gengar mew tentacruel
+2027-03-10,greedy,40,33,7,0,0.825,21.4,sandslash tentacruel snorlax electabuzz scyther pinsir
+2027-03-10,heuristic,40,37,3,0,0.925,21.2,sandslash tentacruel snorlax electabuzz scyther pinsir

@@ -1,0 +1,53 @@
+Roserade @ Life Orb
+Ability: Natural Cure
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Leaf Storm
+- Sludge Bomb
+- Sleep Powder
+- Shadow Ball
+
+Meganium @ Leftovers
+Ability: Overgrow
+EVs: 252 HP / 252 SpA / 4 Spe
+Modest Nature
+- Leaf Storm
+- Earthquake
+- Seed Bomb
+- Toxic
+
+Sceptile @ Leftovers
+Ability: Overgrow
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Leaf Storm
+- Dragon Pulse
+- Focus Blast
+- Thunder Punch
+
+Torterra @ Leftovers
+Ability: Overgrow
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Earthquake
+- Seed Bomb
+- Stone Edge
+- Swords Dance
+
+Celebi @ Leftovers
+Ability: Natural Cure
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Leaf Storm
+- Shadow Ball
+- Recover
+- Thunder Wave
+
+Shaymin @ Leftovers
+Ability: Natural Cure
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Leaf Storm
+- Air Slash
+- Swords Dance
+- Toxic

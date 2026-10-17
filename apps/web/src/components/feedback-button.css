@@ -1,0 +1,93 @@
+.feedback-button {
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--encore-border);
+  border-radius: 999px;
+  background: var(--encore-surface);
+  color: var(--encore-text);
+  font: inherit;
+  cursor: pointer;
+}
+.feedback-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.feedback-dialog {
+  box-sizing: border-box;
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: 90dvh;
+  overflow: auto;
+  margin: auto;
+  padding: 1.5rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  color: var(--encore-text);
+  background: var(--encore-surface);
+  box-shadow: 0 16px 60px #0003;
+}
+.feedback-dialog::backdrop {
+  background: #0006;
+}
+.feedback-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.feedback-heading h2 {
+  font-family: var(--encore-font-display);
+  font-size: 1.5rem;
+}
+.feedback-heading button {
+  min-height: 44px;
+}
+.feedback-dialog fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.feedback-dialog fieldset label {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.feedback-dialog textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-bg);
+  color: var(--encore-text);
+  font: inherit;
+  resize: vertical;
+}
+.feedback-notice {
+  font-size: 0.875rem;
+  margin: 1rem 0;
+}
+@media (max-width: 639px) {
+  .feedback-dialog {
+    margin: auto auto 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: var(--encore-radius) var(--encore-radius) 0 0;
+    padding-bottom: calc(1.5rem + var(--encore-safe-bottom, 0px));
+  }
+}
+
+.feedback-fallback {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem;
+}
+.home-account {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: calc(100% - 2rem);
+}

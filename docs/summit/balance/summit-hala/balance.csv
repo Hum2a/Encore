@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-09-07,greedy,40,39,1,0,0.975,8.2,toucannon comfey bruxish salazzle marowak-alola lycanroc
+2027-09-07,heuristic,40,32,8,0,0.800,10.1,toucannon comfey bruxish salazzle marowak-alola lycanroc
+2027-09-18,greedy,40,22,18,0,0.550,12.5,komala raichu-alola buzzwole nihilego crabominable tapu-bulu
+2027-09-18,heuristic,40,9,31,0,0.225,11.2,komala raichu-alola buzzwole nihilego crabominable tapu-bulu

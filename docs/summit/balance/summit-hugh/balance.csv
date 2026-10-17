@@ -1,0 +1,7 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-04-05,greedy,40,30,10,0,0.750,16.4,darmanitan virizion cinccino zoroark musharna klinklang
+2028-04-05,heuristic,40,35,5,0,0.875,14.4,darmanitan virizion cinccino zoroark musharna klinklang
+2028-04-10,greedy,40,40,0,0,1.000,13.3,bisharp maractus cinccino kyurem throh emolga
+2028-04-10,heuristic,40,3,37,0,0.075,11.4,bisharp maractus cinccino kyurem throh emolga
+2028-04-15,greedy,40,38,2,0,0.950,11.6,stoutland serperior darmanitan sigilyph scrafty braviary
+2028-04-15,heuristic,40,39,1,0,0.975,9.7,stoutland serperior darmanitan sigilyph scrafty braviary

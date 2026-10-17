@@ -1,0 +1,35 @@
+Magmar
+- Fire Blast
+- Psychic
+- Body Slam
+- Confuse Ray
+
+Arcanine
+- Fire Blast
+- Body Slam
+- Hyper Beam
+- Rest
+
+Ninetales
+- Fire Blast
+- Confuse Ray
+- Body Slam
+- Hyper Beam
+
+Flareon
+- Fire Blast
+- Body Slam
+- Hyper Beam
+- Rest
+
+Charizard
+- Fire Blast
+- Earthquake
+- Swords Dance
+- Slash
+
+Moltres
+- Fire Blast
+- Agility
+- Hyper Beam
+- Rest

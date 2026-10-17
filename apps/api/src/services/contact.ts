@@ -33,7 +33,7 @@ export async function listNotifyEmails(pool: Pool): Promise<{ enquiry: string[];
 
 export async function getNotifyEmailsForKind(pool: Pool, kind: ContactKind): Promise<string[]> {
   const all = await listNotifyEmails(pool);
-  return all[kind];
+  return all[kind === 'feature' ? 'enquiry' : kind];
 }
 
 export async function replaceNotifyEmails(
@@ -95,6 +95,7 @@ export async function createContactSubmission(
     sessionId?: string | null;
     ip?: string | null;
     userAgent?: string | null;
+    diagnostics?: unknown;
   },
 ): Promise<CreatedSubmission> {
   const kind = contactKindSchema.parse(input.kind);
@@ -109,10 +110,10 @@ export async function createContactSubmission(
     await q(
       `INSERT INTO contact_submissions (
          id, ticket_number, kind, status, name, email, subject, body,
-         user_id, session_id, ip_hash, user_agent, notify_status, confirm_status
+         user_id, session_id, ip_hash, user_agent, diagnostics, notify_status, confirm_status
        ) VALUES (
          $1::uuid, $2, $3, 'new', $4, $5, $6, $7,
-         $8::uuid, $9::uuid, $10, $11, 'skipped', 'skipped'
+         $8::uuid, $9::uuid, $10, $11, $12::jsonb, 'skipped', 'skipped'
        )`,
       [
         id,
@@ -126,6 +127,7 @@ export async function createContactSubmission(
         meta.sessionId ?? null,
         ipHash,
         ua,
+        JSON.stringify(meta.diagnostics ?? null),
       ],
     );
   });
@@ -210,7 +212,7 @@ export async function getContactSubmission(pool: Pool, id: string) {
     const rows = (
       await q(
         `SELECT id, ticket_number, kind, status, name, email, subject, body,
-                user_id, session_id, ip_hash, user_agent,
+                user_id, session_id, ip_hash, user_agent, diagnostics,
                 notify_status, confirm_status,
                 created_at, updated_at, resolved_at, resolved_by
          FROM contact_submissions WHERE id = $1::uuid`,
@@ -255,7 +257,7 @@ async function getContactSubmissionInner(q: QueryFn, id: string) {
   const rows = (
     await q(
       `SELECT id, ticket_number, kind, status, name, email, subject, body,
-              user_id, session_id, ip_hash, user_agent,
+              user_id, session_id, ip_hash, user_agent, diagnostics,
               notify_status, confirm_status,
               created_at, updated_at, resolved_at, resolved_by
        FROM contact_submissions WHERE id = $1::uuid`,

@@ -207,6 +207,42 @@
     }
   },
   {
+    "id": "summit-avery",
+    "version": 1,
+    "name": "Avery's Paper",
+    "blurb": "A Gen 8 exhibition against Avery: Dynamax is not used.",
+    "series": "throwback",
+    "tint": "#ddd6f4",
+    "trainer": {
+      "id": "avery",
+      "name": "Avery",
+      "sprite": "avery",
+      "team": [
+        "articunogalar",
+        "slowkinggalar",
+        "calyrex",
+        "dragapult",
+        "frosmoth",
+        "spectrier"
+      ]
+    },
+    "location": {
+      "id": "postwick",
+      "name": "Postwick"
+    },
+    "ruleset": "gen8",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-07-03",
+      "days": 1,
+      "slot": 4,
+      "of": 5
+    }
+  },
+  {
     "id": "summit-bea",
     "version": 1,
     "name": "Bea's Bout",
@@ -240,6 +276,114 @@
       "days": 1,
       "slot": 3,
       "of": 10
+    }
+  },
+  {
+    "id": "summit-bede",
+    "version": 1,
+    "name": "Bede's Gleam",
+    "blurb": "A Gen 8 exhibition against Bede: Dynamax is not used.",
+    "series": "throwback",
+    "tint": "#f6d6ee",
+    "trainer": {
+      "id": "bede",
+      "name": "Bede",
+      "sprite": "bede",
+      "team": [
+        "rapidashgalar",
+        "hatterene",
+        "alcremie",
+        "orbeetle",
+        "indeedee",
+        "mrrime"
+      ]
+    },
+    "location": {
+      "id": "postwick",
+      "name": "Postwick"
+    },
+    "ruleset": "gen8",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-07-03",
+      "days": 1,
+      "slot": 1,
+      "of": 5
+    }
+  },
+  {
+    "id": "summit-benga",
+    "version": 1,
+    "name": "Benga's Spar",
+    "blurb": "A Gen 5 exhibition against Benga: abilities and items, no hidden power gimmick.",
+    "series": "throwback",
+    "tint": "#efe3cc",
+    "trainer": {
+      "id": "benga",
+      "name": "Benga",
+      "sprite": "benga",
+      "team": [
+        "carracosta",
+        "garbodor",
+        "conkeldurr",
+        "bouffalant",
+        "unfezant",
+        "leavanny"
+      ]
+    },
+    "location": {
+      "id": "nuvema-town",
+      "name": "Nuvema Town"
+    },
+    "ruleset": "gen5",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-04-03",
+      "days": 1,
+      "slot": 4,
+      "of": 5
+    }
+  },
+  {
+    "id": "summit-bianca",
+    "version": 1,
+    "name": "Bianca's Field",
+    "blurb": "A Gen 5 exhibition against Bianca: abilities and items, no hidden power gimmick.",
+    "series": "throwback",
+    "tint": "#e7f3d8",
+    "trainer": {
+      "id": "bianca",
+      "name": "Bianca",
+      "sprite": "bianca",
+      "team": [
+        "sawsbuck",
+        "musharna",
+        "maractus",
+        "whimsicott",
+        "liepard",
+        "zoroark"
+      ]
+    },
+    "location": {
+      "id": "nuvema-town",
+      "name": "Nuvema Town"
+    },
+    "ruleset": "gen5",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-04-03",
+      "days": 1,
+      "slot": 1,
+      "of": 5
     }
   },
   {
@@ -675,6 +819,78 @@
     }
   },
   {
+    "id": "summit-carmine",
+    "version": 1,
+    "name": "Carmine's First Step",
+    "blurb": "A Gen 9 exhibition against Carmine: Terastallizing is not used.",
+    "series": "throwback",
+    "tint": "#f8e0d6",
+    "trainer": {
+      "id": "carmine",
+      "name": "Carmine",
+      "sprite": "carmine",
+      "team": [
+        "sinistcha",
+        "ogerpon",
+        "brambleghast",
+        "houndstone",
+        "bombirdier",
+        "flamigo"
+      ]
+    },
+    "location": {
+      "id": "cabo-poco",
+      "name": "Cabo Poco"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-08-07",
+      "days": 1,
+      "slot": 2,
+      "of": 4
+    }
+  },
+  {
+    "id": "summit-cheren",
+    "version": 1,
+    "name": "Cheren's Drill",
+    "blurb": "A Gen 5 exhibition against Cheren: abilities and items, no hidden power gimmick.",
+    "series": "throwback",
+    "tint": "#d7e0ea",
+    "trainer": {
+      "id": "cheren",
+      "name": "Cheren",
+      "sprite": "cheren",
+      "team": [
+        "bisharp",
+        "gothitelle",
+        "reuniclus",
+        "mienshao",
+        "cobalion",
+        "klinklang"
+      ]
+    },
+    "location": {
+      "id": "nuvema-town",
+      "name": "Nuvema Town"
+    },
+    "ruleset": "gen5",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-04-03",
+      "days": 1,
+      "slot": 0,
+      "of": 5
+    }
+  },
+  {
     "id": "summit-chili",
     "version": 1,
     "name": "Chili's Sear",
@@ -960,6 +1176,42 @@
       "days": 1,
       "slot": 2,
       "of": 10
+    }
+  },
+  {
+    "id": "summit-dexio",
+    "version": 1,
+    "name": "Dexio's Brief",
+    "blurb": "A Gen 6 exhibition against Dexio: Fairy is a type, and each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#d9e3f0",
+    "trainer": {
+      "id": "dexio",
+      "name": "Dexio",
+      "sprite": "dexio",
+      "team": [
+        "greninja",
+        "aegislash",
+        "klefki",
+        "meowstic",
+        "dragalge",
+        "volcanion"
+      ]
+    },
+    "location": {
+      "id": "vaniville-town",
+      "name": "Vaniville Town"
+    },
+    "ruleset": "gen6",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-05-01",
+      "days": 1,
+      "slot": 4,
+      "of": 6
     }
   },
   {
@@ -1761,6 +2013,42 @@
     ]
   },
   {
+    "id": "summit-gladion",
+    "version": 1,
+    "name": "Gladion's Mask",
+    "blurb": "A Gen 7 exhibition against Gladion: Z-moves are not used.",
+    "series": "throwback",
+    "tint": "#d5d8e6",
+    "trainer": {
+      "id": "gladion",
+      "name": "Gladion",
+      "sprite": "gladion",
+      "team": [
+        "silvally",
+        "magearna",
+        "necrozma",
+        "mimikyu",
+        "golisopod",
+        "sandslashalola"
+      ]
+    },
+    "location": {
+      "id": "iki-town",
+      "name": "Iki Town"
+    },
+    "ruleset": "gen7",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-06-05",
+      "days": 1,
+      "slot": 1,
+      "of": 3
+    }
+  },
+  {
     "id": "summit-gordie",
     "version": 1,
     "name": "Gordie's Quarry",
@@ -2052,6 +2340,114 @@
       "days": 1,
       "slot": 10,
       "of": 11
+    }
+  },
+  {
+    "id": "summit-hau",
+    "version": 1,
+    "name": "Hau's Shore",
+    "blurb": "A Gen 7 exhibition against Hau: Z-moves are not used.",
+    "series": "throwback",
+    "tint": "#f4f0c8",
+    "trainer": {
+      "id": "hau",
+      "name": "Hau",
+      "sprite": "hau",
+      "team": [
+        "crabominable",
+        "decidueye",
+        "incineroar",
+        "primarina",
+        "bruxish",
+        "toucannon"
+      ]
+    },
+    "location": {
+      "id": "iki-town",
+      "name": "Iki Town"
+    },
+    "ruleset": "gen7",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-06-05",
+      "days": 1,
+      "slot": 0,
+      "of": 3
+    }
+  },
+  {
+    "id": "summit-hop",
+    "version": 1,
+    "name": "Hop's Wool",
+    "blurb": "A Gen 8 exhibition against Hop: Dynamax is not used.",
+    "series": "throwback",
+    "tint": "#e6f0c8",
+    "trainer": {
+      "id": "hop",
+      "name": "Hop",
+      "sprite": "hop",
+      "team": [
+        "dubwool",
+        "cinderace",
+        "boltund",
+        "greedent",
+        "sirfetchd",
+        "barraskewda"
+      ]
+    },
+    "location": {
+      "id": "postwick",
+      "name": "Postwick"
+    },
+    "ruleset": "gen8",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-07-03",
+      "days": 1,
+      "slot": 0,
+      "of": 5
+    }
+  },
+  {
+    "id": "summit-hugh",
+    "version": 1,
+    "name": "Hugh's Push",
+    "blurb": "A Gen 5 exhibition against Hugh: abilities and items, no hidden power gimmick.",
+    "series": "throwback",
+    "tint": "#f6d8cc",
+    "trainer": {
+      "id": "hugh",
+      "name": "Hugh",
+      "sprite": "hugh",
+      "team": [
+        "terrakion",
+        "sawk",
+        "throh",
+        "scrafty",
+        "emboar",
+        "darmanitan"
+      ]
+    },
+    "location": {
+      "id": "nuvema-town",
+      "name": "Nuvema Town"
+    },
+    "ruleset": "gen5",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-04-03",
+      "days": 1,
+      "slot": 2,
+      "of": 5
     }
   },
   {
@@ -2826,6 +3222,78 @@
     }
   },
   {
+    "id": "summit-kieran",
+    "version": 1,
+    "name": "Kieran's Climb",
+    "blurb": "A Gen 9 exhibition against Kieran: Terastallizing is not used.",
+    "series": "throwback",
+    "tint": "#dce8d4",
+    "trainer": {
+      "id": "kieran",
+      "name": "Kieran",
+      "sprite": "kieran",
+      "team": [
+        "kingambit",
+        "hydrapple",
+        "ironvaliant",
+        "chienpao",
+        "archaludon",
+        "baxcalibur"
+      ]
+    },
+    "location": {
+      "id": "cabo-poco",
+      "name": "Cabo Poco"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-08-07",
+      "days": 1,
+      "slot": 3,
+      "of": 4
+    }
+  },
+  {
+    "id": "summit-klara",
+    "version": 1,
+    "name": "Klara's Dose",
+    "blurb": "A Gen 8 exhibition against Klara: Dynamax is not used.",
+    "series": "throwback",
+    "tint": "#f6d4dc",
+    "trainer": {
+      "id": "klara",
+      "name": "Klara",
+      "sprite": "klara",
+      "team": [
+        "slowbrogalar",
+        "weezinggalar",
+        "toxtricity",
+        "grapploct",
+        "centiskorch",
+        "runerigus"
+      ]
+    },
+    "location": {
+      "id": "postwick",
+      "name": "Postwick"
+    },
+    "ruleset": "gen8",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-07-03",
+      "days": 1,
+      "slot": 3,
+      "of": 5
+    }
+  },
+  {
     "id": "summit-kofu",
     "version": 1,
     "name": "Kofu's Current",
@@ -3480,6 +3948,42 @@
     }
   },
   {
+    "id": "summit-lillie",
+    "version": 1,
+    "name": "Lillie's Stand",
+    "blurb": "A Gen 7 exhibition against Lillie: Z-moves are not used.",
+    "series": "throwback",
+    "tint": "#f8efe6",
+    "trainer": {
+      "id": "lillie",
+      "name": "Lillie",
+      "sprite": "lillie",
+      "team": [
+        "lunala",
+        "comfey",
+        "oranguru",
+        "drampa",
+        "shiinotic",
+        "oricorio"
+      ]
+    },
+    "location": {
+      "id": "iki-town",
+      "name": "Iki Town"
+    },
+    "ruleset": "gen7",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-06-05",
+      "days": 1,
+      "slot": 2,
+      "of": 3
+    }
+  },
+  {
     "id": "summit-little-cup",
     "version": 1,
     "name": "Little Cup on Route 30",
@@ -3621,6 +4125,42 @@
       "days": 1,
       "slot": 4,
       "of": 11
+    }
+  },
+  {
+    "id": "summit-marnie",
+    "version": 1,
+    "name": "Marnie's Night",
+    "blurb": "A Gen 8 exhibition against Marnie: Dynamax is not used.",
+    "series": "throwback",
+    "tint": "#d8d0e4",
+    "trainer": {
+      "id": "marnie",
+      "name": "Marnie",
+      "sprite": "marnie",
+      "team": [
+        "morpeko",
+        "obstagoon",
+        "grimmsnarl",
+        "thievul",
+        "zarude",
+        "urshifu"
+      ]
+    },
+    "location": {
+      "id": "postwick",
+      "name": "Postwick"
+    },
+    "ruleset": "gen8",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-07-03",
+      "days": 1,
+      "slot": 2,
+      "of": 5
     }
   },
   {
@@ -3984,6 +4524,42 @@
     }
   },
   {
+    "id": "summit-n",
+    "version": 1,
+    "name": "N's Formula",
+    "blurb": "A Gen 5 exhibition against N: abilities and items, no hidden power gimmick.",
+    "series": "throwback",
+    "tint": "#e6e4ef",
+    "trainer": {
+      "id": "n",
+      "name": "N",
+      "sprite": "n",
+      "team": [
+        "kyurem",
+        "genesect",
+        "beheeyem",
+        "swoobat",
+        "sigilyph",
+        "landorus"
+      ]
+    },
+    "location": {
+      "id": "nuvema-town",
+      "name": "Nuvema Town"
+    },
+    "ruleset": "gen5",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-04-03",
+      "days": 1,
+      "slot": 3,
+      "of": 5
+    }
+  },
+  {
     "id": "summit-nanu",
     "version": 1,
     "name": "Nanu's Beat",
@@ -4182,6 +4758,42 @@
     "schedule": {
       "kind": "daily",
       "from": "2027-03-01"
+    }
+  },
+  {
+    "id": "summit-nemona-rival",
+    "version": 1,
+    "name": "Nemona's Open Field",
+    "blurb": "A Gen 9 exhibition against Nemona: Terastallizing is not used.",
+    "series": "throwback",
+    "tint": "#d7efe4",
+    "trainer": {
+      "id": "nemona",
+      "name": "Nemona",
+      "sprite": "nemona-s",
+      "team": [
+        "pawmot",
+        "meowscarada",
+        "skeledirge",
+        "quaquaval",
+        "goodra",
+        "lycanroc"
+      ]
+    },
+    "location": {
+      "id": "cabo-poco",
+      "name": "Cabo Poco"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-08-07",
+      "days": 1,
+      "slot": 0,
+      "of": 4
     }
   },
   {
@@ -4398,6 +5010,42 @@
       "weekdays": [
         4
       ]
+    }
+  },
+  {
+    "id": "summit-penny",
+    "version": 1,
+    "name": "Penny's Script",
+    "blurb": "A Gen 9 exhibition against Penny: Terastallizing is not used.",
+    "series": "throwback",
+    "tint": "#e7eef6",
+    "trainer": {
+      "id": "penny",
+      "name": "Penny",
+      "sprite": "penny",
+      "team": [
+        "gholdengo",
+        "armarouge",
+        "espathra",
+        "ironcrown",
+        "scovillain",
+        "dudunsparce"
+      ]
+    },
+    "location": {
+      "id": "cabo-poco",
+      "name": "Cabo Poco"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-08-07",
+      "days": 1,
+      "slot": 1,
+      "of": 4
     }
   },
   {
@@ -4872,6 +5520,114 @@
       "weekdays": [
         6
       ]
+    }
+  },
+  {
+    "id": "summit-serena",
+    "version": 1,
+    "name": "Serena's Road",
+    "blurb": "A Gen 6 exhibition against Serena: Fairy is a type, and each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#d5e3f6",
+    "trainer": {
+      "id": "serena",
+      "name": "Serena",
+      "sprite": "serena",
+      "team": [
+        "delphox",
+        "goodra",
+        "diancie",
+        "noivern",
+        "yveltal",
+        "talonflame"
+      ]
+    },
+    "location": {
+      "id": "vaniville-town",
+      "name": "Vaniville Town"
+    },
+    "ruleset": "gen6",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-05-01",
+      "days": 1,
+      "slot": 1,
+      "of": 6
+    }
+  },
+  {
+    "id": "summit-shauna",
+    "version": 1,
+    "name": "Shauna's Cheer",
+    "blurb": "A Gen 6 exhibition against Shauna: Fairy is a type, and each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#f6d6e2",
+    "trainer": {
+      "id": "shauna",
+      "name": "Shauna",
+      "sprite": "shauna",
+      "team": [
+        "furfrou",
+        "aromatisse",
+        "slurpuff",
+        "dedenne",
+        "carbink",
+        "gogoat"
+      ]
+    },
+    "location": {
+      "id": "vaniville-town",
+      "name": "Vaniville Town"
+    },
+    "ruleset": "gen6",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-05-01",
+      "days": 1,
+      "slot": 0,
+      "of": 6
+    }
+  },
+  {
+    "id": "summit-sina",
+    "version": 1,
+    "name": "Sina's Study",
+    "blurb": "A Gen 6 exhibition against Sina: Fairy is a type, and each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#eadcf6",
+    "trainer": {
+      "id": "sina",
+      "name": "Sina",
+      "sprite": "sina",
+      "team": [
+        "vivillon",
+        "xerneas",
+        "sylveon",
+        "florges",
+        "chesnaught",
+        "tyrantrum"
+      ]
+    },
+    "location": {
+      "id": "vaniville-town",
+      "name": "Vaniville Town"
+    },
+    "ruleset": "gen6",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-05-01",
+      "days": 1,
+      "slot": 5,
+      "of": 6
     }
   },
   {
@@ -5364,6 +6120,78 @@
       "days": 1,
       "slot": 6,
       "of": 8
+    }
+  },
+  {
+    "id": "summit-tierno",
+    "version": 1,
+    "name": "Tierno's Beat",
+    "blurb": "A Gen 6 exhibition against Tierno: Fairy is a type, and each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#f8e6c0",
+    "trainer": {
+      "id": "tierno",
+      "name": "Tierno",
+      "sprite": "tierno",
+      "team": [
+        "hawlucha",
+        "pyroar",
+        "pangoro",
+        "heliolisk",
+        "zygarde",
+        "diggersby"
+      ]
+    },
+    "location": {
+      "id": "vaniville-town",
+      "name": "Vaniville Town"
+    },
+    "ruleset": "gen6",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-05-01",
+      "days": 1,
+      "slot": 2,
+      "of": 6
+    }
+  },
+  {
+    "id": "summit-trevor",
+    "version": 1,
+    "name": "Trevor's Notes",
+    "blurb": "A Gen 6 exhibition against Trevor: Fairy is a type, and each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#d5efe4",
+    "trainer": {
+      "id": "trevor",
+      "name": "Trevor",
+      "sprite": "trevor",
+      "team": [
+        "aurorus",
+        "avalugg",
+        "trevenant",
+        "gourgeist",
+        "malamar",
+        "clawitzer"
+      ]
+    },
+    "location": {
+      "id": "vaniville-town",
+      "name": "Vaniville Town"
+    },
+    "ruleset": "gen6",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2028-05-01",
+      "days": 1,
+      "slot": 3,
+      "of": 6
     }
   },
   {

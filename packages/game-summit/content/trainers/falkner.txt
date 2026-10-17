@@ -1,0 +1,35 @@
+Pidgeot
+- Wing Attack
+- Steel Wing
+- Return
+- Agility
+
+Noctowl
+- Hypnosis
+- Rest
+- Return
+- Wing Attack
+
+Skarmory
+- Steel Wing
+- Return
+- Agility
+- Rest
+
+Crobat
+- Wing Attack
+- Giga Drain
+- Return
+- Steel Wing
+
+Dragonite
+- Wing Attack
+- Extreme Speed
+- Thunderbolt
+- Ice Beam
+
+Scizor
+- Wing Attack
+- Steel Wing
+- Return
+- Swords Dance

@@ -1,0 +1,35 @@
+Golem
+- Earthquake
+- Rock Slide
+- Explosion
+- Body Slam
+
+Rhydon
+- Earthquake
+- Rock Slide
+- Body Slam
+- Substitute
+
+Omastar
+- Surf
+- Blizzard
+- Rest
+- Body Slam
+
+Kabutops
+- Swords Dance
+- Slash
+- Surf
+- Hyper Beam
+
+Aerodactyl
+- Fire Blast
+- Hyper Beam
+- Agility
+- Substitute
+
+Onix
+- Rock Slide
+- Body Slam
+- Explosion
+- Substitute

@@ -1,0 +1,11 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-06-06,greedy,40,40,0,0,1.000,10.6,kommo-o lunala zeraora tapu-fini toxapex blacephalon
+2028-06-06,heuristic,40,39,1,0,0.975,16.3,kommo-o lunala zeraora tapu-fini toxapex blacephalon
+2028-06-09,greedy,40,35,5,0,0.875,14.0,decidueye celesteela raticate-alola raichu-alola mudsdale tapu-fini
+2028-06-09,heuristic,40,25,15,0,0.625,12.8,decidueye celesteela raticate-alola raichu-alola mudsdale tapu-fini
+2028-06-12,greedy,40,37,3,0,0.925,14.7,gumshoos raichu-alola mimikyu magearna golem-alola silvally
+2028-06-12,heuristic,40,35,5,0,0.875,12.7,gumshoos raichu-alola mimikyu magearna golem-alola silvally
+2028-06-15,greedy,40,37,3,0,0.925,14.9,toucannon tapu-fini kommo-o lunala golem-alola palossand
+2028-06-15,heuristic,40,37,3,0,0.925,15.3,toucannon tapu-fini kommo-o lunala golem-alola palossand
+2028-06-18,greedy,40,32,8,0,0.800,13.5,sandslash-alola raichu-alola decidueye minior turtonator celesteela
+2028-06-18,heuristic,40,29,11,0,0.725,12.9,sandslash-alola raichu-alola decidueye minior turtonator celesteela

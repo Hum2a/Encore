@@ -1,0 +1,3 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-05-23,greedy,40,40,0,0,1.000,11.7,medicham starmie pidgeot houndoom espeon arbok
+2027-05-23,heuristic,40,40,0,0,1.000,11.7,medicham starmie pidgeot houndoom espeon arbok

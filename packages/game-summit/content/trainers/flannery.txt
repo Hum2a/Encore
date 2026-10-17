@@ -1,0 +1,53 @@
+Arcanine @ Charcoal
+Ability: Intimidate
+EVs: 4 HP / 252 SpA / 252 Spe
+Naive Nature
+- Flamethrower
+- Extreme Speed
+- Iron Tail
+- Roar
+
+Typhlosion @ Charcoal
+Ability: Blaze
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Flamethrower
+- Thunder Punch
+- Earthquake
+- Substitute
+
+Charizard @ Charcoal
+Ability: Blaze
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Flamethrower
+- Dragon Claw
+- Earthquake
+- Aerial Ace
+
+Houndoom @ Leftovers
+Ability: Flash Fire
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Fire Blast
+- Crunch
+- Shadow Ball
+- Pursuit
+
+Blaziken @ Leftovers
+Ability: Blaze
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Bulk Up
+- Sky Uppercut
+- Rock Slide
+- Fire Blast
+
+Ninetales @ Leftovers
+Ability: Flash Fire
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Flamethrower
+- Confuse Ray
+- Iron Tail
+- Roar

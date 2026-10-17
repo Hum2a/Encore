@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-08-05,greedy,40,36,4,0,0.900,11.3,iron-leaves farigiraf koraidon gholdengo kingambit gouging-fire
+2027-08-05,heuristic,40,26,14,0,0.650,12.5,iron-leaves farigiraf koraidon gholdengo kingambit gouging-fire
+2027-08-12,greedy,40,26,14,0,0.650,12.3,ogerpon-wellspring walking-wake maushold scream-tail bellibolt glimmora
+2027-08-12,heuristic,40,14,26,0,0.350,13.5,ogerpon-wellspring walking-wake maushold scream-tail bellibolt glimmora

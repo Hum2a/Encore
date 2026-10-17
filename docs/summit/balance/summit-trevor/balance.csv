@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-05-04,greedy,40,33,7,0,0.825,14.6,gogoat volcanion tyrantrum delphox trevenant furfrou
+2028-05-04,heuristic,40,27,13,0,0.675,15.4,gogoat volcanion tyrantrum delphox trevenant furfrou
+2028-05-10,greedy,40,34,6,0,0.850,12.1,malamar heliolisk talonflame noivern aegislash sylveon
+2028-05-10,heuristic,40,40,0,0,1.000,11.1,malamar heliolisk talonflame noivern aegislash sylveon

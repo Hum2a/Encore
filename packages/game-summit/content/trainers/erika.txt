@@ -1,0 +1,35 @@
+Venusaur
+- Razor Leaf
+- Sleep Powder
+- Swords Dance
+- Body Slam
+
+Victreebel
+- Sleep Powder
+- Razor Leaf
+- Stun Spore
+- Body Slam
+
+Exeggutor
+- Psychic
+- Sleep Powder
+- Explosion
+- Hypnosis
+
+Tangela
+- Sleep Powder
+- Stun Spore
+- Swords Dance
+- Body Slam
+
+Vileplume
+- Sleep Powder
+- Stun Spore
+- Swords Dance
+- Hyper Beam
+
+Parasect
+- Swords Dance
+- Slash
+- Stun Spore
+- Body Slam

@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-04-14,greedy,40,14,26,0,0.350,36.4,nidoking houndoom primeape blastoise exeggutor typhlosion
+2027-04-14,heuristic,40,21,19,0,0.525,36.6,nidoking houndoom primeape blastoise exeggutor typhlosion
+2027-04-22,greedy,40,34,6,0,0.850,23.9,machamp typhlosion primeape charizard misdreavus quagsire
+2027-04-22,heuristic,40,22,18,0,0.550,33.9,machamp typhlosion primeape charizard misdreavus quagsire

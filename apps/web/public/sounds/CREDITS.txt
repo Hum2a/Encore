@@ -1,0 +1,61 @@
+ENCORE SOUND PACK
+Licence verified on each source page in Chrome before downloading: 2026-10-17.
+All source audio: CC0 1.0 Universal. Commercial use, modification and repository redistribution permitted.
+Adaptations: trimming, filtering, envelopes, pitch shifts, note sequencing, reversal and peak normalization.
+Only the six individual source files used here were downloaded; no sound archives or unused packs.
+
+File | Title (source) | Author | Source URL | Licence name | Licence URL | Adaptation
+summit-battle-loop.ogg | Music loop, strong, downtempo, seamless / space_ranger_seamless_loop.wav | Nostromo | https://opengameart.org/content/music-loop-strong-downtempo-seamless | CC0 1.0 Universal | https://creativecommons.org/publicdomain/zero/1.0/ | Three seamless cycles (216 seconds); filtered, normalized; 5 ms de-click fades at outer boundaries
+battle-move.ogg | Metal Impact Sounds / thud3.wav | Brian MacIntosh (BMacZero) | https://opengameart.org/content/metal-impact-sounds | CC0 1.0 Universal | https://creativecommons.org/publicdomain/zero/1.0/ | single dry impact
+battle-crit.ogg | Metal Impact Sounds / clink1.wav | Brian MacIntosh (BMacZero) | https://opengameart.org/content/metal-impact-sounds | CC0 1.0 Universal | https://creativecommons.org/publicdomain/zero/1.0/ | two sharper impacts
+battle-super.ogg | Metal Impact Sounds / clink1.wav | Brian MacIntosh (BMacZero) | https://opengameart.org/content/metal-impact-sounds | CC0 1.0 Universal | https://creativecommons.org/publicdomain/zero/1.0/ | brighter pitched impact
+battle-miss.ogg | Air whoosh / whoosh2.wav | pyranostudios | https://opengameart.org/content/air-whoosh | CC0 1.0 Universal | https://creativecommons.org/publicdomain/zero/1.0/ | low falling whiff
+battle-faint.ogg | Metal Impact Sounds / bing1.wav | Brian MacIntosh (BMacZero) | https://opengameart.org/content/metal-impact-sounds | CC0 1.0 Universal | https://creativecommons.org/publicdomain/zero/1.0/ | three short falling notes
+battle-ko.ogg | Metal Impact Sounds / bing1.wav | Brian MacIntosh (BMacZero) | https://opengameart.org/content/metal-impact-sounds | CC0 1.0 Universal | https://creativecommons.org/publicdomain/zero/1.0/ | short rising confirmation
+battle-switch.ogg | Air whoosh / whoosh2.wav | pyranostudios | https://opengameart.org/content/air-whoosh | CC0 1.0 Universal | https://creativecommons.org/publicdomain/zero/1.0/ | quick dry whoosh
+battle-win.ogg | Metal Impact Sounds / bing1.wav | Brian MacIntosh (BMacZero) | https://opengameart.org/content/metal-impact-sounds | CC0 1.0 Universal | https://creativecommons.org/publicdomain/zero/1.0/ | four rising notes
+battle-loss.ogg | Metal Impact Sounds / bing1.wav | Brian MacIntosh (BMacZero) | https://opengameart.org/content/metal-impact-sounds | CC0 1.0 Universal | https://creativecommons.org/publicdomain/zero/1.0/ | three falling notes
+grid-move.ogg | Metal Impact Sounds / thud3.wav | Brian MacIntosh (BMacZero) | https://opengameart.org/content/metal-impact-sounds | CC0 1.0 Universal | https://creativecommons.org/publicdomain/zero/1.0/ | soft path step
+grid-illegal.ogg | Alert/Notification Sound / alert.wav | frosty ham | https://opengameart.org/content/alertnotification-sound | CC0 1.0 Universal | https://creativecommons.org/publicdomain/zero/1.0/ | low reject
+grid-waypoint.ogg | Metal Impact Sounds / bing1.wav | Brian MacIntosh (BMacZero) | https://opengameart.org/content/metal-impact-sounds | CC0 1.0 Universal | https://creativecommons.org/publicdomain/zero/1.0/ | higher soft confirmation
+grid-word.ogg | Metal Impact Sounds / bing1.wav | Brian MacIntosh (BMacZero) | https://opengameart.org/content/metal-impact-sounds | CC0 1.0 Universal | https://creativecommons.org/publicdomain/zero/1.0/ | soft word completion
+grid-solve.ogg | Metal Impact Sounds / bing1.wav | Brian MacIntosh (BMacZero) | https://opengameart.org/content/metal-impact-sounds | CC0 1.0 Universal | https://creativecommons.org/publicdomain/zero/1.0/ | four-note soft win
+grid-undo.ogg | Metal Impact Sounds / thud3.wav | Brian MacIntosh (BMacZero) | https://opengameart.org/content/metal-impact-sounds | CC0 1.0 Universal | https://creativecommons.org/publicdomain/zero/1.0/ | soft reverse of grid-move
+grid-hint.ogg | Alert/Notification Sound / alert.wav | frosty ham | https://opengameart.org/content/alertnotification-sound | CC0 1.0 Universal | https://creativecommons.org/publicdomain/zero/1.0/ | neutral soft notification
+
+SOURCE DOWNLOADS AND SHA-256
+thud | https://opengameart.org/sites/default/files/thud3.wav | 3aa636679ffdc9602d27655ca59a7c7342ae137b68e54c61aad0fb3c414506ca
+clink | https://opengameart.org/sites/default/files/clink1_0.wav | 0d439cd2b1f36f501b94c39661e39f91d160affe25c79f77dff7a2cd0ed7eadd
+bing | https://opengameart.org/sites/default/files/bing1.wav | d14941ce27e6b409e0cd941eaad7201d613070a4c3eb9c3627fec4cf3ae686e4
+whoosh | https://opengameart.org/sites/default/files/whoosh2_0.wav | d3fbff5bb78b289af16b2dfa29083f07ef83b0cbaff4514c48dfda16d082b468
+alert | https://opengameart.org/sites/default/files/alert.wav | d275225f0d68e14331fade06451e3ce3a0f6665219936553968300557ff82666
+music | https://opengameart.org/sites/default/files/space_ranger_seamless_loop.wav | b7af8f7ca80958bcc79cb49faac128cd85093e484b8a42e661c2cda623a6521c
+
+TECHNICAL NOTES
+Ogg Vorbis, 48 kHz. Effects mono; music stereo.
+All decoded file peaks target -3 dBFS. Grid cues use shorter, softer envelopes than battle cues.
+Music playback must be OFF by default and should start around 10-15% volume.
+Assets only: no app settings or playback code were changed.
+Use sample-accurate gapless music playback. Musical loop boundaries preserve the complete 72-second phrase.
+
+File | Duration (s) | Decoded peak (dBFS) | RMS (dBFS)
+summit-battle-loop.ogg | 216.000 | -2.95 | -19.06
+battle-move.ogg | 0.225 | -2.98 | -20.37
+battle-crit.ogg | 0.285 | -3.03 | -20.14
+battle-super.ogg | 0.163 | -3.05 | -21.18
+battle-miss.ogg | 0.317 | -2.88 | -18.48
+battle-faint.ogg | 0.581 | -3.00 | -15.16
+battle-ko.ogg | 0.489 | -2.99 | -15.68
+battle-switch.ogg | 0.271 | -2.98 | -18.45
+battle-win.ogg | 0.868 | -2.98 | -14.88
+battle-loss.ogg | 0.770 | -3.09 | -15.45
+grid-move.ogg | 0.070 | -3.04 | -19.06
+grid-illegal.ogg | 0.169 | -2.94 | -15.78
+grid-waypoint.ogg | 0.101 | -2.97 | -15.80
+grid-word.ogg | 0.256 | -2.91 | -18.50
+grid-solve.ogg | 0.754 | -3.12 | -19.39
+grid-undo.ogg | 0.068 | -2.89 | -18.77
+grid-hint.ogg | 0.222 | -3.00 | -17.57
+
+UNLICENSED / OMITTED CUES: None.
+No speech, lyrics, creature cries, game rips or third-party battle-product audio were used.

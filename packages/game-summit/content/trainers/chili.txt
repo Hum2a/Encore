@@ -1,0 +1,53 @@
+Heatmor @ Choice Specs
+Ability: Flash Fire
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Fire Blast
+- Flamethrower
+- Heat Wave
+- Flame Burst
+
+Darmanitan @ Life Orb
+Ability: Sheer Force
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Fire Punch
+- Earthquake
+- Bulk Up
+
+Emboar @ Life Orb
+Ability: Blaze
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Flare Blitz
+- Head Smash
+- Hammer Arm
+- Bulk Up
+
+Simisear @ Life Orb
+Ability: Gluttony
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Fire Blast
+- Flamethrower
+- Heat Wave
+- Nasty Plot
+
+Victini @ Choice Specs
+Ability: Victory Star
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Overheat
+- Blue Flare
+- Fire Blast
+- Searing Shot
+
+Chandelure @ Life Orb
+Ability: Flash Fire
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Fire Blast
+- Flamethrower
+- Heat Wave
+- Calm Mind

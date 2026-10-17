@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-04-05,greedy,40,11,29,0,0.275,13.5,basculin emolga terrakion samurott crustle ferrothorn
+2027-04-05,heuristic,40,26,14,0,0.650,12.0,basculin emolga terrakion samurott crustle ferrothorn
+2027-04-12,greedy,40,27,13,0,0.675,14.0,cinccino tornadus scolipede hydreigon reuniclus landorus
+2027-04-12,heuristic,40,23,17,0,0.575,16.1,cinccino tornadus scolipede hydreigon reuniclus landorus

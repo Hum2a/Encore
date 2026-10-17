@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-03-02,greedy,40,23,17,0,0.575,24.0,machamp lapras rhydon electabuzz chansey dragonite
+2027-03-02,heuristic,40,29,11,0,0.725,25.0,machamp lapras rhydon electabuzz chansey dragonite
+2027-03-09,greedy,40,28,12,0,0.700,21.8,tauros electabuzz persian articuno hypno nidoking
+2027-03-09,heuristic,40,30,10,0,0.750,28.9,tauros electabuzz persian articuno hypno nidoking

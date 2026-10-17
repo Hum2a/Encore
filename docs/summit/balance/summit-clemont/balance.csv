@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-08-13,greedy,40,10,30,0,0.250,12.1,pangoro xerneas tyrantrum volcanion trevenant hoopa
+2027-08-13,heuristic,40,29,11,0,0.725,14.2,pangoro xerneas tyrantrum volcanion trevenant hoopa
+2027-08-21,greedy,40,11,29,0,0.275,13.4,pangoro klefki chesnaught yveltal carbink vivillon
+2027-08-21,heuristic,40,1,39,0,0.025,17.9,pangoro klefki chesnaught yveltal carbink vivillon

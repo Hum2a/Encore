@@ -1,0 +1,53 @@
+Beartic @ Leftovers
+Ability: Swift Swim
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Ice Punch
+- Icicle Crash
+- Avalanche
+- Swords Dance
+
+Cryogonal @ Choice Scarf
+Ability: Levitate
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Ice Beam
+- Blizzard
+- Aurora Beam
+- Flash Cannon
+
+Vanilluxe @ Choice Specs
+Ability: Ice Body
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Ice Beam
+- Blizzard
+- Uproar
+- Flash Cannon
+
+Kyurem @ Choice Specs
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Draco Meteor
+- Ice Beam
+- Dragon Pulse
+- Blizzard
+
+Carracosta @ Leftovers
+Ability: Swift Swim
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Superpower
+- Waterfall
+- Aqua Tail
+- Shell Smash
+
+Gigalith @ Leftovers
+Ability: Sturdy
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Superpower
+- Earthquake
+- Rock Slide
+- Rock Polish

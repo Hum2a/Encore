@@ -1,4 +1,4 @@
-import { index, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import { jsonb, index, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 import { users } from './auth.js';
 
 /** Staff contact inbox — enquiries and bug reports (owner/withAdminDb only). */
@@ -17,6 +17,7 @@ export const contactSubmissions = pgTable(
     sessionId: uuid('session_id'),
     ipHash: text('ip_hash'),
     userAgent: text('user_agent'),
+    diagnostics: jsonb('diagnostics'),
     notifyStatus: text('notify_status').notNull().default('skipped'),
     confirmStatus: text('confirm_status').notNull().default('skipped'),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' })

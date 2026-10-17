@@ -1,0 +1,7 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-04-04,greedy,40,40,0,0,1.000,10.4,sawsbuck gothitelle durant cobalion scrafty simipour
+2028-04-04,heuristic,40,37,3,0,0.925,15.2,sawsbuck gothitelle durant cobalion scrafty simipour
+2028-04-09,greedy,40,40,0,0,1.000,10.4,bisharp keldeo zebstrika chandelure jellicent accelgor
+2028-04-09,heuristic,40,40,0,0,1.000,10.5,bisharp keldeo zebstrika chandelure jellicent accelgor
+2028-04-14,greedy,40,40,0,0,1.000,11.2,archeops reshiram zekrom heatmor cofagrigus golurk
+2028-04-14,heuristic,40,34,6,0,0.850,14.4,archeops reshiram zekrom heatmor cofagrigus golurk

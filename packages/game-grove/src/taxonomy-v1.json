@@ -1,0 +1,5031 @@
+{
+  "version": 1,
+  "retrieved": "2026-10-17",
+  "source": "GBIF Backbone Taxonomy",
+  "sourceUrl": "https://doi.org/10.15468/39omei",
+  "datasetKey": "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+  "license": "CC BY 4.0",
+  "nodes": [
+    {
+      "id": "6",
+      "rank": "kingdom",
+      "name": "Plantae",
+      "parentId": null
+    },
+    {
+      "id": "7707728",
+      "rank": "phylum",
+      "name": "Tracheophyta",
+      "parentId": "6"
+    },
+    {
+      "id": "220",
+      "rank": "class",
+      "name": "Magnoliopsida",
+      "parentId": "7707728"
+    },
+    {
+      "id": "1176",
+      "rank": "order",
+      "name": "Solanales",
+      "parentId": "220"
+    },
+    {
+      "id": "7717",
+      "rank": "family",
+      "name": "Solanaceae",
+      "parentId": "1176"
+    },
+    {
+      "id": "2928997",
+      "rank": "genus",
+      "name": "Solanum",
+      "parentId": "7717"
+    },
+    {
+      "id": "2930137",
+      "rank": "species",
+      "name": "Solanum lycopersicum",
+      "parentId": "2928997"
+    },
+    {
+      "id": "2930262",
+      "rank": "species",
+      "name": "Solanum tuberosum",
+      "parentId": "2928997"
+    },
+    {
+      "id": "414",
+      "rank": "order",
+      "name": "Asterales",
+      "parentId": "220"
+    },
+    {
+      "id": "3065",
+      "rank": "family",
+      "name": "Asteraceae",
+      "parentId": "414"
+    },
+    {
+      "id": "3119134",
+      "rank": "genus",
+      "name": "Helianthus",
+      "parentId": "3065"
+    },
+    {
+      "id": "9206251",
+      "rank": "species",
+      "name": "Helianthus annuus",
+      "parentId": "3119134"
+    },
+    {
+      "id": "1354",
+      "rank": "order",
+      "name": "Fagales",
+      "parentId": "220"
+    },
+    {
+      "id": "4689",
+      "rank": "family",
+      "name": "Fagaceae",
+      "parentId": "1354"
+    },
+    {
+      "id": "2877951",
+      "rank": "genus",
+      "name": "Quercus",
+      "parentId": "4689"
+    },
+    {
+      "id": "2878688",
+      "rank": "species",
+      "name": "Quercus robur",
+      "parentId": "2877951"
+    },
+    {
+      "id": "691",
+      "rank": "order",
+      "name": "Rosales",
+      "parentId": "220"
+    },
+    {
+      "id": "5015",
+      "rank": "family",
+      "name": "Rosaceae",
+      "parentId": "691"
+    },
+    {
+      "id": "3001068",
+      "rank": "genus",
+      "name": "Malus",
+      "parentId": "5015"
+    },
+    {
+      "id": "3001244",
+      "rank": "species",
+      "name": "Malus domestica",
+      "parentId": "3001068"
+    },
+    {
+      "id": "196",
+      "rank": "class",
+      "name": "Liliopsida",
+      "parentId": "7707728"
+    },
+    {
+      "id": "627",
+      "rank": "order",
+      "name": "Zingiberales",
+      "parentId": "196"
+    },
+    {
+      "id": "4686",
+      "rank": "family",
+      "name": "Musaceae",
+      "parentId": "627"
+    },
+    {
+      "id": "2760990",
+      "rank": "genus",
+      "name": "Musa",
+      "parentId": "4686"
+    },
+    {
+      "id": "2762680",
+      "rank": "species",
+      "name": "Musa acuminata",
+      "parentId": "2760990"
+    },
+    {
+      "id": "1369",
+      "rank": "order",
+      "name": "Poales",
+      "parentId": "196"
+    },
+    {
+      "id": "3073",
+      "rank": "family",
+      "name": "Poaceae",
+      "parentId": "1369"
+    },
+    {
+      "id": "2706388",
+      "rank": "genus",
+      "name": "Triticum",
+      "parentId": "3073"
+    },
+    {
+      "id": "7795888",
+      "rank": "species",
+      "name": "Triticum aestivum",
+      "parentId": "2706388"
+    },
+    {
+      "id": "2703455",
+      "rank": "genus",
+      "name": "Oryza",
+      "parentId": "3073"
+    },
+    {
+      "id": "2703459",
+      "rank": "species",
+      "name": "Oryza sativa",
+      "parentId": "2703455"
+    },
+    {
+      "id": "2705049",
+      "rank": "genus",
+      "name": "Zea",
+      "parentId": "3073"
+    },
+    {
+      "id": "5290052",
+      "rank": "species",
+      "name": "Zea mays",
+      "parentId": "2705049"
+    },
+    {
+      "id": "194",
+      "rank": "class",
+      "name": "Pinopsida",
+      "parentId": "7707728"
+    },
+    {
+      "id": "640",
+      "rank": "order",
+      "name": "Pinales",
+      "parentId": "194"
+    },
+    {
+      "id": "3925",
+      "rank": "family",
+      "name": "Pinaceae",
+      "parentId": "640"
+    },
+    {
+      "id": "2684241",
+      "rank": "genus",
+      "name": "Pinus",
+      "parentId": "3925"
+    },
+    {
+      "id": "5285637",
+      "rank": "species",
+      "name": "Pinus sylvestris",
+      "parentId": "2684241"
+    },
+    {
+      "id": "933",
+      "rank": "order",
+      "name": "Sapindales",
+      "parentId": "220"
+    },
+    {
+      "id": "6657",
+      "rank": "family",
+      "name": "Sapindaceae",
+      "parentId": "933"
+    },
+    {
+      "id": "3189834",
+      "rank": "genus",
+      "name": "Acer",
+      "parentId": "6657"
+    },
+    {
+      "id": "3189859",
+      "rank": "species",
+      "name": "Acer saccharum",
+      "parentId": "3189834"
+    },
+    {
+      "id": "3117399",
+      "rank": "genus",
+      "name": "Bellis",
+      "parentId": "3065"
+    },
+    {
+      "id": "3117424",
+      "rank": "species",
+      "name": "Bellis perennis",
+      "parentId": "3117399"
+    },
+    {
+      "id": "1172",
+      "rank": "order",
+      "name": "Liliales",
+      "parentId": "196"
+    },
+    {
+      "id": "7699",
+      "rank": "family",
+      "name": "Liliaceae",
+      "parentId": "1172"
+    },
+    {
+      "id": "2750913",
+      "rank": "genus",
+      "name": "Tulipa",
+      "parentId": "7699"
+    },
+    {
+      "id": "5299675",
+      "rank": "species",
+      "name": "Tulipa gesneriana",
+      "parentId": "2750913"
+    },
+    {
+      "id": "1169",
+      "rank": "order",
+      "name": "Asparagales",
+      "parentId": "196"
+    },
+    {
+      "id": "7682",
+      "rank": "family",
+      "name": "Amaryllidaceae",
+      "parentId": "1169"
+    },
+    {
+      "id": "2858200",
+      "rank": "genus",
+      "name": "Narcissus",
+      "parentId": "7682"
+    },
+    {
+      "id": "2858244",
+      "rank": "species",
+      "name": "Narcissus pseudonarcissus",
+      "parentId": "2858200"
+    },
+    {
+      "id": "408",
+      "rank": "order",
+      "name": "Lamiales",
+      "parentId": "220"
+    },
+    {
+      "id": "2497",
+      "rank": "family",
+      "name": "Lamiaceae",
+      "parentId": "408"
+    },
+    {
+      "id": "2927302",
+      "rank": "genus",
+      "name": "Lavandula",
+      "parentId": "2497"
+    },
+    {
+      "id": "2927305",
+      "rank": "species",
+      "name": "Lavandula angustifolia",
+      "parentId": "2927302"
+    },
+    {
+      "id": "2927173",
+      "rank": "genus",
+      "name": "Mentha",
+      "parentId": "2497"
+    },
+    {
+      "id": "2927175",
+      "rank": "species",
+      "name": "Mentha spicata",
+      "parentId": "2927173"
+    },
+    {
+      "id": "2874693",
+      "rank": "genus",
+      "name": "Ocimum",
+      "parentId": "2497"
+    },
+    {
+      "id": "2927096",
+      "rank": "species",
+      "name": "Ocimum basilicum",
+      "parentId": "2874693"
+    },
+    {
+      "id": "1351",
+      "rank": "order",
+      "name": "Apiales",
+      "parentId": "220"
+    },
+    {
+      "id": "6720",
+      "rank": "family",
+      "name": "Apiaceae",
+      "parentId": "1351"
+    },
+    {
+      "id": "3034740",
+      "rank": "genus",
+      "name": "Daucus",
+      "parentId": "6720"
+    },
+    {
+      "id": "3034742",
+      "rank": "species",
+      "name": "Daucus carota",
+      "parentId": "3034740"
+    },
+    {
+      "id": "9624496",
+      "rank": "genus",
+      "name": "Allium",
+      "parentId": "7682"
+    },
+    {
+      "id": "2857697",
+      "rank": "species",
+      "name": "Allium cepa",
+      "parentId": "9624496"
+    },
+    {
+      "id": "2856681",
+      "rank": "species",
+      "name": "Allium sativum",
+      "parentId": "9624496"
+    },
+    {
+      "id": "3140231",
+      "rank": "genus",
+      "name": "Lactuca",
+      "parentId": "3065"
+    },
+    {
+      "id": "7403263",
+      "rank": "species",
+      "name": "Lactuca sativa",
+      "parentId": "3140231"
+    },
+    {
+      "id": "7225535",
+      "rank": "order",
+      "name": "Brassicales",
+      "parentId": "220"
+    },
+    {
+      "id": "3112",
+      "rank": "family",
+      "name": "Brassicaceae",
+      "parentId": "7225535"
+    },
+    {
+      "id": "3042506",
+      "rank": "genus",
+      "name": "Brassica",
+      "parentId": "3112"
+    },
+    {
+      "id": "3042845",
+      "rank": "species",
+      "name": "Brassica oleracea",
+      "parentId": "3042506"
+    },
+    {
+      "id": "3029779",
+      "rank": "genus",
+      "name": "Fragaria",
+      "parentId": "5015"
+    },
+    {
+      "id": "3029817",
+      "rank": "species",
+      "name": "Fragaria vesca",
+      "parentId": "3029779"
+    },
+    {
+      "id": "7222050",
+      "rank": "order",
+      "name": "Vitales",
+      "parentId": "220"
+    },
+    {
+      "id": "6672",
+      "rank": "family",
+      "name": "Vitaceae",
+      "parentId": "7222050"
+    },
+    {
+      "id": "7467468",
+      "rank": "genus",
+      "name": "Vitis",
+      "parentId": "6672"
+    },
+    {
+      "id": "5372392",
+      "rank": "species",
+      "name": "Vitis vinifera",
+      "parentId": "7467468"
+    },
+    {
+      "id": "2396",
+      "rank": "family",
+      "name": "Rutaceae",
+      "parentId": "933"
+    },
+    {
+      "id": "3190155",
+      "rank": "genus",
+      "name": "Citrus",
+      "parentId": "2396"
+    },
+    {
+      "id": "8077391",
+      "rank": "species",
+      "name": "Citrus aurantium",
+      "parentId": "3190155"
+    },
+    {
+      "id": "7647136",
+      "rank": "species",
+      "name": "Citrus limon",
+      "parentId": "3190155"
+    },
+    {
+      "id": "412",
+      "rank": "order",
+      "name": "Gentianales",
+      "parentId": "220"
+    },
+    {
+      "id": "8798",
+      "rank": "family",
+      "name": "Rubiaceae",
+      "parentId": "412"
+    },
+    {
+      "id": "2895315",
+      "rank": "genus",
+      "name": "Coffea",
+      "parentId": "8798"
+    },
+    {
+      "id": "2895345",
+      "rank": "species",
+      "name": "Coffea arabica",
+      "parentId": "2895315"
+    },
+    {
+      "id": "1353",
+      "rank": "order",
+      "name": "Ericales",
+      "parentId": "220"
+    },
+    {
+      "id": "3189597",
+      "rank": "family",
+      "name": "Theaceae",
+      "parentId": "1353"
+    },
+    {
+      "id": "3189634",
+      "rank": "genus",
+      "name": "Camellia",
+      "parentId": "3189597"
+    },
+    {
+      "id": "3189635",
+      "rank": "species",
+      "name": "Camellia sinensis",
+      "parentId": "3189634"
+    },
+    {
+      "id": "941",
+      "rank": "order",
+      "name": "Malvales",
+      "parentId": "220"
+    },
+    {
+      "id": "6685",
+      "rank": "family",
+      "name": "Malvaceae",
+      "parentId": "941"
+    },
+    {
+      "id": "3152652",
+      "rank": "genus",
+      "name": "Gossypium",
+      "parentId": "6685"
+    },
+    {
+      "id": "3152661",
+      "rank": "species",
+      "name": "Gossypium hirsutum",
+      "parentId": "3152652"
+    },
+    {
+      "id": "1370",
+      "rank": "order",
+      "name": "Fabales",
+      "parentId": "220"
+    },
+    {
+      "id": "5386",
+      "rank": "family",
+      "name": "Fabaceae",
+      "parentId": "1370"
+    },
+    {
+      "id": "10356062",
+      "rank": "genus",
+      "name": "Lathyrus",
+      "parentId": "5386"
+    },
+    {
+      "id": "5347846",
+      "rank": "species",
+      "name": "Lathyrus oleraceus",
+      "parentId": "10356062"
+    },
+    {
+      "id": "2947798",
+      "rank": "genus",
+      "name": "Phaseolus",
+      "parentId": "5386"
+    },
+    {
+      "id": "5350452",
+      "rank": "species",
+      "name": "Phaseolus vulgaris",
+      "parentId": "2947798"
+    },
+    {
+      "id": "7968287",
+      "rank": "genus",
+      "name": "Glycine",
+      "parentId": "5386"
+    },
+    {
+      "id": "5359660",
+      "rank": "species",
+      "name": "Glycine max",
+      "parentId": "7968287"
+    },
+    {
+      "id": "2956684",
+      "rank": "genus",
+      "name": "Arachis",
+      "parentId": "5386"
+    },
+    {
+      "id": "5353770",
+      "rank": "species",
+      "name": "Arachis hypogaea",
+      "parentId": "2956684"
+    },
+    {
+      "id": "552",
+      "rank": "order",
+      "name": "Arecales",
+      "parentId": "196"
+    },
+    {
+      "id": "7681",
+      "rank": "family",
+      "name": "Arecaceae",
+      "parentId": "552"
+    },
+    {
+      "id": "2735116",
+      "rank": "genus",
+      "name": "Cocos",
+      "parentId": "7681"
+    },
+    {
+      "id": "2735117",
+      "rank": "species",
+      "name": "Cocos nucifera",
+      "parentId": "2735116"
+    },
+    {
+      "id": "2732076",
+      "rank": "genus",
+      "name": "Phoenix",
+      "parentId": "7681"
+    },
+    {
+      "id": "6109699",
+      "rank": "species",
+      "name": "Phoenix dactylifera",
+      "parentId": "2732076"
+    },
+    {
+      "id": "422",
+      "rank": "order",
+      "name": "Caryophyllales",
+      "parentId": "220"
+    },
+    {
+      "id": "2519",
+      "rank": "family",
+      "name": "Cactaceae",
+      "parentId": "422"
+    },
+    {
+      "id": "3084368",
+      "rank": "genus",
+      "name": "Carnegiea",
+      "parentId": "2519"
+    },
+    {
+      "id": "5384200",
+      "rank": "species",
+      "name": "Carnegiea gigantea",
+      "parentId": "3084368"
+    },
+    {
+      "id": "7228684",
+      "rank": "class",
+      "name": "Polypodiopsida",
+      "parentId": "7707728"
+    },
+    {
+      "id": "392",
+      "rank": "order",
+      "name": "Polypodiales",
+      "parentId": "7228684"
+    },
+    {
+      "id": "6623",
+      "rank": "family",
+      "name": "Dennstaedtiaceae",
+      "parentId": "392"
+    },
+    {
+      "id": "5275011",
+      "rank": "genus",
+      "name": "Pteridium",
+      "parentId": "6623"
+    },
+    {
+      "id": "5275012",
+      "rank": "species",
+      "name": "Pteridium aquilinum",
+      "parentId": "5275011"
+    },
+    {
+      "id": "2705978",
+      "rank": "genus",
+      "name": "Phyllostachys",
+      "parentId": "3073"
+    },
+    {
+      "id": "5290168",
+      "rank": "species",
+      "name": "Phyllostachys edulis",
+      "parentId": "2705978"
+    },
+    {
+      "id": "1414",
+      "rank": "order",
+      "name": "Malpighiales",
+      "parentId": "220"
+    },
+    {
+      "id": "6664",
+      "rank": "family",
+      "name": "Salicaceae",
+      "parentId": "1414"
+    },
+    {
+      "id": "3039576",
+      "rank": "genus",
+      "name": "Salix",
+      "parentId": "6664"
+    },
+    {
+      "id": "5372639",
+      "rank": "species",
+      "name": "Salix babylonica",
+      "parentId": "3039576"
+    },
+    {
+      "id": "4688",
+      "rank": "family",
+      "name": "Betulaceae",
+      "parentId": "1354"
+    },
+    {
+      "id": "2875008",
+      "rank": "genus",
+      "name": "Betula",
+      "parentId": "4688"
+    },
+    {
+      "id": "5331916",
+      "rank": "species",
+      "name": "Betula pendula",
+      "parentId": "2875008"
+    },
+    {
+      "id": "2874875",
+      "rank": "genus",
+      "name": "Fagus",
+      "parentId": "4689"
+    },
+    {
+      "id": "2882316",
+      "rank": "species",
+      "name": "Fagus sylvatica",
+      "parentId": "2874875"
+    },
+    {
+      "id": "6652",
+      "rank": "family",
+      "name": "Oleaceae",
+      "parentId": "408"
+    },
+    {
+      "id": "3172323",
+      "rank": "genus",
+      "name": "Fraxinus",
+      "parentId": "6652"
+    },
+    {
+      "id": "3172358",
+      "rank": "species",
+      "name": "Fraxinus excelsior",
+      "parentId": "3172323"
+    },
+    {
+      "id": "7226638",
+      "rank": "order",
+      "name": "Aquifoliales",
+      "parentId": "220"
+    },
+    {
+      "id": "6716",
+      "rank": "family",
+      "name": "Aquifoliaceae",
+      "parentId": "7226638"
+    },
+    {
+      "id": "10792217",
+      "rank": "genus",
+      "name": "Ilex",
+      "parentId": "6716"
+    },
+    {
+      "id": "5414222",
+      "rank": "species",
+      "name": "Ilex aquifolium",
+      "parentId": "10792217"
+    },
+    {
+      "id": "8800",
+      "rank": "family",
+      "name": "Araliaceae",
+      "parentId": "1351"
+    },
+    {
+      "id": "3036021",
+      "rank": "genus",
+      "name": "Hedera",
+      "parentId": "8800"
+    },
+    {
+      "id": "8351737",
+      "rank": "species",
+      "name": "Hedera helix",
+      "parentId": "3036021"
+    },
+    {
+      "id": "2706217",
+      "rank": "genus",
+      "name": "Lolium",
+      "parentId": "3073"
+    },
+    {
+      "id": "2706241",
+      "rank": "species",
+      "name": "Lolium perenne",
+      "parentId": "2706217"
+    },
+    {
+      "id": "7787708",
+      "rank": "genus",
+      "name": "Taraxacum",
+      "parentId": "3065"
+    },
+    {
+      "id": "5394163",
+      "rank": "species",
+      "name": "Taraxacum officinale",
+      "parentId": "7787708"
+    },
+    {
+      "id": "2973363",
+      "rank": "genus",
+      "name": "Trifolium",
+      "parentId": "5386"
+    },
+    {
+      "id": "5358748",
+      "rank": "species",
+      "name": "Trifolium repens",
+      "parentId": "2973363"
+    },
+    {
+      "id": "7224005",
+      "rank": "order",
+      "name": "Cucurbitales",
+      "parentId": "220"
+    },
+    {
+      "id": "6634",
+      "rank": "family",
+      "name": "Cucurbitaceae",
+      "parentId": "7224005"
+    },
+    {
+      "id": "2874506",
+      "rank": "genus",
+      "name": "Cucurbita",
+      "parentId": "6634"
+    },
+    {
+      "id": "2874508",
+      "rank": "species",
+      "name": "Cucurbita pepo",
+      "parentId": "2874506"
+    },
+    {
+      "id": "2874568",
+      "rank": "genus",
+      "name": "Cucumis",
+      "parentId": "6634"
+    },
+    {
+      "id": "2874569",
+      "rank": "species",
+      "name": "Cucumis sativus",
+      "parentId": "2874568"
+    },
+    {
+      "id": "8257011",
+      "rank": "genus",
+      "name": "Citrullus",
+      "parentId": "6634"
+    },
+    {
+      "id": "2874621",
+      "rank": "species",
+      "name": "Citrullus lanatus",
+      "parentId": "8257011"
+    },
+    {
+      "id": "2932937",
+      "rank": "genus",
+      "name": "Capsicum",
+      "parentId": "7717"
+    },
+    {
+      "id": "2932944",
+      "rank": "species",
+      "name": "Capsicum annuum",
+      "parentId": "2932937"
+    },
+    {
+      "id": "3172244",
+      "rank": "genus",
+      "name": "Olea",
+      "parentId": "6652"
+    },
+    {
+      "id": "5415040",
+      "rank": "species",
+      "name": "Olea europaea",
+      "parentId": "3172244"
+    },
+    {
+      "id": "407",
+      "rank": "order",
+      "name": "Laurales",
+      "parentId": "220"
+    },
+    {
+      "id": "6688",
+      "rank": "family",
+      "name": "Lauraceae",
+      "parentId": "407"
+    },
+    {
+      "id": "3034041",
+      "rank": "genus",
+      "name": "Persea",
+      "parentId": "6688"
+    },
+    {
+      "id": "3034046",
+      "rank": "species",
+      "name": "Persea americana",
+      "parentId": "3034041"
+    },
+    {
+      "id": "2398",
+      "rank": "family",
+      "name": "Anacardiaceae",
+      "parentId": "933"
+    },
+    {
+      "id": "3075453",
+      "rank": "genus",
+      "name": "Mangifera",
+      "parentId": "2398"
+    },
+    {
+      "id": "3190638",
+      "rank": "species",
+      "name": "Mangifera indica",
+      "parentId": "3075453"
+    },
+    {
+      "id": "3740",
+      "rank": "family",
+      "name": "Bromeliaceae",
+      "parentId": "1369"
+    },
+    {
+      "id": "2699430",
+      "rank": "genus",
+      "name": "Ananas",
+      "parentId": "3740"
+    },
+    {
+      "id": "5288819",
+      "rank": "species",
+      "name": "Ananas comosus",
+      "parentId": "2699430"
+    },
+    {
+      "id": "3020559",
+      "rank": "genus",
+      "name": "Prunus",
+      "parentId": "5015"
+    },
+    {
+      "id": "3020791",
+      "rank": "species",
+      "name": "Prunus avium",
+      "parentId": "3020559"
+    },
+    {
+      "id": "8149923",
+      "rank": "species",
+      "name": "Prunus persica",
+      "parentId": "3020559"
+    },
+    {
+      "id": "3020980",
+      "rank": "species",
+      "name": "Prunus amygdalus",
+      "parentId": "3020559"
+    },
+    {
+      "id": "2499",
+      "rank": "family",
+      "name": "Juglandaceae",
+      "parentId": "1354"
+    },
+    {
+      "id": "3054350",
+      "rank": "genus",
+      "name": "Juglans",
+      "parentId": "2499"
+    },
+    {
+      "id": "3054368",
+      "rank": "species",
+      "name": "Juglans regia",
+      "parentId": "3054350"
+    },
+    {
+      "id": "6639",
+      "rank": "family",
+      "name": "Urticaceae",
+      "parentId": "691"
+    },
+    {
+      "id": "2984391",
+      "rank": "genus",
+      "name": "Urtica",
+      "parentId": "6639"
+    },
+    {
+      "id": "7960979",
+      "rank": "species",
+      "name": "Urtica dioica",
+      "parentId": "2984391"
+    },
+    {
+      "id": "8395064",
+      "rank": "genus",
+      "name": "Rosa",
+      "parentId": "5015"
+    },
+    {
+      "id": "3005039",
+      "rank": "species",
+      "name": "Rosa chinensis",
+      "parentId": "8395064"
+    },
+    {
+      "id": "3002461",
+      "rank": "species",
+      "name": "Rosa canina",
+      "parentId": "8395064"
+    },
+    {
+      "id": "2855324",
+      "rank": "genus",
+      "name": "Galanthus",
+      "parentId": "7682"
+    },
+    {
+      "id": "2855356",
+      "rank": "species",
+      "name": "Galanthus nivalis",
+      "parentId": "2855324"
+    },
+    {
+      "id": "7683",
+      "rank": "family",
+      "name": "Asparagaceae",
+      "parentId": "1169"
+    },
+    {
+      "id": "5304256",
+      "rank": "genus",
+      "name": "Hyacinthoides",
+      "parentId": "7683"
+    },
+    {
+      "id": "5304283",
+      "rank": "species",
+      "name": "Hyacinthoides non-scripta",
+      "parentId": "5304256"
+    },
+    {
+      "id": "2420",
+      "rank": "family",
+      "name": "Plantaginaceae",
+      "parentId": "408"
+    },
+    {
+      "id": "3172032",
+      "rank": "genus",
+      "name": "Digitalis",
+      "parentId": "2420"
+    },
+    {
+      "id": "5414995",
+      "rank": "species",
+      "name": "Digitalis purpurea",
+      "parentId": "3172032"
+    },
+    {
+      "id": "6674",
+      "rank": "family",
+      "name": "Primulaceae",
+      "parentId": "1353"
+    },
+    {
+      "id": "8026112",
+      "rank": "genus",
+      "name": "Primula",
+      "parentId": "6674"
+    },
+    {
+      "id": "5414335",
+      "rank": "species",
+      "name": "Primula vulgaris",
+      "parentId": "8026112"
+    },
+    {
+      "id": "399",
+      "rank": "order",
+      "name": "Ranunculales",
+      "parentId": "220"
+    },
+    {
+      "id": "2410",
+      "rank": "family",
+      "name": "Ranunculaceae",
+      "parentId": "399"
+    },
+    {
+      "id": "3033294",
+      "rank": "genus",
+      "name": "Ranunculus",
+      "parentId": "2410"
+    },
+    {
+      "id": "3033363",
+      "rank": "species",
+      "name": "Ranunculus acris",
+      "parentId": "3033294"
+    },
+    {
+      "id": "2422",
+      "rank": "family",
+      "name": "Papaveraceae",
+      "parentId": "399"
+    },
+    {
+      "id": "2888431",
+      "rank": "genus",
+      "name": "Papaver",
+      "parentId": "2422"
+    },
+    {
+      "id": "2888443",
+      "rank": "species",
+      "name": "Papaver rhoeas",
+      "parentId": "2888431"
+    },
+    {
+      "id": "3104843",
+      "rank": "genus",
+      "name": "Calendula",
+      "parentId": "3065"
+    },
+    {
+      "id": "5391480",
+      "rank": "species",
+      "name": "Calendula officinalis",
+      "parentId": "3104843"
+    },
+    {
+      "id": "3103757",
+      "rank": "genus",
+      "name": "Matricaria",
+      "parentId": "3065"
+    },
+    {
+      "id": "8370958",
+      "rank": "species",
+      "name": "Matricaria chamomilla",
+      "parentId": "3103757"
+    },
+    {
+      "id": "2926981",
+      "rank": "genus",
+      "name": "Salvia",
+      "parentId": "2497"
+    },
+    {
+      "id": "10902460",
+      "rank": "species",
+      "name": "Salvia rosmarinus",
+      "parentId": "2926981"
+    },
+    {
+      "id": "2926960",
+      "rank": "genus",
+      "name": "Thymus",
+      "parentId": "2497"
+    },
+    {
+      "id": "5341442",
+      "rank": "species",
+      "name": "Thymus vulgaris",
+      "parentId": "2926960"
+    },
+    {
+      "id": "2927004",
+      "rank": "species",
+      "name": "Salvia officinalis",
+      "parentId": "2926981"
+    },
+    {
+      "id": "3034906",
+      "rank": "genus",
+      "name": "Petroselinum",
+      "parentId": "6720"
+    },
+    {
+      "id": "7828157",
+      "rank": "species",
+      "name": "Petroselinum crispum",
+      "parentId": "3034906"
+    },
+    {
+      "id": "3034870",
+      "rank": "genus",
+      "name": "Coriandrum",
+      "parentId": "6720"
+    },
+    {
+      "id": "3034871",
+      "rank": "species",
+      "name": "Coriandrum sativum",
+      "parentId": "3034870"
+    },
+    {
+      "id": "3034645",
+      "rank": "genus",
+      "name": "Anethum",
+      "parentId": "6720"
+    },
+    {
+      "id": "3034646",
+      "rank": "species",
+      "name": "Anethum graveolens",
+      "parentId": "3034645"
+    },
+    {
+      "id": "10704390",
+      "rank": "genus",
+      "name": "Foeniculum",
+      "parentId": "6720"
+    },
+    {
+      "id": "3034922",
+      "rank": "species",
+      "name": "Foeniculum vulgare",
+      "parentId": "10704390"
+    },
+    {
+      "id": "4687",
+      "rank": "family",
+      "name": "Zingiberaceae",
+      "parentId": "627"
+    },
+    {
+      "id": "2756693",
+      "rank": "genus",
+      "name": "Zingiber",
+      "parentId": "4687"
+    },
+    {
+      "id": "2757280",
+      "rank": "species",
+      "name": "Zingiber officinale",
+      "parentId": "2756693"
+    },
+    {
+      "id": "2757518",
+      "rank": "genus",
+      "name": "Curcuma",
+      "parentId": "4687"
+    },
+    {
+      "id": "2757624",
+      "rank": "species",
+      "name": "Curcuma longa",
+      "parentId": "2757518"
+    },
+    {
+      "id": "3033980",
+      "rank": "genus",
+      "name": "Cinnamomum",
+      "parentId": "6688"
+    },
+    {
+      "id": "3033987",
+      "rank": "species",
+      "name": "Cinnamomum verum",
+      "parentId": "3033980"
+    },
+    {
+      "id": "404",
+      "rank": "order",
+      "name": "Piperales",
+      "parentId": "220"
+    },
+    {
+      "id": "6678",
+      "rank": "family",
+      "name": "Piperaceae",
+      "parentId": "404"
+    },
+    {
+      "id": "3075433",
+      "rank": "genus",
+      "name": "Piper",
+      "parentId": "6678"
+    },
+    {
+      "id": "3086357",
+      "rank": "species",
+      "name": "Piper nigrum",
+      "parentId": "3075433"
+    },
+    {
+      "id": "3042658",
+      "rank": "species",
+      "name": "Brassica nigra",
+      "parentId": "3042506"
+    },
+    {
+      "id": "3040962",
+      "rank": "genus",
+      "name": "Raphanus",
+      "parentId": "3112"
+    },
+    {
+      "id": "7678610",
+      "rank": "species",
+      "name": "Raphanus sativus",
+      "parentId": "3040962"
+    },
+    {
+      "id": "3064",
+      "rank": "family",
+      "name": "Amaranthaceae",
+      "parentId": "422"
+    },
+    {
+      "id": "3083586",
+      "rank": "genus",
+      "name": "Beta",
+      "parentId": "3064"
+    },
+    {
+      "id": "8971274",
+      "rank": "species",
+      "name": "Beta vulgaris",
+      "parentId": "3083586"
+    },
+    {
+      "id": "3083646",
+      "rank": "genus",
+      "name": "Spinacia",
+      "parentId": "3064"
+    },
+    {
+      "id": "3083647",
+      "rank": "species",
+      "name": "Spinacia oleracea",
+      "parentId": "3083646"
+    },
+    {
+      "id": "2389",
+      "rank": "family",
+      "name": "Convolvulaceae",
+      "parentId": "1176"
+    },
+    {
+      "id": "2928509",
+      "rank": "genus",
+      "name": "Ipomoea",
+      "parentId": "2389"
+    },
+    {
+      "id": "2928551",
+      "rank": "species",
+      "name": "Ipomoea batatas",
+      "parentId": "2928509"
+    },
+    {
+      "id": "4691",
+      "rank": "family",
+      "name": "Euphorbiaceae",
+      "parentId": "1414"
+    },
+    {
+      "id": "3060685",
+      "rank": "genus",
+      "name": "Manihot",
+      "parentId": "4691"
+    },
+    {
+      "id": "3060998",
+      "rank": "species",
+      "name": "Manihot esculenta",
+      "parentId": "3060685"
+    },
+    {
+      "id": "2703910",
+      "rank": "genus",
+      "name": "Saccharum",
+      "parentId": "3073"
+    },
+    {
+      "id": "2703912",
+      "rank": "species",
+      "name": "Saccharum officinarum",
+      "parentId": "2703910"
+    },
+    {
+      "id": "2706050",
+      "rank": "genus",
+      "name": "Hordeum",
+      "parentId": "3073"
+    },
+    {
+      "id": "2706056",
+      "rank": "species",
+      "name": "Hordeum vulgare",
+      "parentId": "2706050"
+    },
+    {
+      "id": "2705282",
+      "rank": "genus",
+      "name": "Avena",
+      "parentId": "3073"
+    },
+    {
+      "id": "2705290",
+      "rank": "species",
+      "name": "Avena sativa",
+      "parentId": "2705282"
+    },
+    {
+      "id": "2705965",
+      "rank": "genus",
+      "name": "Secale",
+      "parentId": "3073"
+    },
+    {
+      "id": "2705966",
+      "rank": "species",
+      "name": "Secale cereale",
+      "parentId": "2705965"
+    },
+    {
+      "id": "2705180",
+      "rank": "genus",
+      "name": "Sorghum",
+      "parentId": "3073"
+    },
+    {
+      "id": "2705181",
+      "rank": "species",
+      "name": "Sorghum bicolor",
+      "parentId": "2705180"
+    },
+    {
+      "id": "2493",
+      "rank": "family",
+      "name": "Linaceae",
+      "parentId": "1414"
+    },
+    {
+      "id": "2873855",
+      "rank": "genus",
+      "name": "Linum",
+      "parentId": "2493"
+    },
+    {
+      "id": "2873861",
+      "rank": "species",
+      "name": "Linum usitatissimum",
+      "parentId": "2873855"
+    },
+    {
+      "id": "2384",
+      "rank": "family",
+      "name": "Cannabaceae",
+      "parentId": "691"
+    },
+    {
+      "id": "2984538",
+      "rank": "genus",
+      "name": "Cannabis",
+      "parentId": "2384"
+    },
+    {
+      "id": "5361880",
+      "rank": "species",
+      "name": "Cannabis sativa",
+      "parentId": "2984538"
+    },
+    {
+      "id": "2928756",
+      "rank": "genus",
+      "name": "Nicotiana",
+      "parentId": "7717"
+    },
+    {
+      "id": "2928774",
+      "rank": "species",
+      "name": "Nicotiana tabacum",
+      "parentId": "2928756"
+    },
+    {
+      "id": "2930617",
+      "rank": "species",
+      "name": "Solanum melongena",
+      "parentId": "2928997"
+    },
+    {
+      "id": "2505",
+      "rank": "family",
+      "name": "Ericaceae",
+      "parentId": "1353"
+    },
+    {
+      "id": "2882813",
+      "rank": "genus",
+      "name": "Vaccinium",
+      "parentId": "2505"
+    },
+    {
+      "id": "2882849",
+      "rank": "species",
+      "name": "Vaccinium corymbosum",
+      "parentId": "2882813"
+    },
+    {
+      "id": "2988638",
+      "rank": "genus",
+      "name": "Rubus",
+      "parentId": "5015"
+    },
+    {
+      "id": "2993094",
+      "rank": "species",
+      "name": "Rubus idaeus",
+      "parentId": "2988638"
+    },
+    {
+      "id": "2882841",
+      "rank": "species",
+      "name": "Vaccinium macrocarpon",
+      "parentId": "2882813"
+    },
+    {
+      "id": "2385",
+      "rank": "family",
+      "name": "Actinidiaceae",
+      "parentId": "1353"
+    },
+    {
+      "id": "3189691",
+      "rank": "genus",
+      "name": "Actinidia",
+      "parentId": "2385"
+    },
+    {
+      "id": "3189694",
+      "rank": "species",
+      "name": "Actinidia chinensis",
+      "parentId": "3189691"
+    },
+    {
+      "id": "6636",
+      "rank": "family",
+      "name": "Caricaceae",
+      "parentId": "7225535"
+    },
+    {
+      "id": "2874482",
+      "rank": "genus",
+      "name": "Carica",
+      "parentId": "6636"
+    },
+    {
+      "id": "2874484",
+      "rank": "species",
+      "name": "Carica papaya",
+      "parentId": "2874482"
+    },
+    {
+      "id": "690",
+      "rank": "order",
+      "name": "Myrtales",
+      "parentId": "220"
+    },
+    {
+      "id": "6684",
+      "rank": "family",
+      "name": "Lythraceae",
+      "parentId": "690"
+    },
+    {
+      "id": "3188663",
+      "rank": "genus",
+      "name": "Punica",
+      "parentId": "6684"
+    },
+    {
+      "id": "5420901",
+      "rank": "species",
+      "name": "Punica granatum",
+      "parentId": "3188663"
+    },
+    {
+      "id": "2986532",
+      "rank": "genus",
+      "name": "Pyrus",
+      "parentId": "5015"
+    },
+    {
+      "id": "5362573",
+      "rank": "species",
+      "name": "Pyrus communis",
+      "parentId": "2986532"
+    },
+    {
+      "id": "7931731",
+      "rank": "species",
+      "name": "Prunus domestica",
+      "parentId": "3020559"
+    },
+    {
+      "id": "7818643",
+      "rank": "species",
+      "name": "Prunus armeniaca",
+      "parentId": "3020559"
+    },
+    {
+      "id": "6640",
+      "rank": "family",
+      "name": "Moraceae",
+      "parentId": "691"
+    },
+    {
+      "id": "2984588",
+      "rank": "genus",
+      "name": "Ficus",
+      "parentId": "6640"
+    },
+    {
+      "id": "5361909",
+      "rank": "species",
+      "name": "Ficus carica",
+      "parentId": "2984588"
+    },
+    {
+      "id": "2984934",
+      "rank": "genus",
+      "name": "Theobroma",
+      "parentId": "6685"
+    },
+    {
+      "id": "3152205",
+      "rank": "species",
+      "name": "Theobroma cacao",
+      "parentId": "2984934"
+    },
+    {
+      "id": "7689",
+      "rank": "family",
+      "name": "Orchidaceae",
+      "parentId": "1169"
+    },
+    {
+      "id": "2743233",
+      "rank": "genus",
+      "name": "Vanilla",
+      "parentId": "7689"
+    },
+    {
+      "id": "2803398",
+      "rank": "species",
+      "name": "Vanilla planifolia",
+      "parentId": "2743233"
+    },
+    {
+      "id": "3084187",
+      "rank": "genus",
+      "name": "Opuntia",
+      "parentId": "2519"
+    },
+    {
+      "id": "5384064",
+      "rank": "species",
+      "name": "Opuntia ficus-indica",
+      "parentId": "3084187"
+    },
+    {
+      "id": "3152213",
+      "rank": "genus",
+      "name": "Adansonia",
+      "parentId": "6685"
+    },
+    {
+      "id": "5406695",
+      "rank": "species",
+      "name": "Adansonia digitata",
+      "parentId": "3152213"
+    },
+    {
+      "id": "8144",
+      "rank": "family",
+      "name": "Cupressaceae",
+      "parentId": "640"
+    },
+    {
+      "id": "2684119",
+      "rank": "genus",
+      "name": "Sequoiadendron",
+      "parentId": "8144"
+    },
+    {
+      "id": "2684120",
+      "rank": "species",
+      "name": "Sequoiadendron giganteum",
+      "parentId": "2684119"
+    },
+    {
+      "id": "2683908",
+      "rank": "genus",
+      "name": "Sequoia",
+      "parentId": "8144"
+    },
+    {
+      "id": "2683909",
+      "rank": "species",
+      "name": "Sequoia sempervirens",
+      "parentId": "2683908"
+    },
+    {
+      "id": "244",
+      "rank": "class",
+      "name": "Ginkgoopsida",
+      "parentId": "7707728"
+    },
+    {
+      "id": "418",
+      "rank": "order",
+      "name": "Ginkgoales",
+      "parentId": "244"
+    },
+    {
+      "id": "3070",
+      "rank": "family",
+      "name": "Ginkgoaceae",
+      "parentId": "418"
+    },
+    {
+      "id": "2687884",
+      "rank": "genus",
+      "name": "Ginkgo",
+      "parentId": "3070"
+    },
+    {
+      "id": "2687885",
+      "rank": "species",
+      "name": "Ginkgo biloba",
+      "parentId": "2687884"
+    },
+    {
+      "id": "7606064",
+      "rank": "genus",
+      "name": "Picea",
+      "parentId": "3925"
+    },
+    {
+      "id": "5284884",
+      "rank": "species",
+      "name": "Picea abies",
+      "parentId": "7606064"
+    },
+    {
+      "id": "4863",
+      "rank": "family",
+      "name": "Taxaceae",
+      "parentId": "640"
+    },
+    {
+      "id": "2684902",
+      "rank": "genus",
+      "name": "Taxus",
+      "parentId": "4863"
+    },
+    {
+      "id": "5284517",
+      "rank": "species",
+      "name": "Taxus baccata",
+      "parentId": "2684902"
+    },
+    {
+      "id": "7219248",
+      "rank": "order",
+      "name": "Saxifragales",
+      "parentId": "220"
+    },
+    {
+      "id": "2403",
+      "rank": "family",
+      "name": "Grossulariaceae",
+      "parentId": "7219248"
+    },
+    {
+      "id": "2986095",
+      "rank": "genus",
+      "name": "Ribes",
+      "parentId": "2403"
+    },
+    {
+      "id": "2986192",
+      "rank": "species",
+      "name": "Ribes nigrum",
+      "parentId": "2986095"
+    },
+    {
+      "id": "5399",
+      "rank": "family",
+      "name": "Droseraceae",
+      "parentId": "422"
+    },
+    {
+      "id": "3191248",
+      "rank": "genus",
+      "name": "Dionaea",
+      "parentId": "5399"
+    },
+    {
+      "id": "5421410",
+      "rank": "species",
+      "name": "Dionaea muscipula",
+      "parentId": "3191248"
+    },
+    {
+      "id": "2426",
+      "rank": "family",
+      "name": "Sarraceniaceae",
+      "parentId": "1353"
+    },
+    {
+      "id": "3190681",
+      "rank": "genus",
+      "name": "Sarracenia",
+      "parentId": "2426"
+    },
+    {
+      "id": "5421389",
+      "rank": "species",
+      "name": "Sarracenia purpurea",
+      "parentId": "3190681"
+    },
+    {
+      "id": "3190721",
+      "rank": "genus",
+      "name": "Drosera",
+      "parentId": "5399"
+    },
+    {
+      "id": "3191030",
+      "rank": "species",
+      "name": "Drosera rotundifolia",
+      "parentId": "3190721"
+    },
+    {
+      "id": "551",
+      "rank": "order",
+      "name": "Alismatales",
+      "parentId": "196"
+    },
+    {
+      "id": "6979",
+      "rank": "family",
+      "name": "Araceae",
+      "parentId": "551"
+    },
+    {
+      "id": "2871389",
+      "rank": "genus",
+      "name": "Amorphophallus",
+      "parentId": "6979"
+    },
+    {
+      "id": "2871508",
+      "rank": "species",
+      "name": "Amorphophallus titanum",
+      "parentId": "2871389"
+    },
+    {
+      "id": "282",
+      "rank": "class",
+      "name": "Gnetopsida",
+      "parentId": "7707728"
+    },
+    {
+      "id": "1168",
+      "rank": "order",
+      "name": "Welwitschiales",
+      "parentId": "282"
+    },
+    {
+      "id": "3718",
+      "rank": "family",
+      "name": "Welwitschiaceae",
+      "parentId": "1168"
+    },
+    {
+      "id": "2653230",
+      "rank": "genus",
+      "name": "Welwitschia",
+      "parentId": "3718"
+    },
+    {
+      "id": "5275521",
+      "rank": "species",
+      "name": "Welwitschia mirabilis",
+      "parentId": "2653230"
+    },
+    {
+      "id": "3924",
+      "rank": "family",
+      "name": "Araucariaceae",
+      "parentId": "640"
+    },
+    {
+      "id": "2685084",
+      "rank": "genus",
+      "name": "Wollemia",
+      "parentId": "3924"
+    },
+    {
+      "id": "2685085",
+      "rank": "species",
+      "name": "Wollemia nobilis",
+      "parentId": "2685084"
+    },
+    {
+      "id": "2684910",
+      "rank": "genus",
+      "name": "Araucaria",
+      "parentId": "3924"
+    },
+    {
+      "id": "2684984",
+      "rank": "species",
+      "name": "Araucaria araucana",
+      "parentId": "2684910"
+    },
+    {
+      "id": "2752062",
+      "rank": "genus",
+      "name": "Dracaena",
+      "parentId": "7683"
+    },
+    {
+      "id": "5304574",
+      "rank": "species",
+      "name": "Dracaena cinnabari",
+      "parentId": "2752062"
+    },
+    {
+      "id": "2775496",
+      "rank": "genus",
+      "name": "Yucca",
+      "parentId": "7683"
+    },
+    {
+      "id": "2775592",
+      "rank": "species",
+      "name": "Yucca brevifolia",
+      "parentId": "2775496"
+    },
+    {
+      "id": "3040183",
+      "rank": "genus",
+      "name": "Populus",
+      "parentId": "6664"
+    },
+    {
+      "id": "3040215",
+      "rank": "species",
+      "name": "Populus tremuloides",
+      "parentId": "3040183"
+    },
+    {
+      "id": "5285258",
+      "rank": "species",
+      "name": "Pinus longaeva",
+      "parentId": "2684241"
+    },
+    {
+      "id": "2685775",
+      "rank": "genus",
+      "name": "Pseudotsuga",
+      "parentId": "3925"
+    },
+    {
+      "id": "2685796",
+      "rank": "species",
+      "name": "Pseudotsuga menziesii",
+      "parentId": "2685775"
+    },
+    {
+      "id": "2684168",
+      "rank": "genus",
+      "name": "Thuja",
+      "parentId": "8144"
+    },
+    {
+      "id": "2684171",
+      "rank": "species",
+      "name": "Thuja plicata",
+      "parentId": "2684168"
+    },
+    {
+      "id": "2684359",
+      "rank": "genus",
+      "name": "Juniperus",
+      "parentId": "8144"
+    },
+    {
+      "id": "2684709",
+      "rank": "species",
+      "name": "Juniperus communis",
+      "parentId": "2684359"
+    },
+    {
+      "id": "954",
+      "rank": "order",
+      "name": "Equisetales",
+      "parentId": "7228684"
+    },
+    {
+      "id": "3105",
+      "rank": "family",
+      "name": "Equisetaceae",
+      "parentId": "954"
+    },
+    {
+      "id": "2687913",
+      "rank": "genus",
+      "name": "Equisetum",
+      "parentId": "3105"
+    },
+    {
+      "id": "7924597",
+      "rank": "species",
+      "name": "Equisetum arvense",
+      "parentId": "2687913"
+    },
+    {
+      "id": "9",
+      "rank": "phylum",
+      "name": "Marchantiophyta",
+      "parentId": "6"
+    },
+    {
+      "id": "125",
+      "rank": "class",
+      "name": "Marchantiopsida",
+      "parentId": "9"
+    },
+    {
+      "id": "376",
+      "rank": "order",
+      "name": "Marchantiales",
+      "parentId": "125"
+    },
+    {
+      "id": "6110",
+      "rank": "family",
+      "name": "Marchantiaceae",
+      "parentId": "376"
+    },
+    {
+      "id": "2688569",
+      "rank": "genus",
+      "name": "Marchantia",
+      "parentId": "6110"
+    },
+    {
+      "id": "2688570",
+      "rank": "species",
+      "name": "Marchantia polymorpha",
+      "parentId": "2688569"
+    },
+    {
+      "id": "35",
+      "rank": "phylum",
+      "name": "Bryophyta",
+      "parentId": "6"
+    },
+    {
+      "id": "190",
+      "rank": "class",
+      "name": "Sphagnopsida",
+      "parentId": "35"
+    },
+    {
+      "id": "623",
+      "rank": "order",
+      "name": "Sphagnales",
+      "parentId": "190"
+    },
+    {
+      "id": "4673",
+      "rank": "family",
+      "name": "Sphagnaceae",
+      "parentId": "623"
+    },
+    {
+      "id": "2668958",
+      "rank": "genus",
+      "name": "Sphagnum",
+      "parentId": "4673"
+    },
+    {
+      "id": "2669006",
+      "rank": "species",
+      "name": "Sphagnum palustre",
+      "parentId": "2668958"
+    },
+    {
+      "id": "3052435",
+      "rank": "genus",
+      "name": "Arabidopsis",
+      "parentId": "3112"
+    },
+    {
+      "id": "3052436",
+      "rank": "species",
+      "name": "Arabidopsis thaliana",
+      "parentId": "3052435"
+    },
+    {
+      "id": "400",
+      "rank": "order",
+      "name": "Proteales",
+      "parentId": "220"
+    },
+    {
+      "id": "2424",
+      "rank": "family",
+      "name": "Nelumbonaceae",
+      "parentId": "400"
+    },
+    {
+      "id": "2882448",
+      "rank": "genus",
+      "name": "Nelumbo",
+      "parentId": "2424"
+    },
+    {
+      "id": "2882449",
+      "rank": "species",
+      "name": "Nelumbo nucifera",
+      "parentId": "2882448"
+    },
+    {
+      "id": "636",
+      "rank": "order",
+      "name": "Nymphaeales",
+      "parentId": "220"
+    },
+    {
+      "id": "2423",
+      "rank": "family",
+      "name": "Nymphaeaceae",
+      "parentId": "636"
+    },
+    {
+      "id": "2882411",
+      "rank": "genus",
+      "name": "Nymphaea",
+      "parentId": "2423"
+    },
+    {
+      "id": "2882437",
+      "rank": "species",
+      "name": "Nymphaea alba",
+      "parentId": "2882411"
+    },
+    {
+      "id": "2867567",
+      "rank": "genus",
+      "name": "Lemna",
+      "parentId": "6979"
+    },
+    {
+      "id": "2867589",
+      "rank": "species",
+      "name": "Lemna minor",
+      "parentId": "2867567"
+    },
+    {
+      "id": "8279994",
+      "rank": "genus",
+      "name": "Tillandsia",
+      "parentId": "3740"
+    },
+    {
+      "id": "2695149",
+      "rank": "species",
+      "name": "Tillandsia usneoides",
+      "parentId": "8279994"
+    },
+    {
+      "id": "8799",
+      "rank": "family",
+      "name": "Strelitziaceae",
+      "parentId": "627"
+    },
+    {
+      "id": "7668300",
+      "rank": "genus",
+      "name": "Strelitzia",
+      "parentId": "8799"
+    },
+    {
+      "id": "2763116",
+      "rank": "species",
+      "name": "Strelitzia reginae",
+      "parentId": "7668300"
+    },
+    {
+      "id": "2414",
+      "rank": "family",
+      "name": "Proteaceae",
+      "parentId": "400"
+    },
+    {
+      "id": "5428464",
+      "rank": "genus",
+      "name": "Protea",
+      "parentId": "2414"
+    },
+    {
+      "id": "5637947",
+      "rank": "species",
+      "name": "Protea cynaroides",
+      "parentId": "5428464"
+    },
+    {
+      "id": "8399031",
+      "rank": "genus",
+      "name": "Banksia",
+      "parentId": "2414"
+    },
+    {
+      "id": "8144360",
+      "rank": "species",
+      "name": "Banksia serrata",
+      "parentId": "8399031"
+    },
+    {
+      "id": "5014",
+      "rank": "family",
+      "name": "Myrtaceae",
+      "parentId": "690"
+    },
+    {
+      "id": "7493935",
+      "rank": "genus",
+      "name": "Eucalyptus",
+      "parentId": "5014"
+    },
+    {
+      "id": "3176787",
+      "rank": "species",
+      "name": "Eucalyptus globulus",
+      "parentId": "7493935"
+    },
+    {
+      "id": "3152218",
+      "rank": "genus",
+      "name": "Ceiba",
+      "parentId": "6685"
+    },
+    {
+      "id": "5406697",
+      "rank": "species",
+      "name": "Ceiba pentandra",
+      "parentId": "3152218"
+    },
+    {
+      "id": "2984563",
+      "rank": "genus",
+      "name": "Artocarpus",
+      "parentId": "6640"
+    },
+    {
+      "id": "2984573",
+      "rank": "species",
+      "name": "Artocarpus altilis",
+      "parentId": "2984563"
+    },
+    {
+      "id": "3152229",
+      "rank": "genus",
+      "name": "Durio",
+      "parentId": "6685"
+    },
+    {
+      "id": "3152230",
+      "rank": "species",
+      "name": "Durio zibethinus",
+      "parentId": "3152229"
+    },
+    {
+      "id": "6646",
+      "rank": "family",
+      "name": "Clusiaceae",
+      "parentId": "1414"
+    },
+    {
+      "id": "3189556",
+      "rank": "genus",
+      "name": "Garcinia",
+      "parentId": "6646"
+    },
+    {
+      "id": "3189571",
+      "rank": "species",
+      "name": "Garcinia mangostana",
+      "parentId": "3189556"
+    },
+    {
+      "id": "3190001",
+      "rank": "genus",
+      "name": "Litchi",
+      "parentId": "6657"
+    },
+    {
+      "id": "3190002",
+      "rank": "species",
+      "name": "Litchi chinensis",
+      "parentId": "3190001"
+    },
+    {
+      "id": "3083823",
+      "rank": "genus",
+      "name": "Chenopodium",
+      "parentId": "3064"
+    },
+    {
+      "id": "3083935",
+      "rank": "species",
+      "name": "Chenopodium quinoa",
+      "parentId": "3083823"
+    },
+    {
+      "id": "2947292",
+      "rank": "genus",
+      "name": "Cicer",
+      "parentId": "5386"
+    },
+    {
+      "id": "2947311",
+      "rank": "species",
+      "name": "Cicer arietinum",
+      "parentId": "2947292"
+    },
+    {
+      "id": "2974751",
+      "rank": "genus",
+      "name": "Vicia",
+      "parentId": "5386"
+    },
+    {
+      "id": "3973001",
+      "rank": "species",
+      "name": "Vicia lens",
+      "parentId": "2974751"
+    },
+    {
+      "id": "6650",
+      "rank": "family",
+      "name": "Pedaliaceae",
+      "parentId": "408"
+    },
+    {
+      "id": "3172619",
+      "rank": "genus",
+      "name": "Sesamum",
+      "parentId": "6650"
+    },
+    {
+      "id": "3172622",
+      "rank": "species",
+      "name": "Sesamum indicum",
+      "parentId": "3172619"
+    }
+  ],
+  "plants": [
+    {
+      "id": "2930137",
+      "name": "Tomato",
+      "scientificName": "Solanum lycopersicum",
+      "difficulty": "easy",
+      "aliases": [
+        "love apple"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1176",
+        "7717",
+        "2928997",
+        "2930137"
+      ]
+    },
+    {
+      "id": "2930262",
+      "name": "Potato",
+      "scientificName": "Solanum tuberosum",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1176",
+        "7717",
+        "2928997",
+        "2930262"
+      ]
+    },
+    {
+      "id": "9206251",
+      "name": "Sunflower",
+      "scientificName": "Helianthus annuus",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "414",
+        "3065",
+        "3119134",
+        "9206251"
+      ]
+    },
+    {
+      "id": "2878688",
+      "name": "English oak",
+      "scientificName": "Quercus robur",
+      "difficulty": "easy",
+      "aliases": [
+        "oak",
+        "pedunculate oak"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1354",
+        "4689",
+        "2877951",
+        "2878688"
+      ]
+    },
+    {
+      "id": "3001244",
+      "name": "Apple",
+      "scientificName": "Malus domestica",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "691",
+        "5015",
+        "3001068",
+        "3001244"
+      ]
+    },
+    {
+      "id": "2762680",
+      "name": "Banana",
+      "scientificName": "Musa acuminata",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "627",
+        "4686",
+        "2760990",
+        "2762680"
+      ]
+    },
+    {
+      "id": "7795888",
+      "name": "Wheat",
+      "scientificName": "Triticum aestivum",
+      "difficulty": "easy",
+      "aliases": [
+        "bread wheat"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1369",
+        "3073",
+        "2706388",
+        "7795888"
+      ]
+    },
+    {
+      "id": "2703459",
+      "name": "Rice",
+      "scientificName": "Oryza sativa",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1369",
+        "3073",
+        "2703455",
+        "2703459"
+      ]
+    },
+    {
+      "id": "5290052",
+      "name": "Maize",
+      "scientificName": "Zea mays",
+      "difficulty": "easy",
+      "aliases": [
+        "corn",
+        "sweetcorn"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1369",
+        "3073",
+        "2705049",
+        "5290052"
+      ]
+    },
+    {
+      "id": "5285637",
+      "name": "Scots pine",
+      "scientificName": "Pinus sylvestris",
+      "difficulty": "easy",
+      "aliases": [
+        "pine"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "194",
+        "640",
+        "3925",
+        "2684241",
+        "5285637"
+      ]
+    },
+    {
+      "id": "3189859",
+      "name": "Sugar maple",
+      "scientificName": "Acer saccharum",
+      "difficulty": "easy",
+      "aliases": [
+        "maple"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "933",
+        "6657",
+        "3189834",
+        "3189859"
+      ]
+    },
+    {
+      "id": "3117424",
+      "name": "Daisy",
+      "scientificName": "Bellis perennis",
+      "difficulty": "easy",
+      "aliases": [
+        "common daisy"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "414",
+        "3065",
+        "3117399",
+        "3117424"
+      ]
+    },
+    {
+      "id": "5299675",
+      "name": "Tulip",
+      "scientificName": "Tulipa gesneriana",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1172",
+        "7699",
+        "2750913",
+        "5299675"
+      ]
+    },
+    {
+      "id": "2858244",
+      "name": "Wild daffodil",
+      "scientificName": "Narcissus pseudonarcissus",
+      "difficulty": "easy",
+      "aliases": [
+        "daffodil"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1169",
+        "7682",
+        "2858200",
+        "2858244"
+      ]
+    },
+    {
+      "id": "2927305",
+      "name": "Lavender",
+      "scientificName": "Lavandula angustifolia",
+      "difficulty": "easy",
+      "aliases": [
+        "english lavender"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "408",
+        "2497",
+        "2927302",
+        "2927305"
+      ]
+    },
+    {
+      "id": "2927175",
+      "name": "Spearmint",
+      "scientificName": "Mentha spicata",
+      "difficulty": "easy",
+      "aliases": [
+        "mint"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "408",
+        "2497",
+        "2927173",
+        "2927175"
+      ]
+    },
+    {
+      "id": "2927096",
+      "name": "Basil",
+      "scientificName": "Ocimum basilicum",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "408",
+        "2497",
+        "2874693",
+        "2927096"
+      ]
+    },
+    {
+      "id": "3034742",
+      "name": "Carrot",
+      "scientificName": "Daucus carota",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1351",
+        "6720",
+        "3034740",
+        "3034742"
+      ]
+    },
+    {
+      "id": "2857697",
+      "name": "Onion",
+      "scientificName": "Allium cepa",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1169",
+        "7682",
+        "9624496",
+        "2857697"
+      ]
+    },
+    {
+      "id": "2856681",
+      "name": "Garlic",
+      "scientificName": "Allium sativum",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1169",
+        "7682",
+        "9624496",
+        "2856681"
+      ]
+    },
+    {
+      "id": "7403263",
+      "name": "Lettuce",
+      "scientificName": "Lactuca sativa",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "414",
+        "3065",
+        "3140231",
+        "7403263"
+      ]
+    },
+    {
+      "id": "3042845",
+      "name": "Cabbage",
+      "scientificName": "Brassica oleracea",
+      "difficulty": "easy",
+      "aliases": [
+        "broccoli",
+        "cauliflower",
+        "kale"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "7225535",
+        "3112",
+        "3042506",
+        "3042845"
+      ]
+    },
+    {
+      "id": "3029817",
+      "name": "Woodland strawberry",
+      "scientificName": "Fragaria vesca",
+      "difficulty": "easy",
+      "aliases": [
+        "wild strawberry",
+        "strawberry"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "691",
+        "5015",
+        "3029779",
+        "3029817"
+      ]
+    },
+    {
+      "id": "5372392",
+      "name": "Grapevine",
+      "scientificName": "Vitis vinifera",
+      "difficulty": "easy",
+      "aliases": [
+        "grape"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "7222050",
+        "6672",
+        "7467468",
+        "5372392"
+      ]
+    },
+    {
+      "id": "8077391",
+      "name": "Sweet orange",
+      "scientificName": "Citrus aurantium",
+      "difficulty": "easy",
+      "aliases": [
+        "orange",
+        "Citrus sinensis"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "933",
+        "2396",
+        "3190155",
+        "8077391"
+      ]
+    },
+    {
+      "id": "7647136",
+      "name": "Lemon",
+      "scientificName": "Citrus limon",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "933",
+        "2396",
+        "3190155",
+        "7647136"
+      ]
+    },
+    {
+      "id": "2895345",
+      "name": "Arabica coffee",
+      "scientificName": "Coffea arabica",
+      "difficulty": "easy",
+      "aliases": [
+        "coffee"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "412",
+        "8798",
+        "2895315",
+        "2895345"
+      ]
+    },
+    {
+      "id": "3189635",
+      "name": "Tea",
+      "scientificName": "Camellia sinensis",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1353",
+        "3189597",
+        "3189634",
+        "3189635"
+      ]
+    },
+    {
+      "id": "3152661",
+      "name": "Upland cotton",
+      "scientificName": "Gossypium hirsutum",
+      "difficulty": "easy",
+      "aliases": [
+        "cotton"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "941",
+        "6685",
+        "3152652",
+        "3152661"
+      ]
+    },
+    {
+      "id": "5347846",
+      "name": "Pea",
+      "scientificName": "Lathyrus oleraceus",
+      "difficulty": "easy",
+      "aliases": [
+        "garden pea",
+        "Pisum sativum"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1370",
+        "5386",
+        "10356062",
+        "5347846"
+      ]
+    },
+    {
+      "id": "5350452",
+      "name": "Common bean",
+      "scientificName": "Phaseolus vulgaris",
+      "difficulty": "easy",
+      "aliases": [
+        "green bean",
+        "kidney bean"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1370",
+        "5386",
+        "2947798",
+        "5350452"
+      ]
+    },
+    {
+      "id": "5359660",
+      "name": "Soybean",
+      "scientificName": "Glycine max",
+      "difficulty": "easy",
+      "aliases": [
+        "soya"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1370",
+        "5386",
+        "7968287",
+        "5359660"
+      ]
+    },
+    {
+      "id": "5353770",
+      "name": "Peanut",
+      "scientificName": "Arachis hypogaea",
+      "difficulty": "easy",
+      "aliases": [
+        "groundnut"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1370",
+        "5386",
+        "2956684",
+        "5353770"
+      ]
+    },
+    {
+      "id": "2735117",
+      "name": "Coconut",
+      "scientificName": "Cocos nucifera",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "552",
+        "7681",
+        "2735116",
+        "2735117"
+      ]
+    },
+    {
+      "id": "6109699",
+      "name": "Date palm",
+      "scientificName": "Phoenix dactylifera",
+      "difficulty": "easy",
+      "aliases": [
+        "date"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "552",
+        "7681",
+        "2732076",
+        "6109699"
+      ]
+    },
+    {
+      "id": "5384200",
+      "name": "Saguaro",
+      "scientificName": "Carnegiea gigantea",
+      "difficulty": "easy",
+      "aliases": [
+        "saguaro cactus"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "422",
+        "2519",
+        "3084368",
+        "5384200"
+      ]
+    },
+    {
+      "id": "5275012",
+      "name": "Bracken",
+      "scientificName": "Pteridium aquilinum",
+      "difficulty": "easy",
+      "aliases": [
+        "bracken fern"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "7228684",
+        "392",
+        "6623",
+        "5275011",
+        "5275012"
+      ]
+    },
+    {
+      "id": "5290168",
+      "name": "Moso bamboo",
+      "scientificName": "Phyllostachys edulis",
+      "difficulty": "easy",
+      "aliases": [
+        "bamboo"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1369",
+        "3073",
+        "2705978",
+        "5290168"
+      ]
+    },
+    {
+      "id": "5372639",
+      "name": "Weeping willow",
+      "scientificName": "Salix babylonica",
+      "difficulty": "easy",
+      "aliases": [
+        "willow"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1414",
+        "6664",
+        "3039576",
+        "5372639"
+      ]
+    },
+    {
+      "id": "5331916",
+      "name": "Silver birch",
+      "scientificName": "Betula pendula",
+      "difficulty": "easy",
+      "aliases": [
+        "birch"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1354",
+        "4688",
+        "2875008",
+        "5331916"
+      ]
+    },
+    {
+      "id": "2882316",
+      "name": "European beech",
+      "scientificName": "Fagus sylvatica",
+      "difficulty": "easy",
+      "aliases": [
+        "beech"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1354",
+        "4689",
+        "2874875",
+        "2882316"
+      ]
+    },
+    {
+      "id": "3172358",
+      "name": "European ash",
+      "scientificName": "Fraxinus excelsior",
+      "difficulty": "easy",
+      "aliases": [
+        "ash"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "408",
+        "6652",
+        "3172323",
+        "3172358"
+      ]
+    },
+    {
+      "id": "5414222",
+      "name": "European holly",
+      "scientificName": "Ilex aquifolium",
+      "difficulty": "easy",
+      "aliases": [
+        "holly"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "7226638",
+        "6716",
+        "10792217",
+        "5414222"
+      ]
+    },
+    {
+      "id": "8351737",
+      "name": "Common ivy",
+      "scientificName": "Hedera helix",
+      "difficulty": "easy",
+      "aliases": [
+        "ivy"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1351",
+        "8800",
+        "3036021",
+        "8351737"
+      ]
+    },
+    {
+      "id": "2706241",
+      "name": "Perennial ryegrass",
+      "scientificName": "Lolium perenne",
+      "difficulty": "easy",
+      "aliases": [
+        "ryegrass"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1369",
+        "3073",
+        "2706217",
+        "2706241"
+      ]
+    },
+    {
+      "id": "5394163",
+      "name": "Dandelion",
+      "scientificName": "Taraxacum officinale",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "414",
+        "3065",
+        "7787708",
+        "5394163"
+      ]
+    },
+    {
+      "id": "5358748",
+      "name": "White clover",
+      "scientificName": "Trifolium repens",
+      "difficulty": "easy",
+      "aliases": [
+        "clover"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1370",
+        "5386",
+        "2973363",
+        "5358748"
+      ]
+    },
+    {
+      "id": "2874508",
+      "name": "Pumpkin",
+      "scientificName": "Cucurbita pepo",
+      "difficulty": "easy",
+      "aliases": [
+        "courgette",
+        "zucchini"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "7224005",
+        "6634",
+        "2874506",
+        "2874508"
+      ]
+    },
+    {
+      "id": "2874569",
+      "name": "Cucumber",
+      "scientificName": "Cucumis sativus",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "7224005",
+        "6634",
+        "2874568",
+        "2874569"
+      ]
+    },
+    {
+      "id": "2874621",
+      "name": "Watermelon",
+      "scientificName": "Citrullus lanatus",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "7224005",
+        "6634",
+        "8257011",
+        "2874621"
+      ]
+    },
+    {
+      "id": "2932944",
+      "name": "Bell pepper",
+      "scientificName": "Capsicum annuum",
+      "difficulty": "easy",
+      "aliases": [
+        "pepper",
+        "chili",
+        "chilli"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1176",
+        "7717",
+        "2932937",
+        "2932944"
+      ]
+    },
+    {
+      "id": "5415040",
+      "name": "Olive",
+      "scientificName": "Olea europaea",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "408",
+        "6652",
+        "3172244",
+        "5415040"
+      ]
+    },
+    {
+      "id": "3034046",
+      "name": "Avocado",
+      "scientificName": "Persea americana",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "407",
+        "6688",
+        "3034041",
+        "3034046"
+      ]
+    },
+    {
+      "id": "3190638",
+      "name": "Mango",
+      "scientificName": "Mangifera indica",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "933",
+        "2398",
+        "3075453",
+        "3190638"
+      ]
+    },
+    {
+      "id": "5288819",
+      "name": "Pineapple",
+      "scientificName": "Ananas comosus",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1369",
+        "3740",
+        "2699430",
+        "5288819"
+      ]
+    },
+    {
+      "id": "3020791",
+      "name": "Sweet cherry",
+      "scientificName": "Prunus avium",
+      "difficulty": "easy",
+      "aliases": [
+        "cherry"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "691",
+        "5015",
+        "3020559",
+        "3020791"
+      ]
+    },
+    {
+      "id": "8149923",
+      "name": "Peach",
+      "scientificName": "Prunus persica",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "691",
+        "5015",
+        "3020559",
+        "8149923"
+      ]
+    },
+    {
+      "id": "3020980",
+      "name": "Almond",
+      "scientificName": "Prunus amygdalus",
+      "difficulty": "easy",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "691",
+        "5015",
+        "3020559",
+        "3020980"
+      ]
+    },
+    {
+      "id": "3054368",
+      "name": "English walnut",
+      "scientificName": "Juglans regia",
+      "difficulty": "easy",
+      "aliases": [
+        "walnut"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1354",
+        "2499",
+        "3054350",
+        "3054368"
+      ]
+    },
+    {
+      "id": "7960979",
+      "name": "Common nettle",
+      "scientificName": "Urtica dioica",
+      "difficulty": "easy",
+      "aliases": [
+        "nettle"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "691",
+        "6639",
+        "2984391",
+        "7960979"
+      ]
+    },
+    {
+      "id": "3005039",
+      "name": "China rose",
+      "scientificName": "Rosa chinensis",
+      "difficulty": "medium",
+      "aliases": [
+        "rose"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "691",
+        "5015",
+        "8395064",
+        "3005039"
+      ]
+    },
+    {
+      "id": "3002461",
+      "name": "Dog rose",
+      "scientificName": "Rosa canina",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "691",
+        "5015",
+        "8395064",
+        "3002461"
+      ]
+    },
+    {
+      "id": "2855356",
+      "name": "Snowdrop",
+      "scientificName": "Galanthus nivalis",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1169",
+        "7682",
+        "2855324",
+        "2855356"
+      ]
+    },
+    {
+      "id": "5304283",
+      "name": "Bluebell",
+      "scientificName": "Hyacinthoides non-scripta",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1169",
+        "7683",
+        "5304256",
+        "5304283"
+      ]
+    },
+    {
+      "id": "5414995",
+      "name": "Foxglove",
+      "scientificName": "Digitalis purpurea",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "408",
+        "2420",
+        "3172032",
+        "5414995"
+      ]
+    },
+    {
+      "id": "5414335",
+      "name": "Primrose",
+      "scientificName": "Primula vulgaris",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1353",
+        "6674",
+        "8026112",
+        "5414335"
+      ]
+    },
+    {
+      "id": "3033363",
+      "name": "Meadow buttercup",
+      "scientificName": "Ranunculus acris",
+      "difficulty": "medium",
+      "aliases": [
+        "buttercup"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "399",
+        "2410",
+        "3033294",
+        "3033363"
+      ]
+    },
+    {
+      "id": "2888443",
+      "name": "Common poppy",
+      "scientificName": "Papaver rhoeas",
+      "difficulty": "medium",
+      "aliases": [
+        "poppy"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "399",
+        "2422",
+        "2888431",
+        "2888443"
+      ]
+    },
+    {
+      "id": "5391480",
+      "name": "Pot marigold",
+      "scientificName": "Calendula officinalis",
+      "difficulty": "medium",
+      "aliases": [
+        "marigold"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "414",
+        "3065",
+        "3104843",
+        "5391480"
+      ]
+    },
+    {
+      "id": "8370958",
+      "name": "Chamomile",
+      "scientificName": "Matricaria chamomilla",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "414",
+        "3065",
+        "3103757",
+        "8370958"
+      ]
+    },
+    {
+      "id": "10902460",
+      "name": "Rosemary",
+      "scientificName": "Salvia rosmarinus",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "408",
+        "2497",
+        "2926981",
+        "10902460"
+      ]
+    },
+    {
+      "id": "5341442",
+      "name": "Thyme",
+      "scientificName": "Thymus vulgaris",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "408",
+        "2497",
+        "2926960",
+        "5341442"
+      ]
+    },
+    {
+      "id": "2927004",
+      "name": "Sage",
+      "scientificName": "Salvia officinalis",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "408",
+        "2497",
+        "2926981",
+        "2927004"
+      ]
+    },
+    {
+      "id": "7828157",
+      "name": "Parsley",
+      "scientificName": "Petroselinum crispum",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1351",
+        "6720",
+        "3034906",
+        "7828157"
+      ]
+    },
+    {
+      "id": "3034871",
+      "name": "Coriander",
+      "scientificName": "Coriandrum sativum",
+      "difficulty": "medium",
+      "aliases": [
+        "cilantro"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1351",
+        "6720",
+        "3034870",
+        "3034871"
+      ]
+    },
+    {
+      "id": "3034646",
+      "name": "Dill",
+      "scientificName": "Anethum graveolens",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1351",
+        "6720",
+        "3034645",
+        "3034646"
+      ]
+    },
+    {
+      "id": "3034922",
+      "name": "Fennel",
+      "scientificName": "Foeniculum vulgare",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1351",
+        "6720",
+        "10704390",
+        "3034922"
+      ]
+    },
+    {
+      "id": "2757280",
+      "name": "Ginger",
+      "scientificName": "Zingiber officinale",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "627",
+        "4687",
+        "2756693",
+        "2757280"
+      ]
+    },
+    {
+      "id": "2757624",
+      "name": "Turmeric",
+      "scientificName": "Curcuma longa",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "627",
+        "4687",
+        "2757518",
+        "2757624"
+      ]
+    },
+    {
+      "id": "3033987",
+      "name": "Cinnamon",
+      "scientificName": "Cinnamomum verum",
+      "difficulty": "medium",
+      "aliases": [
+        "true cinnamon"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "407",
+        "6688",
+        "3033980",
+        "3033987"
+      ]
+    },
+    {
+      "id": "3086357",
+      "name": "Black pepper",
+      "scientificName": "Piper nigrum",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "404",
+        "6678",
+        "3075433",
+        "3086357"
+      ]
+    },
+    {
+      "id": "3042658",
+      "name": "Black mustard",
+      "scientificName": "Brassica nigra",
+      "difficulty": "medium",
+      "aliases": [
+        "mustard"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "7225535",
+        "3112",
+        "3042506",
+        "3042658"
+      ]
+    },
+    {
+      "id": "7678610",
+      "name": "Radish",
+      "scientificName": "Raphanus sativus",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "7225535",
+        "3112",
+        "3040962",
+        "7678610"
+      ]
+    },
+    {
+      "id": "8971274",
+      "name": "Beet",
+      "scientificName": "Beta vulgaris",
+      "difficulty": "medium",
+      "aliases": [
+        "beetroot",
+        "sugar beet"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "422",
+        "3064",
+        "3083586",
+        "8971274"
+      ]
+    },
+    {
+      "id": "3083647",
+      "name": "Spinach",
+      "scientificName": "Spinacia oleracea",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "422",
+        "3064",
+        "3083646",
+        "3083647"
+      ]
+    },
+    {
+      "id": "2928551",
+      "name": "Sweet potato",
+      "scientificName": "Ipomoea batatas",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1176",
+        "2389",
+        "2928509",
+        "2928551"
+      ]
+    },
+    {
+      "id": "3060998",
+      "name": "Cassava",
+      "scientificName": "Manihot esculenta",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1414",
+        "4691",
+        "3060685",
+        "3060998"
+      ]
+    },
+    {
+      "id": "2703912",
+      "name": "Sugarcane",
+      "scientificName": "Saccharum officinarum",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1369",
+        "3073",
+        "2703910",
+        "2703912"
+      ]
+    },
+    {
+      "id": "2706056",
+      "name": "Barley",
+      "scientificName": "Hordeum vulgare",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1369",
+        "3073",
+        "2706050",
+        "2706056"
+      ]
+    },
+    {
+      "id": "2705290",
+      "name": "Oat",
+      "scientificName": "Avena sativa",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1369",
+        "3073",
+        "2705282",
+        "2705290"
+      ]
+    },
+    {
+      "id": "2705966",
+      "name": "Rye",
+      "scientificName": "Secale cereale",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1369",
+        "3073",
+        "2705965",
+        "2705966"
+      ]
+    },
+    {
+      "id": "2705181",
+      "name": "Sorghum",
+      "scientificName": "Sorghum bicolor",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1369",
+        "3073",
+        "2705180",
+        "2705181"
+      ]
+    },
+    {
+      "id": "2873861",
+      "name": "Flax",
+      "scientificName": "Linum usitatissimum",
+      "difficulty": "medium",
+      "aliases": [
+        "linseed"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1414",
+        "2493",
+        "2873855",
+        "2873861"
+      ]
+    },
+    {
+      "id": "5361880",
+      "name": "Hemp",
+      "scientificName": "Cannabis sativa",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "691",
+        "2384",
+        "2984538",
+        "5361880"
+      ]
+    },
+    {
+      "id": "2928774",
+      "name": "Tobacco",
+      "scientificName": "Nicotiana tabacum",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1176",
+        "7717",
+        "2928756",
+        "2928774"
+      ]
+    },
+    {
+      "id": "2930617",
+      "name": "Aubergine",
+      "scientificName": "Solanum melongena",
+      "difficulty": "medium",
+      "aliases": [
+        "eggplant"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1176",
+        "7717",
+        "2928997",
+        "2930617"
+      ]
+    },
+    {
+      "id": "2882849",
+      "name": "Blueberry",
+      "scientificName": "Vaccinium corymbosum",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1353",
+        "2505",
+        "2882813",
+        "2882849"
+      ]
+    },
+    {
+      "id": "2993094",
+      "name": "Raspberry",
+      "scientificName": "Rubus idaeus",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "691",
+        "5015",
+        "2988638",
+        "2993094"
+      ]
+    },
+    {
+      "id": "2882841",
+      "name": "Cranberry",
+      "scientificName": "Vaccinium macrocarpon",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1353",
+        "2505",
+        "2882813",
+        "2882841"
+      ]
+    },
+    {
+      "id": "3189694",
+      "name": "Kiwifruit",
+      "scientificName": "Actinidia chinensis",
+      "difficulty": "medium",
+      "aliases": [
+        "kiwi"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1353",
+        "2385",
+        "3189691",
+        "3189694"
+      ]
+    },
+    {
+      "id": "2874484",
+      "name": "Papaya",
+      "scientificName": "Carica papaya",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "7225535",
+        "6636",
+        "2874482",
+        "2874484"
+      ]
+    },
+    {
+      "id": "5420901",
+      "name": "Pomegranate",
+      "scientificName": "Punica granatum",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "690",
+        "6684",
+        "3188663",
+        "5420901"
+      ]
+    },
+    {
+      "id": "5362573",
+      "name": "Pear",
+      "scientificName": "Pyrus communis",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "691",
+        "5015",
+        "2986532",
+        "5362573"
+      ]
+    },
+    {
+      "id": "7931731",
+      "name": "European plum",
+      "scientificName": "Prunus domestica",
+      "difficulty": "medium",
+      "aliases": [
+        "plum"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "691",
+        "5015",
+        "3020559",
+        "7931731"
+      ]
+    },
+    {
+      "id": "7818643",
+      "name": "Apricot",
+      "scientificName": "Prunus armeniaca",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "691",
+        "5015",
+        "3020559",
+        "7818643"
+      ]
+    },
+    {
+      "id": "5361909",
+      "name": "Fig",
+      "scientificName": "Ficus carica",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "691",
+        "6640",
+        "2984588",
+        "5361909"
+      ]
+    },
+    {
+      "id": "3152205",
+      "name": "Cacao",
+      "scientificName": "Theobroma cacao",
+      "difficulty": "medium",
+      "aliases": [
+        "cocoa"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "941",
+        "6685",
+        "2984934",
+        "3152205"
+      ]
+    },
+    {
+      "id": "2803398",
+      "name": "Vanilla",
+      "scientificName": "Vanilla planifolia",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1169",
+        "7689",
+        "2743233",
+        "2803398"
+      ]
+    },
+    {
+      "id": "5384064",
+      "name": "Prickly pear",
+      "scientificName": "Opuntia ficus-indica",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "422",
+        "2519",
+        "3084187",
+        "5384064"
+      ]
+    },
+    {
+      "id": "5406695",
+      "name": "African baobab",
+      "scientificName": "Adansonia digitata",
+      "difficulty": "medium",
+      "aliases": [
+        "baobab"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "941",
+        "6685",
+        "3152213",
+        "5406695"
+      ]
+    },
+    {
+      "id": "2684120",
+      "name": "Giant sequoia",
+      "scientificName": "Sequoiadendron giganteum",
+      "difficulty": "medium",
+      "aliases": [
+        "sequoia"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "194",
+        "640",
+        "8144",
+        "2684119",
+        "2684120"
+      ]
+    },
+    {
+      "id": "2683909",
+      "name": "Coast redwood",
+      "scientificName": "Sequoia sempervirens",
+      "difficulty": "medium",
+      "aliases": [
+        "redwood"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "194",
+        "640",
+        "8144",
+        "2683908",
+        "2683909"
+      ]
+    },
+    {
+      "id": "2687885",
+      "name": "Ginkgo",
+      "scientificName": "Ginkgo biloba",
+      "difficulty": "medium",
+      "aliases": [
+        "maidenhair tree"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "244",
+        "418",
+        "3070",
+        "2687884",
+        "2687885"
+      ]
+    },
+    {
+      "id": "5284884",
+      "name": "Norway spruce",
+      "scientificName": "Picea abies",
+      "difficulty": "medium",
+      "aliases": [
+        "spruce"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "194",
+        "640",
+        "3925",
+        "7606064",
+        "5284884"
+      ]
+    },
+    {
+      "id": "5284517",
+      "name": "European yew",
+      "scientificName": "Taxus baccata",
+      "difficulty": "medium",
+      "aliases": [
+        "yew"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "194",
+        "640",
+        "4863",
+        "2684902",
+        "5284517"
+      ]
+    },
+    {
+      "id": "2986192",
+      "name": "Blackcurrant",
+      "scientificName": "Ribes nigrum",
+      "difficulty": "medium",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "7219248",
+        "2403",
+        "2986095",
+        "2986192"
+      ]
+    },
+    {
+      "id": "5421410",
+      "name": "Venus flytrap",
+      "scientificName": "Dionaea muscipula",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "422",
+        "5399",
+        "3191248",
+        "5421410"
+      ]
+    },
+    {
+      "id": "5421389",
+      "name": "Purple pitcher plant",
+      "scientificName": "Sarracenia purpurea",
+      "difficulty": "hard",
+      "aliases": [
+        "pitcher plant"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1353",
+        "2426",
+        "3190681",
+        "5421389"
+      ]
+    },
+    {
+      "id": "3191030",
+      "name": "Round-leaved sundew",
+      "scientificName": "Drosera rotundifolia",
+      "difficulty": "hard",
+      "aliases": [
+        "sundew"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "422",
+        "5399",
+        "3190721",
+        "3191030"
+      ]
+    },
+    {
+      "id": "2871508",
+      "name": "Titan arum",
+      "scientificName": "Amorphophallus titanum",
+      "difficulty": "hard",
+      "aliases": [
+        "corpse flower"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "551",
+        "6979",
+        "2871389",
+        "2871508"
+      ]
+    },
+    {
+      "id": "5275521",
+      "name": "Welwitschia",
+      "scientificName": "Welwitschia mirabilis",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "282",
+        "1168",
+        "3718",
+        "2653230",
+        "5275521"
+      ]
+    },
+    {
+      "id": "2685085",
+      "name": "Wollemi pine",
+      "scientificName": "Wollemia nobilis",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "194",
+        "640",
+        "3924",
+        "2685084",
+        "2685085"
+      ]
+    },
+    {
+      "id": "2684984",
+      "name": "Monkey puzzle",
+      "scientificName": "Araucaria araucana",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "194",
+        "640",
+        "3924",
+        "2684910",
+        "2684984"
+      ]
+    },
+    {
+      "id": "5304574",
+      "name": "Dragon blood tree",
+      "scientificName": "Dracaena cinnabari",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1169",
+        "7683",
+        "2752062",
+        "5304574"
+      ]
+    },
+    {
+      "id": "2775592",
+      "name": "Joshua tree",
+      "scientificName": "Yucca brevifolia",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1169",
+        "7683",
+        "2775496",
+        "2775592"
+      ]
+    },
+    {
+      "id": "3040215",
+      "name": "Quaking aspen",
+      "scientificName": "Populus tremuloides",
+      "difficulty": "hard",
+      "aliases": [
+        "aspen"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1414",
+        "6664",
+        "3040183",
+        "3040215"
+      ]
+    },
+    {
+      "id": "5285258",
+      "name": "Bristlecone pine",
+      "scientificName": "Pinus longaeva",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "194",
+        "640",
+        "3925",
+        "2684241",
+        "5285258"
+      ]
+    },
+    {
+      "id": "2685796",
+      "name": "Douglas fir",
+      "scientificName": "Pseudotsuga menziesii",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "194",
+        "640",
+        "3925",
+        "2685775",
+        "2685796"
+      ]
+    },
+    {
+      "id": "2684171",
+      "name": "Western red cedar",
+      "scientificName": "Thuja plicata",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "194",
+        "640",
+        "8144",
+        "2684168",
+        "2684171"
+      ]
+    },
+    {
+      "id": "2684709",
+      "name": "Common juniper",
+      "scientificName": "Juniperus communis",
+      "difficulty": "hard",
+      "aliases": [
+        "juniper"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "194",
+        "640",
+        "8144",
+        "2684359",
+        "2684709"
+      ]
+    },
+    {
+      "id": "7924597",
+      "name": "Field horsetail",
+      "scientificName": "Equisetum arvense",
+      "difficulty": "hard",
+      "aliases": [
+        "horsetail"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "7228684",
+        "954",
+        "3105",
+        "2687913",
+        "7924597"
+      ]
+    },
+    {
+      "id": "2688570",
+      "name": "Common liverwort",
+      "scientificName": "Marchantia polymorpha",
+      "difficulty": "hard",
+      "aliases": [
+        "liverwort"
+      ],
+      "lineage": [
+        "6",
+        "9",
+        "125",
+        "376",
+        "6110",
+        "2688569",
+        "2688570"
+      ]
+    },
+    {
+      "id": "2669006",
+      "name": "Peat moss",
+      "scientificName": "Sphagnum palustre",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "35",
+        "190",
+        "623",
+        "4673",
+        "2668958",
+        "2669006"
+      ]
+    },
+    {
+      "id": "3052436",
+      "name": "Thale cress",
+      "scientificName": "Arabidopsis thaliana",
+      "difficulty": "hard",
+      "aliases": [
+        "arabidopsis"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "7225535",
+        "3112",
+        "3052435",
+        "3052436"
+      ]
+    },
+    {
+      "id": "2882449",
+      "name": "Sacred lotus",
+      "scientificName": "Nelumbo nucifera",
+      "difficulty": "hard",
+      "aliases": [
+        "lotus"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "400",
+        "2424",
+        "2882448",
+        "2882449"
+      ]
+    },
+    {
+      "id": "2882437",
+      "name": "White water lily",
+      "scientificName": "Nymphaea alba",
+      "difficulty": "hard",
+      "aliases": [
+        "water lily"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "636",
+        "2423",
+        "2882411",
+        "2882437"
+      ]
+    },
+    {
+      "id": "2867589",
+      "name": "Common duckweed",
+      "scientificName": "Lemna minor",
+      "difficulty": "hard",
+      "aliases": [
+        "duckweed"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "551",
+        "6979",
+        "2867567",
+        "2867589"
+      ]
+    },
+    {
+      "id": "2695149",
+      "name": "Spanish moss",
+      "scientificName": "Tillandsia usneoides",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "1369",
+        "3740",
+        "8279994",
+        "2695149"
+      ]
+    },
+    {
+      "id": "2763116",
+      "name": "Bird of paradise",
+      "scientificName": "Strelitzia reginae",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "196",
+        "627",
+        "8799",
+        "7668300",
+        "2763116"
+      ]
+    },
+    {
+      "id": "5637947",
+      "name": "King protea",
+      "scientificName": "Protea cynaroides",
+      "difficulty": "hard",
+      "aliases": [
+        "protea"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "400",
+        "2414",
+        "5428464",
+        "5637947"
+      ]
+    },
+    {
+      "id": "8144360",
+      "name": "Old man banksia",
+      "scientificName": "Banksia serrata",
+      "difficulty": "hard",
+      "aliases": [
+        "banksia"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "400",
+        "2414",
+        "8399031",
+        "8144360"
+      ]
+    },
+    {
+      "id": "3176787",
+      "name": "Tasmanian blue gum",
+      "scientificName": "Eucalyptus globulus",
+      "difficulty": "hard",
+      "aliases": [
+        "eucalyptus",
+        "blue gum"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "690",
+        "5014",
+        "7493935",
+        "3176787"
+      ]
+    },
+    {
+      "id": "5406697",
+      "name": "Kapok",
+      "scientificName": "Ceiba pentandra",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "941",
+        "6685",
+        "3152218",
+        "5406697"
+      ]
+    },
+    {
+      "id": "2984573",
+      "name": "Breadfruit",
+      "scientificName": "Artocarpus altilis",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "691",
+        "6640",
+        "2984563",
+        "2984573"
+      ]
+    },
+    {
+      "id": "3152230",
+      "name": "Durian",
+      "scientificName": "Durio zibethinus",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "941",
+        "6685",
+        "3152229",
+        "3152230"
+      ]
+    },
+    {
+      "id": "3189571",
+      "name": "Mangosteen",
+      "scientificName": "Garcinia mangostana",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1414",
+        "6646",
+        "3189556",
+        "3189571"
+      ]
+    },
+    {
+      "id": "3190002",
+      "name": "Lychee",
+      "scientificName": "Litchi chinensis",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "933",
+        "6657",
+        "3190001",
+        "3190002"
+      ]
+    },
+    {
+      "id": "3083935",
+      "name": "Quinoa",
+      "scientificName": "Chenopodium quinoa",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "422",
+        "3064",
+        "3083823",
+        "3083935"
+      ]
+    },
+    {
+      "id": "2947311",
+      "name": "Chickpea",
+      "scientificName": "Cicer arietinum",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1370",
+        "5386",
+        "2947292",
+        "2947311"
+      ]
+    },
+    {
+      "id": "3973001",
+      "name": "Lentil",
+      "scientificName": "Vicia lens",
+      "difficulty": "hard",
+      "aliases": [
+        "Lens culinaris"
+      ],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "1370",
+        "5386",
+        "2974751",
+        "3973001"
+      ]
+    },
+    {
+      "id": "3172622",
+      "name": "Sesame",
+      "scientificName": "Sesamum indicum",
+      "difficulty": "hard",
+      "aliases": [],
+      "lineage": [
+        "6",
+        "7707728",
+        "220",
+        "408",
+        "6650",
+        "3172619",
+        "3172622"
+      ]
+    }
+  ]
+}

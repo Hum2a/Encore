@@ -1,0 +1,182 @@
+.premium-modern {
+  max-width: 68rem;
+  padding: clamp(1.25rem, 4vw, 3rem) 1.25rem 4rem;
+}
+.premium-hero {
+  max-width: 46rem;
+  margin: 2.5rem 0 2rem;
+}
+.premium-modern .premium-page__title {
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  line-height: 1.04;
+  margin: 0.65rem 0 1rem;
+}
+.premium-modern .premium-page__lead {
+  max-width: 42rem;
+  line-height: 1.65;
+}
+.premium-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--encore-accent);
+  margin: 0;
+}
+.premium-families {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+.premium-families span {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--encore-border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+.premium-plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.premium-plan {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--encore-border);
+  border-radius: calc(var(--encore-radius) + 0.5rem);
+  background: var(--encore-surface);
+}
+.premium-plan--plus {
+  border-color: var(--encore-accent);
+  background: color-mix(in srgb, var(--encore-accent) 5%, var(--encore-surface));
+}
+.premium-plan h2,
+.premium-faq h2 {
+  font-family: var(--encore-font-display);
+  font-size: 1.8rem;
+  margin: 0.65rem 0;
+}
+.premium-plan > p:not(.premium-eyebrow):not(.premium-plan__price) {
+  line-height: 1.6;
+  color: var(--encore-muted);
+}
+.premium-plan .premium-plan__price {
+  margin: 1rem 0 0.35rem;
+  font-family: var(--encore-font-display);
+  font-size: 2.8rem;
+  line-height: 1.15;
+}
+.premium-plan__price span {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--encore-font-ui);
+  font-size: 0.9rem;
+  color: var(--encore-muted);
+}
+.premium-features {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 1.75rem;
+  width: 100%;
+}
+.premium-features li {
+  position: relative;
+  padding: 0.7rem 0 0.7rem 1.4rem;
+  border-bottom: 1px solid var(--encore-border);
+  line-height: 1.45;
+}
+.premium-features li::before {
+  content: '+';
+  position: absolute;
+  left: 0;
+  color: var(--encore-accent);
+  font-weight: 700;
+}
+.premium-plan__secondary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--encore-ink);
+  font-weight: 600;
+  margin-top: auto;
+}
+.premium-modern .premium-page__cta {
+  width: 100%;
+  min-height: 48px;
+  text-align: center;
+  margin-top: auto;
+}
+.premium-modern .premium-page__muted {
+  font-size: 0.85rem;
+}
+.premium-membership {
+  padding: 0.75rem 0;
+  font-weight: 600;
+}
+.premium-modern .premium-page__banner p {
+  margin: 0;
+}
+.premium-text-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  color: var(--encore-accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.premium-text-button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.premium-faq {
+  max-width: 48rem;
+  margin: 3rem auto 0;
+}
+.premium-faq details {
+  border-bottom: 1px solid var(--encore-border);
+  padding: 0.5rem 0;
+}
+.premium-faq summary {
+  min-height: 44px;
+  padding: 0.7rem 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.premium-faq summary:focus-visible {
+  outline: 2px solid var(--encore-accent);
+  outline-offset: 3px;
+}
+.premium-faq p {
+  color: var(--encore-muted);
+  line-height: 1.65;
+  margin: 0.5rem 0 1.25rem;
+}
+.premium-modern .premium-page__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+.premium-modern .premium-page__foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (max-width: 700px) {
+  .premium-plans {
+    grid-template-columns: 1fr;
+  }
+  .premium-hero {
+    margin-top: 2rem;
+  }
+}

@@ -16,8 +16,11 @@ export function createStripe(env: ApiEnv): Stripe {
 /** Extract a subscription id from Stripe objects that may nest it differently by API version. */
 export function subscriptionIdFrom(obj: {
   subscription?: string | { id?: string } | null;
+  parent?: {
+    subscription_details?: { subscription?: string | { id?: string } | null } | null;
+  } | null;
 }): string | null {
-  const sub = obj.subscription;
+  const sub = obj.parent?.subscription_details?.subscription ?? obj.subscription;
   if (!sub) return null;
   if (typeof sub === 'string') return sub;
   return sub.id ?? null;

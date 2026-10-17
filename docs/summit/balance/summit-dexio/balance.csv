@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-05-05,greedy,40,40,0,0,1.000,11.0,pangoro yveltal gogoat heliolisk trevenant pyroar
+2028-05-05,heuristic,40,36,4,0,0.900,13.6,pangoro yveltal gogoat heliolisk trevenant pyroar
+2028-05-11,greedy,40,1,39,0,0.025,15.4,gourgeist slurpuff malamar volcanion avalugg chesnaught
+2028-05-11,heuristic,40,4,36,0,0.100,16.1,gourgeist slurpuff malamar volcanion avalugg chesnaught

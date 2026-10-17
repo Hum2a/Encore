@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-04-13,greedy,40,28,12,0,0.700,22.7,lapras starmie machamp typhlosion misdreavus jynx
+2027-04-13,heuristic,40,38,2,0,0.950,42.3,lapras starmie machamp typhlosion misdreavus jynx
+2027-04-21,greedy,40,39,1,0,0.975,21.8,ursaring charizard primeape gengar noctowl espeon
+2027-04-21,heuristic,40,39,1,0,0.975,29.9,ursaring charizard primeape gengar noctowl espeon

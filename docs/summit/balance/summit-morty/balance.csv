@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-04-15,greedy,40,28,12,0,0.700,27.4,gyarados gengar piloswine houndoom ampharos alakazam
+2027-04-15,heuristic,40,30,10,0,0.750,34.1,gyarados gengar piloswine houndoom ampharos alakazam
+2027-04-23,greedy,40,35,5,0,0.875,26.2,nidoking gengar heracross typhlosion exeggutor dragonite
+2027-04-23,heuristic,40,34,6,0,0.850,31.0,nidoking gengar heracross typhlosion exeggutor dragonite

@@ -1,0 +1,151 @@
+Tomato|Solanum lycopersicum|easy|love apple
+Potato|Solanum tuberosum|easy|
+Sunflower|Helianthus annuus|easy|
+English oak|Quercus robur|easy|oak,pedunculate oak
+Apple|Malus domestica|easy|
+Banana|Musa acuminata|easy|
+Wheat|Triticum aestivum|easy|bread wheat
+Rice|Oryza sativa|easy|
+Maize|Zea mays|easy|corn,sweetcorn
+Scots pine|Pinus sylvestris|easy|pine
+Sugar maple|Acer saccharum|easy|maple
+Daisy|Bellis perennis|easy|common daisy
+Tulip|Tulipa gesneriana|easy|
+Wild daffodil|Narcissus pseudonarcissus|easy|daffodil
+Lavender|Lavandula angustifolia|easy|english lavender
+Spearmint|Mentha spicata|easy|mint
+Basil|Ocimum basilicum|easy|
+Carrot|Daucus carota|easy|
+Onion|Allium cepa|easy|
+Garlic|Allium sativum|easy|
+Lettuce|Lactuca sativa|easy|
+Cabbage|Brassica oleracea|easy|broccoli,cauliflower,kale
+Woodland strawberry|Fragaria vesca|easy|wild strawberry,strawberry
+Grapevine|Vitis vinifera|easy|grape
+Sweet orange|Citrus sinensis|easy|orange
+Lemon|Citrus limon|easy|
+Arabica coffee|Coffea arabica|easy|coffee
+Tea|Camellia sinensis|easy|
+Upland cotton|Gossypium hirsutum|easy|cotton
+Pea|Pisum sativum|easy|garden pea
+Common bean|Phaseolus vulgaris|easy|green bean,kidney bean
+Soybean|Glycine max|easy|soya
+Peanut|Arachis hypogaea|easy|groundnut
+Coconut|Cocos nucifera|easy|
+Date palm|Phoenix dactylifera|easy|date
+Saguaro|Carnegiea gigantea|easy|saguaro cactus
+Bracken|Pteridium aquilinum|easy|bracken fern
+Moso bamboo|Phyllostachys edulis|easy|bamboo
+Weeping willow|Salix babylonica|easy|willow
+Silver birch|Betula pendula|easy|birch
+European beech|Fagus sylvatica|easy|beech
+European ash|Fraxinus excelsior|easy|ash
+European holly|Ilex aquifolium|easy|holly
+Common ivy|Hedera helix|easy|ivy
+Perennial ryegrass|Lolium perenne|easy|ryegrass
+Dandelion|Taraxacum officinale|easy|
+White clover|Trifolium repens|easy|clover
+Pumpkin|Cucurbita pepo|easy|courgette,zucchini
+Cucumber|Cucumis sativus|easy|
+Watermelon|Citrullus lanatus|easy|
+Bell pepper|Capsicum annuum|easy|pepper,chili,chilli
+Olive|Olea europaea|easy|
+Avocado|Persea americana|easy|
+Mango|Mangifera indica|easy|
+Pineapple|Ananas comosus|easy|
+Sweet cherry|Prunus avium|easy|cherry
+Peach|Prunus persica|easy|
+Almond|Prunus amygdalus|easy|
+English walnut|Juglans regia|easy|walnut
+Common nettle|Urtica dioica|easy|nettle
+China rose|Rosa chinensis|medium|rose
+Dog rose|Rosa canina|medium|
+Snowdrop|Galanthus nivalis|medium|
+Bluebell|Hyacinthoides non-scripta|medium|
+Foxglove|Digitalis purpurea|medium|
+Primrose|Primula vulgaris|medium|
+Meadow buttercup|Ranunculus acris|medium|buttercup
+Common poppy|Papaver rhoeas|medium|poppy
+Pot marigold|Calendula officinalis|medium|marigold
+Chamomile|Matricaria chamomilla|medium|
+Rosemary|Salvia rosmarinus|medium|
+Thyme|Thymus vulgaris|medium|
+Sage|Salvia officinalis|medium|
+Parsley|Petroselinum crispum|medium|
+Coriander|Coriandrum sativum|medium|cilantro
+Dill|Anethum graveolens|medium|
+Fennel|Foeniculum vulgare|medium|
+Ginger|Zingiber officinale|medium|
+Turmeric|Curcuma longa|medium|
+Cinnamon|Cinnamomum verum|medium|true cinnamon
+Black pepper|Piper nigrum|medium|
+Black mustard|Brassica nigra|medium|mustard
+Radish|Raphanus sativus|medium|
+Beet|Beta vulgaris|medium|beetroot,sugar beet
+Spinach|Spinacia oleracea|medium|
+Sweet potato|Ipomoea batatas|medium|
+Cassava|Manihot esculenta|medium|
+Sugarcane|Saccharum officinarum|medium|
+Barley|Hordeum vulgare|medium|
+Oat|Avena sativa|medium|
+Rye|Secale cereale|medium|
+Sorghum|Sorghum bicolor|medium|
+Flax|Linum usitatissimum|medium|linseed
+Hemp|Cannabis sativa|medium|
+Tobacco|Nicotiana tabacum|medium|
+Aubergine|Solanum melongena|medium|eggplant
+Blueberry|Vaccinium corymbosum|medium|
+Raspberry|Rubus idaeus|medium|
+Cranberry|Vaccinium macrocarpon|medium|
+Kiwifruit|Actinidia chinensis|medium|kiwi
+Papaya|Carica papaya|medium|
+Pomegranate|Punica granatum|medium|
+Pear|Pyrus communis|medium|
+European plum|Prunus domestica|medium|plum
+Apricot|Prunus armeniaca|medium|
+Fig|Ficus carica|medium|
+Cacao|Theobroma cacao|medium|cocoa
+Vanilla|Vanilla planifolia|medium|
+Prickly pear|Opuntia ficus-indica|medium|
+African baobab|Adansonia digitata|medium|baobab
+Giant sequoia|Sequoiadendron giganteum|medium|sequoia
+Coast redwood|Sequoia sempervirens|medium|redwood
+Ginkgo|Ginkgo biloba|medium|maidenhair tree
+Norway spruce|Picea abies|medium|spruce
+European yew|Taxus baccata|medium|yew
+Blackcurrant|Ribes nigrum|medium|
+Venus flytrap|Dionaea muscipula|hard|
+Purple pitcher plant|Sarracenia purpurea|hard|pitcher plant
+Round-leaved sundew|Drosera rotundifolia|hard|sundew
+Titan arum|Amorphophallus titanum|hard|corpse flower
+Welwitschia|Welwitschia mirabilis|hard|
+Wollemi pine|Wollemia nobilis|hard|
+Monkey puzzle|Araucaria araucana|hard|
+Dragon blood tree|Dracaena cinnabari|hard|
+Joshua tree|Yucca brevifolia|hard|
+Quaking aspen|Populus tremuloides|hard|aspen
+Bristlecone pine|Pinus longaeva|hard|
+Douglas fir|Pseudotsuga menziesii|hard|
+Western red cedar|Thuja plicata|hard|
+Common juniper|Juniperus communis|hard|juniper
+Field horsetail|Equisetum arvense|hard|horsetail
+Common liverwort|Marchantia polymorpha|hard|liverwort
+Peat moss|Sphagnum palustre|hard|
+Thale cress|Arabidopsis thaliana|hard|arabidopsis
+Sacred lotus|Nelumbo nucifera|hard|lotus
+White water lily|Nymphaea alba|hard|water lily
+Common duckweed|Lemna minor|hard|duckweed
+Spanish moss|Tillandsia usneoides|hard|
+Bird of paradise|Strelitzia reginae|hard|
+King protea|Protea cynaroides|hard|protea
+Old man banksia|Banksia serrata|hard|banksia
+Tasmanian blue gum|Eucalyptus globulus|hard|eucalyptus,blue gum
+Kapok|Ceiba pentandra|hard|
+Breadfruit|Artocarpus altilis|hard|
+Durian|Durio zibethinus|hard|
+Mangosteen|Garcinia mangostana|hard|
+Lychee|Litchi chinensis|hard|
+Quinoa|Chenopodium quinoa|hard|
+Chickpea|Cicer arietinum|hard|
+Lentil|Lens culinaris|hard|
+Sesame|Sesamum indicum|hard|

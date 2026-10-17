@@ -54,6 +54,13 @@ describe('sandbox access', () => {
     expect(container.textContent).toContain('part of Encore Premium');
     expect(container.querySelector('.summit-sandbox__pool')).toBeNull();
   });
+  it('offers retry instead of opening Premium modes when access cannot be checked', async () => {
+    billing.fetchEntitlement.mockRejectedValueOnce(new Error('offline'));
+    await render();
+    expect(container.textContent).toContain('Could not check free battle access');
+    expect(container.querySelector('.summit-sandbox__pool')).toBeNull();
+    expect(button('Try again')).toBeTruthy();
+  });
 });
 
 describe('sandbox builder', () => {
@@ -76,7 +83,7 @@ describe('sandbox builder', () => {
     expect(button('Back to the team builder')).toBeTruthy();
   });
 
-  it('offers fight today\'s trainer as practice only (X06)', async () => {
+  it("offers fight today's trainer as practice only (X06)", async () => {
     await render();
     const vsToday = [...container.querySelectorAll('button')].find((b) =>
       (b.textContent ?? '').includes("Fight today's trainer"),

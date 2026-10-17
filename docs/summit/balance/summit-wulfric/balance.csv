@@ -1,0 +1,3 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-08-16,greedy,40,40,0,0,1.000,10.5,diggersby pyroar barbaracle yveltal dragalge slurpuff
+2027-08-16,heuristic,40,40,0,0,1.000,14.3,diggersby pyroar barbaracle yveltal dragalge slurpuff

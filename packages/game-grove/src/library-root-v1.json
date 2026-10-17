@@ -1,0 +1,16 @@
+{
+  "version": "gbif-2023-08-28-v1",
+  "retrieved": "2026-10-17",
+  "source": "GBIF Backbone Taxonomy",
+  "sourceUrl": "https://doi.org/10.15468/39omei",
+  "archiveUrl": "https://hosted-datasets.gbif.org/datasets/backbone/2023-08-28/simple.txt.gz",
+  "datasetKey": "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+  "license": "CC BY 4.0",
+  "speciesCount": 446842,
+  "synonymCount": 751986,
+  "sourceRows": 7746724,
+  "shardCount": 1024,
+  "compressedBytes": 55653817,
+  "root": "937bc4be791eb32026022139ba34ed9578a568a9c8894a5e789de1c5847899f4",
+  "indexSha256": "a92744b548381210cb19954ffd3b12aa54210f632cabab21e69397e7c08ceb88"
+}

@@ -1,0 +1,53 @@
+Serperior @ Life Orb
+Ability: Overgrow
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Energy Ball
+- Giga Drain
+- Magical Leaf
+- Calm Mind
+
+Lilligant @ Life Orb
+Ability: Chlorophyll
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Energy Ball
+- Giga Drain
+- Magical Leaf
+- Quiver Dance
+
+Ferrothorn @ Leftovers
+Ability: Iron Barbs
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Iron Head
+- Seed Bomb
+- Poison Jab
+- Swords Dance
+
+Virizion @ Life Orb
+Ability: Justified
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Focus Blast
+- Giga Drain
+- Magical Leaf
+- Calm Mind
+
+Amoonguss @ Black Sludge
+Ability: Regenerator
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Energy Ball
+- Giga Drain
+- Venoshock
+- Growth
+
+Simisage @ Life Orb
+Ability: Gluttony
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Energy Ball
+- Giga Drain
+- Magical Leaf
+- Nasty Plot

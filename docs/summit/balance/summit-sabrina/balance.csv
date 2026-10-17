@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-03-06,greedy,40,1,39,0,0.025,25.4,arcanine gengar nidoking mr-mime starmie poliwrath
+2027-03-06,heuristic,40,1,39,0,0.025,35.2,arcanine gengar nidoking mr-mime starmie poliwrath
+2027-03-13,greedy,40,28,12,0,0.700,30.3,snorlax omastar dragonite lapras mewtwo ninetales
+2027-03-13,heuristic,40,20,20,0,0.500,38.8,snorlax omastar dragonite lapras mewtwo ninetales

@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-09-06,greedy,40,39,1,0,0.975,13.0,komala magearna marshadow exeggutor-alola stakataka persian-alola
+2027-09-06,heuristic,40,40,0,0,1.000,12.9,komala magearna marshadow exeggutor-alola stakataka persian-alola
+2027-09-17,greedy,40,40,0,0,1.000,9.6,toucannon celesteela passimian ninetales-alola toxapex kartana
+2027-09-17,heuristic,40,40,0,0,1.000,11.3,toucannon celesteela passimian ninetales-alola toxapex kartana

@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-03-01,greedy,40,37,3,0,0.925,24.4,kangaskhan gengar kingler electabuzz slowbro magmar
+2027-03-01,heuristic,40,35,5,0,0.875,25.5,kangaskhan gengar kingler electabuzz slowbro magmar
+2027-03-08,greedy,40,36,4,0,0.900,17.7,snorlax mr-mime magmar charizard hitmonchan kangaskhan
+2027-03-08,heuristic,40,26,12,2,0.650,20.0,snorlax mr-mime magmar charizard hitmonchan kangaskhan

@@ -94,7 +94,14 @@ describe('custom set legality (Gen 3)', () => {
       ].join('\n'),
     );
     const imported = reviewImportedSets(customSetShowdown(base));
-    expect(imported).toEqual([{ species: 'Gyarados', showdown: customSetShowdown(base), problems: [] }]);
-    expect(reviewImportedSets('Pikachu\nEVs: 4 Luck\n- Tackle')[0]!.problems[0]).toMatch(/import\.txt/);
+    expect(imported).toEqual([
+      { species: 'Gyarados', showdown: customSetShowdown(base), problems: [] },
+    ]);
+    expect(reviewImportedSets('Pikachu\nEVs: 4 Luck\n- Tackle')[0]!.problems[0]).toMatch(
+      /import\.txt/,
+    );
+    expect(customSetShowdown({ ...base, ivs: { ...base.ivs, atk: 0, spe: 0 } })).toContain(
+      'IVs: 0 Atk / 0 Spe',
+    );
   });
 });

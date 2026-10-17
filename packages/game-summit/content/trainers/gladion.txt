@@ -1,0 +1,53 @@
+Silvally @ Choice Specs
+Ability: RKS System
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hyper Voice
+- Tri Attack
+- Draco Meteor
+- Round
+
+Magearna @ Life Orb
+Ability: Soul-Heart
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Dazzling Gleam
+- Flash Cannon
+- Energy Ball
+- Calm Mind
+
+Necrozma @ Life Orb
+Ability: Prism Armor
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Psychic
+- Psyshock
+- Confusion
+- Calm Mind
+
+Mimikyu @ Life Orb
+Ability: Disguise
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Wood Hammer
+- Shadow Claw
+- Shadow Sneak
+- Swords Dance
+
+Golisopod @ Leftovers
+Ability: Emergency Exit
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Liquidation
+- Leech Life
+- Waterfall
+- Swords Dance
+
+Sandslash-Alola @ Life Orb
+Ability: Slush Rush
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Ice Punch
+- Icicle Crash
+- Earthquake
+- Swords Dance

@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-05-02,greedy,40,18,22,0,0.450,18.1,zygarde pyroar gogoat hoopa carbink vivillon
+2027-05-02,heuristic,40,31,9,0,0.775,17.4,zygarde pyroar gogoat hoopa carbink vivillon
+2027-05-09,greedy,40,17,23,0,0.425,15.0,furfrou vivillon gourgeist hoopa aegislash carbink
+2027-05-09,heuristic,40,22,18,0,0.550,17.7,furfrou vivillon gourgeist hoopa aegislash carbink

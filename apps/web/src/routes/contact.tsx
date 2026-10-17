@@ -95,7 +95,7 @@ export function ContactPage() {
                   checked={kind === k}
                   onChange={() => setKind(k)}
                 />
-                {k === 'enquiry' ? 'Enquiry' : 'Bug report'}
+                {k === 'enquiry' ? 'Enquiry' : k === 'feature' ? 'Feature request' : 'Bug report'}
               </label>
             ))}
           </fieldset>

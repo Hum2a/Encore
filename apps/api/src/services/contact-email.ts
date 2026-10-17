@@ -7,6 +7,7 @@ import type { CreatedSubmission } from './contact.js';
 export type SendEmailResult = 'sent' | 'logged' | 'failed' | 'skipped';
 
 const DEFAULT_FROM: Record<ContactKind, string> = {
+  feature: 'Encore <hello@encore.casa>',
   enquiry: 'Encore <enquiry@encore.casa>',
   bug: 'Encore <bugreport@encore.casa>',
 };
@@ -110,7 +111,12 @@ export async function sendContactStaffNotify(
   to: string[],
 ): Promise<SendEmailResult> {
   const from = resolveContactFrom(env, submission.kind);
-  const label = submission.kind === 'bug' ? 'Bug report' : 'Enquiry';
+  const label =
+    submission.kind === 'bug'
+      ? 'Bug report'
+      : submission.kind === 'feature'
+        ? 'Feature request'
+        : 'Enquiry';
   const subject = `[${submission.ticketNumber}] ${label}: ${submission.subject}`;
   const text = [
     `${label} ${submission.ticketNumber}`,
@@ -133,7 +139,12 @@ export async function sendContactConfirm(
   submission: CreatedSubmission,
 ): Promise<SendEmailResult> {
   const from = resolveContactFrom(env, submission.kind);
-  const label = submission.kind === 'bug' ? 'bug report' : 'enquiry';
+  const label =
+    submission.kind === 'bug'
+      ? 'bug report'
+      : submission.kind === 'feature'
+        ? 'feature request'
+        : 'enquiry';
   const subject = `We received your ${label} (${submission.ticketNumber})`;
   const text = [
     `Thanks for contacting Encore.`,

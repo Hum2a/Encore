@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-08-11,greedy,40,35,5,0,0.875,13.8,talonflame slurpuff barbaracle noivern carbink aegislash
+2027-08-11,heuristic,40,29,11,0,0.725,17.2,talonflame slurpuff barbaracle noivern carbink aegislash
+2027-08-19,greedy,40,19,21,0,0.475,14.9,chesnaught meowstic gourgeist slurpuff avalugg talonflame
+2027-08-19,heuristic,40,13,27,0,0.325,13.8,chesnaught meowstic gourgeist slurpuff avalugg talonflame

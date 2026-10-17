@@ -1,0 +1,35 @@
+Machamp
+- Cross Chop
+- Return
+- Earthquake
+- Flamethrower
+
+Primeape
+- Cross Chop
+- Rock Slide
+- Return
+- Iron Tail
+
+Heracross
+- Megahorn
+- Earthquake
+- Return
+- Rest
+
+Ursaring
+- Return
+- Earthquake
+- Crunch
+- Rest
+
+Snorlax
+- Return
+- Earthquake
+- Shadow Ball
+- Rest
+
+Typhlosion
+- Flamethrower
+- Earthquake
+- Return
+- Iron Tail

@@ -504,18 +504,24 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
 
 function SandboxInner({ game }: { game: string }) {
   const [access, setAccess] = useState<SandboxAccess>('loading');
+  const [accessError, setAccessError] = useState(false);
+  const [accessRetry, setAccessRetry] = useState(0);
   const [config, setConfig] = useState<SandboxConfig | null>(null);
 
   useEffect(() => {
     let cancelled = false;
+    setAccess('loading');
+    setAccessError(false);
     void import('../../lib/billing-api.js')
       .then(({ fetchEntitlement }) => fetchEntitlement())
       .then((e) => !cancelled && setAccess(sandboxAccess(e)))
-      .catch(() => !cancelled && setAccess('open'));
+      .catch(() => {
+        if (!cancelled) setAccessError(true);
+      });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [accessRetry]);
 
   return (
     <main className="summit summit-sandbox">
@@ -528,7 +534,18 @@ function SandboxInner({ game }: { game: string }) {
           Back to today
         </Link>
       </header>
-      {access === 'loading' ? (
+      {accessError ? (
+        <section className="summit-notice" role="alert">
+          <p>Could not check free battle access. Your daily battles are still available.</p>
+          <button
+            type="button"
+            className="summit-button encore-focus-ring"
+            onClick={() => setAccessRetry((value) => value + 1)}
+          >
+            Try again
+          </button>
+        </section>
+      ) : access === 'loading' ? (
         <p role="status">Loading…</p>
       ) : access === 'locked' ? (
         <section className="summit-notice">

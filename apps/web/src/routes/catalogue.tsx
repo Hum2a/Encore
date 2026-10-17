@@ -62,7 +62,10 @@ export function CataloguePage() {
   const [sort, setSort] = useState<CatalogueSort>('unsolved');
   const [page, setPage] = useState(0);
   const [premiumEntitled, setPremiumEntitled] = useState(false);
-  const [billingEnabled, setBillingEnabled] = useState(false);
+  const [billingEnabled, setBillingEnabled] = useState(true);
+  const [billingReady, setBillingReady] = useState(false);
+  const [billingError, setBillingError] = useState(false);
+  const [billingRetry, setBillingRetry] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [generating, setGenerating] = useState(false);
@@ -121,20 +124,33 @@ export function CataloguePage() {
   }, [progressEpoch]); // eslint-disable-line react-hooks/exhaustive-deps -- hydrate refresh only
 
   useEffect(() => {
+    let cancelled = false;
+    setBillingReady(false);
+    setBillingError(false);
     void fetchEntitlement()
       .then((e) => {
+        if (cancelled) return;
         setBillingEnabled(e.billingEnabled);
         setPremiumEntitled(e.entitled);
+        setBillingReady(true);
       })
-      .catch(() => undefined);
-  }, [game]);
+      .catch(() => {
+        if (!cancelled) {
+          setBillingError(true);
+          setBillingReady(true);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [game, billingRetry]);
 
   const curatedTokens = useMemo(() => catalog?.puzzles.map((p) => p.token) ?? [], [catalog]);
   const cleared = progress ? curatedClearedCount(progress, curatedTokens) : 0;
   const total = catalog?.counts.total ?? curatedTokens.length;
   const clearedAll = endlessUnlocked(cleared, total);
   /** Premium (or trial) unlocks Generate more; clearing all curated is no longer enough alone. */
-  const canGenerateMore = !billingEnabled || premiumEntitled;
+  const canGenerateMore = billingReady && !billingError && (!billingEnabled || premiumEntitled);
 
   const filtered = useMemo(() => {
     if (!catalog || !progress) return [];
@@ -258,12 +274,29 @@ export function CataloguePage() {
         className={`catalogue__endless encore-enter encore-enter-delay-3${canGenerateMore ? ' catalogue__endless--unlocked' : ''}`}
         aria-label="Endless generation"
       >
-        {canGenerateMore ? (
+        {!billingReady || billingError ? (
+          <>
+            <p className="catalogue__banner catalogue__banner--muted" role="status">
+              {billingError
+                ? 'Could not check Generate more access. Your curated puzzles are still available.'
+                : 'Checking Generate more access…'}
+            </p>
+            {billingError ? (
+              <button
+                type="button"
+                className="catalogue__generate encore-focus-ring"
+                onClick={() => setBillingRetry((value) => value + 1)}
+              >
+                Try again
+              </button>
+            ) : null}
+          </>
+        ) : canGenerateMore ? (
           <>
             <p className="catalogue__banner">
               {clearedAll
                 ? 'All curated puzzles cleared. Generate endless random puzzles.'
-                : 'Premium unlocked. Generate endless random puzzles anytime.'}
+                : 'Generate endless random puzzles anytime.'}
             </p>
             <button
               type="button"
@@ -277,7 +310,7 @@ export function CataloguePage() {
         ) : (
           <>
             <p className="catalogue__banner catalogue__banner--muted">
-              Endless Generate more is a Premium feature - 7 days free, then £1.99/month.
+              Keep going with Encore Premium. Explore current pricing and trial availability.
               {clearedAll ? ' Nice work clearing the catalogue!' : ''}
             </p>
             <Link to="/premium" className="catalogue__generate encore-focus-ring">

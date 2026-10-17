@@ -1,3 +1,4 @@
+import { FeedbackButton } from '../components/feedback-button.js';
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { HiOutlineCalendarDays, HiOutlineTrophy } from 'react-icons/hi2';
@@ -455,6 +456,7 @@ export function Home() {
             Sign in
           </Link>
         ) : null}
+        <FeedbackButton />
       </nav>
 
       <header className="home-hero">

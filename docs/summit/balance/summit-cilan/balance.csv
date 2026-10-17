@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-07-12,greedy,40,40,0,0,1.000,11.8,garbodor gothitelle darmanitan kyurem druddigon carracosta
+2027-07-12,heuristic,40,38,2,0,0.950,13.6,garbodor gothitelle darmanitan kyurem druddigon carracosta
+2027-07-22,greedy,40,40,0,0,1.000,11.1,zekrom cobalion eelektross seismitoad golurk genesect
+2027-07-22,heuristic,40,40,0,0,1.000,12.2,zekrom cobalion eelektross seismitoad golurk genesect

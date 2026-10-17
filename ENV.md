@@ -179,7 +179,11 @@ Optional flags: `--easy=N --medium=N --hard=N --out=path --concurrency=N`.
 
 ### Encore Premium (Stripe)
 
-Account-tied subscription with a **7-day free trial**, then the monthly Price in Stripe (target £1.99 GBP). Routes: `GET /v1/billing/entitlement`, `POST /v1/billing/checkout`, `POST /v1/billing/portal`, `POST /v1/billing/webhook`. Web: `/premium` + Account → Manage subscription. Phase 1 product gate: catalogue **Generate more** / endless. See ADR `0016-encore-premium`. Register UK VAT before enabling Stripe Tax `automatic_tax`.
+Account-tied subscription with a **7-day free trial for eligible new subscribers**, then the monthly Price in Stripe (target £1.99 GBP). The web price is read from Stripe through `GET /v1/billing/offer`; never edit a separate UI price. The configured Price must be active, fixed, recurring monthly with interval count 1. Other routes: `GET /v1/billing/entitlement`, `POST /v1/billing/checkout`, `POST /v1/billing/checkout/confirm` (JSON `{ sessionId }`, signed-in owner only), `POST /v1/billing/portal`, `POST /v1/billing/webhook`. Web: `/premium` and Account. Premium gates catalogue **Generate more** / endless and Summit **free battles**; daily, archive and curated catalogue play stay free. See ADR `0016-encore-premium`. Register UK VAT before enabling Stripe Tax `automatic_tax`.
+
+Before enabling `ENABLE_BILLING`, configure the monthly Price, webhook signing secret and Customer Portal in the same Stripe mode/account as the API key. Enable payment-method updates, invoice history and cancellation at period end in the Portal. Checkout requires payment details for the trial, and returning subscribers do not get another trial. Keep the checked-in staging and production flags off until this setup is verified.
+
+Use a signed **snapshot** webhook destination at `/v1/billing/webhook` matching the pinned API version in `apps/api/src/lib/stripe.ts`. Subscribe to `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `customer.subscription.paused`, `customer.subscription.resumed`, `invoice.paid`, `invoice.payment_failed` and `invoice.payment_action_required`. Delivery receipts and subscription updates commit together. Failed processing returns 500 so Stripe retries; duplicate receipts are acknowledged. Subscription events retrieve current Stripe state under a per-subscription lock. Checkout return parameters alone never grant access.
 
 ### First-party analytics
 

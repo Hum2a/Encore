@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2027-05-22,greedy,40,36,4,0,0.900,13.0,sneasel sableye golem starmie xatu steelix
+2027-05-22,heuristic,40,37,3,0,0.925,13.6,sneasel sableye golem starmie xatu steelix
+2027-05-30,greedy,40,33,7,0,0.825,17.1,mightyena gorebyss tropius starmie gardevoir arbok
+2027-05-30,heuristic,40,39,1,0,0.975,14.6,mightyena gorebyss tropius starmie gardevoir arbok

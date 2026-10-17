@@ -1,0 +1,63 @@
+# id: gen9-mythical | ruleset: gen9 | version: 1 | name: Mythical
+
+## Encore exhibition sets. Base formes whose abilities are already covered.
+
+# tags: mythical, special
+Mew @ Leftovers
+Ability: Synchronize
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Psychic
+- Flamethrower
+- Ice Beam
+- Thunderbolt
+
+# tags: mythical, special
+Deoxys @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Psychic
+- Focus Blast
+- Ice Beam
+- Thunderbolt
+
+# tags: mythical, physical
+Phione @ Leftovers
+Ability: Hydration
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Liquidation
+- Waterfall
+- Zen Headbutt
+- Ice Beam
+
+# tags: mythical, special
+Manaphy @ Leftovers
+Ability: Hydration
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Surf
+- Ice Beam
+- Psychic
+- Calm Mind
+
+# tags: mythical, physical
+Diancie @ Leftovers
+Ability: Clear Body
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Stone Edge
+- Play Rough
+- Rock Slide
+- Body Slam
+
+# tags: mythical, physical
+Volcanion @ Leftovers
+Ability: Water Absorb
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Flare Blitz
+- Liquidation
+- Earthquake
+- Stone Edge

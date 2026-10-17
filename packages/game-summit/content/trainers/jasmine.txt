@@ -1,0 +1,35 @@
+Steelix
+- Earthquake
+- Iron Tail
+- Crunch
+- Return
+
+Scizor
+- Wing Attack
+- Steel Wing
+- Return
+- Swords Dance
+
+Skarmory
+- Steel Wing
+- Return
+- Agility
+- Rest
+
+Forretress
+- Explosion
+- Giga Drain
+- Return
+- Rest
+
+Magneton
+- Thunderbolt
+- Thunder Wave
+- Rest
+- Agility
+
+Ampharos
+- Thunderbolt
+- Thunder Wave
+- Rest
+- Iron Tail

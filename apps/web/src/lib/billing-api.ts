@@ -1,20 +1,30 @@
-import type { BillingEntitlement } from '@encore/shared';
-import { apiUrl } from './session.js';
+import type { BillingEntitlement, BillingOffer } from '@encore/shared';
+import { apiUrl, ensureSession } from './session.js';
 
 export async function fetchEntitlement(): Promise<BillingEntitlement> {
-  const res = await fetch(`${apiUrl}/v1/billing/entitlement`, { credentials: 'include' });
-  if (!res.ok) {
-    return {
-      billingEnabled: false,
-      plan: 'free',
-      status: 'none',
-      entitled: false,
-      trialEndsAt: null,
-      renewsAt: null,
-      cancelAtPeriodEnd: false,
-      source: 'none',
-    };
+  let res = await fetch(`${apiUrl}/v1/billing/entitlement`, { credentials: 'include' });
+  if (res.status === 401) {
+    await ensureSession();
+    res = await fetch(`${apiUrl}/v1/billing/entitlement`, { credentials: 'include' });
   }
+  if (!res.ok) throw new Error('Could not check Premium access. Please try again.');
+  return (await res.json()) as BillingEntitlement;
+}
+
+export async function fetchBillingOffer(): Promise<BillingOffer> {
+  const res = await fetch(`${apiUrl}/v1/billing/offer`, { credentials: 'include' });
+  if (!res.ok) throw new Error('Could not load pricing. Please try again.');
+  return (await res.json()) as BillingOffer;
+}
+
+export async function confirmPremiumCheckout(sessionId: string): Promise<BillingEntitlement> {
+  const res = await fetch(`${apiUrl}/v1/billing/checkout/confirm`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ sessionId }),
+  });
+  if (!res.ok) throw new Error('We could not confirm Premium yet. You can retry safely.');
   return (await res.json()) as BillingEntitlement;
 }
 

@@ -1,0 +1,53 @@
+Greninja @ Choice Scarf
+Ability: Protean
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hydro Pump
+- Surf
+- Dark Pulse
+- Scald
+
+Aegislash @ Leftovers
+Ability: Stance Change
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Flash Cannon
+- Shadow Ball
+- Round
+- Shock Wave
+
+Klefki @ Life Orb
+Ability: Prankster
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Flash Cannon
+- Draining Kiss
+- Mirror Shot
+- Calm Mind
+
+Meowstic @ Life Orb
+Ability: Prankster
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psychic
+- Psyshock
+- Psybeam
+- Calm Mind
+
+Dragalge @ Black Sludge
+Ability: Adaptability
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Draco Meteor
+- Sludge Wave
+- Sludge Bomb
+- Dragon Pulse
+
+Volcanion @ Choice Specs
+Ability: Water Absorb
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Overheat
+- Fire Blast
+- Hydro Pump
+- Steam Eruption

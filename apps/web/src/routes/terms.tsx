@@ -16,13 +16,19 @@ export function TermsPage() {
         style={{ maxWidth: '40rem' }}
       >
         <p>
-          Encore provides daily and practice grid logic puzzles for personal, non-commercial play.
-          By using the site you agree to use it lawfully and not to abuse accounts, APIs, or other
-          players.
+          Encore provides daily and practice games for personal, non-commercial play. By using the
+          site you agree to use it lawfully and not to abuse accounts, APIs, or other players.
         </p>
         <p>
           Leaderboard times and ranks are soft-trusted (client-reported). We may remove scores,
           suspend accounts, or change features when needed to keep the product fair and operable.
+        </p>
+        <p>
+          Premium is an optional monthly subscription managed through Stripe. The current price,
+          trial eligibility and first billing date are shown before you confirm checkout. A trial
+          converts to a paid subscription unless you cancel before it ends. Manage payment methods,
+          invoices and cancellation from your account. Cancelling renewal keeps Premium active until
+          the end of the current subscription period; saved progress remains on your account.
         </p>
         <p>
           Content and branding are owned by Encore. Do not scrape, mirror, or redistribute puzzles

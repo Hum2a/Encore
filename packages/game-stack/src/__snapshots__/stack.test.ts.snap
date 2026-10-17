@@ -1,0 +1,3 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`frozen software map > pins the entire content graph and metadata 1`] = `"894f653b660d1575a8881621e447301bfe2d433909a3ee0750ebcdc4174fc7f6"`;

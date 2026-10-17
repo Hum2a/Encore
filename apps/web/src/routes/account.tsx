@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { BrandHomeLink } from '../components/brand-home-link.js';
 import { PasswordField } from '../components/password-field.js';
 import { accountFetch, getAuthUser, signOut, type AuthUser } from '../lib/auth.js';
-import { fetchEntitlement, openBillingPortal, startPremiumCheckout } from '../lib/billing-api.js';
+import { fetchEntitlement, openBillingPortal } from '../lib/billing-api.js';
+import { canManageSubscription, subscriptionDescription } from '../lib/billing-display.js';
 import { fetchLeaderboardProfile, updateLeaderboardProfile } from '../lib/leaderboard-api.js';
 import { getLastProgressSyncAt } from '../lib/progress-sync.js';
 import type { BillingEntitlement, LeaderboardProfile } from '@encore/shared';
@@ -11,15 +12,12 @@ import {
   BILLING_PORTAL_ERROR,
   DELETE_GRACE_CHECKLIST,
   EXPORT_FILE_CONTENTS,
-  GENERATE_MORE_UNLOCKS,
   PASSWORD_METER_NOTE,
   deviceLabelFromUserAgent,
   formatLastSeen,
   lastSyncedCopy,
   revokeDeviceConfirm,
   thisDeviceSessionId,
-  trialDaysRemaining,
-  trialRemainingLabel,
   type SessionDeviceRow,
 } from './account-day.js';
 import './account-day.css';
@@ -31,13 +29,6 @@ function sessionRows(sessions: Record<string, unknown>[]): SessionDeviceRow[] {
     updatedAt: s.updatedAt == null ? null : String(s.updatedAt),
     createdAt: s.createdAt == null ? null : String(s.createdAt),
   }));
-}
-
-function trialCardCopy(trialEndsAt: string): string {
-  const days = trialDaysRemaining(trialEndsAt, Date.now());
-  const until = new Date(trialEndsAt).toLocaleDateString();
-  if (days == null) return `Trial active until ${until}.`;
-  return `${trialRemainingLabel(days)} Until ${until}.`;
 }
 
 function avatarLetter(user: AuthUser): string {
@@ -90,8 +81,15 @@ export function AccountPage() {
     void fetchEntitlement()
       .then(setEntitlement)
       .catch(() => undefined);
+    const refreshBilling = () => {
+      void fetchEntitlement()
+        .then(setEntitlement)
+        .catch(() => undefined);
+    };
+    window.addEventListener('focus', refreshBilling);
     setLastSyncedAt(getLastProgressSyncAt());
     setNavigatorUa(navigator.userAgent);
+    return () => window.removeEventListener('focus', refreshBilling);
   }, [navigate]);
 
   if (user === undefined) {
@@ -219,7 +217,7 @@ export function AccountPage() {
         </div>
       </header>
 
-      {entitlement?.billingEnabled ? (
+      {entitlement && (entitlement.billingEnabled || entitlement.entitled) ? (
         <section
           className="account-card encore-enter encore-enter-delay-1"
           aria-labelledby="billing-heading"
@@ -227,13 +225,7 @@ export function AccountPage() {
           <h2 id="billing-heading" className="account-card__title">
             Premium
           </h2>
-          <p className="account-card__lede">
-            {entitlement.entitled
-              ? entitlement.status === 'trialing' && entitlement.trialEndsAt
-                ? trialCardCopy(entitlement.trialEndsAt)
-                : 'Encore Premium is active.'
-              : `7 days free, then £1.99/month. ${GENERATE_MORE_UNLOCKS}`}
-          </p>
+          <p className="account-card__lede">{subscriptionDescription(entitlement)}</p>
           {portalError ? (
             <div className="account-day-portal">
               <p className="account-day-note" role="alert">
@@ -250,7 +242,7 @@ export function AccountPage() {
             </div>
           ) : null}
           <div className="account-card__actions">
-            {entitlement.entitled ? (
+            {entitlement.billingEnabled && canManageSubscription(entitlement) ? (
               <button
                 type="button"
                 className="account-card__btn encore-focus-ring"
@@ -259,28 +251,9 @@ export function AccountPage() {
               >
                 Manage subscription
               </button>
-            ) : (
-              <button
-                type="button"
-                className="account-card__btn encore-focus-ring"
-                disabled={billingBusy}
-                onClick={() => {
-                  setBillingBusy(true);
-                  void startPremiumCheckout()
-                    .then((url) => {
-                      window.location.href = url;
-                    })
-                    .catch((ex: Error) => {
-                      setErr(ex.message);
-                      setBillingBusy(false);
-                    });
-                }}
-              >
-                Start free trial
-              </button>
-            )}
+            ) : null}
             <Link to="/premium" className="account-card__link encore-focus-ring">
-              Learn more
+              {entitlement.entitled ? 'Premium benefits' : 'Explore Premium and pricing'}
             </Link>
           </div>
         </section>

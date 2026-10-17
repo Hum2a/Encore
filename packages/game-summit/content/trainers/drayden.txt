@@ -1,0 +1,53 @@
+Hydreigon @ Choice Specs
+Ability: Levitate
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Draco Meteor
+- Dragon Pulse
+- Dark Pulse
+- Fire Blast
+
+Haxorus @ Life Orb
+Ability: Mold Breaker
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Earthquake
+- Dragon Tail
+- Swords Dance
+
+Druddigon @ Leftovers
+Ability: Sheer Force
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Superpower
+- Earthquake
+- Sucker Punch
+- Hone Claws
+
+Reshiram @ Choice Specs
+Ability: Turboblaze
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Draco Meteor
+- Overheat
+- Blue Flare
+- Fire Blast
+
+Zekrom @ Life Orb
+Ability: Teravolt
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Fusion Bolt
+- Wild Charge
+- Dragon Claw
+- Hone Claws
+
+Kyurem @ Choice Specs
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Draco Meteor
+- Ice Beam
+- Dragon Pulse
+- Blizzard
