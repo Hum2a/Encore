@@ -54,4 +54,12 @@ export default {
   venusaur: 'Grass/Poison. Sleep Powder and Swords Dance make it a patient sweeper.',
   victreebel: 'Grass/Poison. Sleep Powder into Razor Leaf pressure.',
   zapdos: 'Electric/Flying. Strong Thunderbolts and immune to Ground moves.',
+  onix: 'Rock/Ground. Enormous Defense, and Explosion makes the last hit count.',
+  electrode: 'Electric. Very fast, with Explosion as a last resort.',
+  magneton: 'Electric. High Special, with Thunderbolt and Thunder Wave.',
+  tangela: 'Grass. Sleep Powder and Swords Dance into a slow physical sweep.',
+  vileplume: 'Grass/Poison. Powders to open, then a heavy physical hit.',
+  parasect: 'Bug/Grass. Swords Dance and Slash for a sharp physical sweep.',
+  muk: 'Poison. A bulky body that can explode on the way out.',
+  weezing: 'Poison. Explosion and Fire Blast for a short, loud fight.',
 } satisfies TextTable;

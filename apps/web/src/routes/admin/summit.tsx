@@ -1,30 +1,18 @@
 import { SummitPoolDraft } from './summit-pool-draft.js';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import {
   adminApi,
   type SummitBattleEntry,
   type SummitVerifyIssue,
   type SummitCalendarDay,
-  type SummitDayInfo,
 } from '../../lib/admin-api.js';
 import { latestChallenge, summitChallengeIds } from '@encore/game-summit/challenges';
 import { utcTodayIso } from '../../lib/play-state-db.js';
 import { useAdminConfirm } from './admin-confirm.js';
 import { AdminPage } from './shell.js';
 import { BAND, effectiveDay, formatWinRate, winRateOutOfBand } from './summit-helpers.js';
-
-function DaySummary({ info }: { info: SummitDayInfo }) {
-  return (
-    <>
-      <strong>{info.lead}</strong> lead: {info.team.join(', ')}
-      <br />
-      <span className="admin-shell__muted">
-        vs {info.trainer} ({info.challengeId}@{info.contentVersion})
-      </span>
-    </>
-  );
-}
 
 /**
  * `/admin/summit` (S11): the next 30 days of official battles with their
@@ -47,6 +35,8 @@ export function AdminSummit() {
   const [entries, setEntries] = useState<SummitBattleEntry[] | null>(null);
   const [modTier, setModTier] = useState('medium');
   const [issues, setIssues] = useState<SummitVerifyIssue[] | null>(null);
+  const [focus, setFocus] = useState<'all' | 'watch' | 'override' | 'ahead'>('all');
+  const [openDate, setOpenDate] = useState<string | null>(null);
   const { ask, sheet } = useAdminConfirm();
 
   async function loadDays() {
@@ -151,6 +141,20 @@ export function AdminSummit() {
       .catch((e: Error) => setErr(e.message));
   }
 
+  const today = utcTodayIso();
+  const watchCount = days.filter((day) =>
+    winRateOutOfBand(day.override ? null : day.winRate),
+  ).length;
+  const overrideCount = days.filter((day) => day.override).length;
+  const shown = useMemo(() => {
+    return days.filter((day) => {
+      if (focus === 'watch') return winRateOutOfBand(day.override ? null : day.winRate);
+      if (focus === 'override') return Boolean(day.override);
+      if (focus === 'ahead') return day.date >= today;
+      return true;
+    });
+  }, [days, focus, today]);
+
   function toggleHidden(entry: SummitBattleEntry) {
     void adminApi
       .hideBattleEntry(gameId, modDate, entry.userId, !entry.hidden, modTier)
@@ -186,63 +190,124 @@ export function AdminSummit() {
         </label>
       </div>
       {busy ? <p className="admin-shell__muted">Loading…</p> : null}
-      <p className="admin-count">{days.length} days</p>
-      <table className="admin-table admin-table--sticky admin-summit__table">
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Battle</th>
-            <th>Balance</th>
-            <th>Win rate</th>
-            <th>Source</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          {days.map((day) => {
-            const info = effectiveDay(day);
-            const rate = day.override ? null : day.winRate;
-            return (
-              <tr key={day.date}>
-                <td>{day.date}</td>
-                <td>
-                  <DaySummary info={info} />
-                </td>
-                <td>
-                  {info.balanceScore}/100
-                  {info.failedChecks.length ? (
-                    <span className="admin-shell__muted"> ({info.failedChecks.join(', ')})</span>
-                  ) : null}
-                </td>
-                <td className={winRateOutOfBand(rate) ? 'admin-summit__flag' : undefined}>
+      <div className="admin-tile-grid">
+        <div className="admin-tile">
+          <span className="admin-tile__label">Days</span>
+          <strong className="admin-tile__value">{days.length}</strong>
+        </div>
+        <div className="admin-tile">
+          <span className="admin-tile__label">Outside the band</span>
+          <strong className="admin-tile__value">{watchCount}</strong>
+        </div>
+        <div className="admin-tile">
+          <span className="admin-tile__label">Overrides</span>
+          <strong className="admin-tile__value">{overrideCount}</strong>
+        </div>
+      </div>
+      <div className="admin-summit__filters" role="group" aria-label="Which days to show">
+        {(
+          [
+            ['all', 'All days'],
+            ['watch', 'Needs a look'],
+            ['override', 'Overrides'],
+            ['ahead', 'Still ahead'],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            className="admin-btn encore-focus-ring"
+            aria-pressed={focus === id}
+            onClick={() => setFocus(id)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <ul className="admin-summit__days">
+        {shown.map((day) => {
+          const info = effectiveDay(day);
+          const rate = day.override ? null : day.winRate;
+          const open = openDate === day.date;
+          const source = day.override
+            ? `Override${day.override.note ? `: ${day.override.note}` : ''}`
+            : day.pinned
+              ? `Index #${day.attempt}`
+              : `Generated #${day.attempt}`;
+          return (
+            <li
+              key={day.date}
+              className={`admin-summit__day${winRateOutOfBand(rate) ? ' admin-summit__day--flag' : ''}${
+                day.date === today ? ' admin-summit__day--today' : ''
+              }`}
+            >
+              <button
+                type="button"
+                className="admin-summit__day-toggle encore-focus-ring"
+                aria-expanded={open}
+                onClick={() => setOpenDate(open ? null : day.date)}
+              >
+                <span className="admin-summit__day-date">{day.date}</span>
+                <span>
+                  <strong>{info.lead}</strong> lead vs {info.trainer}
+                </span>
+                <span className={winRateOutOfBand(rate) ? 'admin-summit__flag' : undefined}>
                   {day.override ? 'override' : formatWinRate(rate)}
-                </td>
-                <td>
-                  {day.override
-                    ? `Override${day.override.note ? `: ${day.override.note}` : ''}`
-                    : day.pinned
-                      ? `Index #${day.attempt}`
-                      : `Generated #${day.attempt}`}
-                </td>
-                <td>
-                  <Link className="encore-focus-ring" to={`/${gameId}/d/${day.date}`}>
-                    Open
-                  </Link>{' '}
-                  {day.editable ? (
-                    <button
-                      type="button"
-                      className="encore-focus-ring"
-                      onClick={() => openEditor(day)}
-                    >
-                      {day.override ? 'Edit' : 'Override'}
-                    </button>
-                  ) : null}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+                </span>
+                <span className="admin-shell__muted">{source}</span>
+              </button>
+              {open ? (
+                <div className="admin-summit__day-body">
+                  <p>
+                    {info.balanceScore}/100
+                    {info.failedChecks.length ? ` (${info.failedChecks.join(', ')})` : ''}
+                    {' · '}
+                    {info.challengeId}@{info.contentVersion}
+                  </p>
+                  <ul className="admin-summit__team" aria-label="Team">
+                    {info.team.map((name) => (
+                      <li key={name}>{name}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              <div className="admin-feed__actions admin-summit__day-actions">
+                <Link className="admin-btn encore-focus-ring" to={`/${gameId}/d/${day.date}`}>
+                  Open
+                </Link>
+                {day.editable ? (
+                  <button
+                    type="button"
+                    className="admin-btn encore-focus-ring"
+                    onClick={() => openEditor(day)}
+                  >
+                    {day.override ? 'Edit' : 'Override'}
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  className="admin-btn encore-focus-ring"
+                  onClick={() => {
+                    setModDate(day.date);
+                    void loadEntries(day.date);
+                  }}
+                >
+                  Load board
+                </button>
+                <button
+                  type="button"
+                  className="admin-btn encore-focus-ring"
+                  disabled={day.date >= today}
+                  onClick={() => verifyDay(day.date)}
+                >
+                  Verify
+                </button>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      {shown.length === 0 ? <p className="admin-empty">No days in this view.</p> : null}
 
       <h2 className="admin-summit__heading">Leaderboard moderation</h2>
       <div className="admin-toolbar">
@@ -279,46 +344,51 @@ export function AdminSummit() {
         ) : (
           <>
             <p className="admin-count">{entries.length} entries</p>
-            <table className="admin-table admin-table--sticky">
-              <thead>
-                <tr>
-                  <th>Player</th>
-                  <th>Score</th>
-                  <th>Turns</th>
-                  <th>Result</th>
-                  <th>Status</th>
-                  <th>Verified</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody>
-                {entries.map((entry) => (
-                  <tr key={entry.userId}>
-                    <td>
-                      <Link className="encore-focus-ring" to={`/admin/users/${entry.userId}`}>
-                        {entry.displayName || entry.userId}
-                      </Link>
-                    </td>
-                    <td>{entry.score}</td>
-                    <td>{entry.turns}</td>
-                    <td>{entry.outcome}</td>
-                    <td>{entry.hidden ? 'Hidden' : 'Shown'}</td>
-                    <td title={entry.verify?.note ?? undefined}>
-                      {entry.verify?.status ?? 'Not yet'}
-                    </td>
-                    <td>
+            <ul className="admin-feed">
+              {entries.map((entry) => (
+                <li key={entry.userId}>
+                  <div className="admin-feed__item">
+                    <div className="admin-feed__main">
+                      <p className="admin-feed__title">
+                        <Link className="encore-focus-ring" to={`/admin/users/${entry.userId}`}>
+                          {entry.displayName || entry.userId}
+                        </Link>
+                      </p>
+                      <p className="admin-feed__meta">
+                        <span>{entry.score} pts</span>
+                        <span className="admin-feed__meta-sep" aria-hidden>
+                          ·
+                        </span>
+                        <span>{entry.turns} turns</span>
+                        <span className="admin-feed__meta-sep" aria-hidden>
+                          ·
+                        </span>
+                        <span>{entry.outcome}</span>
+                        <span className="admin-feed__meta-sep" aria-hidden>
+                          ·
+                        </span>
+                        <span>{entry.hidden ? 'Hidden' : 'Shown'}</span>
+                        <span className="admin-feed__meta-sep" aria-hidden>
+                          ·
+                        </span>
+                        <span title={entry.verify?.note ?? undefined}>
+                          {entry.verify?.status ?? 'Not yet'}
+                        </span>
+                      </p>
+                    </div>
+                    <div className="admin-feed__actions">
                       <button
                         type="button"
-                        className="encore-focus-ring"
+                        className="admin-btn encore-focus-ring"
                         onClick={() => toggleHidden(entry)}
                       >
                         {entry.hidden ? 'Unhide' : 'Hide'}
                       </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </>
         )
       ) : null}
@@ -340,25 +410,12 @@ export function AdminSummit() {
         ) : (
           <>
             <p className="admin-count">{issues.length} issues</p>
-            <table className="admin-table admin-table--sticky">
-              <thead>
-                <tr>
-                  <th>Day</th>
-                  <th>Challenge</th>
-                  <th>Player</th>
-                  <th>Score</th>
-                  <th>Verdict</th>
-                  <th>Board</th>
-                </tr>
-              </thead>
-              <tbody>
-                {issues.map((issue) => (
-                  <tr key={issue.playId}>
-                    <td>{issue.date}</td>
-                    <td>
-                      {issue.gameId} ({issue.difficulty})
-                    </td>
-                    <td>
+          <ul className="admin-feed">
+            {issues.map((issue) => (
+              <li key={issue.playId}>
+                <div className="admin-feed__item">
+                  <div className="admin-feed__main">
+                    <p className="admin-feed__title">
                       {issue.userId ? (
                         <Link className="encore-focus-ring" to={`/admin/users/${issue.userId}`}>
                           {issue.displayName || issue.userId}
@@ -366,23 +423,43 @@ export function AdminSummit() {
                       ) : (
                         'Guest'
                       )}
-                    </td>
-                    <td>{issue.score}</td>
-                    <td title={issue.note ?? undefined}>
-                      {issue.status}
-                      {issue.note ? `: ${issue.note}` : ''}
-                    </td>
-                    <td>{issue.hidden ? 'Hidden' : 'Shown'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    </p>
+                    <p className="admin-feed__meta">
+                      <span>{issue.date}</span>
+                      <span className="admin-feed__meta-sep" aria-hidden>
+                        ·
+                      </span>
+                      <span>
+                        {issue.gameId} ({issue.difficulty})
+                      </span>
+                      <span className="admin-feed__meta-sep" aria-hidden>
+                        ·
+                      </span>
+                      <span>{issue.score} pts</span>
+                      <span className="admin-feed__meta-sep" aria-hidden>
+                        ·
+                      </span>
+                      <span title={issue.note ?? undefined}>
+                        {issue.status}
+                        {issue.note ? `: ${issue.note}` : ''}
+                      </span>
+                      <span className="admin-feed__meta-sep" aria-hidden>
+                        ·
+                      </span>
+                      <span>{issue.hidden ? 'Hidden' : 'Shown'}</span>
+                    </p>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
           </>
         )
       ) : null}
 
-      {editing ? (
-        <div className="encore-sheet-backdrop" role="presentation">
+      {editing
+        ? createPortal(
+            <div className="encore-sheet-backdrop" role="presentation">
           <div
             className="encore-sheet admin-glyph__sheet"
             role="dialog"
@@ -472,8 +549,10 @@ export function AdminSummit() {
               </button>
             </div>
           </div>
-        </div>
-      ) : null}
+            </div>,
+            document.body,
+          )
+        : null}
       {sheet}
     </AdminPage>
   );

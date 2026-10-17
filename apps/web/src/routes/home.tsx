@@ -15,6 +15,7 @@ import { HomeCategories } from './home-categories.js';
 import { GlyphPassportStrip } from './home-glyph-passport.js';
 import { LetterGuessLadder } from './home-letter-ladder.js';
 import { SummitBattleCards } from './home-summit-cards.js';
+import { GeographyHome } from './home-geography.js';
 import { fetchAuthMeta, getAuthUser, signOut } from '../lib/auth.js';
 import { fetchGameCatalogue, hasGameCatalogue } from '../lib/catalogue.js';
 import {
@@ -41,6 +42,7 @@ import { useProgressEpoch } from '../lib/use-progress-epoch.js';
 import { canAccessAdminPanel, parseRole } from '@encore/shared';
 import { getLastSeenWhatsNew, type WhatsNewEntry } from '../lib/whats-new.js';
 import { HOME_VISITED_KEY, readJson, SWEEP_KEY, timeOfDayGreeting } from '../lib/shell-day.js';
+import { applyPaperTheme, readPaperThemeDark } from '../lib/paper-theme.js';
 import { ContinueStrip, DailyChecklist, FooterTip, ShellChrome } from './shell-chrome.js';
 import './shell-day.css';
 
@@ -282,16 +284,8 @@ function GameRow({
   );
 }
 
-const THEME_KEY = 'encore:theme-dark';
-
 function ThemePaperButton() {
-  const [dark, setDark] = useState(() => {
-    try {
-      return localStorage.getItem(THEME_KEY) === '1';
-    } catch {
-      return false;
-    }
-  });
+  const [dark, setDark] = useState(readPaperThemeDark);
 
   return (
     <button
@@ -300,13 +294,7 @@ function ThemePaperButton() {
       aria-pressed={dark}
       onClick={() => {
         const next = !dark;
-        setDark(next);
-        try {
-          localStorage.setItem(THEME_KEY, next ? '1' : '0');
-        } catch {
-          /* private mode */
-        }
-        document.documentElement.classList.toggle('encore-theme-dark', next);
+        applyPaperTheme(next, { animate: true, onApply: () => setDark(next) });
       }}
     >
       {dark ? 'Light paper' : 'Dark paper'}
@@ -431,8 +419,6 @@ export function Home() {
   return (
     <div className="home">
       <div className="home-atmosphere" aria-hidden="true" />
-      <ShellChrome showSearch onSearch={setCatalogQuery} />
-      <ContinueStrip />
 
       <nav className="home-account encore-enter--soft" aria-label="Account">
         {accountEmail ? (
@@ -504,6 +490,8 @@ export function Home() {
           </a>
         </div>
       </header>
+      <ShellChrome showSearch onSearch={setCatalogQuery} />
+      <ContinueStrip />
 
       <section className="shell-day-today" aria-label="Today by family">
         {CATALOG_FAMILIES.map((family) => {
@@ -546,6 +534,15 @@ export function Home() {
                   <GlyphPassportStrip />
                   <LetterGuessLadder entries={entries} unlocked={unlocked} />
                 </>
+              );
+            } else if (family.id === 'geography') {
+              content = (
+                <GeographyHome
+                  entries={entries}
+                  unlocked={unlocked}
+                  marks={marks}
+                  actions={(entry) => <ModeRail gameId={entry.id} />}
+                />
               );
             } else if (family.id === 'pokemon-battle') {
               content = (

@@ -79,3 +79,305 @@ One line per frozen content version, written by `npm run summit:content`. Manual
 - 2026-10-15: challenge `summit-sinnoh` v2 (cynthia@1, gen4-sinnoh@2, weekly from 2026-12-15).
 - 2026-10-15: challenge `summit-steven-draft` v3 (steven@1, gen3-expanded@3, daily from 2026-12-15).
 - 2026-10-15: challenge `summit-wallace-rain` v3 (wallace@1, gen3-expanded@3, daily from 2026-12-15).
+- 2026-10-17: pool `gen3-classic` v2 (42 sets; added venusaur, charizard, blastoise, feraligatr, typhlosion, meganium).
+- 2026-10-17: pool `gen3-little-cup` v2 (20 sets; added chikorita, cyndaquil, totodile, treecko, torchic, mudkip).
+- 2026-10-17: pool `gen4-sinnoh` v3 (56 sets; added venusaur, meganium, typhlosion, sceptile, torterra).
+- 2026-10-17: pool `gen9-world-tour` v3 (66 sets; added meganium, serperior, emboar, samurott, chesnaught).
+- 2026-10-17: challenge `summit-blue` v2 (blue@1, gen3-classic@2, rotation from 2026-12-28).
+- 2026-10-17: challenge `summit-diantha` v3 (diantha@1, gen9-world-tour@3, daily from 2027-01-01).
+- 2026-10-17: challenge `summit-draft` v2 (red@1, gen3-classic@2, daily from 2027-01-01).
+- 2026-10-17: challenge `summit-gauntlet` v2 (blue@1, gen3-classic@2, weekly from 2027-01-01).
+- 2026-10-17: challenge `summit-iris` v3 (iris@1, gen9-world-tour@3, daily from 2027-01-01).
+- 2026-10-17: challenge `summit-kukui` v3 (kukui@1, gen9-world-tour@3, daily from 2027-01-01).
+- 2026-10-17: challenge `summit-lance` v2 (lance@1, gen3-classic@2, rotation from 2026-12-28).
+- 2026-10-17: challenge `summit-leon` v3 (leon@1, gen9-world-tour@3, daily from 2027-01-01).
+- 2026-10-17: challenge `summit-nemona` v3 (nemona@1, gen9-world-tour@3, daily from 2027-01-01).
+- 2026-10-17: challenge `summit` v2 (red@1, gen3-classic@2, daily from 2027-01-01).
+- 2026-10-17: challenge `summit-sinnoh` v3 (cynthia@1, gen4-sinnoh@3, weekly from 2027-01-01).
+- 2026-10-17: challenge `summit-steven` v2 (steven@1, gen3-classic@2, rotation from 2026-12-28).
+- 2026-10-17: challenge `summit-hail` v2 (red@1, gen3-classic@2, rotation from 2027-01-11).
+- 2026-10-17: challenge `summit-inverse` v2 (red@1, gen3-classic@2, rotation from 2027-01-11).
+- 2026-10-17: challenge `summit-little-cup` v2 (joey@1, gen3-little-cup@2, rotation from 2027-01-11).
+- 2026-10-17: challenge `summit-monotype` v2 (red@1, gen3-classic@2, rotation from 2027-01-11).
+- 2026-10-17: challenge `summit-random` v2 (red@1, gen3-classic@2, rotation from 2027-01-11).
+- 2026-10-17: challenge `summit-wallace` v2 (wallace@1, gen3-classic@2, rotation from 2026-12-28).
+- 2026-10-17: pool `gen3-classic` v3 (49 sets; added regirock, regice, registeel, mew, celebi, latias, latios).
+- 2026-10-17: pool `gen3-expanded` v4 (96 sets; added mew).
+- 2026-10-17: pool `gen4-sinnoh` v4 (68 sets; added articuno, moltres, regice, entei, mewtwo, lugia, ho-oh, deoxys, dialga, palkia, giratina, shaymin).
+- 2026-10-17: pool `gen9-world-tour` v4 (94 sets; added articuno, zapdos, moltres, mewtwo, mew, raikou, entei, suicune, lugia, ho-oh, regirock, regice, registeel, deoxys, uxie, mesprit, azelf, dialga, palkia, giratina, phione, manaphy, kyurem, diancie, volcanion, eternatus, kubfu, enamorus).
+- 2026-10-17: challenge `summit-blue` v3 (blue@1, gen3-classic@3, rotation from 2027-01-25).
+- 2026-10-17: challenge `summit-diantha` v4 (diantha@1, gen9-world-tour@4, daily from 2027-02-01).
+- 2026-10-17: challenge `summit-draft` v3 (red@1, gen3-classic@3, daily from 2027-02-01).
+- 2026-10-17: challenge `summit-gauntlet` v3 (blue@1, gen3-classic@3, weekly from 2027-02-01).
+- 2026-10-17: challenge `summit-iris` v4 (iris@1, gen9-world-tour@4, daily from 2027-02-01).
+- 2026-10-17: challenge `summit-karen` v4 (karen@1, gen3-expanded@4, daily from 2027-02-01).
+- 2026-10-17: challenge `summit-kukui` v4 (kukui@1, gen9-world-tour@4, daily from 2027-02-01).
+- 2026-10-17: challenge `summit-lance` v3 (lance@1, gen3-classic@3, rotation from 2027-01-25).
+- 2026-10-17: challenge `summit-leon` v4 (leon@1, gen9-world-tour@4, daily from 2027-02-01).
+- 2026-10-17: challenge `summit-nemona` v4 (nemona@1, gen9-world-tour@4, daily from 2027-02-01).
+- 2026-10-17: challenge `summit` v3 (red@1, gen3-classic@3, daily from 2027-02-01).
+- 2026-10-17: challenge `summit-sinnoh` v4 (cynthia@1, gen4-sinnoh@4, weekly from 2027-02-01).
+- 2026-10-17: challenge `summit-steven-draft` v4 (steven@1, gen3-expanded@4, daily from 2027-02-01).
+- 2026-10-17: challenge `summit-steven` v3 (steven@1, gen3-classic@3, rotation from 2027-01-25).
+- 2026-10-17: challenge `summit-hail` v3 (red@1, gen3-classic@3, rotation from 2027-02-15).
+- 2026-10-17: challenge `summit-inverse` v3 (red@1, gen3-classic@3, rotation from 2027-02-15).
+- 2026-10-17: challenge `summit-monotype` v3 (red@1, gen3-classic@3, rotation from 2027-02-15).
+- 2026-10-17: challenge `summit-random` v3 (red@1, gen3-classic@3, rotation from 2027-02-15).
+- 2026-10-17: challenge `summit-wallace-rain` v4 (wallace@1, gen3-expanded@4, daily from 2027-02-01).
+- 2026-10-17: challenge `summit-wallace` v3 (wallace@1, gen3-classic@3, rotation from 2027-01-25).
+- 2026-10-17: trainer `blaine` v1 (6 sets).
+- 2026-10-17: trainer `brock` v1 (6 sets).
+- 2026-10-17: trainer `erika` v1 (6 sets).
+- 2026-10-17: trainer `koga` v1 (6 sets).
+- 2026-10-17: trainer `ltsurge` v1 (6 sets).
+- 2026-10-17: trainer `misty` v1 (6 sets).
+- 2026-10-17: trainer `sabrina` v1 (6 sets).
+- 2026-10-17: location `celadon-gym` v1 (Celadon Gym).
+- 2026-10-17: location `cerulean-gym` v1 (Cerulean Gym).
+- 2026-10-17: location `cinnabar-gym` v1 (Cinnabar Gym).
+- 2026-10-17: location `fuchsia-gym` v1 (Fuchsia Gym).
+- 2026-10-17: location `pewter-gym` v1 (Pewter Gym).
+- 2026-10-17: location `saffron-gym` v1 (Saffron Gym).
+- 2026-10-17: location `vermilion-gym` v1 (Vermilion Gym).
+- 2026-10-17: challenge `summit-blaine` v1 (blaine@1, gen1-kanto@2, weekly from 2027-03-01).
+- 2026-10-17: challenge `summit-brock` v1 (brock@1, gen1-kanto@2, weekly from 2027-03-01).
+- 2026-10-17: challenge `summit-erika` v1 (erika@1, gen1-kanto@2, weekly from 2027-03-01).
+- 2026-10-17: challenge `summit-koga` v1 (koga@1, gen1-kanto@2, weekly from 2027-03-01).
+- 2026-10-17: challenge `summit-ltsurge` v1 (ltsurge@1, gen1-kanto@2, weekly from 2027-03-01).
+- 2026-10-17: challenge `summit-misty` v1 (misty@1, gen1-kanto@2, weekly from 2027-03-01).
+- 2026-10-17: challenge `summit-sabrina` v1 (sabrina@1, gen1-kanto@2, weekly from 2027-03-01).
+- 2026-10-17: trainer `sabrina` v2 (6 sets; metadata only).
+- 2026-10-17: challenge `summit-sabrina` v2 (sabrina@2, gen1-kanto@2, weekly from 2027-03-02).
+- 2026-10-17: trainer `sabrina` v3 (6 sets; changed hypno, exeggutor).
+- 2026-10-17: challenge `summit-sabrina` v3 (sabrina@3, gen1-kanto@2, weekly from 2027-03-03).
+- 2026-10-17: pool `gen9-mythical` v1 (6 sets).
+- 2026-10-17: pool `gen9-world-tour` v5 (97 sets; added salamence, kommo-o, baxcalibur).
+- 2026-10-17: challenge `summit-diantha` v5 (diantha@1, gen9-world-tour@5, daily from 2027-03-01).
+- 2026-10-17: challenge `summit-iris` v5 (iris@1, gen9-world-tour@5, daily from 2027-03-01).
+- 2026-10-17: challenge `summit-kukui` v5 (kukui@1, gen9-world-tour@5, daily from 2027-03-01).
+- 2026-10-17: challenge `summit-leon` v5 (leon@1, gen9-world-tour@5, daily from 2027-03-01).
+- 2026-10-17: challenge `summit-nemona` v5 (nemona@1, gen9-world-tour@5, daily from 2027-03-01).
+- 2026-10-17: challenge `summit-mythical` v1 (leon@1, gen9-mythical@1, weekly from 2027-03-07).
+- 2026-10-17: pool `gen5-unova` v1 (82 sets).
+- 2026-10-17: trainer `alder` v1 (6 sets).
+- 2026-10-17: challenge `summit-unova` v1 (alder@1, gen5-unova@1, weekly from 2027-04-05).
+- 2026-10-17: pool `gen6-kalos` v1 (38 sets).
+- 2026-10-17: trainer `diantha-kalos` v1 (6 sets).
+- 2026-10-17: challenge `summit-kalos` v1 (diantha-kalos@1, gen6-kalos@1, weekly from 2027-05-02).
+- 2026-10-17: pool `gen7-alola` v1 (65 sets).
+- 2026-10-17: trainer `kukui-alola` v1 (6 sets).
+- 2026-10-17: challenge `summit-alola` v1 (kukui-alola@1, gen7-alola@1, weekly from 2027-06-01).
+- 2026-10-17: pool `gen2-johto` v1 (41 sets).
+- 2026-10-17: pool `gen8-galar` v1 (64 sets).
+- 2026-10-17: trainer `bugsy` v1 (6 sets).
+- 2026-10-17: trainer `chuck` v1 (6 sets).
+- 2026-10-17: trainer `clair` v1 (6 sets).
+- 2026-10-17: trainer `falkner` v1 (6 sets).
+- 2026-10-17: trainer `jasmine` v1 (6 sets).
+- 2026-10-17: trainer `leon-galar` v1 (6 sets).
+- 2026-10-17: trainer `morty` v1 (6 sets).
+- 2026-10-17: trainer `pryce` v1 (6 sets).
+- 2026-10-17: trainer `whitney` v1 (6 sets).
+- 2026-10-17: location `azalea-gym` v1 (Azalea Gym).
+- 2026-10-17: location `cianwood-gym` v1 (Cianwood Gym).
+- 2026-10-17: location `ecruteak-gym` v1 (Ecruteak Gym).
+- 2026-10-17: location `goldenrod-gym` v1 (Goldenrod Gym).
+- 2026-10-17: location `mahogany-gym` v1 (Mahogany Gym).
+- 2026-10-17: location `olivine-gym` v1 (Olivine Gym).
+- 2026-10-17: location `violet-gym` v1 (Violet Gym).
+- 2026-10-17: challenge `summit-bugsy` v1 (bugsy@1, gen2-johto@1, rotation from 2027-04-12).
+- 2026-10-17: challenge `summit-chuck` v1 (chuck@1, gen2-johto@1, rotation from 2027-04-12).
+- 2026-10-17: challenge `summit-clair` v1 (clair@1, gen2-johto@1, rotation from 2027-04-12).
+- 2026-10-17: challenge `summit-falkner` v1 (falkner@1, gen2-johto@1, rotation from 2027-04-12).
+- 2026-10-17: challenge `summit-galar` v1 (leon-galar@1, gen8-galar@1, weekly from 2027-07-07).
+- 2026-10-17: challenge `summit-jasmine` v1 (jasmine@1, gen2-johto@1, rotation from 2027-04-12).
+- 2026-10-17: challenge `summit-morty` v1 (morty@1, gen2-johto@1, rotation from 2027-04-12).
+- 2026-10-17: challenge `summit-pryce` v1 (pryce@1, gen2-johto@1, rotation from 2027-04-12).
+- 2026-10-17: challenge `summit-whitney` v1 (whitney@1, gen2-johto@1, rotation from 2027-04-12).
+- 2026-10-17: pool `gen9-paldea` v1 (87 sets).
+- 2026-10-17: trainer `geeta-paldea` v1 (6 sets).
+- 2026-10-17: challenge `summit-paldea` v1 (geeta-paldea@1, gen9-paldea@1, weekly from 2027-08-05).
+- 2026-10-17: trainer `brawly` v1 (6 sets).
+- 2026-10-17: trainer `flannery` v1 (6 sets).
+- 2026-10-17: trainer `juan` v1 (6 sets).
+- 2026-10-17: trainer `norman` v1 (6 sets).
+- 2026-10-17: trainer `roxanne` v1 (6 sets).
+- 2026-10-17: trainer `tateandliza` v1 (6 sets).
+- 2026-10-17: trainer `wattson` v1 (6 sets).
+- 2026-10-17: trainer `winona` v1 (6 sets).
+- 2026-10-17: location `dewford-gym` v1 (Dewford Gym).
+- 2026-10-17: location `fortree-gym` v1 (Fortree Gym).
+- 2026-10-17: location `lavaridge-gym` v1 (Lavaridge Gym).
+- 2026-10-17: location `mauville-gym` v1 (Mauville Gym).
+- 2026-10-17: location `mossdeep-gym` v1 (Mossdeep Gym).
+- 2026-10-17: location `petalburg-gym` v1 (Petalburg Gym).
+- 2026-10-17: location `rustboro-gym` v1 (Rustboro Gym).
+- 2026-10-17: challenge `summit-brawly` v1 (brawly@1, gen3-expanded@4, rotation from 2027-05-17).
+- 2026-10-17: challenge `summit-flannery` v1 (flannery@1, gen3-expanded@4, rotation from 2027-05-17).
+- 2026-10-17: challenge `summit-juan` v1 (juan@1, gen3-expanded@4, rotation from 2027-05-17).
+- 2026-10-17: challenge `summit-norman` v1 (norman@1, gen3-expanded@4, rotation from 2027-05-17).
+- 2026-10-17: challenge `summit-roxanne` v1 (roxanne@1, gen3-expanded@4, rotation from 2027-05-17).
+- 2026-10-17: challenge `summit-tateandliza` v1 (tateandliza@1, gen3-expanded@4, rotation from 2027-05-17).
+- 2026-10-17: challenge `summit-wattson` v1 (wattson@1, gen3-expanded@4, rotation from 2027-05-17).
+- 2026-10-17: challenge `summit-winona` v1 (winona@1, gen3-expanded@4, rotation from 2027-05-17).
+- 2026-10-17: trainer `byron` v1 (6 sets).
+- 2026-10-17: trainer `candice` v1 (6 sets).
+- 2026-10-17: trainer `crasherwake` v1 (6 sets).
+- 2026-10-17: trainer `fantina` v1 (6 sets).
+- 2026-10-17: trainer `gardenia` v1 (6 sets).
+- 2026-10-17: trainer `maylene` v1 (6 sets).
+- 2026-10-17: trainer `roark` v1 (6 sets).
+- 2026-10-17: trainer `volkner` v1 (6 sets).
+- 2026-10-17: location `canalave-gym` v1 (Canalave Gym).
+- 2026-10-17: location `eterna-gym` v1 (Eterna Gym).
+- 2026-10-17: location `hearthome-gym` v1 (Hearthome Gym).
+- 2026-10-17: location `oreburgh-gym` v1 (Oreburgh Gym).
+- 2026-10-17: location `pastoria-gym` v1 (Pastoria Gym).
+- 2026-10-17: location `snowpoint-gym` v1 (Snowpoint Gym).
+- 2026-10-17: location `sunyshore-gym` v1 (Sunyshore Gym).
+- 2026-10-17: location `veilstone-gym` v1 (Veilstone Gym).
+- 2026-10-17: challenge `summit-byron` v1 (byron@1, gen4-sinnoh@4, rotation from 2027-06-14).
+- 2026-10-17: challenge `summit-candice` v1 (candice@1, gen4-sinnoh@4, rotation from 2027-06-14).
+- 2026-10-17: challenge `summit-crasherwake` v1 (crasherwake@1, gen4-sinnoh@4, rotation from 2027-06-14).
+- 2026-10-17: challenge `summit-fantina` v1 (fantina@1, gen4-sinnoh@4, rotation from 2027-06-14).
+- 2026-10-17: challenge `summit-gardenia` v1 (gardenia@1, gen4-sinnoh@4, rotation from 2027-06-14).
+- 2026-10-17: challenge `summit-maylene` v1 (maylene@1, gen4-sinnoh@4, rotation from 2027-06-14).
+- 2026-10-17: challenge `summit-roark` v1 (roark@1, gen4-sinnoh@4, rotation from 2027-06-14).
+- 2026-10-17: challenge `summit-volkner` v1 (volkner@1, gen4-sinnoh@4, rotation from 2027-06-14).
+- 2026-10-17: trainer `acerola` v1 (6 sets).
+- 2026-10-17: trainer `allister` v1 (6 sets).
+- 2026-10-17: trainer `bea` v1 (6 sets).
+- 2026-10-17: trainer `brassius` v1 (6 sets).
+- 2026-10-17: trainer `brycen` v1 (6 sets).
+- 2026-10-17: trainer `burgh` v1 (6 sets).
+- 2026-10-17: trainer `chili` v1 (6 sets).
+- 2026-10-17: trainer `cilan` v1 (6 sets).
+- 2026-10-17: trainer `clay` v1 (6 sets).
+- 2026-10-17: trainer `clemont` v1 (6 sets).
+- 2026-10-17: trainer `cress` v1 (6 sets).
+- 2026-10-17: trainer `drayden` v1 (6 sets).
+- 2026-10-17: trainer `elesa` v1 (6 sets).
+- 2026-10-17: trainer `gordie` v1 (6 sets).
+- 2026-10-17: trainer `grant` v1 (6 sets).
+- 2026-10-17: trainer `grusha` v1 (6 sets).
+- 2026-10-17: trainer `hala` v1 (6 sets).
+- 2026-10-17: trainer `hapu` v1 (6 sets).
+- 2026-10-17: trainer `ilima` v1 (6 sets).
+- 2026-10-17: trainer `iono` v1 (6 sets).
+- 2026-10-17: trainer `kabu` v1 (6 sets).
+- 2026-10-17: trainer `katy` v1 (6 sets).
+- 2026-10-17: trainer `kiawe` v1 (6 sets).
+- 2026-10-17: trainer `kofu` v1 (6 sets).
+- 2026-10-17: trainer `korrina` v1 (6 sets).
+- 2026-10-17: trainer `lana` v1 (6 sets).
+- 2026-10-17: trainer `larry` v1 (6 sets).
+- 2026-10-17: trainer `lenora` v1 (6 sets).
+- 2026-10-17: trainer `mallow` v1 (6 sets).
+- 2026-10-17: trainer `melony` v1 (6 sets).
+- 2026-10-17: trainer `milo` v1 (6 sets).
+- 2026-10-17: trainer `mina` v1 (6 sets).
+- 2026-10-17: trainer `nanu` v1 (6 sets).
+- 2026-10-17: trainer `nessa` v1 (6 sets).
+- 2026-10-17: trainer `olivia` v1 (6 sets).
+- 2026-10-17: trainer `olympia` v1 (6 sets).
+- 2026-10-17: trainer `opal` v1 (6 sets).
+- 2026-10-17: trainer `piers` v1 (6 sets).
+- 2026-10-17: trainer `raihan` v1 (6 sets).
+- 2026-10-17: trainer `ramos` v1 (6 sets).
+- 2026-10-17: trainer `ryme` v1 (6 sets).
+- 2026-10-17: trainer `skyla` v1 (6 sets).
+- 2026-10-17: trainer `sophocles` v1 (6 sets).
+- 2026-10-17: trainer `tulip` v1 (6 sets).
+- 2026-10-17: trainer `valerie` v1 (6 sets).
+- 2026-10-17: trainer `viola` v1 (6 sets).
+- 2026-10-17: trainer `wulfric` v1 (6 sets).
+- 2026-10-17: location `alfornada-gym` v1 (Alfornada Gym).
+- 2026-10-17: location `anistar-gym` v1 (Anistar Gym).
+- 2026-10-17: location `artazon-gym` v1 (Artazon Gym).
+- 2026-10-17: location `ballonlea-gym` v1 (Ballonlea Gym).
+- 2026-10-17: location `brooklet-trial` v1 (Brooklet).
+- 2026-10-17: location `cascarrafa-gym` v1 (Cascarrafa Gym).
+- 2026-10-17: location `castelia-gym` v1 (Castelia Gym).
+- 2026-10-17: location `circhester-gym` v1 (Circhester Gym).
+- 2026-10-17: location `cortondo-gym` v1 (Cortondo Gym).
+- 2026-10-17: location `coumarine-gym` v1 (Coumarine Gym).
+- 2026-10-17: location `cyllage-gym` v1 (Cyllage Gym).
+- 2026-10-17: location `driftveil-gym` v1 (Driftveil Gym).
+- 2026-10-17: location `glaseado-gym` v1 (Glaseado Gym).
+- 2026-10-17: location `hammerlocke-gym` v1 (Hammerlocke Gym).
+- 2026-10-17: location `hokulani-trial` v1 (Hokulani).
+- 2026-10-17: location `hulbury-gym` v1 (Hulbury Gym).
+- 2026-10-17: location `icirrus-gym` v1 (Icirrus Gym).
+- 2026-10-17: location `ilima-trial` v1 (Ilima's Trial).
+- 2026-10-17: location `laverre-gym` v1 (Laverre Gym).
+- 2026-10-17: location `levincia-gym` v1 (Levincia Gym).
+- 2026-10-17: location `lumiose-gym` v1 (Lumiose Gym).
+- 2026-10-17: location `lush-trial` v1 (Lush Jungle).
+- 2026-10-17: location `medali-gym` v1 (Medali Gym).
+- 2026-10-17: location `megamart-trial` v1 (Thrifty Megamart).
+- 2026-10-17: location `melemele-kahuna` v1 (Melemele Kahuna).
+- 2026-10-17: location `mistralton-gym` v1 (Mistralton Gym).
+- 2026-10-17: location `montenevera-gym` v1 (Montenevera Gym).
+- 2026-10-17: location `motostoke-gym` v1 (Motostoke Gym).
+- 2026-10-17: location `nacrene-gym` v1 (Nacrene Gym).
+- 2026-10-17: location `nimbasa-gym` v1 (Nimbasa Gym).
+- 2026-10-17: location `opelucid-gym` v1 (Opelucid Gym).
+- 2026-10-17: location `po-town` v1 (Po Town).
+- 2026-10-17: location `poni-canyon` v1 (Vast Poni Canyon).
+- 2026-10-17: location `ruins-trial` v1 (Ruins).
+- 2026-10-17: location `santalune-gym` v1 (Santalune Gym).
+- 2026-10-17: location `seafolk-trial` v1 (Seafolk).
+- 2026-10-17: location `shalour-gym` v1 (Shalour Gym).
+- 2026-10-17: location `snowbelle-gym` v1 (Snowbelle Gym).
+- 2026-10-17: location `spikemuth-gym` v1 (Spikemuth Gym).
+- 2026-10-17: location `stow-on-side-gym` v1 (Stow-on-Side Gym).
+- 2026-10-17: location `striaton-gym` v1 (Striaton Gym).
+- 2026-10-17: location `turffield-gym` v1 (Turffield Gym).
+- 2026-10-17: location `wela-trial` v1 (Wela Volcano).
+- 2026-10-17: challenge `summit-acerola` v1 (acerola@1, gen7-alola@1, rotation from 2027-09-06).
+- 2026-10-17: challenge `summit-allister` v1 (allister@1, gen8-galar@1, rotation from 2027-10-04).
+- 2026-10-17: challenge `summit-bea` v1 (bea@1, gen8-galar@1, rotation from 2027-10-04).
+- 2026-10-17: challenge `summit-brassius` v1 (brassius@1, gen9-paldea@1, rotation from 2027-11-01).
+- 2026-10-17: challenge `summit-brycen` v1 (brycen@1, gen5-unova@1, rotation from 2027-07-12).
+- 2026-10-17: challenge `summit-burgh` v1 (burgh@1, gen5-unova@1, rotation from 2027-07-12).
+- 2026-10-17: challenge `summit-chili` v1 (chili@1, gen5-unova@1, rotation from 2027-07-12).
+- 2026-10-17: challenge `summit-cilan` v1 (cilan@1, gen5-unova@1, rotation from 2027-07-12).
+- 2026-10-17: challenge `summit-clay` v1 (clay@1, gen5-unova@1, rotation from 2027-07-12).
+- 2026-10-17: challenge `summit-clemont` v1 (clemont@1, gen6-kalos@1, rotation from 2027-08-09).
+- 2026-10-17: challenge `summit-cress` v1 (cress@1, gen5-unova@1, rotation from 2027-07-12).
+- 2026-10-17: challenge `summit-drayden` v1 (drayden@1, gen5-unova@1, rotation from 2027-07-12).
+- 2026-10-17: challenge `summit-elesa` v1 (elesa@1, gen5-unova@1, rotation from 2027-07-12).
+- 2026-10-17: challenge `summit-gordie` v1 (gordie@1, gen8-galar@1, rotation from 2027-10-04).
+- 2026-10-17: challenge `summit-grant` v1 (grant@1, gen6-kalos@1, rotation from 2027-08-09).
+- 2026-10-17: challenge `summit-grusha` v1 (grusha@1, gen9-paldea@1, rotation from 2027-11-01).
+- 2026-10-17: challenge `summit-hala` v1 (hala@1, gen7-alola@1, rotation from 2027-09-06).
+- 2026-10-17: challenge `summit-hapu` v1 (hapu@1, gen7-alola@1, rotation from 2027-09-06).
+- 2026-10-17: challenge `summit-ilima` v1 (ilima@1, gen7-alola@1, rotation from 2027-09-06).
+- 2026-10-17: challenge `summit-iono` v1 (iono@1, gen9-paldea@1, rotation from 2027-11-01).
+- 2026-10-17: challenge `summit-kabu` v1 (kabu@1, gen8-galar@1, rotation from 2027-10-04).
+- 2026-10-17: challenge `summit-katy` v1 (katy@1, gen9-paldea@1, rotation from 2027-11-01).
+- 2026-10-17: challenge `summit-kiawe` v1 (kiawe@1, gen7-alola@1, rotation from 2027-09-06).
+- 2026-10-17: challenge `summit-kofu` v1 (kofu@1, gen9-paldea@1, rotation from 2027-11-01).
+- 2026-10-17: challenge `summit-korrina` v1 (korrina@1, gen6-kalos@1, rotation from 2027-08-09).
+- 2026-10-17: challenge `summit-lana` v1 (lana@1, gen7-alola@1, rotation from 2027-09-06).
+- 2026-10-17: challenge `summit-larry` v1 (larry@1, gen9-paldea@1, rotation from 2027-11-01).
+- 2026-10-17: challenge `summit-lenora` v1 (lenora@1, gen5-unova@1, rotation from 2027-07-12).
+- 2026-10-17: challenge `summit-mallow` v1 (mallow@1, gen7-alola@1, rotation from 2027-09-06).
+- 2026-10-17: challenge `summit-melony` v1 (melony@1, gen8-galar@1, rotation from 2027-10-04).
+- 2026-10-17: challenge `summit-milo` v1 (milo@1, gen8-galar@1, rotation from 2027-10-04).
+- 2026-10-17: challenge `summit-mina` v1 (mina@1, gen7-alola@1, rotation from 2027-09-06).
+- 2026-10-17: challenge `summit-nanu` v1 (nanu@1, gen7-alola@1, rotation from 2027-09-06).
+- 2026-10-17: challenge `summit-nessa` v1 (nessa@1, gen8-galar@1, rotation from 2027-10-04).
+- 2026-10-17: challenge `summit-olivia` v1 (olivia@1, gen7-alola@1, rotation from 2027-09-06).
+- 2026-10-17: challenge `summit-olympia` v1 (olympia@1, gen6-kalos@1, rotation from 2027-08-09).
+- 2026-10-17: challenge `summit-opal` v1 (opal@1, gen8-galar@1, rotation from 2027-10-04).
+- 2026-10-17: challenge `summit-piers` v1 (piers@1, gen8-galar@1, rotation from 2027-10-04).
+- 2026-10-17: challenge `summit-raihan` v1 (raihan@1, gen8-galar@1, rotation from 2027-10-04).
+- 2026-10-17: challenge `summit-ramos` v1 (ramos@1, gen6-kalos@1, rotation from 2027-08-09).
+- 2026-10-17: challenge `summit-ryme` v1 (ryme@1, gen9-paldea@1, rotation from 2027-11-01).
+- 2026-10-17: challenge `summit-skyla` v1 (skyla@1, gen5-unova@1, rotation from 2027-07-12).
+- 2026-10-17: challenge `summit-sophocles` v1 (sophocles@1, gen7-alola@1, rotation from 2027-09-06).
+- 2026-10-17: challenge `summit-tulip` v1 (tulip@1, gen9-paldea@1, rotation from 2027-11-01).
+- 2026-10-17: challenge `summit-valerie` v1 (valerie@1, gen6-kalos@1, rotation from 2027-08-09).
+- 2026-10-17: challenge `summit-viola` v1 (viola@1, gen6-kalos@1, rotation from 2027-08-09).
+- 2026-10-17: challenge `summit-wulfric` v1 (wulfric@1, gen6-kalos@1, rotation from 2027-08-09).

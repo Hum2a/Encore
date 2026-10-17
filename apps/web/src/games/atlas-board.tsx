@@ -1,5 +1,7 @@
 import {
+  continentForScope,
   getCountry,
+  hasCountry,
   nextHint,
   resolveCountryQuery,
   type AtlasMove,
@@ -43,6 +45,7 @@ interface AtlasBoardProps {
   solved: boolean;
   assistive?: boolean;
   revealSolution?: boolean;
+  gameId?: string;
 }
 
 const COMPASS_ANGLE: Record<CompassPoint, number> = {
@@ -62,12 +65,14 @@ export function AtlasBoard({
   onMove,
   assistive,
   revealSolution,
+  gameId = 'atlas',
 }: AtlasBoardProps) {
   const root = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const id = useId();
   const { prefs } = useAtlasPrefs();
-  const weekSolved = useWeekSolved();
+  const weekSolved = useWeekSolved(gameId);
+  const scopeContinent = continentForScope(puzzle.scope);
   const [query, setQuery] = useState('');
   const [continent, setContinent] = useState<string | null>(null);
   const [active, setActive] = useState(-1);
@@ -92,8 +97,8 @@ export function AtlasBoard({
     return ids;
   }, [guessedIds, practice, prefs.excludeWeekSolved, weekSolved]);
   const suggestions = useMemo(
-    () => filterCountrySuggestions(query, continent, suggestionExclude),
-    [query, continent, suggestionExclude],
+    () => filterCountrySuggestions(query, scopeContinent ?? continent, suggestionExclude),
+    [query, continent, scopeContinent, suggestionExclude],
   );
 
   const playing = playState.status === 'playing';
@@ -118,8 +123,8 @@ export function AtlasBoard({
 
   useEffect(() => {
     if (playState.status !== 'won' || !practice) return;
-    rememberWeekSolved(puzzle.targetId);
-  }, [playState.status, practice, puzzle.targetId]);
+    rememberWeekSolved(puzzle.targetId, new Date(), gameId);
+  }, [gameId, playState.status, practice, puzzle.targetId]);
 
   useEffect(() => {
     if (active < 0) return;
@@ -130,7 +135,14 @@ export function AtlasBoard({
     if (!playing) return;
     const result = onMove({ type: 'guess', countryId });
     if (result === false) {
-      setMessage(guessedIds.has(countryId) ? 'Already guessed.' : 'Unknown country.');
+      const outside = scopeContinent && hasCountry(countryId) && !guessedIds.has(countryId);
+      setMessage(
+        guessedIds.has(countryId)
+          ? 'Already guessed.'
+          : outside
+            ? `That country is outside ${scopeContinent}.`
+            : 'Unknown country.',
+      );
       return;
     }
     setQuery('');
@@ -228,7 +240,11 @@ export function AtlasBoard({
         <div>
           <p className="atlas-eyebrow">Mystery country</p>
           <h2>Spin the globe. Chase the heat.</h2>
-          <p>Guess any country. Hotter colours mean you are closer.</p>
+          <p>
+            {scopeContinent
+              ? `Guess a country in ${scopeContinent}. Hotter colours mean you are closer.`
+              : 'Guess any country. Hotter colours mean you are closer.'}
+          </p>
         </div>
         <div className="atlas-budget" aria-live="polite">
           <strong>{playState.guesses.length}</strong>
@@ -271,27 +287,29 @@ export function AtlasBoard({
           {playing ? (
             <div className="atlas-search">
               <label htmlFor={`${id}-search`}>Country</label>
-              <div className="atlas-chips" role="group" aria-label="Continent">
-                <button
-                  type="button"
-                  className="atlas-chip encore-focus-ring"
-                  aria-pressed={continent === null}
-                  {...buttonProps('continent:')}
-                >
-                  All
-                </button>
-                {ATLAS_CONTINENTS.map((name) => (
+              {scopeContinent ? null : (
+                <div className="atlas-chips" role="group" aria-label="Continent">
                   <button
-                    key={name}
                     type="button"
                     className="atlas-chip encore-focus-ring"
-                    aria-pressed={continent === name}
-                    {...buttonProps(`continent:${name}`)}
+                    aria-pressed={continent === null}
+                    {...buttonProps('continent:')}
                   >
-                    {name}
+                    All
                   </button>
-                ))}
-              </div>
+                  {ATLAS_CONTINENTS.map((name) => (
+                    <button
+                      key={name}
+                      type="button"
+                      className="atlas-chip encore-focus-ring"
+                      aria-pressed={continent === name}
+                      {...buttonProps(`continent:${name}`)}
+                    >
+                      {name}
+                    </button>
+                  ))}
+                </div>
+              )}
               <div className="atlas-search-row">
                 <input
                   ref={input}
@@ -452,15 +470,17 @@ export function AtlasBoard({
 
           {playing ? (
             <div className="atlas-actions">
-              <button
-                type="button"
-                className="atlas-button encore-focus-ring"
-                {...buttonProps('hint')}
-                disabled={!hintAvailable}
-                onClick={() => onMove({ type: 'hint' })}
-              >
-                Hint
-              </button>
+              {scopeContinent ? null : (
+                <button
+                  type="button"
+                  className="atlas-button encore-focus-ring"
+                  {...buttonProps('hint')}
+                  disabled={!hintAvailable}
+                  onClick={() => onMove({ type: 'hint' })}
+                >
+                  Hint
+                </button>
+              )}
               {confirmGiveUp ? (
                 <>
                   <button
@@ -497,13 +517,17 @@ export function AtlasBoard({
           ) : null}
         </aside>
 
-        <section className="atlas-diagram" aria-label="World globe">
+        <section
+          className="atlas-diagram"
+          aria-label={scopeContinent ? `${scopeContinent} globe` : 'World globe'}
+        >
           <AtlasGlobe
             guesses={playState.guesses}
             colourBlind={prefs.colourBlind}
             focusId={focusId}
             outlineId={outlineId}
             disabled={!playing}
+            scopeContinent={scopeContinent}
           />
           <HeatLegend colourBlind={prefs.colourBlind} />
           <p className="atlas-globe-help">

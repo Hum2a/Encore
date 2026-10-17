@@ -10,7 +10,9 @@ import { rungGameModule } from '@encore/game-rung';
 import { needleGameModule } from '@encore/game-needle';
 import { GLYPH_MODULES, isGlyphGameId } from '@encore/game-glyph';
 import { kinshipGameModule } from '@encore/game-kinship';
-import { atlasGameModule } from '@encore/game-atlas';
+import { stackGameModule } from '@encore/game-stack';
+import { groveGameModule } from '@encore/game-grove';
+import { ATLAS_CONTINENT_GAMES, ATLAS_MODULES, isAtlasGameId } from '@encore/game-atlas';
 import { latestChallenge, summitChallengeIds } from '@encore/game-summit/challenges';
 import type { ComponentType } from 'react';
 
@@ -26,8 +28,12 @@ const modules: Record<string, AnyGameModule> = {
   crest: crestGameModule as AnyGameModule,
   rung: rungGameModule as AnyGameModule,
   needle: needleGameModule as AnyGameModule,
+  stack: stackGameModule as AnyGameModule,
   kinship: kinshipGameModule as AnyGameModule,
-  atlas: atlasGameModule as AnyGameModule,
+  grove: groveGameModule as AnyGameModule,
+  ...(Object.fromEntries(
+    Object.entries(ATLAS_MODULES).map(([id, mod]) => [id, mod as AnyGameModule]),
+  ) as Record<string, AnyGameModule>),
   ...(Object.fromEntries(
     Object.entries(GLYPH_MODULES).map(([id, mod]) => [id, mod as AnyGameModule]),
   ) as Record<string, AnyGameModule>),
@@ -60,9 +66,12 @@ const lazyLoaded: Record<string, Promise<AnyGameModule>> = {};
 
 export type CatalogStatus = 'live' | 'coming_soon' | 'beta';
 export type CatalogFamily =
+  | 'trees'
   | 'letter-guess'
   | 'grid-logic'
   | 'animal-guess'
+  | 'technology-guess'
+  | 'plant-guess'
   | 'geography'
   | 'pokemon-battle';
 
@@ -77,13 +86,15 @@ export interface PlayerCatalogEntry {
   readonly betaFlag?: string;
 }
 
-export { isGlyphGameId };
+export { isGlyphGameId, isAtlasGameId };
 
 export function isGridLogicGame(gameId: string): boolean {
   return (
     !isGlyphGameId(gameId) &&
     gameId !== 'kinship' &&
-    gameId !== 'atlas' &&
+    gameId !== 'stack' &&
+    gameId !== 'grove' &&
+    !isAtlasGameId(gameId) &&
     !isSummitGameId(gameId)
   );
 }
@@ -126,12 +137,36 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     blurb: 'Find the mystery country. Each guess lights up hotter the closer you are.',
     status: 'live',
   },
+  ...ATLAS_CONTINENT_GAMES.map((game) => ({
+    id: game.id,
+    displayName: game.displayName,
+    family: 'geography' as const,
+    genre: 'Country proximity',
+    blurb: `Find the mystery country in ${game.continent}. Each guess lights up hotter the closer you are.`,
+    status: 'live' as const,
+  })),
+  {
+    id: 'stack',
+    displayName: 'Stack',
+    family: 'technology-guess',
+    genre: 'Technology tree',
+    blurb: 'Find the mystery language, framework or tool. Each guess reveals a shared branch.',
+    status: 'live',
+  },
   {
     id: 'kinship',
     displayName: 'Kinship',
     family: 'animal-guess',
     genre: 'Animal taxonomy',
     blurb: 'Find the mystery animal. Every guess reveals a shared branch of its family tree.',
+    status: 'live',
+  },
+  {
+    id: 'grove',
+    displayName: 'Grove',
+    family: 'plant-guess',
+    genre: 'Plant taxonomy',
+    blurb: 'Find the mystery plant. Every guess reveals a shared branch of its family tree.',
     status: 'live',
   },
   // Letter-guess family: density ladder Glyph → Duo → … → Octo (home M03).
@@ -301,12 +336,22 @@ export const CATALOG_FAMILIES: readonly {
 }[] = [
   { id: 'grid-logic', tab: 'LinkedIn', title: 'Grid logic', analog: 'Like LinkedIn puzzles' },
   { id: 'letter-guess', tab: 'Wordle', title: 'Letter guess', analog: 'Like Wordle' },
-  { id: 'animal-guess', tab: 'Metazooa', title: 'Animal guess', analog: 'Like Metazooa' },
+  {
+    id: 'trees',
+    tab: 'Trees',
+    title: 'Trees',
+    analog: 'Explore the branches of animals, plants and technology',
+  },
   { id: 'geography', tab: 'Geography', title: 'Geography', analog: 'Like geography globes' },
   { id: 'pokemon-battle', tab: 'Pokémon', title: 'Pokémon battle', analog: 'Daily battles' },
 ];
 
 export function listPlayerGamesByFamily(family: CatalogFamily): readonly PlayerCatalogEntry[] {
+  if (family === 'trees') {
+    return PLAYER_CATALOG.filter((g) =>
+      ['animal-guess', 'plant-guess', 'technology-guess'].includes(g.family),
+    );
+  }
   return PLAYER_CATALOG.filter((g) => g.family === family);
 }
 
@@ -388,7 +433,11 @@ export function ensureGamesRegistered(): void {
   registerGame(rungGameModule as AnyGameModule);
   registerGame(needleGameModule as AnyGameModule);
   registerGame(kinshipGameModule as AnyGameModule);
-  registerGame(atlasGameModule as AnyGameModule);
+  registerGame(stackGameModule as AnyGameModule);
+  registerGame(groveGameModule as AnyGameModule);
+  for (const mod of Object.values(ATLAS_MODULES)) {
+    registerGame(mod as AnyGameModule);
+  }
   for (const mod of Object.values(GLYPH_MODULES)) {
     registerGame(mod as AnyGameModule);
   }
@@ -491,11 +540,19 @@ export async function loadGameBoard(gameId: string): Promise<ComponentType<GameB
     const mod = await importBoard(() => import('./summit/summit-board.js'));
     return mod.SummitBoard as ComponentType<GameBoardProps>;
   }
+  if (gameId === 'stack') {
+    const mod = await importBoard(() => import('./stack-board.js'));
+    return mod.StackBoard as ComponentType<GameBoardProps>;
+  }
   if (gameId === 'kinship') {
     const mod = await importBoard(() => import('./kinship-board.js'));
     return mod.KinshipBoard as ComponentType<GameBoardProps>;
   }
-  if (gameId === 'atlas') {
+  if (gameId === 'grove') {
+    const mod = await importBoard(() => import('./grove-board.js'));
+    return mod.GroveBoard as ComponentType<GameBoardProps>;
+  }
+  if (isAtlasGameId(gameId)) {
     const mod = await importBoard(() => import('./atlas-board.js'));
     return mod.AtlasBoard as ComponentType<GameBoardProps>;
   }

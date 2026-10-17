@@ -22,6 +22,10 @@ Implement a standalone `@encore/game-atlas` module and a lazy web renderer, with
 
 Do not copy Globle code, copy text, colour schemes, country lists or assets.
 
+## Addendum 2026-10-17
+
+Continent dailies reuse this module. Each of Europe, Africa, Asia, North America, South America and Oceania is its own game id, streak and practice catalogue. The answer is drawn only from that continent. Guesses outside it do not count. The continent hint stays on world Atlas only. Card titles are the continent names. Routes stay namespaced (`/atlas-europe` and the same pattern). World Atlas seeds and encodings are unchanged.
+
 ## Consequences
 
 Play requires no live map API or new secrets. Daily output is reproducible on web and worker clients. Geography is reserved for later scoped games (`scope: 'world-countries'` on Atlas puzzles). Existing Encore leaderboards are unchanged. Disputed borders follow the pinned Natural Earth view and Encore's documented extras list rather than live political negotiation.

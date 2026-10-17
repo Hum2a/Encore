@@ -90,16 +90,16 @@ async function render() {
 }
 
 const button = (label: string) =>
-  [...container.querySelectorAll('button')].find((b) => b.textContent === label)!;
+  [...document.querySelectorAll('button')].find((b) => b.textContent === label)!;
 
 describe('AdminSummit', () => {
   it('lists days with balance and win rate, and only future days are editable', async () => {
     await render();
-    const rows = container.querySelectorAll('.admin-summit__table tbody tr');
+    const rows = container.querySelectorAll('.admin-summit__day');
     expect(rows).toHaveLength(2);
     expect(rows[0]!.textContent).toContain('55%');
     expect(rows[0]!.textContent).toContain('Index #2');
-    expect(rows[0]!.querySelector('button')).toBeNull();
+    expect(rows[0]!.textContent).not.toContain('Override');
     expect(rows[1]!.querySelector('.admin-summit__flag')?.textContent).toBe('90%');
     expect(rows[1]!.textContent).toContain('Generated #0');
   });
@@ -107,7 +107,7 @@ describe('AdminSummit', () => {
   it('saves another candidate as the override', async () => {
     await render();
     await act(async () => button('Override').click());
-    expect(container.querySelector('[role="dialog"]')).not.toBeNull();
+    expect(document.body.querySelector('[role="dialog"]')).not.toBeNull();
     await act(async () => button('Save override').click());
     expect(api.summitOverride).toHaveBeenCalledWith({
       gameId: 'summit',

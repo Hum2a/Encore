@@ -132,24 +132,25 @@ export function SummitHub(props: SummitHubProps) {
     if (canRun) prefetchSummitEngineWhenIdle();
   }, [canRun]);
 
-  return (
-    <div className={`summit-hub ${seasonalHubClass(now.getUTCMonth() + 1)}`}>
-      {liveToday.length > 0 ? (
-        <section className="summit-hub__dashboard" aria-labelledby="summit-hub-dashboard-title">
-          <h2 className="summit-hub__dashboard-title" id="summit-hub-dashboard-title">
+  const liveTodayPanel =
+    liveToday.length > 0 ? (
+      <details className="summit-hub__dashboard">
+        <summary className="summit-hub__dashboard-summary encore-focus-ring">
+          <span className="summit-hub__dashboard-title" id="summit-hub-dashboard-title">
             Live today
-          </h2>
+          </span>
+          <span className="summit-hub__dashboard-meta">
+            {dashboard.length} at {tierLabel}
+            {monthWrap.battles > 0
+              ? ` · ${monthWrap.wins} wins, ${monthWrap.losses} losses this month`
+              : ''}
+          </span>
+        </summary>
+        <div className="summit-hub__dashboard-body">
           <p className="summit-hub__dashboard-lede">
-            Every challenge running today at {tierLabel} difficulty. Change tier in Settings or with
-            the picker above the battle.
+            Today at {tierLabel}. Change tier in Settings or with the picker above the battle.
+            Counts stay on this device.
           </p>
-          <section className="summit-month-wrap" aria-label="This month on this device">
-            <h3 className="summit-month-wrap__title">This month</h3>
-            <p>
-              {monthWrap.battles} finished battles, {monthWrap.wins} wins, {monthWrap.losses}{' '}
-              losses. Local counts only. No extra score.
-            </p>
-          </section>
           <ul className="summit-hub__challenges">
             {[...dashboard]
               .sort((a, b) => Number(b.id === pinned) - Number(a.id === pinned))
@@ -157,15 +158,16 @@ export function SummitHub(props: SummitHubProps) {
               .map((c) => (
                 <li
                   key={c.id}
-                  className={c.id === pinned ? 'summit-hub__challenge-wrap--pinned' : undefined}
+                  className={`summit-hub__tile${
+                    c.id === pinned ? ' summit-hub__challenge-wrap--pinned' : ''
+                  }${c.id === gameId ? ' summit-hub__tile--current' : ''}`}
+                  style={c.tint ? ({ '--summit-hub-tint': c.tint } as CSSProperties) : undefined}
                 >
                   <Link
-                    className={`summit-hub__challenge encore-focus-ring${
-                      c.id === gameId ? ' summit-hub__challenge--current' : ''
-                    }`}
+                    className="summit-hub__challenge encore-focus-ring"
                     to={`/${c.id}`}
-                    style={c.tint ? ({ '--summit-hub-tint': c.tint } as CSSProperties) : undefined}
                     aria-current={c.id === gameId ? 'page' : undefined}
+                    aria-label={`${c.name}. ${TODAY_DASHBOARD_LABEL[c.status]}. ${c.blurb}`}
                   >
                     <span className="summit-hub__challenge-head">
                       <strong>{c.name}</strong>
@@ -187,19 +189,18 @@ export function SummitHub(props: SummitHubProps) {
                         ))}
                       </ul>
                     ) : null}
-                    <span>{c.blurb}</span>
                   </Link>
                   <button
                     type="button"
-                    className="summit-link-button encore-focus-ring"
+                    className="summit-hub__pin encore-focus-ring"
                     aria-pressed={c.id === pinned}
                     onClick={() => {
-                      const next = c.id === pinned ? null : c.id;
-                      savePinnedChallenge(next);
-                      setPinned(next);
+                      const nextPin = c.id === pinned ? null : c.id;
+                      savePinnedChallenge(nextPin);
+                      setPinned(nextPin);
                     }}
                   >
-                    {c.id === pinned ? 'Pinned: I will play this first' : 'I will play this first'}
+                    {c.id === pinned ? 'Pinned' : 'Pin'}
                   </button>
                 </li>
               ))}
@@ -214,8 +215,12 @@ export function SummitHub(props: SummitHubProps) {
               {finishedOpen ? 'Hide finished challenges' : 'Show finished challenges'}
             </button>
           ) : null}
-        </section>
-      ) : null}
+        </div>
+      </details>
+    ) : null;
+
+  return (
+    <div className={`summit-hub ${seasonalHubClass(now.getUTCMonth() + 1)}`}>
       <section
         className="summit-hub__card"
         aria-labelledby="summit-hub-title"
@@ -289,6 +294,7 @@ export function SummitHub(props: SummitHubProps) {
           Next battle in {formatCountdown(next.ms)} (at {localTime} your time).
         </p>
       </section>
+      {liveTodayPanel}
       <nav className="summit-hub__links" aria-label="Summit">
         <Link className="summit-button summit-button--quiet encore-focus-ring" to="/summit/battles">
           Battle catalogue

@@ -10,6 +10,11 @@ describe('curated catalogue seed parsing', () => {
     expect(parseCuratedCatalogueSeed('kinship:practice:random')).toBeNull();
     expect(parseCuratedCatalogueSeed('kinship:practice:kinship-cat-v2-easy-0000')).toBeNull();
     expect(catalogVersionForToken('kinship-cat-v1-hard-0000')).toBe('kinship-v1');
+    expect(parseCuratedCatalogueSeed('grove:practice:grove-cat-v1-easy-0000')).toEqual({
+      catalogVersion: 'grove-v1',
+      token: 'grove-cat-v1-easy-0000',
+    });
+    expect(catalogVersionForToken('grove-cat-v1-medium-0003')).toBe('grove-v1');
   });
   it('parses stitch / weave / quilt practice seeds', () => {
     expect(parseCuratedCatalogueSeed('stitch:practice:stitch-cat-v2-easy-0000')).toEqual({

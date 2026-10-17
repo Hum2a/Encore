@@ -1,35 +1,147 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { playBattleSfx, playGameSfx } from './game-sfx.js';
+import {
+  playBattleSfx,
+  playGameSfx,
+  resetGameSfxForTests,
+  syncBattleMusic,
+  unlockGameSfx,
+} from './game-sfx.js';
+
+interface FakeSource {
+  buffer: { duration: number } | null;
+  loop: boolean;
+  onended: (() => void) | null;
+  connect: ReturnType<typeof vi.fn>;
+  disconnect: ReturnType<typeof vi.fn>;
+  start: ReturnType<typeof vi.fn>;
+  stop: ReturnType<typeof vi.fn>;
+}
+
+interface FakeGain {
+  gain: { value: number };
+  connect: ReturnType<typeof vi.fn>;
+  disconnect: ReturnType<typeof vi.fn>;
+}
+
+function installAudio(state: AudioContextState = 'running') {
+  const sources: FakeSource[] = [];
+  const gains: FakeGain[] = [];
+  const ctx = {
+    state,
+    currentTime: 0,
+    destination: {},
+    resume: vi.fn(async () => {
+      ctx.state = 'running';
+    }),
+    close: vi.fn(async () => undefined),
+    createGain() {
+      const gain: FakeGain = { gain: { value: 0 }, connect: vi.fn(), disconnect: vi.fn() };
+      gains.push(gain);
+      return gain;
+    },
+    createBufferSource() {
+      const source: FakeSource = {
+        buffer: null,
+        loop: false,
+        onended: null,
+        connect: vi.fn(),
+        disconnect: vi.fn(),
+        start: vi.fn(),
+        stop: vi.fn(function (this: FakeSource) {
+          this.onended?.();
+        }),
+      };
+      sources.push(source);
+      return source;
+    },
+    decodeAudioData: vi.fn(async () => ({ duration: 216 })),
+  };
+  vi.stubGlobal(
+    'AudioContext',
+    vi.fn(() => ctx),
+  );
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(8) })),
+  );
+  return { ctx, sources, gains };
+}
+
+async function flush(): Promise<void> {
+  for (let i = 0; i < 20; i++) await Promise.resolve();
+}
 
 describe('game-sfx', () => {
   afterEach(() => {
+    resetGameSfxForTests();
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
-  it('no-ops when disabled', () => {
+  it('no-ops when disabled or silent', () => {
     const AudioContextMock = vi.fn();
     vi.stubGlobal('AudioContext', AudioContextMock);
     playGameSfx('move', { enabled: false, volume: 0.5, tone: 'soft' });
-    expect(AudioContextMock).not.toHaveBeenCalled();
-  });
-
-  it('no-ops when volume is zero', () => {
-    const AudioContextMock = vi.fn();
-    vi.stubGlobal('AudioContext', AudioContextMock);
     playGameSfx('move', { enabled: true, volume: 0, tone: 'soft' });
-    expect(AudioContextMock).not.toHaveBeenCalled();
-  });
-});
-
-describe('playBattleSfx', () => {
-  afterEach(() => {
-    vi.unstubAllGlobals();
-  });
-
-  it('no-ops when the Summit sound pref is off', () => {
-    const AudioContextMock = vi.fn();
-    vi.stubGlobal('AudioContext', AudioContextMock);
     playBattleSfx('crit', { enabled: false });
     expect(AudioContextMock).not.toHaveBeenCalled();
+  });
+
+  it('decodes once, drops a duplicate while playing, and disconnects', async () => {
+    const { ctx, sources, gains } = installAudio();
+    unlockGameSfx();
+    playGameSfx('move', { enabled: true, volume: 1, tone: 'soft' });
+    playGameSfx('move', { enabled: true, volume: 1, tone: 'arcade' });
+    await flush();
+    expect(ctx.decodeAudioData).toHaveBeenCalledOnce();
+    expect(sources).toHaveLength(1);
+    expect(gains[0]!.gain.value).toBeCloseTo(0.45);
+    expect(sources[0]!.connect).toHaveBeenCalledOnce();
+    sources[0]!.onended?.();
+    expect(sources[0]!.disconnect).toHaveBeenCalled();
+    playBattleSfx('move', { enabled: true, volume: 1 });
+    await flush();
+    expect(ctx.decodeAudioData).toHaveBeenCalledTimes(2);
+    expect(gains[1]!.gain.value).toBeCloseTo(0.8);
+    expect(gains[1]!.gain.value).toBeGreaterThan(gains[0]!.gain.value);
+  });
+
+  it('swallows a decode failure', async () => {
+    const { ctx, sources } = installAudio();
+    ctx.decodeAudioData.mockRejectedValueOnce(new Error('bad ogg'));
+    unlockGameSfx();
+    expect(() => playBattleSfx('ko', { enabled: true, volume: 1 })).not.toThrow();
+    await flush();
+    expect(sources).toHaveLength(0);
+  });
+
+  it('does not start music while suspended, then resumes from the loop offset', async () => {
+    const { ctx, sources, gains } = installAudio('suspended');
+    ctx.resume.mockImplementation(async () => undefined);
+    unlockGameSfx();
+    syncBattleMusic({ enabled: true, volume: 1, active: true });
+    await flush();
+    expect(sources).toHaveLength(0);
+
+    ctx.state = 'running';
+    syncBattleMusic({ enabled: true, volume: 1, active: true });
+    await flush();
+    expect(sources).toHaveLength(1);
+    expect(sources[0]!.loop).toBe(true);
+    expect(sources[0]!.start).toHaveBeenCalledWith(0, 0);
+    expect(gains[0]!.gain.value).toBeCloseTo(0.15);
+
+    ctx.currentTime = 10;
+    syncBattleMusic({ enabled: true, volume: 1, active: false });
+    await flush();
+    expect(sources[0]!.stop).toHaveBeenCalled();
+
+    syncBattleMusic({ enabled: true, volume: 1, active: true });
+    await flush();
+    expect(sources[1]!.start).toHaveBeenCalledWith(0, 10);
+
+    syncBattleMusic({ enabled: false, volume: 1, active: true });
+    await flush();
+    expect(sources[1]!.stop).toHaveBeenCalled();
   });
 });

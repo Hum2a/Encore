@@ -3,6 +3,7 @@ import { dailySeed, type AnyGameModule, type StubPlayState } from '@encore/engin
 import { legalExtends, type StitchPlayState } from '@encore/game-stitch';
 import { legalExtends as wendLegalExtends, type WeavePlayState } from '@encore/game-weave';
 import type { QuiltPlayState } from '@encore/game-quilt';
+import { atlasDisplayName, isAtlasGameId } from '@encore/game-atlas';
 import { isGlyphGameId, type GlyphPlayState } from '@encore/game-glyph';
 import {
   AppShell,
@@ -268,8 +269,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const isCrest = game === 'crest';
   const isRung = game === 'rung';
   const isNeedle = game === 'needle';
+  const isStack = game === 'stack';
   const isKinship = game === 'kinship';
-  const isAtlas = game === 'atlas';
+  const isGrove = game === 'grove';
+  const isTaxonomy = isKinship || isGrove || isStack;
+  const isAtlas = isAtlasGameId(game);
   const isGlyph = isGlyphGameId(game);
   const isPathShell =
     isStitch ||
@@ -281,7 +285,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
     isRung ||
     isNeedle ||
     isGlyph ||
-    isKinship ||
+    isTaxonomy ||
     isAtlas;
   const practiceToken = mode === 'practice' ? searchParams.get('token') : null;
   const practiceTokenRef = useRef<string | null>(practiceToken);
@@ -1019,6 +1023,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
       if (result.valid) {
         playStateRef.current = result.state;
         setPlayState(result.state);
+        playGameSfx('undo', {
+          enabled: gamePrefs.soundsEnabled,
+          volume: gamePrefs.volume,
+          tone: gamePrefs.tone,
+        });
       }
       return;
     }
@@ -1225,7 +1234,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   }, [adapter, hostContext, playState, solved, elapsedMs, stats?.currentStreak, hintsUsed]);
 
   useEffect(() => {
-    if (!isPathShell || isGlyph || isKinship || isAtlas || solved) return;
+    if (!isPathShell || isGlyph || isTaxonomy || isAtlas || solved) return;
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
@@ -1246,7 +1255,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   }, [
     isPathShell,
     isGlyph,
-    isKinship,
+    isTaxonomy,
     isAtlas,
     solved,
     requestHint,
@@ -1526,10 +1535,6 @@ export function GameHost({ mode }: { mode: GameMode }) {
         <a className="shell-day-skip encore-focus-ring" href="#play-board">
           Skip to board
         </a>
-        <ShellChrome />
-        {accountsEnabled && !authUser ? (
-          <p className="shell-day-guest">Progress stays on this browser until you sign in.</p>
-        ) : null}
         <header className="encore-shell__header">
           <div className="encore-shell__left">
             <BrandHomeLink
@@ -1550,6 +1555,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
             </Link>
           </div>
         </header>
+        <ShellChrome />
+        {accountsEnabled && !authUser ? (
+          <p className="shell-day-guest">Progress stays on this browser until you sign in.</p>
+        ) : null}
         <main className="encore-shell__main encore-shell__main--summit">
           <SummitTierPicker
             value={difficulty}
@@ -1580,27 +1589,31 @@ export function GameHost({ mode }: { mode: GameMode }) {
   }
 
   const showNext = adapter.catalogue;
-  const shellName = isAtlas
-    ? 'Atlas'
-    : isKinship
-      ? 'Kinship'
-      : isWeave
-        ? 'Weave'
-        : isQuilt
-          ? 'Quilt'
-          : isLattice
-            ? 'Lattice'
-            : isPolar
-              ? 'Polar'
-              : isCrest
-                ? 'Crest'
-                : isRung
-                  ? 'Rung'
-                  : isNeedle
-                    ? 'Needle'
-                    : isGlyph
-                      ? glyphGameName(game)
-                      : 'Stitch';
+  const shellName = isStack
+    ? 'Stack'
+    : isAtlas
+      ? atlasDisplayName(game)
+      : isGrove
+        ? 'Grove'
+        : isKinship
+          ? 'Kinship'
+          : isWeave
+            ? 'Weave'
+            : isQuilt
+              ? 'Quilt'
+              : isLattice
+                ? 'Lattice'
+                : isPolar
+                  ? 'Polar'
+                  : isCrest
+                    ? 'Crest'
+                    : isRung
+                      ? 'Rung'
+                      : isNeedle
+                        ? 'Needle'
+                        : isGlyph
+                          ? glyphGameName(game)
+                          : 'Stitch';
   /** Stitch/Quilt share encore-shell chrome; Weave has weave-shell. */
   const shellPrefix = isWeave ? 'weave' : 'encore';
   const shellCss = isWeave
@@ -1864,10 +1877,6 @@ export function GameHost({ mode }: { mode: GameMode }) {
         <a className="shell-day-skip encore-focus-ring" href="#play-board">
           Skip to board
         </a>
-        <ShellChrome />
-        {accountsEnabled && !authUser ? (
-          <p className="shell-day-guest">Progress stays on this browser until you sign in.</p>
-        ) : null}
         <header className={`${shellPrefix}-shell__header`}>
           <div className={`${shellPrefix}-shell__left`}>
             <BrandHomeLink
@@ -1927,11 +1936,15 @@ export function GameHost({ mode }: { mode: GameMode }) {
             </button>
           </div>
         </header>
+        <ShellChrome />
+        {accountsEnabled && !authUser ? (
+          <p className="shell-day-guest">Progress stays on this browser until you sign in.</p>
+        ) : null}
 
         <main className={`${shellPrefix}-shell__main`}>
           <div
             id="play-board"
-            className={`${shellPrefix}-shell__panel${isGlyph ? ` ${shellPrefix}-shell__panel--glyph` : ''}${isKinship ? ` ${shellPrefix}-shell__panel--kinship` : ''}${isAtlas ? ` ${shellPrefix}-shell__panel--atlas` : ''} encore-enter encore-enter-delay-3`}
+            className={`${shellPrefix}-shell__panel${isGlyph ? ` ${shellPrefix}-shell__panel--glyph` : ''}${isTaxonomy ? ` ${shellPrefix}-shell__panel--kinship` : ''}${isAtlas ? ` ${shellPrefix}-shell__panel--atlas` : ''} encore-enter encore-enter-delay-3`}
           >
             {isGlyph && themeNote ? <p className="glyph-theme-eyebrow">{themeNote}</p> : null}
             <div className={`${shellPrefix}-shell__meta`} role="status" aria-label="Puzzle details">
@@ -1964,7 +1977,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
                   </button>
                 </span>
               ) : null}
-              {isKinship && (
+              {isTaxonomy && (
                 <DifficultyPicker
                   value={difficulty}
                   options={[...gameModule.difficulties]}
@@ -1993,6 +2006,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 rejectReason={isGlyph ? rejectReason : null}
                 tileFlip={gamePrefs.pathPulse}
                 gameId={game}
+                mode={mode}
+                date={date ?? null}
               />
             </Suspense>
 
@@ -2012,18 +2027,18 @@ export function GameHost({ mode }: { mode: GameMode }) {
                   setMistap(false);
                 }}
                 disabled={!canUndoGame(game, playState)}
-                hidden={isKinship || isAtlas}
+                hidden={isTaxonomy || isAtlas}
               >
                 Undo{undoDepth(game, playState) > 0 ? ` (${undoDepth(game, playState)})` : ''}
               </button>
-              {isGlyph ? null : (
+              {isGlyph || (isAtlas && !gameModule.hint(playState)) ? null : (
                 <button
                   type="button"
                   className={`${shellPrefix}-action ${shellPrefix}-action--primary encore-focus-ring`}
                   onClick={requestHint}
                   disabled={
                     solved ||
-                    ((isKinship || isAtlas) &&
+                    (isTaxonomy &&
                       (Boolean(gameModule.isFailed?.(playState)) || !gameModule.hint(playState)))
                   }
                 >
@@ -2064,8 +2079,18 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 <p>
                   Search for a country and press Guess. Each miss paints that country on the globe
                   with a hotter colour the closer you are. There is no guess limit - your score is
-                  how many tries you needed. Hints reveal the continent. Submitted guesses cannot be
-                  undone.
+                  how many tries you needed.{' '}
+                  {game === 'atlas'
+                    ? 'Hints reveal the continent.'
+                    : 'Guesses stay inside this continent.'}{' '}
+                  Submitted guesses cannot be undone.
+                </p>
+              ) : isStack ? (
+                <p>
+                  Search for a technology and submit a guess. Follow the deepest shared branch to
+                  find the answer in 20 guesses. A branch includes the technology itself and its
+                  descendants. Hints reveal the next group and count in your result. This is a
+                  curated ecosystem map; tools may support other languages too.
                 </p>
               ) : isKinship ? (
                 <p>
@@ -2073,6 +2098,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
                   the closest shared classification. Follow the highlighted branch to find the
                   animal in 20 guesses. Hints reveal the next group and are recorded in your result.
                   Submitted guesses cannot be undone.
+                </p>
+              ) : isGrove ? (
+                <p>
+                  Search for a plant and choose a species, then press Guess. Each guess reveals the
+                  closest shared classification. Follow the highlighted branch to find the plant in
+                  20 guesses. Hints reveal the next group and are recorded in your result. Submitted
+                  guesses cannot be undone.
                 </p>
               ) : isGlyph ? (
                 <p>
@@ -2171,32 +2203,34 @@ export function GameHost({ mode }: { mode: GameMode }) {
       <a className="shell-day-skip encore-focus-ring" href="#play-board">
         Skip to board
       </a>
-      <ShellChrome />
-      {accountsEnabled && !authUser ? (
-        <p className="shell-day-guest">Progress stays on this browser until you sign in.</p>
-      ) : null}
       <AppShell
         header={
-          <div className="flex items-center justify-between gap-4 flex-wrap">
-            <div className="play-nav">
-              <BrandHomeLink className="play-nav__home encore-focus-ring encore-enter--soft" />
-              <h1 className="play-nav__title encore-enter--brand">{gameModule.displayName}</h1>
-              {modeNav}
+          <>
+            <div className="flex items-center justify-between gap-4 flex-wrap">
+              <div className="play-nav">
+                <BrandHomeLink className="play-nav__home encore-focus-ring encore-enter--soft" />
+                <h1 className="play-nav__title encore-enter--brand">{gameModule.displayName}</h1>
+                {modeNav}
+              </div>
+              <div className="flex items-center gap-3 encore-enter encore-enter-delay-2">
+                <span className="shell-day-score-timer">
+                  <Timer
+                    running={running}
+                    initialMs={elapsedMs}
+                    onTick={(ms) => {
+                      elapsedRef.current = ms;
+                      setElapsedMs(ms);
+                    }}
+                  />
+                </span>
+                <StreakBadge count={stats?.currentStreak ?? 0} />
+              </div>
             </div>
-            <div className="flex items-center gap-3 encore-enter encore-enter-delay-2">
-              <span className="shell-day-score-timer">
-                <Timer
-                  running={running}
-                  initialMs={elapsedMs}
-                  onTick={(ms) => {
-                    elapsedRef.current = ms;
-                    setElapsedMs(ms);
-                  }}
-                />
-              </span>
-              <StreakBadge count={stats?.currentStreak ?? 0} />
-            </div>
-          </div>
+            <ShellChrome />
+            {accountsEnabled && !authUser ? (
+              <p className="shell-day-guest">Progress stays on this browser until you sign in.</p>
+            ) : null}
+          </>
         }
         board={
           <div id="play-board" className="encore-enter encore-enter-delay-3">

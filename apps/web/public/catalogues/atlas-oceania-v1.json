@@ -1,0 +1,114 @@
+{
+  "version": "atlas-oceania-v1",
+  "gameId": "atlas-oceania",
+  "counts": {
+    "medium": 13,
+    "total": 13
+  },
+  "puzzles": [
+    {
+      "id": 1,
+      "token": "oceania-cat-v1-medium-0000",
+      "difficulty": "medium",
+      "seed": "oceania-cat-v1-medium-0000",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|oceania|AU"
+    },
+    {
+      "id": 2,
+      "token": "oceania-cat-v1-medium-0001",
+      "difficulty": "medium",
+      "seed": "oceania-cat-v1-medium-0001",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|oceania|FJ"
+    },
+    {
+      "id": 3,
+      "token": "oceania-cat-v1-medium-0002",
+      "difficulty": "medium",
+      "seed": "oceania-cat-v1-medium-0002",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|oceania|FM"
+    },
+    {
+      "id": 4,
+      "token": "oceania-cat-v1-medium-0003",
+      "difficulty": "medium",
+      "seed": "oceania-cat-v1-medium-0003",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|oceania|KI"
+    },
+    {
+      "id": 5,
+      "token": "oceania-cat-v1-medium-0004",
+      "difficulty": "medium",
+      "seed": "oceania-cat-v1-medium-0004",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|oceania|MH"
+    },
+    {
+      "id": 6,
+      "token": "oceania-cat-v1-medium-0005",
+      "difficulty": "medium",
+      "seed": "oceania-cat-v1-medium-0005",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|oceania|NR"
+    },
+    {
+      "id": 7,
+      "token": "oceania-cat-v1-medium-0006",
+      "difficulty": "medium",
+      "seed": "oceania-cat-v1-medium-0006",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|oceania|NZ"
+    },
+    {
+      "id": 8,
+      "token": "oceania-cat-v1-medium-0007",
+      "difficulty": "medium",
+      "seed": "oceania-cat-v1-medium-0007",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|oceania|PG"
+    },
+    {
+      "id": 9,
+      "token": "oceania-cat-v1-medium-0008",
+      "difficulty": "medium",
+      "seed": "oceania-cat-v1-medium-0008",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|oceania|PW"
+    },
+    {
+      "id": 10,
+      "token": "oceania-cat-v1-medium-0009",
+      "difficulty": "medium",
+      "seed": "oceania-cat-v1-medium-0009",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|oceania|SB"
+    },
+    {
+      "id": 11,
+      "token": "oceania-cat-v1-medium-0010",
+      "difficulty": "medium",
+      "seed": "oceania-cat-v1-medium-0010",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|oceania|TO"
+    },
+    {
+      "id": 12,
+      "token": "oceania-cat-v1-medium-0011",
+      "difficulty": "medium",
+      "seed": "oceania-cat-v1-medium-0011",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|oceania|VU"
+    },
+    {
+      "id": 13,
+      "token": "oceania-cat-v1-medium-0012",
+      "difficulty": "medium",
+      "seed": "oceania-cat-v1-medium-0012",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|oceania|WS"
+    }
+  ]
+}

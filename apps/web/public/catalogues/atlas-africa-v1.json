@@ -1,0 +1,442 @@
+{
+  "version": "atlas-africa-v1",
+  "gameId": "atlas-africa",
+  "counts": {
+    "medium": 54,
+    "total": 54
+  },
+  "puzzles": [
+    {
+      "id": 1,
+      "token": "africa-cat-v1-medium-0000",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0000",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|AO"
+    },
+    {
+      "id": 2,
+      "token": "africa-cat-v1-medium-0001",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0001",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|BF"
+    },
+    {
+      "id": 3,
+      "token": "africa-cat-v1-medium-0002",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0002",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|BI"
+    },
+    {
+      "id": 4,
+      "token": "africa-cat-v1-medium-0003",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0003",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|BJ"
+    },
+    {
+      "id": 5,
+      "token": "africa-cat-v1-medium-0004",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0004",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|BW"
+    },
+    {
+      "id": 6,
+      "token": "africa-cat-v1-medium-0005",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0005",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|CD"
+    },
+    {
+      "id": 7,
+      "token": "africa-cat-v1-medium-0006",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0006",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|CF"
+    },
+    {
+      "id": 8,
+      "token": "africa-cat-v1-medium-0007",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0007",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|CG"
+    },
+    {
+      "id": 9,
+      "token": "africa-cat-v1-medium-0008",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0008",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|CI"
+    },
+    {
+      "id": 10,
+      "token": "africa-cat-v1-medium-0009",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0009",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|CM"
+    },
+    {
+      "id": 11,
+      "token": "africa-cat-v1-medium-0010",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0010",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|CV"
+    },
+    {
+      "id": 12,
+      "token": "africa-cat-v1-medium-0011",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0011",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|DJ"
+    },
+    {
+      "id": 13,
+      "token": "africa-cat-v1-medium-0012",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0012",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|DZ"
+    },
+    {
+      "id": 14,
+      "token": "africa-cat-v1-medium-0013",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0013",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|EG"
+    },
+    {
+      "id": 15,
+      "token": "africa-cat-v1-medium-0014",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0014",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|ER"
+    },
+    {
+      "id": 16,
+      "token": "africa-cat-v1-medium-0015",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0015",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|ET"
+    },
+    {
+      "id": 17,
+      "token": "africa-cat-v1-medium-0016",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0016",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|GA"
+    },
+    {
+      "id": 18,
+      "token": "africa-cat-v1-medium-0017",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0017",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|GH"
+    },
+    {
+      "id": 19,
+      "token": "africa-cat-v1-medium-0018",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0018",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|GM"
+    },
+    {
+      "id": 20,
+      "token": "africa-cat-v1-medium-0019",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0019",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|GN"
+    },
+    {
+      "id": 21,
+      "token": "africa-cat-v1-medium-0020",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0020",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|GQ"
+    },
+    {
+      "id": 22,
+      "token": "africa-cat-v1-medium-0021",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0021",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|GW"
+    },
+    {
+      "id": 23,
+      "token": "africa-cat-v1-medium-0022",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0022",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|KE"
+    },
+    {
+      "id": 24,
+      "token": "africa-cat-v1-medium-0023",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0023",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|KM"
+    },
+    {
+      "id": 25,
+      "token": "africa-cat-v1-medium-0024",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0024",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|LR"
+    },
+    {
+      "id": 26,
+      "token": "africa-cat-v1-medium-0025",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0025",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|LS"
+    },
+    {
+      "id": 27,
+      "token": "africa-cat-v1-medium-0026",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0026",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|LY"
+    },
+    {
+      "id": 28,
+      "token": "africa-cat-v1-medium-0027",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0027",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|MA"
+    },
+    {
+      "id": 29,
+      "token": "africa-cat-v1-medium-0028",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0028",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|MG"
+    },
+    {
+      "id": 30,
+      "token": "africa-cat-v1-medium-0029",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0029",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|ML"
+    },
+    {
+      "id": 31,
+      "token": "africa-cat-v1-medium-0030",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0030",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|MR"
+    },
+    {
+      "id": 32,
+      "token": "africa-cat-v1-medium-0031",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0031",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|MU"
+    },
+    {
+      "id": 33,
+      "token": "africa-cat-v1-medium-0032",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0032",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|MW"
+    },
+    {
+      "id": 34,
+      "token": "africa-cat-v1-medium-0033",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0033",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|MZ"
+    },
+    {
+      "id": 35,
+      "token": "africa-cat-v1-medium-0034",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0034",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|NA"
+    },
+    {
+      "id": 36,
+      "token": "africa-cat-v1-medium-0035",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0035",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|NE"
+    },
+    {
+      "id": 37,
+      "token": "africa-cat-v1-medium-0036",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0036",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|NG"
+    },
+    {
+      "id": 38,
+      "token": "africa-cat-v1-medium-0037",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0037",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|RW"
+    },
+    {
+      "id": 39,
+      "token": "africa-cat-v1-medium-0038",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0038",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|SC"
+    },
+    {
+      "id": 40,
+      "token": "africa-cat-v1-medium-0039",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0039",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|SD"
+    },
+    {
+      "id": 41,
+      "token": "africa-cat-v1-medium-0040",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0040",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|SL"
+    },
+    {
+      "id": 42,
+      "token": "africa-cat-v1-medium-0041",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0041",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|SN"
+    },
+    {
+      "id": 43,
+      "token": "africa-cat-v1-medium-0042",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0042",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|SO"
+    },
+    {
+      "id": 44,
+      "token": "africa-cat-v1-medium-0043",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0043",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|SS"
+    },
+    {
+      "id": 45,
+      "token": "africa-cat-v1-medium-0044",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0044",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|ST"
+    },
+    {
+      "id": 46,
+      "token": "africa-cat-v1-medium-0045",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0045",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|SZ"
+    },
+    {
+      "id": 47,
+      "token": "africa-cat-v1-medium-0046",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0046",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|TD"
+    },
+    {
+      "id": 48,
+      "token": "africa-cat-v1-medium-0047",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0047",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|TG"
+    },
+    {
+      "id": 49,
+      "token": "africa-cat-v1-medium-0048",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0048",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|TN"
+    },
+    {
+      "id": 50,
+      "token": "africa-cat-v1-medium-0049",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0049",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|TZ"
+    },
+    {
+      "id": 51,
+      "token": "africa-cat-v1-medium-0050",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0050",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|UG"
+    },
+    {
+      "id": 52,
+      "token": "africa-cat-v1-medium-0051",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0051",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|ZA"
+    },
+    {
+      "id": 53,
+      "token": "africa-cat-v1-medium-0052",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0052",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|ZM"
+    },
+    {
+      "id": 54,
+      "token": "africa-cat-v1-medium-0053",
+      "difficulty": "medium",
+      "seed": "africa-cat-v1-medium-0053",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|africa|ZW"
+    }
+  ]
+}

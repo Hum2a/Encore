@@ -22,6 +22,8 @@ export default defineConfig({
       'packages/game-needle',
       'packages/game-glyph',
       'packages/game-kinship',
+      'packages/game-stack',
+      'packages/game-grove',
       'packages/game-atlas',
       'packages/ui-kit',
       'tooling/pool-generator',

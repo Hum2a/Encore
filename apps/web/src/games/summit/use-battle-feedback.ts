@@ -2,7 +2,7 @@ import type { MessageEvent } from '@encore/game-summit';
 import { vibrate } from '@encore/ui-kit';
 import { useEffect, useRef } from 'react';
 import { playBattleSfx, unlockGameSfx } from '../../lib/game-sfx.js';
-import { battleCue, CUE_HAPTICS } from './battle-cues.js';
+import { battleCue, CUE_HAPTICS, isHitCue } from './battle-cues.js';
 
 /**
  * Sounds and haptics for the message on screen (Summit `sound` / `haptics`
@@ -11,10 +11,12 @@ import { battleCue, CUE_HAPTICS } from './battle-cues.js';
  */
 export function useBattleFeedback(
   current: MessageEvent | null,
+  pending: readonly MessageEvent[],
   playing: boolean,
   prefs: { sound: boolean; haptics: boolean; sfxVolume?: number },
 ): void {
   const last = useRef<MessageEvent | null>(null);
+  const hitPlayed = useRef(false);
 
   useEffect(() => {
     if (!prefs.sound) return;
@@ -32,10 +34,24 @@ export function useBattleFeedback(
     if (!current || current === last.current) return;
     last.current = current;
     if (!playing) return;
-    const cue = battleCue(current);
+    const tag = current.line.split('|')[1] ?? '';
+    if (
+      tag === 'move' ||
+      tag === 'turn' ||
+      tag === 'switch' ||
+      tag === 'drag' ||
+      tag === 'faint' ||
+      tag === 'win' ||
+      tag === 'tie'
+    ) {
+      hitPlayed.current = false;
+    }
+    const cue = battleCue(current, pending);
     if (!cue) return;
+    if (isHitCue(cue) && hitPlayed.current) return;
+    if (isHitCue(cue)) hitPlayed.current = true;
     playBattleSfx(cue, { enabled: prefs.sound, volume: prefs.sfxVolume });
     const pattern = CUE_HAPTICS[cue];
     if (pattern !== undefined) vibrate(pattern, prefs.haptics);
-  }, [current, playing, prefs.sound, prefs.haptics]);
+  }, [current, pending, playing, prefs.sound, prefs.haptics, prefs.sfxVolume]);
 }

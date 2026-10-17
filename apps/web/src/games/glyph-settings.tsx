@@ -6,7 +6,12 @@ import {
   type ZipTone,
   useGamePrefs,
 } from '../lib/game-prefs.js';
-import { playGameSfx, unlockGameSfx, type SfxEvent } from '../lib/game-sfx.js';
+import {
+  playGameSfx,
+  SOUND_PACK_TONE_NOTE,
+  unlockGameSfx,
+  type SfxEvent,
+} from '../lib/game-sfx.js';
 import { GlyphDrillPicker } from './glyph-drill-picker.js';
 import { GLYPH_DRILL_IDS, GLYPH_DRILL_META } from './glyph-drills.js';
 import { readDrillBests } from './letter-guess/qol.js';
@@ -274,6 +279,7 @@ export function GlyphSettingsPanel({ gameId }: { gameId: string }) {
             onChange={(e) => updatePrefs({ volume: Number(e.target.value) })}
           />
         </label>
+        <p>{SOUND_PACK_TONE_NOTE}</p>
         <div className="stitch-settings__presets" role="group" aria-label="Tone">
           {TONES.map((t) => (
             <button

@@ -155,9 +155,13 @@ export function isAtlasPracticePath(pathname: string): boolean {
   return /\/practice\/?$/.test(pathname);
 }
 
-export function readWeekSolved(now = new Date()): readonly string[] {
+function weekStorageKey(gameId: string): string {
+  return gameId === 'atlas' ? WEEK_KEY : `${WEEK_KEY}:${gameId}`;
+}
+
+export function readWeekSolved(now = new Date(), gameId = 'atlas'): readonly string[] {
   try {
-    const raw = localStorage.getItem(WEEK_KEY);
+    const raw = localStorage.getItem(weekStorageKey(gameId));
     if (!raw) return [];
     const parsed = JSON.parse(raw) as { week?: string; ids?: unknown };
     if (parsed.week !== isoWeekKey(now) || !Array.isArray(parsed.ids)) return [];
@@ -167,10 +171,14 @@ export function readWeekSolved(now = new Date()): readonly string[] {
   }
 }
 
-export function rememberWeekSolved(countryId: string, now = new Date()): readonly string[] {
-  const ids = [...new Set([...readWeekSolved(now), countryId])];
+export function rememberWeekSolved(
+  countryId: string,
+  now = new Date(),
+  gameId = 'atlas',
+): readonly string[] {
+  const ids = [...new Set([...readWeekSolved(now, gameId), countryId])];
   try {
-    localStorage.setItem(WEEK_KEY, JSON.stringify({ week: isoWeekKey(now), ids }));
+    localStorage.setItem(weekStorageKey(gameId), JSON.stringify({ week: isoWeekKey(now), ids }));
     window.dispatchEvent(new CustomEvent('encore:atlas-week'));
   } catch {
     /* private mode */
@@ -178,17 +186,17 @@ export function rememberWeekSolved(countryId: string, now = new Date()): readonl
   return ids;
 }
 
-export function useWeekSolved(): readonly string[] {
-  const [ids, setIds] = useState(readWeekSolved);
+export function useWeekSolved(gameId = 'atlas'): readonly string[] {
+  const [ids, setIds] = useState(() => readWeekSolved(new Date(), gameId));
   useEffect(() => {
-    const refresh = () => setIds(readWeekSolved());
+    const refresh = () => setIds(readWeekSolved(new Date(), gameId));
     window.addEventListener('encore:atlas-week', refresh);
     window.addEventListener('storage', refresh);
     return () => {
       window.removeEventListener('encore:atlas-week', refresh);
       window.removeEventListener('storage', refresh);
     };
-  }, []);
+  }, [gameId]);
   return ids;
 }
 

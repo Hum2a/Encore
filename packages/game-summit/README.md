@@ -69,6 +69,8 @@ Flags: `--check` (CI: fail if anything would change, write nothing), `--seed-cov
 
 The compiler output shape is part of the frozen content. If the compiler starts emitting a new field, existing versions keep their old shape; publish new versions to pick it up.
 
+Agents adding sets should follow [docs/summit/generate-sets.md](../../docs/summit/generate-sets.md). Agents adding a trainer or a challenge should follow [docs/summit/new-trainer.md](../../docs/summit/new-trainer.md). The checklist below is the same pipeline.
+
 ## Pool authoring checklist (admin draft to live)
 
 1. Draft in `/admin/summit` (append sets or paste a full pool) or edit `content/pools/<id>.txt` directly.
@@ -87,7 +89,7 @@ Staff can browse frozen sets on `/admin/pokemon`. Drafts never auto-publish (ADR
 
 | Task                    | Steps                                                                                                                                                                                                                                                                                                                                                                                        |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Add a Pokémon to a pool | Follow the **Pool authoring checklist** above (admin draft or `content/pools/<pool>.txt`, bump `version`, text, assets, content, challenge cut-over, daily-index, balance).                                                                                                                                                                                                                    |
+| Add a Pokémon to a pool | Follow the **Pool authoring checklist** above (admin draft or `content/pools/<pool>.txt`, bump `version`, text, assets, content, challenge cut-over, daily-index, balance).                                                                                                                                                                                                                  |
 | Add a trainer           | Add `content/trainers/<id>.ts` and `<id>.txt` (`id` must match the file name), add descriptions, run `summit:assets` (trainer sprite), then `summit:content`.                                                                                                                                                                                                                                |
 | Add a location          | Add `content/locations/<id>.ts` with a stage id the web shell already draws (`snow-peak`, `cave`, `arena`, `sea`, `meadow`; a test fails on an unknown one), palette and overlays (`snowfall`, `fog`).                                                                                                                                                                                       |
 | Add a challenge         | Add `content/challenges/<file>.ts` with id `summit-<name>` and pinned references, run `summit:assets` and `summit:content`, then `summit:daily-index -- --challenge summit-<name>` and `summit:balance -- --challenge summit-<name>`. No app code: the catalog, lazy module, generate worker, intro, hub list and leaderboard come from `src/generated/challenges.json`.                     |
@@ -122,7 +124,7 @@ Encore's CSP only allows same-origin images, so Summit mirrors every sprite it n
 
 Browser API: `spriteFor('Pikachu', { style, back, shiny })`, `summitSprites.trainerSprite('red-gen3')`, `.itemIcon()`, `.typeIcon()`, `.categoryIcon()`. Each returns `{ ok: true, url, w, h, animated, fallbackFrom? }` or a typed miss `{ ok: false, reason: 'unknown-id' | 'missing-style', available }`. Render with `image-rendering: pixelated` at integer scales.
 
-Credits for About and Terms: `SUMMIT_NOT_AFFILIATED`, `SUMMIT_CREDITS` and `SUMMIT_CREDITS_TEXT` (Showdown sprite archive, PokeAPI fallback, and the `@pkmn/sim`, `@pkmn/img` and `@smogon/calc` MIT notices).
+Credits for About and Terms: `SUMMIT_NOT_AFFILIATED`, `SUMMIT_CREDITS` and `SUMMIT_CREDITS_TEXT` (Showdown sprite archive, PokeAPI fallback, the `@pkmn/sim`, `@pkmn/img` and `@smogon/calc` MIT notices, and the CC0 sound pack: Nostromo battle music, Brian MacIntosh impact cues, pyranostudios whooshes, frosty ham notifications). Files and `CREDITS.txt` live in `apps/web/public/sounds/`.
 
 ## Game module
 
@@ -184,7 +186,7 @@ Credits for About and Terms: `SUMMIT_NOT_AFFILIATED`, `SUMMIT_CREDITS` and `SUMM
 - **Other generations:** pools, trainers and challenges may use `gen1` (no `Ability:`, item or nature lines; DVs and stat experience default to max) or `gen4` (per-move categories). Coverage keys are prefixed for non-Gen 3 rulesets (`gen4/ability:technician`); add a fixture to `battle-engine/src/__fixtures__/mechanics/definitions-gen1.ts` or `-gen4.ts`, pin it with `npm run summit:mechanics -- --update --only=<id>`, then mark the key `covered`.
 - **Gauntlets** (`gauntlet.ts`): a challenge's `gauntlet: { stages: ['lorelei@1', ...], restore, revive }` puts trainers before its own `trainer` (the champion). Use `playSetup(state)` for the worker setup of the current battle, `carryFor`, `aliveSlots`, `gauntletOpponents`. Scores use `GAUNTLET_SCORE_VERSION`.
 - **Dex** (`dex.ts`): `summitDex(states)`, `battleCredits(state)`, `dexCatalog()`.
-- **Custom sets** (`legality.ts`, subpath `@encore/game-summit/legality`, lazy): `legalSpecies`, `legalItems`, `customSetProblems`, `buildCustomSet`. Regenerate the data with `npm run summit:legality` after `summit:assets` adds species. Sandbox configs take `custom` sets.
+- **Custom sets** (`legality.ts`, subpath `@encore/game-summit/legality`, lazy): `legalSpecies`, `legalItems`, `customSetProblems`, `buildCustomSet`. Regenerate the data with `npm run summit:legality` after `summit:assets` adds species. Sandbox configs take `custom` sets. The same command also writes `admin-legality-gen1.json` through `admin-legality-gen9.json` (full standard dex, staff builder only, `@encore/game-summit/admin-legality`).
 - **Server verification** (`resimulate.ts`): `resimulateJournal(journal, gameId, createRuntime)` and `verifyStoredBattle(row, createRuntime)`; the caller injects `BattleRuntime`, so this module stays simulator-free.
 
 ## Per-challenge browser content

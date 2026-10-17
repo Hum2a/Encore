@@ -6,7 +6,7 @@ Stat panels use the message queue's current view, so changes appear with their b
 
 Team counts, stat changes, move details, opponent previews, speed checks, coach advice, other challenges, badges and battle logs can be collapsed. Move selection, forced switches, warnings and result notices remain directly available.
 
-The music player lives above battle routes. A user-selected local audio file loops across Summit battles, including gauntlets, without restarting on route changes. Playback starts with the native play control, pauses when leaving Summit and ends on page reload. Files are not uploaded. The production content security policy permits same-origin and local blob media through `media-src 'self' blob:`. The selected soundtrack will be added separately.
+Battle music is the bundled CC0 loop in `apps/web/public/sounds/` (Nostromo, credited on Summit About). It is off until the player turns it on in Summit settings, then plays quietly only while a battle is in progress and the tab is visible. It pauses when the battle ends, the player leaves, or the tab is hidden, and resumes from the same point when those conditions are true again. It does not start before a gesture. Effects use the same sound pack. The production content security policy still allows same-origin media through `media-src 'self'`.
 
 ## First content expansion
 
@@ -39,7 +39,7 @@ Review submission is deliberately not direct publication. To release a reviewed 
 3. Add descriptions and mechanics fixtures for new content, mirror artwork, and run the full content compiler. Never bypass the legality or coverage gates.
 4. Run the offline daily-index workflow for each affected challenge, inspect the balance report, run repository checks and deploy the frozen release together.
 
-Admin drafts cannot bypass this process or replace a running official attempt. Actual soundtrack selection remains a product decision; local audio playback is ready.
+Admin drafts cannot bypass this process or replace a running official attempt. The battle loop is the licensed file above, not a player-supplied track.
 
 ## Snapshot delivery
 
@@ -49,6 +49,6 @@ Production builds share identical trainer sets with an already emitted pool snap
 
 On Node 26, run coverage with `NODE_OPTIONS=--no-experimental-webstorage` so jsdom supplies browser storage. The local run used `npm run coverage -- --testTimeout 30000 --maxWorkers 2`: 164 files passed, with 1,340 tests passed and four skipped. The longer timeout accommodates the existing Stitch generation properties under coverage.
 
-The Summit browser checks cover catalogue filters, the beta gate, collapsible move details, accessibility and local audio loading under the production media policy. All 126 existing Summit visual cases were captured across three skins and two viewport sizes. The dedicated RLS check passed all 16 tests. The first three Gen 3 additions have 14 opening daily battles pinned each; the five World Tour exhibitions have seven each, using 40 simulated battles per candidate.
+The Summit browser checks cover catalogue filters, the beta gate, collapsible move details, accessibility and the bundled battle track being off by default. All 126 existing Summit visual cases were captured across three skins and two viewport sizes. The dedicated RLS check passed all 16 tests. The first three Gen 3 additions have 14 opening daily battles pinned each; the five World Tour exhibitions have seven each, using 40 simulated battles per candidate.
 
 The repository-wide aggregate remains blocked by existing formatting drift in unrelated files and by the existing accessibility suite's stub-board fixture failing to render in this local setup. These do not affect the dedicated Summit checks.

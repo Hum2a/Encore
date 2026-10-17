@@ -1,12 +1,17 @@
 /**
- * Node-only: `npm run summit:legality`. Builds `src/generated/legality-gen3.json`
- * for the sandbox custom set builder from the FULL `@pkmn/sim` dex
- * (learnsets included). Species are limited to those with mirrored Gen 3
- * sprites; a move is legal when the species or a pre-evolution learns it from
- * a Gen 3 source (level, TM, tutor, egg or event).
+ * Node-only: `npm run summit:legality`.
+ *
+ * `buildLegalityData` writes the sandbox `legality-gen3.json`: species with
+ * mirrored Gen 3 sprites, their Gen 3 abilities and learnable moves, and Gen 3
+ * items.
+ *
+ * `buildAdminLegalityData` writes one full-dex snapshot per ruleset for the
+ * staff set builder. A move is legal when the species or a pre-evolution
+ * learns it from a source in that generation (level, TM, tutor, egg or event).
  */
 import { Dex } from '@pkmn/sim';
-import type { LegalityData } from '../legality.js';
+import type { LegalityData } from '../legality-check.js';
+import type { RulesetId } from '../registry/refs.js';
 import { moveCategory, RULESETS } from '../registry/ruleset.js';
 import type { SpriteManifest } from '../sprites.js';
 
@@ -15,23 +20,54 @@ interface DexEntry {
   gen: number;
   isNonstandard: string | null;
 }
-const usable = (entry: DexEntry) =>
-  entry.exists && entry.gen > 0 && entry.gen <= 3 && !entry.isNonstandard;
 
 export function buildLegalityData(sprites: SpriteManifest): LegalityData {
-  const dex = Dex.mod('gen3');
-  const ruleset = RULESETS.gen3;
+  const speciesIds = Object.keys(sprites)
+    .filter((id) => sprites[id]?.gen3)
+    .sort();
+  return buildRulesetLegality('gen3', speciesIds);
+}
+
+/** Every standard species in the ruleset, including those without sprites yet. */
+export function buildAdminLegalityData(rulesetId: RulesetId): LegalityData {
+  const dex = Dex.mod(rulesetId);
+  const generation = RULESETS[rulesetId].generation;
+  const speciesIds = [
+    ...new Set(
+      dex.species
+        .all()
+        .filter(
+          (species) =>
+            species.exists &&
+            species.num > 0 &&
+            species.gen > 0 &&
+            species.gen <= generation &&
+            !species.isNonstandard,
+        )
+        .map((species) => species.id),
+    ),
+  ].sort();
+  return buildRulesetLegality(rulesetId, speciesIds);
+}
+
+function buildRulesetLegality(rulesetId: RulesetId, speciesIds: readonly string[]): LegalityData {
+  const dex = Dex.mod(rulesetId);
+  const ruleset = RULESETS[rulesetId];
+  const generation = ruleset.generation;
+  const genPrefix = String(generation);
   const learnsets = dex.data.Learnsets as Record<string, { learnset?: Record<string, string[]> }>;
   const moveIndex = new Map<string, number>();
   const abilityIndex = new Map<string, number>();
   const data: LegalityData = {
     v: 1,
-    ruleset: 'gen3',
+    ruleset: rulesetId,
     moves: [],
     items: [],
     abilities: [],
     species: [],
   };
+  const usable = (entry: DexEntry) =>
+    entry.exists && entry.gen > 0 && entry.gen <= generation && !entry.isNonstandard;
 
   const moveRef = (id: string): number | null => {
     const known = moveIndex.get(id);
@@ -60,9 +96,6 @@ export function buildLegalityData(sprites: SpriteManifest): LegalityData {
     return data.abilities.length - 1;
   };
 
-  const speciesIds = Object.keys(sprites)
-    .filter((id) => sprites[id]?.gen3)
-    .sort();
   for (const id of speciesIds) {
     const species = dex.species.get(id);
     if (!usable(species)) continue;
@@ -70,7 +103,7 @@ export function buildLegalityData(sprites: SpriteManifest): LegalityData {
     for (let current = species; current?.exists; current = dex.species.get(current.prevo ?? '')) {
       const learnset = learnsets[current.id]?.learnset ?? {};
       for (const [move, sources] of Object.entries(learnset)) {
-        if (sources.some((source) => source.startsWith('3'))) learnable.add(move);
+        if (sources.some((source) => source.startsWith(genPrefix))) learnable.add(move);
       }
       if (!current.prevo) break;
     }
@@ -80,7 +113,7 @@ export function buildLegalityData(sprites: SpriteManifest): LegalityData {
       .filter((i): i is number => i !== null);
     if (!moves.length) continue;
     const abilities = Object.values(species.abilities)
-      .filter((name): name is string => Boolean(name) && usable(dex.abilities.get(name as string)))
+      .filter((name): name is string => Boolean(name) && usable(dex.abilities.get(name)))
       .map(abilityRef);
     data.species.push([
       species.id,

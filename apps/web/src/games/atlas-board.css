@@ -4,6 +4,7 @@
 
 .atlas-board {
   --atlas-land: #c5d6c8;
+  --atlas-land-muted: #e4e8e4;
   --atlas-ocean: #9ec5c9;
   --atlas-ink: #145555;
   display: grid;
@@ -326,6 +327,10 @@
   stroke: rgb(20 60 60 / 0.35);
   stroke-width: 0.4;
   transition: fill 0.4s ease;
+}
+
+.atlas-globe__country--outside {
+  stroke: rgb(20 60 60 / 0.12);
 }
 
 .atlas-globe__country--guessed {

@@ -1,0 +1,402 @@
+{
+  "version": "atlas-asia-v1",
+  "gameId": "atlas-asia",
+  "counts": {
+    "medium": 49,
+    "total": 49
+  },
+  "puzzles": [
+    {
+      "id": 1,
+      "token": "asia-cat-v1-medium-0000",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0000",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|AE"
+    },
+    {
+      "id": 2,
+      "token": "asia-cat-v1-medium-0001",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0001",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|AF"
+    },
+    {
+      "id": 3,
+      "token": "asia-cat-v1-medium-0002",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0002",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|AM"
+    },
+    {
+      "id": 4,
+      "token": "asia-cat-v1-medium-0003",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0003",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|AZ"
+    },
+    {
+      "id": 5,
+      "token": "asia-cat-v1-medium-0004",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0004",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|BD"
+    },
+    {
+      "id": 6,
+      "token": "asia-cat-v1-medium-0005",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0005",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|BH"
+    },
+    {
+      "id": 7,
+      "token": "asia-cat-v1-medium-0006",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0006",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|BN"
+    },
+    {
+      "id": 8,
+      "token": "asia-cat-v1-medium-0007",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0007",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|BT"
+    },
+    {
+      "id": 9,
+      "token": "asia-cat-v1-medium-0008",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0008",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|CN"
+    },
+    {
+      "id": 10,
+      "token": "asia-cat-v1-medium-0009",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0009",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|CY"
+    },
+    {
+      "id": 11,
+      "token": "asia-cat-v1-medium-0010",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0010",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|GE"
+    },
+    {
+      "id": 12,
+      "token": "asia-cat-v1-medium-0011",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0011",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|ID"
+    },
+    {
+      "id": 13,
+      "token": "asia-cat-v1-medium-0012",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0012",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|IL"
+    },
+    {
+      "id": 14,
+      "token": "asia-cat-v1-medium-0013",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0013",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|IN"
+    },
+    {
+      "id": 15,
+      "token": "asia-cat-v1-medium-0014",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0014",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|IQ"
+    },
+    {
+      "id": 16,
+      "token": "asia-cat-v1-medium-0015",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0015",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|IR"
+    },
+    {
+      "id": 17,
+      "token": "asia-cat-v1-medium-0016",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0016",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|JO"
+    },
+    {
+      "id": 18,
+      "token": "asia-cat-v1-medium-0017",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0017",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|JP"
+    },
+    {
+      "id": 19,
+      "token": "asia-cat-v1-medium-0018",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0018",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|KG"
+    },
+    {
+      "id": 20,
+      "token": "asia-cat-v1-medium-0019",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0019",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|KH"
+    },
+    {
+      "id": 21,
+      "token": "asia-cat-v1-medium-0020",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0020",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|KP"
+    },
+    {
+      "id": 22,
+      "token": "asia-cat-v1-medium-0021",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0021",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|KR"
+    },
+    {
+      "id": 23,
+      "token": "asia-cat-v1-medium-0022",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0022",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|KW"
+    },
+    {
+      "id": 24,
+      "token": "asia-cat-v1-medium-0023",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0023",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|KZ"
+    },
+    {
+      "id": 25,
+      "token": "asia-cat-v1-medium-0024",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0024",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|LA"
+    },
+    {
+      "id": 26,
+      "token": "asia-cat-v1-medium-0025",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0025",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|LB"
+    },
+    {
+      "id": 27,
+      "token": "asia-cat-v1-medium-0026",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0026",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|LK"
+    },
+    {
+      "id": 28,
+      "token": "asia-cat-v1-medium-0027",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0027",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|MM"
+    },
+    {
+      "id": 29,
+      "token": "asia-cat-v1-medium-0028",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0028",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|MN"
+    },
+    {
+      "id": 30,
+      "token": "asia-cat-v1-medium-0029",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0029",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|MV"
+    },
+    {
+      "id": 31,
+      "token": "asia-cat-v1-medium-0030",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0030",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|MY"
+    },
+    {
+      "id": 32,
+      "token": "asia-cat-v1-medium-0031",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0031",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|NP"
+    },
+    {
+      "id": 33,
+      "token": "asia-cat-v1-medium-0032",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0032",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|OM"
+    },
+    {
+      "id": 34,
+      "token": "asia-cat-v1-medium-0033",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0033",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|PH"
+    },
+    {
+      "id": 35,
+      "token": "asia-cat-v1-medium-0034",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0034",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|PK"
+    },
+    {
+      "id": 36,
+      "token": "asia-cat-v1-medium-0035",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0035",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|PS"
+    },
+    {
+      "id": 37,
+      "token": "asia-cat-v1-medium-0036",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0036",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|QA"
+    },
+    {
+      "id": 38,
+      "token": "asia-cat-v1-medium-0037",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0037",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|SA"
+    },
+    {
+      "id": 39,
+      "token": "asia-cat-v1-medium-0038",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0038",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|SG"
+    },
+    {
+      "id": 40,
+      "token": "asia-cat-v1-medium-0039",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0039",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|SY"
+    },
+    {
+      "id": 41,
+      "token": "asia-cat-v1-medium-0040",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0040",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|TH"
+    },
+    {
+      "id": 42,
+      "token": "asia-cat-v1-medium-0041",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0041",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|TJ"
+    },
+    {
+      "id": 43,
+      "token": "asia-cat-v1-medium-0042",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0042",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|TL"
+    },
+    {
+      "id": 44,
+      "token": "asia-cat-v1-medium-0043",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0043",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|TM"
+    },
+    {
+      "id": 45,
+      "token": "asia-cat-v1-medium-0044",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0044",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|TR"
+    },
+    {
+      "id": 46,
+      "token": "asia-cat-v1-medium-0045",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0045",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|TW"
+    },
+    {
+      "id": 47,
+      "token": "asia-cat-v1-medium-0046",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0046",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|UZ"
+    },
+    {
+      "id": 48,
+      "token": "asia-cat-v1-medium-0047",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0047",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|VN"
+    },
+    {
+      "id": 49,
+      "token": "asia-cat-v1-medium-0048",
+      "difficulty": "medium",
+      "seed": "asia-cat-v1-medium-0048",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|asia|YE"
+    }
+  ]
+}

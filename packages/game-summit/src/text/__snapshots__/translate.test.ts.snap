@@ -255,6 +255,113 @@ exports[`mechanics fixtures (section 15) > describes every mechanic (reviewed sn
     "Jolteon used Thunder Wave!",
     "Red's Snorlax is paralysed! It may be unable to move!",
   ],
+  "gen2-agility": [
+    "Pidgeot used Agility!",
+    "Pidgeot's Speed rose sharply!",
+  ],
+  "gen2-crosschop": [
+    "Machamp used Cross Chop!",
+    "Red's Blissey lost 100% of its health.",
+  ],
+  "gen2-crunch": [
+    "Tyranitar used Crunch!",
+    "Red's Blissey lost 21% of its health.",
+  ],
+  "gen2-dragonbreath": [
+    "Kingdra used Dragon Breath!",
+    "Red's Blissey lost 9% of its health.",
+  ],
+  "gen2-earthquake": [
+    "Steelix used Earthquake!",
+    "Red's Blissey lost 63% of its health.",
+  ],
+  "gen2-explosion": [
+    "Forretress used Explosion!",
+    "Red's Snorlax lost 100% of its health.",
+    "Forretress fainted!",
+  ],
+  "gen2-extremespeed": [
+    "Dragonite used Extreme Speed!",
+    "Red's Blissey lost 60% of its health.",
+  ],
+  "gen2-flamethrower": [
+    "Typhlosion used Flamethrower!",
+    "Red's Blissey lost 14% of its health.",
+  ],
+  "gen2-gigadrain": [
+    "Meganium used Giga Drain!",
+    "Red's Snorlax lost 13% of its health.",
+  ],
+  "gen2-hypnosis": [
+    "Gengar used Hypnosis!",
+    "Red's Snorlax fell asleep!",
+  ],
+  "gen2-icebeam": [
+    "Lapras used Ice Beam!",
+    "Red's Blissey lost 12% of its health.",
+  ],
+  "gen2-irontail": [
+    "Steelix used Iron Tail!",
+    "Red's Blissey lost 66% of its health.",
+  ],
+  "gen2-megahorn": [
+    "Heracross used Megahorn!",
+    "Red's Blissey lost 100% of its health.",
+  ],
+  "gen2-psychic": [
+    "Alakazam used Psychic!",
+    "Red's Blissey lost 15% of its health.",
+  ],
+  "gen2-recover": [
+    "Alakazam used Recover!",
+    "Alakazam regained 125 HP.",
+  ],
+  "gen2-rest": [
+    "Snorlax used Rest!",
+    "Snorlax slept and became healthy!",
+    "",
+    "Snorlax is fast asleep.",
+  ],
+  "gen2-return": [
+    "Snorlax used Return!",
+    "Red's Blissey lost 88% of its health.",
+  ],
+  "gen2-rockslide": [
+    "Golem used Rock Slide!",
+    "Red's Blissey lost 64% of its health.",
+  ],
+  "gen2-shadowball": [
+    "Gengar used Shadow Ball!",
+    "Red's Machamp lost 26% of its health.",
+  ],
+  "gen2-sleeppowder": [
+    "Meganium used Sleep Powder!",
+    "Red's Snorlax fell asleep!",
+  ],
+  "gen2-steelwing": [
+    "Skarmory used Steel Wing!",
+    "Red's Blissey lost 48% of its health.",
+  ],
+  "gen2-surf": [
+    "Blastoise used Surf!",
+    "Red's Blissey lost 12% of its health.",
+  ],
+  "gen2-swordsdance": [
+    "Scizor used Swords Dance!",
+    "Scizor's Attack rose sharply!",
+  ],
+  "gen2-thunderbolt": [
+    "Ampharos used Thunderbolt!",
+    "Red's Blissey lost 15% of its health.",
+  ],
+  "gen2-thunderwave": [
+    "Ampharos used Thunder Wave!",
+    "Red's Snorlax is paralysed! It may be unable to move!",
+  ],
+  "gen2-wingattack": [
+    "Pidgeot used Wing Attack!",
+    "Red's Blissey lost 41% of its health.",
+  ],
   "gen4-adaptability": [
     "Porygon-Z used Tri Attack!",
     "Red's Snorlax lost 34% of its health.",
@@ -390,6 +497,9 @@ exports[`mechanics fixtures (section 15) > describes every mechanic (reviewed sn
   "gen4-oblivious": [
     "Red's Milotic used Attract!",
   ],
+  "gen4-overgrow": [
+    "Sceptile lost 100 HP.",
+  ],
   "gen4-poison-heal": [
     "Breloom used Seed Bomb!",
     "Breloom was badly poisoned!",
@@ -505,6 +615,2018 @@ exports[`mechanics fixtures (section 15) > describes every mechanic (reviewed sn
     "Spiritomb used Will-O-Wisp!",
     "Red's Snorlax was burned!",
   ],
+  "gen5-ability-adaptability": [
+    "Basculin used Waterfall!",
+  ],
+  "gen5-ability-bigpecks": [
+    "Mandibuzz used Brave Bird!",
+  ],
+  "gen5-ability-blaze": [
+    "Emboar used Flare Blitz!",
+  ],
+  "gen5-ability-chlorophyll": [
+    "Leavanny used Seed Bomb!",
+  ],
+  "gen5-ability-compoundeyes": [
+    "Galvantula used Thunderbolt!",
+    "",
+  ],
+  "gen5-ability-defeatist": [
+    "Archeops used Stone Edge!",
+  ],
+  "gen5-ability-defiant": [
+    "Bisharp used Sucker Punch!",
+  ],
+  "gen5-ability-download": [
+    "Genesect's Download activated!",
+    "Genesect used Bug Buzz!",
+  ],
+  "gen5-ability-flamebody": [
+    "Volcarona used Fire Blast!",
+  ],
+  "gen5-ability-flashfire": [
+    "Chandelure used Fire Blast!",
+  ],
+  "gen5-ability-forewarn": [
+    "Musharna used Psychic!",
+  ],
+  "gen5-ability-frisk": [
+    "Gothitelle used Psychic!",
+  ],
+  "gen5-ability-gluttony": [
+    "Simipour used Surf!",
+  ],
+  "gen5-ability-icebody": [
+    "Vanilluxe used Ice Beam!",
+  ],
+  "gen5-ability-illuminate": [
+    "Watchog used Facade!",
+  ],
+  "gen5-ability-illusion": [
+    "Zoroark used Night Daze!",
+  ],
+  "gen5-ability-intimidate": [
+    "Krookodile intimidates the foe!",
+    "Krookodile used Foul Play!",
+  ],
+  "gen5-ability-ironbarbs": [
+    "Ferrothorn used Iron Head!",
+  ],
+  "gen5-ability-ironfist": [
+    "Golurk used Superpower!",
+  ],
+  "gen5-ability-justified": [
+    "Cobalion used Focus Blast!",
+  ],
+  "gen5-ability-keeneye": [
+    "Swanna used Surf!",
+  ],
+  "gen5-ability-levitate": [
+    "Cryogonal used Ice Beam!",
+  ],
+  "gen5-ability-lightningrod": [
+    "Zebstrika used Double-Edge!",
+  ],
+  "gen5-ability-magicguard": [
+    "Sigilyph used Psyshock!",
+  ],
+  "gen5-ability-moldbreaker": [
+    "Haxorus's Mold Breaker activated!",
+    "Haxorus used Superpower!",
+  ],
+  "gen5-ability-motordrive": [
+    "Emolga used Thunderbolt!",
+  ],
+  "gen5-ability-mummy": [
+    "Cofagrigus used Ominous Wind!",
+  ],
+  "gen5-ability-overgrow": [
+    "Serperior used Energy Ball!",
+  ],
+  "gen5-ability-plus": [
+    "Klinklang used Gear Grind!",
+  ],
+  "gen5-ability-poisonpoint": [
+    "Scolipede used Poison Jab!",
+  ],
+  "gen5-ability-prankster": [
+    "Liepard used Hyper Voice!",
+  ],
+  "gen5-ability-pressure": [
+    "Kyurem is exerting its Pressure!",
+    "Kyurem used Draco Meteor!",
+  ],
+  "gen5-ability-regenerator": [
+    "Alomomola used Waterfall!",
+  ],
+  "gen5-ability-sandrush": [
+    "Excadrill used Iron Head!",
+  ],
+  "gen5-ability-sapsipper": [
+    "Bouffalant used Strength!",
+  ],
+  "gen5-ability-serenegrace": [
+    "Meloetta used Psychic!",
+  ],
+  "gen5-ability-sheerforce": [
+    "Braviary used Strength!",
+  ],
+  "gen5-ability-static": [
+    "Stunfisk used Thunderbolt!",
+  ],
+  "gen5-ability-stench": [
+    "",
+    "Garbodor used Body Slam!",
+  ],
+  "gen5-ability-sturdy": [
+    "Crustle used X-Scissor!",
+  ],
+  "gen5-ability-swarm": [
+    "Durant used Superpower!",
+  ],
+  "gen5-ability-swiftswim": [
+    "Beartic used Ice Punch!",
+  ],
+  "gen5-ability-technician": [
+    "Cinccino used Facade!",
+  ],
+  "gen5-ability-telepathy": [
+    "Beheeyem used Psyshock!",
+  ],
+  "gen5-ability-teravolt": [
+    "Zekrom's Teravolt activated!",
+    "Zekrom used Fusion Bolt!",
+  ],
+  "gen5-ability-torrent": [
+    "Samurott used Hydro Pump!",
+  ],
+  "gen5-ability-turboblaze": [
+    "Reshiram's Turboblaze activated!",
+    "Reshiram used Draco Meteor!",
+  ],
+  "gen5-ability-unaware": [
+    "Swoobat used Psychic!",
+  ],
+  "gen5-ability-unburden": [
+    "Accelgor used Bug Buzz!",
+  ],
+  "gen5-ability-victorystar": [
+    "Victini used Overheat!",
+  ],
+  "gen5-ability-waterabsorb": [
+    "Jellicent used Water Spout!",
+  ],
+  "gen5-item-blacksludge": [
+    "Amoonguss restored HP with its Black Sludge.",
+  ],
+  "gen5-item-choiceband": [
+    "Mew used Tackle!",
+    "Red's Blissey lost 35% of its health.",
+  ],
+  "gen5-item-choicescarf": [
+    "Mew used Tackle!",
+  ],
+  "gen5-item-choicespecs": [
+    "Mew used Swift!",
+    "Red's Blissey lost 9% of its health.",
+  ],
+  "gen5-item-leftovers": [
+    "Snorlax restored a little HP using its Leftovers.",
+  ],
+  "gen5-item-lifeorb": [
+    "Mew used Tackle!",
+    "Mew was hurt by its Life Orb.",
+  ],
+  "gen5-move-aerialace": [
+    "Mew used Aerial Ace!",
+  ],
+  "gen5-move-agility": [
+    "Mew used Agility!",
+  ],
+  "gen5-move-airslash": [
+    "Mew used Air Slash!",
+  ],
+  "gen5-move-aquajet": [
+    "Mew used Aqua Jet!",
+  ],
+  "gen5-move-aquatail": [
+    "Mew used Aqua Tail!",
+  ],
+  "gen5-move-aurorabeam": [
+    "Mew used Aurora Beam!",
+  ],
+  "gen5-move-avalanche": [
+    "Mew used Avalanche!",
+  ],
+  "gen5-move-blizzard": [
+    "Mew used Blizzard!",
+  ],
+  "gen5-move-blueflare": [
+    "Mew used Blue Flare!",
+  ],
+  "gen5-move-bodyslam": [
+    "Mew used Body Slam!",
+  ],
+  "gen5-move-bravebird": [
+    "Mew used Brave Bird!",
+  ],
+  "gen5-move-brickbreak": [
+    "Mew used Brick Break!",
+  ],
+  "gen5-move-brine": [
+    "Mew used Brine!",
+  ],
+  "gen5-move-bubblebeam": [
+    "Mew used Bubble Beam!",
+  ],
+  "gen5-move-bugbite": [
+    "Mew used Bug Bite!",
+  ],
+  "gen5-move-bugbuzz": [
+    "Mew used Bug Buzz!",
+  ],
+  "gen5-move-bulkup": [
+    "Mew used Bulk Up!",
+  ],
+  "gen5-move-bulldoze": [
+    "Mew used Bulldoze!",
+  ],
+  "gen5-move-calmmind": [
+    "Mew used Calm Mind!",
+  ],
+  "gen5-move-coil": [
+    "Mew used Coil!",
+  ],
+  "gen5-move-covet": [
+    "Mew used Covet!",
+  ],
+  "gen5-move-crunch": [
+    "Mew used Crunch!",
+  ],
+  "gen5-move-darkpulse": [
+    "Mew used Dark Pulse!",
+  ],
+  "gen5-move-discharge": [
+    "Mew used Discharge!",
+  ],
+  "gen5-move-doubleedge": [
+    "Mew used Double-Edge!",
+  ],
+  "gen5-move-dracometeor": [
+    "Mew used Draco Meteor!",
+  ],
+  "gen5-move-dragonclaw": [
+    "Mew used Dragon Claw!",
+  ],
+  "gen5-move-dragondance": [
+    "Mew used Dragon Dance!",
+  ],
+  "gen5-move-dragonpulse": [
+    "Mew used Dragon Pulse!",
+  ],
+  "gen5-move-dragontail": [
+    "Mew used Dragon Tail!",
+  ],
+  "gen5-move-drainpunch": [
+    "Mew used Drain Punch!",
+  ],
+  "gen5-move-drillrun": [
+    "Mew used Drill Run!",
+  ],
+  "gen5-move-earthpower": [
+    "Mew used Earth Power!",
+  ],
+  "gen5-move-earthquake": [
+    "Mew used Earthquake!",
+  ],
+  "gen5-move-energyball": [
+    "Mew used Energy Ball!",
+  ],
+  "gen5-move-facade": [
+    "Mew used Facade!",
+  ],
+  "gen5-move-feintattack": [
+    "Mew used Feint Attack!",
+  ],
+  "gen5-move-fireblast": [
+    "Mew used Fire Blast!",
+  ],
+  "gen5-move-firepunch": [
+    "Mew used Fire Punch!",
+  ],
+  "gen5-move-flameburst": [
+    "Mew used Flame Burst!",
+  ],
+  "gen5-move-flamethrower": [
+    "Mew used Flamethrower!",
+  ],
+  "gen5-move-flareblitz": [
+    "Mew used Flare Blitz!",
+  ],
+  "gen5-move-flashcannon": [
+    "Mew used Flash Cannon!",
+  ],
+  "gen5-move-focusblast": [
+    "Mew used Focus Blast!",
+  ],
+  "gen5-move-foulplay": [
+    "Mew used Foul Play!",
+  ],
+  "gen5-move-fusionbolt": [
+    "Mew used Fusion Bolt!",
+  ],
+  "gen5-move-geargrind": [
+    "Mew used Gear Grind!",
+  ],
+  "gen5-move-gigadrain": [
+    "Mew used Giga Drain!",
+  ],
+  "gen5-move-growth": [
+    "Mew used Growth!",
+  ],
+  "gen5-move-hammerarm": [
+    "Mew used Hammer Arm!",
+  ],
+  "gen5-move-headsmash": [
+    "Mew used Head Smash!",
+  ],
+  "gen5-move-heatwave": [
+    "Mew used Heat Wave!",
+  ],
+  "gen5-move-hex": [
+    "Mew used Hex!",
+  ],
+  "gen5-move-honeclaws": [
+    "Mew used Hone Claws!",
+  ],
+  "gen5-move-hornleech": [
+    "Mew used Horn Leech!",
+  ],
+  "gen5-move-hurricane": [
+    "Mew used Hurricane!",
+  ],
+  "gen5-move-hydropump": [
+    "Mew used Hydro Pump!",
+  ],
+  "gen5-move-hyperfang": [
+    "Mew used Hyper Fang!",
+  ],
+  "gen5-move-hypervoice": [
+    "Mew used Hyper Voice!",
+  ],
+  "gen5-move-icebeam": [
+    "Mew used Ice Beam!",
+  ],
+  "gen5-move-icepunch": [
+    "Mew used Ice Punch!",
+  ],
+  "gen5-move-iciclecrash": [
+    "Mew used Icicle Crash!",
+  ],
+  "gen5-move-ironhead": [
+    "Mew used Iron Head!",
+  ],
+  "gen5-move-jumpkick": [
+    "Mew used Jump Kick!",
+  ],
+  "gen5-move-magicalleaf": [
+    "Mew used Magical Leaf!",
+  ],
+  "gen5-move-megadrain": [
+    "Mew used Mega Drain!",
+  ],
+  "gen5-move-muddywater": [
+    "Mew used Muddy Water!",
+  ],
+  "gen5-move-nastyplot": [
+    "Mew used Nasty Plot!",
+  ],
+  "gen5-move-nightdaze": [
+    "Mew used Night Daze!",
+  ],
+  "gen5-move-nightslash": [
+    "Mew used Night Slash!",
+  ],
+  "gen5-move-ominouswind": [
+    "Mew used Ominous Wind!",
+  ],
+  "gen5-move-overheat": [
+    "Mew used Overheat!",
+  ],
+  "gen5-move-pluck": [
+    "Mew used Pluck!",
+  ],
+  "gen5-move-poisonjab": [
+    "Mew used Poison Jab!",
+  ],
+  "gen5-move-psybeam": [
+    "Mew used Psybeam!",
+  ],
+  "gen5-move-psychic": [
+    "Mew used Psychic!",
+  ],
+  "gen5-move-psyshock": [
+    "Mew used Psyshock!",
+  ],
+  "gen5-move-quickattack": [
+    "Mew used Quick Attack!",
+  ],
+  "gen5-move-quiverdance": [
+    "Mew used Quiver Dance!",
+  ],
+  "gen5-move-retaliate": [
+    "Mew used Retaliate!",
+  ],
+  "gen5-move-rockclimb": [
+    "Mew used Rock Climb!",
+  ],
+  "gen5-move-rockpolish": [
+    "Mew used Rock Polish!",
+  ],
+  "gen5-move-rockslide": [
+    "Mew used Rock Slide!",
+  ],
+  "gen5-move-round": [
+    "Mew used Round!",
+  ],
+  "gen5-move-sacredsword": [
+    "Mew used Sacred Sword!",
+  ],
+  "gen5-move-scald": [
+    "Mew used Scald!",
+  ],
+  "gen5-move-searingshot": [
+    "Mew used Searing Shot!",
+  ],
+  "gen5-move-secretsword": [
+    "Mew used Secret Sword!",
+  ],
+  "gen5-move-seedbomb": [
+    "Mew used Seed Bomb!",
+  ],
+  "gen5-move-shadowball": [
+    "Mew used Shadow Ball!",
+  ],
+  "gen5-move-shadowpunch": [
+    "Mew used Shadow Punch!",
+  ],
+  "gen5-move-shellsmash": [
+    "Mew used Shell Smash!",
+  ],
+  "gen5-move-shiftgear": [
+    "Mew used Shift Gear!",
+  ],
+  "gen5-move-signalbeam": [
+    "Mew used Signal Beam!",
+  ],
+  "gen5-move-sludgebomb": [
+    "Mew used Sludge Bomb!",
+  ],
+  "gen5-move-sludgewave": [
+    "Mew used Sludge Wave!",
+  ],
+  "gen5-move-snarl": [
+    "Mew used Snarl!",
+  ],
+  "gen5-move-spark": [
+    "Mew used Spark!",
+  ],
+  "gen5-move-stoneedge": [
+    "Mew used Stone Edge!",
+  ],
+  "gen5-move-strength": [
+    "Mew used Strength!",
+  ],
+  "gen5-move-suckerpunch": [
+    "Mew used Sucker Punch!",
+  ],
+  "gen5-move-superpower": [
+    "Mew used Superpower!",
+  ],
+  "gen5-move-surf": [
+    "Mew used Surf!",
+  ],
+  "gen5-move-swordsdance": [
+    "Mew used Swords Dance!",
+  ],
+  "gen5-move-thunder": [
+    "Mew used Thunder!",
+  ],
+  "gen5-move-thunderbolt": [
+    "Mew used Thunderbolt!",
+  ],
+  "gen5-move-thunderpunch": [
+    "Mew used Thunder Punch!",
+  ],
+  "gen5-move-uproar": [
+    "Mew used Uproar!",
+  ],
+  "gen5-move-venoshock": [
+    "Mew used Venoshock!",
+  ],
+  "gen5-move-visegrip": [
+    "Mew used Vise Grip!",
+  ],
+  "gen5-move-vitalthrow": [
+    "Mew used Vital Throw!",
+  ],
+  "gen5-move-voltswitch": [
+    "Mew used Volt Switch!",
+  ],
+  "gen5-move-wakeupslap": [
+    "Mew used Wake-Up Slap!",
+  ],
+  "gen5-move-waterfall": [
+    "Mew used Waterfall!",
+  ],
+  "gen5-move-waterspout": [
+    "Mew used Water Spout!",
+  ],
+  "gen5-move-wildcharge": [
+    "Mew used Wild Charge!",
+  ],
+  "gen5-move-xscissor": [
+    "Mew used X-Scissor!",
+  ],
+  "gen6-ability-adaptability": [
+    "Dragalge used Draco Meteor!",
+  ],
+  "gen6-ability-aurabreak": [
+    "Zygarde's Aura Break activated!",
+    "Zygarde used Land's Wrath!",
+  ],
+  "gen6-ability-blaze": [
+    "Delphox used Overheat!",
+  ],
+  "gen6-ability-bulletproof": [
+    "Chesnaught used Wood Hammer!",
+  ],
+  "gen6-ability-cheekpouch": [
+    "Dedenne used Thunderbolt!",
+  ],
+  "gen6-ability-clearbody": [
+    "Carbink used Dazzling Gleam!",
+  ],
+  "gen6-ability-contrary": [
+    "Malamar used Foul Play!",
+  ],
+  "gen6-ability-darkaura": [
+    "Yveltal's Dark Aura activated!",
+    "Yveltal used Dark Pulse!",
+  ],
+  "gen6-ability-dryskin": [
+    "Heliolisk used Hyper Voice!",
+  ],
+  "gen6-ability-fairyaura": [
+    "Xerneas's Fairy Aura activated!",
+    "Xerneas used Dazzling Gleam!",
+  ],
+  "gen6-ability-flowerveil": [
+    "Florges used Dazzling Gleam!",
+  ],
+  "gen6-ability-furcoat": [
+    "Furfrou used Facade!",
+  ],
+  "gen6-ability-galewings": [
+    "Talonflame used Flare Blitz!",
+  ],
+  "gen6-ability-healer": [
+    "Aromatisse used Dazzling Gleam!",
+  ],
+  "gen6-ability-infiltrator": [
+    "Noivern used Draco Meteor!",
+  ],
+  "gen6-ability-ironfist": [
+    "Pangoro used Foul Play!",
+  ],
+  "gen6-ability-magician": [
+    "Hoopa used Psychic!",
+  ],
+  "gen6-ability-megalauncher": [
+    "Clawitzer used Surf!",
+  ],
+  "gen6-ability-moxie": [
+    "Pyroar used Overheat!",
+  ],
+  "gen6-ability-naturalcure": [
+    "Trevenant used Seed Bomb!",
+  ],
+  "gen6-ability-owntempo": [
+    "Avalugg used Superpower!",
+  ],
+  "gen6-ability-pickup": [
+    "Diggersby used Strength!",
+  ],
+  "gen6-ability-pixilate": [
+    "Sylveon used Dazzling Gleam!",
+  ],
+  "gen6-ability-prankster": [
+    "Klefki used Flash Cannon!",
+  ],
+  "gen6-ability-protean": [
+    "Greninja used Hydro Pump!",
+    "typechange started on Greninja.",
+  ],
+  "gen6-ability-refrigerate": [
+    "Aurorus used Freeze-Dry!",
+  ],
+  "gen6-ability-sapsipper": [
+    "Gogoat used Seed Bomb!",
+  ],
+  "gen6-ability-shielddust": [
+    "Vivillon used Signal Beam!",
+  ],
+  "gen6-ability-stancechange": [
+    "Aegislash used Flash Cannon!",
+  ],
+  "gen6-ability-strongjaw": [
+    "Tyrantrum used Stone Edge!",
+  ],
+  "gen6-ability-toughclaws": [
+    "Barbaracle used Superpower!",
+  ],
+  "gen6-ability-unburden": [
+    "Hawlucha used High Jump Kick!",
+  ],
+  "gen6-ability-waterabsorb": [
+    "Volcanion used Overheat!",
+  ],
+  "gen6-item-blacksludge": [
+    "Dragalge restored HP with its Black Sludge.",
+  ],
+  "gen6-item-choiceband": [
+    "Mew used Tackle!",
+    "Red's Blissey lost 39% of its health.",
+  ],
+  "gen6-item-choicescarf": [
+    "Mew used Tackle!",
+  ],
+  "gen6-item-choicespecs": [
+    "Mew used Swift!",
+    "Red's Blissey lost 9% of its health.",
+  ],
+  "gen6-item-leftovers": [
+    "Snorlax restored a little HP using its Leftovers.",
+  ],
+  "gen6-item-lifeorb": [
+    "Mew used Tackle!",
+    "Mew was hurt by its Life Orb.",
+  ],
+  "gen6-move-acrobatics": [
+    "Mew used Acrobatics!",
+  ],
+  "gen6-move-aerialace": [
+    "Mew used Aerial Ace!",
+  ],
+  "gen6-move-airslash": [
+    "Mew used Air Slash!",
+  ],
+  "gen6-move-ancientpower": [
+    "Mew used Ancient Power!",
+  ],
+  "gen6-move-aurorabeam": [
+    "Mew used Aurora Beam!",
+  ],
+  "gen6-move-avalanche": [
+    "Mew used Avalanche!",
+  ],
+  "gen6-move-blizzard": [
+    "Mew used Blizzard!",
+  ],
+  "gen6-move-boomburst": [
+    "Mew used Boomburst!",
+  ],
+  "gen6-move-brickbreak": [
+    "Mew used Brick Break!",
+  ],
+  "gen6-move-bubblebeam": [
+    "Mew used Bubble Beam!",
+  ],
+  "gen6-move-bulkup": [
+    "Mew used Bulk Up!",
+  ],
+  "gen6-move-bulldoze": [
+    "Mew used Bulldoze!",
+  ],
+  "gen6-move-calmmind": [
+    "Mew used Calm Mind!",
+  ],
+  "gen6-move-crunch": [
+    "Mew used Crunch!",
+  ],
+  "gen6-move-darkpulse": [
+    "Mew used Dark Pulse!",
+  ],
+  "gen6-move-dazzlinggleam": [
+    "Mew used Dazzling Gleam!",
+  ],
+  "gen6-move-discharge": [
+    "Mew used Discharge!",
+  ],
+  "gen6-move-doubleedge": [
+    "Mew used Double-Edge!",
+  ],
+  "gen6-move-dracometeor": [
+    "Mew used Draco Meteor!",
+  ],
+  "gen6-move-dragonbreath": [
+    "Mew used Dragon Breath!",
+  ],
+  "gen6-move-dragonclaw": [
+    "Mew used Dragon Claw!",
+  ],
+  "gen6-move-dragondance": [
+    "Mew used Dragon Dance!",
+  ],
+  "gen6-move-dragonpulse": [
+    "Mew used Dragon Pulse!",
+  ],
+  "gen6-move-drainingkiss": [
+    "Mew used Draining Kiss!",
+  ],
+  "gen6-move-drainpunch": [
+    "Mew used Drain Punch!",
+  ],
+  "gen6-move-dreameater": [
+    "Mew used Dream Eater!",
+  ],
+  "gen6-move-earthpower": [
+    "Mew used Earth Power!",
+  ],
+  "gen6-move-earthquake": [
+    "Mew used Earthquake!",
+  ],
+  "gen6-move-energyball": [
+    "Mew used Energy Ball!",
+  ],
+  "gen6-move-facade": [
+    "Mew used Facade!",
+  ],
+  "gen6-move-fireblast": [
+    "Mew used Fire Blast!",
+  ],
+  "gen6-move-flamethrower": [
+    "Mew used Flamethrower!",
+  ],
+  "gen6-move-flareblitz": [
+    "Mew used Flare Blitz!",
+  ],
+  "gen6-move-flashcannon": [
+    "Mew used Flash Cannon!",
+  ],
+  "gen6-move-foulplay": [
+    "Mew used Foul Play!",
+  ],
+  "gen6-move-freezedry": [
+    "Mew used Freeze-Dry!",
+  ],
+  "gen6-move-hammerarm": [
+    "Mew used Hammer Arm!",
+  ],
+  "gen6-move-headbutt": [
+    "Mew used Headbutt!",
+  ],
+  "gen6-move-highjumpkick": [
+    "Mew used High Jump Kick!",
+  ],
+  "gen6-move-honeclaws": [
+    "Mew used Hone Claws!",
+  ],
+  "gen6-move-hornleech": [
+    "Mew used Horn Leech!",
+  ],
+  "gen6-move-hurricane": [
+    "Mew used Hurricane!",
+  ],
+  "gen6-move-hydropump": [
+    "Mew used Hydro Pump!",
+  ],
+  "gen6-move-hyperspacehole": [
+    "Mew used Hyperspace Hole!",
+  ],
+  "gen6-move-hypervoice": [
+    "Mew used Hyper Voice!",
+  ],
+  "gen6-move-landswrath": [
+    "Mew used Land's Wrath!",
+  ],
+  "gen6-move-mirrorshot": [
+    "Mew used Mirror Shot!",
+  ],
+  "gen6-move-muddywater": [
+    "Mew used Muddy Water!",
+  ],
+  "gen6-move-nastyplot": [
+    "Mew used Nasty Plot!",
+  ],
+  "gen6-move-nightslash": [
+    "Mew used Night Slash!",
+  ],
+  "gen6-move-oblivionwing": [
+    "Mew used Oblivion Wing!",
+  ],
+  "gen6-move-overheat": [
+    "Mew used Overheat!",
+  ],
+  "gen6-move-powergem": [
+    "Mew used Power Gem!",
+  ],
+  "gen6-move-psybeam": [
+    "Mew used Psybeam!",
+  ],
+  "gen6-move-psychic": [
+    "Mew used Psychic!",
+  ],
+  "gen6-move-psychocut": [
+    "Mew used Psycho Cut!",
+  ],
+  "gen6-move-psyshock": [
+    "Mew used Psyshock!",
+  ],
+  "gen6-move-quiverdance": [
+    "Mew used Quiver Dance!",
+  ],
+  "gen6-move-razorleaf": [
+    "Mew used Razor Leaf!",
+  ],
+  "gen6-move-razorshell": [
+    "Mew used Razor Shell!",
+  ],
+  "gen6-move-retaliate": [
+    "Mew used Retaliate!",
+  ],
+  "gen6-move-round": [
+    "Mew used Round!",
+  ],
+  "gen6-move-scald": [
+    "Mew used Scald!",
+  ],
+  "gen6-move-secretpower": [
+    "Mew used Secret Power!",
+  ],
+  "gen6-move-seedbomb": [
+    "Mew used Seed Bomb!",
+  ],
+  "gen6-move-shadowball": [
+    "Mew used Shadow Ball!",
+  ],
+  "gen6-move-shadowclaw": [
+    "Mew used Shadow Claw!",
+  ],
+  "gen6-move-shadowsneak": [
+    "Mew used Shadow Sneak!",
+  ],
+  "gen6-move-shockwave": [
+    "Mew used Shock Wave!",
+  ],
+  "gen6-move-signalbeam": [
+    "Mew used Signal Beam!",
+  ],
+  "gen6-move-sludgebomb": [
+    "Mew used Sludge Bomb!",
+  ],
+  "gen6-move-sludgewave": [
+    "Mew used Sludge Wave!",
+  ],
+  "gen6-move-steameruption": [
+    "Mew used Steam Eruption!",
+  ],
+  "gen6-move-stoneedge": [
+    "Mew used Stone Edge!",
+  ],
+  "gen6-move-strength": [
+    "Mew used Strength!",
+  ],
+  "gen6-move-superpower": [
+    "Mew used Superpower!",
+  ],
+  "gen6-move-surf": [
+    "Mew used Surf!",
+  ],
+  "gen6-move-swordsdance": [
+    "Mew used Swords Dance!",
+  ],
+  "gen6-move-thunder": [
+    "Mew used Thunder!",
+  ],
+  "gen6-move-thunderbolt": [
+    "Mew used Thunderbolt!",
+  ],
+  "gen6-move-voltswitch": [
+    "Mew used Volt Switch!",
+  ],
+  "gen6-move-woodhammer": [
+    "Mew used Wood Hammer!",
+  ],
+  "gen7-ability-adaptability": [
+    "Gumshoos used Facade!",
+  ],
+  "gen7-ability-beastboost": [
+    "Blacephalon used Overheat!",
+  ],
+  "gen7-ability-bulletproof": [
+    "Kommo-o used Superpower!",
+  ],
+  "gen7-ability-comatose": [
+    "Komala's Comatose activated!",
+    "Komala used Wood Hammer!",
+  ],
+  "gen7-ability-contrary": [
+    "Lurantis used Leaf Blade!",
+  ],
+  "gen7-ability-corrosion": [
+    "Salazzle used Fire Blast!",
+  ],
+  "gen7-ability-cursedbody": [
+    "Marowak used Shadow Bone!",
+  ],
+  "gen7-ability-dancer": [
+    "Oricorio used Air Slash!",
+  ],
+  "gen7-ability-disguise": [
+    "Mimikyu used Wood Hammer!",
+  ],
+  "gen7-ability-electricsurge": [
+    "Tapu Koko used Wild Charge!",
+  ],
+  "gen7-ability-emergencyexit": [
+    "Golisopod used Liquidation!",
+  ],
+  "gen7-ability-fluffy": [
+    "Bewear used Double-Edge!",
+  ],
+  "gen7-ability-frisk": [
+    "Exeggutor used Draco Meteor!",
+  ],
+  "gen7-ability-fullmetalbody": [
+    "Solgaleo used Sunsteel Strike!",
+  ],
+  "gen7-ability-galvanize": [
+    "Golem used Stone Edge!",
+  ],
+  "gen7-ability-grassysurge": [
+    "Tapu Bulu used Seed Bomb!",
+  ],
+  "gen7-ability-honeygather": [
+    "Ribombee used Bug Buzz!",
+  ],
+  "gen7-ability-hypercutter": [
+    "Crabominable used Superpower!",
+  ],
+  "gen7-ability-illuminate": [
+    "Shiinotic used Energy Ball!",
+  ],
+  "gen7-ability-innardsout": [
+    "Pyukumuku used Toxic!",
+  ],
+  "gen7-ability-innerfocus": [
+    "Oranguru used Dream Eater!",
+  ],
+  "gen7-ability-intimidate": [
+    "Incineroar intimidates the foe!",
+    "Incineroar used Darkest Lariat!",
+  ],
+  "gen7-ability-ironbarbs": [
+    "Togedemaru used Wild Charge!",
+  ],
+  "gen7-ability-keeneye": [
+    "Lycanroc used Rock Slide!",
+  ],
+  "gen7-ability-levitate": [
+    "Vikavolt used Bug Buzz!",
+  ],
+  "gen7-ability-liquidvoice": [
+    "Primarina used Hydro Pump!",
+  ],
+  "gen7-ability-mistysurge": [
+    "Tapu Fini used Moonblast!",
+  ],
+  "gen7-ability-overgrow": [
+    "Decidueye used Seed Bomb!",
+  ],
+  "gen7-ability-owntempo": [
+    "Mudsdale used Earthquake!",
+  ],
+  "gen7-ability-poisontouch": [
+    "Muk used Gunk Shot!",
+  ],
+  "gen7-ability-prismarmor": [
+    "Necrozma used Psychic!",
+  ],
+  "gen7-ability-psychicsurge": [
+    "Tapu Lele used Psychic!",
+  ],
+  "gen7-ability-queenlymajesty": [
+    "Tsareena used Power Whip!",
+  ],
+  "gen7-ability-receiver": [
+    "Passimian used Superpower!",
+  ],
+  "gen7-ability-regenerator": [
+    "Toxapex used Gunk Shot!",
+  ],
+  "gen7-ability-rkssystem": [
+    "Silvally used Hyper Voice!",
+  ],
+  "gen7-ability-sandveil": [
+    "Dugtrio used Earthquake!",
+  ],
+  "gen7-ability-sapsipper": [
+    "Drampa used Hyper Voice!",
+  ],
+  "gen7-ability-schooling": [
+    "Wishiwashi used Hydro Pump!",
+  ],
+  "gen7-ability-shadowshield": [
+    "Lunala used Moongeist Beam!",
+  ],
+  "gen7-ability-shellarmor": [
+    "Turtonator used Draco Meteor!",
+  ],
+  "gen7-ability-shieldsdown": [
+    "Minior used Ancient Power!",
+  ],
+  "gen7-ability-skilllink": [
+    "Toucannon used Drill Peck!",
+  ],
+  "gen7-ability-slushrush": [
+    "Sandslash used Ice Punch!",
+  ],
+  "gen7-ability-snowwarning": [
+    "Ninetales's Snow Warning brought a hailstorm!",
+    "Ninetales used Ice Beam!",
+  ],
+  "gen7-ability-soulheart": [
+    "Magearna used Dazzling Gleam!",
+  ],
+  "gen7-ability-steelworker": [
+    "Dhelmise used Shadow Claw!",
+  ],
+  "gen7-ability-strongjaw": [
+    "Bruxish used Psychic Fangs!",
+  ],
+  "gen7-ability-surgesurfer": [
+    "Raichu used Thunderbolt!",
+  ],
+  "gen7-ability-technician": [
+    "Marshadow used Superpower!",
+  ],
+  "gen7-ability-thickfat": [
+    "Raticate used Sucker Punch!",
+  ],
+  "gen7-ability-triage": [
+    "Comfey used Draining Kiss!",
+  ],
+  "gen7-ability-voltabsorb": [
+    "Zeraora used Wild Charge!",
+  ],
+  "gen7-ability-waterbubble": [
+    "Araquanid used Liquidation!",
+  ],
+  "gen7-ability-watercompaction": [
+    "Palossand used Earth Power!",
+  ],
+  "gen7-item-blacksludge": [
+    "Muk restored HP with its Black Sludge.",
+  ],
+  "gen7-item-choiceband": [
+    "Mew used Tackle!",
+    "Red's Blissey lost 31% of its health.",
+  ],
+  "gen7-item-choicescarf": [
+    "Mew used Tackle!",
+  ],
+  "gen7-item-choicespecs": [
+    "Mew used Swift!",
+    "Red's Blissey lost 8% of its health.",
+  ],
+  "gen7-item-leftovers": [
+    "Snorlax restored a little HP using its Leftovers.",
+  ],
+  "gen7-item-lifeorb": [
+    "Mew used Tackle!",
+    "Mew was hurt by its Life Orb.",
+  ],
+  "gen7-move-accelerock": [
+    "Mew used Accelerock!",
+  ],
+  "gen7-move-aerialace": [
+    "Mew used Aerial Ace!",
+  ],
+  "gen7-move-aircutter": [
+    "Mew used Air Cutter!",
+  ],
+  "gen7-move-airslash": [
+    "Mew used Air Slash!",
+  ],
+  "gen7-move-anchorshot": [
+    "Mew used Anchor Shot!",
+  ],
+  "gen7-move-ancientpower": [
+    "Mew used Ancient Power!",
+  ],
+  "gen7-move-aquatail": [
+    "Mew used Aqua Tail!",
+  ],
+  "gen7-move-bite": [
+    "Mew used Bite!",
+  ],
+  "gen7-move-bravebird": [
+    "Mew used Brave Bird!",
+  ],
+  "gen7-move-brickbreak": [
+    "Mew used Brick Break!",
+  ],
+  "gen7-move-bugbuzz": [
+    "Mew used Bug Buzz!",
+  ],
+  "gen7-move-bulkup": [
+    "Mew used Bulk Up!",
+  ],
+  "gen7-move-bulldoze": [
+    "Mew used Bulldoze!",
+  ],
+  "gen7-move-calmmind": [
+    "Mew used Calm Mind!",
+  ],
+  "gen7-move-closecombat": [
+    "Mew used Close Combat!",
+  ],
+  "gen7-move-confusion": [
+    "Mew used Confusion!",
+  ],
+  "gen7-move-crunch": [
+    "Mew used Crunch!",
+  ],
+  "gen7-move-darkestlariat": [
+    "Mew used Darkest Lariat!",
+  ],
+  "gen7-move-dazzlinggleam": [
+    "Mew used Dazzling Gleam!",
+  ],
+  "gen7-move-discharge": [
+    "Mew used Discharge!",
+  ],
+  "gen7-move-doubleedge": [
+    "Mew used Double-Edge!",
+  ],
+  "gen7-move-dracometeor": [
+    "Mew used Draco Meteor!",
+  ],
+  "gen7-move-dragonclaw": [
+    "Mew used Dragon Claw!",
+  ],
+  "gen7-move-dragonpulse": [
+    "Mew used Dragon Pulse!",
+  ],
+  "gen7-move-drainingkiss": [
+    "Mew used Draining Kiss!",
+  ],
+  "gen7-move-dreameater": [
+    "Mew used Dream Eater!",
+  ],
+  "gen7-move-drillpeck": [
+    "Mew used Drill Peck!",
+  ],
+  "gen7-move-earthpower": [
+    "Mew used Earth Power!",
+  ],
+  "gen7-move-earthquake": [
+    "Mew used Earthquake!",
+  ],
+  "gen7-move-energyball": [
+    "Mew used Energy Ball!",
+  ],
+  "gen7-move-extrasensory": [
+    "Mew used Extrasensory!",
+  ],
+  "gen7-move-facade": [
+    "Mew used Facade!",
+  ],
+  "gen7-move-fireblast": [
+    "Mew used Fire Blast!",
+  ],
+  "gen7-move-firepunch": [
+    "Mew used Fire Punch!",
+  ],
+  "gen7-move-flamethrower": [
+    "Mew used Flamethrower!",
+  ],
+  "gen7-move-flareblitz": [
+    "Mew used Flare Blitz!",
+  ],
+  "gen7-move-flashcannon": [
+    "Mew used Flash Cannon!",
+  ],
+  "gen7-move-focusblast": [
+    "Mew used Focus Blast!",
+  ],
+  "gen7-move-freezedry": [
+    "Mew used Freeze-Dry!",
+  ],
+  "gen7-move-gigadrain": [
+    "Mew used Giga Drain!",
+  ],
+  "gen7-move-growth": [
+    "Mew used Growth!",
+  ],
+  "gen7-move-gunkshot": [
+    "Mew used Gunk Shot!",
+  ],
+  "gen7-move-hammerarm": [
+    "Mew used Hammer Arm!",
+  ],
+  "gen7-move-highhorsepower": [
+    "Mew used High Horsepower!",
+  ],
+  "gen7-move-highjumpkick": [
+    "Mew used High Jump Kick!",
+  ],
+  "gen7-move-hornleech": [
+    "Mew used Horn Leech!",
+  ],
+  "gen7-move-hydropump": [
+    "Mew used Hydro Pump!",
+  ],
+  "gen7-move-hyperfang": [
+    "Mew used Hyper Fang!",
+  ],
+  "gen7-move-hypervoice": [
+    "Mew used Hyper Voice!",
+  ],
+  "gen7-move-icebeam": [
+    "Mew used Ice Beam!",
+  ],
+  "gen7-move-icehammer": [
+    "Mew used Ice Hammer!",
+  ],
+  "gen7-move-icepunch": [
+    "Mew used Ice Punch!",
+  ],
+  "gen7-move-iciclecrash": [
+    "Mew used Icicle Crash!",
+  ],
+  "gen7-move-ironhead": [
+    "Mew used Iron Head!",
+  ],
+  "gen7-move-jumpkick": [
+    "Mew used Jump Kick!",
+  ],
+  "gen7-move-knockoff": [
+    "Mew used Knock Off!",
+  ],
+  "gen7-move-leafblade": [
+    "Mew used Leaf Blade!",
+  ],
+  "gen7-move-leafstorm": [
+    "Mew used Leaf Storm!",
+  ],
+  "gen7-move-leechlife": [
+    "Mew used Leech Life!",
+  ],
+  "gen7-move-liquidation": [
+    "Mew used Liquidation!",
+  ],
+  "gen7-move-lunge": [
+    "Mew used Lunge!",
+  ],
+  "gen7-move-moonblast": [
+    "Mew used Moonblast!",
+  ],
+  "gen7-move-moongeistbeam": [
+    "Mew used Moongeist Beam!",
+  ],
+  "gen7-move-muddywater": [
+    "Mew used Muddy Water!",
+  ],
+  "gen7-move-nastyplot": [
+    "Mew used Nasty Plot!",
+  ],
+  "gen7-move-overheat": [
+    "Mew used Overheat!",
+  ],
+  "gen7-move-petalblizzard": [
+    "Mew used Petal Blizzard!",
+  ],
+  "gen7-move-poisonjab": [
+    "Mew used Poison Jab!",
+  ],
+  "gen7-move-pollenpuff": [
+    "Mew used Pollen Puff!",
+  ],
+  "gen7-move-powergem": [
+    "Mew used Power Gem!",
+  ],
+  "gen7-move-powerwhip": [
+    "Mew used Power Whip!",
+  ],
+  "gen7-move-protect": [
+    "Mew used Protect!",
+  ],
+  "gen7-move-psychic": [
+    "Mew used Psychic!",
+  ],
+  "gen7-move-psychicfangs": [
+    "Mew used Psychic Fangs!",
+  ],
+  "gen7-move-psyshock": [
+    "Mew used Psyshock!",
+  ],
+  "gen7-move-quiverdance": [
+    "Mew used Quiver Dance!",
+  ],
+  "gen7-move-razorleaf": [
+    "Mew used Razor Leaf!",
+  ],
+  "gen7-move-recover": [
+    "Mew used Recover!",
+  ],
+  "gen7-move-revelationdance": [
+    "Mew used Revelation Dance!",
+  ],
+  "gen7-move-rockslide": [
+    "Mew used Rock Slide!",
+  ],
+  "gen7-move-rocktomb": [
+    "Mew used Rock Tomb!",
+  ],
+  "gen7-move-round": [
+    "Mew used Round!",
+  ],
+  "gen7-move-sacredsword": [
+    "Mew used Sacred Sword!",
+  ],
+  "gen7-move-scald": [
+    "Mew used Scald!",
+  ],
+  "gen7-move-seedbomb": [
+    "Mew used Seed Bomb!",
+  ],
+  "gen7-move-shadowball": [
+    "Mew used Shadow Ball!",
+  ],
+  "gen7-move-shadowbone": [
+    "Mew used Shadow Bone!",
+  ],
+  "gen7-move-shadowclaw": [
+    "Mew used Shadow Claw!",
+  ],
+  "gen7-move-shadowsneak": [
+    "Mew used Shadow Sneak!",
+  ],
+  "gen7-move-signalbeam": [
+    "Mew used Signal Beam!",
+  ],
+  "gen7-move-silverwind": [
+    "Mew used Silver Wind!",
+  ],
+  "gen7-move-sludgebomb": [
+    "Mew used Sludge Bomb!",
+  ],
+  "gen7-move-sludgewave": [
+    "Mew used Sludge Wave!",
+  ],
+  "gen7-move-smartstrike": [
+    "Mew used Smart Strike!",
+  ],
+  "gen7-move-spark": [
+    "Mew used Spark!",
+  ],
+  "gen7-move-sparklingaria": [
+    "Mew used Sparkling Aria!",
+  ],
+  "gen7-move-spectralthief": [
+    "Mew used Spectral Thief!",
+  ],
+  "gen7-move-spiritshackle": [
+    "Mew used Spirit Shackle!",
+  ],
+  "gen7-move-stompingtantrum": [
+    "Mew used Stomping Tantrum!",
+  ],
+  "gen7-move-stoneedge": [
+    "Mew used Stone Edge!",
+  ],
+  "gen7-move-substitute": [
+    "Mew used Substitute!",
+  ],
+  "gen7-move-suckerpunch": [
+    "Mew used Sucker Punch!",
+  ],
+  "gen7-move-sunsteelstrike": [
+    "Mew used Sunsteel Strike!",
+  ],
+  "gen7-move-superpower": [
+    "Mew used Superpower!",
+  ],
+  "gen7-move-surf": [
+    "Mew used Surf!",
+  ],
+  "gen7-move-swordsdance": [
+    "Mew used Swords Dance!",
+  ],
+  "gen7-move-takedown": [
+    "Mew used Take Down!",
+  ],
+  "gen7-move-throatchop": [
+    "Mew used Throat Chop!",
+  ],
+  "gen7-move-thunderbolt": [
+    "Mew used Thunderbolt!",
+  ],
+  "gen7-move-thunderpunch": [
+    "Mew used Thunder Punch!",
+  ],
+  "gen7-move-toxic": [
+    "Mew used Toxic!",
+  ],
+  "gen7-move-triattack": [
+    "Mew used Tri Attack!",
+  ],
+  "gen7-move-tropkick": [
+    "Mew used Trop Kick!",
+  ],
+  "gen7-move-uproar": [
+    "Mew used Uproar!",
+  ],
+  "gen7-move-venoshock": [
+    "Mew used Venoshock!",
+  ],
+  "gen7-move-voltswitch": [
+    "Mew used Volt Switch!",
+  ],
+  "gen7-move-waterfall": [
+    "Mew used Waterfall!",
+  ],
+  "gen7-move-wildcharge": [
+    "Mew used Wild Charge!",
+  ],
+  "gen7-move-woodhammer": [
+    "Mew used Wood Hammer!",
+  ],
+  "gen7-move-zapcannon": [
+    "Mew used Zap Cannon!",
+  ],
+  "gen7-move-zingzap": [
+    "Mew used Zing Zap!",
+  ],
+  "gen8-ability-battlearmor": [
+    "Falinks used Superpower!",
+  ],
+  "gen8-ability-berserk": [
+    "Moltres used Dark Pulse!",
+  ],
+  "gen8-ability-bulletproof": [
+    "Dubwool used Body Slam!",
+  ],
+  "gen8-ability-cheekpouch": [
+    "Greedent used Superpower!",
+  ],
+  "gen8-ability-chillingneigh": [
+    "Glastrier used Superpower!",
+  ],
+  "gen8-ability-competitive": [
+    "Articuno used Dream Eater!",
+  ],
+  "gen8-ability-dauntlessshield": [
+    "Zamazenta's Dauntless Shield activated!",
+    "Zamazenta used Close Combat!",
+  ],
+  "gen8-ability-defiant": [
+    "Zapdos used Superpower!",
+  ],
+  "gen8-ability-dragonsmaw": [
+    "Regidrago used Dragon Energy!",
+  ],
+  "gen8-ability-flashfire": [
+    "Centiskorch used Fire Lash!",
+  ],
+  "gen8-ability-gorillatactics": [
+    "Darmanitan used Flare Blitz!",
+  ],
+  "gen8-ability-grimneigh": [
+    "Spectrier used Hex!",
+  ],
+  "gen8-ability-gulpmissile": [
+    "Cramorant used Hydro Pump!",
+  ],
+  "gen8-ability-hungerswitch": [
+    "Morpeko used Aura Wheel!",
+  ],
+  "gen8-ability-iceface": [
+    "Eiscue used Head Smash!",
+  ],
+  "gen8-ability-infiltrator": [
+    "Dragapult used Double-Edge!",
+  ],
+  "gen8-ability-innerfocus": [
+    "Indeedee used Hyper Voice!",
+  ],
+  "gen8-ability-intrepidsword": [
+    "Zacian's Intrepid Sword activated!",
+    "Zacian used Close Combat!",
+  ],
+  "gen8-ability-leafguard": [
+    "Zarude used Power Whip!",
+  ],
+  "gen8-ability-libero": [
+    "Cinderace used Pyro Ball!",
+  ],
+  "gen8-ability-lightmetal": [
+    "Duraludon used Steel Beam!",
+  ],
+  "gen8-ability-lightningrod": [
+    "Pincurchin used Zing Zap!",
+  ],
+  "gen8-ability-magicbounce": [
+    "Hatterene used Misty Explosion!",
+  ],
+  "gen8-ability-mimicry": [
+    "Stunfisk used Earthquake!",
+  ],
+  "gen8-ability-neutralizinggas": [
+    "Weezing's Neutralizing Gas activated!",
+    "Weezing used Play Rough!",
+  ],
+  "gen8-ability-overgrow": [
+    "Rillaboom used Wood Hammer!",
+  ],
+  "gen8-ability-powerspot": [
+    "Stonjourner used Stone Edge!",
+  ],
+  "gen8-ability-prankster": [
+    "Grimmsnarl used Darkest Lariat!",
+  ],
+  "gen8-ability-pressure": [
+    "Corviknight is exerting its Pressure!",
+    "Corviknight used Drill Peck!",
+  ],
+  "gen8-ability-punkrock": [
+    "Toxtricity used Boomburst!",
+  ],
+  "gen8-ability-reckless": [
+    "Obstagoon used Body Slam!",
+  ],
+  "gen8-ability-regenerator": [
+    "Eldegoss used Energy Ball!",
+  ],
+  "gen8-ability-ripen": [
+    "Appletun used Energy Ball!",
+  ],
+  "gen8-ability-runaway": [
+    "Rapidash used Double-Edge!",
+  ],
+  "gen8-ability-sandspit": [
+    "Sandaconda used High Horsepower!",
+  ],
+  "gen8-ability-sheerforce": [
+    "Copperajah used Steel Roller!",
+  ],
+  "gen8-ability-shielddust": [
+    "Frosmoth used Ice Beam!",
+  ],
+  "gen8-ability-steadfast": [
+    "Sirfetch’d used Superpower!",
+  ],
+  "gen8-ability-strongjaw": [
+    "Boltund used Thunderbolt!",
+  ],
+  "gen8-ability-swarm": [
+    "Orbeetle used Bug Buzz!",
+  ],
+  "gen8-ability-sweetveil": [
+    "Alcremie used Dazzling Gleam!",
+  ],
+  "gen8-ability-swiftswim": [
+    "Barraskewda used Liquidation!",
+  ],
+  "gen8-ability-tangledfeet": [
+    "Mr. Rime used Dream Eater!",
+  ],
+  "gen8-ability-technician": [
+    "Grapploct used Superpower!",
+  ],
+  "gen8-ability-torrent": [
+    "Inteleon used Hydro Pump!",
+  ],
+  "gen8-ability-toughclaws": [
+    "Perrserker used Iron Head!",
+  ],
+  "gen8-ability-transistor": [
+    "Regieleki used Thunderbolt!",
+  ],
+  "gen8-ability-unburden": [
+    "Thievul used Psychic!",
+  ],
+  "gen8-ability-unnerve": [
+    "Calyrex's Unnerve activated!",
+    "Calyrex used Leaf Storm!",
+  ],
+  "gen8-ability-unseenfist": [
+    "Urshifu used Superpower!",
+  ],
+  "gen8-ability-voltabsorb": [
+    "Arctozolt used Bolt Beak!",
+  ],
+  "gen8-ability-wanderingspirit": [
+    "Runerigus used Earthquake!",
+  ],
+  "gen8-ability-waterabsorb": [
+    "Arctovish used Fishious Rend!",
+  ],
+  "gen8-ability-weakarmor": [
+    "Cursola used Hex!",
+  ],
+  "gen8-item-blacksludge": [
+    "Weezing restored HP with its Black Sludge.",
+  ],
+  "gen8-item-choiceband": [
+    "Mew used Tackle!",
+    "Red's Blissey lost 29% of its health.",
+  ],
+  "gen8-item-choicescarf": [
+    "Mew used Tackle!",
+  ],
+  "gen8-item-choicespecs": [
+    "Mew used Swift!",
+    "Red's Blissey lost 9% of its health.",
+  ],
+  "gen8-item-leftovers": [
+    "Snorlax restored a little HP using its Leftovers.",
+  ],
+  "gen8-item-lifeorb": [
+    "Mew used Tackle!",
+    "Mew was hurt by its Life Orb.",
+  ],
+  "gen8-move-airslash": [
+    "Mew used Air Slash!",
+  ],
+  "gen8-move-appleacid": [
+    "Mew used Apple Acid!",
+  ],
+  "gen8-move-assurance": [
+    "Mew used Assurance!",
+  ],
+  "gen8-move-aurawheel": [
+    "Mew used Aura Wheel!",
+  ],
+  "gen8-move-aurorabeam": [
+    "Mew used Aurora Beam!",
+  ],
+  "gen8-move-blizzard": [
+    "Mew used Blizzard!",
+  ],
+  "gen8-move-bodypress": [
+    "Mew used Body Press!",
+  ],
+  "gen8-move-bodyslam": [
+    "Mew used Body Slam!",
+  ],
+  "gen8-move-boltbeak": [
+    "Mew used Bolt Beak!",
+  ],
+  "gen8-move-boomburst": [
+    "Mew used Boomburst!",
+  ],
+  "gen8-move-bravebird": [
+    "Mew used Brave Bird!",
+  ],
+  "gen8-move-breakingswipe": [
+    "Mew used Breaking Swipe!",
+  ],
+  "gen8-move-brickbreak": [
+    "Mew used Brick Break!",
+  ],
+  "gen8-move-bugbuzz": [
+    "Mew used Bug Buzz!",
+  ],
+  "gen8-move-bulkup": [
+    "Mew used Bulk Up!",
+  ],
+  "gen8-move-bulldoze": [
+    "Mew used Bulldoze!",
+  ],
+  "gen8-move-burnup": [
+    "Mew used Burn Up!",
+  ],
+  "gen8-move-calmmind": [
+    "Mew used Calm Mind!",
+  ],
+  "gen8-move-closecombat": [
+    "Mew used Close Combat!",
+  ],
+  "gen8-move-coil": [
+    "Mew used Coil!",
+  ],
+  "gen8-move-covet": [
+    "Mew used Covet!",
+  ],
+  "gen8-move-crunch": [
+    "Mew used Crunch!",
+  ],
+  "gen8-move-darkestlariat": [
+    "Mew used Darkest Lariat!",
+  ],
+  "gen8-move-darkpulse": [
+    "Mew used Dark Pulse!",
+  ],
+  "gen8-move-dazzlinggleam": [
+    "Mew used Dazzling Gleam!",
+  ],
+  "gen8-move-discharge": [
+    "Mew used Discharge!",
+  ],
+  "gen8-move-doubleedge": [
+    "Mew used Double-Edge!",
+  ],
+  "gen8-move-dracometeor": [
+    "Mew used Draco Meteor!",
+  ],
+  "gen8-move-dragonbreath": [
+    "Mew used Dragon Breath!",
+  ],
+  "gen8-move-dragonclaw": [
+    "Mew used Dragon Claw!",
+  ],
+  "gen8-move-dragondance": [
+    "Mew used Dragon Dance!",
+  ],
+  "gen8-move-dragonenergy": [
+    "Mew used Dragon Energy!",
+  ],
+  "gen8-move-dragonpulse": [
+    "Mew used Dragon Pulse!",
+  ],
+  "gen8-move-dragonrush": [
+    "Mew used Dragon Rush!",
+  ],
+  "gen8-move-drainingkiss": [
+    "Mew used Draining Kiss!",
+  ],
+  "gen8-move-drainpunch": [
+    "Mew used Drain Punch!",
+  ],
+  "gen8-move-dreameater": [
+    "Mew used Dream Eater!",
+  ],
+  "gen8-move-drillpeck": [
+    "Mew used Drill Peck!",
+  ],
+  "gen8-move-drillrun": [
+    "Mew used Drill Run!",
+  ],
+  "gen8-move-drumbeating": [
+    "Mew used Drum Beating!",
+  ],
+  "gen8-move-dynamaxcannon": [
+    "Mew used Dynamax Cannon!",
+  ],
+  "gen8-move-earthpower": [
+    "Mew used Earth Power!",
+  ],
+  "gen8-move-earthquake": [
+    "Mew used Earthquake!",
+  ],
+  "gen8-move-energyball": [
+    "Mew used Energy Ball!",
+  ],
+  "gen8-move-expandingforce": [
+    "Mew used Expanding Force!",
+  ],
+  "gen8-move-facade": [
+    "Mew used Facade!",
+  ],
+  "gen8-move-fireblast": [
+    "Mew used Fire Blast!",
+  ],
+  "gen8-move-firelash": [
+    "Mew used Fire Lash!",
+  ],
+  "gen8-move-firepunch": [
+    "Mew used Fire Punch!",
+  ],
+  "gen8-move-fishiousrend": [
+    "Mew used Fishious Rend!",
+  ],
+  "gen8-move-flamethrower": [
+    "Mew used Flamethrower!",
+  ],
+  "gen8-move-flareblitz": [
+    "Mew used Flare Blitz!",
+  ],
+  "gen8-move-flashcannon": [
+    "Mew used Flash Cannon!",
+  ],
+  "gen8-move-foulplay": [
+    "Mew used Foul Play!",
+  ],
+  "gen8-move-freezingglare": [
+    "Mew used Freezing Glare!",
+  ],
+  "gen8-move-gigadrain": [
+    "Mew used Giga Drain!",
+  ],
+  "gen8-move-grassyglide": [
+    "Mew used Grassy Glide!",
+  ],
+  "gen8-move-growth": [
+    "Mew used Growth!",
+  ],
+  "gen8-move-gunkshot": [
+    "Mew used Gunk Shot!",
+  ],
+  "gen8-move-headbutt": [
+    "Mew used Headbutt!",
+  ],
+  "gen8-move-headsmash": [
+    "Mew used Head Smash!",
+  ],
+  "gen8-move-hex": [
+    "Mew used Hex!",
+  ],
+  "gen8-move-highhorsepower": [
+    "Mew used High Horsepower!",
+  ],
+  "gen8-move-hurricane": [
+    "Mew used Hurricane!",
+  ],
+  "gen8-move-hydropump": [
+    "Mew used Hydro Pump!",
+  ],
+  "gen8-move-hypervoice": [
+    "Mew used Hyper Voice!",
+  ],
+  "gen8-move-icebeam": [
+    "Mew used Ice Beam!",
+  ],
+  "gen8-move-icepunch": [
+    "Mew used Ice Punch!",
+  ],
+  "gen8-move-iciclecrash": [
+    "Mew used Icicle Crash!",
+  ],
+  "gen8-move-ironhead": [
+    "Mew used Iron Head!",
+  ],
+  "gen8-move-leafstorm": [
+    "Mew used Leaf Storm!",
+  ],
+  "gen8-move-leechlife": [
+    "Mew used Leech Life!",
+  ],
+  "gen8-move-liquidation": [
+    "Mew used Liquidation!",
+  ],
+  "gen8-move-lunge": [
+    "Mew used Lunge!",
+  ],
+  "gen8-move-magicalleaf": [
+    "Mew used Magical Leaf!",
+  ],
+  "gen8-move-megahorn": [
+    "Mew used Megahorn!",
+  ],
+  "gen8-move-megakick": [
+    "Mew used Mega Kick!",
+  ],
+  "gen8-move-mistyexplosion": [
+    "Mew used Misty Explosion!",
+  ],
+  "gen8-move-nastyplot": [
+    "Mew used Nasty Plot!",
+  ],
+  "gen8-move-overheat": [
+    "Mew used Overheat!",
+  ],
+  "gen8-move-playrough": [
+    "Mew used Play Rough!",
+  ],
+  "gen8-move-pluck": [
+    "Mew used Pluck!",
+  ],
+  "gen8-move-poltergeist": [
+    "Mew used Poltergeist!",
+  ],
+  "gen8-move-powerwhip": [
+    "Mew used Power Whip!",
+  ],
+  "gen8-move-psychic": [
+    "Mew used Psychic!",
+  ],
+  "gen8-move-psychicfangs": [
+    "Mew used Psychic Fangs!",
+  ],
+  "gen8-move-psychocut": [
+    "Mew used Psycho Cut!",
+  ],
+  "gen8-move-pyroball": [
+    "Mew used Pyro Ball!",
+  ],
+  "gen8-move-quiverdance": [
+    "Mew used Quiver Dance!",
+  ],
+  "gen8-move-revenge": [
+    "Mew used Revenge!",
+  ],
+  "gen8-move-risingvoltage": [
+    "Mew used Rising Voltage!",
+  ],
+  "gen8-move-rockslide": [
+    "Mew used Rock Slide!",
+  ],
+  "gen8-move-sacredsword": [
+    "Mew used Sacred Sword!",
+  ],
+  "gen8-move-scald": [
+    "Mew used Scald!",
+  ],
+  "gen8-move-seedbomb": [
+    "Mew used Seed Bomb!",
+  ],
+  "gen8-move-shadowball": [
+    "Mew used Shadow Ball!",
+  ],
+  "gen8-move-shadowclaw": [
+    "Mew used Shadow Claw!",
+  ],
+  "gen8-move-shellsidearm": [
+    "Mew used Shell Side Arm!",
+  ],
+  "gen8-move-sludgebomb": [
+    "Mew used Sludge Bomb!",
+  ],
+  "gen8-move-sludgewave": [
+    "Mew used Sludge Wave!",
+  ],
+  "gen8-move-snarl": [
+    "Mew used Snarl!",
+  ],
+  "gen8-move-snipeshot": [
+    "Mew used Snipe Shot!",
+  ],
+  "gen8-move-solarblade": [
+    "Mew used Solar Blade!",
+  ],
+  "gen8-move-spark": [
+    "Mew used Spark!",
+  ],
+  "gen8-move-steelbeam": [
+    "Mew used Steel Beam!",
+  ],
+  "gen8-move-steelroller": [
+    "Mew used Steel Roller!",
+  ],
+  "gen8-move-stompingtantrum": [
+    "Mew used Stomping Tantrum!",
+  ],
+  "gen8-move-stoneedge": [
+    "Mew used Stone Edge!",
+  ],
+  "gen8-move-suckerpunch": [
+    "Mew used Sucker Punch!",
+  ],
+  "gen8-move-superpower": [
+    "Mew used Superpower!",
+  ],
+  "gen8-move-surf": [
+    "Mew used Surf!",
+  ],
+  "gen8-move-swordsdance": [
+    "Mew used Swords Dance!",
+  ],
+  "gen8-move-throatchop": [
+    "Mew used Throat Chop!",
+  ],
+  "gen8-move-thunderbolt": [
+    "Mew used Thunderbolt!",
+  ],
+  "gen8-move-thunderouskick": [
+    "Mew used Thunderous Kick!",
+  ],
+  "gen8-move-thunderpunch": [
+    "Mew used Thunder Punch!",
+  ],
+  "gen8-move-uproar": [
+    "Mew used Uproar!",
+  ],
+  "gen8-move-voltswitch": [
+    "Mew used Volt Switch!",
+  ],
+  "gen8-move-waterfall": [
+    "Mew used Waterfall!",
+  ],
+  "gen8-move-wildcharge": [
+    "Mew used Wild Charge!",
+  ],
+  "gen8-move-woodhammer": [
+    "Mew used Wood Hammer!",
+  ],
+  "gen8-move-zapcannon": [
+    "Mew used Zap Cannon!",
+  ],
+  "gen8-move-zingzap": [
+    "Mew used Zing Zap!",
+  ],
   "gen9-acrobatics": [
     "Hawlucha used Acrobatics!",
     "Red's Mew lost 33% of its health.",
@@ -520,6 +2642,9 @@ exports[`mechanics fixtures (section 15) > describes every mechanic (reviewed sn
     "Honchkrow used Brave Bird!",
     "Red's Snorlax lost 52% of its health.",
     "Honchkrow is damaged by the recoil.",
+  ],
+  "gen9-bulletproof": [
+    "Kommo-o's Bulletproof made it immune!",
   ],
   "gen9-calmmind": [
     "Spiritomb's Sp. Atk rose!",
@@ -698,6 +2823,597 @@ exports[`mechanics fixtures (section 15) > describes every mechanic (reviewed sn
   "gen9-overgrow": [
     "Venusaur lost 100 HP.",
   ],
+  "gen9-paldea-ability-armortail": [
+    "Farigiraf used Dream Eater!",
+  ],
+  "gen9-paldea-ability-beadsofruin": [
+    "Chi-Yu's Beads of Ruin activated!",
+    "Chi-Yu used Fire Blast!",
+  ],
+  "gen9-paldea-ability-blaze": [
+    "Skeledirge used Torch Song!",
+  ],
+  "gen9-paldea-ability-chlorophyll": [
+    "Scovillain used Overheat!",
+  ],
+  "gen9-paldea-ability-commander": [
+    "Tatsugiri used Hydro Pump!",
+  ],
+  "gen9-paldea-ability-defiant": [
+    "Ogerpon used Wood Hammer!",
+  ],
+  "gen9-paldea-ability-eartheater": [
+    "Orthworm used Double-Edge!",
+  ],
+  "gen9-paldea-ability-electromorphosis": [
+    "Bellibolt used Thunderbolt!",
+  ],
+  "gen9-paldea-ability-flashfire": [
+    "Armarouge used Overheat!",
+  ],
+  "gen9-paldea-ability-goodasgold": [
+    "Gholdengo used Make It Rain!",
+  ],
+  "gen9-paldea-ability-gooey": [
+    "Wugtrio used Liquidation!",
+  ],
+  "gen9-paldea-ability-guarddog": [
+    "Okidogi used Superpower!",
+  ],
+  "gen9-paldea-ability-hadronengine": [
+    "Electric Terrain took effect.",
+    "Miraidon used Electro Drift!",
+  ],
+  "gen9-paldea-ability-hospitality": [
+    "Sinistcha used Energy Ball!",
+  ],
+  "gen9-paldea-ability-insomnia": [
+    "Spidops used First Impression!",
+  ],
+  "gen9-paldea-ability-intimidate": [
+    "Mabosstiff intimidates the foe!",
+    "Mabosstiff used Jaw Lock!",
+  ],
+  "gen9-paldea-ability-lingeringaroma": [
+    "Oinkologne used Double-Edge!",
+  ],
+  "gen9-paldea-ability-mindseye": [
+    "Ursaluna used Earth Power!",
+  ],
+  "gen9-paldea-ability-moldbreaker": [
+    "Ogerpon's Mold Breaker activated!",
+    "Ogerpon used Wood Hammer!",
+  ],
+  "gen9-paldea-ability-myceliummight": [
+    "Toedscruel used Earth Power!",
+  ],
+  "gen9-paldea-ability-opportunist": [
+    "Espathra used Expanding Force!",
+  ],
+  "gen9-paldea-ability-orichalcumpulse": [
+    "Koraidon's Orichalcum Pulse turned the sunlight harsh!",
+    "Koraidon used Collision Course!",
+  ],
+  "gen9-paldea-ability-overcoat": [
+    "Revavroom used Spin Out!",
+  ],
+  "gen9-paldea-ability-poisonpoint": [
+    "Clodsire used Gunk Shot!",
+  ],
+  "gen9-paldea-ability-poisonpuppeteer": [
+    "Pecharunt used Sludge Wave!",
+  ],
+  "gen9-paldea-ability-protean": [
+    "Meowscarada used Petal Blizzard!",
+    "typechange started on Meowscarada.",
+  ],
+  "gen9-paldea-ability-protosynthesis": [
+    "Brute Bonnet used Sucker Punch!",
+  ],
+  "gen9-paldea-ability-purifyingsalt": [
+    "Garganacl used Stone Edge!",
+  ],
+  "gen9-paldea-ability-quarkdrive": [
+    "Iron Boulder used Solar Blade!",
+  ],
+  "gen9-paldea-ability-regenerator": [
+    "Cyclizar used Body Slam!",
+  ],
+  "gen9-paldea-ability-rockypayload": [
+    "Bombirdier used Foul Play!",
+  ],
+  "gen9-paldea-ability-sandrush": [
+    "Houndstone used Poltergeist!",
+  ],
+  "gen9-paldea-ability-scrappy": [
+    "Flamigo used Brave Bird!",
+  ],
+  "gen9-paldea-ability-seedsower": [
+    "Arboliva used Energy Ball!",
+  ],
+  "gen9-paldea-ability-serenegrace": [
+    "Dudunsparce used Hyper Drill!",
+  ],
+  "gen9-paldea-ability-sharpness": [
+    "Veluza used Psychic Fangs!",
+  ],
+  "gen9-paldea-ability-sheerforce": [
+    "Cetitan used Ice Spinner!",
+  ],
+  "gen9-paldea-ability-stamina": [
+    "Archaludon used Steel Beam!",
+  ],
+  "gen9-paldea-ability-sturdy": [
+    "Ogerpon used Wood Hammer!",
+  ],
+  "gen9-paldea-ability-supremeoverlord": [
+    "Kingambit used Kowtow Cleave!",
+  ],
+  "gen9-paldea-ability-swarm": [
+    "Lokix used Sucker Punch!",
+  ],
+  "gen9-paldea-ability-swordofruin": [
+    "Chien-Pao's Sword of Ruin activated!",
+    "Chien-Pao used Crunch!",
+  ],
+  "gen9-paldea-ability-synchronize": [
+    "Rabsca used Bug Buzz!",
+  ],
+  "gen9-paldea-ability-tabletsofruin": [
+    "Wo-Chien's Tablets of Ruin activated!",
+    "Wo-Chien used Energy Ball!",
+  ],
+  "gen9-paldea-ability-technician": [
+    "Maushold used Double-Edge!",
+  ],
+  "gen9-paldea-ability-terashift": [
+    "Terapagos used Bug Buzz!",
+  ],
+  "gen9-paldea-ability-thermalexchange": [
+    "Baxcalibur used Dragon Claw!",
+  ],
+  "gen9-paldea-ability-torrent": [
+    "Quaquaval used Wave Crash!",
+  ],
+  "gen9-paldea-ability-toxicchain": [
+    "Fezandipiti used Poison Jab!",
+  ],
+  "gen9-paldea-ability-toxicdebris": [
+    "Glimmora used Sludge Wave!",
+  ],
+  "gen9-paldea-ability-unaware": [
+    "Dondozo used Wave Crash!",
+  ],
+  "gen9-paldea-ability-unburden": [
+    "Grafaiai used Gunk Shot!",
+  ],
+  "gen9-paldea-ability-vesselofruin": [
+    "Ting-Lu's Vessel of Ruin activated!",
+    "Ting-Lu used Earthquake!",
+  ],
+  "gen9-paldea-ability-vitalspirit": [
+    "Annihilape used Cross Chop!",
+  ],
+  "gen9-paldea-ability-voltabsorb": [
+    "Pawmot used Double Shock!",
+  ],
+  "gen9-paldea-ability-waterabsorb": [
+    "Ogerpon used Wood Hammer!",
+  ],
+  "gen9-paldea-ability-wellbakedbody": [
+    "Dachsbun used Double-Edge!",
+  ],
+  "gen9-paldea-ability-windpower": [
+    "Kilowattrel used Thunderbolt!",
+  ],
+  "gen9-paldea-ability-windrider": [
+    "Brambleghast used Power Whip!",
+  ],
+  "gen9-paldea-ability-zerotohero": [
+    "Palafin used Liquidation!",
+  ],
+  "gen9-paldea-item-blacksludge": [
+    "Clodsire restored HP with its Black Sludge.",
+  ],
+  "gen9-paldea-item-choiceband": [
+    "Mew used Tackle!",
+    "Red's Blissey lost 30% of its health.",
+  ],
+  "gen9-paldea-item-choicescarf": [
+    "Mew used Tackle!",
+  ],
+  "gen9-paldea-item-choicespecs": [
+    "Mew used Swift!",
+    "Red's Blissey lost 8% of its health.",
+  ],
+  "gen9-paldea-item-cornerstonemask": [
+    "Ogerpon used Ivy Cudgel!",
+  ],
+  "gen9-paldea-item-hearthflamemask": [
+    "Ogerpon used Ivy Cudgel!",
+  ],
+  "gen9-paldea-item-lifeorb": [
+    "Mew used Tackle!",
+    "Mew was hurt by its Life Orb.",
+  ],
+  "gen9-paldea-item-wellspringmask": [
+    "Ogerpon used Ivy Cudgel!",
+  ],
+  "gen9-paldea-move-airslash": [
+    "Mew used Air Slash!",
+  ],
+  "gen9-paldea-move-aquajet": [
+    "Mew used Aqua Jet!",
+  ],
+  "gen9-paldea-move-aquastep": [
+    "Mew used Aqua Step!",
+  ],
+  "gen9-paldea-move-aquatail": [
+    "Mew used Aqua Tail!",
+  ],
+  "gen9-paldea-move-bitterblade": [
+    "Mew used Bitter Blade!",
+  ],
+  "gen9-paldea-move-blizzard": [
+    "Mew used Blizzard!",
+  ],
+  "gen9-paldea-move-bodypress": [
+    "Mew used Body Press!",
+  ],
+  "gen9-paldea-move-bodyslam": [
+    "Mew used Body Slam!",
+  ],
+  "gen9-paldea-move-bravebird": [
+    "Mew used Brave Bird!",
+  ],
+  "gen9-paldea-move-brickbreak": [
+    "Mew used Brick Break!",
+  ],
+  "gen9-paldea-move-bugbuzz": [
+    "Mew used Bug Buzz!",
+  ],
+  "gen9-paldea-move-bulkup": [
+    "Mew used Bulk Up!",
+  ],
+  "gen9-paldea-move-calmmind": [
+    "Mew used Calm Mind!",
+  ],
+  "gen9-paldea-move-closecombat": [
+    "Mew used Close Combat!",
+  ],
+  "gen9-paldea-move-coil": [
+    "Mew used Coil!",
+  ],
+  "gen9-paldea-move-collisioncourse": [
+    "Mew used Collision Course!",
+  ],
+  "gen9-paldea-move-crosschop": [
+    "Mew used Cross Chop!",
+  ],
+  "gen9-paldea-move-crunch": [
+    "Mew used Crunch!",
+  ],
+  "gen9-paldea-move-darkpulse": [
+    "Mew used Dark Pulse!",
+  ],
+  "gen9-paldea-move-dazzlinggleam": [
+    "Mew used Dazzling Gleam!",
+  ],
+  "gen9-paldea-move-discharge": [
+    "Mew used Discharge!",
+  ],
+  "gen9-paldea-move-doubleedge": [
+    "Mew used Double-Edge!",
+  ],
+  "gen9-paldea-move-doubleshock": [
+    "Mew used Double Shock!",
+  ],
+  "gen9-paldea-move-dracometeor": [
+    "Mew used Draco Meteor!",
+  ],
+  "gen9-paldea-move-dragonclaw": [
+    "Mew used Dragon Claw!",
+  ],
+  "gen9-paldea-move-dragondance": [
+    "Mew used Dragon Dance!",
+  ],
+  "gen9-paldea-move-dragonpulse": [
+    "Mew used Dragon Pulse!",
+  ],
+  "gen9-paldea-move-drainpunch": [
+    "Mew used Drain Punch!",
+  ],
+  "gen9-paldea-move-dreameater": [
+    "Mew used Dream Eater!",
+  ],
+  "gen9-paldea-move-earthpower": [
+    "Mew used Earth Power!",
+  ],
+  "gen9-paldea-move-earthquake": [
+    "Mew used Earthquake!",
+  ],
+  "gen9-paldea-move-electrodrift": [
+    "Mew used Electro Drift!",
+  ],
+  "gen9-paldea-move-energyball": [
+    "Mew used Energy Ball!",
+  ],
+  "gen9-paldea-move-expandingforce": [
+    "Mew used Expanding Force!",
+  ],
+  "gen9-paldea-move-facade": [
+    "Mew used Facade!",
+  ],
+  "gen9-paldea-move-filletaway": [
+    "Mew used Fillet Away!",
+  ],
+  "gen9-paldea-move-fireblast": [
+    "Mew used Fire Blast!",
+  ],
+  "gen9-paldea-move-firstimpression": [
+    "Mew used First Impression!",
+  ],
+  "gen9-paldea-move-flamethrower": [
+    "Mew used Flamethrower!",
+  ],
+  "gen9-paldea-move-flareblitz": [
+    "Mew used Flare Blitz!",
+  ],
+  "gen9-paldea-move-flashcannon": [
+    "Mew used Flash Cannon!",
+  ],
+  "gen9-paldea-move-foulplay": [
+    "Mew used Foul Play!",
+  ],
+  "gen9-paldea-move-freezedry": [
+    "Mew used Freeze-Dry!",
+  ],
+  "gen9-paldea-move-futuresight": [
+    "Mew used Future Sight!",
+  ],
+  "gen9-paldea-move-gigadrain": [
+    "Mew used Giga Drain!",
+  ],
+  "gen9-paldea-move-grassyglide": [
+    "Mew used Grassy Glide!",
+  ],
+  "gen9-paldea-move-growth": [
+    "Mew used Growth!",
+  ],
+  "gen9-paldea-move-gunkshot": [
+    "Mew used Gunk Shot!",
+  ],
+  "gen9-paldea-move-headbutt": [
+    "Mew used Headbutt!",
+  ],
+  "gen9-paldea-move-headlongrush": [
+    "Mew used Headlong Rush!",
+  ],
+  "gen9-paldea-move-headsmash": [
+    "Mew used Head Smash!",
+  ],
+  "gen9-paldea-move-hex": [
+    "Mew used Hex!",
+  ],
+  "gen9-paldea-move-highhorsepower": [
+    "Mew used High Horsepower!",
+  ],
+  "gen9-paldea-move-honeclaws": [
+    "Mew used Hone Claws!",
+  ],
+  "gen9-paldea-move-hurricane": [
+    "Mew used Hurricane!",
+  ],
+  "gen9-paldea-move-hydropump": [
+    "Mew used Hydro Pump!",
+  ],
+  "gen9-paldea-move-hyperdrill": [
+    "Mew used Hyper Drill!",
+  ],
+  "gen9-paldea-move-hypervoice": [
+    "Mew used Hyper Voice!",
+  ],
+  "gen9-paldea-move-icebeam": [
+    "Mew used Ice Beam!",
+  ],
+  "gen9-paldea-move-icepunch": [
+    "Mew used Ice Punch!",
+  ],
+  "gen9-paldea-move-icespinner": [
+    "Mew used Ice Spinner!",
+  ],
+  "gen9-paldea-move-iciclecrash": [
+    "Mew used Icicle Crash!",
+  ],
+  "gen9-paldea-move-ironhead": [
+    "Mew used Iron Head!",
+  ],
+  "gen9-paldea-move-irontail": [
+    "Mew used Iron Tail!",
+  ],
+  "gen9-paldea-move-ivycudgel": [
+    "Mew used Ivy Cudgel!",
+  ],
+  "gen9-paldea-move-jawlock": [
+    "Mew used Jaw Lock!",
+  ],
+  "gen9-paldea-move-kowtowcleave": [
+    "Mew used Kowtow Cleave!",
+  ],
+  "gen9-paldea-move-lashout": [
+    "Mew used Lash Out!",
+  ],
+  "gen9-paldea-move-lastrespects": [
+    "Mew used Last Respects!",
+  ],
+  "gen9-paldea-move-leafblade": [
+    "Mew used Leaf Blade!",
+  ],
+  "gen9-paldea-move-leafstorm": [
+    "Mew used Leaf Storm!",
+  ],
+  "gen9-paldea-move-leechlife": [
+    "Mew used Leech Life!",
+  ],
+  "gen9-paldea-move-liquidation": [
+    "Mew used Liquidation!",
+  ],
+  "gen9-paldea-move-lowsweep": [
+    "Mew used Low Sweep!",
+  ],
+  "gen9-paldea-move-luminacrash": [
+    "Mew used Lumina Crash!",
+  ],
+  "gen9-paldea-move-lunge": [
+    "Mew used Lunge!",
+  ],
+  "gen9-paldea-move-makeitrain": [
+    "Mew used Make It Rain!",
+  ],
+  "gen9-paldea-move-mistyexplosion": [
+    "Mew used Misty Explosion!",
+  ],
+  "gen9-paldea-move-nastyplot": [
+    "Mew used Nasty Plot!",
+  ],
+  "gen9-paldea-move-overheat": [
+    "Mew used Overheat!",
+  ],
+  "gen9-paldea-move-petalblizzard": [
+    "Mew used Petal Blizzard!",
+  ],
+  "gen9-paldea-move-playrough": [
+    "Mew used Play Rough!",
+  ],
+  "gen9-paldea-move-poisonjab": [
+    "Mew used Poison Jab!",
+  ],
+  "gen9-paldea-move-poltergeist": [
+    "Mew used Poltergeist!",
+  ],
+  "gen9-paldea-move-powergem": [
+    "Mew used Power Gem!",
+  ],
+  "gen9-paldea-move-powerwhip": [
+    "Mew used Power Whip!",
+  ],
+  "gen9-paldea-move-psyblade": [
+    "Mew used Psyblade!",
+  ],
+  "gen9-paldea-move-psychic": [
+    "Mew used Psychic!",
+  ],
+  "gen9-paldea-move-psychicfangs": [
+    "Mew used Psychic Fangs!",
+  ],
+  "gen9-paldea-move-psyshock": [
+    "Mew used Psyshock!",
+  ],
+  "gen9-paldea-move-rockslide": [
+    "Mew used Rock Slide!",
+  ],
+  "gen9-paldea-move-seedbomb": [
+    "Mew used Seed Bomb!",
+  ],
+  "gen9-paldea-move-shadowball": [
+    "Mew used Shadow Ball!",
+  ],
+  "gen9-paldea-move-shadowsneak": [
+    "Mew used Shadow Sneak!",
+  ],
+  "gen9-paldea-move-shiftgear": [
+    "Mew used Shift Gear!",
+  ],
+  "gen9-paldea-move-sludgebomb": [
+    "Mew used Sludge Bomb!",
+  ],
+  "gen9-paldea-move-sludgewave": [
+    "Mew used Sludge Wave!",
+  ],
+  "gen9-paldea-move-smackdown": [
+    "Mew used Smack Down!",
+  ],
+  "gen9-paldea-move-solarblade": [
+    "Mew used Solar Blade!",
+  ],
+  "gen9-paldea-move-spinout": [
+    "Mew used Spin Out!",
+  ],
+  "gen9-paldea-move-spiritbreak": [
+    "Mew used Spirit Break!",
+  ],
+  "gen9-paldea-move-steelbeam": [
+    "Mew used Steel Beam!",
+  ],
+  "gen9-paldea-move-steelroller": [
+    "Mew used Steel Roller!",
+  ],
+  "gen9-paldea-move-stoneedge": [
+    "Mew used Stone Edge!",
+  ],
+  "gen9-paldea-move-strength": [
+    "Mew used Strength!",
+  ],
+  "gen9-paldea-move-suckerpunch": [
+    "Mew used Sucker Punch!",
+  ],
+  "gen9-paldea-move-supercellslam": [
+    "Mew used Supercell Slam!",
+  ],
+  "gen9-paldea-move-superpower": [
+    "Mew used Superpower!",
+  ],
+  "gen9-paldea-move-surf": [
+    "Mew used Surf!",
+  ],
+  "gen9-paldea-move-swordsdance": [
+    "Mew used Swords Dance!",
+  ],
+  "gen9-paldea-move-takedown": [
+    "Mew used Take Down!",
+  ],
+  "gen9-paldea-move-throatchop": [
+    "Mew used Throat Chop!",
+  ],
+  "gen9-paldea-move-thunderbolt": [
+    "Mew used Thunderbolt!",
+  ],
+  "gen9-paldea-move-thunderclap": [
+    "Mew used Thunderclap!",
+  ],
+  "gen9-paldea-move-torchsong": [
+    "Mew used Torch Song!",
+  ],
+  "gen9-paldea-move-upperhand": [
+    "Mew used Upper Hand!",
+  ],
+  "gen9-paldea-move-uproar": [
+    "Mew used Uproar!",
+  ],
+  "gen9-paldea-move-venoshock": [
+    "Mew used Venoshock!",
+  ],
+  "gen9-paldea-move-voltswitch": [
+    "Mew used Volt Switch!",
+  ],
+  "gen9-paldea-move-waterfall": [
+    "Mew used Waterfall!",
+  ],
+  "gen9-paldea-move-wavecrash": [
+    "Mew used Wave Crash!",
+  ],
+  "gen9-paldea-move-wildcharge": [
+    "Mew used Wild Charge!",
+  ],
+  "gen9-paldea-move-woodhammer": [
+    "Mew used Wood Hammer!",
+  ],
+  "gen9-paldea-move-xscissor": [
+    "Mew used X-Scissor!",
+  ],
+  "gen9-paldea-move-zapcannon": [
+    "Mew used Zap Cannon!",
+  ],
   "gen9-phantomforce": [
     "Dragapult used Phantom Force!",
     "Red's Mew lost 77% of its health.",
@@ -783,6 +3499,10 @@ exports[`mechanics fixtures (section 15) > describes every mechanic (reviewed sn
   "gen9-technician": [
     "Scizor used Bullet Punch!",
     "Red's Snorlax lost 26% of its health.",
+  ],
+  "gen9-thermalexchange": [
+    "Baxcalibur's Thermal Exchange activated!",
+    "Baxcalibur's Attack rose!",
   ],
   "gen9-thickfat": [
     "Snorlax lost 30 HP.",

@@ -309,6 +309,50 @@ describe('damage spike and RNG isolation', () => {
       battle.destroy();
     }
   });
+  it('forecasts a Gen 5 Choice item move', () => {
+    const battle = new Battle({
+      formatid: Dex.formats.get('gen5customgame').id,
+      seed: '1,2,3,4',
+      p1: {
+        name: 'Player',
+        team: [
+          {
+            species: 'Accelgor',
+            name: 'Accelgor',
+            ability: 'Unburden',
+            item: 'Choice Scarf',
+            nature: 'Timid',
+            moves: ['Bug Buzz'],
+            evs: { spa: 252, spe: 252 },
+          } as PokemonSet,
+        ],
+      },
+      p2: {
+        name: 'Opponent',
+        team: [
+          {
+            species: 'Blissey',
+            name: 'Blissey',
+            ability: 'Natural Cure',
+            nature: 'Bold',
+            moves: ['Splash'],
+          } as PokemonSet,
+        ],
+      },
+    });
+    try {
+      if (battle.requestState === 'teampreview') battle.makeChoices('team 1', 'team 1');
+      const range = simDamage({
+        battle,
+        attacker: battle.p1.active[0]!,
+        defender: battle.p2.active[0]!,
+        move: 'Bug Buzz',
+      });
+      expect(range.max).toBeGreaterThan(0);
+    } finally {
+      battle.destroy();
+    }
+  });
   it('matches the calculator across Gen 3 type, ability, item, status, boost and weather cases', () => {
     const cases = [
       ['Machamp', 'Guts', 'Cross Chop', 'Leftovers', 'Snorlax', 'Immunity', 'brn', ''],

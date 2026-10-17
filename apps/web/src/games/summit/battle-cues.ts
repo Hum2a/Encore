@@ -1,40 +1,74 @@
 import type { MessageEvent } from '@encore/game-summit';
 import type { BattleSfx } from '../../lib/game-sfx.js';
 
+type CueEvent = Pick<MessageEvent, 'kind' | 'line' | 'snapshotDelta'>;
+
 /**
  * Sound and haptic cues for battle messages (S11). Read from the protocol
  * line of the message being shown, so feedback stays in step with the text.
  * The player is always `p1`.
+ *
+ * One hit cluster plays a single cue. Critical beats super-effective, and
+ * either of those beats an ordinary hit. Win and loss are not played here:
+ * the result sting plays them once, after the spoken result line.
  */
-export function battleCue(
-  event: Pick<MessageEvent, 'kind' | 'line' | 'snapshotDelta'>,
-): BattleSfx | null {
-  const [, tag = '', who = ''] = event.line.split('|');
-  const ours = who.startsWith('p1');
+export function battleCue(event: CueEvent, following: readonly CueEvent[] = []): BattleSfx | null {
+  const { tag, who } = protocol(event.line);
+  const ahead = tagsUntilBoundary(following);
   switch (tag) {
     case 'move':
-      return 'move';
+      return openingHit(ahead);
     case '-crit':
       return 'crit';
     case '-supereffective':
-      return 'super';
+      return ahead.includes('-crit') ? null : 'super';
     case '-miss':
       return 'miss';
     case 'faint':
-      return ours ? 'faint' : 'ko';
+      return who.startsWith('p1') ? 'faint' : 'ko';
     case 'switch':
     case 'drag':
       return 'switch';
-    case 'win':
-    case 'tie':
-      return event.snapshotDelta?.outcome === 'won' ? 'win' : 'loss';
     default:
-      return event.kind === 'end'
-        ? event.snapshotDelta?.outcome === 'won'
-          ? 'win'
-          : 'loss'
-        : null;
+      return null;
   }
+}
+
+/** A second hit cue in the same cluster is dropped by the feedback hook. */
+export function isHitCue(cue: BattleSfx): boolean {
+  return cue === 'move' || cue === 'crit' || cue === 'super' || cue === 'miss';
+}
+
+function openingHit(ahead: readonly string[]): BattleSfx | null {
+  if (ahead.includes('-miss')) return null;
+  if (ahead.includes('-crit') || ahead.includes('-supereffective')) return null;
+  if (ahead.includes('-damage')) return 'move';
+  return null;
+}
+
+function protocol(line: string): { tag: string; who: string } {
+  const [, tag = '', who = ''] = line.split('|');
+  return { tag, who };
+}
+
+function tagsUntilBoundary(following: readonly CueEvent[]): string[] {
+  const tags: string[] = [];
+  for (const event of following) {
+    const { tag } = protocol(event.line);
+    if (
+      tag === 'move' ||
+      tag === 'faint' ||
+      tag === 'switch' ||
+      tag === 'drag' ||
+      tag === 'turn' ||
+      tag === 'win' ||
+      tag === 'tie'
+    ) {
+      break;
+    }
+    tags.push(tag);
+  }
+  return tags;
 }
 
 /** Vibration patterns (ms); only the moments worth feeling. */

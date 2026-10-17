@@ -6,7 +6,16 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
-import { LuGlobe, LuGrid3X3, LuPawPrint, LuSpellCheck, LuSwords } from 'react-icons/lu';
+import {
+  LuCode,
+  LuGlobe,
+  LuGrid3X3,
+  LuLeaf,
+  LuPawPrint,
+  LuSpellCheck,
+  LuSwords,
+  LuTreeDeciduous,
+} from 'react-icons/lu';
 import type { CatalogFamily } from '../games/registry.js';
 
 /** One home category tab and its panel of games. */
@@ -19,9 +28,12 @@ export interface HomeCategory {
 }
 
 const ICONS: Record<CatalogFamily, ReactNode> = {
+  trees: <LuTreeDeciduous aria-hidden="true" />,
   'grid-logic': <LuGrid3X3 aria-hidden="true" />,
   'letter-guess': <LuSpellCheck aria-hidden="true" />,
+  'technology-guess': <LuCode aria-hidden="true" />,
   'animal-guess': <LuPawPrint aria-hidden="true" />,
+  'plant-guess': <LuLeaf aria-hidden="true" />,
   geography: <LuGlobe aria-hidden="true" />,
   'pokemon-battle': <LuSwords aria-hidden="true" />,
 };
@@ -30,7 +42,11 @@ const TAB_KEY = 'encore:home-tab';
 
 function readTab(ids: readonly string[]): string {
   try {
-    const saved = localStorage.getItem(TAB_KEY);
+    const previous = localStorage.getItem(TAB_KEY);
+    const saved =
+      previous && ['animal-guess', 'plant-guess', 'technology-guess'].includes(previous)
+        ? 'trees'
+        : previous;
     if (saved && ids.includes(saved)) return saved;
   } catch {
     // private mode: start on the first tab

@@ -1,0 +1,21 @@
+---
+description: How to add a Summit trainer, location, or challenge
+globs:
+  - packages/game-summit/content/trainers/**/*
+  - packages/game-summit/content/locations/**/*
+  - packages/game-summit/content/challenges/**/*
+  - docs/summit/new-trainer.md
+alwaysApply: false
+---
+
+# Summit trainers and challenges
+
+Follow [docs/summit/new-trainer.md](docs/summit/new-trainer.md). Pool sets follow [docs/summit/generate-sets.md](docs/summit/generate-sets.md).
+
+- Trainer: `content/trainers/<id>.ts` and `<id>.txt`. The `id` matches the `.ts` file name. 1-6 Showdown sets, same ruleset. Lead slot 0 is the first set. Lines are Encore wording, ASCII hyphens.
+- Bump `version` in that trainer file when the team or lines change. Leave old `src/generated/trainer-<id>-v<N>.json` alone. New challenges pin `<id>@<version>`.
+- Do not compile `content/trainers/_drafts/`.
+- Location: reuse one, or add `content/locations/<id>.ts` with stage `snow-peak`, `cave`, `arena`, `sea`, or `meadow`.
+- Challenge: new file per version, id `summit-<name>`, pins `trainer@n`, `location@n`, `pool@n` on the same ruleset. `teamSize` matches the strategy. `schedule.from` is a future UTC day. A later version is a new file with the same id, next `version`, and a later `from`. Do not edit a frozen challenge file.
+- Then `summit:assets`, `summit:content`, `summit:daily-index -- --challenge <id>`, `summit:balance -- --challenge <id>`.
+- No `@pkmn/sim` outside the Node compiler. No `Math.random` or `Date.now`. No cartridge teams. No edits under `src/generated`.

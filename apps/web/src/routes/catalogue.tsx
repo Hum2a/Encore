@@ -214,7 +214,6 @@ export function CataloguePage() {
 
   return (
     <main className="catalogue">
-      <ShellChrome />
       <header className="catalogue__header">
         <p className="encore-enter--soft">
           <BrandHomeLink back className="catalogue__back encore-focus-ring" />
@@ -253,6 +252,7 @@ export function CataloguePage() {
           </Link>
         </nav>
       </header>
+      <ShellChrome />
 
       <section
         className={`catalogue__endless encore-enter encore-enter-delay-3${canGenerateMore ? ' catalogue__endless--unlocked' : ''}`}

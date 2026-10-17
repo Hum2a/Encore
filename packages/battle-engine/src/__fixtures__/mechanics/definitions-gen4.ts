@@ -742,3 +742,24 @@ export const GEN4_MECHANICS: MechanicsDefinition[] = [
     ],
   }),
 ];
+
+/**
+ * Kept out of `GEN4_MECHANICS` so the Gen 9 cloner does not replace the
+ * existing Gen 9 Overgrow fixture. Gen 4 Grass starters need this key.
+ */
+export const GEN4_OVERGROW: MechanicsDefinition = gen4({
+  id: 'gen4-overgrow',
+  covers: ['gen4/ability:overgrow'],
+  note: 'Overgrow: 1.5x Grass moves at 1/3 HP or less.',
+  sides: {
+    p1: [mon('Sceptile', ['Leaf Blade'], { ability: 'Overgrow' })],
+    p2: [mon('Snorlax', ['Seismic Toss'])],
+  },
+  actions: times(3, m(0)),
+  expect: [P('|-damage|p1a: Sceptile|81/281')],
+  absent: [NO_CRIT],
+  check: (main) => {
+    const d = hits(main, 'p2a: Snorlax');
+    return fail(ratio(d[2], d[0]) >= 1.25, `Overgrow boost missing (${d})`);
+  },
+});

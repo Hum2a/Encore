@@ -231,7 +231,7 @@ The previous Glyph board is done. These are the next layer.
 | KN14 | Result: guesses used vs a local par for that difficulty                  | S    | ui   |
 | KN15 | Wiki panel: open the guessed species blurb without leaving the board     | S    | ui   |
 | KN16 | Settings: common names vs scientific names                               | S    | ui   |
-| KN17 | Spec: a plant or fungus sibling with its own tree, own name              | S    | spec |
+| KN17 | Grove: plant sibling, own tree and own name, curated answers plus Plantae library | S    | done |
 | KN18 | Spec: "closest living relative" post-loss card                           | S    | spec |
 
 ## Atlas (`atlas`)
@@ -476,7 +476,7 @@ Independent lanes so subagents do not edit the same files:
 | E    | summit          | SU01-SU05, SU15-SU18, SU27, SU32                                                   | summit slots and hub         |
 | F    | account + admin | AC01-AC09, AD01-AD03, AD13-AD15                                                    | account and admin pages      |
 | G    | style + a11y    | SY02, SY07-SY08, SY11-SY12, AX03, AX08-AX10                                        | tokens and shared chrome     |
-| H    | spec only       | ST16, QU12, GP19-GP20, GL17-GL18, KN17-KN18, AT15-AT16, SU35-SU38, NG01-NG10, DL10 | docs, no runtime             |
+| H    | spec only       | ST16, QU12, GP19-GP20, GL17-GL18, KN18, AT15-AT16, SU35-SU38, NG01-NG10, DL10 | docs, no runtime             |
 
 Leave NG11-NG16, ST08, WE06, AT05, GL15, AC20, and anything that bumps a
 generator or opens billing until you explicitly approve them.
@@ -500,7 +500,7 @@ Quilt: QU01-QU11 DONE, QU12 SPEC.
 Weave: WE01 ALREADY, WE02 ALREADY, WE03-WE04 DONE, WE05 ALREADY, WE06 HELD, WE07-WE11 DONE, WE12 SPEC.
 Beta grids: GP01 ALREADY, GP02-GP13 DONE, GP14 ALREADY, GP15-GP16 DONE, GP17 SKIP (lock screen is not on the board), GP18 DONE, GP19-GP20 SPEC.
 Glyph: GL01-GL14 DONE, GL15 HELD, GL16 DONE, GL17-GL18 SPEC.
-Kinship: KN01-KN16 DONE, KN17-KN18 SPEC.
+Kinship: KN01-KN17 DONE, KN18 SPEC.
 Atlas: AT01-AT02 DONE, AT03 ALREADY, AT04 DONE, AT05 HELD, AT06-AT08 DONE, AT09 ALREADY, AT10-AT14 DONE, AT15-AT16 SPEC.
 Summit: SU01-SU16 DONE, SU17 ALREADY, SU18-SU19 DONE, SU20 SKIP (badge helper would pull the battle engine into the account bundle), SU21-SU34 DONE, SU22 and SU23 were already present and kept, SU35-SU38 SPEC, SU39-SU40 DONE.
 Account: AC01-AC03 DONE, AC04 ALREADY, AC05-AC09 DONE, AC10 SKIP (no local streak counts), AC11 DONE, AC12 SKIP (sync has no newer-board signal), AC13-AC18 DONE, AC19 SKIP (email change returns ok only), AC20 HELD.

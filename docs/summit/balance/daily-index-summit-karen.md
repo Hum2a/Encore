@@ -1,7 +1,7 @@
-# Summit daily index: summit-karen, 2026-12-15 to 2027-01-13
+# Summit daily index: summit-karen, 2027-02-01 to 2027-02-14
 
-30 dates, 40 competent-bot battles per candidate, band 20%-80%, 324 s on 8 workers. 30 dates added, 0 already pinned (unchanged).
+14 dates, 40 competent-bot battles per candidate, band 20%-80%, 150 s on 8 workers. 14 dates added, 0 already pinned (unchanged).
 
-- Candidates simulated per date: mean 1.53.
+- Candidates simulated per date: mean 1.50.
 - Dates with no candidate in the band (closest to 50% kept): 0.
-- Win rate of the pinned battle: mean 47.0%, range 20.0%-80.0% (generated/daily-index-stats.json).
+- Win rate of the pinned battle: mean 44.3%, range 25.0%-72.5% (generated/daily-index-stats.json).

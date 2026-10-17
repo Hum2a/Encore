@@ -219,7 +219,6 @@ function GridArchiveList({ game }: { game: string }) {
 
   return (
     <main className="archive-page mx-auto max-w-lg p-6 space-y-6">
-      <ShellChrome />
       <header className="space-y-2">
         <p className="encore-enter--soft">
           <BrandHomeLink className="play-nav__home encore-focus-ring text-sm" />
@@ -246,6 +245,7 @@ function GridArchiveList({ game }: { game: string }) {
           </span>
         </nav>
       </header>
+      <ShellChrome />
 
       <section className="archive-heat encore-enter encore-enter-delay-3" aria-label="Recent days">
         <h2 className="text-sm font-semibold mb-2">Last 12 weeks</h2>

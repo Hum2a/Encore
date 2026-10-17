@@ -1,4 +1,4 @@
-import { getCountry, type GuessFeedback } from '@encore/game-atlas';
+import { COUNTRIES, getCountry, type GuessFeedback } from '@encore/game-atlas';
 import { geoOrthographic, geoPath, type GeoPermissibleObjects } from 'd3-geo';
 import {
   useEffect,
@@ -23,6 +23,43 @@ interface AtlasGlobeProps {
   /** Stroke the answer after give-up or an explicit reveal. */
   outlineId?: string | null;
   disabled?: boolean;
+  /** When set, the globe opens framed on this continent and dims the rest. */
+  scopeContinent?: string | null;
+}
+
+function angularDegrees(lon1: number, lat1: number, lon2: number, lat2: number): number {
+  const toRad = Math.PI / 180;
+  const p1 = lat1 * toRad;
+  const p2 = lat2 * toRad;
+  const dLat = (lat2 - lat1) * toRad;
+  const dLon = (lon2 - lon1) * toRad;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dLon / 2) ** 2;
+  return (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 180) / Math.PI;
+}
+
+/** Face the continent and zoom in, without starting further out than the world view. */
+function frameContinent(continent: string): { rotation: [number, number]; scale: number } {
+  const points = COUNTRIES.filter((country) => country.continent === continent).map(
+    (country) => country.centroid,
+  );
+  if (points.length === 0) return { rotation: [0, -20], scale: 1 };
+  let x = 0;
+  let y = 0;
+  let lat = 0;
+  for (const [lon, la] of points) {
+    const rad = (lon * Math.PI) / 180;
+    x += Math.cos(rad);
+    y += Math.sin(rad);
+    lat += la;
+  }
+  const meanLon = (Math.atan2(y, x) * 180) / Math.PI;
+  const meanLat = lat / points.length;
+  let maxDeg = 12;
+  for (const [lon, la] of points) {
+    maxDeg = Math.max(maxDeg, angularDegrees(meanLon, meanLat, lon, la));
+  }
+  const scale = Math.min(2.2, Math.max(1, (0.75 * 90) / maxDeg));
+  return { rotation: [-meanLon, -meanLat], scale };
 }
 
 export function AtlasGlobe({
@@ -31,12 +68,17 @@ export function AtlasGlobe({
   focusId,
   outlineId,
   disabled,
+  scopeContinent = null,
 }: AtlasGlobeProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const [topo, setTopo] = useState<Topology | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [rotation, setRotation] = useState<[number, number]>([0, -20]);
-  const [scale, setScale] = useState(1);
+  const framed = useMemo(
+    () => (scopeContinent ? frameContinent(scopeContinent) : null),
+    [scopeContinent],
+  );
+  const [rotation, setRotation] = useState<[number, number]>(framed?.rotation ?? [0, -20]);
+  const [scale, setScale] = useState(framed?.scale ?? 1);
   const drag = useRef<{ x: number; y: number; rot: [number, number] } | null>(null);
 
   useEffect(() => {
@@ -157,9 +199,19 @@ export function AtlasGlobe({
         if (!d) return null;
         const guess = guessMap.get(c.id);
         const outlined = outlineId === c.id;
+        let outside = false;
+        if (scopeContinent) {
+          try {
+            outside = getCountry(c.id).continent !== scopeContinent;
+          } catch {
+            outside = true;
+          }
+        }
         const fill = guess
           ? heatFill(guess.proximity01, colourBlind, guess.correct)
-          : 'var(--atlas-land)';
+          : outside
+            ? 'var(--atlas-land-muted)'
+            : 'var(--atlas-land)';
         const stepLabel = colourBlind && guess ? heatStep(guess.proximity01) : null;
         let xy: [number, number] | null = null;
         if (stepLabel) {
@@ -174,7 +226,7 @@ export function AtlasGlobe({
           <g key={c.id}>
             <path
               d={d}
-              className={`atlas-globe__country${guess ? ' atlas-globe__country--guessed' : ''}${guess?.correct ? ' atlas-globe__country--correct' : ''}${outlined ? ' atlas-globe__country--answer' : ''}`}
+              className={`atlas-globe__country${outside ? ' atlas-globe__country--outside' : ''}${guess ? ' atlas-globe__country--guessed' : ''}${guess?.correct ? ' atlas-globe__country--correct' : ''}${outlined ? ' atlas-globe__country--answer' : ''}`}
               style={{ fill }}
             />
             {stepLabel && xy ? (

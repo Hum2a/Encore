@@ -1,4 +1,4 @@
-# id: gen4-sinnoh | ruleset: gen4 | version: 2 | name: Sinnoh League
+# id: gen4-sinnoh | ruleset: gen4 | version: 4 | name: Sinnoh League
 
 Lucario @ Life Orb
 Ability: Inner Focus
@@ -458,3 +458,152 @@ Bold Nature
 - Will-O-Wisp
 - Thunderbolt
 - Explosion
+
+Venusaur @ Leftovers
+Ability: Overgrow
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Leaf Storm
+- Sludge Bomb
+- Sleep Powder
+- Earthquake
+
+Meganium @ Leftovers
+Ability: Overgrow
+EVs: 252 HP / 252 SpA / 4 Spe
+Modest Nature
+- Leaf Storm
+- Earthquake
+- Seed Bomb
+- Toxic
+
+Typhlosion @ Leftovers
+Ability: Blaze
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Flare Blitz
+- Focus Blast
+- Thunder Punch
+- Earthquake
+
+Sceptile @ Leftovers
+Ability: Overgrow
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Leaf Storm
+- Dragon Pulse
+- Focus Blast
+- Thunder Punch
+
+Torterra @ Leftovers
+Ability: Overgrow
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Earthquake
+- Seed Bomb
+- Stone Edge
+- Swords Dance
+
+Articuno @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Blizzard
+- Ice Beam
+- Roost
+
+Moltres @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Air Slash
+- Roost
+- Will-O-Wisp
+
+Regice @ Leftovers
+Ability: Clear Body
+EVs: 252 HP / 252 SpA / 4 Spe
+Modest Nature
+- Blizzard
+- Ice Beam
+- Focus Blast
+- Thunderbolt
+
+Entei @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Stone Edge
+- Calm Mind
+- Will-O-Wisp
+
+Mewtwo @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Blizzard
+- Focus Blast
+- Ice Beam
+- Thunderbolt
+
+Lugia @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Blizzard
+- Ice Beam
+- Surf
+- Thunderbolt
+
+Ho-Oh @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Brave Bird
+- Earthquake
+- Calm Mind
+- Roost
+
+Deoxys @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Focus Blast
+- Ice Beam
+- Thunderbolt
+- Flash Cannon
+
+Dialga @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Dragon Pulse
+- Flash Cannon
+- Blizzard
+- Ice Beam
+
+Palkia @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Surf
+- Dragon Pulse
+- Blizzard
+- Focus Blast
+
+Giratina @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Dragon Pulse
+- Shadow Ball
+- Thunderbolt
+- Aura Sphere
+
+Shaymin @ Leftovers
+Ability: Natural Cure
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Leaf Storm
+- Air Slash
+- Swords Dance

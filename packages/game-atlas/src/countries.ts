@@ -1,5 +1,5 @@
 import countriesPayload from './data/countries-v1.json' with { type: 'json' };
-import type { AtlasCountry } from './types.js';
+import { continentForScope, type AtlasCountry, type AtlasScope } from './types.js';
 
 type Payload = {
   readonly version: number;
@@ -11,7 +11,21 @@ const payload = countriesPayload as unknown as Payload;
 export const COUNTRIES: readonly AtlasCountry[] = payload.countries;
 export const ANSWER_POOL: readonly AtlasCountry[] = COUNTRIES.filter((c) => c.answerEligible);
 
+/** Answer-eligible countries for a world or continent scope. World order is unchanged. */
+export function answerPoolForScope(scope: AtlasScope): readonly AtlasCountry[] {
+  const continent = continentForScope(scope);
+  if (!continent) return ANSWER_POOL;
+  return ANSWER_POOL.filter((country) => country.continent === continent);
+}
+
 const byId = new Map(COUNTRIES.map((c) => [c.id, c]));
+
+export function countryInScope(countryId: string, scope: AtlasScope): boolean {
+  const country = byId.get(countryId);
+  if (!country) return false;
+  const continent = continentForScope(scope);
+  return continent === null || country.continent === continent;
+}
 
 export function getCountry(id: string): AtlasCountry {
   const country = byId.get(id);
@@ -69,8 +83,6 @@ export function searchCountries(raw: string, limit = 12): readonly AtlasCountry[
     }
     if (best < Infinity) scored.push({ country, score: best });
   }
-  scored.sort(
-    (a, b) => a.score - b.score || a.country.name.localeCompare(b.country.name),
-  );
+  scored.sort((a, b) => a.score - b.score || a.country.name.localeCompare(b.country.name));
   return scored.slice(0, limit).map((row) => row.country);
 }

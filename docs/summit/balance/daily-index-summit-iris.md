@@ -1,7 +1,7 @@
-# Summit daily index: summit-iris, 2026-12-15 to 2027-01-13
+# Summit daily index: summit-iris, 2027-03-01 to 2027-03-14
 
-30 dates, 40 competent-bot battles per candidate, band 20%-80%, 613 s on 8 workers. 30 dates added, 0 already pinned (unchanged).
+14 dates, 40 competent-bot battles per candidate, band 20%-80%, 245 s on 8 workers. 14 dates added, 0 already pinned (unchanged).
 
-- Candidates simulated per date: mean 2.13.
+- Candidates simulated per date: mean 2.07.
 - Dates with no candidate in the band (closest to 50% kept): 0.
-- Win rate of the pinned battle: mean 47.0%, range 20.0%-80.0% (generated/daily-index-stats.json).
+- Win rate of the pinned battle: mean 46.4%, range 22.5%-72.5% (generated/daily-index-stats.json).

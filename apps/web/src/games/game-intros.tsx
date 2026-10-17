@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type ComponentType } from 'react';
+import { ATLAS_CONTINENT_GAMES } from '@encore/game-atlas';
 import { latestChallenge } from '@encore/game-summit/challenges';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
@@ -38,6 +39,29 @@ function Cell({
       />
       {children}
     </g>
+  );
+}
+
+function GroveDiagram({ size = 64 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden className="game-intro-diagram">
+      <path
+        d="M32 54V28M32 36C24 36 18 28 18 18M32 32C40 32 48 24 50 14"
+        fill="none"
+        stroke="var(--encore-grove-root)"
+        strokeWidth="2"
+      />
+      <circle cx="18" cy="16" r="4" fill="var(--encore-grove-leaf)" />
+      <circle cx="50" cy="12" r="4" fill="var(--encore-grove-leaf)" />
+      <circle
+        cx="32"
+        cy="54"
+        r="4"
+        fill="var(--encore-surface)"
+        stroke="var(--encore-grove-root)"
+        strokeWidth="2"
+      />
+    </svg>
   );
 }
 
@@ -594,7 +618,30 @@ function AtlasDiagram({ size = 168 }: { size?: number }) {
   );
 }
 
+function continentIntro(continent: string): GameIntro {
+  return {
+    familiar: `A mystery country in ${continent}, guided by how close each guess is.`,
+    steps: [
+      `Type a country in ${continent} and submit a guess.`,
+      'The globe colours that country by proximity - hotter means closer.',
+      'Use the distance list to home in.',
+      'Find the mystery country in as few guesses as you can.',
+    ],
+    Diagram: AtlasDiagram,
+  };
+}
+
 const INTROS: Record<string, GameIntro> = {
+  stack: {
+    familiar: 'A mystery technology and a software tree to explore.',
+    steps: [
+      'Search for a language, framework, library, compiler or tool.',
+      'Each guess reveals the deepest shared branch in our curated map.',
+      'The answer can be that branch itself or one of its descendants.',
+      'Find it in 20 guesses. Hints reveal the next group.',
+    ],
+    Diagram: KinshipDiagram,
+  },
   atlas: {
     familiar: 'A mystery country on a globe, guided by how close each guess is.',
     steps: [
@@ -604,6 +651,19 @@ const INTROS: Record<string, GameIntro> = {
       'Find the mystery country in as few guesses as you can. Hints reveal the continent.',
     ],
     Diagram: AtlasDiagram,
+  },
+  ...Object.fromEntries(
+    ATLAS_CONTINENT_GAMES.map((game) => [game.id, continentIntro(game.continent)]),
+  ),
+  grove: {
+    familiar: 'A mystery plant and a family tree to explore.',
+    steps: [
+      'Search for a plant by common or scientific name.',
+      'Each guess reveals the closest shared classification.',
+      'Follow the shared branch and narrow down to the species.',
+      'Find the mystery plant in 20 guesses. Hints are optional.',
+    ],
+    Diagram: GroveDiagram,
   },
   kinship: {
     familiar: 'A mystery species and a family tree to explore.',

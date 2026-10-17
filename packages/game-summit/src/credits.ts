@@ -52,6 +52,37 @@ export const SUMMIT_CREDITS: readonly SummitCredit[] = [
     notice: 'Copyright (c) the Smogon damage calculator contributors. Used under the MIT License.',
     url: 'https://github.com/smogon/damage-calc',
   },
+  {
+    name: 'Nostromo',
+    role: 'Summit battle music (space ranger seamless loop)',
+    license: 'CC0 1.0 Universal',
+    notice:
+      'Music loop, strong, downtempo, seamless. Adapted (filtered, normalized, three seamless cycles) for Encore. Public domain under CC0.',
+    url: 'https://opengameart.org/content/music-loop-strong-downtempo-seamless',
+  },
+  {
+    name: 'Brian MacIntosh (BMacZero)',
+    role: 'Battle and grid impact cues (Metal Impact Sounds)',
+    license: 'CC0 1.0 Universal',
+    notice:
+      'Metal Impact Sounds. Adapted (trimmed, pitched, sequenced) for Encore battle hits and grid cues. Public domain under CC0.',
+    url: 'https://opengameart.org/content/metal-impact-sounds',
+  },
+  {
+    name: 'pyranostudios',
+    role: 'Battle miss and switch cues (Air whoosh)',
+    license: 'CC0 1.0 Universal',
+    notice: 'Air whoosh. Adapted for Encore miss and switch cues. Public domain under CC0.',
+    url: 'https://opengameart.org/content/air-whoosh',
+  },
+  {
+    name: 'frosty ham',
+    role: 'Grid reject and hint cues (Alert/Notification Sound)',
+    license: 'CC0 1.0 Universal',
+    notice:
+      'Alert/Notification Sound. Adapted for Encore grid reject and hint cues. Public domain under CC0.',
+    url: 'https://opengameart.org/content/alertnotification-sound',
+  },
 ];
 
 /** Plain-text block for About/Terms. */

@@ -30,7 +30,7 @@ export interface FixtureRun {
 export interface MechanicsDefinition {
   id: string;
   /** Simulator ruleset (default gen3, the launch ruleset). */
-  ruleset?: 'gen1' | 'gen3' | 'gen4' | 'gen9';
+  ruleset?: 'gen1' | 'gen2' | 'gen3' | 'gen4' | 'gen5' | 'gen6' | 'gen7' | 'gen8' | 'gen9';
   /** mechanics-coverage keys this fixture proves, e.g. `ability:levitate`. */
   covers: string[];
   note: string;

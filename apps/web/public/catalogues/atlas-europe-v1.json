@@ -1,0 +1,370 @@
+{
+  "version": "atlas-europe-v1",
+  "gameId": "atlas-europe",
+  "counts": {
+    "medium": 45,
+    "total": 45
+  },
+  "puzzles": [
+    {
+      "id": 1,
+      "token": "europe-cat-v1-medium-0000",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0000",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|AD"
+    },
+    {
+      "id": 2,
+      "token": "europe-cat-v1-medium-0001",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0001",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|AL"
+    },
+    {
+      "id": 3,
+      "token": "europe-cat-v1-medium-0002",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0002",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|AT"
+    },
+    {
+      "id": 4,
+      "token": "europe-cat-v1-medium-0003",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0003",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|BA"
+    },
+    {
+      "id": 5,
+      "token": "europe-cat-v1-medium-0004",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0004",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|BE"
+    },
+    {
+      "id": 6,
+      "token": "europe-cat-v1-medium-0005",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0005",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|BG"
+    },
+    {
+      "id": 7,
+      "token": "europe-cat-v1-medium-0006",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0006",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|BY"
+    },
+    {
+      "id": 8,
+      "token": "europe-cat-v1-medium-0007",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0007",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|CH"
+    },
+    {
+      "id": 9,
+      "token": "europe-cat-v1-medium-0008",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0008",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|CZ"
+    },
+    {
+      "id": 10,
+      "token": "europe-cat-v1-medium-0009",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0009",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|DE"
+    },
+    {
+      "id": 11,
+      "token": "europe-cat-v1-medium-0010",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0010",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|DK"
+    },
+    {
+      "id": 12,
+      "token": "europe-cat-v1-medium-0011",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0011",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|EE"
+    },
+    {
+      "id": 13,
+      "token": "europe-cat-v1-medium-0012",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0012",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|ES"
+    },
+    {
+      "id": 14,
+      "token": "europe-cat-v1-medium-0013",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0013",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|FI"
+    },
+    {
+      "id": 15,
+      "token": "europe-cat-v1-medium-0014",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0014",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|FR"
+    },
+    {
+      "id": 16,
+      "token": "europe-cat-v1-medium-0015",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0015",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|GB"
+    },
+    {
+      "id": 17,
+      "token": "europe-cat-v1-medium-0016",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0016",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|GR"
+    },
+    {
+      "id": 18,
+      "token": "europe-cat-v1-medium-0017",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0017",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|HR"
+    },
+    {
+      "id": 19,
+      "token": "europe-cat-v1-medium-0018",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0018",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|HU"
+    },
+    {
+      "id": 20,
+      "token": "europe-cat-v1-medium-0019",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0019",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|IE"
+    },
+    {
+      "id": 21,
+      "token": "europe-cat-v1-medium-0020",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0020",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|IS"
+    },
+    {
+      "id": 22,
+      "token": "europe-cat-v1-medium-0021",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0021",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|IT"
+    },
+    {
+      "id": 23,
+      "token": "europe-cat-v1-medium-0022",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0022",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|LI"
+    },
+    {
+      "id": 24,
+      "token": "europe-cat-v1-medium-0023",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0023",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|LT"
+    },
+    {
+      "id": 25,
+      "token": "europe-cat-v1-medium-0024",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0024",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|LU"
+    },
+    {
+      "id": 26,
+      "token": "europe-cat-v1-medium-0025",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0025",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|LV"
+    },
+    {
+      "id": 27,
+      "token": "europe-cat-v1-medium-0026",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0026",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|MC"
+    },
+    {
+      "id": 28,
+      "token": "europe-cat-v1-medium-0027",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0027",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|MD"
+    },
+    {
+      "id": 29,
+      "token": "europe-cat-v1-medium-0028",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0028",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|ME"
+    },
+    {
+      "id": 30,
+      "token": "europe-cat-v1-medium-0029",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0029",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|MK"
+    },
+    {
+      "id": 31,
+      "token": "europe-cat-v1-medium-0030",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0030",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|MT"
+    },
+    {
+      "id": 32,
+      "token": "europe-cat-v1-medium-0031",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0031",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|NL"
+    },
+    {
+      "id": 33,
+      "token": "europe-cat-v1-medium-0032",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0032",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|NO"
+    },
+    {
+      "id": 34,
+      "token": "europe-cat-v1-medium-0033",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0033",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|PL"
+    },
+    {
+      "id": 35,
+      "token": "europe-cat-v1-medium-0034",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0034",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|PT"
+    },
+    {
+      "id": 36,
+      "token": "europe-cat-v1-medium-0035",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0035",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|RO"
+    },
+    {
+      "id": 37,
+      "token": "europe-cat-v1-medium-0036",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0036",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|RS"
+    },
+    {
+      "id": 38,
+      "token": "europe-cat-v1-medium-0037",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0037",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|RU"
+    },
+    {
+      "id": 39,
+      "token": "europe-cat-v1-medium-0038",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0038",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|SE"
+    },
+    {
+      "id": 40,
+      "token": "europe-cat-v1-medium-0039",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0039",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|SI"
+    },
+    {
+      "id": 41,
+      "token": "europe-cat-v1-medium-0040",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0040",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|SK"
+    },
+    {
+      "id": 42,
+      "token": "europe-cat-v1-medium-0041",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0041",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|SM"
+    },
+    {
+      "id": 43,
+      "token": "europe-cat-v1-medium-0042",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0042",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|UA"
+    },
+    {
+      "id": 44,
+      "token": "europe-cat-v1-medium-0043",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0043",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|VA"
+    },
+    {
+      "id": 45,
+      "token": "europe-cat-v1-medium-0044",
+      "difficulty": "medium",
+      "seed": "europe-cat-v1-medium-0044",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|europe|XK"
+    }
+  ]
+}

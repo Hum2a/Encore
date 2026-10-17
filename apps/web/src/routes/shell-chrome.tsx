@@ -276,6 +276,7 @@ export function ShellChrome({
           </div>
         </div>
       ) : null}
+      <div id="shell-day-music" />
     </>
   );
 }

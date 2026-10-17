@@ -783,7 +783,8 @@
 /* Board, hub and pre-battle */
 .encore-shell__panel--summit {
   display: block;
-  width: min(100%, 64rem);
+  width: min(100%, var(--encore-page-max, 96rem));
+  margin-inline: auto;
   padding: 1rem;
   overflow: visible;
 }
@@ -2324,11 +2325,18 @@
   color: var(--summit-muted);
   line-height: 1.45;
 }
-.summit-badges__list,
-.summit-hub__challenges {
+.summit-badges__list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
   gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.summit-hub__challenges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0.35rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2357,46 +2365,100 @@
 .summit-badge__desc {
   font-size: 0.85rem;
 }
-.summit-hub__challenge {
-  display: grid;
-  gap: 0.2rem;
+.summit-hub__tile {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
   min-height: 44px;
-  padding: 0.6rem 0.75rem;
-  border: 1px solid var(--summit-border);
-  border-radius: var(--encore-radius);
+  padding: 0 0.3rem 0 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--summit-hub-tint, var(--summit-border)) 42%, #1c2430);
+  border-radius: 0.7rem;
+  background: var(--summit-hub-tint, var(--summit-surface));
+}
+.summit-hub__challenge {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.45rem;
+  min-height: 44px;
+  min-width: 0;
+  padding: 0.2rem 0;
+  border: 0;
+  border-radius: 0.45rem;
+  background: transparent;
   color: var(--summit-ink);
   text-decoration: none;
 }
+.summit-hub__challenge strong {
+  color: var(--summit-ink);
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+.summit-hub__challenge-head {
+  display: contents;
+}
+.summit-hub__challenges .summit-rule-glance--compact {
+  display: contents;
+  margin: 0;
+}
 .summit-hub__challenge span {
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   color: var(--summit-muted);
 }
 .summit-hub__dashboard {
-  margin-bottom: 1rem;
+  margin: 0.85rem 0 0;
 }
-.summit-hub__dashboard-title {
-  font-family: var(--encore-font-display);
-  font-size: 1.35rem;
-  margin: 0 0 0.35rem;
-}
-.summit-hub__dashboard-lede {
-  margin: 0 0 0.75rem;
-  font-size: 0.9rem;
-  color: var(--summit-muted);
-}
-.summit-hub__challenge-head {
+.summit-hub__dashboard-summary {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--summit-border);
+  border-radius: var(--encore-radius);
+  background: var(--summit-surface);
+  cursor: pointer;
+  list-style: none;
 }
-.summit-hub__challenge--current {
-  border-color: color-mix(
-    in srgb,
-    var(--summit-hub-tint, var(--summit-accent)) 55%,
-    var(--summit-accent)
-  );
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--summit-accent) 25%, transparent);
+.summit-hub__dashboard-summary::-webkit-details-marker {
+  display: none;
+}
+.summit-hub__dashboard-title {
+  font-family: var(--encore-font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.summit-hub__dashboard-meta {
+  color: var(--summit-muted);
+  font-size: 0.82rem;
+  text-align: right;
+}
+.summit-hub__dashboard-body {
+  padding: 0.65rem 0.15rem 0.15rem;
+}
+.summit-hub__dashboard-lede {
+  margin: 0 0 0.55rem;
+  font-size: 0.82rem;
+  color: var(--summit-muted);
+}
+.summit-hub__pin {
+  flex: 0 0 auto;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--summit-ink) 22%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, #fff 62%, transparent);
+  color: var(--summit-ink);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.summit-hub__tile--current {
+  box-shadow: inset 0 0 0 2px var(--summit-ink);
 }
 .summit-hub__challenge-status {
   flex-shrink: 0;
@@ -2523,7 +2585,7 @@
 }
 
 /* Wide screens: the move log sits beside the battle, always open. */
-@media (min-width: 72rem) {
+@media (min-width: 64rem) {
   .summit-panel {
     grid-template-columns: minmax(0, 1fr) 17rem;
     align-items: start;
@@ -3341,6 +3403,26 @@
   }
 }
 
+/* Phone: stacked battle, moves stay on screen while the log scrolls. */
+@media (max-width: 63.99rem) {
+  .summit-shell .summit-log__turns {
+    max-height: 8.5rem;
+  }
+  .summit-shell .summit-touch-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 6;
+    padding: 0.5rem 0 calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    margin-top: 0.25rem;
+    background: color-mix(in srgb, var(--encore-surface, #fff) 94%, transparent);
+    backdrop-filter: blur(6px);
+  }
+  .summit-shell .summit-touch-moves .summit-touch-move,
+  .summit-shell .summit-touch-move {
+    min-height: max(2.75rem, var(--summit-target, 44px));
+  }
+}
+
 /* M02: larger move targets + sticky action row on short phones */
 @media (max-height: 48rem) {
   .summit-touch-actions {
@@ -3855,8 +3937,8 @@
   border-radius: var(--summit-radius);
   font: inherit;
 }
-.summit-hub__challenge-wrap--pinned .summit-hub__challenge {
-  border-color: var(--summit-accent);
+.summit-hub__challenge-wrap--pinned {
+  box-shadow: inset 3px 0 0 var(--summit-accent);
 }
 .summit-sandbox__totals {
   font-size: 0.82rem;

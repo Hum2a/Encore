@@ -4,6 +4,7 @@ import app from '../index.js';
 describe('admin staff gate', () => {
   it.each([
     ['GET', '/v1/admin/summit/dex'],
+    ['GET', '/v1/admin/summit/smogon-sets'],
     ['POST', '/v1/admin/summit/pool-drafts/gaps'],
     ['GET', '/v1/admin/summit/pool-drafts'],
     ['GET', '/v1/admin/summit/pool-drafts/11111111-1111-4111-8111-111111111111'],

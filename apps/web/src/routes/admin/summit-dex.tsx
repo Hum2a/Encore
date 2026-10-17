@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import type { SummitDexResponse, SummitDexSetEntry } from '@encore/shared';
 import { spriteFor } from '@encore/game-summit';
@@ -75,9 +76,14 @@ export function AdminSummitDex() {
   return (
     <AdminPage title="Pokémon">
       <p className="admin-shell__muted">
-        Every set in frozen Summit pools. Browse here, then author new sets on{' '}
-        <Link to="/admin/summit">Summit</Link> drafts. Publication still runs offline via{' '}
+        Every set in frozen Summit pools. Browse here, or{' '}
+        <Link to="/admin/pokemon/builder">build sets</Link> from the full dex. Publication still runs offline via{' '}
         <code>summit:content</code>.
+      </p>
+      <p>
+        <Link to="/admin/pokemon/builder" className="admin-btn admin-btn--primary encore-focus-ring">
+          Build sets
+        </Link>
       </p>
 
       <div className="admin-tile-grid">
@@ -224,15 +230,16 @@ export function AdminSummitDex() {
         </ul>
       )}
 
-      {selected ? (
-        <div
-          className="encore-sheet-backdrop"
-          role="presentation"
-          onClick={() => setSelected(null)}
-          onKeyDown={(e) => {
-            if (e.key === 'Escape') setSelected(null);
-          }}
-        >
+      {selected
+        ? createPortal(
+            <div
+              className="encore-sheet-backdrop"
+              role="presentation"
+              onClick={() => setSelected(null)}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') setSelected(null);
+              }}
+            >
           <div
             className="encore-sheet admin-glyph__sheet"
             role="dialog"
@@ -280,8 +287,10 @@ export function AdminSummitDex() {
               </button>
             </div>
           </div>
-        </div>
-      ) : null}
+            </div>,
+            document.body,
+          )
+        : null}
     </AdminPage>
   );
 }

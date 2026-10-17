@@ -7,8 +7,14 @@
  */
 import type { Action, BattleSet } from '../../types.js';
 import { GEN1_MECHANICS } from './definitions-gen1.js';
-import { GEN4_MECHANICS } from './definitions-gen4.js';
+import { GEN2_MECHANICS } from './definitions-gen2.js';
+import { GEN4_MECHANICS, GEN4_OVERGROW } from './definitions-gen4.js';
+import { createGen5Mechanics } from './definitions-gen5.js';
+import { createGen6Mechanics } from './definitions-gen6.js';
+import { createGen7Mechanics } from './definitions-gen7.js';
+import { createGen8Mechanics } from './definitions-gen8.js';
 import { createGen9Mechanics } from './definitions-gen9.js';
+import { createGen9PaldeaMechanics } from './definitions-gen9-paldea.js';
 import { heals, hits, hpEvents, moveOrder, ratio, type MechanicsDefinition } from './harness.js';
 
 const mon = (species: string, moves: string[], extra: Partial<BattleSet> = {}): BattleSet => ({
@@ -1016,6 +1022,13 @@ const GEN3_MECHANICS: MechanicsDefinition[] = [
 export const MECHANICS: MechanicsDefinition[] = [
   ...GEN3_MECHANICS,
   ...GEN1_MECHANICS,
+  ...GEN2_MECHANICS,
   ...GEN4_MECHANICS,
+  ...createGen5Mechanics(),
+  ...createGen6Mechanics(),
+  ...createGen7Mechanics(),
+  ...createGen8Mechanics(),
   ...createGen9Mechanics([...GEN4_MECHANICS, ...GEN3_MECHANICS]),
+  ...createGen9PaldeaMechanics(),
+  GEN4_OVERGROW,
 ];

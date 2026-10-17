@@ -64,6 +64,9 @@ function compactSummitContent(): Plugin {
  * Naming (not manualChunks) keeps tree-shaking intact.
  */
 function chunkName(chunk: { moduleIds: readonly string[] }): string {
+  if (chunk.moduleIds.some((id) => /admin-legality/.test(id))) {
+    return 'assets/summit-admin-legality-[hash].js';
+  }
   // The v2 set builder's legality data loads on demand under its own budget.
   if (chunk.moduleIds.some((id) => /legality-gen3\.json|[/\\]set-builder\.tsx/.test(id))) {
     return 'assets/summit-legality-[hash].js';

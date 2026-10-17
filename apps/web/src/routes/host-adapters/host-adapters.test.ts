@@ -37,6 +37,7 @@ describe('getHostAdapter', () => {
     expect(getHostAdapter('kinship').counters).toBeTypeOf('function');
     expect(getHostAdapter('atlas').counters).toBeTypeOf('function');
     expect(getHostAdapter('atlas').catalogue).toBe(true);
+    expect(getHostAdapter('atlas-europe')).toBe(getHostAdapter('atlas'));
     expect(getHostAdapter('glyph-duo').rejectReason).toBeTypeOf('function');
     expect(getHostAdapter('glyph-scaffold').catalogue).toBe(false);
     expect(getHostAdapter('glyph-constraint').catalogue).toBe(false);
@@ -113,6 +114,28 @@ describe('Kinship adapter', () => {
     expect(kinship.counters!({ guesses: [1, 2, 3], hints: ['a'] })).toEqual({
       moves: 3,
       hints: 1,
+    });
+  });
+});
+
+describe('Grove adapter', () => {
+  const grove = getHostAdapter('grove');
+
+  it('keeps per-difficulty archive and practice keys', () => {
+    const base = { gameId: 'grove', difficulty: 'easy' };
+    expect(grove.storageKey!(ctx({ ...base, mode: 'archive' }))).toBe(
+      'grove:archive:2026-11-02:easy',
+    );
+    expect(grove.storageKey!(ctx({ ...base, mode: 'practice', date: undefined }))).toBe(
+      'grove:practice:easy',
+    );
+    expect(
+      grove.difficultyChange!(
+        'hard',
+        ctx({ gameId: 'grove', mode: 'practice', practiceToken: 'abc' }),
+      ),
+    ).toEqual({
+      navigate: '/grove/practice?difficulty=hard',
     });
   });
 });

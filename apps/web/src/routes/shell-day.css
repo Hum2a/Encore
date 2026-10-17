@@ -21,8 +21,9 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  box-sizing: border-box;
+  width: min(100%, var(--encore-page-max, 96rem));
   margin: 0 auto 0.75rem;
-  max-width: 72rem;
   padding: 0 1rem;
   color: var(--encore-muted);
   font-size: 0.85rem;
@@ -55,9 +56,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  box-sizing: border-box;
   gap: 0.5rem 0.75rem;
+  width: min(100%, var(--encore-page-max, 96rem));
   margin: 0 auto 0.5rem;
-  max-width: 72rem;
   padding: 0 1rem;
 }
 
@@ -105,8 +107,9 @@
 .shell-day-guest,
 .shell-day-continue,
 .shell-day-toast {
+  box-sizing: border-box;
+  width: min(100%, var(--encore-page-max, 96rem));
   margin: 0 auto 0.75rem;
-  max-width: 72rem;
   padding: 0.65rem 1rem;
   color: var(--encore-ink);
 }
@@ -174,7 +177,10 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
   gap: 0.75rem;
-  margin: 1.5rem 0;
+  box-sizing: border-box;
+  width: min(100%, var(--encore-page-max, 96rem));
+  margin: 1.5rem auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
 .shell-day-today__col {

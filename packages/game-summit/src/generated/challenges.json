@@ -33,6 +33,252 @@
     }
   },
   {
+    "id": "summit",
+    "version": 2,
+    "name": "Red's Classic",
+    "blurb": "Six random Pokémon against Red's full team at the top of Mt. Silver.",
+    "series": "classic",
+    "tint": "#fde2e1",
+    "trainer": {
+      "id": "red",
+      "name": "Red",
+      "sprite": "red-gen3",
+      "team": [
+        "pikachu",
+        "espeon",
+        "snorlax",
+        "venusaur",
+        "charizard",
+        "blastoise"
+      ]
+    },
+    "location": {
+      "id": "mt-silver",
+      "name": "Mt. Silver"
+    },
+    "ruleset": "gen3",
+    "strategy": "random-n",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-01-01"
+    }
+  },
+  {
+    "id": "summit",
+    "version": 3,
+    "name": "Red's Classic",
+    "blurb": "Six random Pokémon against Red's full team at the top of Mt. Silver.",
+    "series": "classic",
+    "tint": "#fde2e1",
+    "trainer": {
+      "id": "red",
+      "name": "Red",
+      "sprite": "red-gen3",
+      "team": [
+        "pikachu",
+        "espeon",
+        "snorlax",
+        "venusaur",
+        "charizard",
+        "blastoise"
+      ]
+    },
+    "location": {
+      "id": "mt-silver",
+      "name": "Mt. Silver"
+    },
+    "ruleset": "gen3",
+    "strategy": "random-n",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-02-01"
+    }
+  },
+  {
+    "id": "summit-acerola",
+    "version": 1,
+    "name": "Acerola's Aisle",
+    "blurb": "A Gen 7 ghost exhibition against Acerola: Z-moves are not used.",
+    "series": "throwback",
+    "tint": "#e4d8f0",
+    "trainer": {
+      "id": "acerola",
+      "name": "Acerola",
+      "sprite": "acerola",
+      "team": [
+        "mimikyu",
+        "decidueye",
+        "dhelmise",
+        "lunala",
+        "palossand",
+        "marowakalola"
+      ]
+    },
+    "location": {
+      "id": "megamart-trial",
+      "name": "Thrifty Megamart"
+    },
+    "ruleset": "gen7",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-09-06",
+      "days": 1,
+      "slot": 7,
+      "of": 11
+    }
+  },
+  {
+    "id": "summit-allister",
+    "version": 1,
+    "name": "Allister's Veil",
+    "blurb": "A Gen 8 Ghost exhibition against Allister: Dynamax is not used.",
+    "series": "throwback",
+    "tint": "#e4d8f0",
+    "trainer": {
+      "id": "allister",
+      "name": "Allister",
+      "sprite": "allister",
+      "team": [
+        "polteageist",
+        "cursola",
+        "spectrier",
+        "runerigus",
+        "dragapult",
+        "thievul"
+      ]
+    },
+    "location": {
+      "id": "stow-on-side-gym",
+      "name": "Stow-on-Side Gym"
+    },
+    "ruleset": "gen8",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-10-04",
+      "days": 1,
+      "slot": 4,
+      "of": 10
+    }
+  },
+  {
+    "id": "summit-alola",
+    "version": 1,
+    "name": "Alola League",
+    "blurb": "Gen 7 rules against Professor Kukui: every fully evolved Alola Pokémon can appear.",
+    "series": "throwback",
+    "tint": "#cfe8f2",
+    "trainer": {
+      "id": "kukui-alola",
+      "name": "Professor Kukui",
+      "sprite": "kukui",
+      "team": [
+        "incineroar",
+        "kartana",
+        "tapulele",
+        "mimikyu",
+        "toxapex",
+        "tapukoko"
+      ]
+    },
+    "location": {
+      "id": "alola-league",
+      "name": "Alola League"
+    },
+    "ruleset": "gen7",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2027-06-01",
+      "weekdays": [
+        2
+      ]
+    }
+  },
+  {
+    "id": "summit-bea",
+    "version": 1,
+    "name": "Bea's Bout",
+    "blurb": "A Gen 8 Fighting exhibition against Bea: Dynamax is not used.",
+    "series": "throwback",
+    "tint": "#f6d4d0",
+    "trainer": {
+      "id": "bea",
+      "name": "Bea",
+      "sprite": "bea",
+      "team": [
+        "falinks",
+        "grapploct",
+        "sirfetchd",
+        "urshifu",
+        "zamazenta",
+        "zapdosgalar"
+      ]
+    },
+    "location": {
+      "id": "stow-on-side-gym",
+      "name": "Stow-on-Side Gym"
+    },
+    "ruleset": "gen8",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-10-04",
+      "days": 1,
+      "slot": 3,
+      "of": 10
+    }
+  },
+  {
+    "id": "summit-blaine",
+    "version": 1,
+    "name": "Blaine's Heat",
+    "blurb": "A Gen 1 fire exhibition against Blaine: no abilities, no items, one Special stat.",
+    "series": "throwback",
+    "tint": "#f8e0d0",
+    "trainer": {
+      "id": "blaine",
+      "name": "Blaine",
+      "sprite": "blaine",
+      "team": [
+        "magmar",
+        "arcanine",
+        "ninetales",
+        "flareon",
+        "charizard",
+        "moltres"
+      ]
+    },
+    "location": {
+      "id": "cinnabar-gym",
+      "name": "Cinnabar Gym"
+    },
+    "ruleset": "gen1",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2027-03-01",
+      "weekdays": [
+        0
+      ]
+    }
+  },
+  {
     "id": "summit-blue",
     "version": 1,
     "name": "Blue at Indigo Plateau",
@@ -66,6 +312,654 @@
       "days": 7,
       "slot": 3,
       "of": 4
+    }
+  },
+  {
+    "id": "summit-blue",
+    "version": 2,
+    "name": "Blue at Indigo Plateau",
+    "blurb": "Trainer of the week: Red's rival wants a rematch.",
+    "series": "trainer-of-the-week",
+    "tint": "#dde6fb",
+    "trainer": {
+      "id": "blue",
+      "name": "Blue",
+      "sprite": "blue-gen3",
+      "team": [
+        "pidgeot",
+        "alakazam",
+        "rhydon",
+        "exeggutor",
+        "arcanine",
+        "gyarados"
+      ]
+    },
+    "location": {
+      "id": "indigo-plateau",
+      "name": "Indigo Plateau"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2026-12-28",
+      "days": 7,
+      "slot": 3,
+      "of": 4
+    }
+  },
+  {
+    "id": "summit-blue",
+    "version": 3,
+    "name": "Blue at Indigo Plateau",
+    "blurb": "Trainer of the week: Red's rival wants a rematch.",
+    "series": "trainer-of-the-week",
+    "tint": "#dde6fb",
+    "trainer": {
+      "id": "blue",
+      "name": "Blue",
+      "sprite": "blue-gen3",
+      "team": [
+        "pidgeot",
+        "alakazam",
+        "rhydon",
+        "exeggutor",
+        "arcanine",
+        "gyarados"
+      ]
+    },
+    "location": {
+      "id": "indigo-plateau",
+      "name": "Indigo Plateau"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-01-25",
+      "days": 7,
+      "slot": 3,
+      "of": 4
+    }
+  },
+  {
+    "id": "summit-brassius",
+    "version": 1,
+    "name": "Brassius's Grove",
+    "blurb": "A Gen 9 grass exhibition against Brassius: Terastallizing is not used.",
+    "series": "throwback",
+    "tint": "#e3f2d6",
+    "trainer": {
+      "id": "brassius",
+      "name": "Brassius",
+      "sprite": "brassius",
+      "team": [
+        "arboliva",
+        "meowscarada",
+        "ogerpon",
+        "scovillain",
+        "hydrapple",
+        "brutebonnet"
+      ]
+    },
+    "location": {
+      "id": "artazon-gym",
+      "name": "Artazon Gym"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-11-01",
+      "days": 1,
+      "slot": 1,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-brawly",
+    "version": 1,
+    "name": "Brawly's Ring",
+    "blurb": "A Gen 3 fighting exhibition against Brawly: abilities, items, and split special stats.",
+    "series": "throwback",
+    "tint": "#f4d8c8",
+    "trainer": {
+      "id": "brawly",
+      "name": "Brawly",
+      "sprite": "brawly",
+      "team": [
+        "machamp",
+        "hariyama",
+        "medicham",
+        "heracross",
+        "blaziken",
+        "hitmonchan"
+      ]
+    },
+    "location": {
+      "id": "dewford-gym",
+      "name": "Dewford Gym"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-05-17",
+      "days": 1,
+      "slot": 1,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-brock",
+    "version": 1,
+    "name": "Brock's Wall",
+    "blurb": "A Gen 1 rock exhibition against Brock: no abilities, no items, one Special stat.",
+    "series": "throwback",
+    "tint": "#e6e0d4",
+    "trainer": {
+      "id": "brock",
+      "name": "Brock",
+      "sprite": "brock",
+      "team": [
+        "golem",
+        "rhydon",
+        "omastar",
+        "kabutops",
+        "aerodactyl",
+        "onix"
+      ]
+    },
+    "location": {
+      "id": "pewter-gym",
+      "name": "Pewter Gym"
+    },
+    "ruleset": "gen1",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2027-03-01",
+      "weekdays": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "summit-brycen",
+    "version": 1,
+    "name": "Brycen's Edge",
+    "blurb": "A Gen 5 ice exhibition against Brycen: abilities, items, and hidden abilities where the pool uses them.",
+    "series": "throwback",
+    "tint": "#dceaf4",
+    "trainer": {
+      "id": "brycen",
+      "name": "Brycen",
+      "sprite": "brycen",
+      "team": [
+        "beartic",
+        "cryogonal",
+        "vanilluxe",
+        "kyurem",
+        "carracosta",
+        "gigalith"
+      ]
+    },
+    "location": {
+      "id": "icirrus-gym",
+      "name": "Icirrus Gym"
+    },
+    "ruleset": "gen5",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-07-12",
+      "days": 1,
+      "slot": 8,
+      "of": 10
+    }
+  },
+  {
+    "id": "summit-bugsy",
+    "version": 1,
+    "name": "Bugsy's Swarm",
+    "blurb": "A Gen 2 bug exhibition against Bugsy: split special stats, no abilities.",
+    "series": "throwback",
+    "tint": "#dcecc8",
+    "trainer": {
+      "id": "bugsy",
+      "name": "Bugsy",
+      "sprite": "bugsy",
+      "team": [
+        "scizor",
+        "heracross",
+        "forretress",
+        "crobat",
+        "meganium",
+        "exeggutor"
+      ]
+    },
+    "location": {
+      "id": "azalea-gym",
+      "name": "Azalea Gym"
+    },
+    "ruleset": "gen2",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-04-12",
+      "days": 1,
+      "slot": 1,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-burgh",
+    "version": 1,
+    "name": "Burgh's Canvas",
+    "blurb": "A Gen 5 bug exhibition against Burgh: abilities, items, and hidden abilities where the pool uses them.",
+    "series": "throwback",
+    "tint": "#e4efc8",
+    "trainer": {
+      "id": "burgh",
+      "name": "Burgh",
+      "sprite": "burgh",
+      "team": [
+        "leavanny",
+        "accelgor",
+        "scolipede",
+        "crustle",
+        "escavalier",
+        "durant"
+      ]
+    },
+    "location": {
+      "id": "castelia-gym",
+      "name": "Castelia Gym"
+    },
+    "ruleset": "gen5",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-07-12",
+      "days": 1,
+      "slot": 4,
+      "of": 10
+    }
+  },
+  {
+    "id": "summit-byron",
+    "version": 1,
+    "name": "Byron's Hull",
+    "blurb": "A Gen 4 steel exhibition against Byron: each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#e0e6ea",
+    "trainer": {
+      "id": "byron",
+      "name": "Byron",
+      "sprite": "byron",
+      "team": [
+        "metagross",
+        "scizor",
+        "registeel",
+        "bronzong",
+        "lucario",
+        "empoleon"
+      ]
+    },
+    "location": {
+      "id": "canalave-gym",
+      "name": "Canalave Gym"
+    },
+    "ruleset": "gen4",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-06-14",
+      "days": 1,
+      "slot": 5,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-candice",
+    "version": 1,
+    "name": "Candice's Drift",
+    "blurb": "A Gen 4 ice exhibition against Candice: each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#d8e8f4",
+    "trainer": {
+      "id": "candice",
+      "name": "Candice",
+      "sprite": "candice",
+      "team": [
+        "mamoswine",
+        "abomasnow",
+        "weavile",
+        "regice",
+        "articuno",
+        "suicune"
+      ]
+    },
+    "location": {
+      "id": "snowpoint-gym",
+      "name": "Snowpoint Gym"
+    },
+    "ruleset": "gen4",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-06-14",
+      "days": 1,
+      "slot": 6,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-chili",
+    "version": 1,
+    "name": "Chili's Sear",
+    "blurb": "A Gen 5 fire exhibition against Chili: abilities, items, and hidden abilities where the pool uses them.",
+    "series": "throwback",
+    "tint": "#f8e0d0",
+    "trainer": {
+      "id": "chili",
+      "name": "Chili",
+      "sprite": "chili",
+      "team": [
+        "heatmor",
+        "darmanitan",
+        "emboar",
+        "simisear",
+        "victini",
+        "chandelure"
+      ]
+    },
+    "location": {
+      "id": "striaton-gym",
+      "name": "Striaton Gym"
+    },
+    "ruleset": "gen5",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-07-12",
+      "days": 1,
+      "slot": 1,
+      "of": 10
+    }
+  },
+  {
+    "id": "summit-chuck",
+    "version": 1,
+    "name": "Chuck's Grip",
+    "blurb": "A Gen 2 fighting exhibition against Chuck: split special stats, no abilities.",
+    "series": "throwback",
+    "tint": "#f4d8c8",
+    "trainer": {
+      "id": "chuck",
+      "name": "Chuck",
+      "sprite": "chuck",
+      "team": [
+        "machamp",
+        "primeape",
+        "heracross",
+        "ursaring",
+        "snorlax",
+        "typhlosion"
+      ]
+    },
+    "location": {
+      "id": "cianwood-gym",
+      "name": "Cianwood Gym"
+    },
+    "ruleset": "gen2",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-04-12",
+      "days": 1,
+      "slot": 4,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-cilan",
+    "version": 1,
+    "name": "Cilan's Menu",
+    "blurb": "A Gen 5 grass exhibition against Cilan: abilities, items, and hidden abilities where the pool uses them.",
+    "series": "throwback",
+    "tint": "#dcefd4",
+    "trainer": {
+      "id": "cilan",
+      "name": "Cilan",
+      "sprite": "cilan",
+      "team": [
+        "serperior",
+        "lilligant",
+        "ferrothorn",
+        "virizion",
+        "amoonguss",
+        "simisage"
+      ]
+    },
+    "location": {
+      "id": "striaton-gym",
+      "name": "Striaton Gym"
+    },
+    "ruleset": "gen5",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-07-12",
+      "days": 1,
+      "slot": 0,
+      "of": 10
+    }
+  },
+  {
+    "id": "summit-clair",
+    "version": 1,
+    "name": "Clair's Current",
+    "blurb": "A Gen 2 dragon exhibition against Clair: split special stats, no abilities.",
+    "series": "throwback",
+    "tint": "#d4e6f6",
+    "trainer": {
+      "id": "clair",
+      "name": "Clair",
+      "sprite": "clair",
+      "team": [
+        "dragonite",
+        "kingdra",
+        "gyarados",
+        "charizard",
+        "tyranitar",
+        "arcanine"
+      ]
+    },
+    "location": {
+      "id": "dragons-den",
+      "name": "Dragon's Den"
+    },
+    "ruleset": "gen2",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-04-12",
+      "days": 1,
+      "slot": 7,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-clay",
+    "version": 1,
+    "name": "Clay's Shift",
+    "blurb": "A Gen 5 ground exhibition against Clay: abilities, items, and hidden abilities where the pool uses them.",
+    "series": "throwback",
+    "tint": "#ead8c4",
+    "trainer": {
+      "id": "clay",
+      "name": "Clay",
+      "sprite": "clay",
+      "team": [
+        "excadrill",
+        "krookodile",
+        "golurk",
+        "landorus",
+        "seismitoad",
+        "stunfisk"
+      ]
+    },
+    "location": {
+      "id": "driftveil-gym",
+      "name": "Driftveil Gym"
+    },
+    "ruleset": "gen5",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-07-12",
+      "days": 1,
+      "slot": 6,
+      "of": 10
+    }
+  },
+  {
+    "id": "summit-clemont",
+    "version": 1,
+    "name": "Clemont's Circuit",
+    "blurb": "A Gen 6 electric exhibition against Clemont: Fairy is a type, and each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#f4ecc0",
+    "trainer": {
+      "id": "clemont",
+      "name": "Clemont",
+      "sprite": "clemont",
+      "team": [
+        "heliolisk",
+        "dedenne",
+        "aegislash",
+        "klefki",
+        "noivern",
+        "pyroar"
+      ]
+    },
+    "location": {
+      "id": "lumiose-gym",
+      "name": "Lumiose Gym"
+    },
+    "ruleset": "gen6",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-08-09",
+      "days": 1,
+      "slot": 4,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-crasherwake",
+    "version": 1,
+    "name": "Wake's Flood",
+    "blurb": "A Gen 4 water exhibition against Crasher Wake: each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#d4eaf4",
+    "trainer": {
+      "id": "crasherwake",
+      "name": "Crasher Wake",
+      "sprite": "crasherwake",
+      "team": [
+        "swampert",
+        "milotic",
+        "gyarados",
+        "feraligatr",
+        "starmie",
+        "blastoise"
+      ]
+    },
+    "location": {
+      "id": "pastoria-gym",
+      "name": "Pastoria Gym"
+    },
+    "ruleset": "gen4",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-06-14",
+      "days": 1,
+      "slot": 3,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-cress",
+    "version": 1,
+    "name": "Cress's Tide",
+    "blurb": "A Gen 5 water exhibition against Cress: abilities, items, and hidden abilities where the pool uses them.",
+    "series": "throwback",
+    "tint": "#d4e6f6",
+    "trainer": {
+      "id": "cress",
+      "name": "Cress",
+      "sprite": "cress",
+      "team": [
+        "jellicent",
+        "samurott",
+        "simipour",
+        "basculin",
+        "alomomola",
+        "keldeo"
+      ]
+    },
+    "location": {
+      "id": "striaton-gym",
+      "name": "Striaton Gym"
+    },
+    "ruleset": "gen5",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-07-12",
+      "days": 1,
+      "slot": 2,
+      "of": 10
     }
   },
   {
@@ -135,6 +1029,105 @@
     }
   },
   {
+    "id": "summit-diantha",
+    "version": 3,
+    "name": "A Kalos encore",
+    "blurb": "Face Diantha with a roster spanning all nine generations. Gen 9 singles, with Encore exhibition teams.",
+    "series": "trainer-of-the-week",
+    "tint": "#dcece7",
+    "trainer": {
+      "id": "diantha",
+      "name": "Diantha",
+      "sprite": "diantha",
+      "team": [
+        "gardevoir",
+        "goodra",
+        "hawlucha",
+        "sylveon",
+        "greninja",
+        "delphox"
+      ]
+    },
+    "location": {
+      "id": "kalos-league",
+      "name": "Kalos League"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-01-01"
+    }
+  },
+  {
+    "id": "summit-diantha",
+    "version": 4,
+    "name": "A Kalos encore",
+    "blurb": "Face Diantha with a roster spanning all nine generations. Gen 9 singles, with Encore exhibition teams.",
+    "series": "trainer-of-the-week",
+    "tint": "#dcece7",
+    "trainer": {
+      "id": "diantha",
+      "name": "Diantha",
+      "sprite": "diantha",
+      "team": [
+        "gardevoir",
+        "goodra",
+        "hawlucha",
+        "sylveon",
+        "greninja",
+        "delphox"
+      ]
+    },
+    "location": {
+      "id": "kalos-league",
+      "name": "Kalos League"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-02-01"
+    }
+  },
+  {
+    "id": "summit-diantha",
+    "version": 5,
+    "name": "A Kalos encore",
+    "blurb": "Face Diantha with a roster spanning all nine generations. Gen 9 singles, with Encore exhibition teams.",
+    "series": "trainer-of-the-week",
+    "tint": "#dcece7",
+    "trainer": {
+      "id": "diantha",
+      "name": "Diantha",
+      "sprite": "diantha",
+      "team": [
+        "gardevoir",
+        "goodra",
+        "hawlucha",
+        "sylveon",
+        "greninja",
+        "delphox"
+      ]
+    },
+    "location": {
+      "id": "kalos-league",
+      "name": "Kalos League"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-03-01"
+    }
+  },
+  {
     "id": "summit-draft",
     "version": 1,
     "name": "Red's Draft",
@@ -165,6 +1158,360 @@
     "schedule": {
       "kind": "daily",
       "from": "2026-11-01"
+    }
+  },
+  {
+    "id": "summit-draft",
+    "version": 2,
+    "name": "Red's Draft",
+    "blurb": "Daily draft: twelve Pokémon on offer, keep six, then climb to Red.",
+    "series": "draft",
+    "tint": "#fdeccc",
+    "trainer": {
+      "id": "red",
+      "name": "Red",
+      "sprite": "red-gen3",
+      "team": [
+        "pikachu",
+        "espeon",
+        "snorlax",
+        "venusaur",
+        "charizard",
+        "blastoise"
+      ]
+    },
+    "location": {
+      "id": "mt-silver",
+      "name": "Mt. Silver"
+    },
+    "ruleset": "gen3",
+    "strategy": "draft",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-01-01"
+    }
+  },
+  {
+    "id": "summit-draft",
+    "version": 3,
+    "name": "Red's Draft",
+    "blurb": "Daily draft: twelve Pokémon on offer, keep six, then climb to Red.",
+    "series": "draft",
+    "tint": "#fdeccc",
+    "trainer": {
+      "id": "red",
+      "name": "Red",
+      "sprite": "red-gen3",
+      "team": [
+        "pikachu",
+        "espeon",
+        "snorlax",
+        "venusaur",
+        "charizard",
+        "blastoise"
+      ]
+    },
+    "location": {
+      "id": "mt-silver",
+      "name": "Mt. Silver"
+    },
+    "ruleset": "gen3",
+    "strategy": "draft",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-02-01"
+    }
+  },
+  {
+    "id": "summit-drayden",
+    "version": 1,
+    "name": "Drayden's Column",
+    "blurb": "A Gen 5 dragon exhibition against Drayden: abilities, items, and hidden abilities where the pool uses them.",
+    "series": "throwback",
+    "tint": "#ddd6ea",
+    "trainer": {
+      "id": "drayden",
+      "name": "Drayden",
+      "sprite": "drayden",
+      "team": [
+        "hydreigon",
+        "haxorus",
+        "druddigon",
+        "reshiram",
+        "zekrom",
+        "kyurem"
+      ]
+    },
+    "location": {
+      "id": "opelucid-gym",
+      "name": "Opelucid Gym"
+    },
+    "ruleset": "gen5",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-07-12",
+      "days": 1,
+      "slot": 9,
+      "of": 10
+    }
+  },
+  {
+    "id": "summit-elesa",
+    "version": 1,
+    "name": "Elesa's Spotlight",
+    "blurb": "A Gen 5 electric exhibition against Elesa: abilities, items, and hidden abilities where the pool uses them.",
+    "series": "throwback",
+    "tint": "#f8efc0",
+    "trainer": {
+      "id": "elesa",
+      "name": "Elesa",
+      "sprite": "elesa",
+      "team": [
+        "emolga",
+        "zebstrika",
+        "galvantula",
+        "eelektross",
+        "thundurus",
+        "stunfisk"
+      ]
+    },
+    "location": {
+      "id": "nimbasa-gym",
+      "name": "Nimbasa Gym"
+    },
+    "ruleset": "gen5",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-07-12",
+      "days": 1,
+      "slot": 5,
+      "of": 10
+    }
+  },
+  {
+    "id": "summit-erika",
+    "version": 1,
+    "name": "Erika's Garden",
+    "blurb": "A Gen 1 grass exhibition against Erika: no abilities, no items, one Special stat.",
+    "series": "throwback",
+    "tint": "#dcefd4",
+    "trainer": {
+      "id": "erika",
+      "name": "Erika",
+      "sprite": "erika",
+      "team": [
+        "venusaur",
+        "victreebel",
+        "exeggutor",
+        "tangela",
+        "vileplume",
+        "parasect"
+      ]
+    },
+    "location": {
+      "id": "celadon-gym",
+      "name": "Celadon Gym"
+    },
+    "ruleset": "gen1",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2027-03-01",
+      "weekdays": [
+        4
+      ]
+    }
+  },
+  {
+    "id": "summit-falkner",
+    "version": 1,
+    "name": "Falkner's Sky",
+    "blurb": "A Gen 2 flying exhibition against Falkner: split special stats, no abilities.",
+    "series": "throwback",
+    "tint": "#d4e4f2",
+    "trainer": {
+      "id": "falkner",
+      "name": "Falkner",
+      "sprite": "falkner",
+      "team": [
+        "pidgeot",
+        "noctowl",
+        "skarmory",
+        "crobat",
+        "dragonite",
+        "scizor"
+      ]
+    },
+    "location": {
+      "id": "violet-gym",
+      "name": "Violet Gym"
+    },
+    "ruleset": "gen2",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-04-12",
+      "days": 1,
+      "slot": 0,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-fantina",
+    "version": 1,
+    "name": "Fantina's Step",
+    "blurb": "A Gen 4 ghost exhibition against Fantina: each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#e6d8f0",
+    "trainer": {
+      "id": "fantina",
+      "name": "Fantina",
+      "sprite": "fantina",
+      "team": [
+        "gengar",
+        "mismagius",
+        "giratina",
+        "weezing",
+        "rotomwash",
+        "bronzong"
+      ]
+    },
+    "location": {
+      "id": "hearthome-gym",
+      "name": "Hearthome Gym"
+    },
+    "ruleset": "gen4",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-06-14",
+      "days": 1,
+      "slot": 4,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-flannery",
+    "version": 1,
+    "name": "Flannery's Kiln",
+    "blurb": "A Gen 3 fire exhibition against Flannery: abilities, items, and split special stats.",
+    "series": "throwback",
+    "tint": "#f8e0d0",
+    "trainer": {
+      "id": "flannery",
+      "name": "Flannery",
+      "sprite": "flannery",
+      "team": [
+        "arcanine",
+        "typhlosion",
+        "charizard",
+        "houndoom",
+        "blaziken",
+        "ninetales"
+      ]
+    },
+    "location": {
+      "id": "lavaridge-gym",
+      "name": "Lavaridge Gym"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-05-17",
+      "days": 1,
+      "slot": 3,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-galar",
+    "version": 1,
+    "name": "Galar League",
+    "blurb": "Gen 8 rules against Leon: every fully evolved Galar Pokémon can appear.",
+    "series": "throwback",
+    "tint": "#e8dcc8",
+    "trainer": {
+      "id": "leon-galar",
+      "name": "Leon",
+      "sprite": "leon",
+      "team": [
+        "dragapult",
+        "cinderace",
+        "rillaboom",
+        "hatterene",
+        "corviknight",
+        "weezinggalar"
+      ]
+    },
+    "location": {
+      "id": "wyndon-stadium",
+      "name": "Wyndon Stadium"
+    },
+    "ruleset": "gen8",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2027-07-07",
+      "weekdays": [
+        3
+      ]
+    }
+  },
+  {
+    "id": "summit-gardenia",
+    "version": 1,
+    "name": "Gardenia's Bloom",
+    "blurb": "A Gen 4 grass exhibition against Gardenia: each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#dcefd4",
+    "trainer": {
+      "id": "gardenia",
+      "name": "Gardenia",
+      "sprite": "gardenia",
+      "team": [
+        "roserade",
+        "meganium",
+        "sceptile",
+        "torterra",
+        "celebi",
+        "shaymin"
+      ]
+    },
+    "location": {
+      "id": "eterna-gym",
+      "name": "Eterna Gym"
+    },
+    "ruleset": "gen4",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-06-14",
+      "days": 1,
+      "slot": 1,
+      "of": 8
     }
   },
   {
@@ -250,6 +1597,278 @@
     ]
   },
   {
+    "id": "summit-gauntlet",
+    "version": 2,
+    "name": "Indigo League Gauntlet",
+    "blurb": "The Elite Four, then the Champion, back to back. HP and PP carry over.",
+    "series": "gauntlet",
+    "tint": "#f6e7cf",
+    "trainer": {
+      "id": "blue",
+      "name": "Blue",
+      "sprite": "blue-gen3",
+      "team": [
+        "pidgeot",
+        "alakazam",
+        "rhydon",
+        "exeggutor",
+        "arcanine",
+        "gyarados"
+      ]
+    },
+    "location": {
+      "id": "indigo-plateau",
+      "name": "Indigo Plateau"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2027-01-01",
+      "weekdays": [
+        6,
+        0
+      ]
+    },
+    "gauntlet": [
+      {
+        "id": "lorelei",
+        "name": "Lorelei",
+        "sprite": "lorelei-gen3",
+        "team": [
+          "lapras",
+          "glalie",
+          "sneasel"
+        ]
+      },
+      {
+        "id": "bruno",
+        "name": "Bruno",
+        "sprite": "bruno-gen3",
+        "team": [
+          "machamp",
+          "hitmonchan",
+          "steelix"
+        ]
+      },
+      {
+        "id": "agatha",
+        "name": "Agatha",
+        "sprite": "agatha-gen3",
+        "team": [
+          "gengar",
+          "arbok",
+          "crobat"
+        ]
+      },
+      {
+        "id": "lance",
+        "name": "Lance",
+        "sprite": "lance-gen3",
+        "team": [
+          "dragonite",
+          "gyarados",
+          "aerodactyl",
+          "kingdra",
+          "flygon",
+          "salamence"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "summit-gauntlet",
+    "version": 3,
+    "name": "Indigo League Gauntlet",
+    "blurb": "The Elite Four, then the Champion, back to back. HP and PP carry over.",
+    "series": "gauntlet",
+    "tint": "#f6e7cf",
+    "trainer": {
+      "id": "blue",
+      "name": "Blue",
+      "sprite": "blue-gen3",
+      "team": [
+        "pidgeot",
+        "alakazam",
+        "rhydon",
+        "exeggutor",
+        "arcanine",
+        "gyarados"
+      ]
+    },
+    "location": {
+      "id": "indigo-plateau",
+      "name": "Indigo Plateau"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2027-02-01",
+      "weekdays": [
+        6,
+        0
+      ]
+    },
+    "gauntlet": [
+      {
+        "id": "lorelei",
+        "name": "Lorelei",
+        "sprite": "lorelei-gen3",
+        "team": [
+          "lapras",
+          "glalie",
+          "sneasel"
+        ]
+      },
+      {
+        "id": "bruno",
+        "name": "Bruno",
+        "sprite": "bruno-gen3",
+        "team": [
+          "machamp",
+          "hitmonchan",
+          "steelix"
+        ]
+      },
+      {
+        "id": "agatha",
+        "name": "Agatha",
+        "sprite": "agatha-gen3",
+        "team": [
+          "gengar",
+          "arbok",
+          "crobat"
+        ]
+      },
+      {
+        "id": "lance",
+        "name": "Lance",
+        "sprite": "lance-gen3",
+        "team": [
+          "dragonite",
+          "gyarados",
+          "aerodactyl",
+          "kingdra",
+          "flygon",
+          "salamence"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "summit-gordie",
+    "version": 1,
+    "name": "Gordie's Quarry",
+    "blurb": "A Gen 8 Rock exhibition against Gordie: Dynamax is not used.",
+    "series": "throwback",
+    "tint": "#e8e0d2",
+    "trainer": {
+      "id": "gordie",
+      "name": "Gordie",
+      "sprite": "gordie",
+      "team": [
+        "stonjourner",
+        "coalossal",
+        "drednaw",
+        "eiscue",
+        "sandaconda",
+        "runerigus"
+      ]
+    },
+    "location": {
+      "id": "circhester-gym",
+      "name": "Circhester Gym"
+    },
+    "ruleset": "gen8",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-10-04",
+      "days": 1,
+      "slot": 6,
+      "of": 10
+    }
+  },
+  {
+    "id": "summit-grant",
+    "version": 1,
+    "name": "Grant's Cliff",
+    "blurb": "A Gen 6 rock exhibition against Grant: Fairy is a type, and each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#e6e0d4",
+    "trainer": {
+      "id": "grant",
+      "name": "Grant",
+      "sprite": "grant",
+      "team": [
+        "tyrantrum",
+        "barbaracle",
+        "carbink",
+        "diancie",
+        "aurorus",
+        "zygarde"
+      ]
+    },
+    "location": {
+      "id": "cyllage-gym",
+      "name": "Cyllage Gym"
+    },
+    "ruleset": "gen6",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-08-09",
+      "days": 1,
+      "slot": 1,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-grusha",
+    "version": 1,
+    "name": "Grusha's Peak",
+    "blurb": "A Gen 9 ice exhibition against Grusha: Terastallizing is not used.",
+    "series": "throwback",
+    "tint": "#e4f2f8",
+    "trainer": {
+      "id": "grusha",
+      "name": "Grusha",
+      "sprite": "grusha",
+      "team": [
+        "cetitan",
+        "baxcalibur",
+        "chienpao",
+        "ironbundle",
+        "garganacl",
+        "kingambit"
+      ]
+    },
+    "location": {
+      "id": "glaseado-gym",
+      "name": "Glaseado Gym"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-11-01",
+      "days": 1,
+      "slot": 7,
+      "of": 8
+    }
+  },
+  {
     "id": "summit-hail",
     "version": 1,
     "name": "Red's Blizzard",
@@ -288,6 +1907,190 @@
     }
   },
   {
+    "id": "summit-hail",
+    "version": 2,
+    "name": "Red's Blizzard",
+    "blurb": "Weekly twist: the battle starts in hail. Ice types shrug it off.",
+    "series": "weekly-twist",
+    "tint": "#e4f3fb",
+    "trainer": {
+      "id": "red",
+      "name": "Red",
+      "sprite": "red-gen3",
+      "team": [
+        "pikachu",
+        "espeon",
+        "snorlax",
+        "venusaur",
+        "charizard",
+        "blastoise"
+      ]
+    },
+    "location": {
+      "id": "mt-silver",
+      "name": "Mt. Silver"
+    },
+    "ruleset": "gen3",
+    "strategy": "random-n",
+    "teamSize": 6,
+    "modifiers": [
+      "startingWeather"
+    ],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-01-11",
+      "days": 7,
+      "slot": 4,
+      "of": 5
+    }
+  },
+  {
+    "id": "summit-hail",
+    "version": 3,
+    "name": "Red's Blizzard",
+    "blurb": "Weekly twist: the battle starts in hail. Ice types shrug it off.",
+    "series": "weekly-twist",
+    "tint": "#e4f3fb",
+    "trainer": {
+      "id": "red",
+      "name": "Red",
+      "sprite": "red-gen3",
+      "team": [
+        "pikachu",
+        "espeon",
+        "snorlax",
+        "venusaur",
+        "charizard",
+        "blastoise"
+      ]
+    },
+    "location": {
+      "id": "mt-silver",
+      "name": "Mt. Silver"
+    },
+    "ruleset": "gen3",
+    "strategy": "random-n",
+    "teamSize": 6,
+    "modifiers": [
+      "startingWeather"
+    ],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-02-15",
+      "days": 7,
+      "slot": 4,
+      "of": 5
+    }
+  },
+  {
+    "id": "summit-hala",
+    "version": 1,
+    "name": "Hala's Ring",
+    "blurb": "A Gen 7 fighting exhibition against Hala: Z-moves are not used.",
+    "series": "throwback",
+    "tint": "#f0d4c8",
+    "trainer": {
+      "id": "hala",
+      "name": "Hala",
+      "sprite": "hala",
+      "team": [
+        "crabominable",
+        "passimian",
+        "kommoo",
+        "buzzwole",
+        "pheromosa",
+        "marshadow"
+      ]
+    },
+    "location": {
+      "id": "melemele-kahuna",
+      "name": "Melemele Kahuna"
+    },
+    "ruleset": "gen7",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-09-06",
+      "days": 1,
+      "slot": 1,
+      "of": 11
+    }
+  },
+  {
+    "id": "summit-hapu",
+    "version": 1,
+    "name": "Hapu's Cut",
+    "blurb": "A Gen 7 ground exhibition against Hapu: Z-moves are not used.",
+    "series": "throwback",
+    "tint": "#f0e2c8",
+    "trainer": {
+      "id": "hapu",
+      "name": "Hapu",
+      "sprite": "hapu",
+      "team": [
+        "mudsdale",
+        "dugtrioalola",
+        "palossand",
+        "sandslashalola",
+        "dhelmise",
+        "komala"
+      ]
+    },
+    "location": {
+      "id": "poni-canyon",
+      "name": "Vast Poni Canyon"
+    },
+    "ruleset": "gen7",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-09-06",
+      "days": 1,
+      "slot": 10,
+      "of": 11
+    }
+  },
+  {
+    "id": "summit-ilima",
+    "version": 1,
+    "name": "Ilima's Yard",
+    "blurb": "A Gen 7 normal exhibition against Ilima: Z-moves are not used.",
+    "series": "throwback",
+    "tint": "#e4e0d4",
+    "trainer": {
+      "id": "ilima",
+      "name": "Ilima",
+      "sprite": "ilima",
+      "team": [
+        "gumshoos",
+        "bewear",
+        "komala",
+        "drampa",
+        "silvally",
+        "toucannon"
+      ]
+    },
+    "location": {
+      "id": "ilima-trial",
+      "name": "Ilima's Trial"
+    },
+    "ruleset": "gen7",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-09-06",
+      "days": 1,
+      "slot": 0,
+      "of": 11
+    }
+  },
+  {
     "id": "summit-inverse",
     "version": 1,
     "name": "Red's Inverse",
@@ -323,6 +2126,118 @@
       "days": 7,
       "slot": 0,
       "of": 5
+    }
+  },
+  {
+    "id": "summit-inverse",
+    "version": 2,
+    "name": "Red's Inverse",
+    "blurb": "Weekly twist: the type chart is upside down. Super effective becomes not very effective.",
+    "series": "weekly-twist",
+    "tint": "#e6f6dd",
+    "trainer": {
+      "id": "red",
+      "name": "Red",
+      "sprite": "red-gen3",
+      "team": [
+        "pikachu",
+        "espeon",
+        "snorlax",
+        "venusaur",
+        "charizard",
+        "blastoise"
+      ]
+    },
+    "location": {
+      "id": "mt-silver",
+      "name": "Mt. Silver"
+    },
+    "ruleset": "gen3",
+    "strategy": "random-n",
+    "teamSize": 6,
+    "modifiers": [
+      "inverse"
+    ],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-01-11",
+      "days": 7,
+      "slot": 0,
+      "of": 5
+    }
+  },
+  {
+    "id": "summit-inverse",
+    "version": 3,
+    "name": "Red's Inverse",
+    "blurb": "Weekly twist: the type chart is upside down. Super effective becomes not very effective.",
+    "series": "weekly-twist",
+    "tint": "#e6f6dd",
+    "trainer": {
+      "id": "red",
+      "name": "Red",
+      "sprite": "red-gen3",
+      "team": [
+        "pikachu",
+        "espeon",
+        "snorlax",
+        "venusaur",
+        "charizard",
+        "blastoise"
+      ]
+    },
+    "location": {
+      "id": "mt-silver",
+      "name": "Mt. Silver"
+    },
+    "ruleset": "gen3",
+    "strategy": "random-n",
+    "teamSize": 6,
+    "modifiers": [
+      "inverse"
+    ],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-02-15",
+      "days": 7,
+      "slot": 0,
+      "of": 5
+    }
+  },
+  {
+    "id": "summit-iono",
+    "version": 1,
+    "name": "Iono's Signal",
+    "blurb": "A Gen 9 electric exhibition against Iono: Terastallizing is not used.",
+    "series": "throwback",
+    "tint": "#f7f3c4",
+    "trainer": {
+      "id": "iono",
+      "name": "Iono",
+      "sprite": "iono",
+      "team": [
+        "pawmot",
+        "bellibolt",
+        "kilowattrel",
+        "miraidon",
+        "sandyshocks",
+        "ironhands"
+      ]
+    },
+    "location": {
+      "id": "levincia-gym",
+      "name": "Levincia Gym"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-11-01",
+      "days": 1,
+      "slot": 2,
+      "of": 8
     }
   },
   {
@@ -389,6 +2304,249 @@
     "schedule": {
       "kind": "daily",
       "from": "2026-12-15"
+    }
+  },
+  {
+    "id": "summit-iris",
+    "version": 3,
+    "name": "Dragons and friends",
+    "blurb": "Face Iris with a roster spanning all nine generations. Gen 9 singles, with Encore exhibition teams.",
+    "series": "trainer-of-the-week",
+    "tint": "#dcece7",
+    "trainer": {
+      "id": "iris",
+      "name": "Iris",
+      "sprite": "iris",
+      "team": [
+        "haxorus",
+        "hydreigon",
+        "excadrill",
+        "dragonite",
+        "lapras",
+        "garchomp"
+      ]
+    },
+    "location": {
+      "id": "unova-league",
+      "name": "Unova League"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-01-01"
+    }
+  },
+  {
+    "id": "summit-iris",
+    "version": 4,
+    "name": "Dragons and friends",
+    "blurb": "Face Iris with a roster spanning all nine generations. Gen 9 singles, with Encore exhibition teams.",
+    "series": "trainer-of-the-week",
+    "tint": "#dcece7",
+    "trainer": {
+      "id": "iris",
+      "name": "Iris",
+      "sprite": "iris",
+      "team": [
+        "haxorus",
+        "hydreigon",
+        "excadrill",
+        "dragonite",
+        "lapras",
+        "garchomp"
+      ]
+    },
+    "location": {
+      "id": "unova-league",
+      "name": "Unova League"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-02-01"
+    }
+  },
+  {
+    "id": "summit-iris",
+    "version": 5,
+    "name": "Dragons and friends",
+    "blurb": "Face Iris with a roster spanning all nine generations. Gen 9 singles, with Encore exhibition teams.",
+    "series": "trainer-of-the-week",
+    "tint": "#dcece7",
+    "trainer": {
+      "id": "iris",
+      "name": "Iris",
+      "sprite": "iris",
+      "team": [
+        "haxorus",
+        "hydreigon",
+        "excadrill",
+        "dragonite",
+        "lapras",
+        "garchomp"
+      ]
+    },
+    "location": {
+      "id": "unova-league",
+      "name": "Unova League"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-03-01"
+    }
+  },
+  {
+    "id": "summit-jasmine",
+    "version": 1,
+    "name": "Jasmine's Alloy",
+    "blurb": "A Gen 2 steel exhibition against Jasmine: split special stats, no abilities.",
+    "series": "throwback",
+    "tint": "#e0e6ea",
+    "trainer": {
+      "id": "jasmine",
+      "name": "Jasmine",
+      "sprite": "jasmine",
+      "team": [
+        "steelix",
+        "scizor",
+        "skarmory",
+        "forretress",
+        "magneton",
+        "ampharos"
+      ]
+    },
+    "location": {
+      "id": "olivine-gym",
+      "name": "Olivine Gym"
+    },
+    "ruleset": "gen2",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-04-12",
+      "days": 1,
+      "slot": 5,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-juan",
+    "version": 1,
+    "name": "Juan's Depth",
+    "blurb": "A Gen 3 water exhibition against Juan: abilities, items, and split special stats.",
+    "series": "throwback",
+    "tint": "#d4eaf4",
+    "trainer": {
+      "id": "juan",
+      "name": "Juan",
+      "sprite": "juan",
+      "team": [
+        "milotic",
+        "kingdra",
+        "swampert",
+        "gyarados",
+        "feraligatr",
+        "starmie"
+      ]
+    },
+    "location": {
+      "id": "sootopolis",
+      "name": "Sootopolis City"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-05-17",
+      "days": 1,
+      "slot": 7,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-kabu",
+    "version": 1,
+    "name": "Kabu's Forge",
+    "blurb": "A Gen 8 Fire exhibition against Kabu: Dynamax is not used.",
+    "series": "throwback",
+    "tint": "#f8dcc8",
+    "trainer": {
+      "id": "kabu",
+      "name": "Kabu",
+      "sprite": "kabu",
+      "team": [
+        "cinderace",
+        "centiskorch",
+        "coalossal",
+        "darmanitangalar",
+        "copperajah",
+        "perrserker"
+      ]
+    },
+    "location": {
+      "id": "motostoke-gym",
+      "name": "Motostoke Gym"
+    },
+    "ruleset": "gen8",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-10-04",
+      "days": 1,
+      "slot": 2,
+      "of": 10
+    }
+  },
+  {
+    "id": "summit-kalos",
+    "version": 1,
+    "name": "Kalos League",
+    "blurb": "Gen 6 rules against Diantha: every fully evolved Kalos Pokémon can appear.",
+    "series": "throwback",
+    "tint": "#d9e4f2",
+    "trainer": {
+      "id": "diantha-kalos",
+      "name": "Diantha",
+      "sprite": "diantha",
+      "team": [
+        "greninja",
+        "aegislash",
+        "talonflame",
+        "sylveon",
+        "dragalge",
+        "hawlucha"
+      ]
+    },
+    "location": {
+      "id": "kalos-league",
+      "name": "Kalos League"
+    },
+    "ruleset": "gen6",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2027-05-02",
+      "weekdays": [
+        0
+      ]
     }
   },
   {
@@ -563,6 +2721,219 @@
     }
   },
   {
+    "id": "summit-karen",
+    "version": 4,
+    "name": "Karen's Favourites",
+    "blurb": "An expanded rotation against Johto Elite Four trainer Karen, under Gen 3 rules.",
+    "series": "trainer-of-the-week",
+    "tint": null,
+    "trainer": {
+      "id": "karen",
+      "name": "Karen",
+      "sprite": "karen",
+      "team": [
+        "umbreon",
+        "gengar",
+        "houndoom",
+        "crobat",
+        "tyranitar",
+        "heracross"
+      ]
+    },
+    "location": {
+      "id": "indigo-plateau",
+      "name": "Indigo Plateau"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-02-01"
+    }
+  },
+  {
+    "id": "summit-katy",
+    "version": 1,
+    "name": "Katy's Shells",
+    "blurb": "A Gen 9 bug exhibition against Katy: Terastallizing is not used.",
+    "series": "throwback",
+    "tint": "#e4f0c8",
+    "trainer": {
+      "id": "katy",
+      "name": "Katy",
+      "sprite": "katy",
+      "team": [
+        "spidops",
+        "lokix",
+        "slitherwing",
+        "rabsca",
+        "grafaiai",
+        "bombirdier"
+      ]
+    },
+    "location": {
+      "id": "cortondo-gym",
+      "name": "Cortondo Gym"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-11-01",
+      "days": 1,
+      "slot": 0,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-kiawe",
+    "version": 1,
+    "name": "Kiawe's Wela",
+    "blurb": "A Gen 7 fire exhibition against Kiawe: Z-moves are not used.",
+    "series": "throwback",
+    "tint": "#f8d8cc",
+    "trainer": {
+      "id": "kiawe",
+      "name": "Kiawe",
+      "sprite": "kiawe",
+      "team": [
+        "turtonator",
+        "salazzle",
+        "blacephalon",
+        "marowakalola",
+        "incineroar",
+        "oricorio"
+      ]
+    },
+    "location": {
+      "id": "wela-trial",
+      "name": "Wela Volcano"
+    },
+    "ruleset": "gen7",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-09-06",
+      "days": 1,
+      "slot": 3,
+      "of": 11
+    }
+  },
+  {
+    "id": "summit-kofu",
+    "version": 1,
+    "name": "Kofu's Current",
+    "blurb": "A Gen 9 water exhibition against Kofu: Terastallizing is not used.",
+    "series": "throwback",
+    "tint": "#d4eef6",
+    "trainer": {
+      "id": "kofu",
+      "name": "Kofu",
+      "sprite": "kofu",
+      "team": [
+        "quaquaval",
+        "dondozo",
+        "palafin",
+        "walkingwake",
+        "veluza",
+        "taurospaldeaaqua"
+      ]
+    },
+    "location": {
+      "id": "cascarrafa-gym",
+      "name": "Cascarrafa Gym"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-11-01",
+      "days": 1,
+      "slot": 3,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-koga",
+    "version": 1,
+    "name": "Koga's Veil",
+    "blurb": "A Gen 1 poison exhibition against Koga: no abilities, no items, one Special stat.",
+    "series": "throwback",
+    "tint": "#eadcf0",
+    "trainer": {
+      "id": "koga",
+      "name": "Koga",
+      "sprite": "koga",
+      "team": [
+        "gengar",
+        "nidoking",
+        "nidoqueen",
+        "tentacruel",
+        "muk",
+        "weezing"
+      ]
+    },
+    "location": {
+      "id": "fuchsia-gym",
+      "name": "Fuchsia Gym"
+    },
+    "ruleset": "gen1",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2027-03-01",
+      "weekdays": [
+        5
+      ]
+    }
+  },
+  {
+    "id": "summit-korrina",
+    "version": 1,
+    "name": "Korrina's Stance",
+    "blurb": "A Gen 6 fighting exhibition against Korrina: Fairy is a type, and each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#f0d4c8",
+    "trainer": {
+      "id": "korrina",
+      "name": "Korrina",
+      "sprite": "korrina",
+      "team": [
+        "hawlucha",
+        "pangoro",
+        "chesnaught",
+        "malamar",
+        "diggersby",
+        "barbaracle"
+      ]
+    },
+    "location": {
+      "id": "shalour-gym",
+      "name": "Shalour Gym"
+    },
+    "ruleset": "gen6",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-08-09",
+      "days": 1,
+      "slot": 2,
+      "of": 8
+    }
+  },
+  {
     "id": "summit-kukui",
     "version": 1,
     "name": "Island exhibition",
@@ -626,6 +2997,141 @@
     "schedule": {
       "kind": "daily",
       "from": "2026-12-15"
+    }
+  },
+  {
+    "id": "summit-kukui",
+    "version": 3,
+    "name": "Island exhibition",
+    "blurb": "Face Professor Kukui with a roster spanning all nine generations. Gen 9 singles, with Encore exhibition teams.",
+    "series": "event",
+    "tint": "#dcece7",
+    "trainer": {
+      "id": "kukui",
+      "name": "Professor Kukui",
+      "sprite": "kukui",
+      "team": [
+        "lycanroc",
+        "decidueye",
+        "incineroar",
+        "primarina",
+        "snorlax",
+        "lucario"
+      ]
+    },
+    "location": {
+      "id": "alola-league",
+      "name": "Alola League"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-01-01"
+    }
+  },
+  {
+    "id": "summit-kukui",
+    "version": 4,
+    "name": "Island exhibition",
+    "blurb": "Face Professor Kukui with a roster spanning all nine generations. Gen 9 singles, with Encore exhibition teams.",
+    "series": "event",
+    "tint": "#dcece7",
+    "trainer": {
+      "id": "kukui",
+      "name": "Professor Kukui",
+      "sprite": "kukui",
+      "team": [
+        "lycanroc",
+        "decidueye",
+        "incineroar",
+        "primarina",
+        "snorlax",
+        "lucario"
+      ]
+    },
+    "location": {
+      "id": "alola-league",
+      "name": "Alola League"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-02-01"
+    }
+  },
+  {
+    "id": "summit-kukui",
+    "version": 5,
+    "name": "Island exhibition",
+    "blurb": "Face Professor Kukui with a roster spanning all nine generations. Gen 9 singles, with Encore exhibition teams.",
+    "series": "event",
+    "tint": "#dcece7",
+    "trainer": {
+      "id": "kukui",
+      "name": "Professor Kukui",
+      "sprite": "kukui",
+      "team": [
+        "lycanroc",
+        "decidueye",
+        "incineroar",
+        "primarina",
+        "snorlax",
+        "lucario"
+      ]
+    },
+    "location": {
+      "id": "alola-league",
+      "name": "Alola League"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-03-01"
+    }
+  },
+  {
+    "id": "summit-lana",
+    "version": 1,
+    "name": "Lana's Brook",
+    "blurb": "A Gen 7 water exhibition against Lana: Z-moves are not used.",
+    "series": "throwback",
+    "tint": "#d4e8f4",
+    "trainer": {
+      "id": "lana",
+      "name": "Lana",
+      "sprite": "lana",
+      "team": [
+        "wishiwashi",
+        "araquanid",
+        "golisopod",
+        "primarina",
+        "bruxish",
+        "toxapex"
+      ]
+    },
+    "location": {
+      "id": "brooklet-trial",
+      "name": "Brooklet"
+    },
+    "ruleset": "gen7",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-09-06",
+      "days": 1,
+      "slot": 2,
+      "of": 11
     }
   },
   {
@@ -665,6 +3171,150 @@
     }
   },
   {
+    "id": "summit-lance",
+    "version": 2,
+    "name": "Lance at Dragon's Den",
+    "blurb": "Trainer of the week: six drawn by role against Lance and his dragons.",
+    "series": "trainer-of-the-week",
+    "tint": "#dceefa",
+    "trainer": {
+      "id": "lance",
+      "name": "Lance",
+      "sprite": "lance-gen3",
+      "team": [
+        "dragonite",
+        "gyarados",
+        "aerodactyl",
+        "kingdra",
+        "flygon",
+        "salamence"
+      ]
+    },
+    "location": {
+      "id": "dragons-den",
+      "name": "Dragon's Den"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2026-12-28",
+      "days": 7,
+      "slot": 0,
+      "of": 4
+    }
+  },
+  {
+    "id": "summit-lance",
+    "version": 3,
+    "name": "Lance at Dragon's Den",
+    "blurb": "Trainer of the week: six drawn by role against Lance and his dragons.",
+    "series": "trainer-of-the-week",
+    "tint": "#dceefa",
+    "trainer": {
+      "id": "lance",
+      "name": "Lance",
+      "sprite": "lance-gen3",
+      "team": [
+        "dragonite",
+        "gyarados",
+        "aerodactyl",
+        "kingdra",
+        "flygon",
+        "salamence"
+      ]
+    },
+    "location": {
+      "id": "dragons-den",
+      "name": "Dragon's Den"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-01-25",
+      "days": 7,
+      "slot": 0,
+      "of": 4
+    }
+  },
+  {
+    "id": "summit-larry",
+    "version": 1,
+    "name": "Larry's Shift",
+    "blurb": "A Gen 9 normal exhibition against Larry: Terastallizing is not used.",
+    "series": "throwback",
+    "tint": "#f4efe2",
+    "trainer": {
+      "id": "larry",
+      "name": "Larry",
+      "sprite": "larry",
+      "team": [
+        "dudunsparce",
+        "oinkologne",
+        "maushold",
+        "squawkabilly",
+        "cyclizar",
+        "ursalunabloodmoon"
+      ]
+    },
+    "location": {
+      "id": "medali-gym",
+      "name": "Medali Gym"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-11-01",
+      "days": 1,
+      "slot": 4,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-lenora",
+    "version": 1,
+    "name": "Lenora's Archive",
+    "blurb": "A Gen 5 normal exhibition against Lenora: abilities, items, and hidden abilities where the pool uses them.",
+    "series": "throwback",
+    "tint": "#e8e2d6",
+    "trainer": {
+      "id": "lenora",
+      "name": "Lenora",
+      "sprite": "lenora",
+      "team": [
+        "watchog",
+        "stoutland",
+        "audino",
+        "bouffalant",
+        "cinccino",
+        "braviary"
+      ]
+    },
+    "location": {
+      "id": "nacrene-gym",
+      "name": "Nacrene Gym"
+    },
+    "ruleset": "gen5",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-07-12",
+      "days": 1,
+      "slot": 3,
+      "of": 10
+    }
+  },
+  {
     "id": "summit-leon",
     "version": 1,
     "name": "Stadium draft",
@@ -728,6 +3378,105 @@
     "schedule": {
       "kind": "daily",
       "from": "2026-12-15"
+    }
+  },
+  {
+    "id": "summit-leon",
+    "version": 3,
+    "name": "Stadium draft",
+    "blurb": "Face Leon with a roster spanning all nine generations. Gen 9 singles, with Encore exhibition teams.",
+    "series": "draft",
+    "tint": "#dcece7",
+    "trainer": {
+      "id": "leon",
+      "name": "Leon",
+      "sprite": "leon",
+      "team": [
+        "charizard",
+        "dragapult",
+        "rillaboom",
+        "cinderace",
+        "inteleon",
+        "corviknight"
+      ]
+    },
+    "location": {
+      "id": "wyndon-stadium",
+      "name": "Wyndon Stadium"
+    },
+    "ruleset": "gen9",
+    "strategy": "draft",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-01-01"
+    }
+  },
+  {
+    "id": "summit-leon",
+    "version": 4,
+    "name": "Stadium draft",
+    "blurb": "Face Leon with a roster spanning all nine generations. Gen 9 singles, with Encore exhibition teams.",
+    "series": "draft",
+    "tint": "#dcece7",
+    "trainer": {
+      "id": "leon",
+      "name": "Leon",
+      "sprite": "leon",
+      "team": [
+        "charizard",
+        "dragapult",
+        "rillaboom",
+        "cinderace",
+        "inteleon",
+        "corviknight"
+      ]
+    },
+    "location": {
+      "id": "wyndon-stadium",
+      "name": "Wyndon Stadium"
+    },
+    "ruleset": "gen9",
+    "strategy": "draft",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-02-01"
+    }
+  },
+  {
+    "id": "summit-leon",
+    "version": 5,
+    "name": "Stadium draft",
+    "blurb": "Face Leon with a roster spanning all nine generations. Gen 9 singles, with Encore exhibition teams.",
+    "series": "draft",
+    "tint": "#dcece7",
+    "trainer": {
+      "id": "leon",
+      "name": "Leon",
+      "sprite": "leon",
+      "team": [
+        "charizard",
+        "dragapult",
+        "rillaboom",
+        "cinderace",
+        "inteleon",
+        "corviknight"
+      ]
+    },
+    "location": {
+      "id": "wyndon-stadium",
+      "name": "Wyndon Stadium"
+    },
+    "ruleset": "gen9",
+    "strategy": "draft",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-03-01"
     }
   },
   {
@@ -767,6 +3516,294 @@
     }
   },
   {
+    "id": "summit-little-cup",
+    "version": 2,
+    "name": "Little Cup on Route 30",
+    "blurb": "Weekly twist: level 5 Pokémon that have not evolved yet, against a youngster who means it.",
+    "series": "weekly-twist",
+    "tint": "#fff5c9",
+    "trainer": {
+      "id": "joey",
+      "name": "Youngster Joey",
+      "sprite": "youngster-gen3",
+      "team": [
+        "snubbull",
+        "gastly",
+        "elekid",
+        "chinchou",
+        "larvitar",
+        "charmander"
+      ]
+    },
+    "location": {
+      "id": "route-30",
+      "name": "Route 30"
+    },
+    "ruleset": "gen3",
+    "strategy": "random-n",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-01-11",
+      "days": 7,
+      "slot": 1,
+      "of": 5
+    }
+  },
+  {
+    "id": "summit-ltsurge",
+    "version": 1,
+    "name": "Surge's Grid",
+    "blurb": "A Gen 1 electric exhibition against Lt. Surge: no abilities, no items, one Special stat.",
+    "series": "throwback",
+    "tint": "#f6efc4",
+    "trainer": {
+      "id": "ltsurge",
+      "name": "Lt. Surge",
+      "sprite": "ltsurge",
+      "team": [
+        "jolteon",
+        "zapdos",
+        "electabuzz",
+        "raichu",
+        "electrode",
+        "magneton"
+      ]
+    },
+    "location": {
+      "id": "vermilion-gym",
+      "name": "Vermilion Gym"
+    },
+    "ruleset": "gen1",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2027-03-01",
+      "weekdays": [
+        3
+      ]
+    }
+  },
+  {
+    "id": "summit-mallow",
+    "version": 1,
+    "name": "Mallow's Canopy",
+    "blurb": "A Gen 7 grass exhibition against Mallow: Z-moves are not used.",
+    "series": "throwback",
+    "tint": "#d8ecd8",
+    "trainer": {
+      "id": "mallow",
+      "name": "Mallow",
+      "sprite": "mallow",
+      "team": [
+        "lurantis",
+        "tsareena",
+        "decidueye",
+        "tapubulu",
+        "shiinotic",
+        "exeggutoralola"
+      ]
+    },
+    "location": {
+      "id": "lush-trial",
+      "name": "Lush Jungle"
+    },
+    "ruleset": "gen7",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-09-06",
+      "days": 1,
+      "slot": 4,
+      "of": 11
+    }
+  },
+  {
+    "id": "summit-maylene",
+    "version": 1,
+    "name": "Maylene's Form",
+    "blurb": "A Gen 4 fighting exhibition against Maylene: each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#f4d8c8",
+    "trainer": {
+      "id": "maylene",
+      "name": "Maylene",
+      "sprite": "maylene",
+      "team": [
+        "lucario",
+        "infernape",
+        "blaziken",
+        "breloom",
+        "staraptor",
+        "scizor"
+      ]
+    },
+    "location": {
+      "id": "veilstone-gym",
+      "name": "Veilstone Gym"
+    },
+    "ruleset": "gen4",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-06-14",
+      "days": 1,
+      "slot": 2,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-melony",
+    "version": 1,
+    "name": "Melony's Rink",
+    "blurb": "A Gen 8 Ice exhibition against Melony: Dynamax is not used.",
+    "series": "throwback",
+    "tint": "#d8eef6",
+    "trainer": {
+      "id": "melony",
+      "name": "Melony",
+      "sprite": "melony",
+      "team": [
+        "frosmoth",
+        "glastrier",
+        "darmanitangalar",
+        "eiscue",
+        "mrrime",
+        "arctovish"
+      ]
+    },
+    "location": {
+      "id": "circhester-gym",
+      "name": "Circhester Gym"
+    },
+    "ruleset": "gen8",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-10-04",
+      "days": 1,
+      "slot": 7,
+      "of": 10
+    }
+  },
+  {
+    "id": "summit-milo",
+    "version": 1,
+    "name": "Milo's Pitch",
+    "blurb": "A Gen 8 Grass exhibition against Milo: Dynamax is not used.",
+    "series": "throwback",
+    "tint": "#d7efd4",
+    "trainer": {
+      "id": "milo",
+      "name": "Milo",
+      "sprite": "milo",
+      "team": [
+        "eldegoss",
+        "rillaboom",
+        "appletun",
+        "flapple",
+        "calyrex",
+        "zarude"
+      ]
+    },
+    "location": {
+      "id": "turffield-gym",
+      "name": "Turffield Gym"
+    },
+    "ruleset": "gen8",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-10-04",
+      "days": 1,
+      "slot": 0,
+      "of": 10
+    }
+  },
+  {
+    "id": "summit-mina",
+    "version": 1,
+    "name": "Mina's Pigment",
+    "blurb": "A Gen 7 fairy exhibition against Mina: Z-moves are not used.",
+    "series": "throwback",
+    "tint": "#f6dcec",
+    "trainer": {
+      "id": "mina",
+      "name": "Mina",
+      "sprite": "mina",
+      "team": [
+        "ribombee",
+        "comfey",
+        "tapufini",
+        "tapulele",
+        "magearna",
+        "ninetalesalola"
+      ]
+    },
+    "location": {
+      "id": "seafolk-trial",
+      "name": "Seafolk"
+    },
+    "ruleset": "gen7",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-09-06",
+      "days": 1,
+      "slot": 9,
+      "of": 11
+    }
+  },
+  {
+    "id": "summit-misty",
+    "version": 1,
+    "name": "Misty's Tide",
+    "blurb": "A Gen 1 water exhibition against Misty: no abilities, no items, one Special stat.",
+    "series": "throwback",
+    "tint": "#d4eaf4",
+    "trainer": {
+      "id": "misty",
+      "name": "Misty",
+      "sprite": "misty",
+      "team": [
+        "blastoise",
+        "vaporeon",
+        "lapras",
+        "tentacruel",
+        "gyarados",
+        "starmie"
+      ]
+    },
+    "location": {
+      "id": "cerulean-gym",
+      "name": "Cerulean Gym"
+    },
+    "ruleset": "gen1",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2027-03-01",
+      "weekdays": [
+        2
+      ]
+    }
+  },
+  {
     "id": "summit-monotype",
     "version": 1,
     "name": "Red's Water Week",
@@ -800,6 +3837,186 @@
       "days": 7,
       "slot": 2,
       "of": 5
+    }
+  },
+  {
+    "id": "summit-monotype",
+    "version": 2,
+    "name": "Red's Water Week",
+    "blurb": "Weekly twist: six Water types against Red.",
+    "series": "weekly-twist",
+    "tint": "#d6ecfb",
+    "trainer": {
+      "id": "red",
+      "name": "Red",
+      "sprite": "red-gen3",
+      "team": [
+        "pikachu",
+        "espeon",
+        "snorlax",
+        "venusaur",
+        "charizard",
+        "blastoise"
+      ]
+    },
+    "location": {
+      "id": "mt-silver",
+      "name": "Mt. Silver"
+    },
+    "ruleset": "gen3",
+    "strategy": "themed",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-01-11",
+      "days": 7,
+      "slot": 2,
+      "of": 5
+    }
+  },
+  {
+    "id": "summit-monotype",
+    "version": 3,
+    "name": "Red's Water Week",
+    "blurb": "Weekly twist: six Water types against Red.",
+    "series": "weekly-twist",
+    "tint": "#d6ecfb",
+    "trainer": {
+      "id": "red",
+      "name": "Red",
+      "sprite": "red-gen3",
+      "team": [
+        "pikachu",
+        "espeon",
+        "snorlax",
+        "venusaur",
+        "charizard",
+        "blastoise"
+      ]
+    },
+    "location": {
+      "id": "mt-silver",
+      "name": "Mt. Silver"
+    },
+    "ruleset": "gen3",
+    "strategy": "themed",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-02-15",
+      "days": 7,
+      "slot": 2,
+      "of": 5
+    }
+  },
+  {
+    "id": "summit-morty",
+    "version": 1,
+    "name": "Morty's Veil",
+    "blurb": "A Gen 2 ghost exhibition against Morty: split special stats, no abilities.",
+    "series": "throwback",
+    "tint": "#e6d8f0",
+    "trainer": {
+      "id": "morty",
+      "name": "Morty",
+      "sprite": "morty",
+      "team": [
+        "gengar",
+        "misdreavus",
+        "umbreon",
+        "crobat",
+        "houndoom",
+        "alakazam"
+      ]
+    },
+    "location": {
+      "id": "ecruteak-gym",
+      "name": "Ecruteak Gym"
+    },
+    "ruleset": "gen2",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-04-12",
+      "days": 1,
+      "slot": 3,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-mythical",
+    "version": 1,
+    "name": "Mythical guests",
+    "blurb": "A weekly Gen 9 exhibition. Your six are drawn from a small mythical roster.",
+    "series": "event",
+    "tint": "#efe6f4",
+    "trainer": {
+      "id": "leon",
+      "name": "Leon",
+      "sprite": "leon",
+      "team": [
+        "charizard",
+        "dragapult",
+        "rillaboom",
+        "cinderace",
+        "inteleon",
+        "corviknight"
+      ]
+    },
+    "location": {
+      "id": "wyndon-stadium",
+      "name": "Wyndon Stadium"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2027-03-07",
+      "weekdays": [
+        0
+      ]
+    }
+  },
+  {
+    "id": "summit-nanu",
+    "version": 1,
+    "name": "Nanu's Beat",
+    "blurb": "A Gen 7 dark exhibition against Nanu: Z-moves are not used.",
+    "series": "throwback",
+    "tint": "#dcd8e6",
+    "trainer": {
+      "id": "nanu",
+      "name": "Nanu",
+      "sprite": "nanu",
+      "team": [
+        "mukalola",
+        "guzzlord",
+        "raticatealola",
+        "persianalola",
+        "incineroar",
+        "dhelmise"
+      ]
+    },
+    "location": {
+      "id": "po-town",
+      "name": "Po Town"
+    },
+    "ruleset": "gen7",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-09-06",
+      "days": 1,
+      "slot": 8,
+      "of": 11
     }
   },
   {
@@ -869,6 +4086,465 @@
     }
   },
   {
+    "id": "summit-nemona",
+    "version": 3,
+    "name": "One more battle",
+    "blurb": "Face Nemona with a roster spanning all nine generations. Gen 9 singles, with Encore exhibition teams.",
+    "series": "classic",
+    "tint": "#dcece7",
+    "trainer": {
+      "id": "nemona",
+      "name": "Nemona",
+      "sprite": "nemona-s",
+      "team": [
+        "pawmot",
+        "meowscarada",
+        "skeledirge",
+        "quaquaval",
+        "goodra",
+        "lycanroc"
+      ]
+    },
+    "location": {
+      "id": "mesagoza",
+      "name": "Mesagoza"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-01-01"
+    }
+  },
+  {
+    "id": "summit-nemona",
+    "version": 4,
+    "name": "One more battle",
+    "blurb": "Face Nemona with a roster spanning all nine generations. Gen 9 singles, with Encore exhibition teams.",
+    "series": "classic",
+    "tint": "#dcece7",
+    "trainer": {
+      "id": "nemona",
+      "name": "Nemona",
+      "sprite": "nemona-s",
+      "team": [
+        "pawmot",
+        "meowscarada",
+        "skeledirge",
+        "quaquaval",
+        "goodra",
+        "lycanroc"
+      ]
+    },
+    "location": {
+      "id": "mesagoza",
+      "name": "Mesagoza"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-02-01"
+    }
+  },
+  {
+    "id": "summit-nemona",
+    "version": 5,
+    "name": "One more battle",
+    "blurb": "Face Nemona with a roster spanning all nine generations. Gen 9 singles, with Encore exhibition teams.",
+    "series": "classic",
+    "tint": "#dcece7",
+    "trainer": {
+      "id": "nemona",
+      "name": "Nemona",
+      "sprite": "nemona-s",
+      "team": [
+        "pawmot",
+        "meowscarada",
+        "skeledirge",
+        "quaquaval",
+        "goodra",
+        "lycanroc"
+      ]
+    },
+    "location": {
+      "id": "mesagoza",
+      "name": "Mesagoza"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-03-01"
+    }
+  },
+  {
+    "id": "summit-nessa",
+    "version": 1,
+    "name": "Nessa's Harbour",
+    "blurb": "A Gen 8 Water exhibition against Nessa: Dynamax is not used.",
+    "series": "throwback",
+    "tint": "#d4e7f6",
+    "trainer": {
+      "id": "nessa",
+      "name": "Nessa",
+      "sprite": "nessa",
+      "team": [
+        "drednaw",
+        "inteleon",
+        "barraskewda",
+        "dracovish",
+        "cramorant",
+        "urshifurapidstrike"
+      ]
+    },
+    "location": {
+      "id": "hulbury-gym",
+      "name": "Hulbury Gym"
+    },
+    "ruleset": "gen8",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-10-04",
+      "days": 1,
+      "slot": 1,
+      "of": 10
+    }
+  },
+  {
+    "id": "summit-norman",
+    "version": 1,
+    "name": "Norman's Pace",
+    "blurb": "A Gen 3 normal exhibition against Norman: abilities, items, and split special stats.",
+    "series": "throwback",
+    "tint": "#f3ead8",
+    "trainer": {
+      "id": "norman",
+      "name": "Norman",
+      "sprite": "norman",
+      "team": [
+        "snorlax",
+        "tauros",
+        "ursaring",
+        "granbull",
+        "pidgeot",
+        "stantler"
+      ]
+    },
+    "location": {
+      "id": "petalburg-gym",
+      "name": "Petalburg Gym"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-05-17",
+      "days": 1,
+      "slot": 4,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-olivia",
+    "version": 1,
+    "name": "Olivia's Ruin",
+    "blurb": "A Gen 7 rock exhibition against Olivia: Z-moves are not used.",
+    "series": "throwback",
+    "tint": "#e6e0d4",
+    "trainer": {
+      "id": "olivia",
+      "name": "Olivia",
+      "sprite": "olivia",
+      "team": [
+        "lycanroc",
+        "golemalola",
+        "minior",
+        "nihilego",
+        "stakataka",
+        "palossand"
+      ]
+    },
+    "location": {
+      "id": "ruins-trial",
+      "name": "Ruins"
+    },
+    "ruleset": "gen7",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-09-06",
+      "days": 1,
+      "slot": 5,
+      "of": 11
+    }
+  },
+  {
+    "id": "summit-olympia",
+    "version": 1,
+    "name": "Olympia's Gaze",
+    "blurb": "A Gen 6 psychic exhibition against Olympia: Fairy is a type, and each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#e4d8f4",
+    "trainer": {
+      "id": "olympia",
+      "name": "Olympia",
+      "sprite": "olympia",
+      "team": [
+        "meowstic",
+        "hoopa",
+        "delphox",
+        "malamar",
+        "aromatisse",
+        "xerneas"
+      ]
+    },
+    "location": {
+      "id": "anistar-gym",
+      "name": "Anistar Gym"
+    },
+    "ruleset": "gen6",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-08-09",
+      "days": 1,
+      "slot": 6,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-opal",
+    "version": 1,
+    "name": "Opal's Gleam",
+    "blurb": "A Gen 8 Fairy exhibition against Opal: Dynamax is not used.",
+    "series": "throwback",
+    "tint": "#f8d8ee",
+    "trainer": {
+      "id": "opal",
+      "name": "Opal",
+      "sprite": "opal",
+      "team": [
+        "alcremie",
+        "hatterene",
+        "zacian",
+        "grimmsnarl",
+        "weezinggalar",
+        "rapidashgalar"
+      ]
+    },
+    "location": {
+      "id": "ballonlea-gym",
+      "name": "Ballonlea Gym"
+    },
+    "ruleset": "gen8",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-10-04",
+      "days": 1,
+      "slot": 5,
+      "of": 10
+    }
+  },
+  {
+    "id": "summit-paldea",
+    "version": 1,
+    "name": "Paldea League",
+    "blurb": "Gen 9 rules against Geeta: every fully evolved Paldea Pokémon can appear.",
+    "series": "throwback",
+    "tint": "#f3e6cf",
+    "trainer": {
+      "id": "geeta-paldea",
+      "name": "Geeta",
+      "sprite": "geeta",
+      "team": [
+        "meowscarada",
+        "skeledirge",
+        "quaquaval",
+        "kingambit",
+        "gholdengo",
+        "fluttermane"
+      ]
+    },
+    "location": {
+      "id": "mesagoza",
+      "name": "Mesagoza"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2027-08-05",
+      "weekdays": [
+        4
+      ]
+    }
+  },
+  {
+    "id": "summit-piers",
+    "version": 1,
+    "name": "Piers's Alley",
+    "blurb": "A Gen 8 Dark exhibition against Piers: Dynamax is not used.",
+    "series": "throwback",
+    "tint": "#dcd6ea",
+    "trainer": {
+      "id": "piers",
+      "name": "Piers",
+      "sprite": "piers",
+      "team": [
+        "obstagoon",
+        "grimmsnarl",
+        "thievul",
+        "moltresgalar",
+        "morpeko",
+        "zarude"
+      ]
+    },
+    "location": {
+      "id": "spikemuth-gym",
+      "name": "Spikemuth Gym"
+    },
+    "ruleset": "gen8",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-10-04",
+      "days": 1,
+      "slot": 8,
+      "of": 10
+    }
+  },
+  {
+    "id": "summit-pryce",
+    "version": 1,
+    "name": "Pryce's Frost",
+    "blurb": "A Gen 2 ice exhibition against Pryce: split special stats, no abilities.",
+    "series": "throwback",
+    "tint": "#d8e8f4",
+    "trainer": {
+      "id": "pryce",
+      "name": "Pryce",
+      "sprite": "pryce",
+      "team": [
+        "piloswine",
+        "lapras",
+        "jynx",
+        "blastoise",
+        "feraligatr",
+        "quagsire"
+      ]
+    },
+    "location": {
+      "id": "mahogany-gym",
+      "name": "Mahogany Gym"
+    },
+    "ruleset": "gen2",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-04-12",
+      "days": 1,
+      "slot": 6,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-raihan",
+    "version": 1,
+    "name": "Raihan's Vault",
+    "blurb": "A Gen 8 Dragon exhibition against Raihan: Dynamax is not used.",
+    "series": "throwback",
+    "tint": "#d6e4f4",
+    "trainer": {
+      "id": "raihan",
+      "name": "Raihan",
+      "sprite": "raihan",
+      "team": [
+        "dragapult",
+        "duraludon",
+        "dracovish",
+        "dracozolt",
+        "regidrago",
+        "flapple"
+      ]
+    },
+    "location": {
+      "id": "hammerlocke-gym",
+      "name": "Hammerlocke Gym"
+    },
+    "ruleset": "gen8",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-10-04",
+      "days": 1,
+      "slot": 9,
+      "of": 10
+    }
+  },
+  {
+    "id": "summit-ramos",
+    "version": 1,
+    "name": "Ramos's Canopy",
+    "blurb": "A Gen 6 grass exhibition against Ramos: Fairy is a type, and each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#d8ecc8",
+    "trainer": {
+      "id": "ramos",
+      "name": "Ramos",
+      "sprite": "ramos",
+      "team": [
+        "gogoat",
+        "chesnaught",
+        "gourgeist",
+        "trevenant",
+        "florges",
+        "slurpuff"
+      ]
+    },
+    "location": {
+      "id": "coumarine-gym",
+      "name": "Coumarine Gym"
+    },
+    "ruleset": "gen6",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-08-09",
+      "days": 1,
+      "slot": 3,
+      "of": 8
+    }
+  },
+  {
     "id": "summit-random",
     "version": 1,
     "name": "Red's Wildcard",
@@ -904,6 +4580,298 @@
       "days": 7,
       "slot": 3,
       "of": 5
+    }
+  },
+  {
+    "id": "summit-random",
+    "version": 2,
+    "name": "Red's Wildcard",
+    "blurb": "Weekly twist: Red leaves his usual team at home and brings six random Pokémon too.",
+    "series": "weekly-twist",
+    "tint": "#f6e3f0",
+    "trainer": {
+      "id": "red",
+      "name": "Red",
+      "sprite": "red-gen3",
+      "team": [
+        "pikachu",
+        "espeon",
+        "snorlax",
+        "venusaur",
+        "charizard",
+        "blastoise"
+      ]
+    },
+    "location": {
+      "id": "mt-silver",
+      "name": "Mt. Silver"
+    },
+    "ruleset": "gen3",
+    "strategy": "random-n",
+    "teamSize": 6,
+    "modifiers": [
+      "randomFoe"
+    ],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-01-11",
+      "days": 7,
+      "slot": 3,
+      "of": 5
+    }
+  },
+  {
+    "id": "summit-random",
+    "version": 3,
+    "name": "Red's Wildcard",
+    "blurb": "Weekly twist: Red leaves his usual team at home and brings six random Pokémon too.",
+    "series": "weekly-twist",
+    "tint": "#f6e3f0",
+    "trainer": {
+      "id": "red",
+      "name": "Red",
+      "sprite": "red-gen3",
+      "team": [
+        "pikachu",
+        "espeon",
+        "snorlax",
+        "venusaur",
+        "charizard",
+        "blastoise"
+      ]
+    },
+    "location": {
+      "id": "mt-silver",
+      "name": "Mt. Silver"
+    },
+    "ruleset": "gen3",
+    "strategy": "random-n",
+    "teamSize": 6,
+    "modifiers": [
+      "randomFoe"
+    ],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-02-15",
+      "days": 7,
+      "slot": 3,
+      "of": 5
+    }
+  },
+  {
+    "id": "summit-roark",
+    "version": 1,
+    "name": "Roark's Ore",
+    "blurb": "A Gen 4 rock exhibition against Roark: each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#e6e0d4",
+    "trainer": {
+      "id": "roark",
+      "name": "Roark",
+      "sprite": "roark",
+      "team": [
+        "aerodactyl",
+        "regirock",
+        "tyranitar",
+        "hippowdon",
+        "garchomp",
+        "flygon"
+      ]
+    },
+    "location": {
+      "id": "oreburgh-gym",
+      "name": "Oreburgh Gym"
+    },
+    "ruleset": "gen4",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-06-14",
+      "days": 1,
+      "slot": 0,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-roxanne",
+    "version": 1,
+    "name": "Roxanne's Quarry",
+    "blurb": "A Gen 3 rock exhibition against Roxanne: abilities, items, and split special stats.",
+    "series": "throwback",
+    "tint": "#e6e0d4",
+    "trainer": {
+      "id": "roxanne",
+      "name": "Roxanne",
+      "sprite": "roxanne",
+      "team": [
+        "aerodactyl",
+        "rhydon",
+        "golem",
+        "aggron",
+        "regirock",
+        "sudowoodo"
+      ]
+    },
+    "location": {
+      "id": "rustboro-gym",
+      "name": "Rustboro Gym"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-05-17",
+      "days": 1,
+      "slot": 0,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-ryme",
+    "version": 1,
+    "name": "Ryme's Echo",
+    "blurb": "A Gen 9 ghost exhibition against Ryme: Terastallizing is not used.",
+    "series": "throwback",
+    "tint": "#ebe4f4",
+    "trainer": {
+      "id": "ryme",
+      "name": "Ryme",
+      "sprite": "ryme",
+      "team": [
+        "houndstone",
+        "gholdengo",
+        "ceruledge",
+        "pecharunt",
+        "brambleghast",
+        "sinistcha"
+      ]
+    },
+    "location": {
+      "id": "montenevera-gym",
+      "name": "Montenevera Gym"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-11-01",
+      "days": 1,
+      "slot": 5,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-sabrina",
+    "version": 1,
+    "name": "Sabrina's Focus",
+    "blurb": "A Gen 1 psychic exhibition against Sabrina: no abilities, no items, one Special stat.",
+    "series": "throwback",
+    "tint": "#f0dce8",
+    "trainer": {
+      "id": "sabrina",
+      "name": "Sabrina",
+      "sprite": "sabrina",
+      "team": [
+        "alakazam",
+        "hypno",
+        "jynx",
+        "slowbro",
+        "starmie",
+        "exeggutor"
+      ]
+    },
+    "location": {
+      "id": "saffron-gym",
+      "name": "Saffron Gym"
+    },
+    "ruleset": "gen1",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2027-03-01",
+      "weekdays": [
+        6
+      ]
+    }
+  },
+  {
+    "id": "summit-sabrina",
+    "version": 2,
+    "name": "Sabrina's Focus",
+    "blurb": "A Gen 1 psychic exhibition against Sabrina: no abilities, no items, one Special stat.",
+    "series": "throwback",
+    "tint": "#f0dce8",
+    "trainer": {
+      "id": "sabrina",
+      "name": "Sabrina",
+      "sprite": "sabrina",
+      "team": [
+        "slowbro",
+        "alakazam",
+        "hypno",
+        "jynx",
+        "starmie",
+        "exeggutor"
+      ]
+    },
+    "location": {
+      "id": "saffron-gym",
+      "name": "Saffron Gym"
+    },
+    "ruleset": "gen1",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2027-03-02",
+      "weekdays": [
+        6
+      ]
+    }
+  },
+  {
+    "id": "summit-sabrina",
+    "version": 3,
+    "name": "Sabrina's Focus",
+    "blurb": "A Gen 1 psychic exhibition against Sabrina: no abilities, no items, one Special stat.",
+    "series": "throwback",
+    "tint": "#f0dce8",
+    "trainer": {
+      "id": "sabrina",
+      "name": "Sabrina",
+      "sprite": "sabrina",
+      "team": [
+        "slowbro",
+        "alakazam",
+        "hypno",
+        "jynx",
+        "starmie",
+        "exeggutor"
+      ]
+    },
+    "location": {
+      "id": "saffron-gym",
+      "name": "Saffron Gym"
+    },
+    "ruleset": "gen1",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2027-03-03",
+      "weekdays": [
+        6
+      ]
     }
   },
   {
@@ -979,6 +4947,150 @@
     }
   },
   {
+    "id": "summit-sinnoh",
+    "version": 3,
+    "name": "Sinnoh League",
+    "blurb": "Gen 4 rules against Cynthia: every move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#ebe2f6",
+    "trainer": {
+      "id": "cynthia",
+      "name": "Cynthia",
+      "sprite": "cynthia-gen4",
+      "team": [
+        "spiritomb",
+        "roserade",
+        "togekiss",
+        "lucario",
+        "milotic",
+        "garchomp"
+      ]
+    },
+    "location": {
+      "id": "sinnoh-league",
+      "name": "Sinnoh League"
+    },
+    "ruleset": "gen4",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2027-01-01",
+      "weekdays": [
+        2
+      ]
+    }
+  },
+  {
+    "id": "summit-sinnoh",
+    "version": 4,
+    "name": "Sinnoh League",
+    "blurb": "Gen 4 rules against Cynthia: every move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#ebe2f6",
+    "trainer": {
+      "id": "cynthia",
+      "name": "Cynthia",
+      "sprite": "cynthia-gen4",
+      "team": [
+        "spiritomb",
+        "roserade",
+        "togekiss",
+        "lucario",
+        "milotic",
+        "garchomp"
+      ]
+    },
+    "location": {
+      "id": "sinnoh-league",
+      "name": "Sinnoh League"
+    },
+    "ruleset": "gen4",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2027-02-01",
+      "weekdays": [
+        2
+      ]
+    }
+  },
+  {
+    "id": "summit-skyla",
+    "version": 1,
+    "name": "Skyla's Runway",
+    "blurb": "A Gen 5 flying exhibition against Skyla: abilities, items, and hidden abilities where the pool uses them.",
+    "series": "throwback",
+    "tint": "#d6e8f6",
+    "trainer": {
+      "id": "skyla",
+      "name": "Skyla",
+      "sprite": "skyla",
+      "team": [
+        "unfezant",
+        "swanna",
+        "sigilyph",
+        "archeops",
+        "mandibuzz",
+        "tornadus"
+      ]
+    },
+    "location": {
+      "id": "mistralton-gym",
+      "name": "Mistralton Gym"
+    },
+    "ruleset": "gen5",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-07-12",
+      "days": 1,
+      "slot": 7,
+      "of": 10
+    }
+  },
+  {
+    "id": "summit-sophocles",
+    "version": 1,
+    "name": "Sophocles' Dome",
+    "blurb": "A Gen 7 electric exhibition against Sophocles: Z-moves are not used.",
+    "series": "throwback",
+    "tint": "#f6efc4",
+    "trainer": {
+      "id": "sophocles",
+      "name": "Sophocles",
+      "sprite": "sophocles",
+      "team": [
+        "togedemaru",
+        "vikavolt",
+        "raichualola",
+        "tapukoko",
+        "xurkitree",
+        "zeraora"
+      ]
+    },
+    "location": {
+      "id": "hokulani-trial",
+      "name": "Hokulani"
+    },
+    "ruleset": "gen7",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-09-06",
+      "days": 1,
+      "slot": 6,
+      "of": 11
+    }
+  },
+  {
     "id": "summit-steven",
     "version": 1,
     "name": "Steven at Granite Cave",
@@ -1009,6 +5121,78 @@
     "schedule": {
       "kind": "rotation",
       "from": "2026-11-02",
+      "days": 7,
+      "slot": 1,
+      "of": 4
+    }
+  },
+  {
+    "id": "summit-steven",
+    "version": 2,
+    "name": "Steven at Granite Cave",
+    "blurb": "Trainer of the week: break through Steven's wall of steel.",
+    "series": "trainer-of-the-week",
+    "tint": "#e3e7ee",
+    "trainer": {
+      "id": "steven",
+      "name": "Steven",
+      "sprite": "steven",
+      "team": [
+        "skarmory",
+        "claydol",
+        "aggron",
+        "steelix",
+        "scizor",
+        "metagross"
+      ]
+    },
+    "location": {
+      "id": "granite-cave",
+      "name": "Granite Cave"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2026-12-28",
+      "days": 7,
+      "slot": 1,
+      "of": 4
+    }
+  },
+  {
+    "id": "summit-steven",
+    "version": 3,
+    "name": "Steven at Granite Cave",
+    "blurb": "Trainer of the week: break through Steven's wall of steel.",
+    "series": "trainer-of-the-week",
+    "tint": "#e3e7ee",
+    "trainer": {
+      "id": "steven",
+      "name": "Steven",
+      "sprite": "steven",
+      "team": [
+        "skarmory",
+        "claydol",
+        "aggron",
+        "steelix",
+        "scizor",
+        "metagross"
+      ]
+    },
+    "location": {
+      "id": "granite-cave",
+      "name": "Granite Cave"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-01-25",
       "days": 7,
       "slot": 1,
       "of": 4
@@ -1114,6 +5298,255 @@
     }
   },
   {
+    "id": "summit-steven-draft",
+    "version": 4,
+    "name": "Steven's Draft",
+    "blurb": "Draft six from nine in an expanded pool, then face Steven.",
+    "series": "draft",
+    "tint": null,
+    "trainer": {
+      "id": "steven",
+      "name": "Steven",
+      "sprite": "steven",
+      "team": [
+        "skarmory",
+        "claydol",
+        "aggron",
+        "steelix",
+        "scizor",
+        "metagross"
+      ]
+    },
+    "location": {
+      "id": "granite-cave",
+      "name": "Granite Cave"
+    },
+    "ruleset": "gen3",
+    "strategy": "draft",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-02-01"
+    }
+  },
+  {
+    "id": "summit-tateandliza",
+    "version": 1,
+    "name": "Twin Calm",
+    "blurb": "A Gen 3 psychic exhibition against Tate and Liza: abilities, items, and split special stats.",
+    "series": "throwback",
+    "tint": "#e6d8f0",
+    "trainer": {
+      "id": "tateandliza",
+      "name": "Tate and Liza",
+      "sprite": "tateandliza",
+      "team": [
+        "xatu",
+        "alakazam",
+        "gardevoir",
+        "espeon",
+        "claydol",
+        "lunatone"
+      ]
+    },
+    "location": {
+      "id": "mossdeep-gym",
+      "name": "Mossdeep Gym"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-05-17",
+      "days": 1,
+      "slot": 6,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-tulip",
+    "version": 1,
+    "name": "Tulip's Reading",
+    "blurb": "A Gen 9 psychic exhibition against Tulip: Terastallizing is not used.",
+    "series": "throwback",
+    "tint": "#f6e0ee",
+    "trainer": {
+      "id": "tulip",
+      "name": "Tulip",
+      "sprite": "tulip",
+      "team": [
+        "espathra",
+        "ironcrown",
+        "munkidori",
+        "screamtail",
+        "farigiraf",
+        "ironleaves"
+      ]
+    },
+    "location": {
+      "id": "alfornada-gym",
+      "name": "Alfornada Gym"
+    },
+    "ruleset": "gen9",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-11-01",
+      "days": 1,
+      "slot": 6,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-unova",
+    "version": 1,
+    "name": "Unova League",
+    "blurb": "Gen 5 rules against Alder: every fully evolved Unova Pokémon can appear.",
+    "series": "throwback",
+    "tint": "#d5ebe4",
+    "trainer": {
+      "id": "alder",
+      "name": "Alder",
+      "sprite": "alder",
+      "team": [
+        "volcarona",
+        "hydreigon",
+        "excadrill",
+        "chandelure",
+        "conkeldurr",
+        "haxorus"
+      ]
+    },
+    "location": {
+      "id": "unova-league",
+      "name": "Unova League"
+    },
+    "ruleset": "gen5",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "weekly",
+      "from": "2027-04-05",
+      "weekdays": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "summit-valerie",
+    "version": 1,
+    "name": "Valerie's Mist",
+    "blurb": "A Gen 6 fairy exhibition against Valerie: Fairy is a type, and each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#f6dce8",
+    "trainer": {
+      "id": "valerie",
+      "name": "Valerie",
+      "sprite": "valerie",
+      "team": [
+        "sylveon",
+        "florges",
+        "aromatisse",
+        "slurpuff",
+        "xerneas",
+        "klefki"
+      ]
+    },
+    "location": {
+      "id": "laverre-gym",
+      "name": "Laverre Gym"
+    },
+    "ruleset": "gen6",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-08-09",
+      "days": 1,
+      "slot": 5,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-viola",
+    "version": 1,
+    "name": "Viola's Pattern",
+    "blurb": "A Gen 6 bug exhibition against Viola: Fairy is a type, and each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#e4f0c8",
+    "trainer": {
+      "id": "viola",
+      "name": "Viola",
+      "sprite": "viola",
+      "team": [
+        "vivillon",
+        "noivern",
+        "talonflame",
+        "hawlucha",
+        "yveltal",
+        "aromatisse"
+      ]
+    },
+    "location": {
+      "id": "santalune-gym",
+      "name": "Santalune Gym"
+    },
+    "ruleset": "gen6",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-08-09",
+      "days": 1,
+      "slot": 0,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-volkner",
+    "version": 1,
+    "name": "Volkner's Spark",
+    "blurb": "A Gen 4 electric exhibition against Volkner: each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#f6efc4",
+    "trainer": {
+      "id": "volkner",
+      "name": "Volkner",
+      "sprite": "volkner",
+      "team": [
+        "zapdos",
+        "electivire",
+        "raikou",
+        "rotomwash",
+        "luxray",
+        "starmie"
+      ]
+    },
+    "location": {
+      "id": "sunyshore-gym",
+      "name": "Sunyshore Gym"
+    },
+    "ruleset": "gen4",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-06-14",
+      "days": 1,
+      "slot": 7,
+      "of": 8
+    }
+  },
+  {
     "id": "summit-wallace",
     "version": 1,
     "name": "Wallace at Sootopolis City",
@@ -1144,6 +5577,78 @@
     "schedule": {
       "kind": "rotation",
       "from": "2026-11-02",
+      "days": 7,
+      "slot": 2,
+      "of": 4
+    }
+  },
+  {
+    "id": "summit-wallace",
+    "version": 2,
+    "name": "Wallace at Sootopolis City",
+    "blurb": "Trainer of the week: survive Wallace's rain-fed water team.",
+    "series": "trainer-of-the-week",
+    "tint": "#d8f1f0",
+    "trainer": {
+      "id": "wallace",
+      "name": "Wallace",
+      "sprite": "wallace",
+      "team": [
+        "milotic",
+        "tentacruel",
+        "ludicolo",
+        "gyarados",
+        "kingdra",
+        "lapras"
+      ]
+    },
+    "location": {
+      "id": "sootopolis",
+      "name": "Sootopolis City"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2026-12-28",
+      "days": 7,
+      "slot": 2,
+      "of": 4
+    }
+  },
+  {
+    "id": "summit-wallace",
+    "version": 3,
+    "name": "Wallace at Sootopolis City",
+    "blurb": "Trainer of the week: survive Wallace's rain-fed water team.",
+    "series": "trainer-of-the-week",
+    "tint": "#d8f1f0",
+    "trainer": {
+      "id": "wallace",
+      "name": "Wallace",
+      "sprite": "wallace",
+      "team": [
+        "milotic",
+        "tentacruel",
+        "ludicolo",
+        "gyarados",
+        "kingdra",
+        "lapras"
+      ]
+    },
+    "location": {
+      "id": "sootopolis",
+      "name": "Sootopolis City"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-01-25",
       "days": 7,
       "slot": 2,
       "of": 4
@@ -1252,6 +5757,185 @@
     "schedule": {
       "kind": "daily",
       "from": "2026-12-15"
+    }
+  },
+  {
+    "id": "summit-wallace-rain",
+    "version": 4,
+    "name": "Wallace's Rain Dance",
+    "blurb": "Rain from the opening turn against Wallace. Plan around boosted Water moves.",
+    "series": "weekly-twist",
+    "tint": null,
+    "trainer": {
+      "id": "wallace",
+      "name": "Wallace",
+      "sprite": "wallace",
+      "team": [
+        "milotic",
+        "tentacruel",
+        "ludicolo",
+        "gyarados",
+        "kingdra",
+        "lapras"
+      ]
+    },
+    "location": {
+      "id": "sootopolis",
+      "name": "Sootopolis City"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [
+      "startingWeather"
+    ],
+    "schedule": {
+      "kind": "daily",
+      "from": "2027-02-01"
+    }
+  },
+  {
+    "id": "summit-wattson",
+    "version": 1,
+    "name": "Wattson's Current",
+    "blurb": "A Gen 3 electric exhibition against Wattson: abilities, items, and split special stats.",
+    "series": "throwback",
+    "tint": "#f6efc4",
+    "trainer": {
+      "id": "wattson",
+      "name": "Wattson",
+      "sprite": "wattson",
+      "team": [
+        "jolteon",
+        "manectric",
+        "ampharos",
+        "magneton",
+        "raichu",
+        "electrode"
+      ]
+    },
+    "location": {
+      "id": "mauville-gym",
+      "name": "Mauville Gym"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-05-17",
+      "days": 1,
+      "slot": 2,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-whitney",
+    "version": 1,
+    "name": "Whitney's Charge",
+    "blurb": "A Gen 2 normal exhibition against Whitney: split special stats, no abilities.",
+    "series": "throwback",
+    "tint": "#f6ecc4",
+    "trainer": {
+      "id": "whitney",
+      "name": "Whitney",
+      "sprite": "whitney",
+      "team": [
+        "miltank",
+        "ursaring",
+        "snorlax",
+        "porygon2",
+        "espeon",
+        "umbreon"
+      ]
+    },
+    "location": {
+      "id": "goldenrod-gym",
+      "name": "Goldenrod Gym"
+    },
+    "ruleset": "gen2",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-04-12",
+      "days": 1,
+      "slot": 2,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-winona",
+    "version": 1,
+    "name": "Winona's Gale",
+    "blurb": "A Gen 3 flying exhibition against Winona: abilities, items, and split special stats.",
+    "series": "throwback",
+    "tint": "#d4e4f2",
+    "trainer": {
+      "id": "winona",
+      "name": "Winona",
+      "sprite": "winona",
+      "team": [
+        "skarmory",
+        "crobat",
+        "altaria",
+        "salamence",
+        "dragonite",
+        "gyarados"
+      ]
+    },
+    "location": {
+      "id": "fortree-gym",
+      "name": "Fortree Gym"
+    },
+    "ruleset": "gen3",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-05-17",
+      "days": 1,
+      "slot": 5,
+      "of": 8
+    }
+  },
+  {
+    "id": "summit-wulfric",
+    "version": 1,
+    "name": "Wulfric's Peak",
+    "blurb": "A Gen 6 ice exhibition against Wulfric: Fairy is a type, and each move is physical or special on its own.",
+    "series": "throwback",
+    "tint": "#d8e8f4",
+    "trainer": {
+      "id": "wulfric",
+      "name": "Wulfric",
+      "sprite": "wulfric",
+      "team": [
+        "aurorus",
+        "avalugg",
+        "volcanion",
+        "clawitzer",
+        "greninja",
+        "pyroar"
+      ]
+    },
+    "location": {
+      "id": "snowbelle-gym",
+      "name": "Snowbelle Gym"
+    },
+    "ruleset": "gen6",
+    "strategy": "role-balanced",
+    "teamSize": 6,
+    "modifiers": [],
+    "schedule": {
+      "kind": "rotation",
+      "from": "2027-08-09",
+      "days": 1,
+      "slot": 7,
+      "of": 8
     }
   }
 ]

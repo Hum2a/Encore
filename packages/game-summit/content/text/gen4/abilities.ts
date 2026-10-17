@@ -12,6 +12,7 @@ export default {
   motordrive: 'Electric moves do nothing to it and raise its Speed by 1 stage instead.',
   naturalcure: 'Its status condition is cured when it switches out.',
   oblivious: 'Cannot be infatuated.',
+  overgrow: 'At 1/3 HP or less, its Grass moves hit 1.5x as hard.',
   poisonheal: 'Poison heals it by 1/8 of max HP each turn instead of hurting it.',
   pressure: 'Moves aimed at it use 2 PP instead of 1.',
   sandstream: 'Whips up a sandstorm on entry that lasts until another weather replaces it.',

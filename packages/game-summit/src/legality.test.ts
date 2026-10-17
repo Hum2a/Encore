@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 import {
   buildCustomSet,
   customSetProblems,
+  customSetShowdown,
   legalItems,
   legalSpecies,
+  reviewImportedSets,
   type CustomSetInput,
 } from './legality.js';
 import { summitContent } from './registry/content.js';
@@ -69,5 +71,30 @@ describe('custom set legality (Gen 3)', () => {
     expect(customSetProblems({ ...base, moves: [] })).toEqual(['Pick 1 to 4 moves.']);
     expect(customSetProblems({ ...base, species: 'arceus' })).toEqual(['Pick a Pokémon.']);
     expect(() => buildCustomSet({ ...base, nature: 'grumpy' }, 'custom-x')).toThrow(/nature/);
+  });
+
+  it('exports a hand-built set as Showdown text', () => {
+    const base: CustomSetInput = {
+      species: 'gyarados',
+      ability: 'intimidate',
+      item: 'leftovers',
+      nature: 'adamant',
+      evs: { ...full(0), atk: 252, spe: 252, hp: 4 },
+      ivs: full(31),
+      moves: ['dragondance', 'earthquake'],
+    };
+    expect(customSetShowdown(base)).toBe(
+      [
+        'Gyarados @ Leftovers',
+        'Ability: Intimidate',
+        'EVs: 4 HP / 252 Atk / 252 Spe',
+        'Adamant Nature',
+        '- Dragon Dance',
+        '- Earthquake',
+      ].join('\n'),
+    );
+    const imported = reviewImportedSets(customSetShowdown(base));
+    expect(imported).toEqual([{ species: 'Gyarados', showdown: customSetShowdown(base), problems: [] }]);
+    expect(reviewImportedSets('Pikachu\nEVs: 4 Luck\n- Tackle')[0]!.problems[0]).toMatch(/import\.txt/);
   });
 });

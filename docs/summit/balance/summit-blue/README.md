@@ -1,11 +1,16 @@
-# Summit balance report: summit-blue, 2026-11-01 to 2027-01-29
+# Summit balance report: summit-blue, 2027-02-15 to 2027-02-28
 
-22 official dates in 90 days x 40 battles per bot (rerolled battle and AI seeds on each date's official six), 338 s on 8 workers.
+7 official dates in 14 days x 40 battles per bot (rerolled battle and AI seeds on each date's official six), 180 s on 8 workers.
 
 - Gate: the `heuristic` bot's win rate must sit within 15.0%-85.0% on all but 5.0% of dates.
-- Result: **PASS**, 0 of 22 dates outside the band (0.0%).
-- Mean win rate: heuristic 50.5%, greedy 46.1%.
+- Result: **FAIL**, 4 of 7 dates outside the band (57.1%).
+- Mean win rate: heuristic 82.9%, greedy 82.9%.
 
 Chart (`balance.png`): heuristic win rate per date as bars (red outside the band), greedy as orange marks, the band shaded green.
 
-No outlier dates.
+| Date | Heuristic win rate | Team |
+| ---- | ------------------ | ---- |
+| 2027-02-15 | 97.5% | steelix sceptile aerodactyl latias skarmory houndoom |
+| 2027-02-17 | 97.5% | metagross kingdra heracross exeggutor ampharos blastoise |
+| 2027-02-19 | 97.5% | aggron typhlosion swampert exeggutor meganium mew |
+| 2027-02-20 | 90.0% | aerodactyl regice aggron latios meganium medicham |

@@ -34,7 +34,7 @@ export function computePlayProgressScore(gameId: string, playState: unknown): nu
   if (gameId === 'summit' || gameId.startsWith('summit-'))
     return summitProgressScoreLite(playState);
   const s = playState as Record<string, unknown>;
-  if (gameId === 'kinship') {
+  if (gameId === 'kinship' || gameId === 'grove' || gameId === 'stack') {
     return (
       (Array.isArray(s.guesses) ? s.guesses.length : 0) * 10 +
       (Array.isArray(s.hints) ? s.hints.length : 0) +

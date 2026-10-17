@@ -30,6 +30,7 @@ import { fetchSummitDayStats } from '../../lib/leaderboard-api.js';
 import { useSummitPrefs } from '../../lib/game-prefs.js';
 import { dailyPlayStateKey, playStateKey, utcTodayIso } from '../../lib/play-state-db.js';
 import { summitTierSuffix } from '../../routes/host-adapters/summit.js';
+import { useSummitBattleMusic } from '../../components/battle-music.js';
 import { subscribeSummitSyncNotices, takeSummitSyncNotice } from '../../lib/progress-sync.js';
 import type { GameBoardProps } from '../registry.js';
 import { BattlePanel } from './battle-panel.js';
@@ -41,7 +42,6 @@ import {
   challengeLinkPreview,
   clampBeatScore,
   otherLiveChallenges,
-  playOutcomeSting,
   SHARE_BG_DEFAULTS,
   type ShareExportOptions,
 } from './delight-helpers.js';
@@ -58,11 +58,12 @@ import { useSkin } from './slots/registry.js';
 import { topPercent } from './leaderboard-helpers.js';
 import { TodayStatsPanel } from './today-stats.js';
 import { loadLockDeviceHint, rememberLastLoss, rememberRematchPuzzle } from './qol-local.js';
-import { lockCopy, outcomeStingDelayMs, REMATCH_SEED_COPY, resultVoiceLine } from './qol-wave.js';
+import { lockCopy, REMATCH_SEED_COPY, resultVoiceLine } from './qol-wave.js';
 import { SUMMIT_HOW_TO, summitBattleEndProps } from './summit-helpers.js';
 import { SummitHub } from './summit-hub.js';
 import { useBattle } from './use-battle.js';
 import { useBattleFeedback } from './use-battle-feedback.js';
+import { useOutcomeSting } from './use-outcome-sting.js';
 import { HallOfFameParade } from './hall-of-fame.js';
 import { bestScoreForChallenge, loadHallOfFame, recordHallOfFame } from './hall-of-fame-store.js';
 import { recordLocalBadges } from './badges-store.js';
@@ -147,7 +148,13 @@ function SummitBoardInner(props: GameBoardProps) {
     },
   });
 
-  useBattleFeedback(battle.queue.state.current, battle.queue.playing, prefs);
+  useBattleFeedback(
+    battle.queue.state.current,
+    battle.queue.state.pending,
+    battle.queue.playing,
+    prefs,
+  );
+  useSummitBattleMusic(playState.phase, prefs);
 
   // Keep the battle on screen until a won gauntlet battle's last messages finish.
   useEffect(() => {
@@ -237,7 +244,6 @@ function SummitBoardInner(props: GameBoardProps) {
     skin: prefs.skin,
   }));
   const [challengeBeat, setChallengeBeat] = useState<number | null>(null);
-  const stingKey = useRef<string | null>(null);
 
   // Official dailies: percentile and rank once the result has been recorded.
   const officialOver = mode === 'daily' && Boolean(date) && playState.phase === 'over';
@@ -263,29 +269,16 @@ function SummitBoardInner(props: GameBoardProps) {
   }, [officialOver, resultOpen, gameId, date, playState.outcome, playState.puzzle]);
   const onFinished = useCallback(() => setResultOpen(true), []);
 
-  // Z02: one victory/defeat sting when the result sheet opens (sound pref).
-  useEffect(() => {
-    if (!resultOpen || playState.phase !== 'over' || !playState.outcome) return;
-    const key = `${gameId}:${date ?? 'x'}:${playState.turns.length}:${playState.outcome}`;
-    if (stingKey.current === key) return;
-    stingKey.current = key;
-    const voice = resultVoiceLine(playState.outcome, context.trainer.name, playState.forfeited);
-    const timer = window.setTimeout(
-      () => playOutcomeSting(playState.outcome!, prefs),
-      outcomeStingDelayMs(voice),
-    );
-    return () => window.clearTimeout(timer);
-  }, [
+  useOutcomeSting({
+    phase: playState.phase,
+    outcome: playState.outcome,
     resultOpen,
-    playState.phase,
-    playState.outcome,
-    playState.forfeited,
-    playState.turns.length,
-    gameId,
-    date,
     prefs,
-    context.trainer.name,
-  ]);
+    voiceLine: playState.outcome
+      ? resultVoiceLine(playState.outcome, context.trainer.name, playState.forfeited)
+      : '',
+    dedupeKey: `${gameId}:${date ?? 'x'}:${playState.turns.length}:${playState.outcome ?? 'none'}`,
+  });
 
   useEffect(() => {
     if (playState.phase !== 'over' || playState.outcome !== 'lost') return;

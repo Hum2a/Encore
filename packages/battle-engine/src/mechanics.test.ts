@@ -32,8 +32,10 @@ describe.runIf(UPDATE)('mechanics fixtures (update)', () => {
     const fixtures: Record<string, MechanicsGolden> = {};
     const failures: string[] = [];
     for (const definition of MECHANICS) {
-      const keep =
-        ONLY && !ONLY.includes(definition.id) ? golden.fixtures[definition.id] : undefined;
+      const selected =
+        !ONLY ||
+        ONLY.some((id) => (id.endsWith('-') ? definition.id.startsWith(id) : definition.id === id));
+      const keep = selected ? undefined : golden.fixtures[definition.id];
       if (keep) {
         fixtures[definition.id] = keep;
         continue;

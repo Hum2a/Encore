@@ -8,9 +8,12 @@ import { describe, expect, it } from 'vitest';
 import { computePlayProgressScore, summitProgressScoreLite } from './progress-score.js';
 
 describe('computePlayProgressScore', () => {
-  it('scores Kinship guesses and hints and prioritizes terminal rounds', () => {
+  it('scores Kinship and Grove guesses and hints and prioritizes terminal rounds', () => {
     expect(
       computePlayProgressScore('kinship', { guesses: [{}, {}], hints: ['1'], status: 'playing' }),
+    ).toBe(21);
+    expect(
+      computePlayProgressScore('grove', { guesses: [{}, {}], hints: ['1'], status: 'playing' }),
     ).toBe(21);
     expect(computePlayProgressScore('kinship', { guesses: [], hints: [], status: 'lost' })).toBe(
       1000,

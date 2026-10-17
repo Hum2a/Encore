@@ -20,24 +20,34 @@ export function atlasScoreLabel(state: AtlasPlayState): string {
   return state.status === 'won' ? `${used}` : 'X';
 }
 
-export function atlasShareText(state: AtlasPlayState, day: string): string | undefined {
+export function atlasShareText(
+  state: AtlasPlayState,
+  day: string,
+  title = 'Atlas',
+): string | undefined {
   if (state.status === 'playing') return undefined;
 
   const scoreLabel = atlasScoreLabel(state);
   const grid = atlasShareGrid(state);
   const closest = state.guesses
     .filter((g) => !g.correct)
-    .reduce<number | null>((best, g) => (best === null || g.distanceKm < best ? g.distanceKm : best), null);
+    .reduce<number | null>(
+      (best, g) => (best === null || g.distanceKm < best ? g.distanceKm : best),
+      null,
+    );
 
   const lines: string[] = [
-    `Encore Atlas ${scoreLabel} 🌍`,
+    `Encore ${title} ${scoreLabel} 🌍`,
     `${day} · ${state.puzzle.difficulty}${state.hints.length ? ` · Hints: ${state.hints.length}` : ''}`,
   ];
 
   if (grid) {
     lines.push('', grid);
     if (state.status === 'won') {
-      lines.push('', `Found in ${state.guesses.length} guess${state.guesses.length === 1 ? '' : 'es'}`);
+      lines.push(
+        '',
+        `Found in ${state.guesses.length} guess${state.guesses.length === 1 ? '' : 'es'}`,
+      );
     } else if (closest !== null) {
       lines.push('', `Closest: ${closest} km${state.gaveUp ? ' · Gave up' : ''}`);
     }

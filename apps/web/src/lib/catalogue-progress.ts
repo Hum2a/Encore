@@ -1,3 +1,4 @@
+import { isAtlasGameId } from '@encore/game-atlas';
 import { glyphCatalogueVersion, isGlyphGameId } from '@encore/game-glyph';
 import { mergeCatalogueProgress } from '@encore/shared';
 
@@ -17,8 +18,10 @@ export const NEEDLE_CATALOGUE_VERSION = 'needle-v1';
 export const SUMMIT_CATALOGUE_VERSION = 'summit-v1';
 
 export function catalogueVersionForGame(gameId: string): string {
+  if (gameId === 'stack') return 'stack-v1';
   if (gameId === 'kinship') return 'kinship-v1';
-  if (gameId === 'atlas') return 'atlas-v1';
+  if (gameId === 'grove') return 'grove-v1';
+  if (isAtlasGameId(gameId)) return gameId === 'atlas' ? 'atlas-v1' : `${gameId}-v1`;
   if (gameId === 'weave') return WEAVE_CATALOGUE_VERSION;
   if (gameId === 'quilt') return QUILT_CATALOGUE_VERSION;
   if (gameId === 'lattice') return LATTICE_CATALOGUE_VERSION;

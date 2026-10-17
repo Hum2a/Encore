@@ -27,6 +27,10 @@
   Cache-Control: public, max-age=31536000, immutable
   Content-Type: application/octet-stream
 
+/catalogues/grove-library/*
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: application/octet-stream
+
 /summit/sprites/*
   Cache-Control: public, max-age=31536000, immutable
 

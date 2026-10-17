@@ -1,4 +1,4 @@
-# id: gen9-world-tour | ruleset: gen9 | version: 2 | name: World Tour
+# id: gen9-world-tour | ruleset: gen9 | version: 5 | name: World Tour
 
 Charizard @ Leftovers
 Ability: Blaze
@@ -548,3 +548,323 @@ Adamant Nature
 - Earthquake
 - Body Slam
 - Play Rough
+
+Meganium @ Leftovers
+Ability: Overgrow
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Seed Bomb
+- Earthquake
+- Body Slam
+- Swords Dance
+
+Serperior @ Leftovers
+Ability: Overgrow
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Leaf Blade
+- Seed Bomb
+- Dragon Pulse
+- Swords Dance
+
+Emboar @ Leftovers
+Ability: Blaze
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Flare Blitz
+- Close Combat
+- Earthquake
+- Thunder Punch
+
+Samurott @ Leftovers
+Ability: Torrent
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Liquidation
+- Waterfall
+- Night Slash
+- Swords Dance
+
+Chesnaught @ Leftovers
+Ability: Overgrow
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Wood Hammer
+- Drain Punch
+- Earthquake
+- Body Press
+
+Articuno @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Ice Beam
+- Air Slash
+- Roost
+
+Zapdos @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Brave Bird
+- Acrobatics
+- Roost
+
+Moltres @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Brave Bird
+- Flare Blitz
+- Acrobatics
+- Roost
+
+Mewtwo @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Psychic
+- Focus Blast
+- Earth Power
+- Flamethrower
+
+Mew @ Leftovers
+Ability: Synchronize
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Psychic
+- Focus Blast
+- Earth Power
+- Flamethrower
+
+Raikou @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Thunderbolt
+- Extrasensory
+- Shadow Ball
+- Calm Mind
+
+Entei @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Flare Blitz
+- Stone Edge
+- Body Slam
+- Crunch
+
+Suicune @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Liquidation
+- Waterfall
+- Body Slam
+- Crunch
+
+Lugia @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Psychic
+- Extrasensory
+- Air Slash
+- Earth Power
+
+Ho-Oh @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Brave Bird
+- Flare Blitz
+- Earthquake
+- Body Slam
+
+Regirock @ Leftovers
+Ability: Clear Body
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Stone Edge
+- Rock Slide
+- Earthquake
+- Body Slam
+
+Regice @ Leftovers
+Ability: Clear Body
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Ice Spinner
+- Ice Punch
+- Earthquake
+- Body Slam
+
+Registeel @ Leftovers
+Ability: Clear Body
+EVs: 252 HP / 252 SpA / 4 Spe
+Modest Nature
+- Flash Cannon
+- Focus Blast
+- Thunderbolt
+
+Deoxys @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Psychic
+- Focus Blast
+- Ice Beam
+- Thunderbolt
+
+Uxie @ Leftovers
+Ability: Levitate
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Psychic
+- Extrasensory
+- Thunderbolt
+- Shadow Ball
+
+Mesprit @ Leftovers
+Ability: Levitate
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Psychic
+- Extrasensory
+- Ice Beam
+- Thunderbolt
+
+Azelf @ Leftovers
+Ability: Levitate
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Psychic
+- Extrasensory
+- Flamethrower
+- Thunderbolt
+
+Dialga @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Dragon Pulse
+- Flash Cannon
+- Focus Blast
+- Earth Power
+
+Palkia @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Liquidation
+- Dragon Claw
+- Waterfall
+- Earthquake
+
+Giratina @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Dragon Pulse
+- Shadow Ball
+- Earth Power
+- Psychic
+
+Phione @ Leftovers
+Ability: Hydration
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Liquidation
+- Waterfall
+- Zen Headbutt
+
+Manaphy @ Leftovers
+Ability: Hydration
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Liquidation
+- Waterfall
+- Zen Headbutt
+- Calm Mind
+
+Kyurem @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Ice Beam
+- Dragon Pulse
+- Focus Blast
+- Earth Power
+
+Diancie @ Leftovers
+Ability: Clear Body
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Stone Edge
+- Play Rough
+- Rock Slide
+- Body Slam
+
+Volcanion @ Leftovers
+Ability: Water Absorb
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Flare Blitz
+- Liquidation
+- Earthquake
+- Stone Edge
+
+Eternatus @ Leftovers
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Dragon Pulse
+- Flamethrower
+- Flash Cannon
+- Shadow Ball
+
+Kubfu @ Leftovers
+Ability: Inner Focus
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Close Combat
+- Body Slam
+- Iron Head
+- Zen Headbutt
+
+Enamorus @ Leftovers
+Ability: Cute Charm
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Moonblast
+- Focus Blast
+- Earth Power
+- Psychic
+
+Salamence @ Leftovers
+Ability: Intimidate
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Claw
+- Earthquake
+- Stone Edge
+- Dragon Dance
+
+Kommo-o @ Leftovers
+Ability: Bulletproof
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Claw
+- Close Combat
+- Earthquake
+- Dragon Dance
+
+Baxcalibur @ Leftovers
+Ability: Thermal Exchange
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Claw
+- Earthquake
+- Iron Head
+- Dragon Dance

@@ -388,16 +388,26 @@ export function WeaveBoard({
     [],
   );
 
+  const playAcceptedStep = useCallback(() => {
+    const state = playStateRef.current;
+    if (state.completed.length > completedBeforeRef.current) return;
+    if (state.activePath.length === 0) return;
+    playGameSfx('move', sfxRef.current ?? { enabled: false, volume: 0, tone: 'soft' });
+  }, []);
+
   useEffect(() => {
     if (playState.completed.length > completedBeforeRef.current) {
-      playGameSfx('word', sfxRef.current ?? { enabled: false, volume: 0, tone: 'soft' });
+      const solved = playState.completed.length >= puzzle.words.length;
+      if (!solved) {
+        playGameSfx('word', sfxRef.current ?? { enabled: false, volume: 0, tone: 'soft' });
+      }
     }
     completedBeforeRef.current = playState.completed.length;
     if (coach === 'trace' && playState.completed.length > 0) {
       setCoach('cover');
       writeWeaveCoach('cover');
     }
-  }, [playState.completed.length, coach]);
+  }, [playState.completed.length, puzzle.words.length, coach]);
 
   useEffect(() => {
     if (shakeToken > 0 && illegalShake) {
@@ -492,12 +502,10 @@ export function WeaveBoard({
       const accepted = onMove({ type: 'extend', to });
       if (accepted === false) return false;
       localPathRef.current = playStateRef.current.activePath;
-      if (playStateRef.current.activePath.length > 0) {
-        playGameSfx('move', sfxRef.current ?? { enabled: false, volume: 0, tone: 'soft' });
-      }
+      playAcceptedStep();
       return true;
     },
-    [cols, onMove],
+    [cols, onMove, playAcceptedStep],
   );
 
   const syncDragToState = useCallback(
@@ -517,9 +525,7 @@ export function WeaveBoard({
         }
         pendingRejectRef.current = null;
         localPathRef.current = playStateRef.current.activePath;
-        if (playStateRef.current.activePath.length > 0) {
-          playGameSfx('move', sfxRef.current ?? { enabled: false, volume: 0, tone: 'soft' });
-        }
+        playAcceptedStep();
         return;
       }
       if (targetLen === currentLen - 1 && currentLen > 0) {
@@ -530,7 +536,7 @@ export function WeaveBoard({
         }
       }
     },
-    [cols, onMove],
+    [cols, onMove, playAcceptedStep],
   );
 
   const { path, clearPath, setPath, pointerHandlers } = usePointerInput({
@@ -658,9 +664,7 @@ export function WeaveBoard({
         if (accepted !== false) {
           localPathRef.current = playStateRef.current.activePath;
           clearPath();
-          if (playStateRef.current.activePath.length > 0) {
-            playGameSfx('move', sfxRef.current ?? { enabled: false, volume: 0, tone: 'soft' });
-          }
+          playAcceptedStep();
         }
         return;
       }
@@ -681,15 +685,13 @@ export function WeaveBoard({
         }
         localPathRef.current = playStateRef.current.activePath;
         clearPath();
-        if (playStateRef.current.activePath.length > 0) {
-          playGameSfx('move', sfxRef.current ?? { enabled: false, volume: 0, tone: 'soft' });
-        }
+        playAcceptedStep();
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [solved, onMove, clearPath, highlightedColorIndex, showInvalid]);
+  }, [solved, onMove, clearPath, highlightedColorIndex, showInvalid, playAcceptedStep]);
 
   const overlayPath = path.length > 0 ? path : seedPath;
   const strokeWidth = assistive ? Math.max(pathWidth, 8) : pathWidth;

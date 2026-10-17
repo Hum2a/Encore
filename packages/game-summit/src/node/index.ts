@@ -38,7 +38,7 @@ export type {
   SyncSpritesResult,
 } from './assets.js';
 export { runFuzz, mergeReports, emptyReport } from './fuzz.js';
-export { buildLegalityData } from './legality.js';
+export { buildAdminLegalityData, buildLegalityData } from './legality.js';
 export {
   BALANCE_BOTS,
   DEFAULT_GATE,

@@ -1,11 +1,13 @@
-# Summit balance report: summit-hail, 2026-11-01 to 2027-01-29
+# Summit balance report: summit-hail, 2027-03-15 to 2027-03-28
 
-15 official dates in 90 days x 40 battles per bot (rerolled battle and AI seeds on each date's official six), 477 s on 8 workers.
+7 official dates in 14 days x 40 battles per bot (rerolled battle and AI seeds on each date's official six), 244 s on 8 workers.
 
 - Gate: the `heuristic` bot's win rate must sit within 15.0%-85.0% on all but 5.0% of dates.
-- Result: **PASS**, 0 of 15 dates outside the band (0.0%).
-- Mean win rate: heuristic 54.3%, greedy 43.0%.
+- Result: **FAIL**, 1 of 7 dates outside the band (14.3%).
+- Mean win rate: heuristic 48.6%, greedy 36.4%.
 
 Chart (`balance.png`): heuristic win rate per date as bars (red outside the band), greedy as orange marks, the band shaded green.
 
-No outlier dates.
+| Date | Heuristic win rate | Team |
+| ---- | ------------------ | ---- |
+| 2027-03-17 | 90.0% | kingdra jolteon latias registeel tyranitar swampert |

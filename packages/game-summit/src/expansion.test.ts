@@ -98,6 +98,81 @@ describe('expanded battle rotation', () => {
         id: 'gen9-world-tour',
         version: 2,
       });
+      expect(summitContent.challengeOn(id, '2027-01-01')?.version).toBe(3);
+      expect(summitContent.challengeOn(id, '2027-01-01')?.pool).toEqual({
+        id: 'gen9-world-tour',
+        version: 3,
+      });
     });
   }
+});
+
+/** Final starter of each generation, in generation order. */
+const STARTER_LINES = [
+  ['venusaur', 'charizard', 'blastoise'],
+  ['meganium', 'typhlosion', 'feraligatr'],
+  ['sceptile', 'blaziken', 'swampert'],
+  ['torterra', 'infernape', 'empoleon'],
+  ['serperior', 'emboar', 'samurott'],
+  ['chesnaught', 'delphox', 'greninja'],
+  ['decidueye', 'incineroar', 'primarina'],
+  ['rillaboom', 'cinderace', 'inteleon'],
+  ['meowscarada', 'skeledirge', 'quaquaval'],
+] as const;
+
+const LITTLE_CUP_LINES = [
+  ['bulbasaur', 'charmander', 'squirtle'],
+  ['chikorita', 'cyndaquil', 'totodile'],
+  ['treecko', 'torchic', 'mudkip'],
+] as const;
+
+describe('starter lines by generation', () => {
+  function speciesIds(poolId: string): Set<string> {
+    return new Set(summitContent.get('pool', poolId).sets.map((set) => set.speciesId));
+  }
+
+  it('keeps only the starter lines that exist in that generation', () => {
+    const cases = [
+      ['gen1-kanto@2', 1],
+      ['gen3-classic@2', 3],
+      ['gen3-expanded@3', 3],
+      ['gen4-sinnoh@3', 4],
+      ['gen9-world-tour@3', 9],
+    ] as const;
+    for (const [poolId, generations] of cases) {
+      const ids = speciesIds(poolId);
+      for (let gen = 0; gen < STARTER_LINES.length; gen++) {
+        for (const speciesId of STARTER_LINES[gen]!) {
+          expect(ids.has(speciesId), `${poolId} ${speciesId}`).toBe(gen < generations);
+        }
+      }
+    }
+    const littleCup = speciesIds('gen3-little-cup@2');
+    for (const line of LITTLE_CUP_LINES) {
+      for (const speciesId of line) expect(littleCup.has(speciesId), speciesId).toBe(true);
+    }
+  });
+
+  it('cuts starter pools over without moving earlier dates', () => {
+    expect(summitContent.challengeOn('summit-sinnoh', '2026-12-15')?.pool.version).toBe(2);
+    expect(summitContent.challengeOn('summit-sinnoh', '2027-01-05')?.pool).toEqual({
+      id: 'gen4-sinnoh',
+      version: 3,
+    });
+    expect(summitContent.challengeOn('summit', '2026-12-31')?.pool.version).toBe(1);
+    expect(summitContent.challengeOn('summit', '2027-01-01')?.pool).toEqual({
+      id: 'gen3-classic',
+      version: 2,
+    });
+    expect(summitContent.challengeOn('summit-lance', '2026-11-30')?.version).toBe(1);
+    expect(summitContent.challengeOn('summit-lance', '2026-12-28')?.pool).toEqual({
+      id: 'gen3-classic',
+      version: 2,
+    });
+    expect(summitContent.challengeOn('summit-little-cup', '2026-12-14')?.version).toBe(1);
+    expect(summitContent.challengeOn('summit-little-cup', '2027-01-18')?.pool).toEqual({
+      id: 'gen3-little-cup',
+      version: 2,
+    });
+  });
 });

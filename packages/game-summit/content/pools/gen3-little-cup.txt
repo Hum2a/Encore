@@ -1,4 +1,4 @@
-# id: gen3-little-cup | ruleset: gen3 | version: 1 | name: Little Cup
+# id: gen3-little-cup | ruleset: gen3 | version: 2 | name: Little Cup
 
 Abra @ Twisted Spoon
 Ability: Synchronize
@@ -138,4 +138,64 @@ Modest Nature
 - Ice Beam
 - Shadow Ball
 - Spikes
+- Toxic
+
+Chikorita @ Leftovers
+Ability: Overgrow
+Level: 5
+EVs: 252 HP / 252 SpA
+Modest Nature
+- Giga Drain
+- Leech Seed
+- Body Slam
+- Toxic
+
+Cyndaquil @ Charcoal
+Ability: Blaze
+Level: 5
+EVs: 252 SpA / 252 Spe
+Timid Nature
+- Flamethrower
+- Quick Attack
+- Toxic
+- Protect
+
+Totodile @ Leftovers
+Ability: Torrent
+Level: 5
+EVs: 252 Atk / 252 Spe
+Adamant Nature
+- Surf
+- Crunch
+- Ice Beam
+- Swords Dance
+
+Treecko @ Miracle Seed
+Ability: Overgrow
+Level: 5
+EVs: 252 SpA / 252 Spe
+Timid Nature
+- Giga Drain
+- Thunder Punch
+- Leech Seed
+- Quick Attack
+
+Torchic @ Charcoal
+Ability: Blaze
+Level: 5
+EVs: 252 Atk / 252 Spe
+Adamant Nature
+- Flamethrower
+- Rock Slide
+- Quick Attack
+- Swords Dance
+
+Mudkip @ Leftovers
+Ability: Torrent
+Level: 5
+EVs: 252 HP / 252 SpA
+Modest Nature
+- Surf
+- Ice Beam
+- Protect
 - Toxic

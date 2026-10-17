@@ -108,6 +108,7 @@ import {
   submitPoolDraft,
 } from '../services/summit-pool-drafts.js';
 import { getPoolDraftGaps, getSummitDex } from '../services/summit-dex.js';
+import { lookupSmogonSets, SmogonLookupError } from '../services/summit-smogon.js';
 import { z } from 'zod';
 
 type AdminEnv = {
@@ -120,6 +121,18 @@ const admin = new Hono<AdminEnv>();
 admin.use('*', requireDb, resolveAuthRole, requireStaff);
 
 admin.get('/summit/dex', (c) => c.json(getSummitDex()));
+
+admin.get('/summit/smogon-sets', async (c) => {
+  const format = c.req.query('format') ?? '';
+  const species = (c.req.query('species') ?? '').trim();
+  if (!species || species.length > 40) return c.json({ error: 'Pick a species.' }, 400);
+  try {
+    return c.json(await lookupSmogonSets(format, species));
+  } catch (error) {
+    if (error instanceof SmogonLookupError) return c.json({ error: error.message }, error.status);
+    return c.json({ error: 'Smogon lookup failed.' }, 502);
+  }
+});
 
 admin.post(
   '/summit/pool-drafts/gaps',

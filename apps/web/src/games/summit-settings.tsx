@@ -179,6 +179,18 @@ export function SummitSettingsPanel() {
       <fieldset className="summit-settings__volume">
         <legend>Volume</legend>
         <label>
+          <input
+            type="checkbox"
+            checked={prefs.music}
+            onChange={(event) => {
+              if (event.target.checked) unlockGameSfx();
+              updatePrefs({ music: event.target.checked });
+            }}
+          />{' '}
+          Battle music
+          <small> Off until you turn it on. Plays quietly during a battle.</small>
+        </label>
+        <label>
           Music{' '}
           <input
             type="range"
@@ -187,7 +199,8 @@ export function SummitSettingsPanel() {
             value={pct(prefs.musicVolume)}
             onChange={(event) => updatePrefs({ musicVolume: fromPct(Number(event.target.value)) })}
           />{' '}
-          {pct(prefs.musicVolume)}%<small> Applies to battle music from your device.</small>
+          {pct(prefs.musicVolume)}%
+          <small> Quieter than the slider reads. The track stays soft at 100%.</small>
         </label>
         <label>
           Sound effects{' '}

@@ -1,0 +1,106 @@
+{
+  "version": "atlas-south-america-v1",
+  "gameId": "atlas-south-america",
+  "counts": {
+    "medium": 12,
+    "total": 12
+  },
+  "puzzles": [
+    {
+      "id": 1,
+      "token": "south-america-cat-v1-medium-0000",
+      "difficulty": "medium",
+      "seed": "south-america-cat-v1-medium-0000",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|south-america|AR"
+    },
+    {
+      "id": 2,
+      "token": "south-america-cat-v1-medium-0001",
+      "difficulty": "medium",
+      "seed": "south-america-cat-v1-medium-0001",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|south-america|BO"
+    },
+    {
+      "id": 3,
+      "token": "south-america-cat-v1-medium-0002",
+      "difficulty": "medium",
+      "seed": "south-america-cat-v1-medium-0002",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|south-america|BR"
+    },
+    {
+      "id": 4,
+      "token": "south-america-cat-v1-medium-0003",
+      "difficulty": "medium",
+      "seed": "south-america-cat-v1-medium-0003",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|south-america|CL"
+    },
+    {
+      "id": 5,
+      "token": "south-america-cat-v1-medium-0004",
+      "difficulty": "medium",
+      "seed": "south-america-cat-v1-medium-0004",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|south-america|CO"
+    },
+    {
+      "id": 6,
+      "token": "south-america-cat-v1-medium-0005",
+      "difficulty": "medium",
+      "seed": "south-america-cat-v1-medium-0005",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|south-america|EC"
+    },
+    {
+      "id": 7,
+      "token": "south-america-cat-v1-medium-0006",
+      "difficulty": "medium",
+      "seed": "south-america-cat-v1-medium-0006",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|south-america|GY"
+    },
+    {
+      "id": 8,
+      "token": "south-america-cat-v1-medium-0007",
+      "difficulty": "medium",
+      "seed": "south-america-cat-v1-medium-0007",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|south-america|PE"
+    },
+    {
+      "id": 9,
+      "token": "south-america-cat-v1-medium-0008",
+      "difficulty": "medium",
+      "seed": "south-america-cat-v1-medium-0008",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|south-america|PY"
+    },
+    {
+      "id": 10,
+      "token": "south-america-cat-v1-medium-0009",
+      "difficulty": "medium",
+      "seed": "south-america-cat-v1-medium-0009",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|south-america|SR"
+    },
+    {
+      "id": 11,
+      "token": "south-america-cat-v1-medium-0010",
+      "difficulty": "medium",
+      "seed": "south-america-cat-v1-medium-0010",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|south-america|UY"
+    },
+    {
+      "id": 12,
+      "token": "south-america-cat-v1-medium-0011",
+      "difficulty": "medium",
+      "seed": "south-america-cat-v1-medium-0011",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|south-america|VE"
+    }
+  ]
+}

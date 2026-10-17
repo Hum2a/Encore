@@ -13,6 +13,10 @@
   --encore-kinship-leaf: #9a640f;
   --encore-kinship-mystery: #0e7490;
   --encore-kinship-canvas: #f5faf8;
+  --encore-grove-root: #1c5c32;
+  --encore-grove-leaf: #6a7c2e;
+  --encore-grove-mystery: #2f6f5e;
+  --encore-grove-canvas: #f3f7ef;
   --encore-glyph-present: #c2410c;
   --encore-danger: #b91c1c;
   --encore-border: #d8dee9;
@@ -43,6 +47,7 @@
   --encore-on-ink: #fff;
   --encore-sheet-measure: 22rem;
   --encore-board-max: 40rem;
+  --encore-page-max: 96rem;
   --encore-account-measure: 48rem;
   --encore-motion: 280ms;
 }
@@ -68,6 +73,7 @@
   --encore-cell-wall: #5c677d;
   --encore-cell-trace: #60a5fa;
   --encore-kinship-canvas: #141a18;
+  --encore-grove-canvas: #141a16;
 }
 
 ::selection {

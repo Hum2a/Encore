@@ -1,4 +1,4 @@
-# id: gen3-expanded | ruleset: gen3 | version: 3
+# id: gen3-expanded | ruleset: gen3 | version: 4
 
 Gyarados @ Leftovers
 Ability: Intimidate
@@ -901,3 +901,12 @@ Adamant Nature
 - Earthquake
 - Rock Slide
 - Explosion
+
+Mew @ Leftovers
+Ability: Synchronize
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Psychic
+- Fire Blast
+- Flamethrower
+- Ice Beam

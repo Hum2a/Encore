@@ -20,6 +20,9 @@ export const WORLD_TOUR_ABILITIES = [
   'keeneye',
   'pressure',
   'voltabsorb',
+  'intimidate',
+  'bulletproof',
+  'thermalexchange',
 ];
 export const WORLD_TOUR_MOVES = [
   ['Flamethrower', 'Charizard'],

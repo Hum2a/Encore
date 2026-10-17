@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.3.5",
+    "date": "2026-10-17",
+    "added": [
+      "Geography now has a continent for each daily: Europe, Africa, Asia, North America, South America and Oceania, beside world Atlas"
+    ]
+  },
+  {
     "version": "0.3.4",
     "date": "2026-10-16",
     "added": [

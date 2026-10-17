@@ -1,5 +1,5 @@
 .battle-catalogue {
-  max-width: 76rem;
+  max-width: var(--encore-page-max, 96rem);
   margin: 0 auto;
   padding: clamp(1rem, 4vw, 3rem);
   font-family: var(--encore-font-ui);
@@ -11,31 +11,176 @@
   gap: 0.5rem;
 }
 
-.battle-catalogue h1 {
-  font-family: var(--encore-font-display);
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  margin-block: 1rem;
+.battle-catalogue__actions .home-cta {
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 0 1rem;
 }
 
-.battle-catalogue__filters input,
-.battle-catalogue__filters select {
+.battle-catalogue h1 {
+  font-family: var(--encore-font-display);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  margin: 0.35rem 0 0.4rem;
+}
+
+.battle-catalogue__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  color: var(--encore-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.battle-catalogue__back:hover {
+  text-decoration: underline;
+}
+
+.battle-catalogue__lede {
+  max-width: 40rem;
+  margin: 0 0 1.1rem;
+  color: var(--encore-muted);
+}
+
+.battle-catalogue__filters {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0 0 1rem;
+  padding: 0.85rem;
   border: 1px solid var(--encore-border);
-  border-radius: var(--encore-radius);
+  border-radius: 1rem;
   background: var(--encore-surface);
-  color: var(--encore-text);
-  font: inherit;
 }
 
 .battle-catalogue__quick {
-  border: 0;
-  margin: 0;
-  padding: 0;
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
+  gap: 0.3rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--encore-border) 45%, var(--encore-surface));
 }
 
 .battle-catalogue__quick legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.battle-catalogue__quick label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  color: var(--encore-ink);
   font-weight: 700;
+  cursor: pointer;
+}
+
+.battle-catalogue__quick input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.battle-catalogue__quick label:has(input:checked) {
+  background: var(--encore-ink);
+  color: var(--encore-surface);
+}
+
+.battle-catalogue__quick label:has(input:focus-visible) {
+  outline: 2px solid var(--encore-accent);
+  outline-offset: 2px;
+}
+
+.battle-catalogue__fields {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1.5fr) repeat(3, minmax(10rem, 1fr));
+  gap: 0.65rem;
+}
+
+.battle-catalogue__fields label {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--encore-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.battle-catalogue__fields input,
+.battle-catalogue__fields select {
   width: 100%;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--encore-border);
+  border-radius: 0.7rem;
+  background: var(--encore-bg);
+  color: var(--encore-ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.battle-catalogue__fields select {
+  appearance: none;
+  padding-right: 2.1rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23111827' stroke-width='1.6' d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
+  background-position: right 0.75rem center;
+  background-size: 12px 8px;
+  background-repeat: no-repeat;
+}
+
+.battle-catalogue .shell-day-countdown,
+.battle-catalogue .shell-day-bar {
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+.battle-catalogue__count {
+  margin: 0 0 0.85rem;
+  color: var(--encore-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.battle-catalogue__empty,
+.battle-catalogue__notice {
+  color: var(--encore-muted);
+}
+
+.battle-catalogue__notice {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.battle-catalogue__notice a {
+  color: var(--encore-accent);
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .battle-catalogue__fields {
+    grid-template-columns: 1fr;
+  }
 }

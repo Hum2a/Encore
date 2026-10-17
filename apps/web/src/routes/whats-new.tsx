@@ -78,12 +78,12 @@ export function WhatsNewPage() {
 
   return (
     <div className="auth-page auth-page--wide">
-      <ShellChrome />
       <BrandHomeLink back className="auth-page__back encore-focus-ring encore-enter--soft" />
       <h1 className="auth-page__title encore-enter--brand">What's New</h1>
       <p className="auth-page__lead encore-enter encore-enter-delay-1">
         Release notes for Encore - newest first.
       </p>
+      <ShellChrome />
 
       {error ? (
         <p className="auth-page__error encore-enter encore-enter-delay-2" role="alert">

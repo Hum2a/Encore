@@ -4,12 +4,15 @@ import {
   catalogueVersionForGame,
   type CatalogueProgress,
 } from './catalogue-progress.js';
+import { ATLAS_GAME_IDS } from '@encore/game-atlas';
 import {
   GLYPH_GAME_IDS,
   glyphCatalogueVersion,
   parseGlyphCatalogueToken,
 } from '@encore/game-glyph';
+import { parseStackCatalogueToken } from '@encore/game-stack';
 import { KINSHIP_BAND_COUNTS } from '@encore/game-kinship';
+import { GROVE_BAND_COUNTS } from '@encore/game-grove';
 
 export type CatalogueDifficulty = 'easy' | 'medium' | 'hard';
 
@@ -48,8 +51,12 @@ const CATALOGUE_PATH: Record<string, string> = {
   crest: '/catalogues/crest-v1.json',
   rung: '/catalogues/rung-v1.json',
   needle: '/catalogues/needle-v1.json',
+  stack: '/catalogues/stack-v1.json',
   kinship: '/catalogues/kinship-v1.json',
-  atlas: '/catalogues/atlas-v1.json',
+  grove: '/catalogues/grove-v1.json',
+  ...Object.fromEntries(
+    ATLAS_GAME_IDS.map((id) => [id, `/catalogues/${id === 'atlas' ? 'atlas' : id}-v1.json`]),
+  ),
   summit: '/catalogues/summit-v1.json',
   ...Object.fromEntries(
     GLYPH_GAME_IDS.map((id) => [id, `/catalogues/${glyphCatalogueVersion(id)}.json`]),
@@ -177,6 +184,7 @@ export async function findNextCataloguePlay(
 
 export function isCuratedCatalogueToken(token: string): boolean {
   return (
+    Boolean(parseStackCatalogueToken(token)) ||
     token.startsWith('stitch-cat-v2-') ||
     token.startsWith('weave-cat-v1-') ||
     token.startsWith('quilt-cat-v1-') ||
@@ -186,7 +194,9 @@ export function isCuratedCatalogueToken(token: string): boolean {
     token.startsWith('rung-cat-v1-') ||
     token.startsWith('needle-cat-v1-') ||
     /^kinship-cat-v1-(easy|medium|hard)-\d{4}$/.test(token) ||
+    /^grove-cat-v1-(easy|medium|hard)-\d{4}$/.test(token) ||
     /^atlas-cat-v1-medium-\d{4}$/.test(token) ||
+    /^(europe|africa|asia|north-america|south-america|oceania)-cat-v1-medium-\d{4}$/.test(token) ||
     /^summit-cat-v1-medium-\d{4}$/.test(token) ||
     Boolean(parseGlyphCatalogueToken(token))
   );
@@ -235,9 +245,26 @@ const CATALOGUE_BAND_MEDIUM: Record<string, number> = {
  * Returns null for non-curated / unparseable tokens.
  */
 export function curatedCataloguePuzzleId(token: string): number | null {
-  const atlas = /^atlas-cat-v1-medium-(\d{4})$/.exec(token);
+  if (token.startsWith('stack-cat-')) return parseStackCatalogueToken(token)?.puzzleId ?? null;
+  const atlas =
+    /^atlas-cat-v1-medium-(\d{4})$/.exec(token) ??
+    /^(?:europe|africa|asia|north-america|south-america|oceania)-cat-v1-medium-(\d{4})$/.exec(
+      token,
+    );
   if (atlas) {
     return Number(atlas[1]) + 1;
+  }
+  const grove = /^grove-cat-v1-(easy|medium|hard)-(\d{4})$/.exec(token);
+  if (grove) {
+    const difficulty = grove[1] as CatalogueDifficulty;
+    const index = Number(grove[2]);
+    if (index >= GROVE_BAND_COUNTS[difficulty]) return null;
+    return (
+      index +
+      1 +
+      (difficulty === 'easy' ? 0 : GROVE_BAND_COUNTS.easy) +
+      (difficulty === 'hard' ? GROVE_BAND_COUNTS.medium : 0)
+    );
   }
   const kinship = /^kinship-cat-v1-(easy|medium|hard)-(\d{4})$/.exec(token);
   if (kinship) {

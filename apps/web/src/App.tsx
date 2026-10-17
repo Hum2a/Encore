@@ -1,4 +1,3 @@
-import { BattleMusic } from './components/battle-music.js';
 import { lazy, Suspense, useEffect } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { AuthSignIn } from './routes/auth.js';
@@ -18,6 +17,7 @@ import { AdminContent } from './routes/admin/content.js';
 import { AdminDailies } from './routes/admin/dailies.js';
 import { AdminSummit } from './routes/admin/summit.js';
 import { AdminSummitDex } from './routes/admin/summit-dex.js';
+import { AdminSummitSetBuilder } from './routes/admin/summit-set-builder.js';
 import { AdminEmail } from './routes/admin/email.js';
 import { AdminContact } from './routes/admin/contact.js';
 import { AdminDevtools } from './routes/admin/devtools.js';
@@ -46,6 +46,7 @@ import { AccountPage } from './routes/account.js';
 import { LeaderboardPage } from './routes/leaderboard.js';
 import { PremiumPage } from './routes/premium.js';
 import { LegacyGameRedirect, LEGACY_GAME_SLUGS } from './routes/legacy-game-redirect.js';
+import { applyPaperTheme, readPaperThemeDark } from './lib/paper-theme.js';
 
 /** Dev-only (like isStubAllowed): dead code, and no chunk, in production builds. */
 const SummitFixturesGallery = import.meta.env.DEV
@@ -58,18 +59,9 @@ const BattleCatalogue = lazy(() =>
   })),
 );
 
-const THEME_KEY = 'encore:theme-dark';
-
 export function App() {
   useEffect(() => {
-    try {
-      document.documentElement.classList.toggle(
-        'encore-theme-dark',
-        localStorage.getItem(THEME_KEY) === '1',
-      );
-    } catch {
-      /* private mode */
-    }
+    applyPaperTheme(readPaperThemeDark(), { animate: false });
   }, []);
 
   return (
@@ -90,7 +82,6 @@ export function App() {
       >
         Skip to content
       </a>
-      <BattleMusic />
       <Routes>
         <Route
           path="/summit/battles"
@@ -127,6 +118,7 @@ export function App() {
           <Route path="dailies" element={<AdminDailies />} />
           <Route path="glyph" element={<AdminDailies />} />
           <Route path="summit" element={<AdminSummit />} />
+          <Route path="pokemon/builder" element={<AdminSummitSetBuilder />} />
           <Route path="pokemon" element={<AdminSummitDex />} />
           <Route path="email" element={<AdminEmail />} />
           <Route path="contact" element={<AdminContact />} />

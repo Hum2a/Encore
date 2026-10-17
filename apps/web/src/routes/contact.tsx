@@ -57,12 +57,12 @@ export function ContactPage() {
 
   return (
     <div className="auth-page">
-      <ShellChrome />
       <BrandHomeLink back className="auth-page__back encore-focus-ring encore-enter--soft" />
       <h1 className="auth-page__title encore-enter--brand">Contact us</h1>
       <p className="auth-page__lead encore-enter encore-enter-delay-1">
         Send an enquiry or report a bug. You’ll get a confirmation email with a ticket number.
       </p>
+      <ShellChrome />
 
       {status === 'sent' ? (
         <div className="shell-day-success encore-enter encore-enter-delay-1" role="status">

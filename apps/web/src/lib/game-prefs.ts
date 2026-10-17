@@ -6,7 +6,7 @@ import { track } from './analytics.js';
 export const ZIP_PREFS_EVENT = 'encore:game-prefs';
 export const GAME_PREFS_EVENT = ZIP_PREFS_EVENT;
 
-const PREFS_GAMES = new Set(['stitch', 'weave', 'quilt']);
+const PREFS_GAMES = new Set(['stitch', 'weave', 'quilt', 'stack']);
 
 function supportsGamePrefs(gameId: string): boolean {
   return PREFS_GAMES.has(gameId) || isGlyphGameId(gameId);
@@ -454,7 +454,9 @@ export const summitPrefsSchema = z.object({
   damageRanges: z.boolean().default(true),
   sound: z.boolean().default(false),
   haptics: z.boolean().default(true),
-  /** Battle music volume when a track is selected (S02). */
+  /** Bundled battle music. Off until the player opts in. */
+  music: z.boolean().default(false),
+  /** Battle music slider. Playback is scaled down so the loop stays quiet. */
   musicVolume: volumeSchema,
   /** Battle SFX volume when sound is on (S02). */
   sfxVolume: volumeSchema,
@@ -536,7 +538,7 @@ export function collapseOpenPref(prefs: SummitPrefs, id: SummitCollapseId): bool
   return prefs.collapseOpen[id];
 }
 
-/** Battle music gain for `<audio>` (S01 hook; bundled track will use the same helper). */
+/** Stored music slider, before the quiet playback scale. */
 export function summitMusicVolume(prefs: Pick<SummitPrefs, 'musicVolume'>): number {
   return Math.min(1, Math.max(0, prefs.musicVolume));
 }

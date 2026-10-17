@@ -34,6 +34,11 @@ const LEGALITY_RAW = 150_000;
 const LEGALITY_GZIP = 45_000;
 const LEGALITY_FILE = /^summit-legality-.*\.js$/;
 const legalityFiles = [];
+/** Staff set builder snapshots. Loaded one ruleset at a time from /admin/pokemon/builder. */
+const ADMIN_LEGALITY_RAW = 4_000_000;
+const ADMIN_LEGALITY_GZIP = 900_000;
+const ADMIN_LEGALITY_FILE = /^summit-admin-legality-.*\.js$/;
+const adminLegalityFiles = [];
 
 function dirSize(dir) {
   if (!existsSync(dir)) return 0;
@@ -45,6 +50,7 @@ function dirSize(dir) {
     else if (/^battle-engine-.*\.js$/.test(entry.name)) engineFiles.push(p);
     else if (SUMMIT_FILE.test(entry.name)) summitFiles.push(p);
     else if (LEGALITY_FILE.test(entry.name)) legalityFiles.push(p);
+    else if (ADMIN_LEGALITY_FILE.test(entry.name)) adminLegalityFiles.push(p);
     else total += statSync(p).size;
   }
   return total;
@@ -84,10 +90,20 @@ const legalityGzip = legalityFiles.reduce(
 console.log(
   `[size] summit set builder ${legalityRaw} / ${LEGALITY_RAW} bytes raw; ${legalityGzip} / ${LEGALITY_GZIP} bytes gzip (${legalityFiles.length} files)`,
 );
+const adminLegalityRaw = adminLegalityFiles.reduce((sum, file) => sum + statSync(file).size, 0);
+const adminLegalityGzip = adminLegalityFiles.reduce(
+  (sum, file) => sum + gzipSync(readFileSync(file), { level: 9 }).length,
+  0,
+);
+console.log(
+  `[size] summit admin dex ${adminLegalityRaw} / ${ADMIN_LEGALITY_RAW} bytes raw; ${adminLegalityGzip} / ${ADMIN_LEGALITY_GZIP} bytes gzip (${adminLegalityFiles.length} files)`,
+);
 const failed =
   kb > BUDGET_KB ||
   legalityRaw > LEGALITY_RAW ||
   legalityGzip > LEGALITY_GZIP ||
+  adminLegalityRaw > ADMIN_LEGALITY_RAW ||
+  adminLegalityGzip > ADMIN_LEGALITY_GZIP ||
   raw > ENGINE_RAW ||
   gzip > ENGINE_GZIP ||
   summitRaw > SUMMIT_RAW ||

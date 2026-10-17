@@ -1077,7 +1077,7 @@ body {
 .home-games {
   margin: 0 auto;
   padding: 0 clamp(1.25rem, 4vw, 3rem) calc(3rem + var(--encore-safe-bottom));
-  max-width: 46rem;
+  max-width: var(--encore-page-max, 96rem);
   scroll-margin-top: 1.5rem;
 }
 
@@ -1682,8 +1682,10 @@ body {
 }
 
 .home-footer {
-  margin-top: 3rem;
-  padding: 1.5rem 0 2.5rem;
+  box-sizing: border-box;
+  width: min(100%, var(--encore-page-max, 96rem));
+  margin: 3rem auto 0;
+  padding: 1.5rem clamp(1.25rem, 4vw, 3rem) 2.5rem;
   border-top: 1px solid var(--encore-border);
 }
 
@@ -1705,6 +1707,82 @@ body {
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
+}
+
+/* Full-page sheet swap when Light paper / Dark paper is toggled. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 720ms;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+    animation-fill-mode: both;
+  }
+
+  html.encore-theme-dark::view-transition-old(root) {
+    z-index: 2;
+    transform-origin: 50% 100%;
+    animation-name: encore-paper-lift-off;
+  }
+
+  html.encore-theme-dark::view-transition-new(root) {
+    z-index: 1;
+    animation-name: encore-paper-rise-under;
+  }
+
+  html:not(.encore-theme-dark)::view-transition-old(root) {
+    z-index: 1;
+    animation-name: encore-paper-drop-away;
+  }
+
+  html:not(.encore-theme-dark)::view-transition-new(root) {
+    z-index: 2;
+    transform-origin: 50% 0%;
+    animation-name: encore-paper-lay-on;
+  }
+}
+
+@keyframes encore-paper-lift-off {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    box-shadow: 0 0 0 rgba(15, 18, 25, 0);
+  }
+  35% {
+    transform: translateY(-1.5%) rotate(-0.4deg);
+    box-shadow: 0 24px 48px rgba(15, 18, 25, 0.22);
+  }
+  100% {
+    transform: translateY(-108%) rotate(-1.2deg);
+    box-shadow: 0 28px 56px rgba(15, 18, 25, 0.18);
+  }
+}
+
+@keyframes encore-paper-rise-under {
+  from {
+    transform: translateY(2.5%) scale(0.985);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes encore-paper-drop-away {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(108%);
+  }
+}
+
+@keyframes encore-paper-lay-on {
+  0% {
+    transform: translateY(-8%) rotate(0.6deg);
+    box-shadow: 0 24px 48px rgba(15, 18, 25, 0.22);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+    box-shadow: 0 0 0 rgba(15, 18, 25, 0);
+  }
 }
 
 .home-footer__link {
@@ -3716,6 +3794,100 @@ body {
 
 .admin-summit__table td {
   vertical-align: top;
+}
+
+.admin-summit__days {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.admin-summit__day {
+  border: 1px solid var(--encore-border);
+  border-radius: 0.9rem;
+  background: var(--encore-surface);
+}
+
+.admin-summit__day--flag {
+  border-color: color-mix(in srgb, var(--encore-danger) 50%, var(--encore-border));
+}
+
+.admin-summit__day--today {
+  box-shadow: inset 3px 0 0 var(--encore-accent);
+}
+
+.admin-summit__day-toggle {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto auto;
+  gap: 0.65rem;
+  align-items: baseline;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.7rem 0.85rem;
+  border: 0;
+  border-radius: 0.9rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.admin-summit__day-date {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.admin-summit__day-body {
+  padding: 0 0.85rem 0.8rem;
+}
+
+.admin-summit__day-actions {
+  padding: 0 0.85rem 0.75rem;
+}
+
+.admin-summit__day-body p {
+  margin: 0 0 0.45rem;
+  color: var(--encore-muted);
+  font-size: 0.88rem;
+}
+
+.admin-summit__team {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0 0 0.65rem;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-summit__team li {
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--encore-accent) 14%, var(--encore-surface));
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.admin-summit__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.75rem 0 0;
+}
+
+.admin-summit__filters button[aria-pressed='true'] {
+  background: var(--encore-ink);
+  color: var(--encore-surface);
+  border-color: var(--encore-ink);
+}
+
+@media (max-width: 720px) {
+  .admin-summit__day-toggle {
+    grid-template-columns: 1fr auto;
+  }
 }
 
 .admin-summit__flag {
@@ -6979,7 +7151,9 @@ button.admin-feed__item {
   background: var(--home-cat-letter);
 }
 
-.home-cats__indicator--animal-guess {
+.home-cats__indicator--trees,
+.home-cats__indicator--animal-guess,
+.home-cats__indicator--technology-guess {
   background: var(--home-cat-animal);
 }
 
@@ -7127,9 +7301,176 @@ button.admin-feed__item {
   background: #f6f7f8;
 }
 
+.home-cats__panel {
+  min-width: 0;
+}
+
+.home-glyph-passport {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem 0.95rem;
+  border: 1px solid #d3d6da;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.home-glyph-passport__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.home-glyph-passport__title {
+  font-weight: 700;
+}
+
+.home-glyph-passport__hint {
+  margin: 0.15rem 0 0.65rem;
+  color: var(--encore-muted);
+  font-size: 0.82rem;
+}
+
+.home-glyph-passport__slots {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+}
+
+.home-glyph-passport__slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 4.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid #d3d6da;
+  border-radius: 999px;
+  background: #f6f7f8;
+  color: var(--encore-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-glyph-passport__slot--cleared {
+  border-color: #6aaa64;
+  background: color-mix(in srgb, #6aaa64 16%, #fff);
+}
+
+.home-letter-ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.home-letter-ladder__cue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.7rem;
+}
+
+.home-letter-ladder__cue-kicker {
+  color: var(--encore-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.home-letter-ladder__cue-link {
+  color: var(--home-cat-letter);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-letter-ladder__grey {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  color: var(--encore-muted);
+  font-size: 0.88rem;
+}
+
+.home-letter-ladder__grey input {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+}
+
+.home-letter-ladder__strip {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+}
+
+.home-letter-ladder__step-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 0.8rem;
+  border: 1px solid #d3d6da;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--encore-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-letter-ladder__step--recommended .home-letter-ladder__step-link {
+  border-color: var(--home-cat-letter);
+  background: var(--home-cat-letter);
+  color: #fff;
+}
+
+.home-letter-ladder__step--done .home-letter-ladder__step-link {
+  border-color: #6aaa64;
+  background: color-mix(in srgb, #6aaa64 14%, #fff);
+}
+
+.home-letter-ladder__tiles,
+.home-letter-ladder__siblings {
+  margin: 0;
+}
+
+.home-letter-tile__step {
+  margin: 0;
+  color: var(--encore-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.home-letter-tile__ribbon {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.45rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--home-cat-letter);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 /* Metazooa tab: leafy, earthy cards with organic corners. */
+.home-cat--trees .home-game-row,
+.home-cat--trees .home-game-row:last-child,
 .home-cat--animal-guess .home-game-row,
-.home-cat--animal-guess .home-game-row:last-child {
+.home-cat--animal-guess .home-game-row:last-child,
+.home-cat--technology-guess .home-game-row,
+.home-cat--technology-guess .home-game-row:last-child {
   overflow: hidden;
   padding: 1.25rem 1.3rem;
   border: 1px solid #cddcbc;
@@ -7139,15 +7480,195 @@ button.admin-feed__item {
     linear-gradient(160deg, #f4f8ee, #e6efdc);
 }
 
-.home-cat--animal-guess .home-game-row__name {
+.home-cat--trees .home-game-row__name,
+.home-cat--animal-guess .home-game-row__name,
+.home-cat--technology-guess .home-game-row__name {
   color: #3f5a2a;
 }
 
-.home-cat--animal-guess .home-game-row__genre {
+.home-cat--trees .home-game-row__genre,
+.home-cat--animal-guess .home-game-row__genre,
+.home-cat--technology-guess .home-game-row__genre {
   color: var(--home-cat-animal);
 }
 
+/* Geography tab: world Atlas, then a continent grid. */
+.home-geo {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.home-geo-world {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.15rem 1.2rem 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--encore-accent) 35%, var(--encore-border));
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(circle at 100% 0, color-mix(in srgb, var(--encore-accent) 18%, transparent) 0 6rem, transparent 6.1rem),
+    var(--encore-surface);
+}
+
+.home-geo-world__kicker {
+  margin: 0;
+  color: var(--encore-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.home-geo-world__name {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.2rem 0 0;
+  font-family: var(--encore-font-display);
+  font-size: 1.7rem;
+  font-weight: 650;
+  color: var(--encore-ink);
+}
+
+.home-geo-world__blurb {
+  margin: 0.35rem 0 0;
+  max-width: 38rem;
+  color: var(--encore-muted);
+}
+
+.home-geo-world .home-mode-rail,
+.home-geo-card .home-mode-rail {
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+
+@media (min-width: 800px) {
+  .home-geo-world {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+    align-items: center;
+  }
+}
+
+.home-geo-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+@media (min-width: 640px) {
+  .home-geo-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .home-geo-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.home-geo-card {
+  --home-geo-tint: color-mix(in srgb, var(--encore-accent) 16%, var(--encore-surface));
+  position: relative;
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+  height: 100%;
+  padding: 0.95rem 1rem 1rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--home-geo-tint) 55%, var(--encore-border));
+  border-radius: 1.15rem;
+  background:
+    linear-gradient(165deg, var(--home-geo-tint), var(--encore-surface));
+}
+
+.home-geo-card--europe { --home-geo-tint: color-mix(in srgb, var(--encore-accent) 22%, var(--encore-surface)); }
+.home-geo-card--africa { --home-geo-tint: color-mix(in srgb, var(--encore-ink) 8%, var(--encore-surface)); }
+.home-geo-card--asia { --home-geo-tint: color-mix(in srgb, var(--encore-accent) 12%, var(--encore-surface)); }
+.home-geo-card--north-america { --home-geo-tint: color-mix(in srgb, var(--encore-accent) 28%, var(--encore-bg)); }
+.home-geo-card--south-america { --home-geo-tint: color-mix(in srgb, var(--encore-ink) 5%, var(--encore-surface)); }
+.home-geo-card--oceania { --home-geo-tint: color-mix(in srgb, var(--encore-accent) 18%, var(--encore-bg)); }
+
+.home-geo-card__top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.home-geo-card__mark {
+  width: 4.25rem;
+  height: 3.3rem;
+  flex: none;
+  color: var(--encore-accent);
+}
+
+.home-geo-card__name {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-family: var(--encore-font-display);
+  font-size: 1.25rem;
+  font-weight: 650;
+  color: var(--encore-ink);
+}
+
+.home-geo-card__count,
+.home-geo-card__blurb {
+  margin: 0.15rem 0 0;
+  color: var(--encore-muted);
+  font-size: 0.92rem;
+}
+
+.home-geo-card__ribbon {
+  justify-self: start;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--encore-ink);
+  color: var(--encore-bg);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.home-geo-card--soon .home-geo-card__top,
+.home-geo-card--soon .home-geo-card__blurb {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-geo-world,
+  .home-geo-card {
+    animation: none;
+  }
+}
+
 /* Pokémon tab: pastel battle cards, one tint per challenge. */
+.home-battle-browse {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  margin: 0 0 0.9rem;
+  padding: 0 1.15rem;
+  border: 1.5px solid var(--home-cat-pokemon, #c8423b);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--home-cat-pokemon, #c8423b);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-battle-browse:hover {
+  background: var(--home-cat-pokemon, #c8423b);
+  color: #fff;
+}
+
 .home-battle-grid {
   list-style: none;
   margin: 0;
@@ -7348,20 +7869,31 @@ button.admin-feed__item {
   background: #f5c518;
 }
 
-/* Summit difficulty tiers (v2): a pill radio group above the battle panel. */
+/* Summit keeps a wide centered column. Grid boards keep --encore-board-max. */
+.encore-shell__header {
+  padding-inline: max(1rem, calc((100% - var(--encore-page-max, 96rem)) / 2));
+}
 .encore-shell__main--summit {
   flex-direction: column;
   align-items: center;
-  width: min(100%, var(--encore-board-max));
+  width: 100%;
+  max-width: none;
+}
+.encore-shell__panel--summit {
+  width: min(100%, var(--encore-page-max, 96rem));
+  max-width: var(--encore-page-max, 96rem);
   margin-inline: auto;
+  overflow: visible;
+  align-items: stretch;
 }
 .summit-tiers {
-  width: min(100%, var(--encore-board-max));
+  width: min(100%, var(--encore-page-max, 96rem));
+  margin-inline: auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem 0.85rem;
-  margin: 0 0 0.75rem;
+  margin: 0 auto 0.75rem;
 }
 .summit-tiers__group {
   display: inline-flex;
@@ -7391,39 +7923,6 @@ button.admin-feed__item {
   margin: 0;
   color: var(--encore-muted);
   font-size: 0.9rem;
-}
-
-.battle-music {
-  max-width: 72rem;
-  margin: 0.5rem auto;
-  padding: 0.5rem 1rem;
-}
-.battle-music > summary {
-  min-height: 44px;
-  cursor: pointer;
-  padding: 0.65rem 0;
-}
-.battle-music label {
-  display: block;
-  margin-block: 0.5rem;
-}
-.battle-music audio {
-  max-width: 100%;
-}
-.battle-catalogue__filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-block: 1rem;
-}
-.battle-catalogue__filters label {
-  display: grid;
-  gap: 0.25rem;
-}
-.battle-catalogue__filters input,
-.battle-catalogue__filters select {
-  min-height: 44px;
-  padding: 0.5rem;
 }
 
 .encore-skip {

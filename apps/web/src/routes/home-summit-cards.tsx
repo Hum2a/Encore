@@ -72,11 +72,10 @@ export function SummitBattleCards({
   return (
     <>
       {browseLink ? (
-        <p>
-          <Link className="encore-focus-ring" to="/summit/battles">
-            Browse the battle catalogue
-          </Link>
-        </p>
+        <Link className="home-battle-browse encore-focus-ring" to="/summit/battles">
+          Browse the battle catalogue
+          <span aria-hidden="true">→</span>
+        </Link>
       ) : null}
       <ul className="home-battle-grid">
         {orderBattleCards(entries, today).map(({ entry, info, next }, index) => {

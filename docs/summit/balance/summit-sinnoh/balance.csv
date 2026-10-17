@@ -1,5 +1,5 @@
 date,bot,battles,won,lost,draw,win_rate,avg_turns,team
-2026-12-15,greedy,20,8,11,1,0.400,15.0,lucario blastoise metagross gengar rotom-wash honchkrow
-2026-12-15,heuristic,20,8,12,0,0.400,17.5,lucario blastoise metagross gengar rotom-wash honchkrow
-2026-12-22,greedy,20,15,5,0,0.750,17.4,mamoswine gengar flygon tentacruel rotom-wash jirachi
-2026-12-22,heuristic,20,11,9,0,0.550,22.4,mamoswine gengar flygon tentacruel rotom-wash jirachi
+2027-02-02,greedy,40,9,31,0,0.225,17.8,infernape porygon-z scizor shaymin uxie typhlosion
+2027-02-02,heuristic,40,16,24,0,0.400,21.7,infernape porygon-z scizor shaymin uxie typhlosion
+2027-02-09,greedy,40,36,4,0,0.900,16.6,honchkrow giratina garchomp mesprit milotic mismagius
+2027-02-09,heuristic,40,34,6,0,0.850,24.7,honchkrow giratina garchomp mesprit milotic mismagius

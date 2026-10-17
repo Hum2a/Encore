@@ -1,57 +1,38 @@
-import { useEffect, useRef, useState } from 'react';
-import './battle-music.css';
-import { useLocation } from 'react-router-dom';
-import { summitMusicVolume, useSummitPrefs } from '../lib/game-prefs.js';
+import { useEffect } from 'react';
+import type { SummitPrefs } from '../lib/game-prefs.js';
+import { releaseBattleMusic, syncBattleMusic, unlockGameSfx } from '../lib/game-sfx.js';
 
-/** Kept above the routes so a track continues between battles. */
-export function BattleMusic() {
-  const { pathname } = useLocation();
-  const { prefs } = useSummitPrefs();
-  const audio = useRef<HTMLAudioElement>(null);
-  const [track, setTrack] = useState<{ url: string; name: string } | null>(null);
-  const [error, setError] = useState(false);
-  const inBattle = /^\/summit(?:-|\/|$)/.test(pathname);
-  const gain = summitMusicVolume(prefs);
+/**
+ * Bundled battle loop. Starts only after a gesture, while music is enabled,
+ * the battle is in progress, and the tab is visible. Hiding the tab or
+ * leaving the battle pauses it. The loop offset is kept until unmount.
+ */
+export function useSummitBattleMusic(
+  phase: string,
+  prefs: Pick<SummitPrefs, 'music' | 'musicVolume'>,
+): void {
   useEffect(() => {
-    if (!track) return;
-    return () => URL.revokeObjectURL(track.url);
-  }, [track]);
-  useEffect(() => {
-    if (!inBattle) audio.current?.pause();
-  }, [inBattle]);
-  useEffect(() => {
-    const el = audio.current;
-    if (!el) return;
-    el.volume = gain;
-    el.muted = gain <= 0;
-  }, [gain]);
-  return (
-    <details className="battle-music" hidden={!inBattle}>
-      <summary className="encore-focus-ring">Battle music{track ? `: ${track.name}` : ''}</summary>
-      <p>Choose a track from your device. It loops across battles while you browse Summit.</p>
-      <label>
-        Choose music
-        <input
-          type="file"
-          accept="audio/*"
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            setError(false);
-            setTrack({ url: URL.createObjectURL(file), name: file.name });
-          }}
-        />
-      </label>
-      <audio
-        ref={audio}
-        aria-label="Battle music playback"
-        src={track?.url}
-        controls
-        loop
-        onError={() => setError(true)}
-      />
-      {error ? <p role="alert">This track could not play. Try another audio file.</p> : null}
-      <p>Music stays on your device. Encore's soundtrack will be selected later.</p>
-    </details>
-  );
+    const sync = () => {
+      syncBattleMusic({
+        enabled: prefs.music,
+        volume: prefs.musicVolume,
+        active: phase === 'battle' && document.visibilityState === 'visible',
+      });
+    };
+    sync();
+    const unlock = () => {
+      unlockGameSfx();
+      sync();
+    };
+    window.addEventListener('pointerdown', unlock);
+    window.addEventListener('keydown', unlock);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, [phase, prefs.music, prefs.musicVolume]);
+
+  useEffect(() => () => releaseBattleMusic(), []);
 }

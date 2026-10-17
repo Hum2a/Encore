@@ -22,6 +22,7 @@ describe('summit prefs', () => {
       damageRanges: true,
       sound: false,
       haptics: true,
+      music: false,
       musicVolume: 0.7,
       sfxVolume: 0.7,
       soundPromptDismissed: false,
@@ -38,6 +39,7 @@ describe('summit prefs', () => {
       parseSummitPrefs({ textSpeed: 'fast', damageRanges: false, skin: 'Bad Skin!', sound: 'yes' }),
     ).toEqual({ ...SUMMIT_PREFS_DEFAULTS, textSpeed: 'fast', damageRanges: false });
     expect(parseSummitPrefs(null)).toEqual(SUMMIT_PREFS_DEFAULTS);
+    expect(parseSummitPrefs({ sound: true }).music).toBe(false);
     expect(parseSummitPrefs({ unknown: 1 })).toEqual(SUMMIT_PREFS_DEFAULTS);
   });
 

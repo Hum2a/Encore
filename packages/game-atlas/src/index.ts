@@ -1,4 +1,6 @@
 export type {
+  AtlasContinentGame,
+  AtlasContinentScope,
   AtlasCountry,
   AtlasMove,
   AtlasPlayState,
@@ -8,13 +10,20 @@ export type {
   GuessFeedback,
 } from './types.js';
 export {
+  ATLAS_CONTINENT_GAMES,
+  ATLAS_GAME_IDS,
   ATLAS_SCOPE,
   CATALOGUE_VERSION,
   GENERATOR_VERSION,
+  atlasDisplayName,
+  continentForScope,
+  isAtlasGameId,
 } from './types.js';
 export {
   ANSWER_POOL,
   COUNTRIES,
+  answerPoolForScope,
+  countryInScope,
   getCountry,
   hasCountry,
   normalizeCountryQuery,
@@ -22,15 +31,12 @@ export {
   searchCountries,
 } from './countries.js';
 export { distanceKm, proximity01 } from './distance.js';
+export { atlasScoreLabel, atlasShareGrid, atlasShareText, guessToShareEmoji } from './share.js';
 export {
-  atlasScoreLabel,
-  atlasShareGrid,
-  atlasShareText,
-  guessToShareEmoji,
-} from './share.js';
-export {
+  ATLAS_MODULES,
   applyMove,
   atlasGameModule,
+  createAtlasModule,
   decode,
   encode,
   initPlay,

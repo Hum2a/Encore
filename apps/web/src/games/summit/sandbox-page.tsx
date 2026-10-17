@@ -17,6 +17,7 @@ import {
 } from '@encore/game-summit';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useSummitBattleMusic } from '../../components/battle-music.js';
 import { useSummitPrefs } from '../../lib/game-prefs.js';
 import { utcTodayIso } from '../../lib/play-state-db.js';
 import { BattlePanel } from './battle-panel.js';
@@ -28,7 +29,7 @@ import { SummitSkinProvider } from './slots/index.js';
 import { useSkin } from './slots/registry.js';
 import { useBattle } from './use-battle.js';
 import { sandboxAccess, type SandboxAccess } from './summit-helpers.js';
-import { sandboxTeamTotals } from './qol-wave.js';
+import { resultVoiceLine, sandboxTeamTotals } from './qol-wave.js';
 import {
   deleteSandboxTeam,
   duplicateSandboxTeam,
@@ -37,6 +38,7 @@ import {
   type SavedSandboxTeam,
 } from './sandbox-teams.js';
 import { useBattleFeedback } from './use-battle-feedback.js';
+import { useOutcomeSting } from './use-outcome-sting.js';
 import { rulesetLegalityHint } from './rule-cards.js';
 
 type Pip = 'standing' | 'down' | 'unknown';
@@ -78,11 +80,27 @@ function SandboxBattle({ config, onExit }: { config: SandboxConfig; onExit: () =
     forecast: prefs.damageRanges,
     content,
   });
-  useBattleFeedback(battle.queue.state.current, battle.queue.playing, prefs);
+  useBattleFeedback(
+    battle.queue.state.current,
+    battle.queue.state.pending,
+    battle.queue.playing,
+    prefs,
+  );
+  useSummitBattleMusic(playState.phase, prefs);
   const [resultOpen, setResultOpen] = useState(false);
   const [replayOpen, setReplayOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
   const onFinished = useCallback(() => setResultOpen(true), []);
+  useOutcomeSting({
+    phase: playState.phase,
+    outcome: playState.outcome,
+    resultOpen,
+    prefs,
+    voiceLine: playState.outcome
+      ? resultVoiceLine(playState.outcome, context.trainer.name, playState.forfeited)
+      : '',
+    dedupeKey: `sandbox:${playState.turns.length}:${playState.outcome ?? 'none'}`,
+  });
 
   if (playState.phase === 'lead') {
     return (

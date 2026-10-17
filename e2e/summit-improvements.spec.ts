@@ -170,45 +170,20 @@ test('move details can be collapsed without hiding move choices', async ({ page 
   await expect(details.locator('.summit-moveinfo')).toBeVisible();
 });
 
-test('local battle music loads under the production media policy', async ({ page }) => {
+test('bundled battle music is off by default and served from this site', async ({ page }) => {
   const headers = readFileSync(new URL('../apps/web/public/_headers', import.meta.url), 'utf8');
   const mediaPolicy = headers.match(/media-src [^;]+/)?.[0] ?? '';
-  expect(mediaPolicy).toBe("media-src 'self' blob:");
-  await page.route('**/summit/battles', async (route) => {
-    const response = await route.fetch();
-    await route.fulfill({
-      response,
-      headers: { ...response.headers(), 'content-security-policy': mediaPolicy },
-    });
-  });
+  expect(mediaPolicy).toContain("media-src 'self'");
   await page.route('**/v1/auth/me', (route) =>
     route.fulfill({
       json: { accountsEnabled: false, isBetaTester: true, betaFlags: ['catalog.summit'] },
     }),
   );
-  await page.goto('/summit/battles');
-  await page.locator('.battle-music > summary').click();
-  // One second of silent PCM, generated here rather than shipping a soundtrack fixture.
-  const wav = Buffer.alloc(16044);
-  wav.write('RIFF', 0);
-  wav.writeUInt32LE(16036, 4);
-  wav.write('WAVEfmt ', 8);
-  wav.writeUInt32LE(16, 16);
-  wav.writeUInt16LE(1, 20);
-  wav.writeUInt16LE(1, 22);
-  wav.writeUInt32LE(8000, 24);
-  wav.writeUInt32LE(16000, 28);
-  wav.writeUInt16LE(2, 32);
-  wav.writeUInt16LE(16, 34);
-  wav.write('data', 36);
-  wav.writeUInt32LE(16000, 40);
-  await page
-    .locator('.battle-music input')
-    .setInputFiles({ name: 'battle.wav', mimeType: 'audio/wav', buffer: wav });
-  const audio = page.locator('.battle-music audio');
-  await expect
-    .poll(() => audio.evaluate((element: HTMLAudioElement) => element.readyState))
-    .toBeGreaterThan(0);
-  expect(await audio.evaluate((element: HTMLAudioElement) => element.error)).toBeNull();
-  expect(await audio.evaluate((element: HTMLAudioElement) => element.duration)).toBe(1);
+  await page.goto('/summit/settings');
+  const music = page.getByRole('checkbox', { name: 'Battle music' });
+  await expect(music).toBeVisible();
+  await expect(music).not.toBeChecked();
+  const track = await page.request.get('/sounds/summit-battle-loop.ogg');
+  expect(track.ok()).toBe(true);
+  expect(track.headers()['content-type'] ?? '').toMatch(/ogg|audio/);
 });

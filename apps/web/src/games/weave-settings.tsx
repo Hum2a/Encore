@@ -7,7 +7,12 @@ import {
   useGamePrefs,
   weaveShellCssVars,
 } from '../lib/game-prefs.js';
-import { playGameSfx, unlockGameSfx, type SfxEvent } from '../lib/game-sfx.js';
+import {
+  playGameSfx,
+  SOUND_PACK_TONE_NOTE,
+  unlockGameSfx,
+  type SfxEvent,
+} from '../lib/game-sfx.js';
 
 const PRESETS: { id: ZipPresetId; label: string }[] = [
   { id: 'default', label: 'Default' },
@@ -273,6 +278,7 @@ export function WeaveSettingsPanel() {
             onChange={(e) => updatePrefs({ volume: Number(e.target.value) })}
           />
         </label>
+        <p>{SOUND_PACK_TONE_NOTE}</p>
         <div className="weave-settings__presets" role="group" aria-label="Tone">
           {TONES.map((t) => (
             <button

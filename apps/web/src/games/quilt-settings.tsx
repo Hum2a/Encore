@@ -6,7 +6,12 @@ import {
   quiltShellCssVars,
   useGamePrefs,
 } from '../lib/game-prefs.js';
-import { playGameSfx, unlockGameSfx, type SfxEvent } from '../lib/game-sfx.js';
+import {
+  playGameSfx,
+  SOUND_PACK_TONE_NOTE,
+  unlockGameSfx,
+  type SfxEvent,
+} from '../lib/game-sfx.js';
 import { QUILT_REGION_COLORS } from './quilt-board.js';
 
 const PRESETS: { id: ZipPresetId; label: string }[] = [
@@ -185,6 +190,7 @@ export function QuiltSettingsPanel() {
             onChange={(e) => updatePrefs({ volume: Number(e.target.value) })}
           />
         </label>
+        <p>{SOUND_PACK_TONE_NOTE}</p>
         <div className="stitch-settings__presets" role="group" aria-label="Tone">
           {TONES.map((t) => (
             <button

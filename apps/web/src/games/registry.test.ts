@@ -62,18 +62,34 @@ describe('PLAYER_CATALOG coming soon scaffolding', () => {
     expect(CATALOG_FAMILIES.map((f) => [f.id, f.tab])).toEqual([
       ['grid-logic', 'LinkedIn'],
       ['letter-guess', 'Wordle'],
-      ['animal-guess', 'Metazooa'],
+      ['trees', 'Trees'],
       ['geography', 'Geography'],
       ['pokemon-battle', 'Pokémon'],
     ]);
     expect(CATALOG_FAMILIES[0]?.analog).toBe('Like LinkedIn puzzles');
     expect(CATALOG_FAMILIES[1]?.analog).toBe('Like Wordle');
+    expect(listPlayerGamesByFamily('trees').map((game) => game.id)).toEqual(
+      expect.arrayContaining(['kinship', 'grove', 'stack']),
+    );
+    expect(
+      listPlayerGamesByFamily('trees').every((game) =>
+        ['animal-guess', 'plant-guess', 'technology-guess'].includes(game.family),
+      ),
+    ).toBe(true);
     expect(CATALOG_FAMILIES[3]?.analog).toBe('Like geography globes');
   });
 
   it('lists Atlas under geography', () => {
     const geo = listPlayerGamesByFamily('geography');
-    expect(geo.map((g) => g.id)).toEqual(['atlas']);
+    expect(geo.map((g) => g.id)).toEqual([
+      'atlas',
+      'atlas-europe',
+      'atlas-africa',
+      'atlas-asia',
+      'atlas-north-america',
+      'atlas-south-america',
+      'atlas-oceania',
+    ]);
     expect(isCatalogEntryUnlocked(geo[0]!, false)).toBe(true);
   });
 
@@ -109,6 +125,12 @@ describe('PLAYER_CATALOG coming soon scaffolding', () => {
 });
 
 describe('isCatalogEntryUnlocked', () => {
+  it('makes Grove publicly accessible in the plant-guess family', () => {
+    const grove = listPlayerGamesByFamily('plant-guess')[0]!;
+    expect(grove.id).toBe('grove');
+    expect(isCatalogEntryUnlocked(grove, false)).toBe(true);
+  });
+
   it('makes Kinship publicly accessible in the animal-guess family', () => {
     const kinship = listPlayerGamesByFamily('animal-guess')[0]!;
     expect(kinship.id).toBe('kinship');

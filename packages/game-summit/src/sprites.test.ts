@@ -121,9 +121,12 @@ describe('mirrored sprites', () => {
     for (const category of ['Physical', 'Special', 'Status']) {
       expect(summitSprites.categoryIcon(category).ok).toBe(true);
     }
-    // Gen 3 has 17 types plus "???" (Curse).
+    // Gen 3 has 17 types plus "???" (Curse). Fairy is mirrored for later generations.
     expect(summitSprites.typeIcon('???').ok).toBe(true);
-    expect(summitSprites.typeIcon('Fairy').ok).toBe(false);
+    expect(summitSprites.typeIcon('Fairy').ok).toBe(true);
+    for (const set of sets) {
+      for (const move of set.moves) expect(move.type, set.id).not.toBe('Fairy');
+    }
   });
 });
 
@@ -135,6 +138,10 @@ describe('credits', () => {
         '@pkmn/sim',
         '@pkmn/img',
         '@smogon/calc',
+        'Nostromo',
+        'Brian MacIntosh (BMacZero)',
+        'pyranostudios',
+        'frosty ham',
       ]),
     );
     for (const name of ['@pkmn/sim', '@pkmn/img', '@smogon/calc']) {

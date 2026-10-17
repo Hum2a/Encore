@@ -31,6 +31,18 @@ export interface SummitDexSetEntry {
   challenges: string[];
 }
 
+/** One named Smogon analysis set, as Showdown export text. */
+export interface SummitSmogonSet {
+  name: string;
+  showdown: string;
+}
+
+export interface SummitSmogonSetsResponse {
+  format: string;
+  species: string;
+  sets: SummitSmogonSet[];
+}
+
 export interface SummitDexResponse {
   pools: SummitDexPoolSummary[];
   sets: SummitDexSetEntry[];

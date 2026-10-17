@@ -30,6 +30,8 @@ export const simDamage: DamageSource = ({ battle, attacker, defender, move: id }
       const move = copy.dex.getActiveMove(id);
       // Forecast ordinary hits. Guaranteed-crit moves retain their cartridge rule.
       if (move.willCrit === undefined) move.willCrit = false;
+      // Choice items add choicelock from ModifyMove, and that volatile reads activeMove.
+      copy.activeMove = move;
       copy.singleEvent('ModifyMove', move, null, source, target, move, move);
       copy.runEvent('ModifyMove', source, target, move, move);
       let chance = copy.runEvent('ModifyAccuracy', target, source, move, move.accuracy) as

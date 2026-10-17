@@ -1,4 +1,1748 @@
 {
+  "trainer-blaine-v1.json": {
+    "kind": "trainer",
+    "id": "blaine",
+    "version": 1,
+    "name": "Blaine",
+    "sprite": "blaine",
+    "ruleset": "gen1",
+    "lead": {
+      "policy": "fixed",
+      "slot": 0
+    },
+    "ai": {
+      "profile": "heuristic",
+      "params": {
+        "mistake": 0.2
+      }
+    },
+    "lines": {
+      "intro": "Fire is simple until the recharge turn. Plan for it.",
+      "outro": "The heat broke before you did. Take the win."
+    },
+    "team": [
+      {
+        "id": "magmar",
+        "species": "Magmar",
+        "speciesId": "magmar",
+        "types": [
+          "Fire"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 65,
+          "atk": 95,
+          "def": 57,
+          "spa": 85,
+          "spd": 85,
+          "spe": 93
+        },
+        "bst": 480,
+        "stats": {
+          "hp": 333,
+          "atk": 288,
+          "def": 212,
+          "spa": 268,
+          "spd": 268,
+          "spe": 284
+        },
+        "moves": [
+          {
+            "id": "fireblast",
+            "name": "Fire Blast",
+            "type": "Fire",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 85,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "psychic",
+            "name": "Psychic",
+            "type": "Psychic",
+            "category": "Special",
+            "power": 90,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "bodyslam",
+            "name": "Body Slam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 85,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "confuseray",
+            "name": "Confuse Ray",
+            "type": "Ghost",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "arcanine",
+        "species": "Arcanine",
+        "speciesId": "arcanine",
+        "types": [
+          "Fire"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 90,
+          "atk": 110,
+          "def": 80,
+          "spa": 80,
+          "spd": 80,
+          "spe": 95
+        },
+        "bst": 535,
+        "stats": {
+          "hp": 383,
+          "atk": 318,
+          "def": 258,
+          "spa": 258,
+          "spd": 258,
+          "spe": 288
+        },
+        "moves": [
+          {
+            "id": "fireblast",
+            "name": "Fire Blast",
+            "type": "Fire",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 85,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "bodyslam",
+            "name": "Body Slam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 85,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "hyperbeam",
+            "name": "Hyper Beam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 150,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "rest",
+            "name": "Rest",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 16,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "ninetales",
+        "species": "Ninetales",
+        "speciesId": "ninetales",
+        "types": [
+          "Fire"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 73,
+          "atk": 76,
+          "def": 75,
+          "spa": 100,
+          "spd": 100,
+          "spe": 100
+        },
+        "bst": 524,
+        "stats": {
+          "hp": 349,
+          "atk": 250,
+          "def": 248,
+          "spa": 298,
+          "spd": 298,
+          "spe": 298
+        },
+        "moves": [
+          {
+            "id": "fireblast",
+            "name": "Fire Blast",
+            "type": "Fire",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 85,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "confuseray",
+            "name": "Confuse Ray",
+            "type": "Ghost",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "bodyslam",
+            "name": "Body Slam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 85,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "hyperbeam",
+            "name": "Hyper Beam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 150,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "flareon",
+        "species": "Flareon",
+        "speciesId": "flareon",
+        "types": [
+          "Fire"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 65,
+          "atk": 130,
+          "def": 60,
+          "spa": 110,
+          "spd": 110,
+          "spe": 65
+        },
+        "bst": 540,
+        "stats": {
+          "hp": 333,
+          "atk": 358,
+          "def": 218,
+          "spa": 318,
+          "spd": 318,
+          "spe": 228
+        },
+        "moves": [
+          {
+            "id": "fireblast",
+            "name": "Fire Blast",
+            "type": "Fire",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 85,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "bodyslam",
+            "name": "Body Slam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 85,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "hyperbeam",
+            "name": "Hyper Beam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 150,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "rest",
+            "name": "Rest",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 16,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "charizard",
+        "species": "Charizard",
+        "speciesId": "charizard",
+        "types": [
+          "Fire",
+          "Flying"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 78,
+          "atk": 84,
+          "def": 78,
+          "spa": 85,
+          "spd": 85,
+          "spe": 100
+        },
+        "bst": 510,
+        "stats": {
+          "hp": 359,
+          "atk": 266,
+          "def": 254,
+          "spa": 268,
+          "spd": 268,
+          "spe": 298
+        },
+        "moves": [
+          {
+            "id": "fireblast",
+            "name": "Fire Blast",
+            "type": "Fire",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 85,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "earthquake",
+            "name": "Earthquake",
+            "type": "Ground",
+            "category": "Physical",
+            "power": 100,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "swordsdance",
+            "name": "Swords Dance",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 48,
+            "priority": 0
+          },
+          {
+            "id": "slash",
+            "name": "Slash",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 70,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "moltres",
+        "species": "Moltres",
+        "speciesId": "moltres",
+        "types": [
+          "Fire",
+          "Flying"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 90,
+          "atk": 100,
+          "def": 90,
+          "spa": 125,
+          "spd": 125,
+          "spe": 90
+        },
+        "bst": 620,
+        "stats": {
+          "hp": 383,
+          "atk": 298,
+          "def": 278,
+          "spa": 348,
+          "spd": 348,
+          "spe": 278
+        },
+        "moves": [
+          {
+            "id": "fireblast",
+            "name": "Fire Blast",
+            "type": "Fire",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 85,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "agility",
+            "name": "Agility",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 48,
+            "priority": 0
+          },
+          {
+            "id": "hyperbeam",
+            "name": "Hyper Beam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 150,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "rest",
+            "name": "Rest",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 16,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      }
+    ],
+    "hash": "1ef59aa4b5fe64"
+  },
+  "trainer-brock-v1.json": {
+    "kind": "trainer",
+    "id": "brock",
+    "version": 1,
+    "name": "Brock",
+    "sprite": "brock",
+    "ruleset": "gen1",
+    "lead": {
+      "policy": "fixed",
+      "slot": 0
+    },
+    "ai": {
+      "profile": "heuristic",
+      "params": {
+        "mistake": 0.3
+      }
+    },
+    "lines": {
+      "intro": "Stone holds. Let us see if your six can crack it.",
+      "outro": "You broke through. The rock was not enough today."
+    },
+    "team": [
+      {
+        "id": "golem",
+        "species": "Golem",
+        "speciesId": "golem",
+        "types": [
+          "Rock",
+          "Ground"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 80,
+          "atk": 110,
+          "def": 130,
+          "spa": 55,
+          "spd": 55,
+          "spe": 45
+        },
+        "bst": 475,
+        "stats": {
+          "hp": 363,
+          "atk": 318,
+          "def": 358,
+          "spa": 208,
+          "spd": 208,
+          "spe": 188
+        },
+        "moves": [
+          {
+            "id": "earthquake",
+            "name": "Earthquake",
+            "type": "Ground",
+            "category": "Physical",
+            "power": 100,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "rockslide",
+            "name": "Rock Slide",
+            "type": "Rock",
+            "category": "Physical",
+            "power": 75,
+            "accuracy": 90,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "explosion",
+            "name": "Explosion",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 170,
+            "accuracy": 100,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "bodyslam",
+            "name": "Body Slam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 85,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "rhydon",
+        "species": "Rhydon",
+        "speciesId": "rhydon",
+        "types": [
+          "Ground",
+          "Rock"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 105,
+          "atk": 130,
+          "def": 120,
+          "spa": 45,
+          "spd": 45,
+          "spe": 40
+        },
+        "bst": 485,
+        "stats": {
+          "hp": 413,
+          "atk": 358,
+          "def": 338,
+          "spa": 188,
+          "spd": 188,
+          "spe": 178
+        },
+        "moves": [
+          {
+            "id": "earthquake",
+            "name": "Earthquake",
+            "type": "Ground",
+            "category": "Physical",
+            "power": 100,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "rockslide",
+            "name": "Rock Slide",
+            "type": "Rock",
+            "category": "Physical",
+            "power": 75,
+            "accuracy": 90,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "bodyslam",
+            "name": "Body Slam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 85,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "substitute",
+            "name": "Substitute",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 16,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "omastar",
+        "species": "Omastar",
+        "speciesId": "omastar",
+        "types": [
+          "Rock",
+          "Water"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 70,
+          "atk": 60,
+          "def": 125,
+          "spa": 115,
+          "spd": 115,
+          "spe": 55
+        },
+        "bst": 540,
+        "stats": {
+          "hp": 343,
+          "atk": 218,
+          "def": 348,
+          "spa": 328,
+          "spd": 328,
+          "spe": 208
+        },
+        "moves": [
+          {
+            "id": "surf",
+            "name": "Surf",
+            "type": "Water",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "blizzard",
+            "name": "Blizzard",
+            "type": "Ice",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "rest",
+            "name": "Rest",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "bodyslam",
+            "name": "Body Slam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 85,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "kabutops",
+        "species": "Kabutops",
+        "speciesId": "kabutops",
+        "types": [
+          "Rock",
+          "Water"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 60,
+          "atk": 115,
+          "def": 105,
+          "spa": 70,
+          "spd": 70,
+          "spe": 80
+        },
+        "bst": 500,
+        "stats": {
+          "hp": 323,
+          "atk": 328,
+          "def": 308,
+          "spa": 238,
+          "spd": 238,
+          "spe": 258
+        },
+        "moves": [
+          {
+            "id": "swordsdance",
+            "name": "Swords Dance",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 48,
+            "priority": 0
+          },
+          {
+            "id": "slash",
+            "name": "Slash",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 70,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "surf",
+            "name": "Surf",
+            "type": "Water",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "hyperbeam",
+            "name": "Hyper Beam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 150,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "aerodactyl",
+        "species": "Aerodactyl",
+        "speciesId": "aerodactyl",
+        "types": [
+          "Rock",
+          "Flying"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 80,
+          "atk": 105,
+          "def": 65,
+          "spa": 60,
+          "spd": 60,
+          "spe": 130
+        },
+        "bst": 500,
+        "stats": {
+          "hp": 363,
+          "atk": 308,
+          "def": 228,
+          "spa": 218,
+          "spd": 218,
+          "spe": 358
+        },
+        "moves": [
+          {
+            "id": "fireblast",
+            "name": "Fire Blast",
+            "type": "Fire",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 85,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "hyperbeam",
+            "name": "Hyper Beam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 150,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "agility",
+            "name": "Agility",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 48,
+            "priority": 0
+          },
+          {
+            "id": "substitute",
+            "name": "Substitute",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 16,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "onix",
+        "species": "Onix",
+        "speciesId": "onix",
+        "types": [
+          "Rock",
+          "Ground"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 35,
+          "atk": 45,
+          "def": 160,
+          "spa": 30,
+          "spd": 30,
+          "spe": 70
+        },
+        "bst": 370,
+        "stats": {
+          "hp": 273,
+          "atk": 188,
+          "def": 418,
+          "spa": 158,
+          "spd": 158,
+          "spe": 238
+        },
+        "moves": [
+          {
+            "id": "rockslide",
+            "name": "Rock Slide",
+            "type": "Rock",
+            "category": "Physical",
+            "power": 75,
+            "accuracy": 90,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "bodyslam",
+            "name": "Body Slam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 85,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "explosion",
+            "name": "Explosion",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 170,
+            "accuracy": 100,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "substitute",
+            "name": "Substitute",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 16,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      }
+    ],
+    "hash": "143320ba25e39a"
+  },
+  "trainer-erika-v1.json": {
+    "kind": "trainer",
+    "id": "erika",
+    "version": 1,
+    "name": "Erika",
+    "sprite": "erika",
+    "ruleset": "gen1",
+    "lead": {
+      "policy": "fixed",
+      "slot": 0
+    },
+    "ai": {
+      "profile": "heuristic",
+      "params": {
+        "mistake": 0.24
+      }
+    },
+    "lines": {
+      "intro": "Patience and a little sleep will test your whole six.",
+      "outro": "You woke the field and still won. Well fought."
+    },
+    "team": [
+      {
+        "id": "venusaur",
+        "species": "Venusaur",
+        "speciesId": "venusaur",
+        "types": [
+          "Grass",
+          "Poison"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 80,
+          "atk": 82,
+          "def": 83,
+          "spa": 100,
+          "spd": 100,
+          "spe": 80
+        },
+        "bst": 525,
+        "stats": {
+          "hp": 363,
+          "atk": 262,
+          "def": 264,
+          "spa": 298,
+          "spd": 298,
+          "spe": 258
+        },
+        "moves": [
+          {
+            "id": "razorleaf",
+            "name": "Razor Leaf",
+            "type": "Grass",
+            "category": "Special",
+            "power": 55,
+            "accuracy": 95,
+            "pp": 40,
+            "priority": 0
+          },
+          {
+            "id": "sleeppowder",
+            "name": "Sleep Powder",
+            "type": "Grass",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 75,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "swordsdance",
+            "name": "Swords Dance",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 48,
+            "priority": 0
+          },
+          {
+            "id": "bodyslam",
+            "name": "Body Slam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 85,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "victreebel",
+        "species": "Victreebel",
+        "speciesId": "victreebel",
+        "types": [
+          "Grass",
+          "Poison"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 80,
+          "atk": 105,
+          "def": 65,
+          "spa": 100,
+          "spd": 100,
+          "spe": 70
+        },
+        "bst": 520,
+        "stats": {
+          "hp": 363,
+          "atk": 308,
+          "def": 228,
+          "spa": 298,
+          "spd": 298,
+          "spe": 238
+        },
+        "moves": [
+          {
+            "id": "sleeppowder",
+            "name": "Sleep Powder",
+            "type": "Grass",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 75,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "razorleaf",
+            "name": "Razor Leaf",
+            "type": "Grass",
+            "category": "Special",
+            "power": 55,
+            "accuracy": 95,
+            "pp": 40,
+            "priority": 0
+          },
+          {
+            "id": "stunspore",
+            "name": "Stun Spore",
+            "type": "Grass",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 75,
+            "pp": 48,
+            "priority": 0
+          },
+          {
+            "id": "bodyslam",
+            "name": "Body Slam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 85,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "exeggutor",
+        "species": "Exeggutor",
+        "speciesId": "exeggutor",
+        "types": [
+          "Grass",
+          "Psychic"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 95,
+          "atk": 95,
+          "def": 85,
+          "spa": 125,
+          "spd": 125,
+          "spe": 55
+        },
+        "bst": 580,
+        "stats": {
+          "hp": 393,
+          "atk": 288,
+          "def": 268,
+          "spa": 348,
+          "spd": 348,
+          "spe": 208
+        },
+        "moves": [
+          {
+            "id": "psychic",
+            "name": "Psychic",
+            "type": "Psychic",
+            "category": "Special",
+            "power": 90,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "sleeppowder",
+            "name": "Sleep Powder",
+            "type": "Grass",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 75,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "explosion",
+            "name": "Explosion",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 170,
+            "accuracy": 100,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "hypnosis",
+            "name": "Hypnosis",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 60,
+            "pp": 32,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "tangela",
+        "species": "Tangela",
+        "speciesId": "tangela",
+        "types": [
+          "Grass"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 65,
+          "atk": 55,
+          "def": 115,
+          "spa": 100,
+          "spd": 100,
+          "spe": 60
+        },
+        "bst": 495,
+        "stats": {
+          "hp": 333,
+          "atk": 208,
+          "def": 328,
+          "spa": 298,
+          "spd": 298,
+          "spe": 218
+        },
+        "moves": [
+          {
+            "id": "sleeppowder",
+            "name": "Sleep Powder",
+            "type": "Grass",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 75,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "stunspore",
+            "name": "Stun Spore",
+            "type": "Grass",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 75,
+            "pp": 48,
+            "priority": 0
+          },
+          {
+            "id": "swordsdance",
+            "name": "Swords Dance",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 48,
+            "priority": 0
+          },
+          {
+            "id": "bodyslam",
+            "name": "Body Slam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 85,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "vileplume",
+        "species": "Vileplume",
+        "speciesId": "vileplume",
+        "types": [
+          "Grass",
+          "Poison"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 75,
+          "atk": 80,
+          "def": 85,
+          "spa": 100,
+          "spd": 100,
+          "spe": 50
+        },
+        "bst": 490,
+        "stats": {
+          "hp": 353,
+          "atk": 258,
+          "def": 268,
+          "spa": 298,
+          "spd": 298,
+          "spe": 198
+        },
+        "moves": [
+          {
+            "id": "sleeppowder",
+            "name": "Sleep Powder",
+            "type": "Grass",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 75,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "stunspore",
+            "name": "Stun Spore",
+            "type": "Grass",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 75,
+            "pp": 48,
+            "priority": 0
+          },
+          {
+            "id": "swordsdance",
+            "name": "Swords Dance",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 48,
+            "priority": 0
+          },
+          {
+            "id": "hyperbeam",
+            "name": "Hyper Beam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 150,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "parasect",
+        "species": "Parasect",
+        "speciesId": "parasect",
+        "types": [
+          "Bug",
+          "Grass"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 60,
+          "atk": 95,
+          "def": 80,
+          "spa": 80,
+          "spd": 80,
+          "spe": 30
+        },
+        "bst": 425,
+        "stats": {
+          "hp": 323,
+          "atk": 288,
+          "def": 258,
+          "spa": 258,
+          "spd": 258,
+          "spe": 158
+        },
+        "moves": [
+          {
+            "id": "swordsdance",
+            "name": "Swords Dance",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 48,
+            "priority": 0
+          },
+          {
+            "id": "slash",
+            "name": "Slash",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 70,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "stunspore",
+            "name": "Stun Spore",
+            "type": "Grass",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 75,
+            "pp": 48,
+            "priority": 0
+          },
+          {
+            "id": "bodyslam",
+            "name": "Body Slam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 85,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      }
+    ],
+    "hash": "08f8b6401b15b6"
+  },
   "trainer-giovanni-v1.json": {
     "kind": "trainer",
     "id": "giovanni",
@@ -578,5 +2322,3488 @@
       }
     ],
     "hash": "1bba7e3dadf484"
+  },
+  "trainer-koga-v1.json": {
+    "kind": "trainer",
+    "id": "koga",
+    "version": 1,
+    "name": "Koga",
+    "sprite": "koga",
+    "ruleset": "gen1",
+    "lead": {
+      "policy": "fixed",
+      "slot": 0
+    },
+    "ai": {
+      "profile": "heuristic",
+      "params": {
+        "mistake": 0.18
+      }
+    },
+    "lines": {
+      "intro": "A quiet team can still leave you with nothing to switch into.",
+      "outro": "You kept your footing. I will remember that."
+    },
+    "team": [
+      {
+        "id": "gengar",
+        "species": "Gengar",
+        "speciesId": "gengar",
+        "types": [
+          "Ghost",
+          "Poison"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 60,
+          "atk": 65,
+          "def": 60,
+          "spa": 130,
+          "spd": 130,
+          "spe": 110
+        },
+        "bst": 555,
+        "stats": {
+          "hp": 323,
+          "atk": 228,
+          "def": 218,
+          "spa": 358,
+          "spd": 358,
+          "spe": 318
+        },
+        "moves": [
+          {
+            "id": "hypnosis",
+            "name": "Hypnosis",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 60,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "thunderbolt",
+            "name": "Thunderbolt",
+            "type": "Electric",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "nightshade",
+            "name": "Night Shade",
+            "type": "Ghost",
+            "category": "Physical",
+            "power": 1,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "explosion",
+            "name": "Explosion",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 170,
+            "accuracy": 100,
+            "pp": 8,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "nidoking",
+        "species": "Nidoking",
+        "speciesId": "nidoking",
+        "types": [
+          "Poison",
+          "Ground"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 81,
+          "atk": 92,
+          "def": 77,
+          "spa": 75,
+          "spd": 75,
+          "spe": 85
+        },
+        "bst": 485,
+        "stats": {
+          "hp": 365,
+          "atk": 282,
+          "def": 252,
+          "spa": 248,
+          "spd": 248,
+          "spe": 268
+        },
+        "moves": [
+          {
+            "id": "earthquake",
+            "name": "Earthquake",
+            "type": "Ground",
+            "category": "Physical",
+            "power": 100,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "blizzard",
+            "name": "Blizzard",
+            "type": "Ice",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "thunderbolt",
+            "name": "Thunderbolt",
+            "type": "Electric",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "rockslide",
+            "name": "Rock Slide",
+            "type": "Rock",
+            "category": "Physical",
+            "power": 75,
+            "accuracy": 90,
+            "pp": 16,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "nidoqueen",
+        "species": "Nidoqueen",
+        "speciesId": "nidoqueen",
+        "types": [
+          "Poison",
+          "Ground"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 90,
+          "atk": 82,
+          "def": 87,
+          "spa": 75,
+          "spd": 75,
+          "spe": 76
+        },
+        "bst": 485,
+        "stats": {
+          "hp": 383,
+          "atk": 262,
+          "def": 272,
+          "spa": 248,
+          "spd": 248,
+          "spe": 250
+        },
+        "moves": [
+          {
+            "id": "earthquake",
+            "name": "Earthquake",
+            "type": "Ground",
+            "category": "Physical",
+            "power": 100,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "bodyslam",
+            "name": "Body Slam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 85,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "icebeam",
+            "name": "Ice Beam",
+            "type": "Ice",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "thunderbolt",
+            "name": "Thunderbolt",
+            "type": "Electric",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "tentacruel",
+        "species": "Tentacruel",
+        "speciesId": "tentacruel",
+        "types": [
+          "Water",
+          "Poison"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 80,
+          "atk": 70,
+          "def": 65,
+          "spa": 120,
+          "spd": 120,
+          "spe": 100
+        },
+        "bst": 555,
+        "stats": {
+          "hp": 363,
+          "atk": 238,
+          "def": 228,
+          "spa": 338,
+          "spd": 338,
+          "spe": 298
+        },
+        "moves": [
+          {
+            "id": "surf",
+            "name": "Surf",
+            "type": "Water",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "blizzard",
+            "name": "Blizzard",
+            "type": "Ice",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "swordsdance",
+            "name": "Swords Dance",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 48,
+            "priority": 0
+          },
+          {
+            "id": "rest",
+            "name": "Rest",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 16,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "muk",
+        "species": "Muk",
+        "speciesId": "muk",
+        "types": [
+          "Poison"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 105,
+          "atk": 105,
+          "def": 75,
+          "spa": 65,
+          "spd": 65,
+          "spe": 50
+        },
+        "bst": 465,
+        "stats": {
+          "hp": 413,
+          "atk": 308,
+          "def": 248,
+          "spa": 228,
+          "spd": 228,
+          "spe": 198
+        },
+        "moves": [
+          {
+            "id": "bodyslam",
+            "name": "Body Slam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 85,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "explosion",
+            "name": "Explosion",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 170,
+            "accuracy": 100,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "thunderbolt",
+            "name": "Thunderbolt",
+            "type": "Electric",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "hyperbeam",
+            "name": "Hyper Beam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 150,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "weezing",
+        "species": "Weezing",
+        "speciesId": "weezing",
+        "types": [
+          "Poison"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 65,
+          "atk": 90,
+          "def": 120,
+          "spa": 85,
+          "spd": 85,
+          "spe": 60
+        },
+        "bst": 505,
+        "stats": {
+          "hp": 333,
+          "atk": 278,
+          "def": 338,
+          "spa": 268,
+          "spd": 268,
+          "spe": 218
+        },
+        "moves": [
+          {
+            "id": "explosion",
+            "name": "Explosion",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 170,
+            "accuracy": 100,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "fireblast",
+            "name": "Fire Blast",
+            "type": "Fire",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 85,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "thunderbolt",
+            "name": "Thunderbolt",
+            "type": "Electric",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "hyperbeam",
+            "name": "Hyper Beam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 150,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      }
+    ],
+    "hash": "031642db0dc4d2"
+  },
+  "trainer-ltsurge-v1.json": {
+    "kind": "trainer",
+    "id": "ltsurge",
+    "version": 1,
+    "name": "Lt. Surge",
+    "sprite": "ltsurge",
+    "ruleset": "gen1",
+    "lead": {
+      "policy": "fixed",
+      "slot": 0
+    },
+    "ai": {
+      "profile": "heuristic",
+      "params": {
+        "mistake": 0.22
+      }
+    },
+    "lines": {
+      "intro": "Power is speed and a well-timed bolt. Show me yours.",
+      "outro": "You outran the current. That is rarer than it looks."
+    },
+    "team": [
+      {
+        "id": "jolteon",
+        "species": "Jolteon",
+        "speciesId": "jolteon",
+        "types": [
+          "Electric"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 65,
+          "atk": 65,
+          "def": 60,
+          "spa": 110,
+          "spd": 110,
+          "spe": 130
+        },
+        "bst": 540,
+        "stats": {
+          "hp": 333,
+          "atk": 228,
+          "def": 218,
+          "spa": 318,
+          "spd": 318,
+          "spe": 358
+        },
+        "moves": [
+          {
+            "id": "thunderbolt",
+            "name": "Thunderbolt",
+            "type": "Electric",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "thunderwave",
+            "name": "Thunder Wave",
+            "type": "Electric",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "agility",
+            "name": "Agility",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 48,
+            "priority": 0
+          },
+          {
+            "id": "doublekick",
+            "name": "Double Kick",
+            "type": "Fighting",
+            "category": "Physical",
+            "power": 30,
+            "accuracy": 100,
+            "pp": 48,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "zapdos",
+        "species": "Zapdos",
+        "speciesId": "zapdos",
+        "types": [
+          "Electric",
+          "Flying"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 90,
+          "atk": 90,
+          "def": 85,
+          "spa": 125,
+          "spd": 125,
+          "spe": 100
+        },
+        "bst": 615,
+        "stats": {
+          "hp": 383,
+          "atk": 278,
+          "def": 268,
+          "spa": 348,
+          "spd": 348,
+          "spe": 298
+        },
+        "moves": [
+          {
+            "id": "thunderbolt",
+            "name": "Thunderbolt",
+            "type": "Electric",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "drillpeck",
+            "name": "Drill Peck",
+            "type": "Flying",
+            "category": "Physical",
+            "power": 80,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "thunderwave",
+            "name": "Thunder Wave",
+            "type": "Electric",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "agility",
+            "name": "Agility",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 48,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "electabuzz",
+        "species": "Electabuzz",
+        "speciesId": "electabuzz",
+        "types": [
+          "Electric"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 65,
+          "atk": 83,
+          "def": 57,
+          "spa": 85,
+          "spd": 85,
+          "spe": 105
+        },
+        "bst": 480,
+        "stats": {
+          "hp": 333,
+          "atk": 264,
+          "def": 212,
+          "spa": 268,
+          "spd": 268,
+          "spe": 308
+        },
+        "moves": [
+          {
+            "id": "thunderbolt",
+            "name": "Thunderbolt",
+            "type": "Electric",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "psychic",
+            "name": "Psychic",
+            "type": "Psychic",
+            "category": "Special",
+            "power": 90,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "seismictoss",
+            "name": "Seismic Toss",
+            "type": "Fighting",
+            "category": "Physical",
+            "power": 1,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "thunderwave",
+            "name": "Thunder Wave",
+            "type": "Electric",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "raichu",
+        "species": "Raichu",
+        "speciesId": "raichu",
+        "types": [
+          "Electric"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 60,
+          "atk": 90,
+          "def": 55,
+          "spa": 90,
+          "spd": 90,
+          "spe": 100
+        },
+        "bst": 485,
+        "stats": {
+          "hp": 323,
+          "atk": 278,
+          "def": 208,
+          "spa": 278,
+          "spd": 278,
+          "spe": 298
+        },
+        "moves": [
+          {
+            "id": "thunderbolt",
+            "name": "Thunderbolt",
+            "type": "Electric",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "thunderwave",
+            "name": "Thunder Wave",
+            "type": "Electric",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "surf",
+            "name": "Surf",
+            "type": "Water",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "bodyslam",
+            "name": "Body Slam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 85,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "electrode",
+        "species": "Electrode",
+        "speciesId": "electrode",
+        "types": [
+          "Electric"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 60,
+          "atk": 50,
+          "def": 70,
+          "spa": 80,
+          "spd": 80,
+          "spe": 140
+        },
+        "bst": 480,
+        "stats": {
+          "hp": 323,
+          "atk": 198,
+          "def": 238,
+          "spa": 258,
+          "spd": 258,
+          "spe": 378
+        },
+        "moves": [
+          {
+            "id": "thunderbolt",
+            "name": "Thunderbolt",
+            "type": "Electric",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "explosion",
+            "name": "Explosion",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 170,
+            "accuracy": 100,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "thunderwave",
+            "name": "Thunder Wave",
+            "type": "Electric",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "hyperbeam",
+            "name": "Hyper Beam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 150,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "magneton",
+        "species": "Magneton",
+        "speciesId": "magneton",
+        "types": [
+          "Electric"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 50,
+          "atk": 60,
+          "def": 95,
+          "spa": 120,
+          "spd": 120,
+          "spe": 70
+        },
+        "bst": 515,
+        "stats": {
+          "hp": 303,
+          "atk": 218,
+          "def": 288,
+          "spa": 338,
+          "spd": 338,
+          "spe": 238
+        },
+        "moves": [
+          {
+            "id": "thunderbolt",
+            "name": "Thunderbolt",
+            "type": "Electric",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "thunderwave",
+            "name": "Thunder Wave",
+            "type": "Electric",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "hyperbeam",
+            "name": "Hyper Beam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 150,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "rest",
+            "name": "Rest",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 16,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      }
+    ],
+    "hash": "1e8fc4a7ddbc47"
+  },
+  "trainer-misty-v1.json": {
+    "kind": "trainer",
+    "id": "misty",
+    "version": 1,
+    "name": "Misty",
+    "sprite": "misty",
+    "ruleset": "gen1",
+    "lead": {
+      "policy": "fixed",
+      "slot": 0
+    },
+    "ai": {
+      "profile": "heuristic",
+      "params": {
+        "mistake": 0.28
+      }
+    },
+    "lines": {
+      "intro": "The water here does not forgive a slow team.",
+      "outro": "You swam through every wave I sent."
+    },
+    "team": [
+      {
+        "id": "blastoise",
+        "species": "Blastoise",
+        "speciesId": "blastoise",
+        "types": [
+          "Water"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 79,
+          "atk": 83,
+          "def": 100,
+          "spa": 85,
+          "spd": 85,
+          "spe": 78
+        },
+        "bst": 510,
+        "stats": {
+          "hp": 361,
+          "atk": 264,
+          "def": 298,
+          "spa": 268,
+          "spd": 268,
+          "spe": 254
+        },
+        "moves": [
+          {
+            "id": "surf",
+            "name": "Surf",
+            "type": "Water",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "blizzard",
+            "name": "Blizzard",
+            "type": "Ice",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "earthquake",
+            "name": "Earthquake",
+            "type": "Ground",
+            "category": "Physical",
+            "power": 100,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "bodyslam",
+            "name": "Body Slam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 85,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "vaporeon",
+        "species": "Vaporeon",
+        "speciesId": "vaporeon",
+        "types": [
+          "Water"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 130,
+          "atk": 65,
+          "def": 60,
+          "spa": 110,
+          "spd": 110,
+          "spe": 65
+        },
+        "bst": 540,
+        "stats": {
+          "hp": 463,
+          "atk": 228,
+          "def": 218,
+          "spa": 318,
+          "spd": 318,
+          "spe": 228
+        },
+        "moves": [
+          {
+            "id": "surf",
+            "name": "Surf",
+            "type": "Water",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "blizzard",
+            "name": "Blizzard",
+            "type": "Ice",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "rest",
+            "name": "Rest",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "bodyslam",
+            "name": "Body Slam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 85,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "lapras",
+        "species": "Lapras",
+        "speciesId": "lapras",
+        "types": [
+          "Water",
+          "Ice"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 130,
+          "atk": 85,
+          "def": 80,
+          "spa": 95,
+          "spd": 95,
+          "spe": 60
+        },
+        "bst": 545,
+        "stats": {
+          "hp": 463,
+          "atk": 268,
+          "def": 258,
+          "spa": 288,
+          "spd": 288,
+          "spe": 218
+        },
+        "moves": [
+          {
+            "id": "blizzard",
+            "name": "Blizzard",
+            "type": "Ice",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "thunderbolt",
+            "name": "Thunderbolt",
+            "type": "Electric",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "confuseray",
+            "name": "Confuse Ray",
+            "type": "Ghost",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "surf",
+            "name": "Surf",
+            "type": "Water",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "tentacruel",
+        "species": "Tentacruel",
+        "speciesId": "tentacruel",
+        "types": [
+          "Water",
+          "Poison"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 80,
+          "atk": 70,
+          "def": 65,
+          "spa": 120,
+          "spd": 120,
+          "spe": 100
+        },
+        "bst": 555,
+        "stats": {
+          "hp": 363,
+          "atk": 238,
+          "def": 228,
+          "spa": 338,
+          "spd": 338,
+          "spe": 298
+        },
+        "moves": [
+          {
+            "id": "surf",
+            "name": "Surf",
+            "type": "Water",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "blizzard",
+            "name": "Blizzard",
+            "type": "Ice",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "swordsdance",
+            "name": "Swords Dance",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 48,
+            "priority": 0
+          },
+          {
+            "id": "hyperbeam",
+            "name": "Hyper Beam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 150,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "gyarados",
+        "species": "Gyarados",
+        "speciesId": "gyarados",
+        "types": [
+          "Water",
+          "Flying"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 95,
+          "atk": 125,
+          "def": 79,
+          "spa": 100,
+          "spd": 100,
+          "spe": 81
+        },
+        "bst": 580,
+        "stats": {
+          "hp": 393,
+          "atk": 348,
+          "def": 256,
+          "spa": 298,
+          "spd": 298,
+          "spe": 260
+        },
+        "moves": [
+          {
+            "id": "hyperbeam",
+            "name": "Hyper Beam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 150,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "thunderbolt",
+            "name": "Thunderbolt",
+            "type": "Electric",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "blizzard",
+            "name": "Blizzard",
+            "type": "Ice",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "bodyslam",
+            "name": "Body Slam",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 85,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "starmie",
+        "species": "Starmie",
+        "speciesId": "starmie",
+        "types": [
+          "Water",
+          "Psychic"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 60,
+          "atk": 75,
+          "def": 85,
+          "spa": 100,
+          "spd": 100,
+          "spe": 115
+        },
+        "bst": 535,
+        "stats": {
+          "hp": 323,
+          "atk": 248,
+          "def": 268,
+          "spa": 298,
+          "spd": 298,
+          "spe": 328
+        },
+        "moves": [
+          {
+            "id": "psychic",
+            "name": "Psychic",
+            "type": "Psychic",
+            "category": "Special",
+            "power": 90,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "blizzard",
+            "name": "Blizzard",
+            "type": "Ice",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "thunderwave",
+            "name": "Thunder Wave",
+            "type": "Electric",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "recover",
+            "name": "Recover",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 32,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      }
+    ],
+    "hash": "0735506f904a5e"
+  },
+  "trainer-sabrina-v1.json": {
+    "kind": "trainer",
+    "id": "sabrina",
+    "version": 1,
+    "name": "Sabrina",
+    "sprite": "sabrina",
+    "ruleset": "gen1",
+    "lead": {
+      "policy": "fixed",
+      "slot": 0
+    },
+    "ai": {
+      "profile": "heuristic",
+      "params": {
+        "mistake": 0.15
+      }
+    },
+    "lines": {
+      "intro": "Special power decides more than muscle under these rules.",
+      "outro": "Your mind was the sharper one today."
+    },
+    "team": [
+      {
+        "id": "alakazam",
+        "species": "Alakazam",
+        "speciesId": "alakazam",
+        "types": [
+          "Psychic"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 55,
+          "atk": 50,
+          "def": 45,
+          "spa": 135,
+          "spd": 135,
+          "spe": 120
+        },
+        "bst": 540,
+        "stats": {
+          "hp": 313,
+          "atk": 198,
+          "def": 188,
+          "spa": 368,
+          "spd": 368,
+          "spe": 338
+        },
+        "moves": [
+          {
+            "id": "psychic",
+            "name": "Psychic",
+            "type": "Psychic",
+            "category": "Special",
+            "power": 90,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "recover",
+            "name": "Recover",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "thunderwave",
+            "name": "Thunder Wave",
+            "type": "Electric",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "seismictoss",
+            "name": "Seismic Toss",
+            "type": "Fighting",
+            "category": "Physical",
+            "power": 1,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "hypno",
+        "species": "Hypno",
+        "speciesId": "hypno",
+        "types": [
+          "Psychic"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 85,
+          "atk": 73,
+          "def": 70,
+          "spa": 115,
+          "spd": 115,
+          "spe": 67
+        },
+        "bst": 525,
+        "stats": {
+          "hp": 373,
+          "atk": 244,
+          "def": 238,
+          "spa": 328,
+          "spd": 328,
+          "spe": 232
+        },
+        "moves": [
+          {
+            "id": "psychic",
+            "name": "Psychic",
+            "type": "Psychic",
+            "category": "Special",
+            "power": 90,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "hypnosis",
+            "name": "Hypnosis",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 60,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "thunderwave",
+            "name": "Thunder Wave",
+            "type": "Electric",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "rest",
+            "name": "Rest",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 16,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "jynx",
+        "species": "Jynx",
+        "speciesId": "jynx",
+        "types": [
+          "Ice",
+          "Psychic"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 65,
+          "atk": 50,
+          "def": 35,
+          "spa": 95,
+          "spd": 95,
+          "spe": 95
+        },
+        "bst": 435,
+        "stats": {
+          "hp": 333,
+          "atk": 198,
+          "def": 168,
+          "spa": 288,
+          "spd": 288,
+          "spe": 288
+        },
+        "moves": [
+          {
+            "id": "lovelykiss",
+            "name": "Lovely Kiss",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 75,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "blizzard",
+            "name": "Blizzard",
+            "type": "Ice",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "psychic",
+            "name": "Psychic",
+            "type": "Psychic",
+            "category": "Special",
+            "power": 90,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "rest",
+            "name": "Rest",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 16,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "slowbro",
+        "species": "Slowbro",
+        "speciesId": "slowbro",
+        "types": [
+          "Water",
+          "Psychic"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 95,
+          "atk": 75,
+          "def": 110,
+          "spa": 80,
+          "spd": 80,
+          "spe": 30
+        },
+        "bst": 470,
+        "stats": {
+          "hp": 393,
+          "atk": 248,
+          "def": 318,
+          "spa": 258,
+          "spd": 258,
+          "spe": 158
+        },
+        "moves": [
+          {
+            "id": "amnesia",
+            "name": "Amnesia",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "surf",
+            "name": "Surf",
+            "type": "Water",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "thunderwave",
+            "name": "Thunder Wave",
+            "type": "Electric",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "rest",
+            "name": "Rest",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 16,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "starmie",
+        "species": "Starmie",
+        "speciesId": "starmie",
+        "types": [
+          "Water",
+          "Psychic"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 60,
+          "atk": 75,
+          "def": 85,
+          "spa": 100,
+          "spd": 100,
+          "spe": 115
+        },
+        "bst": 535,
+        "stats": {
+          "hp": 323,
+          "atk": 248,
+          "def": 268,
+          "spa": 298,
+          "spd": 298,
+          "spe": 328
+        },
+        "moves": [
+          {
+            "id": "psychic",
+            "name": "Psychic",
+            "type": "Psychic",
+            "category": "Special",
+            "power": 90,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "thunderbolt",
+            "name": "Thunderbolt",
+            "type": "Electric",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "blizzard",
+            "name": "Blizzard",
+            "type": "Ice",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "recover",
+            "name": "Recover",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 32,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "exeggutor",
+        "species": "Exeggutor",
+        "speciesId": "exeggutor",
+        "types": [
+          "Grass",
+          "Psychic"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 95,
+          "atk": 95,
+          "def": 85,
+          "spa": 125,
+          "spd": 125,
+          "spe": 55
+        },
+        "bst": 580,
+        "stats": {
+          "hp": 393,
+          "atk": 288,
+          "def": 268,
+          "spa": 348,
+          "spd": 348,
+          "spe": 208
+        },
+        "moves": [
+          {
+            "id": "psychic",
+            "name": "Psychic",
+            "type": "Psychic",
+            "category": "Special",
+            "power": 90,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "sleeppowder",
+            "name": "Sleep Powder",
+            "type": "Grass",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 75,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "explosion",
+            "name": "Explosion",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 170,
+            "accuracy": 100,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "hypnosis",
+            "name": "Hypnosis",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 60,
+            "pp": 32,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      }
+    ],
+    "hash": "05ff3e99ebe7e7"
+  },
+  "trainer-sabrina-v2.json": {
+    "kind": "trainer",
+    "id": "sabrina",
+    "version": 2,
+    "name": "Sabrina",
+    "sprite": "sabrina",
+    "ruleset": "gen1",
+    "lead": {
+      "policy": "fixed",
+      "slot": 0
+    },
+    "ai": {
+      "profile": "heuristic",
+      "params": {
+        "mistake": 0.15
+      }
+    },
+    "lines": {
+      "intro": "Special power decides more than muscle under these rules.",
+      "outro": "Your mind was the sharper one today."
+    },
+    "team": [
+      {
+        "id": "slowbro",
+        "species": "Slowbro",
+        "speciesId": "slowbro",
+        "types": [
+          "Water",
+          "Psychic"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 95,
+          "atk": 75,
+          "def": 110,
+          "spa": 80,
+          "spd": 80,
+          "spe": 30
+        },
+        "bst": 470,
+        "stats": {
+          "hp": 393,
+          "atk": 248,
+          "def": 318,
+          "spa": 258,
+          "spd": 258,
+          "spe": 158
+        },
+        "moves": [
+          {
+            "id": "amnesia",
+            "name": "Amnesia",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "surf",
+            "name": "Surf",
+            "type": "Water",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "thunderwave",
+            "name": "Thunder Wave",
+            "type": "Electric",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "rest",
+            "name": "Rest",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 16,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "alakazam",
+        "species": "Alakazam",
+        "speciesId": "alakazam",
+        "types": [
+          "Psychic"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 55,
+          "atk": 50,
+          "def": 45,
+          "spa": 135,
+          "spd": 135,
+          "spe": 120
+        },
+        "bst": 540,
+        "stats": {
+          "hp": 313,
+          "atk": 198,
+          "def": 188,
+          "spa": 368,
+          "spd": 368,
+          "spe": 338
+        },
+        "moves": [
+          {
+            "id": "psychic",
+            "name": "Psychic",
+            "type": "Psychic",
+            "category": "Special",
+            "power": 90,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "recover",
+            "name": "Recover",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "thunderwave",
+            "name": "Thunder Wave",
+            "type": "Electric",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "seismictoss",
+            "name": "Seismic Toss",
+            "type": "Fighting",
+            "category": "Physical",
+            "power": 1,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "hypno",
+        "species": "Hypno",
+        "speciesId": "hypno",
+        "types": [
+          "Psychic"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 85,
+          "atk": 73,
+          "def": 70,
+          "spa": 115,
+          "spd": 115,
+          "spe": 67
+        },
+        "bst": 525,
+        "stats": {
+          "hp": 373,
+          "atk": 244,
+          "def": 238,
+          "spa": 328,
+          "spd": 328,
+          "spe": 232
+        },
+        "moves": [
+          {
+            "id": "psychic",
+            "name": "Psychic",
+            "type": "Psychic",
+            "category": "Special",
+            "power": 90,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "hypnosis",
+            "name": "Hypnosis",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 60,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "thunderwave",
+            "name": "Thunder Wave",
+            "type": "Electric",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "rest",
+            "name": "Rest",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 16,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "jynx",
+        "species": "Jynx",
+        "speciesId": "jynx",
+        "types": [
+          "Ice",
+          "Psychic"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 65,
+          "atk": 50,
+          "def": 35,
+          "spa": 95,
+          "spd": 95,
+          "spe": 95
+        },
+        "bst": 435,
+        "stats": {
+          "hp": 333,
+          "atk": 198,
+          "def": 168,
+          "spa": 288,
+          "spd": 288,
+          "spe": 288
+        },
+        "moves": [
+          {
+            "id": "lovelykiss",
+            "name": "Lovely Kiss",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 75,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "blizzard",
+            "name": "Blizzard",
+            "type": "Ice",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "psychic",
+            "name": "Psychic",
+            "type": "Psychic",
+            "category": "Special",
+            "power": 90,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "rest",
+            "name": "Rest",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 16,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "starmie",
+        "species": "Starmie",
+        "speciesId": "starmie",
+        "types": [
+          "Water",
+          "Psychic"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 60,
+          "atk": 75,
+          "def": 85,
+          "spa": 100,
+          "spd": 100,
+          "spe": 115
+        },
+        "bst": 535,
+        "stats": {
+          "hp": 323,
+          "atk": 248,
+          "def": 268,
+          "spa": 298,
+          "spd": 298,
+          "spe": 328
+        },
+        "moves": [
+          {
+            "id": "psychic",
+            "name": "Psychic",
+            "type": "Psychic",
+            "category": "Special",
+            "power": 90,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "thunderbolt",
+            "name": "Thunderbolt",
+            "type": "Electric",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "blizzard",
+            "name": "Blizzard",
+            "type": "Ice",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "recover",
+            "name": "Recover",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 32,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "exeggutor",
+        "species": "Exeggutor",
+        "speciesId": "exeggutor",
+        "types": [
+          "Grass",
+          "Psychic"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 95,
+          "atk": 95,
+          "def": 85,
+          "spa": 125,
+          "spd": 125,
+          "spe": 55
+        },
+        "bst": 580,
+        "stats": {
+          "hp": 393,
+          "atk": 288,
+          "def": 268,
+          "spa": 348,
+          "spd": 348,
+          "spe": 208
+        },
+        "moves": [
+          {
+            "id": "psychic",
+            "name": "Psychic",
+            "type": "Psychic",
+            "category": "Special",
+            "power": 90,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "sleeppowder",
+            "name": "Sleep Powder",
+            "type": "Grass",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 75,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "explosion",
+            "name": "Explosion",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 170,
+            "accuracy": 100,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "hypnosis",
+            "name": "Hypnosis",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 60,
+            "pp": 32,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      }
+    ],
+    "hash": "006df84893bad6"
+  },
+  "trainer-sabrina-v3.json": {
+    "kind": "trainer",
+    "id": "sabrina",
+    "version": 3,
+    "name": "Sabrina",
+    "sprite": "sabrina",
+    "ruleset": "gen1",
+    "lead": {
+      "policy": "fixed",
+      "slot": 0
+    },
+    "ai": {
+      "profile": "heuristic",
+      "params": {
+        "mistake": 0.28
+      }
+    },
+    "lines": {
+      "intro": "Special power decides more than muscle under these rules.",
+      "outro": "Your mind was the sharper one today."
+    },
+    "team": [
+      {
+        "id": "slowbro",
+        "species": "Slowbro",
+        "speciesId": "slowbro",
+        "types": [
+          "Water",
+          "Psychic"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 95,
+          "atk": 75,
+          "def": 110,
+          "spa": 80,
+          "spd": 80,
+          "spe": 30
+        },
+        "bst": 470,
+        "stats": {
+          "hp": 393,
+          "atk": 248,
+          "def": 318,
+          "spa": 258,
+          "spd": 258,
+          "spe": 158
+        },
+        "moves": [
+          {
+            "id": "amnesia",
+            "name": "Amnesia",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "surf",
+            "name": "Surf",
+            "type": "Water",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "thunderwave",
+            "name": "Thunder Wave",
+            "type": "Electric",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "rest",
+            "name": "Rest",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 16,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "alakazam",
+        "species": "Alakazam",
+        "speciesId": "alakazam",
+        "types": [
+          "Psychic"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 55,
+          "atk": 50,
+          "def": 45,
+          "spa": 135,
+          "spd": 135,
+          "spe": 120
+        },
+        "bst": 540,
+        "stats": {
+          "hp": 313,
+          "atk": 198,
+          "def": 188,
+          "spa": 368,
+          "spd": 368,
+          "spe": 338
+        },
+        "moves": [
+          {
+            "id": "psychic",
+            "name": "Psychic",
+            "type": "Psychic",
+            "category": "Special",
+            "power": 90,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "recover",
+            "name": "Recover",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "thunderwave",
+            "name": "Thunder Wave",
+            "type": "Electric",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "seismictoss",
+            "name": "Seismic Toss",
+            "type": "Fighting",
+            "category": "Physical",
+            "power": 1,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "hypno",
+        "species": "Hypno",
+        "speciesId": "hypno",
+        "types": [
+          "Psychic"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 85,
+          "atk": 73,
+          "def": 70,
+          "spa": 115,
+          "spd": 115,
+          "spe": 67
+        },
+        "bst": 525,
+        "stats": {
+          "hp": 373,
+          "atk": 244,
+          "def": 238,
+          "spa": 328,
+          "spd": 328,
+          "spe": 232
+        },
+        "moves": [
+          {
+            "id": "psychic",
+            "name": "Psychic",
+            "type": "Psychic",
+            "category": "Special",
+            "power": 90,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "seismictoss",
+            "name": "Seismic Toss",
+            "type": "Fighting",
+            "category": "Physical",
+            "power": 1,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "thunderwave",
+            "name": "Thunder Wave",
+            "type": "Electric",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 100,
+            "pp": 32,
+            "priority": 0
+          },
+          {
+            "id": "rest",
+            "name": "Rest",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 16,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "jynx",
+        "species": "Jynx",
+        "speciesId": "jynx",
+        "types": [
+          "Ice",
+          "Psychic"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 65,
+          "atk": 50,
+          "def": 35,
+          "spa": 95,
+          "spd": 95,
+          "spe": 95
+        },
+        "bst": 435,
+        "stats": {
+          "hp": 333,
+          "atk": 198,
+          "def": 168,
+          "spa": 288,
+          "spd": 288,
+          "spe": 288
+        },
+        "moves": [
+          {
+            "id": "lovelykiss",
+            "name": "Lovely Kiss",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 75,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "blizzard",
+            "name": "Blizzard",
+            "type": "Ice",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "psychic",
+            "name": "Psychic",
+            "type": "Psychic",
+            "category": "Special",
+            "power": 90,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "rest",
+            "name": "Rest",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 16,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "starmie",
+        "species": "Starmie",
+        "speciesId": "starmie",
+        "types": [
+          "Water",
+          "Psychic"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 60,
+          "atk": 75,
+          "def": 85,
+          "spa": 100,
+          "spd": 100,
+          "spe": 115
+        },
+        "bst": 535,
+        "stats": {
+          "hp": 323,
+          "atk": 248,
+          "def": 268,
+          "spa": 298,
+          "spd": 298,
+          "spe": 328
+        },
+        "moves": [
+          {
+            "id": "psychic",
+            "name": "Psychic",
+            "type": "Psychic",
+            "category": "Special",
+            "power": 90,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "thunderbolt",
+            "name": "Thunderbolt",
+            "type": "Electric",
+            "category": "Special",
+            "power": 95,
+            "accuracy": 100,
+            "pp": 24,
+            "priority": 0
+          },
+          {
+            "id": "blizzard",
+            "name": "Blizzard",
+            "type": "Ice",
+            "category": "Special",
+            "power": 120,
+            "accuracy": 90,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "recover",
+            "name": "Recover",
+            "type": "Normal",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 32,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      },
+      {
+        "id": "exeggutor",
+        "species": "Exeggutor",
+        "speciesId": "exeggutor",
+        "types": [
+          "Grass",
+          "Psychic"
+        ],
+        "item": null,
+        "ability": {
+          "id": "noability",
+          "name": "No Ability"
+        },
+        "nature": "Serious",
+        "level": 100,
+        "evs": {
+          "hp": 252,
+          "atk": 252,
+          "def": 252,
+          "spa": 252,
+          "spd": 252,
+          "spe": 252
+        },
+        "ivs": {
+          "hp": 30,
+          "atk": 30,
+          "def": 30,
+          "spa": 30,
+          "spd": 30,
+          "spe": 30
+        },
+        "baseStats": {
+          "hp": 95,
+          "atk": 95,
+          "def": 85,
+          "spa": 125,
+          "spd": 125,
+          "spe": 55
+        },
+        "bst": 580,
+        "stats": {
+          "hp": 393,
+          "atk": 288,
+          "def": 268,
+          "spa": 348,
+          "spd": 348,
+          "spe": 208
+        },
+        "moves": [
+          {
+            "id": "psychic",
+            "name": "Psychic",
+            "type": "Psychic",
+            "category": "Special",
+            "power": 90,
+            "accuracy": 100,
+            "pp": 16,
+            "priority": 0
+          },
+          {
+            "id": "stunspore",
+            "name": "Stun Spore",
+            "type": "Grass",
+            "category": "Status",
+            "power": 0,
+            "accuracy": 75,
+            "pp": 48,
+            "priority": 0
+          },
+          {
+            "id": "explosion",
+            "name": "Explosion",
+            "type": "Normal",
+            "category": "Physical",
+            "power": 170,
+            "accuracy": 100,
+            "pp": 8,
+            "priority": 0
+          },
+          {
+            "id": "rest",
+            "name": "Rest",
+            "type": "Psychic",
+            "category": "Status",
+            "power": 0,
+            "accuracy": true,
+            "pp": 16,
+            "priority": 0
+          }
+        ],
+        "tags": [],
+        "weight": 1
+      }
+    ],
+    "hash": "0cb86190031f6b"
   }
 }

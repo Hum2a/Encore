@@ -1,4 +1,5 @@
 import {
+  atlasDisplayName,
   atlasShareText,
   getCountry,
   validateSavedPlay,
@@ -34,8 +35,8 @@ export const ATLAS_ADAPTER: GameHostAdapter = {
       answers: [getCountry(atlas.puzzle.targetId).name],
     };
   },
-  shareText: ({ playState, date }) =>
-    atlasShareText(playState as AtlasPlayState, date ?? 'Practice'),
+  shareText: ({ playState, date, gameId }) =>
+    atlasShareText(playState as AtlasPlayState, date ?? 'Practice', atlasDisplayName(gameId)),
   catalogue: true,
   nextIsRandomPractice: ({ mode, practiceToken }) =>
     mode === 'practice' && Boolean(practiceToken) && !isCuratedCatalogueToken(practiceToken!),

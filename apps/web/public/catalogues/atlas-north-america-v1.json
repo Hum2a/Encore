@@ -1,0 +1,194 @@
+{
+  "version": "atlas-north-america-v1",
+  "gameId": "atlas-north-america",
+  "counts": {
+    "medium": 23,
+    "total": 23
+  },
+  "puzzles": [
+    {
+      "id": 1,
+      "token": "north-america-cat-v1-medium-0000",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0000",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|AG"
+    },
+    {
+      "id": 2,
+      "token": "north-america-cat-v1-medium-0001",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0001",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|BB"
+    },
+    {
+      "id": 3,
+      "token": "north-america-cat-v1-medium-0002",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0002",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|BS"
+    },
+    {
+      "id": 4,
+      "token": "north-america-cat-v1-medium-0003",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0003",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|BZ"
+    },
+    {
+      "id": 5,
+      "token": "north-america-cat-v1-medium-0004",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0004",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|CA"
+    },
+    {
+      "id": 6,
+      "token": "north-america-cat-v1-medium-0005",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0005",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|CR"
+    },
+    {
+      "id": 7,
+      "token": "north-america-cat-v1-medium-0006",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0006",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|CU"
+    },
+    {
+      "id": 8,
+      "token": "north-america-cat-v1-medium-0007",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0007",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|DM"
+    },
+    {
+      "id": 9,
+      "token": "north-america-cat-v1-medium-0008",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0008",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|DO"
+    },
+    {
+      "id": 10,
+      "token": "north-america-cat-v1-medium-0009",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0009",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|GD"
+    },
+    {
+      "id": 11,
+      "token": "north-america-cat-v1-medium-0010",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0010",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|GT"
+    },
+    {
+      "id": 12,
+      "token": "north-america-cat-v1-medium-0011",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0011",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|HN"
+    },
+    {
+      "id": 13,
+      "token": "north-america-cat-v1-medium-0012",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0012",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|HT"
+    },
+    {
+      "id": 14,
+      "token": "north-america-cat-v1-medium-0013",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0013",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|JM"
+    },
+    {
+      "id": 15,
+      "token": "north-america-cat-v1-medium-0014",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0014",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|KN"
+    },
+    {
+      "id": 16,
+      "token": "north-america-cat-v1-medium-0015",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0015",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|LC"
+    },
+    {
+      "id": 17,
+      "token": "north-america-cat-v1-medium-0016",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0016",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|MX"
+    },
+    {
+      "id": 18,
+      "token": "north-america-cat-v1-medium-0017",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0017",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|NI"
+    },
+    {
+      "id": 19,
+      "token": "north-america-cat-v1-medium-0018",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0018",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|PA"
+    },
+    {
+      "id": 20,
+      "token": "north-america-cat-v1-medium-0019",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0019",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|SV"
+    },
+    {
+      "id": 21,
+      "token": "north-america-cat-v1-medium-0020",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0020",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|TT"
+    },
+    {
+      "id": 22,
+      "token": "north-america-cat-v1-medium-0021",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0021",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|US"
+    },
+    {
+      "id": 23,
+      "token": "north-america-cat-v1-medium-0022",
+      "difficulty": "medium",
+      "seed": "north-america-cat-v1-medium-0022",
+      "generatorVersion": 1,
+      "encoded": "A1|1|medium|north-america|VC"
+    }
+  ]
+}

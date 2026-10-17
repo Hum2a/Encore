@@ -143,6 +143,32 @@ export function createGen9Mechanics(older: MechanicsDefinition[]): MechanicsDefi
       ],
     }),
     own({
+      id: 'gen9-bulletproof',
+      covers: ['gen9/ability:bulletproof'],
+      note: 'Bulletproof blocks ball and bomb moves such as Shadow Ball.',
+      sides: {
+        p1: [mon('Kommo-o', ['Splash'], { ability: 'Bulletproof' })],
+        p2: [mon('Mew', ['Shadow Ball'])],
+      },
+      actions: [move],
+      expect: [/^\|-immune\|p1a: Kommo-o\|\[from\] ability: Bulletproof/],
+      absent: [/^\|-damage\|p1a: Kommo-o\|/],
+    }),
+    own({
+      id: 'gen9-thermalexchange',
+      covers: ['gen9/ability:thermalexchange'],
+      note: 'Thermal Exchange raises Attack when a Fire move hits.',
+      sides: {
+        p1: [mon('Baxcalibur', ['Splash'], { ability: 'Thermal Exchange' })],
+        p2: [mon('Mew', ['Flamethrower'])],
+      },
+      actions: [move],
+      expect: [
+        /^\|-ability\|p1a: Baxcalibur\|Thermal Exchange\|boost/,
+        /^\|-boost\|p1a: Baxcalibur\|atk\|1/,
+      ],
+    }),
+    own({
       id: 'gen9-limber',
       covers: ['gen9/ability:limber'],
       note: 'Limber blocks paralysis.',

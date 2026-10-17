@@ -4,6 +4,7 @@ import type {
   SummitPoolDraftEntry,
   SummitPoolDraftGapReport,
   SummitPoolDraftSummary,
+  SummitSmogonSetsResponse,
 } from '@encore/shared';
 
 async function adminFetch<T>(path: string, init?: RequestInit): Promise<T> {
@@ -24,6 +25,10 @@ async function adminFetch<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const adminApi = {
   summitDex: () => adminFetch<SummitDexResponse>('/summit/dex'),
+  summitSmogonSets: (format: string, species: string) =>
+    adminFetch<SummitSmogonSetsResponse>(
+      `/summit/smogon-sets?format=${encodeURIComponent(format)}&species=${encodeURIComponent(species)}`,
+    ),
   summitPoolDraftGaps: (source: string) =>
     adminFetch<{ gaps: SummitPoolDraftGapReport }>('/summit/pool-drafts/gaps', {
       method: 'POST',

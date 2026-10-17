@@ -1,0 +1,20 @@
+---
+description: How to add Summit Pokémon sets without rewriting frozen pools
+globs:
+  - packages/game-summit/content/**/*
+  - packages/game-summit/src/mechanics-coverage.json
+  - docs/summit/generate-sets.md
+alwaysApply: false
+---
+
+# Summit sets
+
+Follow [docs/summit/generate-sets.md](docs/summit/generate-sets.md).
+
+- Edit `content/pools/<id>.txt` (Showdown blocks). Bump the header `version`. Never edit `src/generated/`.
+- Same species twice needs an explicit set `id`. `##` notes are ignored.
+- New text only for names the scaffold lists, in `content/text/<ruleset>/`. ASCII hyphens. Encore wording, not a copied team or Pokédex entry.
+- Use abilities, items and moves already `covered` in `mechanics-coverage.json`. Stop if coverage is missing or pending. Do not pass `--seed-coverage` to ship a set.
+- A live challenge picks up the pool only from a new `content/challenges/<name>-v<N>.ts`: same challenge `id`, next `version`, `pool: '<id>@<N>'`, later `schedule.from`. Leave older challenge files as they are.
+- Then: `summit:pool-scaffold`, fill text, `summit:assets`, `summit:content`, and for each affected challenge `summit:daily-index` and `summit:balance`.
+- Do not import `@pkmn/sim` outside the Node compiler. No `Math.random` or `Date.now`.
