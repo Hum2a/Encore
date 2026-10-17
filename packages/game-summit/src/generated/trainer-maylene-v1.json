@@ -1,0 +1,601 @@
+{
+  "kind": "trainer",
+  "id": "maylene",
+  "version": 1,
+  "name": "Maylene",
+  "sprite": "maylene",
+  "ruleset": "gen4",
+  "lead": {
+    "policy": "fixed",
+    "slot": 0
+  },
+  "ai": {
+    "profile": "heuristic",
+    "params": {
+      "mistake": 0.24
+    }
+  },
+  "lines": {
+    "intro": "Form first, then the hit. I will not wait for you to set up.",
+    "outro": "Your form held. That is the win."
+  },
+  "team": [
+    {
+      "id": "lucario",
+      "species": "Lucario",
+      "speciesId": "lucario",
+      "types": [
+        "Fighting",
+        "Steel"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "innerfocus",
+        "name": "Inner Focus"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 70,
+        "atk": 110,
+        "def": 70,
+        "spa": 115,
+        "spd": 70,
+        "spe": 90
+      },
+      "bst": 525,
+      "stats": {
+        "hp": 282,
+        "atk": 350,
+        "def": 176,
+        "spa": 239,
+        "spd": 176,
+        "spe": 279
+      },
+      "moves": [
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 48,
+          "priority": 0
+        },
+        {
+          "id": "closecombat",
+          "name": "Close Combat",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "extremespeed",
+          "name": "Extreme Speed",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 1
+        },
+        {
+          "id": "crunch",
+          "name": "Crunch",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "infernape",
+      "species": "Infernape",
+      "speciesId": "infernape",
+      "types": [
+        "Fire",
+        "Fighting"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "blaze",
+        "name": "Blaze"
+      },
+      "nature": "Naive",
+      "level": 100,
+      "evs": {
+        "hp": 0,
+        "atk": 252,
+        "def": 0,
+        "spa": 4,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 76,
+        "atk": 104,
+        "def": 71,
+        "spa": 104,
+        "spd": 71,
+        "spe": 108
+      },
+      "bst": 534,
+      "stats": {
+        "hp": 293,
+        "atk": 307,
+        "def": 178,
+        "spa": 245,
+        "spd": 160,
+        "spe": 346
+      },
+      "moves": [
+        {
+          "id": "closecombat",
+          "name": "Close Combat",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "flareblitz",
+          "name": "Flare Blitz",
+          "type": "Fire",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "machpunch",
+          "name": "Mach Punch",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 40,
+          "accuracy": 100,
+          "pp": 48,
+          "priority": 1
+        },
+        {
+          "id": "thunderpunch",
+          "name": "Thunder Punch",
+          "type": "Electric",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "blaziken",
+      "species": "Blaziken",
+      "speciesId": "blaziken",
+      "types": [
+        "Fire",
+        "Fighting"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "blaze",
+        "name": "Blaze"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 80,
+        "atk": 120,
+        "def": 70,
+        "spa": 110,
+        "spd": 70,
+        "spe": 80
+      },
+      "bst": 530,
+      "stats": {
+        "hp": 302,
+        "atk": 372,
+        "def": 176,
+        "spa": 230,
+        "spd": 176,
+        "spe": 259
+      },
+      "moves": [
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 48,
+          "priority": 0
+        },
+        {
+          "id": "flareblitz",
+          "name": "Flare Blitz",
+          "type": "Fire",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "thunderpunch",
+          "name": "Thunder Punch",
+          "type": "Electric",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "breloom",
+      "species": "Breloom",
+      "speciesId": "breloom",
+      "types": [
+        "Grass",
+        "Fighting"
+      ],
+      "item": {
+        "id": "toxicorb",
+        "name": "Toxic Orb"
+      },
+      "ability": {
+        "id": "poisonheal",
+        "name": "Poison Heal"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 60,
+        "atk": 130,
+        "def": 80,
+        "spa": 60,
+        "spd": 60,
+        "spe": 70
+      },
+      "bst": 460,
+      "stats": {
+        "hp": 262,
+        "atk": 394,
+        "def": 196,
+        "spa": 140,
+        "spd": 156,
+        "spe": 239
+      },
+      "moves": [
+        {
+          "id": "spore",
+          "name": "Spore",
+          "type": "Grass",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "seedbomb",
+          "name": "Seed Bomb",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "machpunch",
+          "name": "Mach Punch",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 40,
+          "accuracy": 100,
+          "pp": 48,
+          "priority": 1
+        },
+        {
+          "id": "stoneedge",
+          "name": "Stone Edge",
+          "type": "Rock",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "staraptor",
+      "species": "Staraptor",
+      "speciesId": "staraptor",
+      "types": [
+        "Normal",
+        "Flying"
+      ],
+      "item": {
+        "id": "choiceband",
+        "name": "Choice Band"
+      },
+      "ability": {
+        "id": "intimidate",
+        "name": "Intimidate"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 85,
+        "atk": 120,
+        "def": 70,
+        "spa": 50,
+        "spd": 50,
+        "spe": 100
+      },
+      "bst": 475,
+      "stats": {
+        "hp": 312,
+        "atk": 339,
+        "def": 176,
+        "spa": 122,
+        "spd": 136,
+        "spe": 328
+      },
+      "moves": [
+        {
+          "id": "bravebird",
+          "name": "Brave Bird",
+          "type": "Flying",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "closecombat",
+          "name": "Close Combat",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "roost",
+          "name": "Roost",
+          "type": "Flying",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "toxic",
+          "name": "Toxic",
+          "type": "Poison",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 85,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "scizor",
+      "species": "Scizor",
+      "speciesId": "scizor",
+      "types": [
+        "Bug",
+        "Steel"
+      ],
+      "item": {
+        "id": "choiceband",
+        "name": "Choice Band"
+      },
+      "ability": {
+        "id": "technician",
+        "name": "Technician"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 248,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 8
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 70,
+        "atk": 130,
+        "def": 100,
+        "spa": 55,
+        "spd": 80,
+        "spe": 65
+      },
+      "bst": 500,
+      "stats": {
+        "hp": 343,
+        "atk": 394,
+        "def": 236,
+        "spa": 131,
+        "spd": 196,
+        "spe": 168
+      },
+      "moves": [
+        {
+          "id": "bulletpunch",
+          "name": "Bullet Punch",
+          "type": "Steel",
+          "category": "Physical",
+          "power": 40,
+          "accuracy": 100,
+          "pp": 48,
+          "priority": 1
+        },
+        {
+          "id": "xscissor",
+          "name": "X-Scissor",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "nightslash",
+          "name": "Night Slash",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    }
+  ],
+  "hash": "142814bed4a5f9"
+}

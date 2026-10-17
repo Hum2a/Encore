@@ -1,0 +1,53 @@
+Frosmoth @ Life Orb
+Ability: Shield Dust
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Ice Beam
+- Aurora Beam
+- Blizzard
+- Quiver Dance
+
+Glastrier @ Leftovers
+Ability: Chilling Neigh
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Superpower
+- Double-Edge
+- Icicle Crash
+- Swords Dance
+
+Darmanitan-Galar @ Life Orb
+Ability: Gorilla Tactics
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Flare Blitz
+- Ice Punch
+- Icicle Crash
+- Bulk Up
+
+Eiscue @ Leftovers
+Ability: Ice Face
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Head Smash
+- Double-Edge
+- Ice Punch
+- Icicle Crash
+
+Mr. Rime @ Life Orb
+Ability: Tangled Feet
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Dream Eater
+- Ice Beam
+- Psychic
+- Nasty Plot
+
+Arctovish @ Leftovers
+Ability: Water Absorb
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Fishious Rend
+- Liquidation
+- Waterfall
+- Icicle Crash

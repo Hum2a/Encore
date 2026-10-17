@@ -1,0 +1,597 @@
+{
+  "kind": "trainer",
+  "id": "brycen",
+  "version": 1,
+  "name": "Brycen",
+  "sprite": "brycen",
+  "ruleset": "gen5",
+  "lead": {
+    "policy": "fixed",
+    "slot": 0
+  },
+  "ai": {
+    "profile": "heuristic",
+    "params": {
+      "mistake": 0.19
+    }
+  },
+  "lines": {
+    "intro": "The rink looks flat until it is not. Mind the edge.",
+    "outro": "You kept your line. The ice can melt."
+  },
+  "team": [
+    {
+      "id": "beartic",
+      "species": "Beartic",
+      "speciesId": "beartic",
+      "types": [
+        "Ice"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "swiftswim",
+        "name": "Swift Swim"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 95,
+        "atk": 110,
+        "def": 80,
+        "spa": 70,
+        "spd": 80,
+        "spe": 50
+      },
+      "bst": 485,
+      "stats": {
+        "hp": 394,
+        "atk": 319,
+        "def": 216,
+        "spa": 158,
+        "spd": 196,
+        "spe": 136
+      },
+      "moves": [
+        {
+          "id": "icepunch",
+          "name": "Ice Punch",
+          "type": "Ice",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "iciclecrash",
+          "name": "Icicle Crash",
+          "type": "Ice",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "avalanche",
+          "name": "Avalanche",
+          "type": "Ice",
+          "category": "Physical",
+          "power": 60,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": -4
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 48,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "cryogonal",
+      "species": "Cryogonal",
+      "speciesId": "cryogonal",
+      "types": [
+        "Ice"
+      ],
+      "item": {
+        "id": "choicescarf",
+        "name": "Choice Scarf"
+      },
+      "ability": {
+        "id": "levitate",
+        "name": "Levitate"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 70,
+        "atk": 50,
+        "def": 30,
+        "spa": 95,
+        "spd": 135,
+        "spe": 105
+      },
+      "bst": 485,
+      "stats": {
+        "hp": 282,
+        "atk": 122,
+        "def": 96,
+        "spa": 289,
+        "spd": 306,
+        "spe": 339
+      },
+      "moves": [
+        {
+          "id": "icebeam",
+          "name": "Ice Beam",
+          "type": "Ice",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "blizzard",
+          "name": "Blizzard",
+          "type": "Ice",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 70,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "aurorabeam",
+          "name": "Aurora Beam",
+          "type": "Ice",
+          "category": "Special",
+          "power": 65,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "flashcannon",
+          "name": "Flash Cannon",
+          "type": "Steel",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "vanilluxe",
+      "species": "Vanilluxe",
+      "speciesId": "vanilluxe",
+      "types": [
+        "Ice"
+      ],
+      "item": {
+        "id": "choicespecs",
+        "name": "Choice Specs"
+      },
+      "ability": {
+        "id": "icebody",
+        "name": "Ice Body"
+      },
+      "nature": "Modest",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 71,
+        "atk": 95,
+        "def": 85,
+        "spa": 110,
+        "spd": 95,
+        "spe": 79
+      },
+      "bst": 535,
+      "stats": {
+        "hp": 284,
+        "atk": 203,
+        "def": 206,
+        "spa": 350,
+        "spd": 226,
+        "spe": 257
+      },
+      "moves": [
+        {
+          "id": "icebeam",
+          "name": "Ice Beam",
+          "type": "Ice",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "blizzard",
+          "name": "Blizzard",
+          "type": "Ice",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 70,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "uproar",
+          "name": "Uproar",
+          "type": "Normal",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "flashcannon",
+          "name": "Flash Cannon",
+          "type": "Steel",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "kyurem",
+      "species": "Kyurem",
+      "speciesId": "kyurem",
+      "types": [
+        "Dragon",
+        "Ice"
+      ],
+      "item": {
+        "id": "choicespecs",
+        "name": "Choice Specs"
+      },
+      "ability": {
+        "id": "pressure",
+        "name": "Pressure"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 125,
+        "atk": 130,
+        "def": 90,
+        "spa": 130,
+        "spd": 90,
+        "spe": 95
+      },
+      "bst": 660,
+      "stats": {
+        "hp": 392,
+        "atk": 266,
+        "def": 216,
+        "spa": 359,
+        "spd": 216,
+        "spe": 317
+      },
+      "moves": [
+        {
+          "id": "dracometeor",
+          "name": "Draco Meteor",
+          "type": "Dragon",
+          "category": "Special",
+          "power": 140,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "icebeam",
+          "name": "Ice Beam",
+          "type": "Ice",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "dragonpulse",
+          "name": "Dragon Pulse",
+          "type": "Dragon",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "blizzard",
+          "name": "Blizzard",
+          "type": "Ice",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 70,
+          "pp": 8,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "carracosta",
+      "species": "Carracosta",
+      "speciesId": "carracosta",
+      "types": [
+        "Water",
+        "Rock"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "swiftswim",
+        "name": "Swift Swim"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 74,
+        "atk": 108,
+        "def": 133,
+        "spa": 83,
+        "spd": 65,
+        "spe": 32
+      },
+      "bst": 495,
+      "stats": {
+        "hp": 352,
+        "atk": 315,
+        "def": 333,
+        "spa": 181,
+        "spd": 166,
+        "spe": 100
+      },
+      "moves": [
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "waterfall",
+          "name": "Waterfall",
+          "type": "Water",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "aquatail",
+          "name": "Aqua Tail",
+          "type": "Water",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "shellsmash",
+          "name": "Shell Smash",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "gigalith",
+      "species": "Gigalith",
+      "speciesId": "gigalith",
+      "types": [
+        "Rock"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "sturdy",
+        "name": "Sturdy"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 85,
+        "atk": 135,
+        "def": 130,
+        "spa": 60,
+        "spd": 70,
+        "spe": 25
+      },
+      "bst": 505,
+      "stats": {
+        "hp": 374,
+        "atk": 369,
+        "def": 326,
+        "spa": 140,
+        "spd": 176,
+        "spe": 86
+      },
+      "moves": [
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "earthquake",
+          "name": "Earthquake",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "rockslide",
+          "name": "Rock Slide",
+          "type": "Rock",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "rockpolish",
+          "name": "Rock Polish",
+          "type": "Rock",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    }
+  ],
+  "hash": "113831c96b56ea"
+}

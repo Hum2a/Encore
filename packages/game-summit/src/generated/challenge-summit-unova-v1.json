@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-unova",
+  "version": 1,
+  "name": "Unova League",
+  "blurb": "Gen 5 rules against Alder: every fully evolved Unova Pokémon can appear.",
+  "series": "throwback",
+  "tint": "#d5ebe4",
+  "ruleset": "gen5",
+  "trainer": {
+    "id": "alder",
+    "version": 1
+  },
+  "location": {
+    "id": "unova-league",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen5-unova",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "weekly",
+    "from": "2027-04-05",
+    "weekdays": [
+      1
+    ]
+  },
+  "hash": "00236fb48e2bf8"
+}

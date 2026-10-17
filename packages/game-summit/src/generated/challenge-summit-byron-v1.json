@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-byron",
+  "version": 1,
+  "name": "Byron's Hull",
+  "blurb": "A Gen 4 steel exhibition against Byron: each move is physical or special on its own.",
+  "series": "throwback",
+  "tint": "#e0e6ea",
+  "ruleset": "gen4",
+  "trainer": {
+    "id": "byron",
+    "version": 1
+  },
+  "location": {
+    "id": "canalave-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen4-sinnoh",
+    "version": 4
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-06-14",
+    "days": 1,
+    "slot": 5,
+    "of": 8
+  },
+  "hash": "022421d5cc2f2a"
+}

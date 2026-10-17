@@ -1,0 +1,53 @@
+Wishiwashi @ Leftovers
+Ability: Schooling
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Hydro Pump
+- Surf
+- Scald
+- Muddy Water
+
+Araquanid @ Leftovers
+Ability: Water Bubble
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Liquidation
+- Leech Life
+- Lunge
+- Waterfall
+
+Golisopod @ Leftovers
+Ability: Emergency Exit
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Liquidation
+- Leech Life
+- Waterfall
+- Swords Dance
+
+Primarina @ Leftovers
+Ability: Liquid Voice
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Hydro Pump
+- Moonblast
+- Sparkling Aria
+- Surf
+
+Bruxish @ Life Orb
+Ability: Strong Jaw
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Psychic Fangs
+- Waterfall
+- Aqua Tail
+- Swords Dance
+
+Toxapex @ Black Sludge
+Ability: Regenerator
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Gunk Shot
+- Liquidation
+- Poison Jab
+- Facade

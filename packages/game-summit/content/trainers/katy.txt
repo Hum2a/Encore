@@ -1,0 +1,53 @@
+Spidops @ Leftovers
+Ability: Insomnia
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- First Impression
+- Leech Life
+- Lunge
+- X-Scissor
+
+Lokix @ Life Orb
+Ability: Swarm
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Sucker Punch
+- Leech Life
+- Lunge
+- Swords Dance
+
+Slither Wing @ Life Orb
+Ability: Protosynthesis
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- First Impression
+- Body Press
+- Bulk Up
+
+Rabsca @ Leftovers
+Ability: Synchronize
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Bug Buzz
+- Psychic
+- Expanding Force
+- Calm Mind
+
+Grafaiai @ Life Orb
+Ability: Unburden
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Gunk Shot
+- Poison Jab
+- Facade
+- Swords Dance
+
+Bombirdier @ Life Orb
+Ability: Rocky Payload
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Foul Play
+- Sucker Punch
+- Lash Out
+- Hone Claws

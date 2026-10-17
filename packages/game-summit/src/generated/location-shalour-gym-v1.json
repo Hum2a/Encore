@@ -1,0 +1,17 @@
+{
+  "kind": "location",
+  "id": "shalour-gym",
+  "version": 1,
+  "name": "Shalour Gym",
+  "blurb": "A bright arena above the tower, still the fighting gym under Gen 6 rules.",
+  "stage": "arena",
+  "palette": {
+    "sky": "#f0d0c0",
+    "horizon": "#8a4030",
+    "ground": "#f4e4d8",
+    "accent": "#d06040",
+    "ink": "#24100c"
+  },
+  "overlays": [],
+  "hash": "0aae52fc8a11b0"
+}

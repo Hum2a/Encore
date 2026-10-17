@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-paldea",
+  "version": 1,
+  "name": "Paldea League",
+  "blurb": "Gen 9 rules against Geeta: every fully evolved Paldea Pokémon can appear.",
+  "series": "throwback",
+  "tint": "#f3e6cf",
+  "ruleset": "gen9",
+  "trainer": {
+    "id": "geeta-paldea",
+    "version": 1
+  },
+  "location": {
+    "id": "mesagoza",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen9-paldea",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "weekly",
+    "from": "2027-08-05",
+    "weekdays": [
+      4
+    ]
+  },
+  "hash": "0b6f8c5bb073eb"
+}

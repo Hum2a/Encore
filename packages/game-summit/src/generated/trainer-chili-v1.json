@@ -1,0 +1,598 @@
+{
+  "kind": "trainer",
+  "id": "chili",
+  "version": 1,
+  "name": "Chili",
+  "sprite": "chili",
+  "ruleset": "gen5",
+  "lead": {
+    "policy": "fixed",
+    "slot": 0
+  },
+  "ai": {
+    "profile": "heuristic",
+    "params": {
+      "mistake": 0.28
+    }
+  },
+  "lines": {
+    "intro": "Spice first. I want a six that can stand the sear.",
+    "outro": "Well cooked. The next counter is open."
+  },
+  "team": [
+    {
+      "id": "heatmor",
+      "species": "Heatmor",
+      "speciesId": "heatmor",
+      "types": [
+        "Fire"
+      ],
+      "item": {
+        "id": "choicespecs",
+        "name": "Choice Specs"
+      },
+      "ability": {
+        "id": "flashfire",
+        "name": "Flash Fire"
+      },
+      "nature": "Modest",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 85,
+        "atk": 97,
+        "def": 66,
+        "spa": 105,
+        "spd": 66,
+        "spe": 65
+      },
+      "bst": 484,
+      "stats": {
+        "hp": 312,
+        "atk": 207,
+        "def": 168,
+        "spa": 339,
+        "spd": 168,
+        "spe": 229
+      },
+      "moves": [
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "flamethrower",
+          "name": "Flamethrower",
+          "type": "Fire",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "heatwave",
+          "name": "Heat Wave",
+          "type": "Fire",
+          "category": "Special",
+          "power": 100,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "flameburst",
+          "name": "Flame Burst",
+          "type": "Fire",
+          "category": "Special",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "darmanitan",
+      "species": "Darmanitan",
+      "speciesId": "darmanitan",
+      "types": [
+        "Fire"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "sheerforce",
+        "name": "Sheer Force"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 105,
+        "atk": 140,
+        "def": 55,
+        "spa": 30,
+        "spd": 55,
+        "spe": 95
+      },
+      "bst": 480,
+      "stats": {
+        "hp": 352,
+        "atk": 379,
+        "def": 146,
+        "spa": 86,
+        "spd": 146,
+        "spe": 317
+      },
+      "moves": [
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "firepunch",
+          "name": "Fire Punch",
+          "type": "Fire",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "earthquake",
+          "name": "Earthquake",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bulkup",
+          "name": "Bulk Up",
+          "type": "Fighting",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "emboar",
+      "species": "Emboar",
+      "speciesId": "emboar",
+      "types": [
+        "Fire",
+        "Fighting"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "blaze",
+        "name": "Blaze"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 110,
+        "atk": 123,
+        "def": 65,
+        "spa": 100,
+        "spd": 65,
+        "spe": 65
+      },
+      "bst": 528,
+      "stats": {
+        "hp": 362,
+        "atk": 379,
+        "def": 166,
+        "spa": 212,
+        "spd": 166,
+        "spe": 229
+      },
+      "moves": [
+        {
+          "id": "flareblitz",
+          "name": "Flare Blitz",
+          "type": "Fire",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "headsmash",
+          "name": "Head Smash",
+          "type": "Rock",
+          "category": "Physical",
+          "power": 150,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "hammerarm",
+          "name": "Hammer Arm",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bulkup",
+          "name": "Bulk Up",
+          "type": "Fighting",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "simisear",
+      "species": "Simisear",
+      "speciesId": "simisear",
+      "types": [
+        "Fire"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "gluttony",
+        "name": "Gluttony"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 75,
+        "atk": 98,
+        "def": 63,
+        "spa": 98,
+        "spd": 63,
+        "spe": 101
+      },
+      "bst": 498,
+      "stats": {
+        "hp": 292,
+        "atk": 208,
+        "def": 162,
+        "spa": 295,
+        "spd": 162,
+        "spe": 331
+      },
+      "moves": [
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "flamethrower",
+          "name": "Flamethrower",
+          "type": "Fire",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "heatwave",
+          "name": "Heat Wave",
+          "type": "Fire",
+          "category": "Special",
+          "power": 100,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "nastyplot",
+          "name": "Nasty Plot",
+          "type": "Dark",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "victini",
+      "species": "Victini",
+      "speciesId": "victini",
+      "types": [
+        "Psychic",
+        "Fire"
+      ],
+      "item": {
+        "id": "choicespecs",
+        "name": "Choice Specs"
+      },
+      "ability": {
+        "id": "victorystar",
+        "name": "Victory Star"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 100,
+        "atk": 100,
+        "def": 100,
+        "spa": 100,
+        "spd": 100,
+        "spe": 100
+      },
+      "bst": 600,
+      "stats": {
+        "hp": 342,
+        "atk": 212,
+        "def": 236,
+        "spa": 299,
+        "spd": 236,
+        "spe": 328
+      },
+      "moves": [
+        {
+          "id": "overheat",
+          "name": "Overheat",
+          "type": "Fire",
+          "category": "Special",
+          "power": 140,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "blueflare",
+          "name": "Blue Flare",
+          "type": "Fire",
+          "category": "Special",
+          "power": 130,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "searingshot",
+          "name": "Searing Shot",
+          "type": "Fire",
+          "category": "Special",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "chandelure",
+      "species": "Chandelure",
+      "speciesId": "chandelure",
+      "types": [
+        "Ghost",
+        "Fire"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "flashfire",
+        "name": "Flash Fire"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 60,
+        "atk": 55,
+        "def": 90,
+        "spa": 145,
+        "spd": 90,
+        "spe": 80
+      },
+      "bst": 520,
+      "stats": {
+        "hp": 262,
+        "atk": 131,
+        "def": 216,
+        "spa": 389,
+        "spd": 216,
+        "spe": 284
+      },
+      "moves": [
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "flamethrower",
+          "name": "Flamethrower",
+          "type": "Fire",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "heatwave",
+          "name": "Heat Wave",
+          "type": "Fire",
+          "category": "Special",
+          "power": 100,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "calmmind",
+          "name": "Calm Mind",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    }
+  ],
+  "hash": "01707078443a90"
+}

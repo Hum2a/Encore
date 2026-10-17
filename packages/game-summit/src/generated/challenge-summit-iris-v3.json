@@ -1,0 +1,34 @@
+{
+  "kind": "challenge",
+  "id": "summit-iris",
+  "version": 3,
+  "name": "Dragons and friends",
+  "blurb": "Face Iris with a roster spanning all nine generations. Gen 9 singles, with Encore exhibition teams.",
+  "series": "trainer-of-the-week",
+  "tint": "#dcece7",
+  "ruleset": "gen9",
+  "trainer": {
+    "id": "iris",
+    "version": 1
+  },
+  "location": {
+    "id": "unova-league",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen9-world-tour",
+    "version": 3
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "daily",
+    "from": "2027-01-01"
+  },
+  "hash": "11dbe067a42e86"
+}

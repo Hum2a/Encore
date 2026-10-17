@@ -1,0 +1,600 @@
+{
+  "kind": "trainer",
+  "id": "serena",
+  "version": 1,
+  "name": "Serena",
+  "sprite": "serena",
+  "ruleset": "gen6",
+  "lead": {
+    "policy": "fixed",
+    "slot": 0
+  },
+  "ai": {
+    "profile": "heuristic",
+    "params": {
+      "mistake": 0.2
+    }
+  },
+  "lines": {
+    "intro": "I trained this six on the road. Show me the six you trust.",
+    "outro": "You kept the shape of the fight. The road is still open."
+  },
+  "team": [
+    {
+      "id": "delphox",
+      "species": "Delphox",
+      "speciesId": "delphox",
+      "types": [
+        "Fire",
+        "Psychic"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "blaze",
+        "name": "Blaze"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 75,
+        "atk": 69,
+        "def": 72,
+        "spa": 114,
+        "spd": 100,
+        "spe": 104
+      },
+      "bst": 534,
+      "stats": {
+        "hp": 292,
+        "atk": 156,
+        "def": 180,
+        "spa": 327,
+        "spd": 236,
+        "spe": 337
+      },
+      "moves": [
+        {
+          "id": "overheat",
+          "name": "Overheat",
+          "type": "Fire",
+          "category": "Special",
+          "power": 130,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "dreameater",
+          "name": "Dream Eater",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "calmmind",
+          "name": "Calm Mind",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "goodra",
+      "species": "Goodra",
+      "speciesId": "goodra",
+      "types": [
+        "Dragon"
+      ],
+      "item": {
+        "id": "choicespecs",
+        "name": "Choice Specs"
+      },
+      "ability": {
+        "id": "sapsipper",
+        "name": "Sap Sipper"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 90,
+        "atk": 100,
+        "def": 70,
+        "spa": 110,
+        "spd": 150,
+        "spe": 80
+      },
+      "bst": 600,
+      "stats": {
+        "hp": 322,
+        "atk": 212,
+        "def": 176,
+        "spa": 319,
+        "spd": 336,
+        "spe": 284
+      },
+      "moves": [
+        {
+          "id": "dracometeor",
+          "name": "Draco Meteor",
+          "type": "Dragon",
+          "category": "Special",
+          "power": 130,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "dragonpulse",
+          "name": "Dragon Pulse",
+          "type": "Dragon",
+          "category": "Special",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "dragonbreath",
+          "name": "Dragon Breath",
+          "type": "Dragon",
+          "category": "Special",
+          "power": 60,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "diancie",
+      "species": "Diancie",
+      "speciesId": "diancie",
+      "types": [
+        "Rock",
+        "Fairy"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "clearbody",
+        "name": "Clear Body"
+      },
+      "nature": "Bold",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 0,
+        "def": 252,
+        "spa": 4,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 50,
+        "atk": 100,
+        "def": 150,
+        "spa": 100,
+        "spd": 150,
+        "spe": 50
+      },
+      "bst": 600,
+      "stats": {
+        "hp": 304,
+        "atk": 212,
+        "def": 438,
+        "spa": 237,
+        "spd": 336,
+        "spe": 136
+      },
+      "moves": [
+        {
+          "id": "dazzlinggleam",
+          "name": "Dazzling Gleam",
+          "type": "Fairy",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "ancientpower",
+          "name": "Ancient Power",
+          "type": "Rock",
+          "category": "Special",
+          "power": 60,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "earthpower",
+          "name": "Earth Power",
+          "type": "Ground",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "calmmind",
+          "name": "Calm Mind",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "noivern",
+      "species": "Noivern",
+      "speciesId": "noivern",
+      "types": [
+        "Flying",
+        "Dragon"
+      ],
+      "item": {
+        "id": "choicescarf",
+        "name": "Choice Scarf"
+      },
+      "ability": {
+        "id": "infiltrator",
+        "name": "Infiltrator"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 85,
+        "atk": 70,
+        "def": 80,
+        "spa": 97,
+        "spd": 80,
+        "spe": 123
+      },
+      "bst": 535,
+      "stats": {
+        "hp": 312,
+        "atk": 158,
+        "def": 196,
+        "spa": 293,
+        "spd": 196,
+        "spe": 379
+      },
+      "moves": [
+        {
+          "id": "dracometeor",
+          "name": "Draco Meteor",
+          "type": "Dragon",
+          "category": "Special",
+          "power": 130,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "boomburst",
+          "name": "Boomburst",
+          "type": "Normal",
+          "category": "Special",
+          "power": 140,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "dragonpulse",
+          "name": "Dragon Pulse",
+          "type": "Dragon",
+          "category": "Special",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "hurricane",
+          "name": "Hurricane",
+          "type": "Flying",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 70,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "yveltal",
+      "species": "Yveltal",
+      "speciesId": "yveltal",
+      "types": [
+        "Dark",
+        "Flying"
+      ],
+      "item": {
+        "id": "choicespecs",
+        "name": "Choice Specs"
+      },
+      "ability": {
+        "id": "darkaura",
+        "name": "Dark Aura"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 126,
+        "atk": 131,
+        "def": 95,
+        "spa": 131,
+        "spd": 98,
+        "spe": 99
+      },
+      "bst": 680,
+      "stats": {
+        "hp": 394,
+        "atk": 268,
+        "def": 226,
+        "spa": 361,
+        "spd": 232,
+        "spe": 326
+      },
+      "moves": [
+        {
+          "id": "darkpulse",
+          "name": "Dark Pulse",
+          "type": "Dark",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "oblivionwing",
+          "name": "Oblivion Wing",
+          "type": "Flying",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "hurricane",
+          "name": "Hurricane",
+          "type": "Flying",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 70,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "airslash",
+          "name": "Air Slash",
+          "type": "Flying",
+          "category": "Special",
+          "power": 75,
+          "accuracy": 95,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "talonflame",
+      "species": "Talonflame",
+      "speciesId": "talonflame",
+      "types": [
+        "Fire",
+        "Flying"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "galewings",
+        "name": "Gale Wings"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 78,
+        "atk": 81,
+        "def": 71,
+        "spa": 74,
+        "spd": 69,
+        "spe": 126
+      },
+      "bst": 499,
+      "stats": {
+        "hp": 298,
+        "atk": 261,
+        "def": 178,
+        "spa": 165,
+        "spd": 174,
+        "spe": 386
+      },
+      "moves": [
+        {
+          "id": "flareblitz",
+          "name": "Flare Blitz",
+          "type": "Fire",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "aerialace",
+          "name": "Aerial Ace",
+          "type": "Flying",
+          "category": "Physical",
+          "power": 60,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "acrobatics",
+          "name": "Acrobatics",
+          "type": "Flying",
+          "category": "Physical",
+          "power": 55,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    }
+  ],
+  "hash": "0c57b464b051f1"
+}

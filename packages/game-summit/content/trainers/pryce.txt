@@ -1,0 +1,35 @@
+Piloswine
+- Earthquake
+- Ice Beam
+- Return
+- Rock Slide
+
+Lapras
+- Surf
+- Ice Beam
+- Thunderbolt
+- Return
+
+Jynx
+- Ice Beam
+- Psychic
+- Shadow Ball
+- Rest
+
+Blastoise
+- Surf
+- Ice Beam
+- Earthquake
+- Return
+
+Feraligatr
+- Surf
+- Ice Beam
+- Earthquake
+- Crunch
+
+Quagsire
+- Surf
+- Earthquake
+- Ice Beam
+- Return

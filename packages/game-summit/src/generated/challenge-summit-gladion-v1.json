@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-gladion",
+  "version": 1,
+  "name": "Gladion's Mask",
+  "blurb": "A Gen 7 exhibition against Gladion: Z-moves are not used.",
+  "series": "throwback",
+  "tint": "#d5d8e6",
+  "ruleset": "gen7",
+  "trainer": {
+    "id": "gladion",
+    "version": 1
+  },
+  "location": {
+    "id": "iki-town",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen7-alola",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2028-06-05",
+    "days": 1,
+    "slot": 1,
+    "of": 3
+  },
+  "hash": "1059057ea678cf"
+}

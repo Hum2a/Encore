@@ -1,0 +1,53 @@
+Dudunsparce @ Leftovers
+Ability: Serene Grace
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Hyper Drill
+- Body Slam
+- Strength
+- Coil
+
+Oinkologne @ Choice Band
+Ability: Lingering Aroma
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Double-Edge
+- Body Slam
+- Facade
+- Headbutt
+
+Maushold @ Choice Scarf
+Ability: Technician
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Double-Edge
+- Facade
+- Take Down
+- Crunch
+
+Squawkabilly @ Choice Band
+Ability: Intimidate
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- Double-Edge
+- Facade
+- Take Down
+
+Cyclizar @ Life Orb
+Ability: Regenerator
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Body Slam
+- Dragon Claw
+- Facade
+- Shift Gear
+
+Ursaluna-Bloodmoon @ Leftovers
+Ability: Mind's Eye
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Earth Power
+- Hyper Voice
+- Uproar
+- Calm Mind

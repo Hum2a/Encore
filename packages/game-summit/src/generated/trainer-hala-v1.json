@@ -1,0 +1,600 @@
+{
+  "kind": "trainer",
+  "id": "hala",
+  "version": 1,
+  "name": "Hala",
+  "sprite": "hala",
+  "ruleset": "gen7",
+  "lead": {
+    "policy": "fixed",
+    "slot": 0
+  },
+  "ai": {
+    "profile": "heuristic",
+    "params": {
+      "mistake": 0.28
+    }
+  },
+  "lines": {
+    "intro": "The ring is open. Bring a six that can take a hit.",
+    "outro": "You stayed up. Melemele can live with that."
+  },
+  "team": [
+    {
+      "id": "crabominable",
+      "species": "Crabominable",
+      "speciesId": "crabominable",
+      "types": [
+        "Fighting",
+        "Ice"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "hypercutter",
+        "name": "Hyper Cutter"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 97,
+        "atk": 132,
+        "def": 77,
+        "spa": 62,
+        "spd": 67,
+        "spe": 43
+      },
+      "bst": 478,
+      "stats": {
+        "hp": 398,
+        "atk": 363,
+        "def": 210,
+        "spa": 144,
+        "spd": 170,
+        "spe": 122
+      },
+      "moves": [
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "icehammer",
+          "name": "Ice Hammer",
+          "type": "Ice",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "brickbreak",
+          "name": "Brick Break",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "bulkup",
+          "name": "Bulk Up",
+          "type": "Fighting",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "passimian",
+      "species": "Passimian",
+      "speciesId": "passimian",
+      "types": [
+        "Fighting"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "receiver",
+        "name": "Receiver"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 100,
+        "atk": 120,
+        "def": 90,
+        "spa": 40,
+        "spd": 60,
+        "spe": 80
+      },
+      "bst": 490,
+      "stats": {
+        "hp": 342,
+        "atk": 339,
+        "def": 216,
+        "spa": 104,
+        "spd": 156,
+        "spe": 284
+      },
+      "moves": [
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "brickbreak",
+          "name": "Brick Break",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "bulkup",
+          "name": "Bulk Up",
+          "type": "Fighting",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "kommo-o",
+      "species": "Kommo-o",
+      "speciesId": "kommoo",
+      "types": [
+        "Dragon",
+        "Fighting"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "bulletproof",
+        "name": "Bulletproof"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 75,
+        "atk": 110,
+        "def": 125,
+        "spa": 100,
+        "spd": 105,
+        "spe": 85
+      },
+      "bst": 600,
+      "stats": {
+        "hp": 292,
+        "atk": 319,
+        "def": 286,
+        "spa": 212,
+        "spd": 246,
+        "spe": 295
+      },
+      "moves": [
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "dragonclaw",
+          "name": "Dragon Claw",
+          "type": "Dragon",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "brickbreak",
+          "name": "Brick Break",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "buzzwole",
+      "species": "Buzzwole",
+      "speciesId": "buzzwole",
+      "types": [
+        "Bug",
+        "Fighting"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "beastboost",
+        "name": "Beast Boost"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 107,
+        "atk": 139,
+        "def": 139,
+        "spa": 53,
+        "spd": 53,
+        "spe": 79
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 356,
+        "atk": 414,
+        "def": 314,
+        "spa": 127,
+        "spd": 142,
+        "spe": 257
+      },
+      "moves": [
+        {
+          "id": "hammerarm",
+          "name": "Hammer Arm",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "leechlife",
+          "name": "Leech Life",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "lunge",
+          "name": "Lunge",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "bulkup",
+          "name": "Bulk Up",
+          "type": "Fighting",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "pheromosa",
+      "species": "Pheromosa",
+      "speciesId": "pheromosa",
+      "types": [
+        "Bug",
+        "Fighting"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "beastboost",
+        "name": "Beast Boost"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 71,
+        "atk": 137,
+        "def": 37,
+        "spa": 137,
+        "spd": 37,
+        "spe": 151
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 284,
+        "atk": 279,
+        "def": 110,
+        "spa": 373,
+        "spd": 110,
+        "spe": 441
+      },
+      "moves": [
+        {
+          "id": "focusblast",
+          "name": "Focus Blast",
+          "type": "Fighting",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 70,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "signalbeam",
+          "name": "Signal Beam",
+          "type": "Bug",
+          "category": "Special",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "silverwind",
+          "name": "Silver Wind",
+          "type": "Bug",
+          "category": "Special",
+          "power": 60,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "quiverdance",
+          "name": "Quiver Dance",
+          "type": "Bug",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "marshadow",
+      "species": "Marshadow",
+      "speciesId": "marshadow",
+      "types": [
+        "Fighting",
+        "Ghost"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "technician",
+        "name": "Technician"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 90,
+        "atk": 125,
+        "def": 80,
+        "spa": 90,
+        "spd": 90,
+        "spe": 125
+      },
+      "bst": 600,
+      "stats": {
+        "hp": 322,
+        "atk": 349,
+        "def": 196,
+        "spa": 194,
+        "spd": 216,
+        "spe": 383
+      },
+      "moves": [
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "spectralthief",
+          "name": "Spectral Thief",
+          "type": "Ghost",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "jumpkick",
+          "name": "Jump Kick",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 95,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bulkup",
+          "name": "Bulk Up",
+          "type": "Fighting",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    }
+  ],
+  "hash": "15c03964f58a56"
+}

@@ -1,0 +1,7 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-07-06,greedy,40,28,12,0,0.700,12.1,zarude cursola rapidash-galar mr-rime appletun falinks
+2028-07-06,heuristic,40,10,30,0,0.250,14.2,zarude cursola rapidash-galar mr-rime appletun falinks
+2028-07-11,greedy,40,30,10,0,0.750,15.8,urshifu cursola centiskorch mr-rime eiscue dubwool
+2028-07-11,heuristic,40,40,0,0,1.000,14.0,urshifu cursola centiskorch mr-rime eiscue dubwool
+2028-07-16,greedy,40,40,0,0,1.000,14.2,falinks calyrex cinderace duraludon eiscue moltres-galar
+2028-07-16,heuristic,40,34,6,0,0.850,13.3,falinks calyrex cinderace duraludon eiscue moltres-galar

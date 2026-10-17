@@ -1,0 +1,601 @@
+{
+  "kind": "trainer",
+  "id": "tierno",
+  "version": 1,
+  "name": "Tierno",
+  "sprite": "tierno",
+  "ruleset": "gen6",
+  "lead": {
+    "policy": "fixed",
+    "slot": 0
+  },
+  "ai": {
+    "profile": "heuristic",
+    "params": {
+      "mistake": 0.3
+    }
+  },
+  "lines": {
+    "intro": "Find the beat, then bring a six that can move with it.",
+    "outro": "You stayed on time. I can dance to that."
+  },
+  "team": [
+    {
+      "id": "hawlucha",
+      "species": "Hawlucha",
+      "speciesId": "hawlucha",
+      "types": [
+        "Fighting",
+        "Flying"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "unburden",
+        "name": "Unburden"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 78,
+        "atk": 92,
+        "def": 75,
+        "spa": 74,
+        "spd": 63,
+        "spe": 118
+      },
+      "bst": 500,
+      "stats": {
+        "hp": 298,
+        "atk": 283,
+        "def": 186,
+        "spa": 165,
+        "spd": 162,
+        "spe": 368
+      },
+      "moves": [
+        {
+          "id": "highjumpkick",
+          "name": "High Jump Kick",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 130,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "brickbreak",
+          "name": "Brick Break",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "drainpunch",
+          "name": "Drain Punch",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "pyroar",
+      "species": "Pyroar",
+      "speciesId": "pyroar",
+      "types": [
+        "Fire",
+        "Normal"
+      ],
+      "item": {
+        "id": "choicescarf",
+        "name": "Choice Scarf"
+      },
+      "ability": {
+        "id": "moxie",
+        "name": "Moxie"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 86,
+        "atk": 68,
+        "def": 72,
+        "spa": 109,
+        "spd": 66,
+        "spe": 106
+      },
+      "bst": 507,
+      "stats": {
+        "hp": 314,
+        "atk": 154,
+        "def": 180,
+        "spa": 317,
+        "spd": 168,
+        "spe": 342
+      },
+      "moves": [
+        {
+          "id": "overheat",
+          "name": "Overheat",
+          "type": "Fire",
+          "category": "Special",
+          "power": 130,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "flamethrower",
+          "name": "Flamethrower",
+          "type": "Fire",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "hypervoice",
+          "name": "Hyper Voice",
+          "type": "Normal",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "pangoro",
+      "species": "Pangoro",
+      "speciesId": "pangoro",
+      "types": [
+        "Fighting",
+        "Dark"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "ironfist",
+        "name": "Iron Fist"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 95,
+        "atk": 124,
+        "def": 78,
+        "spa": 69,
+        "spd": 71,
+        "spe": 58
+      },
+      "bst": 495,
+      "stats": {
+        "hp": 332,
+        "atk": 381,
+        "def": 192,
+        "spa": 156,
+        "spd": 178,
+        "spe": 215
+      },
+      "moves": [
+        {
+          "id": "foulplay",
+          "name": "Foul Play",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "hammerarm",
+          "name": "Hammer Arm",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "crunch",
+          "name": "Crunch",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "heliolisk",
+      "species": "Heliolisk",
+      "speciesId": "heliolisk",
+      "types": [
+        "Electric",
+        "Normal"
+      ],
+      "item": {
+        "id": "choicescarf",
+        "name": "Choice Scarf"
+      },
+      "ability": {
+        "id": "dryskin",
+        "name": "Dry Skin"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 62,
+        "atk": 55,
+        "def": 52,
+        "spa": 109,
+        "spd": 94,
+        "spe": 109
+      },
+      "bst": 481,
+      "stats": {
+        "hp": 266,
+        "atk": 131,
+        "def": 140,
+        "spa": 317,
+        "spd": 224,
+        "spe": 348
+      },
+      "moves": [
+        {
+          "id": "hypervoice",
+          "name": "Hyper Voice",
+          "type": "Normal",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "thunderbolt",
+          "name": "Thunderbolt",
+          "type": "Electric",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "voltswitch",
+          "name": "Volt Switch",
+          "type": "Electric",
+          "category": "Special",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "thunder",
+          "name": "Thunder",
+          "type": "Electric",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 70,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "zygarde",
+      "species": "Zygarde",
+      "speciesId": "zygarde",
+      "types": [
+        "Dragon",
+        "Ground"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "aurabreak",
+        "name": "Aura Break"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 108,
+        "atk": 100,
+        "def": 121,
+        "spa": 81,
+        "spd": 95,
+        "spe": 95
+      },
+      "bst": 600,
+      "stats": {
+        "hp": 358,
+        "atk": 299,
+        "def": 278,
+        "spa": 178,
+        "spd": 226,
+        "spe": 317
+      },
+      "moves": [
+        {
+          "id": "landswrath",
+          "name": "Land's Wrath",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "bulldoze",
+          "name": "Bulldoze",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 60,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "dragondance",
+          "name": "Dragon Dance",
+          "type": "Dragon",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "diggersby",
+      "species": "Diggersby",
+      "speciesId": "diggersby",
+      "types": [
+        "Normal",
+        "Ground"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "pickup",
+        "name": "Pickup"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 85,
+        "atk": 56,
+        "def": 77,
+        "spa": 50,
+        "spd": 77,
+        "spe": 78
+      },
+      "bst": 423,
+      "stats": {
+        "hp": 312,
+        "atk": 232,
+        "def": 190,
+        "spa": 122,
+        "spd": 190,
+        "spe": 255
+      },
+      "moves": [
+        {
+          "id": "strength",
+          "name": "Strength",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "facade",
+          "name": "Facade",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    }
+  ],
+  "hash": "1c351fe1c93909"
+}

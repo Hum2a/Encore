@@ -1,0 +1,53 @@
+Turtonator @ Leftovers
+Ability: Shell Armor
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Draco Meteor
+- Overheat
+- Fire Blast
+- Flamethrower
+
+Salazzle @ Life Orb
+Ability: Corrosion
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Fire Blast
+- Sludge Wave
+- Flamethrower
+- Nasty Plot
+
+Blacephalon @ Life Orb
+Ability: Beast Boost
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Overheat
+- Fire Blast
+- Flamethrower
+- Calm Mind
+
+Marowak-Alola @ Leftovers
+Ability: Cursed Body
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Shadow Bone
+- Fire Punch
+- Double-Edge
+- Swords Dance
+
+Incineroar @ Leftovers
+Ability: Intimidate
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Darkest Lariat
+- Superpower
+- Throat Chop
+- Swords Dance
+
+Oricorio @ Life Orb
+Ability: Dancer
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Air Slash
+- Revelation Dance
+- Air Cutter
+- Calm Mind

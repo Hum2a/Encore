@@ -1,0 +1,599 @@
+{
+  "kind": "trainer",
+  "id": "mallow",
+  "version": 1,
+  "name": "Mallow",
+  "sprite": "mallow",
+  "ruleset": "gen7",
+  "lead": {
+    "policy": "fixed",
+    "slot": 0
+  },
+  "ai": {
+    "profile": "heuristic",
+    "params": {
+      "mistake": 0.22
+    }
+  },
+  "lines": {
+    "intro": "Lush growth hides a slow six. Cut a way through.",
+    "outro": "You opened a path. The leaves will fill it later."
+  },
+  "team": [
+    {
+      "id": "lurantis",
+      "species": "Lurantis",
+      "speciesId": "lurantis",
+      "types": [
+        "Grass"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "contrary",
+        "name": "Contrary"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 70,
+        "atk": 105,
+        "def": 90,
+        "spa": 80,
+        "spd": 90,
+        "spe": 45
+      },
+      "bst": 480,
+      "stats": {
+        "hp": 344,
+        "atk": 309,
+        "def": 238,
+        "spa": 176,
+        "spd": 216,
+        "spe": 126
+      },
+      "moves": [
+        {
+          "id": "leafblade",
+          "name": "Leaf Blade",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "petalblizzard",
+          "name": "Petal Blizzard",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "seedbomb",
+          "name": "Seed Bomb",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "tsareena",
+      "species": "Tsareena",
+      "speciesId": "tsareena",
+      "types": [
+        "Grass"
+      ],
+      "item": {
+        "id": "choiceband",
+        "name": "Choice Band"
+      },
+      "ability": {
+        "id": "queenlymajesty",
+        "name": "Queenly Majesty"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 72,
+        "atk": 120,
+        "def": 98,
+        "spa": 50,
+        "spd": 98,
+        "spe": 72
+      },
+      "bst": 510,
+      "stats": {
+        "hp": 286,
+        "atk": 372,
+        "def": 232,
+        "spa": 122,
+        "spd": 232,
+        "spe": 243
+      },
+      "moves": [
+        {
+          "id": "powerwhip",
+          "name": "Power Whip",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 85,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "seedbomb",
+          "name": "Seed Bomb",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "highjumpkick",
+          "name": "High Jump Kick",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 130,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "tropkick",
+          "name": "Trop Kick",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "decidueye",
+      "species": "Decidueye",
+      "speciesId": "decidueye",
+      "types": [
+        "Grass",
+        "Ghost"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "overgrow",
+        "name": "Overgrow"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 78,
+        "atk": 107,
+        "def": 75,
+        "spa": 100,
+        "spd": 100,
+        "spe": 70
+      },
+      "bst": 530,
+      "stats": {
+        "hp": 298,
+        "atk": 344,
+        "def": 186,
+        "spa": 212,
+        "spd": 236,
+        "spe": 239
+      },
+      "moves": [
+        {
+          "id": "seedbomb",
+          "name": "Seed Bomb",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "spiritshackle",
+          "name": "Spirit Shackle",
+          "type": "Ghost",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bravebird",
+          "name": "Brave Bird",
+          "type": "Flying",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "tapu-bulu",
+      "species": "Tapu Bulu",
+      "speciesId": "tapubulu",
+      "types": [
+        "Grass",
+        "Fairy"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "grassysurge",
+        "name": "Grassy Surge"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 70,
+        "atk": 130,
+        "def": 115,
+        "spa": 85,
+        "spd": 95,
+        "spe": 75
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 282,
+        "atk": 394,
+        "def": 266,
+        "spa": 185,
+        "spd": 226,
+        "spe": 249
+      },
+      "moves": [
+        {
+          "id": "seedbomb",
+          "name": "Seed Bomb",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "hornleech",
+          "name": "Horn Leech",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "shiinotic",
+      "species": "Shiinotic",
+      "speciesId": "shiinotic",
+      "types": [
+        "Grass",
+        "Fairy"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "illuminate",
+        "name": "Illuminate"
+      },
+      "nature": "Bold",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 0,
+        "def": 252,
+        "spa": 4,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 60,
+        "atk": 45,
+        "def": 80,
+        "spa": 90,
+        "spd": 100,
+        "spe": 30
+      },
+      "bst": 405,
+      "stats": {
+        "hp": 324,
+        "atk": 113,
+        "def": 284,
+        "spa": 217,
+        "spd": 236,
+        "spe": 96
+      },
+      "moves": [
+        {
+          "id": "energyball",
+          "name": "Energy Ball",
+          "type": "Grass",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "dazzlinggleam",
+          "name": "Dazzling Gleam",
+          "type": "Fairy",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "gigadrain",
+          "name": "Giga Drain",
+          "type": "Grass",
+          "category": "Special",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "growth",
+          "name": "Growth",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "exeggutor-alola",
+      "species": "Exeggutor-Alola",
+      "speciesId": "exeggutoralola",
+      "types": [
+        "Grass",
+        "Dragon"
+      ],
+      "item": {
+        "id": "choicespecs",
+        "name": "Choice Specs"
+      },
+      "ability": {
+        "id": "frisk",
+        "name": "Frisk"
+      },
+      "nature": "Modest",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 95,
+        "atk": 105,
+        "def": 85,
+        "spa": 125,
+        "spd": 75,
+        "spe": 45
+      },
+      "bst": 530,
+      "stats": {
+        "hp": 332,
+        "atk": 221,
+        "def": 206,
+        "spa": 383,
+        "spd": 186,
+        "spe": 189
+      },
+      "moves": [
+        {
+          "id": "dracometeor",
+          "name": "Draco Meteor",
+          "type": "Dragon",
+          "category": "Special",
+          "power": 130,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "leafstorm",
+          "name": "Leaf Storm",
+          "type": "Grass",
+          "category": "Special",
+          "power": 130,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "energyball",
+          "name": "Energy Ball",
+          "type": "Grass",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "dragonpulse",
+          "name": "Dragon Pulse",
+          "type": "Dragon",
+          "category": "Special",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    }
+  ],
+  "hash": "1794ac05c25fa9"
+}

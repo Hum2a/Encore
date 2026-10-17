@@ -1,0 +1,7 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-08-09,greedy,40,40,0,0,1.000,9.8,ogerpon-wellspring iron-bundle squawkabilly archaludon clodsire scream-tail
+2028-08-09,heuristic,40,37,3,0,0.925,9.4,ogerpon-wellspring iron-bundle squawkabilly archaludon clodsire scream-tail
+2028-08-13,greedy,40,40,0,0,1.000,12.9,iron-leaves farigiraf orthworm pecharunt kingambit maushold
+2028-08-13,heuristic,40,25,15,0,0.625,15.2,iron-leaves farigiraf orthworm pecharunt kingambit maushold
+2028-08-17,greedy,40,39,1,0,0.975,10.4,fezandipiti scovillain dachsbun tatsugiri bellibolt iron-boulder
+2028-08-17,heuristic,40,26,14,0,0.650,11.9,fezandipiti scovillain dachsbun tatsugiri bellibolt iron-boulder

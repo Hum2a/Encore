@@ -1,0 +1,17 @@
+{
+  "kind": "location",
+  "id": "eterna-gym",
+  "version": 1,
+  "name": "Eterna Gym",
+  "blurb": "A green hall under old trees, still the grass gym under Gen 4 rules.",
+  "stage": "meadow",
+  "palette": {
+    "sky": "#b7d4a4",
+    "horizon": "#3d6840",
+    "ground": "#dce8c8",
+    "accent": "#6aaa58",
+    "ink": "#142010"
+  },
+  "overlays": [],
+  "hash": "15307094df11b3"
+}

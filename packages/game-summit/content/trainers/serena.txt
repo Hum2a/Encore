@@ -1,0 +1,53 @@
+Delphox @ Life Orb
+Ability: Blaze
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Overheat
+- Dream Eater
+- Fire Blast
+- Calm Mind
+
+Goodra @ Choice Specs
+Ability: Sap Sipper
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Draco Meteor
+- Dragon Pulse
+- Dragon Breath
+- Fire Blast
+
+Diancie @ Leftovers
+Ability: Clear Body
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Dazzling Gleam
+- Ancient Power
+- Earth Power
+- Calm Mind
+
+Noivern @ Choice Scarf
+Ability: Infiltrator
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Draco Meteor
+- Boomburst
+- Dragon Pulse
+- Hurricane
+
+Yveltal @ Choice Specs
+Ability: Dark Aura
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Dark Pulse
+- Oblivion Wing
+- Hurricane
+- Air Slash
+
+Talonflame @ Life Orb
+Ability: Gale Wings
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Flare Blitz
+- Aerial Ace
+- Acrobatics
+- Swords Dance

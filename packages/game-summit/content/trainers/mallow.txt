@@ -1,0 +1,53 @@
+Lurantis @ Leftovers
+Ability: Contrary
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Leaf Blade
+- Petal Blizzard
+- Seed Bomb
+- Swords Dance
+
+Tsareena @ Choice Band
+Ability: Queenly Majesty
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Power Whip
+- Seed Bomb
+- High Jump Kick
+- Trop Kick
+
+Decidueye @ Life Orb
+Ability: Overgrow
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Seed Bomb
+- Spirit Shackle
+- Brave Bird
+- Swords Dance
+
+Tapu Bulu @ Life Orb
+Ability: Grassy Surge
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Seed Bomb
+- Superpower
+- Horn Leech
+- Swords Dance
+
+Shiinotic @ Leftovers
+Ability: Illuminate
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Energy Ball
+- Dazzling Gleam
+- Giga Drain
+- Growth
+
+Exeggutor-Alola @ Choice Specs
+Ability: Frisk
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Draco Meteor
+- Leaf Storm
+- Energy Ball
+- Dragon Pulse

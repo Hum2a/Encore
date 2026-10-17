@@ -1,0 +1,599 @@
+{
+  "kind": "trainer",
+  "id": "wulfric",
+  "version": 1,
+  "name": "Wulfric",
+  "sprite": "wulfric",
+  "ruleset": "gen6",
+  "lead": {
+    "policy": "fixed",
+    "slot": 0
+  },
+  "ai": {
+    "profile": "heuristic",
+    "params": {
+      "mistake": 0.19
+    }
+  },
+  "lines": {
+    "intro": "The peak keeps what it freezes. Bring a way through.",
+    "outro": "You walked out of the snow. The road down is clear."
+  },
+  "team": [
+    {
+      "id": "aurorus",
+      "species": "Aurorus",
+      "speciesId": "aurorus",
+      "types": [
+        "Rock",
+        "Ice"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "refrigerate",
+        "name": "Refrigerate"
+      },
+      "nature": "Bold",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 0,
+        "def": 252,
+        "spa": 4,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 123,
+        "atk": 77,
+        "def": 72,
+        "spa": 99,
+        "spd": 92,
+        "spe": 58
+      },
+      "bst": 521,
+      "stats": {
+        "hp": 450,
+        "atk": 171,
+        "def": 267,
+        "spa": 235,
+        "spd": 220,
+        "spe": 152
+      },
+      "moves": [
+        {
+          "id": "freezedry",
+          "name": "Freeze-Dry",
+          "type": "Ice",
+          "category": "Special",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "aurorabeam",
+          "name": "Aurora Beam",
+          "type": "Ice",
+          "category": "Special",
+          "power": 65,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "blizzard",
+          "name": "Blizzard",
+          "type": "Ice",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 70,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "calmmind",
+          "name": "Calm Mind",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "avalugg",
+      "species": "Avalugg",
+      "speciesId": "avalugg",
+      "types": [
+        "Ice"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "owntempo",
+        "name": "Own Tempo"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 95,
+        "atk": 117,
+        "def": 184,
+        "spa": 44,
+        "spd": 46,
+        "spe": 28
+      },
+      "bst": 514,
+      "stats": {
+        "hp": 394,
+        "atk": 333,
+        "def": 445,
+        "spa": 111,
+        "spd": 128,
+        "spe": 92
+      },
+      "moves": [
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "avalanche",
+          "name": "Avalanche",
+          "type": "Ice",
+          "category": "Physical",
+          "power": 60,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": -4
+        },
+        {
+          "id": "earthquake",
+          "name": "Earthquake",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "volcanion",
+      "species": "Volcanion",
+      "speciesId": "volcanion",
+      "types": [
+        "Fire",
+        "Water"
+      ],
+      "item": {
+        "id": "choicespecs",
+        "name": "Choice Specs"
+      },
+      "ability": {
+        "id": "waterabsorb",
+        "name": "Water Absorb"
+      },
+      "nature": "Modest",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 80,
+        "atk": 110,
+        "def": 120,
+        "spa": 130,
+        "spd": 90,
+        "spe": 70
+      },
+      "bst": 600,
+      "stats": {
+        "hp": 302,
+        "atk": 230,
+        "def": 276,
+        "spa": 394,
+        "spd": 216,
+        "spe": 239
+      },
+      "moves": [
+        {
+          "id": "overheat",
+          "name": "Overheat",
+          "type": "Fire",
+          "category": "Special",
+          "power": 130,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "hydropump",
+          "name": "Hydro Pump",
+          "type": "Water",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "steameruption",
+          "name": "Steam Eruption",
+          "type": "Water",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 95,
+          "pp": 8,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "clawitzer",
+      "species": "Clawitzer",
+      "speciesId": "clawitzer",
+      "types": [
+        "Water"
+      ],
+      "item": {
+        "id": "choicespecs",
+        "name": "Choice Specs"
+      },
+      "ability": {
+        "id": "megalauncher",
+        "name": "Mega Launcher"
+      },
+      "nature": "Modest",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 71,
+        "atk": 73,
+        "def": 88,
+        "spa": 120,
+        "spd": 89,
+        "spe": 59
+      },
+      "bst": 500,
+      "stats": {
+        "hp": 284,
+        "atk": 163,
+        "def": 212,
+        "spa": 372,
+        "spd": 214,
+        "spe": 217
+      },
+      "moves": [
+        {
+          "id": "surf",
+          "name": "Surf",
+          "type": "Water",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "scald",
+          "name": "Scald",
+          "type": "Water",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "muddywater",
+          "name": "Muddy Water",
+          "type": "Water",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 85,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bubblebeam",
+          "name": "Bubble Beam",
+          "type": "Water",
+          "category": "Special",
+          "power": 65,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "greninja",
+      "species": "Greninja",
+      "speciesId": "greninja",
+      "types": [
+        "Water",
+        "Dark"
+      ],
+      "item": {
+        "id": "choicescarf",
+        "name": "Choice Scarf"
+      },
+      "ability": {
+        "id": "protean",
+        "name": "Protean"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 72,
+        "atk": 95,
+        "def": 67,
+        "spa": 103,
+        "spd": 71,
+        "spe": 122
+      },
+      "bst": 530,
+      "stats": {
+        "hp": 286,
+        "atk": 203,
+        "def": 170,
+        "spa": 305,
+        "spd": 178,
+        "spe": 377
+      },
+      "moves": [
+        {
+          "id": "hydropump",
+          "name": "Hydro Pump",
+          "type": "Water",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "surf",
+          "name": "Surf",
+          "type": "Water",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "darkpulse",
+          "name": "Dark Pulse",
+          "type": "Dark",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "scald",
+          "name": "Scald",
+          "type": "Water",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "pyroar",
+      "species": "Pyroar",
+      "speciesId": "pyroar",
+      "types": [
+        "Fire",
+        "Normal"
+      ],
+      "item": {
+        "id": "choicescarf",
+        "name": "Choice Scarf"
+      },
+      "ability": {
+        "id": "moxie",
+        "name": "Moxie"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 86,
+        "atk": 68,
+        "def": 72,
+        "spa": 109,
+        "spd": 66,
+        "spe": 106
+      },
+      "bst": 507,
+      "stats": {
+        "hp": 314,
+        "atk": 154,
+        "def": 180,
+        "spa": 317,
+        "spd": 168,
+        "spe": 342
+      },
+      "moves": [
+        {
+          "id": "overheat",
+          "name": "Overheat",
+          "type": "Fire",
+          "category": "Special",
+          "power": 130,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "flamethrower",
+          "name": "Flamethrower",
+          "type": "Fire",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "hypervoice",
+          "name": "Hyper Voice",
+          "type": "Normal",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    }
+  ],
+  "hash": "005e968f56f48a"
+}

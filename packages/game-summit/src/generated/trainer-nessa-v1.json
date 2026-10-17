@@ -1,0 +1,599 @@
+{
+  "kind": "trainer",
+  "id": "nessa",
+  "version": 1,
+  "name": "Nessa",
+  "sprite": "nessa",
+  "ruleset": "gen8",
+  "lead": {
+    "policy": "fixed",
+    "slot": 0
+  },
+  "ai": {
+    "profile": "heuristic",
+    "params": {
+      "mistake": 0.28
+    }
+  },
+  "lines": {
+    "intro": "The harbour does not wait. Show me a six that can swim.",
+    "outro": "You held the current. The tide still comes back."
+  },
+  "team": [
+    {
+      "id": "drednaw",
+      "species": "Drednaw",
+      "speciesId": "drednaw",
+      "types": [
+        "Water",
+        "Rock"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "strongjaw",
+        "name": "Strong Jaw"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 90,
+        "atk": 115,
+        "def": 90,
+        "spa": 48,
+        "spd": 68,
+        "spe": 74
+      },
+      "bst": 485,
+      "stats": {
+        "hp": 322,
+        "atk": 361,
+        "def": 216,
+        "spa": 118,
+        "spd": 172,
+        "spe": 247
+      },
+      "moves": [
+        {
+          "id": "liquidation",
+          "name": "Liquidation",
+          "type": "Water",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "stoneedge",
+          "name": "Stone Edge",
+          "type": "Rock",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "inteleon",
+      "species": "Inteleon",
+      "speciesId": "inteleon",
+      "types": [
+        "Water"
+      ],
+      "item": {
+        "id": "choicescarf",
+        "name": "Choice Scarf"
+      },
+      "ability": {
+        "id": "torrent",
+        "name": "Torrent"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 70,
+        "atk": 85,
+        "def": 65,
+        "spa": 125,
+        "spd": 65,
+        "spe": 120
+      },
+      "bst": 530,
+      "stats": {
+        "hp": 282,
+        "atk": 185,
+        "def": 166,
+        "spa": 349,
+        "spd": 166,
+        "spe": 372
+      },
+      "moves": [
+        {
+          "id": "hydropump",
+          "name": "Hydro Pump",
+          "type": "Water",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "surf",
+          "name": "Surf",
+          "type": "Water",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "scald",
+          "name": "Scald",
+          "type": "Water",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "snipeshot",
+          "name": "Snipe Shot",
+          "type": "Water",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "barraskewda",
+      "species": "Barraskewda",
+      "speciesId": "barraskewda",
+      "types": [
+        "Water"
+      ],
+      "item": {
+        "id": "choicescarf",
+        "name": "Choice Scarf"
+      },
+      "ability": {
+        "id": "swiftswim",
+        "name": "Swift Swim"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 61,
+        "atk": 123,
+        "def": 60,
+        "spa": 60,
+        "spd": 50,
+        "spe": 136
+      },
+      "bst": 490,
+      "stats": {
+        "hp": 264,
+        "atk": 345,
+        "def": 156,
+        "spa": 140,
+        "spd": 136,
+        "spe": 408
+      },
+      "moves": [
+        {
+          "id": "liquidation",
+          "name": "Liquidation",
+          "type": "Water",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "closecombat",
+          "name": "Close Combat",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "waterfall",
+          "name": "Waterfall",
+          "type": "Water",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "dracovish",
+      "species": "Dracovish",
+      "speciesId": "dracovish",
+      "types": [
+        "Water",
+        "Dragon"
+      ],
+      "item": {
+        "id": "choiceband",
+        "name": "Choice Band"
+      },
+      "ability": {
+        "id": "strongjaw",
+        "name": "Strong Jaw"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 90,
+        "atk": 90,
+        "def": 100,
+        "spa": 70,
+        "spd": 80,
+        "spe": 75
+      },
+      "bst": 505,
+      "stats": {
+        "hp": 322,
+        "atk": 306,
+        "def": 236,
+        "spa": 158,
+        "spd": 196,
+        "spe": 249
+      },
+      "moves": [
+        {
+          "id": "fishiousrend",
+          "name": "Fishious Rend",
+          "type": "Water",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "liquidation",
+          "name": "Liquidation",
+          "type": "Water",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "waterfall",
+          "name": "Waterfall",
+          "type": "Water",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "earthquake",
+          "name": "Earthquake",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "cramorant",
+      "species": "Cramorant",
+      "speciesId": "cramorant",
+      "types": [
+        "Flying",
+        "Water"
+      ],
+      "item": {
+        "id": "choicespecs",
+        "name": "Choice Specs"
+      },
+      "ability": {
+        "id": "gulpmissile",
+        "name": "Gulp Missile"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 70,
+        "atk": 85,
+        "def": 55,
+        "spa": 85,
+        "spd": 95,
+        "spe": 85
+      },
+      "bst": 475,
+      "stats": {
+        "hp": 282,
+        "atk": 185,
+        "def": 146,
+        "spa": 269,
+        "spd": 226,
+        "spe": 295
+      },
+      "moves": [
+        {
+          "id": "hydropump",
+          "name": "Hydro Pump",
+          "type": "Water",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "surf",
+          "name": "Surf",
+          "type": "Water",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "scald",
+          "name": "Scald",
+          "type": "Water",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "hurricane",
+          "name": "Hurricane",
+          "type": "Flying",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 70,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "urshifu-rapid-strike",
+      "species": "Urshifu-Rapid-Strike",
+      "speciesId": "urshifurapidstrike",
+      "types": [
+        "Fighting",
+        "Water"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "unseenfist",
+        "name": "Unseen Fist"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 100,
+        "atk": 130,
+        "def": 100,
+        "spa": 63,
+        "spd": 60,
+        "spe": 97
+      },
+      "bst": 550,
+      "stats": {
+        "hp": 342,
+        "atk": 359,
+        "def": 236,
+        "spa": 145,
+        "spd": 156,
+        "spe": 322
+      },
+      "moves": [
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "liquidation",
+          "name": "Liquidation",
+          "type": "Water",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bodypress",
+          "name": "Body Press",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bulkup",
+          "name": "Bulk Up",
+          "type": "Fighting",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    }
+  ],
+  "hash": "0d69cb10644d0e"
+}

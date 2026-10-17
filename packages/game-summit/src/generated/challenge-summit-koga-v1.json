@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-koga",
+  "version": 1,
+  "name": "Koga's Veil",
+  "blurb": "A Gen 1 poison exhibition against Koga: no abilities, no items, one Special stat.",
+  "series": "throwback",
+  "tint": "#eadcf0",
+  "ruleset": "gen1",
+  "trainer": {
+    "id": "koga",
+    "version": 1
+  },
+  "location": {
+    "id": "fuchsia-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen1-kanto",
+    "version": 2
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "weekly",
+    "from": "2027-03-01",
+    "weekdays": [
+      5
+    ]
+  },
+  "hash": "1f2297be8d054d"
+}

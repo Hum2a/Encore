@@ -1,0 +1,17 @@
+{
+  "kind": "location",
+  "id": "violet-gym",
+  "version": 1,
+  "name": "Violet Gym",
+  "blurb": "A high hall where the first Johto gym still fights under Gen 2 rules.",
+  "stage": "meadow",
+  "palette": {
+    "sky": "#8eb7d4",
+    "horizon": "#4d6e8a",
+    "ground": "#d5e2c8",
+    "accent": "#6a8fbf",
+    "ink": "#14202c"
+  },
+  "overlays": [],
+  "hash": "1da6e711e2a2ba"
+}

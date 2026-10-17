@@ -1,0 +1,17 @@
+{
+  "kind": "location",
+  "id": "anistar-gym",
+  "version": 1,
+  "name": "Anistar Gym",
+  "blurb": "A sundial arena after dusk, still the psychic gym under Gen 6 rules.",
+  "stage": "arena",
+  "palette": {
+    "sky": "#c8c0e8",
+    "horizon": "#504878",
+    "ground": "#e4e0f0",
+    "accent": "#7870c0",
+    "ink": "#14101c"
+  },
+  "overlays": [],
+  "hash": "0a372cc74639d1"
+}

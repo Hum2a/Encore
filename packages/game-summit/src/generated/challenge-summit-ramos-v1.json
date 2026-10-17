@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-ramos",
+  "version": 1,
+  "name": "Ramos's Canopy",
+  "blurb": "A Gen 6 grass exhibition against Ramos: Fairy is a type, and each move is physical or special on its own.",
+  "series": "throwback",
+  "tint": "#d8ecc8",
+  "ruleset": "gen6",
+  "trainer": {
+    "id": "ramos",
+    "version": 1
+  },
+  "location": {
+    "id": "coumarine-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen6-kalos",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-08-09",
+    "days": 1,
+    "slot": 3,
+    "of": 8
+  },
+  "hash": "1060d56a65d9d9"
+}

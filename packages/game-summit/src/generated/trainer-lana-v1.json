@@ -1,0 +1,600 @@
+{
+  "kind": "trainer",
+  "id": "lana",
+  "version": 1,
+  "name": "Lana",
+  "sprite": "lana",
+  "ruleset": "gen7",
+  "lead": {
+    "policy": "fixed",
+    "slot": 0
+  },
+  "ai": {
+    "profile": "heuristic",
+    "params": {
+      "mistake": 0.26
+    }
+  },
+  "lines": {
+    "intro": "The brook runs deep. Bring a six that can swim it.",
+    "outro": "You came up. The water will close over the gap."
+  },
+  "team": [
+    {
+      "id": "wishiwashi",
+      "species": "Wishiwashi",
+      "speciesId": "wishiwashi",
+      "types": [
+        "Water"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "schooling",
+        "name": "Schooling"
+      },
+      "nature": "Bold",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 0,
+        "def": 252,
+        "spa": 4,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 45,
+        "atk": 20,
+        "def": 20,
+        "spa": 25,
+        "spd": 25,
+        "spe": 40
+      },
+      "bst": 175,
+      "stats": {
+        "hp": 294,
+        "atk": 68,
+        "def": 152,
+        "spa": 87,
+        "spd": 86,
+        "spe": 116
+      },
+      "moves": [
+        {
+          "id": "hydropump",
+          "name": "Hydro Pump",
+          "type": "Water",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "surf",
+          "name": "Surf",
+          "type": "Water",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "scald",
+          "name": "Scald",
+          "type": "Water",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "muddywater",
+          "name": "Muddy Water",
+          "type": "Water",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 85,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "araquanid",
+      "species": "Araquanid",
+      "speciesId": "araquanid",
+      "types": [
+        "Water",
+        "Bug"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "waterbubble",
+        "name": "Water Bubble"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 68,
+        "atk": 70,
+        "def": 92,
+        "spa": 50,
+        "spd": 132,
+        "spe": 42
+      },
+      "bst": 454,
+      "stats": {
+        "hp": 340,
+        "atk": 239,
+        "def": 243,
+        "spa": 122,
+        "spd": 300,
+        "spe": 120
+      },
+      "moves": [
+        {
+          "id": "liquidation",
+          "name": "Liquidation",
+          "type": "Water",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "leechlife",
+          "name": "Leech Life",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "lunge",
+          "name": "Lunge",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "waterfall",
+          "name": "Waterfall",
+          "type": "Water",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "golisopod",
+      "species": "Golisopod",
+      "speciesId": "golisopod",
+      "types": [
+        "Bug",
+        "Water"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "emergencyexit",
+        "name": "Emergency Exit"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 75,
+        "atk": 125,
+        "def": 140,
+        "spa": 60,
+        "spd": 90,
+        "spe": 40
+      },
+      "bst": 530,
+      "stats": {
+        "hp": 354,
+        "atk": 349,
+        "def": 348,
+        "spa": 140,
+        "spd": 216,
+        "spe": 116
+      },
+      "moves": [
+        {
+          "id": "liquidation",
+          "name": "Liquidation",
+          "type": "Water",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "leechlife",
+          "name": "Leech Life",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "waterfall",
+          "name": "Waterfall",
+          "type": "Water",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "primarina",
+      "species": "Primarina",
+      "speciesId": "primarina",
+      "types": [
+        "Water",
+        "Fairy"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "liquidvoice",
+        "name": "Liquid Voice"
+      },
+      "nature": "Bold",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 0,
+        "def": 252,
+        "spa": 4,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 80,
+        "atk": 74,
+        "def": 74,
+        "spa": 126,
+        "spd": 116,
+        "spe": 60
+      },
+      "bst": 530,
+      "stats": {
+        "hp": 364,
+        "atk": 165,
+        "def": 271,
+        "spa": 289,
+        "spd": 268,
+        "spe": 156
+      },
+      "moves": [
+        {
+          "id": "hydropump",
+          "name": "Hydro Pump",
+          "type": "Water",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "moonblast",
+          "name": "Moonblast",
+          "type": "Fairy",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "sparklingaria",
+          "name": "Sparkling Aria",
+          "type": "Water",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "surf",
+          "name": "Surf",
+          "type": "Water",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "bruxish",
+      "species": "Bruxish",
+      "speciesId": "bruxish",
+      "types": [
+        "Water",
+        "Psychic"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "strongjaw",
+        "name": "Strong Jaw"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 68,
+        "atk": 105,
+        "def": 70,
+        "spa": 70,
+        "spd": 70,
+        "spe": 92
+      },
+      "bst": 475,
+      "stats": {
+        "hp": 278,
+        "atk": 309,
+        "def": 176,
+        "spa": 158,
+        "spd": 176,
+        "spe": 311
+      },
+      "moves": [
+        {
+          "id": "psychicfangs",
+          "name": "Psychic Fangs",
+          "type": "Psychic",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "waterfall",
+          "name": "Waterfall",
+          "type": "Water",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "aquatail",
+          "name": "Aqua Tail",
+          "type": "Water",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "toxapex",
+      "species": "Toxapex",
+      "speciesId": "toxapex",
+      "types": [
+        "Poison",
+        "Water"
+      ],
+      "item": {
+        "id": "blacksludge",
+        "name": "Black Sludge"
+      },
+      "ability": {
+        "id": "regenerator",
+        "name": "Regenerator"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 50,
+        "atk": 63,
+        "def": 152,
+        "spa": 53,
+        "spd": 142,
+        "spe": 35
+      },
+      "bst": 495,
+      "stats": {
+        "hp": 304,
+        "atk": 225,
+        "def": 375,
+        "spa": 127,
+        "spd": 320,
+        "spe": 106
+      },
+      "moves": [
+        {
+          "id": "gunkshot",
+          "name": "Gunk Shot",
+          "type": "Poison",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "liquidation",
+          "name": "Liquidation",
+          "type": "Water",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "poisonjab",
+          "name": "Poison Jab",
+          "type": "Poison",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "facade",
+          "name": "Facade",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    }
+  ],
+  "hash": "175dc8923988e6"
+}

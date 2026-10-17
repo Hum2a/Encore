@@ -1,0 +1,600 @@
+{
+  "kind": "trainer",
+  "id": "klara",
+  "version": 1,
+  "name": "Klara",
+  "sprite": "klara",
+  "ruleset": "gen8",
+  "lead": {
+    "policy": "fixed",
+    "slot": 0
+  },
+  "ai": {
+    "profile": "heuristic",
+    "params": {
+      "mistake": 0.26
+    }
+  },
+  "lines": {
+    "intro": "I brought the isle drills to this meadow. Keep your six awake.",
+    "outro": "You stayed standing. The next dose will be meaner."
+  },
+  "team": [
+    {
+      "id": "slowbro-galar",
+      "species": "Slowbro-Galar",
+      "speciesId": "slowbrogalar",
+      "types": [
+        "Poison",
+        "Psychic"
+      ],
+      "item": {
+        "id": "blacksludge",
+        "name": "Black Sludge"
+      },
+      "ability": {
+        "id": "regenerator",
+        "name": "Regenerator"
+      },
+      "nature": "Bold",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 0,
+        "def": 252,
+        "spa": 4,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 95,
+        "atk": 100,
+        "def": 95,
+        "spa": 100,
+        "spd": 70,
+        "spe": 30
+      },
+      "bst": 490,
+      "stats": {
+        "hp": 394,
+        "atk": 212,
+        "def": 317,
+        "spa": 237,
+        "spd": 176,
+        "spe": 96
+      },
+      "moves": [
+        {
+          "id": "sludgewave",
+          "name": "Sludge Wave",
+          "type": "Poison",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "psychic",
+          "name": "Psychic",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "shellsidearm",
+          "name": "Shell Side Arm",
+          "type": "Poison",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "nastyplot",
+          "name": "Nasty Plot",
+          "type": "Dark",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "weezing-galar",
+      "species": "Weezing-Galar",
+      "speciesId": "weezinggalar",
+      "types": [
+        "Poison",
+        "Fairy"
+      ],
+      "item": {
+        "id": "blacksludge",
+        "name": "Black Sludge"
+      },
+      "ability": {
+        "id": "neutralizinggas",
+        "name": "Neutralizing Gas"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 65,
+        "atk": 90,
+        "def": 120,
+        "spa": 85,
+        "spd": 70,
+        "spe": 60
+      },
+      "bst": 490,
+      "stats": {
+        "hp": 334,
+        "atk": 279,
+        "def": 304,
+        "spa": 185,
+        "spd": 176,
+        "spe": 156
+      },
+      "moves": [
+        {
+          "id": "playrough",
+          "name": "Play Rough",
+          "type": "Fairy",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "facade",
+          "name": "Facade",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "headbutt",
+          "name": "Headbutt",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "assurance",
+          "name": "Assurance",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 60,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "toxtricity",
+      "species": "Toxtricity",
+      "speciesId": "toxtricity",
+      "types": [
+        "Electric",
+        "Poison"
+      ],
+      "item": {
+        "id": "choicespecs",
+        "name": "Choice Specs"
+      },
+      "ability": {
+        "id": "punkrock",
+        "name": "Punk Rock"
+      },
+      "nature": "Modest",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 75,
+        "atk": 98,
+        "def": 70,
+        "spa": 114,
+        "spd": 70,
+        "spe": 75
+      },
+      "bst": 502,
+      "stats": {
+        "hp": 292,
+        "atk": 208,
+        "def": 176,
+        "spa": 359,
+        "spd": 176,
+        "spe": 249
+      },
+      "moves": [
+        {
+          "id": "boomburst",
+          "name": "Boomburst",
+          "type": "Normal",
+          "category": "Special",
+          "power": 140,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "sludgewave",
+          "name": "Sludge Wave",
+          "type": "Poison",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "sludgebomb",
+          "name": "Sludge Bomb",
+          "type": "Poison",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "thunderbolt",
+          "name": "Thunderbolt",
+          "type": "Electric",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "grapploct",
+      "species": "Grapploct",
+      "speciesId": "grapploct",
+      "types": [
+        "Fighting"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "technician",
+        "name": "Technician"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 80,
+        "atk": 118,
+        "def": 90,
+        "spa": 70,
+        "spd": 80,
+        "spe": 42
+      },
+      "bst": 480,
+      "stats": {
+        "hp": 364,
+        "atk": 335,
+        "def": 238,
+        "spa": 158,
+        "spd": 196,
+        "spe": 120
+      },
+      "moves": [
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "brickbreak",
+          "name": "Brick Break",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "drainpunch",
+          "name": "Drain Punch",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bulkup",
+          "name": "Bulk Up",
+          "type": "Fighting",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "centiskorch",
+      "species": "Centiskorch",
+      "speciesId": "centiskorch",
+      "types": [
+        "Fire",
+        "Bug"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "flashfire",
+        "name": "Flash Fire"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 100,
+        "atk": 115,
+        "def": 65,
+        "spa": 90,
+        "spd": 90,
+        "spe": 65
+      },
+      "bst": 525,
+      "stats": {
+        "hp": 342,
+        "atk": 361,
+        "def": 166,
+        "spa": 194,
+        "spd": 216,
+        "spe": 229
+      },
+      "moves": [
+        {
+          "id": "firelash",
+          "name": "Fire Lash",
+          "type": "Fire",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "leechlife",
+          "name": "Leech Life",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "lunge",
+          "name": "Lunge",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "coil",
+          "name": "Coil",
+          "type": "Poison",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "runerigus",
+      "species": "Runerigus",
+      "speciesId": "runerigus",
+      "types": [
+        "Ground",
+        "Ghost"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "wanderingspirit",
+        "name": "Wandering Spirit"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 58,
+        "atk": 95,
+        "def": 145,
+        "spa": 50,
+        "spd": 105,
+        "spe": 30
+      },
+      "bst": 483,
+      "stats": {
+        "hp": 320,
+        "atk": 289,
+        "def": 359,
+        "spa": 122,
+        "spd": 246,
+        "spe": 96
+      },
+      "moves": [
+        {
+          "id": "earthquake",
+          "name": "Earthquake",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "poltergeist",
+          "name": "Poltergeist",
+          "type": "Ghost",
+          "category": "Physical",
+          "power": 110,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "shadowclaw",
+          "name": "Shadow Claw",
+          "type": "Ghost",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "bulldoze",
+          "name": "Bulldoze",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 60,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    }
+  ],
+  "hash": "08e4871b9253e1"
+}

@@ -1,0 +1,9 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-08-08,greedy,40,31,9,0,0.775,11.5,tauros-paldea-combat iron-bundle ceruledge scream-tail bellibolt annihilape
+2028-08-08,heuristic,40,35,5,0,0.875,18.2,tauros-paldea-combat iron-bundle ceruledge scream-tail bellibolt annihilape
+2028-08-12,greedy,40,30,10,0,0.750,14.0,iron-leaves wo-chien tauros-paldea-aqua glimmora terapagos bombirdier
+2028-08-12,heuristic,40,31,9,0,0.775,16.5,iron-leaves wo-chien tauros-paldea-aqua glimmora terapagos bombirdier
+2028-08-16,greedy,40,40,0,0,1.000,9.2,ogerpon-cornerstone munkidori maushold miraidon garganacl annihilape
+2028-08-16,heuristic,40,39,1,0,0.975,10.2,ogerpon-cornerstone munkidori maushold miraidon garganacl annihilape
+2028-08-20,greedy,40,33,7,0,0.825,16.1,grafaiai gholdengo tinkaton toedscruel terapagos dachsbun
+2028-08-20,heuristic,40,5,35,0,0.125,15.9,grafaiai gholdengo tinkaton toedscruel terapagos dachsbun

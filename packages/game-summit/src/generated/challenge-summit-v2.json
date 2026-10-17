@@ -1,0 +1,34 @@
+{
+  "kind": "challenge",
+  "id": "summit",
+  "version": 2,
+  "name": "Red's Classic",
+  "blurb": "Six random Pokémon against Red's full team at the top of Mt. Silver.",
+  "series": "classic",
+  "tint": "#fde2e1",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "red",
+    "version": 1
+  },
+  "location": {
+    "id": "mt-silver",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-classic",
+    "version": 2
+  },
+  "teamStrategy": {
+    "kind": "random-n",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "daily",
+    "from": "2027-01-01"
+  },
+  "hash": "0286c79e80b9bc"
+}

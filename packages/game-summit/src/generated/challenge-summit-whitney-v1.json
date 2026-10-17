@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-whitney",
+  "version": 1,
+  "name": "Whitney's Charge",
+  "blurb": "A Gen 2 normal exhibition against Whitney: split special stats, no abilities.",
+  "series": "throwback",
+  "tint": "#f6ecc4",
+  "ruleset": "gen2",
+  "trainer": {
+    "id": "whitney",
+    "version": 1
+  },
+  "location": {
+    "id": "goldenrod-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen2-johto",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-04-12",
+    "days": 1,
+    "slot": 2,
+    "of": 8
+  },
+  "hash": "09350c15d8b29f"
+}

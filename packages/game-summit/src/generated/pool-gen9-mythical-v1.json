@@ -1,0 +1,600 @@
+{
+  "kind": "pool",
+  "id": "gen9-mythical",
+  "version": 1,
+  "name": "Mythical",
+  "ruleset": "gen9",
+  "sets": [
+    {
+      "id": "mew",
+      "species": "Mew",
+      "speciesId": "mew",
+      "types": [
+        "Psychic"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "synchronize",
+        "name": "Synchronize"
+      },
+      "nature": "Modest",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 100,
+        "atk": 100,
+        "def": 100,
+        "spa": 100,
+        "spd": 100,
+        "spe": 100
+      },
+      "bst": 600,
+      "stats": {
+        "hp": 342,
+        "atk": 212,
+        "def": 236,
+        "spa": 328,
+        "spd": 236,
+        "spe": 299
+      },
+      "moves": [
+        {
+          "id": "psychic",
+          "name": "Psychic",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "flamethrower",
+          "name": "Flamethrower",
+          "type": "Fire",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "icebeam",
+          "name": "Ice Beam",
+          "type": "Ice",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "thunderbolt",
+          "name": "Thunderbolt",
+          "type": "Electric",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "mythical",
+        "special"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "deoxys",
+      "species": "Deoxys",
+      "speciesId": "deoxys",
+      "types": [
+        "Psychic"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "pressure",
+        "name": "Pressure"
+      },
+      "nature": "Modest",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 50,
+        "atk": 150,
+        "def": 50,
+        "spa": 150,
+        "spd": 50,
+        "spe": 150
+      },
+      "bst": 600,
+      "stats": {
+        "hp": 242,
+        "atk": 302,
+        "def": 136,
+        "spa": 438,
+        "spd": 136,
+        "spe": 399
+      },
+      "moves": [
+        {
+          "id": "psychic",
+          "name": "Psychic",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "focusblast",
+          "name": "Focus Blast",
+          "type": "Fighting",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 70,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "icebeam",
+          "name": "Ice Beam",
+          "type": "Ice",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "thunderbolt",
+          "name": "Thunderbolt",
+          "type": "Electric",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "mythical",
+        "special"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "phione",
+      "species": "Phione",
+      "speciesId": "phione",
+      "types": [
+        "Water"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "hydration",
+        "name": "Hydration"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 80,
+        "atk": 80,
+        "def": 80,
+        "spa": 80,
+        "spd": 80,
+        "spe": 80
+      },
+      "bst": 480,
+      "stats": {
+        "hp": 302,
+        "atk": 284,
+        "def": 196,
+        "spa": 176,
+        "spd": 196,
+        "spe": 259
+      },
+      "moves": [
+        {
+          "id": "liquidation",
+          "name": "Liquidation",
+          "type": "Water",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "waterfall",
+          "name": "Waterfall",
+          "type": "Water",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "zenheadbutt",
+          "name": "Zen Headbutt",
+          "type": "Psychic",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 90,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "icebeam",
+          "name": "Ice Beam",
+          "type": "Ice",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "mythical",
+        "physical"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "manaphy",
+      "species": "Manaphy",
+      "speciesId": "manaphy",
+      "types": [
+        "Water"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "hydration",
+        "name": "Hydration"
+      },
+      "nature": "Modest",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 100,
+        "atk": 100,
+        "def": 100,
+        "spa": 100,
+        "spd": 100,
+        "spe": 100
+      },
+      "bst": 600,
+      "stats": {
+        "hp": 342,
+        "atk": 212,
+        "def": 236,
+        "spa": 328,
+        "spd": 236,
+        "spe": 299
+      },
+      "moves": [
+        {
+          "id": "surf",
+          "name": "Surf",
+          "type": "Water",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "icebeam",
+          "name": "Ice Beam",
+          "type": "Ice",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "psychic",
+          "name": "Psychic",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "calmmind",
+          "name": "Calm Mind",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "mythical",
+        "special"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "diancie",
+      "species": "Diancie",
+      "speciesId": "diancie",
+      "types": [
+        "Rock",
+        "Fairy"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "clearbody",
+        "name": "Clear Body"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 4
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 50,
+        "atk": 100,
+        "def": 150,
+        "spa": 100,
+        "spd": 150,
+        "spe": 50
+      },
+      "bst": 600,
+      "stats": {
+        "hp": 304,
+        "atk": 328,
+        "def": 336,
+        "spa": 212,
+        "spd": 336,
+        "spe": 137
+      },
+      "moves": [
+        {
+          "id": "stoneedge",
+          "name": "Stone Edge",
+          "type": "Rock",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "playrough",
+          "name": "Play Rough",
+          "type": "Fairy",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "rockslide",
+          "name": "Rock Slide",
+          "type": "Rock",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bodyslam",
+          "name": "Body Slam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "mythical",
+        "physical"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "volcanion",
+      "species": "Volcanion",
+      "speciesId": "volcanion",
+      "types": [
+        "Fire",
+        "Water"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "waterabsorb",
+        "name": "Water Absorb"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 80,
+        "atk": 110,
+        "def": 120,
+        "spa": 130,
+        "spd": 90,
+        "spe": 70
+      },
+      "bst": 600,
+      "stats": {
+        "hp": 302,
+        "atk": 350,
+        "def": 276,
+        "spa": 266,
+        "spd": 216,
+        "spe": 239
+      },
+      "moves": [
+        {
+          "id": "flareblitz",
+          "name": "Flare Blitz",
+          "type": "Fire",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "liquidation",
+          "name": "Liquidation",
+          "type": "Water",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "earthquake",
+          "name": "Earthquake",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "stoneedge",
+          "name": "Stone Edge",
+          "type": "Rock",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "mythical",
+        "physical"
+      ],
+      "weight": 1
+    }
+  ],
+  "hash": "16ecd6f2ed2473"
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "location",
+  "id": "vermilion-gym",
+  "version": 1,
+  "name": "Vermilion Gym",
+  "blurb": "A humming hall of switches, bins, and a very fast electric team.",
+  "stage": "arena",
+  "palette": {
+    "sky": "#3a3424",
+    "horizon": "#6a5a32",
+    "ground": "#e6d7a8",
+    "accent": "#e2b43a",
+    "ink": "#1c160c"
+  },
+  "overlays": [],
+  "hash": "0533c2521587ab"
+}

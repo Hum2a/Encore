@@ -1,0 +1,600 @@
+{
+  "kind": "trainer",
+  "id": "skyla",
+  "version": 1,
+  "name": "Skyla",
+  "sprite": "skyla",
+  "ruleset": "gen5",
+  "lead": {
+    "policy": "fixed",
+    "slot": 0
+  },
+  "ai": {
+    "profile": "heuristic",
+    "params": {
+      "mistake": 0.25
+    }
+  },
+  "lines": {
+    "intro": "Short runway, tall sky. Be in the air on the first turn.",
+    "outro": "Smooth landing. The tower clears you."
+  },
+  "team": [
+    {
+      "id": "unfezant",
+      "species": "Unfezant",
+      "speciesId": "unfezant",
+      "types": [
+        "Normal",
+        "Flying"
+      ],
+      "item": {
+        "id": "choiceband",
+        "name": "Choice Band"
+      },
+      "ability": {
+        "id": "bigpecks",
+        "name": "Big Pecks"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 80,
+        "atk": 105,
+        "def": 80,
+        "spa": 65,
+        "spd": 55,
+        "spe": 93
+      },
+      "bst": 478,
+      "stats": {
+        "hp": 302,
+        "atk": 309,
+        "def": 196,
+        "spa": 149,
+        "spd": 146,
+        "spe": 313
+      },
+      "moves": [
+        {
+          "id": "facade",
+          "name": "Facade",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "aerialace",
+          "name": "Aerial Ace",
+          "type": "Flying",
+          "category": "Physical",
+          "power": 60,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "pluck",
+          "name": "Pluck",
+          "type": "Flying",
+          "category": "Physical",
+          "power": 60,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "quickattack",
+          "name": "Quick Attack",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 40,
+          "accuracy": 100,
+          "pp": 48,
+          "priority": 1
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "swanna",
+      "species": "Swanna",
+      "speciesId": "swanna",
+      "types": [
+        "Water",
+        "Flying"
+      ],
+      "item": {
+        "id": "choicespecs",
+        "name": "Choice Specs"
+      },
+      "ability": {
+        "id": "keeneye",
+        "name": "Keen Eye"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 75,
+        "atk": 87,
+        "def": 63,
+        "spa": 87,
+        "spd": 63,
+        "spe": 98
+      },
+      "bst": 473,
+      "stats": {
+        "hp": 292,
+        "atk": 189,
+        "def": 162,
+        "spa": 273,
+        "spd": 162,
+        "spe": 324
+      },
+      "moves": [
+        {
+          "id": "surf",
+          "name": "Surf",
+          "type": "Water",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "scald",
+          "name": "Scald",
+          "type": "Water",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "hurricane",
+          "name": "Hurricane",
+          "type": "Flying",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 70,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bubblebeam",
+          "name": "Bubble Beam",
+          "type": "Water",
+          "category": "Special",
+          "power": 65,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "sigilyph",
+      "species": "Sigilyph",
+      "speciesId": "sigilyph",
+      "types": [
+        "Psychic",
+        "Flying"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "magicguard",
+        "name": "Magic Guard"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 72,
+        "atk": 58,
+        "def": 80,
+        "spa": 103,
+        "spd": 80,
+        "spe": 97
+      },
+      "bst": 490,
+      "stats": {
+        "hp": 286,
+        "atk": 136,
+        "def": 196,
+        "spa": 305,
+        "spd": 196,
+        "spe": 322
+      },
+      "moves": [
+        {
+          "id": "psyshock",
+          "name": "Psyshock",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "psybeam",
+          "name": "Psybeam",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 65,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "airslash",
+          "name": "Air Slash",
+          "type": "Flying",
+          "category": "Special",
+          "power": 75,
+          "accuracy": 95,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "calmmind",
+          "name": "Calm Mind",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "archeops",
+      "species": "Archeops",
+      "speciesId": "archeops",
+      "types": [
+        "Rock",
+        "Flying"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "defeatist",
+        "name": "Defeatist"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 75,
+        "atk": 140,
+        "def": 65,
+        "spa": 112,
+        "spd": 65,
+        "spe": 110
+      },
+      "bst": 567,
+      "stats": {
+        "hp": 292,
+        "atk": 379,
+        "def": 166,
+        "spa": 234,
+        "spd": 166,
+        "spe": 350
+      },
+      "moves": [
+        {
+          "id": "stoneedge",
+          "name": "Stone Edge",
+          "type": "Rock",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "aerialace",
+          "name": "Aerial Ace",
+          "type": "Flying",
+          "category": "Physical",
+          "power": 60,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "earthquake",
+          "name": "Earthquake",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "honeclaws",
+          "name": "Hone Claws",
+          "type": "Dark",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "mandibuzz",
+      "species": "Mandibuzz",
+      "speciesId": "mandibuzz",
+      "types": [
+        "Dark",
+        "Flying"
+      ],
+      "item": {
+        "id": "choiceband",
+        "name": "Choice Band"
+      },
+      "ability": {
+        "id": "bigpecks",
+        "name": "Big Pecks"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 110,
+        "atk": 65,
+        "def": 105,
+        "spa": 55,
+        "spd": 95,
+        "spe": 80
+      },
+      "bst": 510,
+      "stats": {
+        "hp": 362,
+        "atk": 229,
+        "def": 246,
+        "spa": 131,
+        "spd": 226,
+        "spe": 284
+      },
+      "moves": [
+        {
+          "id": "bravebird",
+          "name": "Brave Bird",
+          "type": "Flying",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "foulplay",
+          "name": "Foul Play",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "aerialace",
+          "name": "Aerial Ace",
+          "type": "Flying",
+          "category": "Physical",
+          "power": 60,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "feintattack",
+          "name": "Feint Attack",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 60,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "tornadus",
+      "species": "Tornadus",
+      "speciesId": "tornadus",
+      "types": [
+        "Flying"
+      ],
+      "item": {
+        "id": "choicescarf",
+        "name": "Choice Scarf"
+      },
+      "ability": {
+        "id": "prankster",
+        "name": "Prankster"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 79,
+        "atk": 115,
+        "def": 70,
+        "spa": 125,
+        "spd": 80,
+        "spe": 111
+      },
+      "bst": 580,
+      "stats": {
+        "hp": 300,
+        "atk": 239,
+        "def": 176,
+        "spa": 349,
+        "spd": 196,
+        "spe": 353
+      },
+      "moves": [
+        {
+          "id": "hurricane",
+          "name": "Hurricane",
+          "type": "Flying",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 70,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "airslash",
+          "name": "Air Slash",
+          "type": "Flying",
+          "category": "Special",
+          "power": 75,
+          "accuracy": 95,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "sludgewave",
+          "name": "Sludge Wave",
+          "type": "Poison",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "psychic",
+          "name": "Psychic",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    }
+  ],
+  "hash": "0c18eb51d7e8f0"
+}

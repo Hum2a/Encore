@@ -1,0 +1,601 @@
+{
+  "kind": "trainer",
+  "id": "kukui-alola",
+  "version": 1,
+  "name": "Professor Kukui",
+  "sprite": "kukui",
+  "ruleset": "gen7",
+  "lead": {
+    "policy": "fixed",
+    "slot": 0
+  },
+  "ai": {
+    "profile": "heuristic",
+    "params": {
+      "mistake": 0.15
+    }
+  },
+  "lines": {
+    "intro": "Alola fully evolved, under Gen 7 rules. Show me what you have learned.",
+    "outro": "What a battle. There is always another way to learn."
+  },
+  "team": [
+    {
+      "id": "incineroar",
+      "species": "Incineroar",
+      "speciesId": "incineroar",
+      "types": [
+        "Fire",
+        "Dark"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "intimidate",
+        "name": "Intimidate"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 95,
+        "atk": 115,
+        "def": 90,
+        "spa": 80,
+        "spd": 90,
+        "spe": 60
+      },
+      "bst": 530,
+      "stats": {
+        "hp": 394,
+        "atk": 329,
+        "def": 238,
+        "spa": 176,
+        "spd": 216,
+        "spe": 156
+      },
+      "moves": [
+        {
+          "id": "darkestlariat",
+          "name": "Darkest Lariat",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "throatchop",
+          "name": "Throat Chop",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "kartana",
+      "species": "Kartana",
+      "speciesId": "kartana",
+      "types": [
+        "Grass",
+        "Steel"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "beastboost",
+        "name": "Beast Boost"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 59,
+        "atk": 181,
+        "def": 131,
+        "spa": 59,
+        "spd": 31,
+        "spe": 109
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 260,
+        "atk": 461,
+        "def": 298,
+        "spa": 138,
+        "spd": 98,
+        "spe": 348
+      },
+      "moves": [
+        {
+          "id": "smartstrike",
+          "name": "Smart Strike",
+          "type": "Steel",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": true,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "sacredsword",
+          "name": "Sacred Sword",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "razorleaf",
+          "name": "Razor Leaf",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 55,
+          "accuracy": 95,
+          "pp": 40,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "tapu-lele",
+      "species": "Tapu Lele",
+      "speciesId": "tapulele",
+      "types": [
+        "Psychic",
+        "Fairy"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "psychicsurge",
+        "name": "Psychic Surge"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 70,
+        "atk": 85,
+        "def": 75,
+        "spa": 130,
+        "spd": 115,
+        "spe": 95
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 282,
+        "atk": 185,
+        "def": 186,
+        "spa": 359,
+        "spd": 266,
+        "spe": 317
+      },
+      "moves": [
+        {
+          "id": "psychic",
+          "name": "Psychic",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "dazzlinggleam",
+          "name": "Dazzling Gleam",
+          "type": "Fairy",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "extrasensory",
+          "name": "Extrasensory",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "calmmind",
+          "name": "Calm Mind",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "mimikyu",
+      "species": "Mimikyu",
+      "speciesId": "mimikyu",
+      "types": [
+        "Ghost",
+        "Fairy"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "disguise",
+        "name": "Disguise"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 55,
+        "atk": 90,
+        "def": 80,
+        "spa": 50,
+        "spd": 105,
+        "spe": 96
+      },
+      "bst": 476,
+      "stats": {
+        "hp": 252,
+        "atk": 279,
+        "def": 196,
+        "spa": 122,
+        "spd": 246,
+        "spe": 320
+      },
+      "moves": [
+        {
+          "id": "woodhammer",
+          "name": "Wood Hammer",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "shadowclaw",
+          "name": "Shadow Claw",
+          "type": "Ghost",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "shadowsneak",
+          "name": "Shadow Sneak",
+          "type": "Ghost",
+          "category": "Physical",
+          "power": 40,
+          "accuracy": 100,
+          "pp": 48,
+          "priority": 1
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "toxapex",
+      "species": "Toxapex",
+      "speciesId": "toxapex",
+      "types": [
+        "Poison",
+        "Water"
+      ],
+      "item": {
+        "id": "blacksludge",
+        "name": "Black Sludge"
+      },
+      "ability": {
+        "id": "regenerator",
+        "name": "Regenerator"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 50,
+        "atk": 63,
+        "def": 152,
+        "spa": 53,
+        "spd": 142,
+        "spe": 35
+      },
+      "bst": 495,
+      "stats": {
+        "hp": 304,
+        "atk": 225,
+        "def": 375,
+        "spa": 127,
+        "spd": 320,
+        "spe": 106
+      },
+      "moves": [
+        {
+          "id": "gunkshot",
+          "name": "Gunk Shot",
+          "type": "Poison",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "liquidation",
+          "name": "Liquidation",
+          "type": "Water",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "poisonjab",
+          "name": "Poison Jab",
+          "type": "Poison",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "facade",
+          "name": "Facade",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "tapu-koko",
+      "species": "Tapu Koko",
+      "speciesId": "tapukoko",
+      "types": [
+        "Electric",
+        "Fairy"
+      ],
+      "item": {
+        "id": "choicescarf",
+        "name": "Choice Scarf"
+      },
+      "ability": {
+        "id": "electricsurge",
+        "name": "Electric Surge"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 70,
+        "atk": 115,
+        "def": 85,
+        "spa": 95,
+        "spd": 75,
+        "spe": 130
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 282,
+        "atk": 329,
+        "def": 206,
+        "spa": 203,
+        "spd": 186,
+        "spe": 394
+      },
+      "moves": [
+        {
+          "id": "wildcharge",
+          "name": "Wild Charge",
+          "type": "Electric",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "bravebird",
+          "name": "Brave Bird",
+          "type": "Flying",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "thunderpunch",
+          "name": "Thunder Punch",
+          "type": "Electric",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "spark",
+          "name": "Spark",
+          "type": "Electric",
+          "category": "Physical",
+          "power": 65,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    }
+  ],
+  "hash": "060d114ff048fb"
+}

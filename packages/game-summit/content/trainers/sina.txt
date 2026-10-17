@@ -1,0 +1,53 @@
+Vivillon @ Life Orb
+Ability: Shield Dust
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Signal Beam
+- Hurricane
+- Dream Eater
+- Quiver Dance
+
+Xerneas @ Life Orb
+Ability: Fairy Aura
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Dazzling Gleam
+- Hyper Voice
+- Psychic
+- Calm Mind
+
+Sylveon @ Leftovers
+Ability: Pixilate
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Dazzling Gleam
+- Draining Kiss
+- Hyper Voice
+- Calm Mind
+
+Florges @ Life Orb
+Ability: Flower Veil
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Dazzling Gleam
+- Energy Ball
+- Psychic
+- Calm Mind
+
+Chesnaught @ Life Orb
+Ability: Bulletproof
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Wood Hammer
+- Hammer Arm
+- Seed Bomb
+- Swords Dance
+
+Tyrantrum @ Life Orb
+Ability: Strong Jaw
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Stone Edge
+- Dragon Claw
+- Superpower
+- Dragon Dance

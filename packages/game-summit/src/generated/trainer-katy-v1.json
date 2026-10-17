@@ -1,0 +1,600 @@
+{
+  "kind": "trainer",
+  "id": "katy",
+  "version": 1,
+  "name": "Katy",
+  "sprite": "katy",
+  "ruleset": "gen9",
+  "lead": {
+    "policy": "fixed",
+    "slot": 0
+  },
+  "ai": {
+    "profile": "heuristic",
+    "params": {
+      "mistake": 0.24
+    }
+  },
+  "lines": {
+    "intro": "Shells first. Bring a six that can crack them.",
+    "outro": "The shell gave. You can head on."
+  },
+  "team": [
+    {
+      "id": "spidops",
+      "species": "Spidops",
+      "speciesId": "spidops",
+      "types": [
+        "Bug"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "insomnia",
+        "name": "Insomnia"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 60,
+        "atk": 79,
+        "def": 92,
+        "spa": 52,
+        "spd": 86,
+        "spe": 35
+      },
+      "bst": 404,
+      "stats": {
+        "hp": 324,
+        "atk": 257,
+        "def": 243,
+        "spa": 126,
+        "spd": 208,
+        "spe": 106
+      },
+      "moves": [
+        {
+          "id": "firstimpression",
+          "name": "First Impression",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 2
+        },
+        {
+          "id": "leechlife",
+          "name": "Leech Life",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "lunge",
+          "name": "Lunge",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "xscissor",
+          "name": "X-Scissor",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "lokix",
+      "species": "Lokix",
+      "speciesId": "lokix",
+      "types": [
+        "Bug",
+        "Dark"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "swarm",
+        "name": "Swarm"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 71,
+        "atk": 102,
+        "def": 78,
+        "spa": 52,
+        "spd": 55,
+        "spe": 92
+      },
+      "bst": 450,
+      "stats": {
+        "hp": 284,
+        "atk": 303,
+        "def": 192,
+        "spa": 126,
+        "spd": 146,
+        "spe": 311
+      },
+      "moves": [
+        {
+          "id": "suckerpunch",
+          "name": "Sucker Punch",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 1
+        },
+        {
+          "id": "leechlife",
+          "name": "Leech Life",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "lunge",
+          "name": "Lunge",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "slither-wing",
+      "species": "Slither Wing",
+      "speciesId": "slitherwing",
+      "types": [
+        "Bug",
+        "Fighting"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "protosynthesis",
+        "name": "Protosynthesis"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 85,
+        "atk": 135,
+        "def": 79,
+        "spa": 85,
+        "spd": 105,
+        "spe": 81
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 312,
+        "atk": 369,
+        "def": 194,
+        "spa": 185,
+        "spd": 246,
+        "spe": 287
+      },
+      "moves": [
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "firstimpression",
+          "name": "First Impression",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 2
+        },
+        {
+          "id": "bodypress",
+          "name": "Body Press",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bulkup",
+          "name": "Bulk Up",
+          "type": "Fighting",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "rabsca",
+      "species": "Rabsca",
+      "speciesId": "rabsca",
+      "types": [
+        "Bug",
+        "Psychic"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "synchronize",
+        "name": "Synchronize"
+      },
+      "nature": "Bold",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 0,
+        "def": 252,
+        "spa": 4,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 75,
+        "atk": 50,
+        "def": 85,
+        "spa": 115,
+        "spd": 100,
+        "spe": 45
+      },
+      "bst": 470,
+      "stats": {
+        "hp": 354,
+        "atk": 122,
+        "def": 295,
+        "spa": 267,
+        "spd": 236,
+        "spe": 126
+      },
+      "moves": [
+        {
+          "id": "bugbuzz",
+          "name": "Bug Buzz",
+          "type": "Bug",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "psychic",
+          "name": "Psychic",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "expandingforce",
+          "name": "Expanding Force",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "calmmind",
+          "name": "Calm Mind",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "grafaiai",
+      "species": "Grafaiai",
+      "speciesId": "grafaiai",
+      "types": [
+        "Poison",
+        "Normal"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "unburden",
+        "name": "Unburden"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 63,
+        "atk": 95,
+        "def": 65,
+        "spa": 80,
+        "spd": 72,
+        "spe": 110
+      },
+      "bst": 485,
+      "stats": {
+        "hp": 268,
+        "atk": 289,
+        "def": 166,
+        "spa": 176,
+        "spd": 180,
+        "spe": 350
+      },
+      "moves": [
+        {
+          "id": "gunkshot",
+          "name": "Gunk Shot",
+          "type": "Poison",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "poisonjab",
+          "name": "Poison Jab",
+          "type": "Poison",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "facade",
+          "name": "Facade",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "bombirdier",
+      "species": "Bombirdier",
+      "speciesId": "bombirdier",
+      "types": [
+        "Flying",
+        "Dark"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "rockypayload",
+        "name": "Rocky Payload"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 70,
+        "atk": 103,
+        "def": 85,
+        "spa": 60,
+        "spd": 85,
+        "spe": 82
+      },
+      "bst": 485,
+      "stats": {
+        "hp": 282,
+        "atk": 305,
+        "def": 206,
+        "spa": 140,
+        "spd": 206,
+        "spe": 289
+      },
+      "moves": [
+        {
+          "id": "foulplay",
+          "name": "Foul Play",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "suckerpunch",
+          "name": "Sucker Punch",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 1
+        },
+        {
+          "id": "lashout",
+          "name": "Lash Out",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "honeclaws",
+          "name": "Hone Claws",
+          "type": "Dark",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    }
+  ],
+  "hash": "0d5fe9d8445324"
+}

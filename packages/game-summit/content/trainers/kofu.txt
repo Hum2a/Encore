@@ -1,0 +1,53 @@
+Quaquaval @ Life Orb
+Ability: Torrent
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Wave Crash
+- Liquidation
+- Aqua Step
+- Swords Dance
+
+Dondozo @ Leftovers
+Ability: Unaware
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Wave Crash
+- Liquidation
+- Waterfall
+- Aqua Tail
+
+Palafin @ Life Orb
+Ability: Zero to Hero
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Liquidation
+- Close Combat
+- Waterfall
+- Bulk Up
+
+Walking Wake @ Choice Scarf
+Ability: Protosynthesis
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Draco Meteor
+- Hydro Pump
+- Surf
+- Dragon Pulse
+
+Veluza @ Life Orb
+Ability: Sharpness
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Psychic Fangs
+- Waterfall
+- Double-Edge
+- Fillet Away
+
+Tauros-Paldea-Aqua @ Life Orb
+Ability: Intimidate
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Wave Crash
+- Liquidation
+- Body Press
+- Bulk Up

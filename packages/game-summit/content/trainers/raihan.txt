@@ -1,0 +1,53 @@
+Dragapult @ Life Orb
+Ability: Infiltrator
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Double-Edge
+- Breaking Swipe
+- Dragon Rush
+- Dragon Dance
+
+Duraludon @ Choice Specs
+Ability: Light Metal
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Steel Beam
+- Draco Meteor
+- Dragon Pulse
+- Flash Cannon
+
+Dracovish @ Choice Band
+Ability: Strong Jaw
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Fishious Rend
+- Liquidation
+- Waterfall
+- Earthquake
+
+Dracozolt @ Choice Band
+Ability: Volt Absorb
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Bolt Beak
+- Wild Charge
+- Dragon Claw
+- Thunder Punch
+
+Regidrago @ Choice Specs
+Ability: Dragon's Maw
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Dragon Energy
+- Draco Meteor
+- Dragon Pulse
+- Dragon Breath
+
+Flapple @ Life Orb
+Ability: Ripen
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Seed Bomb
+- Grassy Glide
+- Dragon Rush
+- Dragon Dance

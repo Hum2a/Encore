@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-clemont",
+  "version": 1,
+  "name": "Clemont's Circuit",
+  "blurb": "A Gen 6 electric exhibition against Clemont: Fairy is a type, and each move is physical or special on its own.",
+  "series": "throwback",
+  "tint": "#f4ecc0",
+  "ruleset": "gen6",
+  "trainer": {
+    "id": "clemont",
+    "version": 1
+  },
+  "location": {
+    "id": "lumiose-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen6-kalos",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-08-09",
+    "days": 1,
+    "slot": 4,
+    "of": 8
+  },
+  "hash": "0828e1edc32d72"
+}

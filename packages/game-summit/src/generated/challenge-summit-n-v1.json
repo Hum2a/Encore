@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-n",
+  "version": 1,
+  "name": "N's Formula",
+  "blurb": "A Gen 5 exhibition against N: abilities and items, no hidden power gimmick.",
+  "series": "throwback",
+  "tint": "#e6e4ef",
+  "ruleset": "gen5",
+  "trainer": {
+    "id": "n",
+    "version": 1
+  },
+  "location": {
+    "id": "nuvema-town",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen5-unova",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2028-04-03",
+    "days": 1,
+    "slot": 3,
+    "of": 5
+  },
+  "hash": "04f5977b972e20"
+}

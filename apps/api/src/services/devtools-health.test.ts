@@ -1,6 +1,11 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { runHealthChecks } from './devtools-health.js';
 import type { ApiEnv } from '../env.js';
+const price = vi.hoisted(() => vi.fn());
+vi.mock('../lib/stripe.js', async (original) => ({
+  ...(await original<typeof import('../lib/stripe.js')>()),
+  createStripe: () => ({ prices: { retrieve: price } }),
+}));
 
 vi.mock('../db/client.js', () => ({
   withAdminDb: async (_pool: unknown, fn: (q: unknown) => Promise<unknown>) => {
@@ -41,6 +46,34 @@ vi.mock('./admin.js', async () => {
 });
 
 describe('runHealthChecks', () => {
+  it('rejects inactive and non-monthly Stripe prices before activation', async () => {
+    const env: ApiEnv = {
+      ENABLE_BILLING: 'true',
+      STRIPE_SECRET_KEY: 'sk_test_fixture',
+      STRIPE_PRICE_PREMIUM_MONTHLY: 'price_fixture',
+      STRIPE_WEBHOOK_SECRET: 'whsec_fixture',
+    };
+    const valid = {
+      id: 'price_fixture',
+      active: true,
+      type: 'recurring',
+      unit_amount: 199,
+      currency: 'gbp',
+      recurring: { interval: 'month', interval_count: 1, usage_type: 'licensed' },
+    };
+    price.mockResolvedValue({ ...valid, active: false });
+    expect((await runHealthChecks({} as never, env, ['stripe.price'])).results[0]?.status).toBe(
+      'fail',
+    );
+    price.mockResolvedValue({ ...valid, recurring: { ...valid.recurring, interval: 'year' } });
+    expect((await runHealthChecks({} as never, env, ['stripe.price'])).results[0]?.status).toBe(
+      'fail',
+    );
+    price.mockResolvedValue(valid);
+    expect((await runHealthChecks({} as never, env, ['stripe.price'])).results[0]?.status).toBe(
+      'pass',
+    );
+  });
   afterEach(() => {
     vi.unstubAllGlobals();
   });

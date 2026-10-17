@@ -1,0 +1,9 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-08-07,greedy,40,40,0,0,1.000,10.5,great-tusk iron-jugulis iron-leaves munkidori kingambit wugtrio
+2028-08-07,heuristic,40,40,0,0,1.000,13.2,great-tusk iron-jugulis iron-leaves munkidori kingambit wugtrio
+2028-08-11,greedy,40,21,19,0,0.525,13.1,maushold iron-bundle houndstone iron-moth brute-bonnet dachsbun
+2028-08-11,heuristic,40,11,29,0,0.275,14.0,maushold iron-bundle houndstone iron-moth brute-bonnet dachsbun
+2028-08-15,greedy,40,17,23,0,0.425,14.4,cetitan iron-jugulis tinkaton iron-bundle iron-hands brute-bonnet
+2028-08-15,heuristic,40,23,17,0,0.575,13.9,cetitan iron-jugulis tinkaton iron-bundle iron-hands brute-bonnet
+2028-08-19,greedy,40,19,21,0,0.475,17.2,brambleghast archaludon gouging-fire kilowattrel clodsire espathra
+2028-08-19,heuristic,40,28,12,0,0.700,15.2,brambleghast archaludon gouging-fire kilowattrel clodsire espathra

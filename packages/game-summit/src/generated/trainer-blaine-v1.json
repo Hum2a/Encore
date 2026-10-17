@@ -1,0 +1,579 @@
+{
+  "kind": "trainer",
+  "id": "blaine",
+  "version": 1,
+  "name": "Blaine",
+  "sprite": "blaine",
+  "ruleset": "gen1",
+  "lead": {
+    "policy": "fixed",
+    "slot": 0
+  },
+  "ai": {
+    "profile": "heuristic",
+    "params": {
+      "mistake": 0.2
+    }
+  },
+  "lines": {
+    "intro": "Fire is simple until the recharge turn. Plan for it.",
+    "outro": "The heat broke before you did. Take the win."
+  },
+  "team": [
+    {
+      "id": "magmar",
+      "species": "Magmar",
+      "speciesId": "magmar",
+      "types": [
+        "Fire"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 65,
+        "atk": 95,
+        "def": 57,
+        "spa": 85,
+        "spd": 85,
+        "spe": 93
+      },
+      "bst": 480,
+      "stats": {
+        "hp": 333,
+        "atk": 288,
+        "def": 212,
+        "spa": 268,
+        "spd": 268,
+        "spe": 284
+      },
+      "moves": [
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "psychic",
+          "name": "Psychic",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bodyslam",
+          "name": "Body Slam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "confuseray",
+          "name": "Confuse Ray",
+          "type": "Ghost",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "arcanine",
+      "species": "Arcanine",
+      "speciesId": "arcanine",
+      "types": [
+        "Fire"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 90,
+        "atk": 110,
+        "def": 80,
+        "spa": 80,
+        "spd": 80,
+        "spe": 95
+      },
+      "bst": 535,
+      "stats": {
+        "hp": 383,
+        "atk": 318,
+        "def": 258,
+        "spa": 258,
+        "spd": 258,
+        "spe": 288
+      },
+      "moves": [
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "bodyslam",
+          "name": "Body Slam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "hyperbeam",
+          "name": "Hyper Beam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 150,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "rest",
+          "name": "Rest",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "ninetales",
+      "species": "Ninetales",
+      "speciesId": "ninetales",
+      "types": [
+        "Fire"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 73,
+        "atk": 76,
+        "def": 75,
+        "spa": 100,
+        "spd": 100,
+        "spe": 100
+      },
+      "bst": 524,
+      "stats": {
+        "hp": 349,
+        "atk": 250,
+        "def": 248,
+        "spa": 298,
+        "spd": 298,
+        "spe": 298
+      },
+      "moves": [
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "confuseray",
+          "name": "Confuse Ray",
+          "type": "Ghost",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bodyslam",
+          "name": "Body Slam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "hyperbeam",
+          "name": "Hyper Beam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 150,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "flareon",
+      "species": "Flareon",
+      "speciesId": "flareon",
+      "types": [
+        "Fire"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 65,
+        "atk": 130,
+        "def": 60,
+        "spa": 110,
+        "spd": 110,
+        "spe": 65
+      },
+      "bst": 540,
+      "stats": {
+        "hp": 333,
+        "atk": 358,
+        "def": 218,
+        "spa": 318,
+        "spd": 318,
+        "spe": 228
+      },
+      "moves": [
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "bodyslam",
+          "name": "Body Slam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "hyperbeam",
+          "name": "Hyper Beam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 150,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "rest",
+          "name": "Rest",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "charizard",
+      "species": "Charizard",
+      "speciesId": "charizard",
+      "types": [
+        "Fire",
+        "Flying"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 78,
+        "atk": 84,
+        "def": 78,
+        "spa": 85,
+        "spd": 85,
+        "spe": 100
+      },
+      "bst": 510,
+      "stats": {
+        "hp": 359,
+        "atk": 266,
+        "def": 254,
+        "spa": 268,
+        "spd": 268,
+        "spe": 298
+      },
+      "moves": [
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "earthquake",
+          "name": "Earthquake",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 48,
+          "priority": 0
+        },
+        {
+          "id": "slash",
+          "name": "Slash",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "moltres",
+      "species": "Moltres",
+      "speciesId": "moltres",
+      "types": [
+        "Fire",
+        "Flying"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 90,
+        "atk": 100,
+        "def": 90,
+        "spa": 125,
+        "spd": 125,
+        "spe": 90
+      },
+      "bst": 620,
+      "stats": {
+        "hp": 383,
+        "atk": 298,
+        "def": 278,
+        "spa": 348,
+        "spd": 348,
+        "spe": 278
+      },
+      "moves": [
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "agility",
+          "name": "Agility",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 48,
+          "priority": 0
+        },
+        {
+          "id": "hyperbeam",
+          "name": "Hyper Beam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 150,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "rest",
+          "name": "Rest",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    }
+  ],
+  "hash": "1ef59aa4b5fe64"
+}

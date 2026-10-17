@@ -1,0 +1,578 @@
+{
+  "kind": "trainer",
+  "id": "ltsurge",
+  "version": 1,
+  "name": "Lt. Surge",
+  "sprite": "ltsurge",
+  "ruleset": "gen1",
+  "lead": {
+    "policy": "fixed",
+    "slot": 0
+  },
+  "ai": {
+    "profile": "heuristic",
+    "params": {
+      "mistake": 0.22
+    }
+  },
+  "lines": {
+    "intro": "Power is speed and a well-timed bolt. Show me yours.",
+    "outro": "You outran the current. That is rarer than it looks."
+  },
+  "team": [
+    {
+      "id": "jolteon",
+      "species": "Jolteon",
+      "speciesId": "jolteon",
+      "types": [
+        "Electric"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 65,
+        "atk": 65,
+        "def": 60,
+        "spa": 110,
+        "spd": 110,
+        "spe": 130
+      },
+      "bst": 540,
+      "stats": {
+        "hp": 333,
+        "atk": 228,
+        "def": 218,
+        "spa": 318,
+        "spd": 318,
+        "spe": 358
+      },
+      "moves": [
+        {
+          "id": "thunderbolt",
+          "name": "Thunderbolt",
+          "type": "Electric",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "thunderwave",
+          "name": "Thunder Wave",
+          "type": "Electric",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "agility",
+          "name": "Agility",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 48,
+          "priority": 0
+        },
+        {
+          "id": "doublekick",
+          "name": "Double Kick",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 30,
+          "accuracy": 100,
+          "pp": 48,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "zapdos",
+      "species": "Zapdos",
+      "speciesId": "zapdos",
+      "types": [
+        "Electric",
+        "Flying"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 90,
+        "atk": 90,
+        "def": 85,
+        "spa": 125,
+        "spd": 125,
+        "spe": 100
+      },
+      "bst": 615,
+      "stats": {
+        "hp": 383,
+        "atk": 278,
+        "def": 268,
+        "spa": 348,
+        "spd": 348,
+        "spe": 298
+      },
+      "moves": [
+        {
+          "id": "thunderbolt",
+          "name": "Thunderbolt",
+          "type": "Electric",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "drillpeck",
+          "name": "Drill Peck",
+          "type": "Flying",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "thunderwave",
+          "name": "Thunder Wave",
+          "type": "Electric",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "agility",
+          "name": "Agility",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 48,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "electabuzz",
+      "species": "Electabuzz",
+      "speciesId": "electabuzz",
+      "types": [
+        "Electric"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 65,
+        "atk": 83,
+        "def": 57,
+        "spa": 85,
+        "spd": 85,
+        "spe": 105
+      },
+      "bst": 480,
+      "stats": {
+        "hp": 333,
+        "atk": 264,
+        "def": 212,
+        "spa": 268,
+        "spd": 268,
+        "spe": 308
+      },
+      "moves": [
+        {
+          "id": "thunderbolt",
+          "name": "Thunderbolt",
+          "type": "Electric",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "psychic",
+          "name": "Psychic",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "seismictoss",
+          "name": "Seismic Toss",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 1,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "thunderwave",
+          "name": "Thunder Wave",
+          "type": "Electric",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "raichu",
+      "species": "Raichu",
+      "speciesId": "raichu",
+      "types": [
+        "Electric"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 60,
+        "atk": 90,
+        "def": 55,
+        "spa": 90,
+        "spd": 90,
+        "spe": 100
+      },
+      "bst": 485,
+      "stats": {
+        "hp": 323,
+        "atk": 278,
+        "def": 208,
+        "spa": 278,
+        "spd": 278,
+        "spe": 298
+      },
+      "moves": [
+        {
+          "id": "thunderbolt",
+          "name": "Thunderbolt",
+          "type": "Electric",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "thunderwave",
+          "name": "Thunder Wave",
+          "type": "Electric",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "surf",
+          "name": "Surf",
+          "type": "Water",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "bodyslam",
+          "name": "Body Slam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "electrode",
+      "species": "Electrode",
+      "speciesId": "electrode",
+      "types": [
+        "Electric"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 60,
+        "atk": 50,
+        "def": 70,
+        "spa": 80,
+        "spd": 80,
+        "spe": 140
+      },
+      "bst": 480,
+      "stats": {
+        "hp": 323,
+        "atk": 198,
+        "def": 238,
+        "spa": 258,
+        "spd": 258,
+        "spe": 378
+      },
+      "moves": [
+        {
+          "id": "thunderbolt",
+          "name": "Thunderbolt",
+          "type": "Electric",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "explosion",
+          "name": "Explosion",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 170,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "thunderwave",
+          "name": "Thunder Wave",
+          "type": "Electric",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "hyperbeam",
+          "name": "Hyper Beam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 150,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "magneton",
+      "species": "Magneton",
+      "speciesId": "magneton",
+      "types": [
+        "Electric"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 50,
+        "atk": 60,
+        "def": 95,
+        "spa": 120,
+        "spd": 120,
+        "spe": 70
+      },
+      "bst": 515,
+      "stats": {
+        "hp": 303,
+        "atk": 218,
+        "def": 288,
+        "spa": 338,
+        "spd": 338,
+        "spe": 238
+      },
+      "moves": [
+        {
+          "id": "thunderbolt",
+          "name": "Thunderbolt",
+          "type": "Electric",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "thunderwave",
+          "name": "Thunder Wave",
+          "type": "Electric",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "hyperbeam",
+          "name": "Hyper Beam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 150,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "rest",
+          "name": "Rest",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    }
+  ],
+  "hash": "1e8fc4a7ddbc47"
+}

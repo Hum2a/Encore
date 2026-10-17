@@ -1,0 +1,582 @@
+{
+  "kind": "trainer",
+  "id": "erika",
+  "version": 1,
+  "name": "Erika",
+  "sprite": "erika",
+  "ruleset": "gen1",
+  "lead": {
+    "policy": "fixed",
+    "slot": 0
+  },
+  "ai": {
+    "profile": "heuristic",
+    "params": {
+      "mistake": 0.24
+    }
+  },
+  "lines": {
+    "intro": "Patience and a little sleep will test your whole six.",
+    "outro": "You woke the field and still won. Well fought."
+  },
+  "team": [
+    {
+      "id": "venusaur",
+      "species": "Venusaur",
+      "speciesId": "venusaur",
+      "types": [
+        "Grass",
+        "Poison"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 80,
+        "atk": 82,
+        "def": 83,
+        "spa": 100,
+        "spd": 100,
+        "spe": 80
+      },
+      "bst": 525,
+      "stats": {
+        "hp": 363,
+        "atk": 262,
+        "def": 264,
+        "spa": 298,
+        "spd": 298,
+        "spe": 258
+      },
+      "moves": [
+        {
+          "id": "razorleaf",
+          "name": "Razor Leaf",
+          "type": "Grass",
+          "category": "Special",
+          "power": 55,
+          "accuracy": 95,
+          "pp": 40,
+          "priority": 0
+        },
+        {
+          "id": "sleeppowder",
+          "name": "Sleep Powder",
+          "type": "Grass",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 75,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 48,
+          "priority": 0
+        },
+        {
+          "id": "bodyslam",
+          "name": "Body Slam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "victreebel",
+      "species": "Victreebel",
+      "speciesId": "victreebel",
+      "types": [
+        "Grass",
+        "Poison"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 80,
+        "atk": 105,
+        "def": 65,
+        "spa": 100,
+        "spd": 100,
+        "spe": 70
+      },
+      "bst": 520,
+      "stats": {
+        "hp": 363,
+        "atk": 308,
+        "def": 228,
+        "spa": 298,
+        "spd": 298,
+        "spe": 238
+      },
+      "moves": [
+        {
+          "id": "sleeppowder",
+          "name": "Sleep Powder",
+          "type": "Grass",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 75,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "razorleaf",
+          "name": "Razor Leaf",
+          "type": "Grass",
+          "category": "Special",
+          "power": 55,
+          "accuracy": 95,
+          "pp": 40,
+          "priority": 0
+        },
+        {
+          "id": "stunspore",
+          "name": "Stun Spore",
+          "type": "Grass",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 75,
+          "pp": 48,
+          "priority": 0
+        },
+        {
+          "id": "bodyslam",
+          "name": "Body Slam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "exeggutor",
+      "species": "Exeggutor",
+      "speciesId": "exeggutor",
+      "types": [
+        "Grass",
+        "Psychic"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 95,
+        "atk": 95,
+        "def": 85,
+        "spa": 125,
+        "spd": 125,
+        "spe": 55
+      },
+      "bst": 580,
+      "stats": {
+        "hp": 393,
+        "atk": 288,
+        "def": 268,
+        "spa": 348,
+        "spd": 348,
+        "spe": 208
+      },
+      "moves": [
+        {
+          "id": "psychic",
+          "name": "Psychic",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "sleeppowder",
+          "name": "Sleep Powder",
+          "type": "Grass",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 75,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "explosion",
+          "name": "Explosion",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 170,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "hypnosis",
+          "name": "Hypnosis",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 60,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "tangela",
+      "species": "Tangela",
+      "speciesId": "tangela",
+      "types": [
+        "Grass"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 65,
+        "atk": 55,
+        "def": 115,
+        "spa": 100,
+        "spd": 100,
+        "spe": 60
+      },
+      "bst": 495,
+      "stats": {
+        "hp": 333,
+        "atk": 208,
+        "def": 328,
+        "spa": 298,
+        "spd": 298,
+        "spe": 218
+      },
+      "moves": [
+        {
+          "id": "sleeppowder",
+          "name": "Sleep Powder",
+          "type": "Grass",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 75,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "stunspore",
+          "name": "Stun Spore",
+          "type": "Grass",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 75,
+          "pp": 48,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 48,
+          "priority": 0
+        },
+        {
+          "id": "bodyslam",
+          "name": "Body Slam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "vileplume",
+      "species": "Vileplume",
+      "speciesId": "vileplume",
+      "types": [
+        "Grass",
+        "Poison"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 75,
+        "atk": 80,
+        "def": 85,
+        "spa": 100,
+        "spd": 100,
+        "spe": 50
+      },
+      "bst": 490,
+      "stats": {
+        "hp": 353,
+        "atk": 258,
+        "def": 268,
+        "spa": 298,
+        "spd": 298,
+        "spe": 198
+      },
+      "moves": [
+        {
+          "id": "sleeppowder",
+          "name": "Sleep Powder",
+          "type": "Grass",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 75,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "stunspore",
+          "name": "Stun Spore",
+          "type": "Grass",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 75,
+          "pp": 48,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 48,
+          "priority": 0
+        },
+        {
+          "id": "hyperbeam",
+          "name": "Hyper Beam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 150,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "parasect",
+      "species": "Parasect",
+      "speciesId": "parasect",
+      "types": [
+        "Bug",
+        "Grass"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 60,
+        "atk": 95,
+        "def": 80,
+        "spa": 80,
+        "spd": 80,
+        "spe": 30
+      },
+      "bst": 425,
+      "stats": {
+        "hp": 323,
+        "atk": 288,
+        "def": 258,
+        "spa": 258,
+        "spd": 258,
+        "spe": 158
+      },
+      "moves": [
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 48,
+          "priority": 0
+        },
+        {
+          "id": "slash",
+          "name": "Slash",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "stunspore",
+          "name": "Stun Spore",
+          "type": "Grass",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 75,
+          "pp": 48,
+          "priority": 0
+        },
+        {
+          "id": "bodyslam",
+          "name": "Body Slam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    }
+  ],
+  "hash": "08f8b6401b15b6"
+}

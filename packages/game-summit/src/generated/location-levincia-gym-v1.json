@@ -1,0 +1,17 @@
+{
+  "kind": "location",
+  "id": "levincia-gym",
+  "version": 1,
+  "name": "Levincia Gym",
+  "blurb": "A bright stage by the port, still the electric gym under Gen 9 rules.",
+  "stage": "arena",
+  "palette": {
+    "sky": "#f3e7a4",
+    "horizon": "#c4a24a",
+    "ground": "#f7f1d4",
+    "accent": "#e0c45a",
+    "ink": "#2a240c"
+  },
+  "overlays": [],
+  "hash": "1451c8453a44b9"
+}

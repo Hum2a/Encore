@@ -43,7 +43,7 @@ vi.mock('../services/billing.js', () => ({
   ensureStripeCustomer: async () => 'cus_1',
   getStripeCustomerId: mocks.customer,
   getEntitlement: mocks.entitlement,
-  upsertSubscriptionFromStripe: mocks.save,
+  refreshStripeSubscription: mocks.save,
   writeStripeSubscription: mocks.write,
   processBillingWebhook: mocks.processed,
 }));
@@ -60,7 +60,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   mocks.entitlement.mockResolvedValue(free);
   mocks.customer.mockResolvedValue('cus_1');
-  mocks.auth.mockResolvedValue({ user: { email: 'test@example.com' } });
+  mocks.auth.mockResolvedValue({ user: { id: 'user-1', email: 'test@example.com' } });
   mocks.prices.retrieve.mockResolvedValue({
     active: true,
     type: 'recurring',
@@ -110,6 +110,13 @@ describe('billing routes', () => {
       env,
     );
     expect(result.status).toBe(403);
+    expect(mocks.checkout.sessions.create).not.toHaveBeenCalled();
+  });
+  it('requires the current Better Auth identity for billing mutations', async () => {
+    mocks.auth.mockResolvedValue(null);
+    expect((await request('/checkout')).status).toBe(401);
+    expect((await request('/checkout/confirm', { sessionId: 'cs_test_own' })).status).toBe(401);
+    expect((await request('/portal')).status).toBe(401);
     expect(mocks.checkout.sessions.create).not.toHaveBeenCalled();
   });
   it('starts an eligible trial but omits a repeat trial after prior subscription history', async () => {
@@ -186,11 +193,12 @@ describe('billing routes', () => {
       metadata: { product: 'encore-premium' },
     });
     await request('/checkout/confirm', { sessionId: 'cs_test_own' });
-    expect(mocks.save).toHaveBeenCalledWith(expect.anything(), 'user-1', {
-      id: 'sub_1',
-      status: 'trialing',
-      metadata: { product: 'encore-premium' },
-    });
+    expect(mocks.save).toHaveBeenCalledWith(
+      expect.anything(),
+      'user-1',
+      'sub_1',
+      expect.any(Function),
+    );
   });
   it('uses current subscription state for a delayed invoice event', async () => {
     mocks.webhooks.constructEventAsync.mockResolvedValue({

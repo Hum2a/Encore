@@ -1,0 +1,53 @@
+Cinderace @ Life Orb
+Ability: Libero
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Pyro Ball
+- Double-Edge
+- Fire Punch
+- Bulk Up
+
+Centiskorch @ Life Orb
+Ability: Flash Fire
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Fire Lash
+- Leech Life
+- Lunge
+- Coil
+
+Coalossal @ Leftovers
+Ability: Flash Fire
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Burn Up
+- Overheat
+- Fire Blast
+- Flamethrower
+
+Darmanitan-Galar @ Life Orb
+Ability: Gorilla Tactics
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Flare Blitz
+- Ice Punch
+- Icicle Crash
+- Bulk Up
+
+Copperajah @ Leftovers
+Ability: Sheer Force
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Steel Roller
+- Iron Head
+- Superpower
+- Double-Edge
+
+Perrserker @ Leftovers
+Ability: Tough Claws
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Iron Head
+- Double-Edge
+- Gunk Shot
+- Swords Dance

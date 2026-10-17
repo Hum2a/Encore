@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-jasmine",
+  "version": 1,
+  "name": "Jasmine's Alloy",
+  "blurb": "A Gen 2 steel exhibition against Jasmine: split special stats, no abilities.",
+  "series": "throwback",
+  "tint": "#e0e6ea",
+  "ruleset": "gen2",
+  "trainer": {
+    "id": "jasmine",
+    "version": 1
+  },
+  "location": {
+    "id": "olivine-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen2-johto",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-04-12",
+    "days": 1,
+    "slot": 5,
+    "of": 8
+  },
+  "hash": "120894db64bddd"
+}

@@ -1,0 +1,7 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-07-04,greedy,40,32,8,0,0.800,12.3,rillaboom alcremie dubwool eternatus perrserker mr-rime
+2028-07-04,heuristic,40,27,13,0,0.675,13.4,rillaboom alcremie dubwool eternatus perrserker mr-rime
+2028-07-09,greedy,40,32,8,0,0.800,15.0,flapple polteageist grimmsnarl indeedee copperajah dragapult
+2028-07-09,heuristic,40,27,13,0,0.675,15.6,flapple polteageist grimmsnarl indeedee copperajah dragapult
+2028-07-14,greedy,40,40,0,0,1.000,10.2,darmanitan-galar cramorant zapdos-galar articuno-galar copperajah alcremie
+2028-07-14,heuristic,40,38,2,0,0.950,13.3,darmanitan-galar cramorant zapdos-galar articuno-galar copperajah alcremie

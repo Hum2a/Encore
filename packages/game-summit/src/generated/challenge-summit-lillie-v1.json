@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-lillie",
+  "version": 1,
+  "name": "Lillie's Stand",
+  "blurb": "A Gen 7 exhibition against Lillie: Z-moves are not used.",
+  "series": "throwback",
+  "tint": "#f8efe6",
+  "ruleset": "gen7",
+  "trainer": {
+    "id": "lillie",
+    "version": 1
+  },
+  "location": {
+    "id": "iki-town",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen7-alola",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2028-06-05",
+    "days": 1,
+    "slot": 2,
+    "of": 3
+  },
+  "hash": "1ea0f0ac6baa16"
+}

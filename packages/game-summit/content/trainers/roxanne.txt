@@ -1,0 +1,53 @@
+Aerodactyl @ Choice Band
+Ability: Rock Head
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Rock Slide
+- Earthquake
+- Double-Edge
+- Aerial Ace
+
+Rhydon @ Leftovers
+Ability: Rock Head
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Earthquake
+- Rock Slide
+- Megahorn
+- Swords Dance
+
+Golem @ Leftovers
+Ability: Rock Head
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Earthquake
+- Rock Slide
+- Explosion
+- Double-Edge
+
+Aggron @ Leftovers
+Ability: Rock Head
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Double-Edge
+- Earthquake
+- Rock Slide
+- Iron Tail
+
+Regirock @ Leftovers
+Ability: Clear Body
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Rock Slide
+- Earthquake
+- Explosion
+- Thunder Wave
+
+Sudowoodo @ Leftovers
+Ability: Sturdy
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Double-Edge
+- Earthquake
+- Rock Slide
+- Explosion

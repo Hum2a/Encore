@@ -1,0 +1,53 @@
+Hawlucha @ Life Orb
+Ability: Unburden
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- High Jump Kick
+- Brick Break
+- Drain Punch
+- Swords Dance
+
+Pangoro @ Life Orb
+Ability: Iron Fist
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Foul Play
+- Hammer Arm
+- Crunch
+- Swords Dance
+
+Chesnaught @ Life Orb
+Ability: Bulletproof
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Wood Hammer
+- Hammer Arm
+- Seed Bomb
+- Swords Dance
+
+Malamar @ Choice Band
+Ability: Contrary
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Foul Play
+- Superpower
+- Night Slash
+- Psycho Cut
+
+Diggersby @ Life Orb
+Ability: Pickup
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Strength
+- Superpower
+- Facade
+- Swords Dance
+
+Barbaracle @ Life Orb
+Ability: Tough Claws
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Superpower
+- Earthquake
+- Razor Shell
+- Swords Dance

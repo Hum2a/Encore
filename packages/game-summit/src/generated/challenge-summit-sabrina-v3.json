@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-sabrina",
+  "version": 3,
+  "name": "Sabrina's Focus",
+  "blurb": "A Gen 1 psychic exhibition against Sabrina: no abilities, no items, one Special stat.",
+  "series": "throwback",
+  "tint": "#f0dce8",
+  "ruleset": "gen1",
+  "trainer": {
+    "id": "sabrina",
+    "version": 3
+  },
+  "location": {
+    "id": "saffron-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen1-kanto",
+    "version": 2
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "weekly",
+    "from": "2027-03-03",
+    "weekdays": [
+      6
+    ]
+  },
+  "hash": "0ec9e36e8aa66f"
+}

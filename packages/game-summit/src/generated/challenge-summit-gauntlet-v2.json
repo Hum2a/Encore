@@ -1,0 +1,60 @@
+{
+  "kind": "challenge",
+  "id": "summit-gauntlet",
+  "version": 2,
+  "name": "Indigo League Gauntlet",
+  "blurb": "The Elite Four, then the Champion, back to back. HP and PP carry over.",
+  "series": "gauntlet",
+  "tint": "#f6e7cf",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "blue",
+    "version": 1
+  },
+  "location": {
+    "id": "indigo-plateau",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-classic",
+    "version": 2
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "weekly",
+    "from": "2027-01-01",
+    "weekdays": [
+      6,
+      0
+    ]
+  },
+  "gauntlet": {
+    "stages": [
+      {
+        "id": "lorelei",
+        "version": 1
+      },
+      {
+        "id": "bruno",
+        "version": 1
+      },
+      {
+        "id": "agatha",
+        "version": 1
+      },
+      {
+        "id": "lance",
+        "version": 1
+      }
+    ],
+    "restore": 50,
+    "revive": 75
+  },
+  "hash": "1d6754498b48b7"
+}

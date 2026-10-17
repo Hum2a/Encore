@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-lenora",
+  "version": 1,
+  "name": "Lenora's Archive",
+  "blurb": "A Gen 5 normal exhibition against Lenora: abilities, items, and hidden abilities where the pool uses them.",
+  "series": "throwback",
+  "tint": "#e8e2d6",
+  "ruleset": "gen5",
+  "trainer": {
+    "id": "lenora",
+    "version": 1
+  },
+  "location": {
+    "id": "nacrene-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen5-unova",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-07-12",
+    "days": 1,
+    "slot": 3,
+    "of": 10
+  },
+  "hash": "1cd0e134b6b76e"
+}

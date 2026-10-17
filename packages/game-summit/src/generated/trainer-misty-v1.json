@@ -1,0 +1,581 @@
+{
+  "kind": "trainer",
+  "id": "misty",
+  "version": 1,
+  "name": "Misty",
+  "sprite": "misty",
+  "ruleset": "gen1",
+  "lead": {
+    "policy": "fixed",
+    "slot": 0
+  },
+  "ai": {
+    "profile": "heuristic",
+    "params": {
+      "mistake": 0.28
+    }
+  },
+  "lines": {
+    "intro": "The water here does not forgive a slow team.",
+    "outro": "You swam through every wave I sent."
+  },
+  "team": [
+    {
+      "id": "blastoise",
+      "species": "Blastoise",
+      "speciesId": "blastoise",
+      "types": [
+        "Water"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 79,
+        "atk": 83,
+        "def": 100,
+        "spa": 85,
+        "spd": 85,
+        "spe": 78
+      },
+      "bst": 510,
+      "stats": {
+        "hp": 361,
+        "atk": 264,
+        "def": 298,
+        "spa": 268,
+        "spd": 268,
+        "spe": 254
+      },
+      "moves": [
+        {
+          "id": "surf",
+          "name": "Surf",
+          "type": "Water",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "blizzard",
+          "name": "Blizzard",
+          "type": "Ice",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "earthquake",
+          "name": "Earthquake",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bodyslam",
+          "name": "Body Slam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "vaporeon",
+      "species": "Vaporeon",
+      "speciesId": "vaporeon",
+      "types": [
+        "Water"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 130,
+        "atk": 65,
+        "def": 60,
+        "spa": 110,
+        "spd": 110,
+        "spe": 65
+      },
+      "bst": 540,
+      "stats": {
+        "hp": 463,
+        "atk": 228,
+        "def": 218,
+        "spa": 318,
+        "spd": 318,
+        "spe": 228
+      },
+      "moves": [
+        {
+          "id": "surf",
+          "name": "Surf",
+          "type": "Water",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "blizzard",
+          "name": "Blizzard",
+          "type": "Ice",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "rest",
+          "name": "Rest",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bodyslam",
+          "name": "Body Slam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "lapras",
+      "species": "Lapras",
+      "speciesId": "lapras",
+      "types": [
+        "Water",
+        "Ice"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 130,
+        "atk": 85,
+        "def": 80,
+        "spa": 95,
+        "spd": 95,
+        "spe": 60
+      },
+      "bst": 545,
+      "stats": {
+        "hp": 463,
+        "atk": 268,
+        "def": 258,
+        "spa": 288,
+        "spd": 288,
+        "spe": 218
+      },
+      "moves": [
+        {
+          "id": "blizzard",
+          "name": "Blizzard",
+          "type": "Ice",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "thunderbolt",
+          "name": "Thunderbolt",
+          "type": "Electric",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "confuseray",
+          "name": "Confuse Ray",
+          "type": "Ghost",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "surf",
+          "name": "Surf",
+          "type": "Water",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "tentacruel",
+      "species": "Tentacruel",
+      "speciesId": "tentacruel",
+      "types": [
+        "Water",
+        "Poison"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 80,
+        "atk": 70,
+        "def": 65,
+        "spa": 120,
+        "spd": 120,
+        "spe": 100
+      },
+      "bst": 555,
+      "stats": {
+        "hp": 363,
+        "atk": 238,
+        "def": 228,
+        "spa": 338,
+        "spd": 338,
+        "spe": 298
+      },
+      "moves": [
+        {
+          "id": "surf",
+          "name": "Surf",
+          "type": "Water",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "blizzard",
+          "name": "Blizzard",
+          "type": "Ice",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 48,
+          "priority": 0
+        },
+        {
+          "id": "hyperbeam",
+          "name": "Hyper Beam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 150,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "gyarados",
+      "species": "Gyarados",
+      "speciesId": "gyarados",
+      "types": [
+        "Water",
+        "Flying"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 95,
+        "atk": 125,
+        "def": 79,
+        "spa": 100,
+        "spd": 100,
+        "spe": 81
+      },
+      "bst": 580,
+      "stats": {
+        "hp": 393,
+        "atk": 348,
+        "def": 256,
+        "spa": 298,
+        "spd": 298,
+        "spe": 260
+      },
+      "moves": [
+        {
+          "id": "hyperbeam",
+          "name": "Hyper Beam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 150,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "thunderbolt",
+          "name": "Thunderbolt",
+          "type": "Electric",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "blizzard",
+          "name": "Blizzard",
+          "type": "Ice",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "bodyslam",
+          "name": "Body Slam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    },
+    {
+      "id": "starmie",
+      "species": "Starmie",
+      "speciesId": "starmie",
+      "types": [
+        "Water",
+        "Psychic"
+      ],
+      "item": null,
+      "ability": {
+        "id": "noability",
+        "name": "No Ability"
+      },
+      "nature": "Serious",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 252,
+        "spa": 252,
+        "spd": 252,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 30,
+        "atk": 30,
+        "def": 30,
+        "spa": 30,
+        "spd": 30,
+        "spe": 30
+      },
+      "baseStats": {
+        "hp": 60,
+        "atk": 75,
+        "def": 85,
+        "spa": 100,
+        "spd": 100,
+        "spe": 115
+      },
+      "bst": 535,
+      "stats": {
+        "hp": 323,
+        "atk": 248,
+        "def": 268,
+        "spa": 298,
+        "spd": 298,
+        "spe": 328
+      },
+      "moves": [
+        {
+          "id": "psychic",
+          "name": "Psychic",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "blizzard",
+          "name": "Blizzard",
+          "type": "Ice",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "thunderwave",
+          "name": "Thunder Wave",
+          "type": "Electric",
+          "category": "Status",
+          "power": 0,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "recover",
+          "name": "Recover",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [],
+      "weight": 1
+    }
+  ],
+  "hash": "0735506f904a5e"
+}

@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-drayden",
+  "version": 1,
+  "name": "Drayden's Column",
+  "blurb": "A Gen 5 dragon exhibition against Drayden: abilities, items, and hidden abilities where the pool uses them.",
+  "series": "throwback",
+  "tint": "#ddd6ea",
+  "ruleset": "gen5",
+  "trainer": {
+    "id": "drayden",
+    "version": 1
+  },
+  "location": {
+    "id": "opelucid-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen5-unova",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-07-12",
+    "days": 1,
+    "slot": 9,
+    "of": 10
+  },
+  "hash": "10d34cb86823ef"
+}

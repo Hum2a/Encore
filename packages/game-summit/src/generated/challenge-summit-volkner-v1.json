@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-volkner",
+  "version": 1,
+  "name": "Volkner's Spark",
+  "blurb": "A Gen 4 electric exhibition against Volkner: each move is physical or special on its own.",
+  "series": "throwback",
+  "tint": "#f6efc4",
+  "ruleset": "gen4",
+  "trainer": {
+    "id": "volkner",
+    "version": 1
+  },
+  "location": {
+    "id": "sunyshore-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen4-sinnoh",
+    "version": 4
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-06-14",
+    "days": 1,
+    "slot": 7,
+    "of": 8
+  },
+  "hash": "11436543af79f6"
+}

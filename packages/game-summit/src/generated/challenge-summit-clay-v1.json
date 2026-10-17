@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-clay",
+  "version": 1,
+  "name": "Clay's Shift",
+  "blurb": "A Gen 5 ground exhibition against Clay: abilities, items, and hidden abilities where the pool uses them.",
+  "series": "throwback",
+  "tint": "#ead8c4",
+  "ruleset": "gen5",
+  "trainer": {
+    "id": "clay",
+    "version": 1
+  },
+  "location": {
+    "id": "driftveil-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen5-unova",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-07-12",
+    "days": 1,
+    "slot": 6,
+    "of": 10
+  },
+  "hash": "180f2bf5b6488a"
+}

@@ -1,0 +1,5 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-07-07,greedy,40,31,9,0,0.775,13.3,urshifu-rapid-strike cursola dragapult thievul arctozolt calyrex
+2028-07-07,heuristic,40,30,10,0,0.750,12.7,urshifu-rapid-strike cursola dragapult thievul arctozolt calyrex
+2028-07-12,greedy,40,23,17,0,0.575,12.9,corviknight duraludon obstagoon mr-rime slowking-galar zarude
+2028-07-12,heuristic,40,29,11,0,0.725,12.6,corviknight duraludon obstagoon mr-rime slowking-galar zarude

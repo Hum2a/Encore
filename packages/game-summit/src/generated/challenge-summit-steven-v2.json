@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-steven",
+  "version": 2,
+  "name": "Steven at Granite Cave",
+  "blurb": "Trainer of the week: break through Steven's wall of steel.",
+  "series": "trainer-of-the-week",
+  "tint": "#e3e7ee",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "steven",
+    "version": 1
+  },
+  "location": {
+    "id": "granite-cave",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-classic",
+    "version": 2
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2026-12-28",
+    "days": 7,
+    "slot": 1,
+    "of": 4
+  },
+  "hash": "1e7c47e91976a3"
+}

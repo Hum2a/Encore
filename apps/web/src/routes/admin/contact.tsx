@@ -25,10 +25,11 @@ function rememberContactRead(id: string) {
 
 export function AdminContact() {
   const [params, setParams] = useSearchParams();
-  const kind = (params.get('kind') as ContactKind | null) ?? 'enquiry';
+  const kind = (params.get('kind') as ContactKind | null) ?? 'bug';
   const detailId = params.get('id');
   const [rows, setRows] = useState<Record<string, unknown>[]>([]);
   const [total, setTotal] = useState(0);
+  const [offset, setOffset] = useState(0);
   const [statusFilter, setStatusFilter] = useState('');
   const [q, setQ] = useState('');
   const [detail, setDetail] = useState<Record<string, unknown> | null>(null);
@@ -42,7 +43,7 @@ export function AdminContact() {
 
   function loadList(nextKind = kind) {
     setErr(null);
-    const qs = new URLSearchParams({ limit: '50', offset: '0', kind: nextKind });
+    const qs = new URLSearchParams({ limit: '50', offset: String(offset), kind: nextKind });
     if (statusFilter) qs.set('status', statusFilter);
     if (q.trim()) qs.set('q', q.trim());
     void adminApi
@@ -68,7 +69,7 @@ export function AdminContact() {
     loadList(kind);
     loadNotify();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [kind]);
+  }, [kind, offset]);
 
   useEffect(() => {
     if (!detailId) {
@@ -84,6 +85,7 @@ export function AdminContact() {
   }, [detailId]);
 
   function setKindTab(next: ContactKind) {
+    setOffset(0);
     const nextParams = new URLSearchParams(params);
     nextParams.set('kind', next);
     nextParams.delete('id');
@@ -219,7 +221,8 @@ export function AdminContact() {
         className="admin-toolbar"
         onSubmit={(e) => {
           e.preventDefault();
-          loadList();
+          if (offset) setOffset(0);
+          else loadList();
         }}
       >
         <input
@@ -378,6 +381,29 @@ export function AdminContact() {
             );
           })}
         </ul>
+      )}
+      {!detail && total > 50 && (
+        <nav className="admin-toolbar" aria-label="Ticket pages">
+          <button
+            type="button"
+            className="admin-btn encore-focus-ring"
+            disabled={offset === 0}
+            onClick={() => setOffset(Math.max(0, offset - 50))}
+          >
+            Previous
+          </button>
+          <span>
+            {offset + 1}-{Math.min(offset + 50, total)} of {total}
+          </span>
+          <button
+            type="button"
+            className="admin-btn encore-focus-ring"
+            disabled={offset + 50 >= total}
+            onClick={() => setOffset(offset + 50)}
+          >
+            Next
+          </button>
+        </nav>
       )}
     </AdminPage>
   );

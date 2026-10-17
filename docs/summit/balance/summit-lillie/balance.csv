@@ -1,0 +1,9 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-06-07,greedy,40,25,15,0,0.625,16.7,tapu-bulu blacephalon bruxish celesteela araquanid guzzlord
+2028-06-07,heuristic,40,33,7,0,0.825,16.9,tapu-bulu blacephalon bruxish celesteela araquanid guzzlord
+2028-06-10,greedy,40,26,14,0,0.650,13.3,solgaleo salazzle bruxish comfey bewear raticate-alola
+2028-06-10,heuristic,40,37,3,0,0.925,13.2,solgaleo salazzle bruxish comfey bewear raticate-alola
+2028-06-13,greedy,40,16,24,0,0.400,15.3,mimikyu xurkitree tsareena silvally guzzlord bruxish
+2028-06-13,heuristic,40,7,33,0,0.175,17.9,mimikyu xurkitree tsareena silvally guzzlord bruxish
+2028-06-16,greedy,40,28,12,0,0.700,17.6,kartana comfey raticate-alola lunala shiinotic dugtrio-alola
+2028-06-16,heuristic,40,34,6,0,0.850,17.3,kartana comfey raticate-alola lunala shiinotic dugtrio-alola

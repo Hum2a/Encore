@@ -1,0 +1,8604 @@
+{
+  "kind": "pool",
+  "id": "gen9-paldea",
+  "version": 1,
+  "name": "Paldea League",
+  "ruleset": "gen9",
+  "sets": [
+    {
+      "id": "annihilape",
+      "species": "Annihilape",
+      "speciesId": "annihilape",
+      "types": [
+        "Fighting",
+        "Ghost"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "vitalspirit",
+        "name": "Vital Spirit"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 110,
+        "atk": 115,
+        "def": 80,
+        "spa": 50,
+        "spd": 90,
+        "spe": 90
+      },
+      "bst": 535,
+      "stats": {
+        "hp": 362,
+        "atk": 329,
+        "def": 196,
+        "spa": 122,
+        "spd": 216,
+        "spe": 306
+      },
+      "moves": [
+        {
+          "id": "crosschop",
+          "name": "Cross Chop",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "brickbreak",
+          "name": "Brick Break",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "bulkup",
+          "name": "Bulk Up",
+          "type": "Fighting",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "arboliva",
+      "species": "Arboliva",
+      "speciesId": "arboliva",
+      "types": [
+        "Grass",
+        "Normal"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "seedsower",
+        "name": "Seed Sower"
+      },
+      "nature": "Bold",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 0,
+        "def": 252,
+        "spa": 4,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 78,
+        "atk": 69,
+        "def": 90,
+        "spa": 125,
+        "spd": 109,
+        "spe": 39
+      },
+      "bst": 510,
+      "stats": {
+        "hp": 360,
+        "atk": 156,
+        "def": 306,
+        "spa": 287,
+        "spd": 254,
+        "spe": 114
+      },
+      "moves": [
+        {
+          "id": "energyball",
+          "name": "Energy Ball",
+          "type": "Grass",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "hypervoice",
+          "name": "Hyper Voice",
+          "type": "Normal",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "gigadrain",
+          "name": "Giga Drain",
+          "type": "Grass",
+          "category": "Special",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "growth",
+          "name": "Growth",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "support",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "archaludon",
+      "species": "Archaludon",
+      "speciesId": "archaludon",
+      "types": [
+        "Steel",
+        "Dragon"
+      ],
+      "item": {
+        "id": "choicespecs",
+        "name": "Choice Specs"
+      },
+      "ability": {
+        "id": "stamina",
+        "name": "Stamina"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 90,
+        "atk": 105,
+        "def": 130,
+        "spa": 125,
+        "spd": 65,
+        "spe": 85
+      },
+      "bst": 600,
+      "stats": {
+        "hp": 322,
+        "atk": 221,
+        "def": 296,
+        "spa": 349,
+        "spd": 166,
+        "spe": 295
+      },
+      "moves": [
+        {
+          "id": "steelbeam",
+          "name": "Steel Beam",
+          "type": "Steel",
+          "category": "Special",
+          "power": 140,
+          "accuracy": 95,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "dracometeor",
+          "name": "Draco Meteor",
+          "type": "Dragon",
+          "category": "Special",
+          "power": 130,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "dragonpulse",
+          "name": "Dragon Pulse",
+          "type": "Dragon",
+          "category": "Special",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "flashcannon",
+          "name": "Flash Cannon",
+          "type": "Steel",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "armarouge",
+      "species": "Armarouge",
+      "speciesId": "armarouge",
+      "types": [
+        "Fire",
+        "Psychic"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "flashfire",
+        "name": "Flash Fire"
+      },
+      "nature": "Modest",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 85,
+        "atk": 60,
+        "def": 100,
+        "spa": 125,
+        "spd": 80,
+        "spe": 75
+      },
+      "bst": 525,
+      "stats": {
+        "hp": 312,
+        "atk": 140,
+        "def": 236,
+        "spa": 383,
+        "spd": 196,
+        "spe": 249
+      },
+      "moves": [
+        {
+          "id": "overheat",
+          "name": "Overheat",
+          "type": "Fire",
+          "category": "Special",
+          "power": 130,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "flamethrower",
+          "name": "Flamethrower",
+          "type": "Fire",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "calmmind",
+          "name": "Calm Mind",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "baxcalibur",
+      "species": "Baxcalibur",
+      "speciesId": "baxcalibur",
+      "types": [
+        "Dragon",
+        "Ice"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "thermalexchange",
+        "name": "Thermal Exchange"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 115,
+        "atk": 145,
+        "def": 92,
+        "spa": 75,
+        "spd": 86,
+        "spe": 87
+      },
+      "bst": 600,
+      "stats": {
+        "hp": 372,
+        "atk": 389,
+        "def": 220,
+        "spa": 167,
+        "spd": 208,
+        "spe": 300
+      },
+      "moves": [
+        {
+          "id": "dragonclaw",
+          "name": "Dragon Claw",
+          "type": "Dragon",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "iciclecrash",
+          "name": "Icicle Crash",
+          "type": "Ice",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "bellibolt",
+      "species": "Bellibolt",
+      "speciesId": "bellibolt",
+      "types": [
+        "Electric"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "electromorphosis",
+        "name": "Electromorphosis"
+      },
+      "nature": "Bold",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 0,
+        "def": 252,
+        "spa": 4,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 109,
+        "atk": 64,
+        "def": 91,
+        "spa": 103,
+        "spd": 83,
+        "spe": 45
+      },
+      "bst": 495,
+      "stats": {
+        "hp": 422,
+        "atk": 147,
+        "def": 309,
+        "spa": 243,
+        "spd": 202,
+        "spe": 126
+      },
+      "moves": [
+        {
+          "id": "thunderbolt",
+          "name": "Thunderbolt",
+          "type": "Electric",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "discharge",
+          "name": "Discharge",
+          "type": "Electric",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "zapcannon",
+          "name": "Zap Cannon",
+          "type": "Electric",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 50,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "voltswitch",
+          "name": "Volt Switch",
+          "type": "Electric",
+          "category": "Special",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "support",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "bombirdier",
+      "species": "Bombirdier",
+      "speciesId": "bombirdier",
+      "types": [
+        "Flying",
+        "Dark"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "rockypayload",
+        "name": "Rocky Payload"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 70,
+        "atk": 103,
+        "def": 85,
+        "spa": 60,
+        "spd": 85,
+        "spe": 82
+      },
+      "bst": 485,
+      "stats": {
+        "hp": 282,
+        "atk": 305,
+        "def": 206,
+        "spa": 140,
+        "spd": 206,
+        "spe": 289
+      },
+      "moves": [
+        {
+          "id": "foulplay",
+          "name": "Foul Play",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "suckerpunch",
+          "name": "Sucker Punch",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 1
+        },
+        {
+          "id": "lashout",
+          "name": "Lash Out",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "honeclaws",
+          "name": "Hone Claws",
+          "type": "Dark",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "brambleghast",
+      "species": "Brambleghast",
+      "speciesId": "brambleghast",
+      "types": [
+        "Grass",
+        "Ghost"
+      ],
+      "item": {
+        "id": "choiceband",
+        "name": "Choice Band"
+      },
+      "ability": {
+        "id": "windrider",
+        "name": "Wind Rider"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 55,
+        "atk": 115,
+        "def": 70,
+        "spa": 80,
+        "spd": 70,
+        "spe": 90
+      },
+      "bst": 480,
+      "stats": {
+        "hp": 252,
+        "atk": 329,
+        "def": 176,
+        "spa": 176,
+        "spd": 176,
+        "spe": 306
+      },
+      "moves": [
+        {
+          "id": "powerwhip",
+          "name": "Power Whip",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 85,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "poltergeist",
+          "name": "Poltergeist",
+          "type": "Ghost",
+          "category": "Physical",
+          "power": 110,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "seedbomb",
+          "name": "Seed Bomb",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "grassyglide",
+          "name": "Grassy Glide",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 55,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "brute-bonnet",
+      "species": "Brute Bonnet",
+      "speciesId": "brutebonnet",
+      "types": [
+        "Grass",
+        "Dark"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "protosynthesis",
+        "name": "Protosynthesis"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 111,
+        "atk": 127,
+        "def": 99,
+        "spa": 79,
+        "spd": 99,
+        "spe": 55
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 426,
+        "atk": 353,
+        "def": 258,
+        "spa": 174,
+        "spd": 234,
+        "spe": 146
+      },
+      "moves": [
+        {
+          "id": "suckerpunch",
+          "name": "Sucker Punch",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 1
+        },
+        {
+          "id": "closecombat",
+          "name": "Close Combat",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "crunch",
+          "name": "Crunch",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "seedbomb",
+          "name": "Seed Bomb",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "support",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "ceruledge",
+      "species": "Ceruledge",
+      "speciesId": "ceruledge",
+      "types": [
+        "Fire",
+        "Ghost"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "flashfire",
+        "name": "Flash Fire"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 75,
+        "atk": 125,
+        "def": 80,
+        "spa": 60,
+        "spd": 100,
+        "spe": 85
+      },
+      "bst": 525,
+      "stats": {
+        "hp": 292,
+        "atk": 349,
+        "def": 196,
+        "spa": 140,
+        "spd": 236,
+        "spe": 295
+      },
+      "moves": [
+        {
+          "id": "poltergeist",
+          "name": "Poltergeist",
+          "type": "Ghost",
+          "category": "Physical",
+          "power": 110,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "bitterblade",
+          "name": "Bitter Blade",
+          "type": "Fire",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "solarblade",
+          "name": "Solar Blade",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 125,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "cetitan",
+      "species": "Cetitan",
+      "speciesId": "cetitan",
+      "types": [
+        "Ice"
+      ],
+      "item": {
+        "id": "choiceband",
+        "name": "Choice Band"
+      },
+      "ability": {
+        "id": "sheerforce",
+        "name": "Sheer Force"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 170,
+        "atk": 113,
+        "def": 65,
+        "spa": 45,
+        "spd": 55,
+        "spe": 73
+      },
+      "bst": 521,
+      "stats": {
+        "hp": 482,
+        "atk": 357,
+        "def": 166,
+        "spa": 113,
+        "spd": 146,
+        "spe": 245
+      },
+      "moves": [
+        {
+          "id": "icespinner",
+          "name": "Ice Spinner",
+          "type": "Ice",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "icepunch",
+          "name": "Ice Punch",
+          "type": "Ice",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chi-yu",
+      "species": "Chi-Yu",
+      "speciesId": "chiyu",
+      "types": [
+        "Dark",
+        "Fire"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "beadsofruin",
+        "name": "Beads of Ruin"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 55,
+        "atk": 80,
+        "def": 80,
+        "spa": 135,
+        "spd": 120,
+        "spe": 100
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 252,
+        "atk": 176,
+        "def": 196,
+        "spa": 369,
+        "spd": 276,
+        "spe": 328
+      },
+      "moves": [
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "flamethrower",
+          "name": "Flamethrower",
+          "type": "Fire",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "darkpulse",
+          "name": "Dark Pulse",
+          "type": "Dark",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "nastyplot",
+          "name": "Nasty Plot",
+          "type": "Dark",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chien-pao",
+      "species": "Chien-Pao",
+      "speciesId": "chienpao",
+      "types": [
+        "Dark",
+        "Ice"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "swordofruin",
+        "name": "Sword of Ruin"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 80,
+        "atk": 120,
+        "def": 80,
+        "spa": 90,
+        "spd": 65,
+        "spe": 135
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 302,
+        "atk": 339,
+        "def": 196,
+        "spa": 194,
+        "spd": 166,
+        "spe": 405
+      },
+      "moves": [
+        {
+          "id": "crunch",
+          "name": "Crunch",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "icespinner",
+          "name": "Ice Spinner",
+          "type": "Ice",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "throatchop",
+          "name": "Throat Chop",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "clodsire",
+      "species": "Clodsire",
+      "speciesId": "clodsire",
+      "types": [
+        "Poison",
+        "Ground"
+      ],
+      "item": {
+        "id": "blacksludge",
+        "name": "Black Sludge"
+      },
+      "ability": {
+        "id": "poisonpoint",
+        "name": "Poison Point"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 130,
+        "atk": 75,
+        "def": 60,
+        "spa": 45,
+        "spd": 100,
+        "spe": 20
+      },
+      "bst": 430,
+      "stats": {
+        "hp": 464,
+        "atk": 249,
+        "def": 172,
+        "spa": 113,
+        "spd": 236,
+        "spe": 76
+      },
+      "moves": [
+        {
+          "id": "gunkshot",
+          "name": "Gunk Shot",
+          "type": "Poison",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "earthquake",
+          "name": "Earthquake",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "highhorsepower",
+          "name": "High Horsepower",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 95,
+          "accuracy": 95,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "poisonjab",
+          "name": "Poison Jab",
+          "type": "Poison",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "support",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "cyclizar",
+      "species": "Cyclizar",
+      "speciesId": "cyclizar",
+      "types": [
+        "Dragon",
+        "Normal"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "regenerator",
+        "name": "Regenerator"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 70,
+        "atk": 95,
+        "def": 65,
+        "spa": 85,
+        "spd": 65,
+        "spe": 121
+      },
+      "bst": 501,
+      "stats": {
+        "hp": 282,
+        "atk": 289,
+        "def": 166,
+        "spa": 185,
+        "spd": 166,
+        "spe": 375
+      },
+      "moves": [
+        {
+          "id": "bodyslam",
+          "name": "Body Slam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "dragonclaw",
+          "name": "Dragon Claw",
+          "type": "Dragon",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "facade",
+          "name": "Facade",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "shiftgear",
+          "name": "Shift Gear",
+          "type": "Steel",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "dachsbun",
+      "species": "Dachsbun",
+      "speciesId": "dachsbun",
+      "types": [
+        "Fairy"
+      ],
+      "item": {
+        "id": "choiceband",
+        "name": "Choice Band"
+      },
+      "ability": {
+        "id": "wellbakedbody",
+        "name": "Well-Baked Body"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 57,
+        "atk": 80,
+        "def": 115,
+        "spa": 50,
+        "spd": 80,
+        "spe": 95
+      },
+      "bst": 477,
+      "stats": {
+        "hp": 256,
+        "atk": 259,
+        "def": 266,
+        "spa": 122,
+        "spd": 196,
+        "spe": 317
+      },
+      "moves": [
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "playrough",
+          "name": "Play Rough",
+          "type": "Fairy",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bodyslam",
+          "name": "Body Slam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "psychicfangs",
+          "name": "Psychic Fangs",
+          "type": "Psychic",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "dondozo",
+      "species": "Dondozo",
+      "speciesId": "dondozo",
+      "types": [
+        "Water"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "unaware",
+        "name": "Unaware"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 150,
+        "atk": 100,
+        "def": 115,
+        "spa": 65,
+        "spd": 65,
+        "spe": 35
+      },
+      "bst": 530,
+      "stats": {
+        "hp": 504,
+        "atk": 299,
+        "def": 293,
+        "spa": 149,
+        "spd": 166,
+        "spe": 106
+      },
+      "moves": [
+        {
+          "id": "wavecrash",
+          "name": "Wave Crash",
+          "type": "Water",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "liquidation",
+          "name": "Liquidation",
+          "type": "Water",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "waterfall",
+          "name": "Waterfall",
+          "type": "Water",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "aquatail",
+          "name": "Aqua Tail",
+          "type": "Water",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "support",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "dudunsparce",
+      "species": "Dudunsparce",
+      "speciesId": "dudunsparce",
+      "types": [
+        "Normal"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "serenegrace",
+        "name": "Serene Grace"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 125,
+        "atk": 100,
+        "def": 80,
+        "spa": 85,
+        "spd": 75,
+        "spe": 55
+      },
+      "bst": 520,
+      "stats": {
+        "hp": 454,
+        "atk": 299,
+        "def": 216,
+        "spa": 185,
+        "spd": 186,
+        "spe": 146
+      },
+      "moves": [
+        {
+          "id": "hyperdrill",
+          "name": "Hyper Drill",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "bodyslam",
+          "name": "Body Slam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "strength",
+          "name": "Strength",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "coil",
+          "name": "Coil",
+          "type": "Poison",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "support",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "espathra",
+      "species": "Espathra",
+      "speciesId": "espathra",
+      "types": [
+        "Psychic"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "opportunist",
+        "name": "Opportunist"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 95,
+        "atk": 60,
+        "def": 60,
+        "spa": 101,
+        "spd": 60,
+        "spe": 105
+      },
+      "bst": 481,
+      "stats": {
+        "hp": 332,
+        "atk": 140,
+        "def": 156,
+        "spa": 301,
+        "spd": 156,
+        "spe": 339
+      },
+      "moves": [
+        {
+          "id": "expandingforce",
+          "name": "Expanding Force",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "luminacrash",
+          "name": "Lumina Crash",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "psyshock",
+          "name": "Psyshock",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "calmmind",
+          "name": "Calm Mind",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "farigiraf",
+      "species": "Farigiraf",
+      "speciesId": "farigiraf",
+      "types": [
+        "Normal",
+        "Psychic"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "armortail",
+        "name": "Armor Tail"
+      },
+      "nature": "Modest",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 120,
+        "atk": 90,
+        "def": 70,
+        "spa": 110,
+        "spd": 70,
+        "spe": 60
+      },
+      "bst": 520,
+      "stats": {
+        "hp": 382,
+        "atk": 194,
+        "def": 176,
+        "spa": 350,
+        "spd": 176,
+        "spe": 219
+      },
+      "moves": [
+        {
+          "id": "dreameater",
+          "name": "Dream Eater",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "hypervoice",
+          "name": "Hyper Voice",
+          "type": "Normal",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "psychic",
+          "name": "Psychic",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "nastyplot",
+          "name": "Nasty Plot",
+          "type": "Dark",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "fezandipiti",
+      "species": "Fezandipiti",
+      "speciesId": "fezandipiti",
+      "types": [
+        "Poison",
+        "Fairy"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "toxicchain",
+        "name": "Toxic Chain"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 88,
+        "atk": 91,
+        "def": 82,
+        "spa": 70,
+        "spd": 125,
+        "spe": 99
+      },
+      "bst": 555,
+      "stats": {
+        "hp": 318,
+        "atk": 281,
+        "def": 200,
+        "spa": 158,
+        "spd": 286,
+        "spe": 326
+      },
+      "moves": [
+        {
+          "id": "poisonjab",
+          "name": "Poison Jab",
+          "type": "Poison",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "bravebird",
+          "name": "Brave Bird",
+          "type": "Flying",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "playrough",
+          "name": "Play Rough",
+          "type": "Fairy",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "flamigo",
+      "species": "Flamigo",
+      "speciesId": "flamigo",
+      "types": [
+        "Flying",
+        "Fighting"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "scrappy",
+        "name": "Scrappy"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 82,
+        "atk": 115,
+        "def": 74,
+        "spa": 75,
+        "spd": 64,
+        "spe": 90
+      },
+      "bst": 500,
+      "stats": {
+        "hp": 306,
+        "atk": 329,
+        "def": 184,
+        "spa": 167,
+        "spd": 164,
+        "spe": 306
+      },
+      "moves": [
+        {
+          "id": "bravebird",
+          "name": "Brave Bird",
+          "type": "Flying",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "upperhand",
+          "name": "Upper Hand",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 65,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 3
+        },
+        {
+          "id": "lowsweep",
+          "name": "Low Sweep",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 65,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "flutter-mane",
+      "species": "Flutter Mane",
+      "speciesId": "fluttermane",
+      "types": [
+        "Ghost",
+        "Fairy"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "protosynthesis",
+        "name": "Protosynthesis"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 55,
+        "atk": 55,
+        "def": 55,
+        "spa": 135,
+        "spd": 135,
+        "spe": 135
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 252,
+        "atk": 131,
+        "def": 146,
+        "spa": 369,
+        "spd": 306,
+        "spe": 405
+      },
+      "moves": [
+        {
+          "id": "dazzlinggleam",
+          "name": "Dazzling Gleam",
+          "type": "Fairy",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "shadowball",
+          "name": "Shadow Ball",
+          "type": "Ghost",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "hex",
+          "name": "Hex",
+          "type": "Ghost",
+          "category": "Special",
+          "power": 65,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "calmmind",
+          "name": "Calm Mind",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "garganacl",
+      "species": "Garganacl",
+      "speciesId": "garganacl",
+      "types": [
+        "Rock"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "purifyingsalt",
+        "name": "Purifying Salt"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 100,
+        "atk": 100,
+        "def": 130,
+        "spa": 45,
+        "spd": 90,
+        "spe": 35
+      },
+      "bst": 500,
+      "stats": {
+        "hp": 404,
+        "atk": 299,
+        "def": 326,
+        "spa": 113,
+        "spd": 216,
+        "spe": 106
+      },
+      "moves": [
+        {
+          "id": "stoneedge",
+          "name": "Stone Edge",
+          "type": "Rock",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "earthquake",
+          "name": "Earthquake",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "rockslide",
+          "name": "Rock Slide",
+          "type": "Rock",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "support",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "gholdengo",
+      "species": "Gholdengo",
+      "speciesId": "gholdengo",
+      "types": [
+        "Steel",
+        "Ghost"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "goodasgold",
+        "name": "Good as Gold"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 87,
+        "atk": 60,
+        "def": 95,
+        "spa": 133,
+        "spd": 91,
+        "spe": 84
+      },
+      "bst": 550,
+      "stats": {
+        "hp": 316,
+        "atk": 140,
+        "def": 226,
+        "spa": 365,
+        "spd": 218,
+        "spe": 293
+      },
+      "moves": [
+        {
+          "id": "makeitrain",
+          "name": "Make It Rain",
+          "type": "Steel",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "flashcannon",
+          "name": "Flash Cannon",
+          "type": "Steel",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "shadowball",
+          "name": "Shadow Ball",
+          "type": "Ghost",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "nastyplot",
+          "name": "Nasty Plot",
+          "type": "Dark",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "glimmora",
+      "species": "Glimmora",
+      "speciesId": "glimmora",
+      "types": [
+        "Rock",
+        "Poison"
+      ],
+      "item": {
+        "id": "choicespecs",
+        "name": "Choice Specs"
+      },
+      "ability": {
+        "id": "toxicdebris",
+        "name": "Toxic Debris"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 83,
+        "atk": 55,
+        "def": 90,
+        "spa": 130,
+        "spd": 81,
+        "spe": 86
+      },
+      "bst": 525,
+      "stats": {
+        "hp": 308,
+        "atk": 131,
+        "def": 216,
+        "spa": 359,
+        "spd": 198,
+        "spe": 298
+      },
+      "moves": [
+        {
+          "id": "sludgewave",
+          "name": "Sludge Wave",
+          "type": "Poison",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "sludgebomb",
+          "name": "Sludge Bomb",
+          "type": "Poison",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "powergem",
+          "name": "Power Gem",
+          "type": "Rock",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "venoshock",
+          "name": "Venoshock",
+          "type": "Poison",
+          "category": "Special",
+          "power": 65,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "gouging-fire",
+      "species": "Gouging Fire",
+      "speciesId": "gougingfire",
+      "types": [
+        "Fire",
+        "Dragon"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "protosynthesis",
+        "name": "Protosynthesis"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 105,
+        "atk": 115,
+        "def": 121,
+        "spa": 65,
+        "spd": 93,
+        "spe": 91
+      },
+      "bst": 590,
+      "stats": {
+        "hp": 352,
+        "atk": 329,
+        "def": 278,
+        "spa": 149,
+        "spd": 222,
+        "spe": 309
+      },
+      "moves": [
+        {
+          "id": "flareblitz",
+          "name": "Flare Blitz",
+          "type": "Fire",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "dragonclaw",
+          "name": "Dragon Claw",
+          "type": "Dragon",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "dragondance",
+          "name": "Dragon Dance",
+          "type": "Dragon",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "grafaiai",
+      "species": "Grafaiai",
+      "speciesId": "grafaiai",
+      "types": [
+        "Poison",
+        "Normal"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "unburden",
+        "name": "Unburden"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 63,
+        "atk": 95,
+        "def": 65,
+        "spa": 80,
+        "spd": 72,
+        "spe": 110
+      },
+      "bst": 485,
+      "stats": {
+        "hp": 268,
+        "atk": 289,
+        "def": 166,
+        "spa": 176,
+        "spd": 180,
+        "spe": 350
+      },
+      "moves": [
+        {
+          "id": "gunkshot",
+          "name": "Gunk Shot",
+          "type": "Poison",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "poisonjab",
+          "name": "Poison Jab",
+          "type": "Poison",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "facade",
+          "name": "Facade",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "great-tusk",
+      "species": "Great Tusk",
+      "speciesId": "greattusk",
+      "types": [
+        "Ground",
+        "Fighting"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "protosynthesis",
+        "name": "Protosynthesis"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 115,
+        "atk": 131,
+        "def": 131,
+        "spa": 53,
+        "spd": 53,
+        "spe": 87
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 372,
+        "atk": 361,
+        "def": 298,
+        "spa": 127,
+        "spd": 142,
+        "spe": 300
+      },
+      "moves": [
+        {
+          "id": "headlongrush",
+          "name": "Headlong Rush",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "earthquake",
+          "name": "Earthquake",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "headsmash",
+          "name": "Head Smash",
+          "type": "Rock",
+          "category": "Physical",
+          "power": 150,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "bulkup",
+          "name": "Bulk Up",
+          "type": "Fighting",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "houndstone",
+      "species": "Houndstone",
+      "speciesId": "houndstone",
+      "types": [
+        "Ghost"
+      ],
+      "item": {
+        "id": "choiceband",
+        "name": "Choice Band"
+      },
+      "ability": {
+        "id": "sandrush",
+        "name": "Sand Rush"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 72,
+        "atk": 101,
+        "def": 100,
+        "spa": 50,
+        "spd": 97,
+        "spe": 68
+      },
+      "bst": 488,
+      "stats": {
+        "hp": 286,
+        "atk": 331,
+        "def": 236,
+        "spa": 122,
+        "spd": 230,
+        "spe": 235
+      },
+      "moves": [
+        {
+          "id": "poltergeist",
+          "name": "Poltergeist",
+          "type": "Ghost",
+          "category": "Physical",
+          "power": 110,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "shadowsneak",
+          "name": "Shadow Sneak",
+          "type": "Ghost",
+          "category": "Physical",
+          "power": 40,
+          "accuracy": 100,
+          "pp": 48,
+          "priority": 1
+        },
+        {
+          "id": "lastrespects",
+          "name": "Last Respects",
+          "type": "Ghost",
+          "category": "Physical",
+          "power": 50,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "hydrapple",
+      "species": "Hydrapple",
+      "speciesId": "hydrapple",
+      "types": [
+        "Grass",
+        "Dragon"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "regenerator",
+        "name": "Regenerator"
+      },
+      "nature": "Bold",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 0,
+        "def": 252,
+        "spa": 4,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 106,
+        "atk": 80,
+        "def": 110,
+        "spa": 120,
+        "spd": 80,
+        "spe": 44
+      },
+      "bst": 540,
+      "stats": {
+        "hp": 416,
+        "atk": 176,
+        "def": 350,
+        "spa": 277,
+        "spd": 196,
+        "spe": 124
+      },
+      "moves": [
+        {
+          "id": "leafstorm",
+          "name": "Leaf Storm",
+          "type": "Grass",
+          "category": "Special",
+          "power": 130,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "energyball",
+          "name": "Energy Ball",
+          "type": "Grass",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "dragonpulse",
+          "name": "Dragon Pulse",
+          "type": "Dragon",
+          "category": "Special",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "nastyplot",
+          "name": "Nasty Plot",
+          "type": "Dark",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "support",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "iron-boulder",
+      "species": "Iron Boulder",
+      "speciesId": "ironboulder",
+      "types": [
+        "Rock",
+        "Psychic"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "quarkdrive",
+        "name": "Quark Drive"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 90,
+        "atk": 120,
+        "def": 80,
+        "spa": 68,
+        "spd": 108,
+        "spe": 124
+      },
+      "bst": 590,
+      "stats": {
+        "hp": 322,
+        "atk": 339,
+        "def": 196,
+        "spa": 154,
+        "spd": 252,
+        "spe": 381
+      },
+      "moves": [
+        {
+          "id": "solarblade",
+          "name": "Solar Blade",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 125,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "stoneedge",
+          "name": "Stone Edge",
+          "type": "Rock",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "closecombat",
+          "name": "Close Combat",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "iron-bundle",
+      "species": "Iron Bundle",
+      "speciesId": "ironbundle",
+      "types": [
+        "Ice",
+        "Water"
+      ],
+      "item": {
+        "id": "choicescarf",
+        "name": "Choice Scarf"
+      },
+      "ability": {
+        "id": "quarkdrive",
+        "name": "Quark Drive"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 56,
+        "atk": 80,
+        "def": 114,
+        "spa": 124,
+        "spd": 60,
+        "spe": 136
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 254,
+        "atk": 176,
+        "def": 264,
+        "spa": 347,
+        "spd": 156,
+        "spe": 408
+      },
+      "moves": [
+        {
+          "id": "hydropump",
+          "name": "Hydro Pump",
+          "type": "Water",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "icebeam",
+          "name": "Ice Beam",
+          "type": "Ice",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "freezedry",
+          "name": "Freeze-Dry",
+          "type": "Ice",
+          "category": "Special",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "blizzard",
+          "name": "Blizzard",
+          "type": "Ice",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 70,
+          "pp": 8,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "iron-crown",
+      "species": "Iron Crown",
+      "speciesId": "ironcrown",
+      "types": [
+        "Steel",
+        "Psychic"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "quarkdrive",
+        "name": "Quark Drive"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 90,
+        "atk": 72,
+        "def": 100,
+        "spa": 122,
+        "spd": 108,
+        "spe": 98
+      },
+      "bst": 590,
+      "stats": {
+        "hp": 322,
+        "atk": 162,
+        "def": 236,
+        "spa": 343,
+        "spd": 252,
+        "spe": 324
+      },
+      "moves": [
+        {
+          "id": "futuresight",
+          "name": "Future Sight",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "psychic",
+          "name": "Psychic",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "expandingforce",
+          "name": "Expanding Force",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "calmmind",
+          "name": "Calm Mind",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "iron-hands",
+      "species": "Iron Hands",
+      "speciesId": "ironhands",
+      "types": [
+        "Fighting",
+        "Electric"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "quarkdrive",
+        "name": "Quark Drive"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 154,
+        "atk": 140,
+        "def": 108,
+        "spa": 50,
+        "spd": 68,
+        "spe": 50
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 512,
+        "atk": 379,
+        "def": 278,
+        "spa": 122,
+        "spd": 172,
+        "spe": 136
+      },
+      "moves": [
+        {
+          "id": "supercellslam",
+          "name": "Supercell Slam",
+          "type": "Electric",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 95,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "wildcharge",
+          "name": "Wild Charge",
+          "type": "Electric",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "bodypress",
+          "name": "Body Press",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "support",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "iron-jugulis",
+      "species": "Iron Jugulis",
+      "speciesId": "ironjugulis",
+      "types": [
+        "Dark",
+        "Flying"
+      ],
+      "item": {
+        "id": "choicescarf",
+        "name": "Choice Scarf"
+      },
+      "ability": {
+        "id": "quarkdrive",
+        "name": "Quark Drive"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 94,
+        "atk": 80,
+        "def": 86,
+        "spa": 122,
+        "spd": 80,
+        "spe": 108
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 330,
+        "atk": 176,
+        "def": 208,
+        "spa": 343,
+        "spd": 196,
+        "spe": 346
+      },
+      "moves": [
+        {
+          "id": "darkpulse",
+          "name": "Dark Pulse",
+          "type": "Dark",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "hurricane",
+          "name": "Hurricane",
+          "type": "Flying",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 70,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "airslash",
+          "name": "Air Slash",
+          "type": "Flying",
+          "category": "Special",
+          "power": 75,
+          "accuracy": 95,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "iron-leaves",
+      "species": "Iron Leaves",
+      "speciesId": "ironleaves",
+      "types": [
+        "Grass",
+        "Psychic"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "quarkdrive",
+        "name": "Quark Drive"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 90,
+        "atk": 130,
+        "def": 88,
+        "spa": 70,
+        "spd": 108,
+        "spe": 104
+      },
+      "bst": 590,
+      "stats": {
+        "hp": 322,
+        "atk": 359,
+        "def": 212,
+        "spa": 158,
+        "spd": 252,
+        "spe": 337
+      },
+      "moves": [
+        {
+          "id": "leafblade",
+          "name": "Leaf Blade",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "closecombat",
+          "name": "Close Combat",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "psyblade",
+          "name": "Psyblade",
+          "type": "Psychic",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "iron-moth",
+      "species": "Iron Moth",
+      "speciesId": "ironmoth",
+      "types": [
+        "Fire",
+        "Poison"
+      ],
+      "item": {
+        "id": "choicescarf",
+        "name": "Choice Scarf"
+      },
+      "ability": {
+        "id": "quarkdrive",
+        "name": "Quark Drive"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 80,
+        "atk": 70,
+        "def": 60,
+        "spa": 140,
+        "spd": 110,
+        "spe": 110
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 302,
+        "atk": 158,
+        "def": 156,
+        "spa": 379,
+        "spd": 256,
+        "spe": 350
+      },
+      "moves": [
+        {
+          "id": "overheat",
+          "name": "Overheat",
+          "type": "Fire",
+          "category": "Special",
+          "power": 130,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "sludgewave",
+          "name": "Sludge Wave",
+          "type": "Poison",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "flamethrower",
+          "name": "Flamethrower",
+          "type": "Fire",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "iron-thorns",
+      "species": "Iron Thorns",
+      "speciesId": "ironthorns",
+      "types": [
+        "Rock",
+        "Electric"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "quarkdrive",
+        "name": "Quark Drive"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 100,
+        "atk": 134,
+        "def": 110,
+        "spa": 70,
+        "spd": 84,
+        "spe": 72
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 342,
+        "atk": 403,
+        "def": 256,
+        "spa": 158,
+        "spd": 204,
+        "spe": 243
+      },
+      "moves": [
+        {
+          "id": "supercellslam",
+          "name": "Supercell Slam",
+          "type": "Electric",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 95,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "wildcharge",
+          "name": "Wild Charge",
+          "type": "Electric",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "iron-treads",
+      "species": "Iron Treads",
+      "speciesId": "irontreads",
+      "types": [
+        "Ground",
+        "Steel"
+      ],
+      "item": {
+        "id": "choicescarf",
+        "name": "Choice Scarf"
+      },
+      "ability": {
+        "id": "quarkdrive",
+        "name": "Quark Drive"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 90,
+        "atk": 112,
+        "def": 120,
+        "spa": 72,
+        "spd": 70,
+        "spe": 106
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 322,
+        "atk": 323,
+        "def": 276,
+        "spa": 162,
+        "spd": 176,
+        "spe": 342
+      },
+      "moves": [
+        {
+          "id": "steelroller",
+          "name": "Steel Roller",
+          "type": "Steel",
+          "category": "Physical",
+          "power": 130,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "earthquake",
+          "name": "Earthquake",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "highhorsepower",
+          "name": "High Horsepower",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 95,
+          "accuracy": 95,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "ironhead",
+          "name": "Iron Head",
+          "type": "Steel",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "iron-valiant",
+      "species": "Iron Valiant",
+      "speciesId": "ironvaliant",
+      "types": [
+        "Fairy",
+        "Fighting"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "quarkdrive",
+        "name": "Quark Drive"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 74,
+        "atk": 130,
+        "def": 90,
+        "spa": 120,
+        "spd": 60,
+        "spe": 116
+      },
+      "bst": 590,
+      "stats": {
+        "hp": 290,
+        "atk": 359,
+        "def": 216,
+        "spa": 248,
+        "spd": 156,
+        "spe": 364
+      },
+      "moves": [
+        {
+          "id": "brickbreak",
+          "name": "Brick Break",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "drainpunch",
+          "name": "Drain Punch",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "spiritbreak",
+          "name": "Spirit Break",
+          "type": "Fairy",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "kilowattrel",
+      "species": "Kilowattrel",
+      "speciesId": "kilowattrel",
+      "types": [
+        "Electric",
+        "Flying"
+      ],
+      "item": {
+        "id": "choicescarf",
+        "name": "Choice Scarf"
+      },
+      "ability": {
+        "id": "windpower",
+        "name": "Wind Power"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 70,
+        "atk": 70,
+        "def": 60,
+        "spa": 105,
+        "spd": 60,
+        "spe": 125
+      },
+      "bst": 490,
+      "stats": {
+        "hp": 282,
+        "atk": 158,
+        "def": 156,
+        "spa": 309,
+        "spd": 156,
+        "spe": 383
+      },
+      "moves": [
+        {
+          "id": "thunderbolt",
+          "name": "Thunderbolt",
+          "type": "Electric",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "discharge",
+          "name": "Discharge",
+          "type": "Electric",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "voltswitch",
+          "name": "Volt Switch",
+          "type": "Electric",
+          "category": "Special",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "hurricane",
+          "name": "Hurricane",
+          "type": "Flying",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 70,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "kingambit",
+      "species": "Kingambit",
+      "speciesId": "kingambit",
+      "types": [
+        "Dark",
+        "Steel"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "supremeoverlord",
+        "name": "Supreme Overlord"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 100,
+        "atk": 135,
+        "def": 120,
+        "spa": 60,
+        "spd": 85,
+        "spe": 50
+      },
+      "bst": 550,
+      "stats": {
+        "hp": 404,
+        "atk": 369,
+        "def": 304,
+        "spa": 140,
+        "spd": 206,
+        "spe": 136
+      },
+      "moves": [
+        {
+          "id": "kowtowcleave",
+          "name": "Kowtow Cleave",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": true,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "suckerpunch",
+          "name": "Sucker Punch",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 1
+        },
+        {
+          "id": "ironhead",
+          "name": "Iron Head",
+          "type": "Steel",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "support",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "klawf",
+      "species": "Klawf",
+      "speciesId": "klawf",
+      "types": [
+        "Rock"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "regenerator",
+        "name": "Regenerator"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 70,
+        "atk": 100,
+        "def": 115,
+        "spa": 35,
+        "spd": 55,
+        "spe": 75
+      },
+      "bst": 450,
+      "stats": {
+        "hp": 282,
+        "atk": 328,
+        "def": 266,
+        "spa": 95,
+        "spd": 146,
+        "spe": 249
+      },
+      "moves": [
+        {
+          "id": "rockslide",
+          "name": "Rock Slide",
+          "type": "Rock",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "smackdown",
+          "name": "Smack Down",
+          "type": "Rock",
+          "category": "Physical",
+          "power": 50,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "bodyslam",
+          "name": "Body Slam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "koraidon",
+      "species": "Koraidon",
+      "speciesId": "koraidon",
+      "types": [
+        "Fighting",
+        "Dragon"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "orichalcumpulse",
+        "name": "Orichalcum Pulse"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 100,
+        "atk": 135,
+        "def": 115,
+        "spa": 85,
+        "spd": 100,
+        "spe": 135
+      },
+      "bst": 670,
+      "stats": {
+        "hp": 342,
+        "atk": 369,
+        "def": 266,
+        "spa": 185,
+        "spd": 236,
+        "spe": 405
+      },
+      "moves": [
+        {
+          "id": "collisioncourse",
+          "name": "Collision Course",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "bodypress",
+          "name": "Body Press",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "dragonclaw",
+          "name": "Dragon Claw",
+          "type": "Dragon",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "lokix",
+      "species": "Lokix",
+      "speciesId": "lokix",
+      "types": [
+        "Bug",
+        "Dark"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "swarm",
+        "name": "Swarm"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 71,
+        "atk": 102,
+        "def": 78,
+        "spa": 52,
+        "spd": 55,
+        "spe": 92
+      },
+      "bst": 450,
+      "stats": {
+        "hp": 284,
+        "atk": 303,
+        "def": 192,
+        "spa": 126,
+        "spd": 146,
+        "spe": 311
+      },
+      "moves": [
+        {
+          "id": "suckerpunch",
+          "name": "Sucker Punch",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 1
+        },
+        {
+          "id": "leechlife",
+          "name": "Leech Life",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "lunge",
+          "name": "Lunge",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "mabosstiff",
+      "species": "Mabosstiff",
+      "speciesId": "mabosstiff",
+      "types": [
+        "Dark"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "intimidate",
+        "name": "Intimidate"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 80,
+        "atk": 120,
+        "def": 90,
+        "spa": 60,
+        "spd": 70,
+        "spe": 85
+      },
+      "bst": 505,
+      "stats": {
+        "hp": 302,
+        "atk": 339,
+        "def": 216,
+        "spa": 140,
+        "spd": 176,
+        "spe": 295
+      },
+      "moves": [
+        {
+          "id": "jawlock",
+          "name": "Jaw Lock",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "lashout",
+          "name": "Lash Out",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "honeclaws",
+          "name": "Hone Claws",
+          "type": "Dark",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "maushold",
+      "species": "Maushold",
+      "speciesId": "maushold",
+      "types": [
+        "Normal"
+      ],
+      "item": {
+        "id": "choicescarf",
+        "name": "Choice Scarf"
+      },
+      "ability": {
+        "id": "technician",
+        "name": "Technician"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 74,
+        "atk": 75,
+        "def": 70,
+        "spa": 65,
+        "spd": 75,
+        "spe": 111
+      },
+      "bst": 470,
+      "stats": {
+        "hp": 290,
+        "atk": 249,
+        "def": 176,
+        "spa": 149,
+        "spd": 186,
+        "spe": 353
+      },
+      "moves": [
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "facade",
+          "name": "Facade",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "takedown",
+          "name": "Take Down",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 85,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "crunch",
+          "name": "Crunch",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "meowscarada",
+      "species": "Meowscarada",
+      "speciesId": "meowscarada",
+      "types": [
+        "Grass",
+        "Dark"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "protean",
+        "name": "Protean"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 76,
+        "atk": 110,
+        "def": 70,
+        "spa": 81,
+        "spd": 70,
+        "spe": 123
+      },
+      "bst": 530,
+      "stats": {
+        "hp": 294,
+        "atk": 319,
+        "def": 176,
+        "spa": 178,
+        "spd": 176,
+        "spe": 379
+      },
+      "moves": [
+        {
+          "id": "petalblizzard",
+          "name": "Petal Blizzard",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "suckerpunch",
+          "name": "Sucker Punch",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 1
+        },
+        {
+          "id": "seedbomb",
+          "name": "Seed Bomb",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "honeclaws",
+          "name": "Hone Claws",
+          "type": "Dark",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "miraidon",
+      "species": "Miraidon",
+      "speciesId": "miraidon",
+      "types": [
+        "Electric",
+        "Dragon"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "hadronengine",
+        "name": "Hadron Engine"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 100,
+        "atk": 85,
+        "def": 100,
+        "spa": 135,
+        "spd": 115,
+        "spe": 135
+      },
+      "bst": 670,
+      "stats": {
+        "hp": 342,
+        "atk": 185,
+        "def": 236,
+        "spa": 369,
+        "spd": 266,
+        "spe": 405
+      },
+      "moves": [
+        {
+          "id": "electrodrift",
+          "name": "Electro Drift",
+          "type": "Electric",
+          "category": "Special",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "thunderbolt",
+          "name": "Thunderbolt",
+          "type": "Electric",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "dragonpulse",
+          "name": "Dragon Pulse",
+          "type": "Dragon",
+          "category": "Special",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "calmmind",
+          "name": "Calm Mind",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "munkidori",
+      "species": "Munkidori",
+      "speciesId": "munkidori",
+      "types": [
+        "Poison",
+        "Psychic"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "toxicchain",
+        "name": "Toxic Chain"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 88,
+        "atk": 75,
+        "def": 66,
+        "spa": 130,
+        "spd": 90,
+        "spe": 106
+      },
+      "bst": 555,
+      "stats": {
+        "hp": 318,
+        "atk": 167,
+        "def": 168,
+        "spa": 359,
+        "spd": 216,
+        "spe": 342
+      },
+      "moves": [
+        {
+          "id": "sludgewave",
+          "name": "Sludge Wave",
+          "type": "Poison",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "psychic",
+          "name": "Psychic",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "sludgebomb",
+          "name": "Sludge Bomb",
+          "type": "Poison",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "nastyplot",
+          "name": "Nasty Plot",
+          "type": "Dark",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "ogerpon",
+      "species": "Ogerpon",
+      "speciesId": "ogerpon",
+      "types": [
+        "Grass"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "defiant",
+        "name": "Defiant"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 80,
+        "atk": 120,
+        "def": 84,
+        "spa": 60,
+        "spd": 96,
+        "spe": 110
+      },
+      "bst": 550,
+      "stats": {
+        "hp": 302,
+        "atk": 339,
+        "def": 204,
+        "spa": 140,
+        "spd": 228,
+        "spe": 350
+      },
+      "moves": [
+        {
+          "id": "woodhammer",
+          "name": "Wood Hammer",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "powerwhip",
+          "name": "Power Whip",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 85,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "ivycudgel",
+          "name": "Ivy Cudgel",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "ogerpon-cornerstone",
+      "species": "Ogerpon-Cornerstone",
+      "speciesId": "ogerponcornerstone",
+      "types": [
+        "Grass",
+        "Rock"
+      ],
+      "item": {
+        "id": "cornerstonemask",
+        "name": "Cornerstone Mask"
+      },
+      "ability": {
+        "id": "sturdy",
+        "name": "Sturdy"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 80,
+        "atk": 120,
+        "def": 84,
+        "spa": 60,
+        "spd": 96,
+        "spe": 110
+      },
+      "bst": 550,
+      "stats": {
+        "hp": 302,
+        "atk": 339,
+        "def": 204,
+        "spa": 140,
+        "spd": 228,
+        "spe": 350
+      },
+      "moves": [
+        {
+          "id": "woodhammer",
+          "name": "Wood Hammer",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "powerwhip",
+          "name": "Power Whip",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 85,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "ivycudgel",
+          "name": "Ivy Cudgel",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "ogerpon-hearthflame",
+      "species": "Ogerpon-Hearthflame",
+      "speciesId": "ogerponhearthflame",
+      "types": [
+        "Grass",
+        "Fire"
+      ],
+      "item": {
+        "id": "hearthflamemask",
+        "name": "Hearthflame Mask"
+      },
+      "ability": {
+        "id": "moldbreaker",
+        "name": "Mold Breaker"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 80,
+        "atk": 120,
+        "def": 84,
+        "spa": 60,
+        "spd": 96,
+        "spe": 110
+      },
+      "bst": 550,
+      "stats": {
+        "hp": 302,
+        "atk": 339,
+        "def": 204,
+        "spa": 140,
+        "spd": 228,
+        "spe": 350
+      },
+      "moves": [
+        {
+          "id": "woodhammer",
+          "name": "Wood Hammer",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "powerwhip",
+          "name": "Power Whip",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 85,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "ivycudgel",
+          "name": "Ivy Cudgel",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "ogerpon-wellspring",
+      "species": "Ogerpon-Wellspring",
+      "speciesId": "ogerponwellspring",
+      "types": [
+        "Grass",
+        "Water"
+      ],
+      "item": {
+        "id": "wellspringmask",
+        "name": "Wellspring Mask"
+      },
+      "ability": {
+        "id": "waterabsorb",
+        "name": "Water Absorb"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 80,
+        "atk": 120,
+        "def": 84,
+        "spa": 60,
+        "spd": 96,
+        "spe": 110
+      },
+      "bst": 550,
+      "stats": {
+        "hp": 302,
+        "atk": 339,
+        "def": 204,
+        "spa": 140,
+        "spd": 228,
+        "spe": 350
+      },
+      "moves": [
+        {
+          "id": "woodhammer",
+          "name": "Wood Hammer",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "powerwhip",
+          "name": "Power Whip",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 85,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "ivycudgel",
+          "name": "Ivy Cudgel",
+          "type": "Grass",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "oinkologne",
+      "species": "Oinkologne",
+      "speciesId": "oinkologne",
+      "types": [
+        "Normal"
+      ],
+      "item": {
+        "id": "choiceband",
+        "name": "Choice Band"
+      },
+      "ability": {
+        "id": "lingeringaroma",
+        "name": "Lingering Aroma"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 110,
+        "atk": 100,
+        "def": 75,
+        "spa": 59,
+        "spd": 80,
+        "spe": 65
+      },
+      "bst": 489,
+      "stats": {
+        "hp": 362,
+        "atk": 328,
+        "def": 186,
+        "spa": 138,
+        "spd": 196,
+        "spe": 229
+      },
+      "moves": [
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "bodyslam",
+          "name": "Body Slam",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "facade",
+          "name": "Facade",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "headbutt",
+          "name": "Headbutt",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "okidogi",
+      "species": "Okidogi",
+      "speciesId": "okidogi",
+      "types": [
+        "Poison",
+        "Fighting"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "guarddog",
+        "name": "Guard Dog"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 88,
+        "atk": 128,
+        "def": 115,
+        "spa": 58,
+        "spd": 86,
+        "spe": 80
+      },
+      "bst": 555,
+      "stats": {
+        "hp": 318,
+        "atk": 355,
+        "def": 266,
+        "spa": 136,
+        "spd": 208,
+        "spe": 284
+      },
+      "moves": [
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "gunkshot",
+          "name": "Gunk Shot",
+          "type": "Poison",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "bodypress",
+          "name": "Body Press",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bulkup",
+          "name": "Bulk Up",
+          "type": "Fighting",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "orthworm",
+      "species": "Orthworm",
+      "speciesId": "orthworm",
+      "types": [
+        "Steel"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "eartheater",
+        "name": "Earth Eater"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 70,
+        "atk": 85,
+        "def": 145,
+        "spa": 60,
+        "spd": 55,
+        "spe": 65
+      },
+      "bst": 480,
+      "stats": {
+        "hp": 282,
+        "atk": 295,
+        "def": 326,
+        "spa": 140,
+        "spd": 146,
+        "spe": 229
+      },
+      "moves": [
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "earthquake",
+          "name": "Earthquake",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "irontail",
+          "name": "Iron Tail",
+          "type": "Steel",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 75,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "coil",
+          "name": "Coil",
+          "type": "Poison",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "palafin",
+      "species": "Palafin",
+      "speciesId": "palafin",
+      "types": [
+        "Water"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "zerotohero",
+        "name": "Zero to Hero"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 100,
+        "atk": 70,
+        "def": 72,
+        "spa": 53,
+        "spd": 62,
+        "spe": 100
+      },
+      "bst": 457,
+      "stats": {
+        "hp": 342,
+        "atk": 239,
+        "def": 180,
+        "spa": 127,
+        "spd": 160,
+        "spe": 328
+      },
+      "moves": [
+        {
+          "id": "liquidation",
+          "name": "Liquidation",
+          "type": "Water",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "closecombat",
+          "name": "Close Combat",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "waterfall",
+          "name": "Waterfall",
+          "type": "Water",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "bulkup",
+          "name": "Bulk Up",
+          "type": "Fighting",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "pawmot",
+      "species": "Pawmot",
+      "speciesId": "pawmot",
+      "types": [
+        "Electric",
+        "Fighting"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "voltabsorb",
+        "name": "Volt Absorb"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 70,
+        "atk": 115,
+        "def": 70,
+        "spa": 70,
+        "spd": 60,
+        "spe": 105
+      },
+      "bst": 490,
+      "stats": {
+        "hp": 282,
+        "atk": 329,
+        "def": 176,
+        "spa": 158,
+        "spd": 156,
+        "spe": 339
+      },
+      "moves": [
+        {
+          "id": "doubleshock",
+          "name": "Double Shock",
+          "type": "Electric",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "supercellslam",
+          "name": "Supercell Slam",
+          "type": "Electric",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 95,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "wildcharge",
+          "name": "Wild Charge",
+          "type": "Electric",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "bulkup",
+          "name": "Bulk Up",
+          "type": "Fighting",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "pecharunt",
+      "species": "Pecharunt",
+      "speciesId": "pecharunt",
+      "types": [
+        "Poison",
+        "Ghost"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "poisonpuppeteer",
+        "name": "Poison Puppeteer"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 88,
+        "atk": 88,
+        "def": 160,
+        "spa": 88,
+        "spd": 88,
+        "spe": 88
+      },
+      "bst": 600,
+      "stats": {
+        "hp": 318,
+        "atk": 190,
+        "def": 356,
+        "spa": 275,
+        "spd": 212,
+        "spe": 302
+      },
+      "moves": [
+        {
+          "id": "sludgewave",
+          "name": "Sludge Wave",
+          "type": "Poison",
+          "category": "Special",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "sludgebomb",
+          "name": "Sludge Bomb",
+          "type": "Poison",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "shadowball",
+          "name": "Shadow Ball",
+          "type": "Ghost",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "nastyplot",
+          "name": "Nasty Plot",
+          "type": "Dark",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "quaquaval",
+      "species": "Quaquaval",
+      "speciesId": "quaquaval",
+      "types": [
+        "Water",
+        "Fighting"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "torrent",
+        "name": "Torrent"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 85,
+        "atk": 120,
+        "def": 80,
+        "spa": 85,
+        "spd": 75,
+        "spe": 85
+      },
+      "bst": 530,
+      "stats": {
+        "hp": 312,
+        "atk": 339,
+        "def": 196,
+        "spa": 185,
+        "spd": 186,
+        "spe": 295
+      },
+      "moves": [
+        {
+          "id": "wavecrash",
+          "name": "Wave Crash",
+          "type": "Water",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "liquidation",
+          "name": "Liquidation",
+          "type": "Water",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "aquastep",
+          "name": "Aqua Step",
+          "type": "Water",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "rabsca",
+      "species": "Rabsca",
+      "speciesId": "rabsca",
+      "types": [
+        "Bug",
+        "Psychic"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "synchronize",
+        "name": "Synchronize"
+      },
+      "nature": "Bold",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 0,
+        "def": 252,
+        "spa": 4,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 75,
+        "atk": 50,
+        "def": 85,
+        "spa": 115,
+        "spd": 100,
+        "spe": 45
+      },
+      "bst": 470,
+      "stats": {
+        "hp": 354,
+        "atk": 122,
+        "def": 295,
+        "spa": 267,
+        "spd": 236,
+        "spe": 126
+      },
+      "moves": [
+        {
+          "id": "bugbuzz",
+          "name": "Bug Buzz",
+          "type": "Bug",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "psychic",
+          "name": "Psychic",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "expandingforce",
+          "name": "Expanding Force",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "calmmind",
+          "name": "Calm Mind",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "support",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "raging-bolt",
+      "species": "Raging Bolt",
+      "speciesId": "ragingbolt",
+      "types": [
+        "Electric",
+        "Dragon"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "protosynthesis",
+        "name": "Protosynthesis"
+      },
+      "nature": "Modest",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 125,
+        "atk": 73,
+        "def": 91,
+        "spa": 137,
+        "spd": 89,
+        "spe": 75
+      },
+      "bst": 590,
+      "stats": {
+        "hp": 392,
+        "atk": 163,
+        "def": 218,
+        "spa": 410,
+        "spd": 214,
+        "spe": 249
+      },
+      "moves": [
+        {
+          "id": "thunderbolt",
+          "name": "Thunderbolt",
+          "type": "Electric",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "dragonpulse",
+          "name": "Dragon Pulse",
+          "type": "Dragon",
+          "category": "Special",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "thunderclap",
+          "name": "Thunderclap",
+          "type": "Electric",
+          "category": "Special",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 1
+        },
+        {
+          "id": "calmmind",
+          "name": "Calm Mind",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "revavroom",
+      "species": "Revavroom",
+      "speciesId": "revavroom",
+      "types": [
+        "Steel",
+        "Poison"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "overcoat",
+        "name": "Overcoat"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 80,
+        "atk": 119,
+        "def": 90,
+        "spa": 54,
+        "spd": 67,
+        "spe": 90
+      },
+      "bst": 500,
+      "stats": {
+        "hp": 302,
+        "atk": 337,
+        "def": 216,
+        "spa": 129,
+        "spd": 170,
+        "spe": 306
+      },
+      "moves": [
+        {
+          "id": "spinout",
+          "name": "Spin Out",
+          "type": "Steel",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "ironhead",
+          "name": "Iron Head",
+          "type": "Steel",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "poisonjab",
+          "name": "Poison Jab",
+          "type": "Poison",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "shiftgear",
+          "name": "Shift Gear",
+          "type": "Steel",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "roaring-moon",
+      "species": "Roaring Moon",
+      "speciesId": "roaringmoon",
+      "types": [
+        "Dragon",
+        "Dark"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "protosynthesis",
+        "name": "Protosynthesis"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 105,
+        "atk": 139,
+        "def": 71,
+        "spa": 55,
+        "spd": 101,
+        "spe": 119
+      },
+      "bst": 590,
+      "stats": {
+        "hp": 352,
+        "atk": 377,
+        "def": 178,
+        "spa": 131,
+        "spd": 238,
+        "spe": 370
+      },
+      "moves": [
+        {
+          "id": "dragonclaw",
+          "name": "Dragon Claw",
+          "type": "Dragon",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "jawlock",
+          "name": "Jaw Lock",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "throatchop",
+          "name": "Throat Chop",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "dragondance",
+          "name": "Dragon Dance",
+          "type": "Dragon",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "sandy-shocks",
+      "species": "Sandy Shocks",
+      "speciesId": "sandyshocks",
+      "types": [
+        "Electric",
+        "Ground"
+      ],
+      "item": {
+        "id": "choicespecs",
+        "name": "Choice Specs"
+      },
+      "ability": {
+        "id": "protosynthesis",
+        "name": "Protosynthesis"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 85,
+        "atk": 81,
+        "def": 97,
+        "spa": 121,
+        "spd": 85,
+        "spe": 101
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 312,
+        "atk": 178,
+        "def": 230,
+        "spa": 341,
+        "spd": 206,
+        "spe": 331
+      },
+      "moves": [
+        {
+          "id": "earthpower",
+          "name": "Earth Power",
+          "type": "Ground",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "thunderbolt",
+          "name": "Thunderbolt",
+          "type": "Electric",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "discharge",
+          "name": "Discharge",
+          "type": "Electric",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "zapcannon",
+          "name": "Zap Cannon",
+          "type": "Electric",
+          "category": "Special",
+          "power": 120,
+          "accuracy": 50,
+          "pp": 8,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "scovillain",
+      "species": "Scovillain",
+      "speciesId": "scovillain",
+      "types": [
+        "Grass",
+        "Fire"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "chlorophyll",
+        "name": "Chlorophyll"
+      },
+      "nature": "Modest",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 65,
+        "atk": 108,
+        "def": 65,
+        "spa": 108,
+        "spd": 65,
+        "spe": 75
+      },
+      "bst": 486,
+      "stats": {
+        "hp": 272,
+        "atk": 226,
+        "def": 166,
+        "spa": 346,
+        "spd": 166,
+        "spe": 249
+      },
+      "moves": [
+        {
+          "id": "overheat",
+          "name": "Overheat",
+          "type": "Fire",
+          "category": "Special",
+          "power": 130,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "energyball",
+          "name": "Energy Ball",
+          "type": "Grass",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "growth",
+          "name": "Growth",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "scream-tail",
+      "species": "Scream Tail",
+      "speciesId": "screamtail",
+      "types": [
+        "Fairy",
+        "Psychic"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "protosynthesis",
+        "name": "Protosynthesis"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 115,
+        "atk": 65,
+        "def": 99,
+        "spa": 65,
+        "spd": 115,
+        "spe": 111
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 372,
+        "atk": 149,
+        "def": 234,
+        "spa": 229,
+        "spd": 266,
+        "spe": 353
+      },
+      "moves": [
+        {
+          "id": "mistyexplosion",
+          "name": "Misty Explosion",
+          "type": "Fairy",
+          "category": "Special",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "psychic",
+          "name": "Psychic",
+          "type": "Psychic",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "dazzlinggleam",
+          "name": "Dazzling Gleam",
+          "type": "Fairy",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "calmmind",
+          "name": "Calm Mind",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "sinistcha",
+      "species": "Sinistcha",
+      "speciesId": "sinistcha",
+      "types": [
+        "Grass",
+        "Ghost"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "hospitality",
+        "name": "Hospitality"
+      },
+      "nature": "Modest",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 71,
+        "atk": 60,
+        "def": 106,
+        "spa": 121,
+        "spd": 80,
+        "spe": 70
+      },
+      "bst": 508,
+      "stats": {
+        "hp": 284,
+        "atk": 140,
+        "def": 248,
+        "spa": 375,
+        "spd": 196,
+        "spe": 239
+      },
+      "moves": [
+        {
+          "id": "energyball",
+          "name": "Energy Ball",
+          "type": "Grass",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "shadowball",
+          "name": "Shadow Ball",
+          "type": "Ghost",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "gigadrain",
+          "name": "Giga Drain",
+          "type": "Grass",
+          "category": "Special",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "nastyplot",
+          "name": "Nasty Plot",
+          "type": "Dark",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "skeledirge",
+      "species": "Skeledirge",
+      "speciesId": "skeledirge",
+      "types": [
+        "Fire",
+        "Ghost"
+      ],
+      "item": {
+        "id": "choicespecs",
+        "name": "Choice Specs"
+      },
+      "ability": {
+        "id": "blaze",
+        "name": "Blaze"
+      },
+      "nature": "Modest",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 104,
+        "atk": 75,
+        "def": 100,
+        "spa": 110,
+        "spd": 75,
+        "spe": 66
+      },
+      "bst": 530,
+      "stats": {
+        "hp": 350,
+        "atk": 167,
+        "def": 236,
+        "spa": 350,
+        "spd": 186,
+        "spe": 231
+      },
+      "moves": [
+        {
+          "id": "torchsong",
+          "name": "Torch Song",
+          "type": "Fire",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "overheat",
+          "name": "Overheat",
+          "type": "Fire",
+          "category": "Special",
+          "power": 130,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "fireblast",
+          "name": "Fire Blast",
+          "type": "Fire",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 85,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "flamethrower",
+          "name": "Flamethrower",
+          "type": "Fire",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "slither-wing",
+      "species": "Slither Wing",
+      "speciesId": "slitherwing",
+      "types": [
+        "Bug",
+        "Fighting"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "protosynthesis",
+        "name": "Protosynthesis"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 85,
+        "atk": 135,
+        "def": 79,
+        "spa": 85,
+        "spd": 105,
+        "spe": 81
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 312,
+        "atk": 369,
+        "def": 194,
+        "spa": 185,
+        "spd": 246,
+        "spe": 287
+      },
+      "moves": [
+        {
+          "id": "superpower",
+          "name": "Superpower",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "firstimpression",
+          "name": "First Impression",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 2
+        },
+        {
+          "id": "bodypress",
+          "name": "Body Press",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bulkup",
+          "name": "Bulk Up",
+          "type": "Fighting",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "spidops",
+      "species": "Spidops",
+      "speciesId": "spidops",
+      "types": [
+        "Bug"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "insomnia",
+        "name": "Insomnia"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 60,
+        "atk": 79,
+        "def": 92,
+        "spa": 52,
+        "spd": 86,
+        "spe": 35
+      },
+      "bst": 404,
+      "stats": {
+        "hp": 324,
+        "atk": 257,
+        "def": 243,
+        "spa": 126,
+        "spd": 208,
+        "spe": 106
+      },
+      "moves": [
+        {
+          "id": "firstimpression",
+          "name": "First Impression",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 2
+        },
+        {
+          "id": "leechlife",
+          "name": "Leech Life",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "lunge",
+          "name": "Lunge",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "xscissor",
+          "name": "X-Scissor",
+          "type": "Bug",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "support",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "squawkabilly",
+      "species": "Squawkabilly",
+      "speciesId": "squawkabilly",
+      "types": [
+        "Normal",
+        "Flying"
+      ],
+      "item": {
+        "id": "choiceband",
+        "name": "Choice Band"
+      },
+      "ability": {
+        "id": "intimidate",
+        "name": "Intimidate"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 82,
+        "atk": 96,
+        "def": 51,
+        "spa": 45,
+        "spd": 51,
+        "spe": 92
+      },
+      "bst": 417,
+      "stats": {
+        "hp": 306,
+        "atk": 291,
+        "def": 138,
+        "spa": 113,
+        "spd": 138,
+        "spe": 311
+      },
+      "moves": [
+        {
+          "id": "bravebird",
+          "name": "Brave Bird",
+          "type": "Flying",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "facade",
+          "name": "Facade",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 0
+        },
+        {
+          "id": "takedown",
+          "name": "Take Down",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 85,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "tatsugiri",
+      "species": "Tatsugiri",
+      "speciesId": "tatsugiri",
+      "types": [
+        "Dragon",
+        "Water"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "commander",
+        "name": "Commander"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 68,
+        "atk": 50,
+        "def": 60,
+        "spa": 120,
+        "spd": 95,
+        "spe": 82
+      },
+      "bst": 475,
+      "stats": {
+        "hp": 278,
+        "atk": 122,
+        "def": 156,
+        "spa": 339,
+        "spd": 226,
+        "spe": 289
+      },
+      "moves": [
+        {
+          "id": "hydropump",
+          "name": "Hydro Pump",
+          "type": "Water",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "surf",
+          "name": "Surf",
+          "type": "Water",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "dragonpulse",
+          "name": "Dragon Pulse",
+          "type": "Dragon",
+          "category": "Special",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "nastyplot",
+          "name": "Nasty Plot",
+          "type": "Dark",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "tauros-paldea-aqua",
+      "species": "Tauros-Paldea-Aqua",
+      "speciesId": "taurospaldeaaqua",
+      "types": [
+        "Fighting",
+        "Water"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "intimidate",
+        "name": "Intimidate"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 75,
+        "atk": 110,
+        "def": 105,
+        "spa": 30,
+        "spd": 70,
+        "spe": 100
+      },
+      "bst": 490,
+      "stats": {
+        "hp": 292,
+        "atk": 319,
+        "def": 246,
+        "spa": 86,
+        "spd": 176,
+        "spe": 328
+      },
+      "moves": [
+        {
+          "id": "wavecrash",
+          "name": "Wave Crash",
+          "type": "Water",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "liquidation",
+          "name": "Liquidation",
+          "type": "Water",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bodypress",
+          "name": "Body Press",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bulkup",
+          "name": "Bulk Up",
+          "type": "Fighting",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "tauros-paldea-blaze",
+      "species": "Tauros-Paldea-Blaze",
+      "speciesId": "taurospaldeablaze",
+      "types": [
+        "Fighting",
+        "Fire"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "intimidate",
+        "name": "Intimidate"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 75,
+        "atk": 110,
+        "def": 105,
+        "spa": 30,
+        "spd": 70,
+        "spe": 100
+      },
+      "bst": 490,
+      "stats": {
+        "hp": 292,
+        "atk": 319,
+        "def": 246,
+        "spa": 86,
+        "spd": 176,
+        "spe": 328
+      },
+      "moves": [
+        {
+          "id": "flareblitz",
+          "name": "Flare Blitz",
+          "type": "Fire",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "bodypress",
+          "name": "Body Press",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "bulkup",
+          "name": "Bulk Up",
+          "type": "Fighting",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "tauros-paldea-combat",
+      "species": "Tauros-Paldea-Combat",
+      "speciesId": "taurospaldeacombat",
+      "types": [
+        "Fighting"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "intimidate",
+        "name": "Intimidate"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 75,
+        "atk": 110,
+        "def": 105,
+        "spa": 30,
+        "spd": 70,
+        "spe": 100
+      },
+      "bst": 490,
+      "stats": {
+        "hp": 292,
+        "atk": 319,
+        "def": 246,
+        "spa": 86,
+        "spd": 176,
+        "spe": 328
+      },
+      "moves": [
+        {
+          "id": "bodypress",
+          "name": "Body Press",
+          "type": "Fighting",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "earthquake",
+          "name": "Earthquake",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "bulkup",
+          "name": "Bulk Up",
+          "type": "Fighting",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "terapagos",
+      "species": "Terapagos",
+      "speciesId": "terapagos",
+      "types": [
+        "Normal"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "terashift",
+        "name": "Tera Shift"
+      },
+      "nature": "Bold",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 0,
+        "def": 252,
+        "spa": 4,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 90,
+        "atk": 65,
+        "def": 85,
+        "spa": 65,
+        "spd": 85,
+        "spe": 60
+      },
+      "bst": 450,
+      "stats": {
+        "hp": 384,
+        "atk": 149,
+        "def": 295,
+        "spa": 167,
+        "spd": 206,
+        "spe": 156
+      },
+      "moves": [
+        {
+          "id": "bugbuzz",
+          "name": "Bug Buzz",
+          "type": "Bug",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "earthpower",
+          "name": "Earth Power",
+          "type": "Ground",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "energyball",
+          "name": "Energy Ball",
+          "type": "Grass",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "calmmind",
+          "name": "Calm Mind",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "support",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "ting-lu",
+      "species": "Ting-Lu",
+      "speciesId": "tinglu",
+      "types": [
+        "Dark",
+        "Ground"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "vesselofruin",
+        "name": "Vessel of Ruin"
+      },
+      "nature": "Impish",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "def": 4,
+        "spa": 0,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 155,
+        "atk": 110,
+        "def": 125,
+        "spa": 55,
+        "spd": 80,
+        "spe": 45
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 514,
+        "atk": 319,
+        "def": 315,
+        "spa": 131,
+        "spd": 196,
+        "spe": 126
+      },
+      "moves": [
+        {
+          "id": "earthquake",
+          "name": "Earthquake",
+          "type": "Ground",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "throatchop",
+          "name": "Throat Chop",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "lashout",
+          "name": "Lash Out",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "support",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "tinkaton",
+      "species": "Tinkaton",
+      "speciesId": "tinkaton",
+      "types": [
+        "Fairy",
+        "Steel"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "moldbreaker",
+        "name": "Mold Breaker"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 85,
+        "atk": 75,
+        "def": 77,
+        "spa": 70,
+        "spd": 105,
+        "spe": 94
+      },
+      "bst": 506,
+      "stats": {
+        "hp": 312,
+        "atk": 249,
+        "def": 190,
+        "spa": 158,
+        "spd": 246,
+        "spe": 315
+      },
+      "moves": [
+        {
+          "id": "playrough",
+          "name": "Play Rough",
+          "type": "Fairy",
+          "category": "Physical",
+          "power": 90,
+          "accuracy": 90,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "foulplay",
+          "name": "Foul Play",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "stoneedge",
+          "name": "Stone Edge",
+          "type": "Rock",
+          "category": "Physical",
+          "power": 100,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "swordsdance",
+          "name": "Swords Dance",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "toedscruel",
+      "species": "Toedscruel",
+      "speciesId": "toedscruel",
+      "types": [
+        "Ground",
+        "Grass"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "myceliummight",
+        "name": "Mycelium Might"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 80,
+        "atk": 70,
+        "def": 65,
+        "spa": 80,
+        "spd": 120,
+        "spe": 100
+      },
+      "bst": 515,
+      "stats": {
+        "hp": 302,
+        "atk": 158,
+        "def": 166,
+        "spa": 259,
+        "spd": 276,
+        "spe": 328
+      },
+      "moves": [
+        {
+          "id": "earthpower",
+          "name": "Earth Power",
+          "type": "Ground",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "energyball",
+          "name": "Energy Ball",
+          "type": "Grass",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "gigadrain",
+          "name": "Giga Drain",
+          "type": "Grass",
+          "category": "Special",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "growth",
+          "name": "Growth",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "ursaluna-bloodmoon",
+      "species": "Ursaluna-Bloodmoon",
+      "speciesId": "ursalunabloodmoon",
+      "types": [
+        "Ground",
+        "Normal"
+      ],
+      "item": {
+        "id": "leftovers",
+        "name": "Leftovers"
+      },
+      "ability": {
+        "id": "mindseye",
+        "name": "Mind's Eye"
+      },
+      "nature": "Bold",
+      "level": 100,
+      "evs": {
+        "hp": 252,
+        "atk": 0,
+        "def": 252,
+        "spa": 4,
+        "spd": 0,
+        "spe": 0
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 113,
+        "atk": 70,
+        "def": 120,
+        "spa": 135,
+        "spd": 65,
+        "spe": 52
+      },
+      "bst": 555,
+      "stats": {
+        "hp": 430,
+        "atk": 158,
+        "def": 372,
+        "spa": 307,
+        "spd": 166,
+        "spe": 140
+      },
+      "moves": [
+        {
+          "id": "earthpower",
+          "name": "Earth Power",
+          "type": "Ground",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "hypervoice",
+          "name": "Hyper Voice",
+          "type": "Normal",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "uproar",
+          "name": "Uproar",
+          "type": "Normal",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "calmmind",
+          "name": "Calm Mind",
+          "type": "Psychic",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "support",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "veluza",
+      "species": "Veluza",
+      "speciesId": "veluza",
+      "types": [
+        "Water",
+        "Psychic"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "sharpness",
+        "name": "Sharpness"
+      },
+      "nature": "Adamant",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 90,
+        "atk": 102,
+        "def": 73,
+        "spa": 78,
+        "spd": 65,
+        "spe": 70
+      },
+      "bst": 478,
+      "stats": {
+        "hp": 322,
+        "atk": 333,
+        "def": 182,
+        "spa": 172,
+        "spd": 166,
+        "spe": 239
+      },
+      "moves": [
+        {
+          "id": "psychicfangs",
+          "name": "Psychic Fangs",
+          "type": "Psychic",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "waterfall",
+          "name": "Waterfall",
+          "type": "Water",
+          "category": "Physical",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "doubleedge",
+          "name": "Double-Edge",
+          "type": "Normal",
+          "category": "Physical",
+          "power": 120,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "filletaway",
+          "name": "Fillet Away",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "walking-wake",
+      "species": "Walking Wake",
+      "speciesId": "walkingwake",
+      "types": [
+        "Water",
+        "Dragon"
+      ],
+      "item": {
+        "id": "choicescarf",
+        "name": "Choice Scarf"
+      },
+      "ability": {
+        "id": "protosynthesis",
+        "name": "Protosynthesis"
+      },
+      "nature": "Timid",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 99,
+        "atk": 83,
+        "def": 91,
+        "spa": 125,
+        "spd": 83,
+        "spe": 109
+      },
+      "bst": 590,
+      "stats": {
+        "hp": 340,
+        "atk": 181,
+        "def": 218,
+        "spa": 349,
+        "spd": 202,
+        "spe": 348
+      },
+      "moves": [
+        {
+          "id": "dracometeor",
+          "name": "Draco Meteor",
+          "type": "Dragon",
+          "category": "Special",
+          "power": 130,
+          "accuracy": 90,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "hydropump",
+          "name": "Hydro Pump",
+          "type": "Water",
+          "category": "Special",
+          "power": 110,
+          "accuracy": 80,
+          "pp": 8,
+          "priority": 0
+        },
+        {
+          "id": "surf",
+          "name": "Surf",
+          "type": "Water",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "dragonpulse",
+          "name": "Dragon Pulse",
+          "type": "Dragon",
+          "category": "Special",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "wo-chien",
+      "species": "Wo-Chien",
+      "speciesId": "wochien",
+      "types": [
+        "Dark",
+        "Grass"
+      ],
+      "item": {
+        "id": "lifeorb",
+        "name": "Life Orb"
+      },
+      "ability": {
+        "id": "tabletsofruin",
+        "name": "Tablets of Ruin"
+      },
+      "nature": "Modest",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 0,
+        "def": 0,
+        "spa": 252,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 85,
+        "atk": 85,
+        "def": 100,
+        "spa": 95,
+        "spd": 135,
+        "spe": 70
+      },
+      "bst": 570,
+      "stats": {
+        "hp": 312,
+        "atk": 185,
+        "def": 236,
+        "spa": 317,
+        "spd": 306,
+        "spe": 239
+      },
+      "moves": [
+        {
+          "id": "energyball",
+          "name": "Energy Ball",
+          "type": "Grass",
+          "category": "Special",
+          "power": 90,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "darkpulse",
+          "name": "Dark Pulse",
+          "type": "Dark",
+          "category": "Special",
+          "power": 80,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "gigadrain",
+          "name": "Giga Drain",
+          "type": "Grass",
+          "category": "Special",
+          "power": 75,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "growth",
+          "name": "Growth",
+          "type": "Normal",
+          "category": "Status",
+          "power": 0,
+          "accuracy": true,
+          "pp": 32,
+          "priority": 0
+        }
+      ],
+      "tags": [
+        "special",
+        "gen9"
+      ],
+      "weight": 1
+    },
+    {
+      "id": "wugtrio",
+      "species": "Wugtrio",
+      "speciesId": "wugtrio",
+      "types": [
+        "Water"
+      ],
+      "item": {
+        "id": "choicescarf",
+        "name": "Choice Scarf"
+      },
+      "ability": {
+        "id": "gooey",
+        "name": "Gooey"
+      },
+      "nature": "Jolly",
+      "level": 100,
+      "evs": {
+        "hp": 4,
+        "atk": 252,
+        "def": 0,
+        "spa": 0,
+        "spd": 0,
+        "spe": 252
+      },
+      "ivs": {
+        "hp": 31,
+        "atk": 31,
+        "def": 31,
+        "spa": 31,
+        "spd": 31,
+        "spe": 31
+      },
+      "baseStats": {
+        "hp": 35,
+        "atk": 100,
+        "def": 50,
+        "spa": 50,
+        "spd": 70,
+        "spe": 120
+      },
+      "bst": 425,
+      "stats": {
+        "hp": 212,
+        "atk": 299,
+        "def": 136,
+        "spa": 122,
+        "spd": 176,
+        "spe": 372
+      },
+      "moves": [
+        {
+          "id": "liquidation",
+          "name": "Liquidation",
+          "type": "Water",
+          "category": "Physical",
+          "power": 85,
+          "accuracy": 100,
+          "pp": 16,
+          "priority": 0
+        },
+        {
+          "id": "foulplay",
+          "name": "Foul Play",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 95,
+          "accuracy": 100,
+          "pp": 24,
+          "priority": 0
+        },
+        {
+          "id": "aquajet",
+          "name": "Aqua Jet",
+          "type": "Water",
+          "category": "Physical",
+          "power": 40,
+          "accuracy": 100,
+          "pp": 32,
+          "priority": 1
+        },
+        {
+          "id": "suckerpunch",
+          "name": "Sucker Punch",
+          "type": "Dark",
+          "category": "Physical",
+          "power": 70,
+          "accuracy": 100,
+          "pp": 8,
+          "priority": 1
+        }
+      ],
+      "tags": [
+        "physical",
+        "gen9"
+      ],
+      "weight": 1
+    }
+  ],
+  "hash": "1a0cc65ba4aa5a"
+}

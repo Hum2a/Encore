@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-brycen",
+  "version": 1,
+  "name": "Brycen's Edge",
+  "blurb": "A Gen 5 ice exhibition against Brycen: abilities, items, and hidden abilities where the pool uses them.",
+  "series": "throwback",
+  "tint": "#dceaf4",
+  "ruleset": "gen5",
+  "trainer": {
+    "id": "brycen",
+    "version": 1
+  },
+  "location": {
+    "id": "icirrus-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen5-unova",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-07-12",
+    "days": 1,
+    "slot": 8,
+    "of": 10
+  },
+  "hash": "08c1111b28f7aa"
+}

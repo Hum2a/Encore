@@ -16,7 +16,7 @@ import {
   getEntitlement,
   getStripeCustomerId,
   processBillingWebhook,
-  upsertSubscriptionFromStripe,
+  refreshStripeSubscription,
   writeStripeSubscription,
 } from '../services/billing.js';
 import {
@@ -86,7 +86,8 @@ billing.post('/checkout', requireDb, requireSession, rateLimitAuth, async (c) =>
   const session = await createAuth(c.env, c.get('db')).api.getSession({
     headers: c.req.raw.headers,
   });
-  if (!session?.user?.email) return c.json({ error: 'Sign in required' }, 401);
+  if (!session?.user?.email || session.user.id !== userId)
+    return c.json({ error: 'Sign in required' }, 401);
   try {
     const stripe = createStripe(c.env);
     publicOffer(await stripe.prices.retrieve(priceId));
@@ -104,7 +105,9 @@ billing.post('/checkout', requireDb, requireSession, rateLimitAuth, async (c) =>
       })) {
         if (!isEncoreSubscription(subscription, priceId)) continue;
         if (blocksNewCheckout(subscription.status)) {
-          await upsertSubscriptionFromStripe(c.get('db'), userId, subscription);
+          await refreshStripeSubscription(c.get('db'), userId, subscription.id, () =>
+            stripe.subscriptions.retrieve(subscription.id),
+          );
           return { existing: true as const };
         }
         // Even a cancelled trial counts as a previously used trial.
@@ -148,6 +151,10 @@ billing.post('/checkout/confirm', requireDb, requireSession, rateLimitAuth, asyn
     return c.json({ error: 'Billing unavailable' }, 404);
   const userId = c.get('userId');
   if (!userId) return c.json({ error: 'Sign in required' }, 401);
+  const identity = await createAuth(c.env, c.get('db')).api.getSession({
+    headers: c.req.raw.headers,
+  });
+  if (identity?.user?.id !== userId) return c.json({ error: 'Sign in required' }, 401);
   if (await isUserSoftDeleted(c.get('db'), userId))
     return c.json({ error: 'Account pending deletion' }, 403);
   const parsed = z
@@ -171,7 +178,9 @@ billing.post('/checkout/confirm', requireDb, requireSession, rateLimitAuth, asyn
       const sub = await stripe.subscriptions.retrieve(subId);
       if (!isEncoreSubscription(sub, c.env.STRIPE_PRICE_PREMIUM_MONTHLY?.trim()))
         return c.json({ error: 'Checkout not found' }, 404);
-      await upsertSubscriptionFromStripe(c.get('db'), userId, sub);
+      await refreshStripeSubscription(c.get('db'), userId, subId, () =>
+        stripe.subscriptions.retrieve(subId),
+      );
     }
     return c.json(await getEntitlement(c.get('db'), userId, c.env));
   } catch {
@@ -184,6 +193,10 @@ billing.post('/portal', requireDb, requireSession, rateLimitAuth, async (c) => {
     return c.json({ error: 'Billing unavailable' }, 404);
   const userId = c.get('userId');
   if (!userId) return c.json({ error: 'Sign in required' }, 401);
+  const identity = await createAuth(c.env, c.get('db')).api.getSession({
+    headers: c.req.raw.headers,
+  });
+  if (identity?.user?.id !== userId) return c.json({ error: 'Sign in required' }, 401);
   if (await isUserSoftDeleted(c.get('db'), userId))
     return c.json({ error: 'Account pending deletion' }, 403);
   const customerId = await getStripeCustomerId(c.get('db'), userId);

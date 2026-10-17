@@ -1,0 +1,17 @@
+{
+  "kind": "location",
+  "id": "stow-on-side-gym",
+  "version": 1,
+  "name": "Stow-on-Side Gym",
+  "blurb": "A mural cave on the Galar road, shared by the fighting and ghost exhibitions.",
+  "stage": "cave",
+  "palette": {
+    "sky": "#c4b8c8",
+    "horizon": "#5a4868",
+    "ground": "#e4dce6",
+    "accent": "#8870a0",
+    "ink": "#1a1420"
+  },
+  "overlays": [],
+  "hash": "1f1b060763e7b8"
+}

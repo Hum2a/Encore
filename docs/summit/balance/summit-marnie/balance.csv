@@ -1,0 +1,7 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-07-05,greedy,40,26,14,0,0.650,11.2,obstagoon hatterene urshifu-rapid-strike orbeetle arctozolt eldegoss
+2028-07-05,heuristic,40,9,31,0,0.225,13.7,obstagoon hatterene urshifu-rapid-strike orbeetle arctozolt eldegoss
+2028-07-10,greedy,40,5,35,0,0.125,12.0,dracovish polteageist grimmsnarl indeedee pincurchin falinks
+2028-07-10,heuristic,40,0,40,0,0.000,13.9,dracovish polteageist grimmsnarl indeedee pincurchin falinks
+2028-07-15,greedy,40,40,0,0,1.000,6.9,zamazenta orbeetle cinderace regidrago appletun hatterene
+2028-07-15,heuristic,40,40,0,0,1.000,10.5,zamazenta orbeetle cinderace regidrago appletun hatterene

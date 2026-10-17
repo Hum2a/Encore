@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-falkner",
+  "version": 1,
+  "name": "Falkner's Sky",
+  "blurb": "A Gen 2 flying exhibition against Falkner: split special stats, no abilities.",
+  "series": "throwback",
+  "tint": "#d4e4f2",
+  "ruleset": "gen2",
+  "trainer": {
+    "id": "falkner",
+    "version": 1
+  },
+  "location": {
+    "id": "violet-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen2-johto",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-04-12",
+    "days": 1,
+    "slot": 0,
+    "of": 8
+  },
+  "hash": "0dd8ff3d45a32d"
+}

@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-tateandliza",
+  "version": 1,
+  "name": "Twin Calm",
+  "blurb": "A Gen 3 psychic exhibition against Tate and Liza: abilities, items, and split special stats.",
+  "series": "throwback",
+  "tint": "#e6d8f0",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "tateandliza",
+    "version": 1
+  },
+  "location": {
+    "id": "mossdeep-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-expanded",
+    "version": 4
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-05-17",
+    "days": 1,
+    "slot": 6,
+    "of": 8
+  },
+  "hash": "1cfcc84ac683bf"
+}

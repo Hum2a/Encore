@@ -1,0 +1,41 @@
+{
+  "kind": "challenge",
+  "id": "summit-random",
+  "version": 3,
+  "name": "Red's Wildcard",
+  "blurb": "Weekly twist: Red leaves his usual team at home and brings six random Pokémon too.",
+  "series": "weekly-twist",
+  "tint": "#f6e3f0",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "red",
+    "version": 1
+  },
+  "location": {
+    "id": "mt-silver",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-classic",
+    "version": 3
+  },
+  "teamStrategy": {
+    "kind": "random-n",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [
+    {
+      "kind": "randomFoe"
+    }
+  ],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-02-15",
+    "days": 7,
+    "slot": 3,
+    "of": 5
+  },
+  "hash": "0c20caad29b43a"
+}

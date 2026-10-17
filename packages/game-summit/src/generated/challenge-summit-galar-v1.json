@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-galar",
+  "version": 1,
+  "name": "Galar League",
+  "blurb": "Gen 8 rules against Leon: every fully evolved Galar Pokémon can appear.",
+  "series": "throwback",
+  "tint": "#e8dcc8",
+  "ruleset": "gen8",
+  "trainer": {
+    "id": "leon-galar",
+    "version": 1
+  },
+  "location": {
+    "id": "wyndon-stadium",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen8-galar",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "weekly",
+    "from": "2027-07-07",
+    "weekdays": [
+      3
+    ]
+  },
+  "hash": "15077ee1b27d9b"
+}

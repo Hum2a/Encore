@@ -1,0 +1,35 @@
+Blastoise
+- Surf
+- Blizzard
+- Earthquake
+- Body Slam
+
+Vaporeon
+- Surf
+- Blizzard
+- Rest
+- Body Slam
+
+Lapras
+- Blizzard
+- Thunderbolt
+- Confuse Ray
+- Surf
+
+Tentacruel
+- Surf
+- Blizzard
+- Swords Dance
+- Hyper Beam
+
+Gyarados
+- Hyper Beam
+- Thunderbolt
+- Blizzard
+- Body Slam
+
+Starmie
+- Psychic
+- Blizzard
+- Thunder Wave
+- Recover

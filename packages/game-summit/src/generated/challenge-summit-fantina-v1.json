@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-fantina",
+  "version": 1,
+  "name": "Fantina's Step",
+  "blurb": "A Gen 4 ghost exhibition against Fantina: each move is physical or special on its own.",
+  "series": "throwback",
+  "tint": "#e6d8f0",
+  "ruleset": "gen4",
+  "trainer": {
+    "id": "fantina",
+    "version": 1
+  },
+  "location": {
+    "id": "hearthome-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen4-sinnoh",
+    "version": 4
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-06-14",
+    "days": 1,
+    "slot": 4,
+    "of": 8
+  },
+  "hash": "1129148323a833"
+}

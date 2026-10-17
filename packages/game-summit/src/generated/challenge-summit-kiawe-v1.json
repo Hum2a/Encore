@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-kiawe",
+  "version": 1,
+  "name": "Kiawe's Wela",
+  "blurb": "A Gen 7 fire exhibition against Kiawe: Z-moves are not used.",
+  "series": "throwback",
+  "tint": "#f8d8cc",
+  "ruleset": "gen7",
+  "trainer": {
+    "id": "kiawe",
+    "version": 1
+  },
+  "location": {
+    "id": "wela-trial",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen7-alola",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-09-06",
+    "days": 1,
+    "slot": 3,
+    "of": 11
+  },
+  "hash": "175eee08536c0d"
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "location",
+  "id": "saffron-gym",
+  "version": 1,
+  "name": "Saffron Gym",
+  "blurb": "A quiet room where Special, not muscle, decides the fight.",
+  "stage": "arena",
+  "palette": {
+    "sky": "#3d3350",
+    "horizon": "#6a5878",
+    "ground": "#e4d8c8",
+    "accent": "#c45a7a",
+    "ink": "#1c1420"
+  },
+  "overlays": [],
+  "hash": "1337514e4ab5ad"
+}

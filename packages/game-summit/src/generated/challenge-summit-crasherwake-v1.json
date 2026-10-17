@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-crasherwake",
+  "version": 1,
+  "name": "Wake's Flood",
+  "blurb": "A Gen 4 water exhibition against Crasher Wake: each move is physical or special on its own.",
+  "series": "throwback",
+  "tint": "#d4eaf4",
+  "ruleset": "gen4",
+  "trainer": {
+    "id": "crasherwake",
+    "version": 1
+  },
+  "location": {
+    "id": "pastoria-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen4-sinnoh",
+    "version": 4
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-06-14",
+    "days": 1,
+    "slot": 3,
+    "of": 8
+  },
+  "hash": "09e48537850691"
+}

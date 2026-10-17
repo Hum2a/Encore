@@ -1,0 +1,53 @@
+Drednaw @ Life Orb
+Ability: Strong Jaw
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Liquidation
+- Stone Edge
+- Superpower
+- Swords Dance
+
+Inteleon @ Choice Scarf
+Ability: Torrent
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hydro Pump
+- Surf
+- Scald
+- Snipe Shot
+
+Barraskewda @ Choice Scarf
+Ability: Swift Swim
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Liquidation
+- Close Combat
+- Waterfall
+- Double-Edge
+
+Dracovish @ Choice Band
+Ability: Strong Jaw
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Fishious Rend
+- Liquidation
+- Waterfall
+- Earthquake
+
+Cramorant @ Choice Specs
+Ability: Gulp Missile
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hydro Pump
+- Surf
+- Scald
+- Hurricane
+
+Urshifu-Rapid-Strike @ Life Orb
+Ability: Unseen Fist
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Liquidation
+- Body Press
+- Bulk Up

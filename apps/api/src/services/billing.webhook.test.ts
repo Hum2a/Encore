@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Pool } from '@neondatabase/serverless';
-import { getEntitlement, processBillingWebhook } from './billing.js';
+import { getEntitlement, processBillingWebhook, writeStripeSubscription } from './billing.js';
 vi.mock('./admin.js', () => ({ writeAudit: vi.fn() }));
 let committed: Set<string>;
 let pending: Set<string>;
@@ -26,6 +26,28 @@ beforeEach(() => {
   vi.clearAllMocks();
 });
 describe('billing webhook transactions', () => {
+  it('does not confuse a future cancellation with the next renewal', async () => {
+    const q = vi.fn(async () => ({ rows: [] }));
+    await writeStripeSubscription(q, 'user', {
+      id: 'sub_1',
+      status: 'active',
+      current_period_end: 200,
+      cancel_at: 400,
+    });
+    const next = q.mock.calls[0] as unknown as [string, unknown[]];
+    expect(next[1][4]).toBe(new Date(200_000).toISOString());
+    expect(next[1][6]).toBe(false);
+    q.mockClear();
+    await writeStripeSubscription(q, 'user', {
+      id: 'sub_1',
+      status: 'active',
+      current_period_end: 200,
+      cancel_at: 150,
+    });
+    const cancelled = q.mock.calls[0] as unknown as [string, unknown[]];
+    expect(cancelled[1][4]).toBe(new Date(150_000).toISOString());
+    expect(cancelled[1][6]).toBe(true);
+  });
   it('rolls back failed delivery receipts so a retry can apply the subscription', async () => {
     await expect(
       processBillingWebhook(pool, 'evt_1', 'customer.subscription.updated', async () => {

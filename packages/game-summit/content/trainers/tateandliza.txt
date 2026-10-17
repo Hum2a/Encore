@@ -1,0 +1,53 @@
+Xatu @ Leftovers
+Ability: Synchronize
+EVs: 252 HP / 252 SpA / 4 Spe
+Modest Nature
+- Psychic
+- Giga Drain
+- Calm Mind
+- Thunder Wave
+
+Alakazam @ Twisted Spoon
+Ability: Synchronize
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psychic
+- Fire Punch
+- Thunder Punch
+- Recover
+
+Gardevoir @ Leftovers
+Ability: Trace
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Psychic
+- Thunderbolt
+- Calm Mind
+- Hypnosis
+
+Espeon @ Leftovers
+Ability: Synchronize
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psychic
+- Shadow Ball
+- Morning Sun
+- Reflect
+
+Claydol @ Leftovers
+Ability: Levitate
+EVs: 252 HP / 252 Def / 4 SpD
+Impish Nature
+- Earthquake
+- Psychic
+- Reflect
+- Explosion
+
+Lunatone @ Leftovers
+Ability: Levitate
+EVs: 252 HP / 252 SpA / 4 Spe
+Modest Nature
+- Psychic
+- Ice Beam
+- Calm Mind
+- Explosion

@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-wallace",
+  "version": 3,
+  "name": "Wallace at Sootopolis City",
+  "blurb": "Trainer of the week: survive Wallace's rain-fed water team.",
+  "series": "trainer-of-the-week",
+  "tint": "#d8f1f0",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "wallace",
+    "version": 1
+  },
+  "location": {
+    "id": "sootopolis",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-classic",
+    "version": 3
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-01-25",
+    "days": 7,
+    "slot": 2,
+    "of": 4
+  },
+  "hash": "19df33c102561f"
+}

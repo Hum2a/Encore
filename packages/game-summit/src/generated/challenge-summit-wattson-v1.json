@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-wattson",
+  "version": 1,
+  "name": "Wattson's Current",
+  "blurb": "A Gen 3 electric exhibition against Wattson: abilities, items, and split special stats.",
+  "series": "throwback",
+  "tint": "#f6efc4",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "wattson",
+    "version": 1
+  },
+  "location": {
+    "id": "mauville-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-expanded",
+    "version": 4
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-05-17",
+    "days": 1,
+    "slot": 2,
+    "of": 8
+  },
+  "hash": "0846960b822ebc"
+}

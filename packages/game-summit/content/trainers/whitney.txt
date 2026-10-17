@@ -1,0 +1,35 @@
+Miltank
+- Return
+- Earthquake
+- Shadow Ball
+- Rest
+
+Ursaring
+- Return
+- Earthquake
+- Crunch
+- Rest
+
+Snorlax
+- Return
+- Earthquake
+- Shadow Ball
+- Rest
+
+Porygon2
+- Thunderbolt
+- Ice Beam
+- Psychic
+- Recover
+
+Espeon
+- Psychic
+- Shadow Ball
+- Return
+- Rest
+
+Umbreon
+- Return
+- Shadow Ball
+- Psychic
+- Rest

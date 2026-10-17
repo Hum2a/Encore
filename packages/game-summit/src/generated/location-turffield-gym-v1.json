@@ -1,0 +1,17 @@
+{
+  "kind": "location",
+  "id": "turffield-gym",
+  "version": 1,
+  "name": "Turffield Gym",
+  "blurb": "A wool field and a grass pitch, still the first Galar gym under Gen 8 rules.",
+  "stage": "meadow",
+  "palette": {
+    "sky": "#d4ecc8",
+    "horizon": "#6a8a48",
+    "ground": "#e7f0d4",
+    "accent": "#7aaa58",
+    "ink": "#1a2414"
+  },
+  "overlays": [],
+  "hash": "00cab17bb17d8b"
+}

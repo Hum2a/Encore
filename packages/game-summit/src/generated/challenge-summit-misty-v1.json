@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-misty",
+  "version": 1,
+  "name": "Misty's Tide",
+  "blurb": "A Gen 1 water exhibition against Misty: no abilities, no items, one Special stat.",
+  "series": "throwback",
+  "tint": "#d4eaf4",
+  "ruleset": "gen1",
+  "trainer": {
+    "id": "misty",
+    "version": 1
+  },
+  "location": {
+    "id": "cerulean-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen1-kanto",
+    "version": 2
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "weekly",
+    "from": "2027-03-01",
+    "weekdays": [
+      2
+    ]
+  },
+  "hash": "0e162049b2b94e"
+}

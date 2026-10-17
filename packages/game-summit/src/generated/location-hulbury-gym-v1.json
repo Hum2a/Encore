@@ -1,0 +1,17 @@
+{
+  "kind": "location",
+  "id": "hulbury-gym",
+  "version": 1,
+  "name": "Hulbury Gym",
+  "blurb": "A harbour gym where the water is the whole floor.",
+  "stage": "sea",
+  "palette": {
+    "sky": "#b7dcee",
+    "horizon": "#3a7090",
+    "ground": "#dceaf2",
+    "accent": "#4a98c4",
+    "ink": "#102430"
+  },
+  "overlays": [],
+  "hash": "0a43fa085bcf40"
+}

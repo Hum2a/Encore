@@ -1,0 +1,53 @@
+Vivillon @ Life Orb
+Ability: Shield Dust
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Signal Beam
+- Hurricane
+- Dream Eater
+- Quiver Dance
+
+Noivern @ Choice Scarf
+Ability: Infiltrator
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Draco Meteor
+- Boomburst
+- Dragon Pulse
+- Hurricane
+
+Talonflame @ Life Orb
+Ability: Gale Wings
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Flare Blitz
+- Aerial Ace
+- Acrobatics
+- Swords Dance
+
+Hawlucha @ Life Orb
+Ability: Unburden
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- High Jump Kick
+- Brick Break
+- Drain Punch
+- Swords Dance
+
+Yveltal @ Choice Specs
+Ability: Dark Aura
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Dark Pulse
+- Oblivion Wing
+- Hurricane
+- Air Slash
+
+Aromatisse @ Leftovers
+Ability: Healer
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Dazzling Gleam
+- Dream Eater
+- Draining Kiss
+- Calm Mind

@@ -1,0 +1,35 @@
+{
+  "kind": "challenge",
+  "id": "summit-draft",
+  "version": 2,
+  "name": "Red's Draft",
+  "blurb": "Daily draft: twelve Pokémon on offer, keep six, then climb to Red.",
+  "series": "draft",
+  "tint": "#fdeccc",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "red",
+    "version": 1
+  },
+  "location": {
+    "id": "mt-silver",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-classic",
+    "version": 2
+  },
+  "teamStrategy": {
+    "kind": "draft",
+    "offer": 12,
+    "pick": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "daily",
+    "from": "2027-01-01"
+  },
+  "hash": "12ad98a6d0ce47"
+}

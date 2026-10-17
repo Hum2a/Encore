@@ -1,0 +1,53 @@
+Skarmory @ Leftovers
+Ability: Keen Eye
+EVs: 252 HP / 4 Atk / 252 Def
+Impish Nature
+- Drill Peck
+- Spikes
+- Toxic
+- Roar
+
+Crobat @ Leftovers
+Ability: Inner Focus
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Sludge Bomb
+- Aerial Ace
+- Shadow Ball
+- Haze
+
+Altaria @ Chesto Berry
+Ability: Natural Cure
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Earthquake
+- Aerial Ace
+- Rest
+
+Salamence @ Leftovers
+Ability: Intimidate
+EVs: 4 HP / 252 Atk / 252 Spe
+Naive Nature
+- Dragon Dance
+- Earthquake
+- Dragon Claw
+- Fire Blast
+
+Dragonite @ Leftovers
+Ability: Inner Focus
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Earthquake
+- Double-Edge
+- Aerial Ace
+
+Gyarados @ Leftovers
+Ability: Intimidate
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Dragon Dance
+- Earthquake
+- Double-Edge
+- Hydro Pump

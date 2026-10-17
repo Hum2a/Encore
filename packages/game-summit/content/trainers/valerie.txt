@@ -1,0 +1,53 @@
+Sylveon @ Leftovers
+Ability: Pixilate
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Dazzling Gleam
+- Draining Kiss
+- Hyper Voice
+- Calm Mind
+
+Florges @ Life Orb
+Ability: Flower Veil
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Dazzling Gleam
+- Energy Ball
+- Psychic
+- Calm Mind
+
+Aromatisse @ Leftovers
+Ability: Healer
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Dazzling Gleam
+- Dream Eater
+- Draining Kiss
+- Calm Mind
+
+Slurpuff @ Life Orb
+Ability: Unburden
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Dream Eater
+- Draining Kiss
+- Energy Ball
+- Calm Mind
+
+Xerneas @ Life Orb
+Ability: Fairy Aura
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Dazzling Gleam
+- Hyper Voice
+- Psychic
+- Calm Mind
+
+Klefki @ Life Orb
+Ability: Prankster
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Flash Cannon
+- Draining Kiss
+- Mirror Shot
+- Calm Mind

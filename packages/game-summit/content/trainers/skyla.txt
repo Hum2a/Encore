@@ -1,0 +1,53 @@
+Unfezant @ Choice Band
+Ability: Big Pecks
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Facade
+- Aerial Ace
+- Pluck
+- Quick Attack
+
+Swanna @ Choice Specs
+Ability: Keen Eye
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Surf
+- Scald
+- Hurricane
+- Bubble Beam
+
+Sigilyph @ Life Orb
+Ability: Magic Guard
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psyshock
+- Psybeam
+- Air Slash
+- Calm Mind
+
+Archeops @ Life Orb
+Ability: Defeatist
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Stone Edge
+- Aerial Ace
+- Earthquake
+- Hone Claws
+
+Mandibuzz @ Choice Band
+Ability: Big Pecks
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- Foul Play
+- Aerial Ace
+- Feint Attack
+
+Tornadus @ Choice Scarf
+Ability: Prankster
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hurricane
+- Air Slash
+- Sludge Wave
+- Psychic

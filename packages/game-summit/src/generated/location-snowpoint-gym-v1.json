@@ -1,0 +1,23 @@
+{
+  "kind": "location",
+  "id": "snowpoint-gym",
+  "version": 1,
+  "name": "Snowpoint Gym",
+  "blurb": "A cold hall at the north road, still the ice gym under Gen 4 rules.",
+  "stage": "snow-peak",
+  "palette": {
+    "sky": "#d4e4f0",
+    "horizon": "#60809a",
+    "ground": "#eef3f6",
+    "accent": "#88c0dc",
+    "ink": "#101820"
+  },
+  "overlays": [
+    {
+      "kind": "snowfall",
+      "intensity": "light",
+      "reducedMotion": "hide"
+    }
+  ],
+  "hash": "1306e0d539aa29"
+}

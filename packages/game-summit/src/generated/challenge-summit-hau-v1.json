@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-hau",
+  "version": 1,
+  "name": "Hau's Shore",
+  "blurb": "A Gen 7 exhibition against Hau: Z-moves are not used.",
+  "series": "throwback",
+  "tint": "#f4f0c8",
+  "ruleset": "gen7",
+  "trainer": {
+    "id": "hau",
+    "version": 1
+  },
+  "location": {
+    "id": "iki-town",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen7-alola",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2028-06-05",
+    "days": 1,
+    "slot": 0,
+    "of": 3
+  },
+  "hash": "1f92d4aedb9322"
+}

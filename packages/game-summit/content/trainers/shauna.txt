@@ -1,0 +1,53 @@
+Furfrou @ Choice Band
+Ability: Fur Coat
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Facade
+- Headbutt
+- Retaliate
+- Secret Power
+
+Aromatisse @ Leftovers
+Ability: Healer
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Dazzling Gleam
+- Dream Eater
+- Draining Kiss
+- Calm Mind
+
+Slurpuff @ Life Orb
+Ability: Unburden
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Dream Eater
+- Draining Kiss
+- Energy Ball
+- Calm Mind
+
+Dedenne @ Choice Specs
+Ability: Cheek Pouch
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Discharge
+- Volt Switch
+- Thunder
+
+Carbink @ Leftovers
+Ability: Clear Body
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Dazzling Gleam
+- Power Gem
+- Ancient Power
+- Calm Mind
+
+Gogoat @ Life Orb
+Ability: Sap Sipper
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Seed Bomb
+- Superpower
+- Double-Edge
+- Bulk Up

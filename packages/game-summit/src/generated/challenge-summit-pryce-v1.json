@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-pryce",
+  "version": 1,
+  "name": "Pryce's Frost",
+  "blurb": "A Gen 2 ice exhibition against Pryce: split special stats, no abilities.",
+  "series": "throwback",
+  "tint": "#d8e8f4",
+  "ruleset": "gen2",
+  "trainer": {
+    "id": "pryce",
+    "version": 1
+  },
+  "location": {
+    "id": "mahogany-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen2-johto",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-04-12",
+    "days": 1,
+    "slot": 6,
+    "of": 8
+  },
+  "hash": "0e9b990194e2df"
+}

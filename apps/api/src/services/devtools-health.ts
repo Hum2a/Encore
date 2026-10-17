@@ -15,6 +15,7 @@ import type { ApiEnv } from '../env.js';
 import { accountsEnabled, billingEnabled, webOrigin } from '../env.js';
 import { withAdminDb } from '../db/client.js';
 import { createStripe } from '../lib/stripe.js';
+import { publicOffer } from './billing-checkout.js';
 import { getDiagnostics } from './admin.js';
 
 const CHECK_TIMEOUT_MS = 5000;
@@ -309,6 +310,7 @@ async function checkStripePrice(env: ApiEnv): Promise<HealthCheckResult> {
         }),
       ]);
     });
+    const offer = publicOffer(value);
     return result(
       id,
       catalogLabel(id),
@@ -319,6 +321,8 @@ async function checkStripePrice(env: ApiEnv): Promise<HealthCheckResult> {
         priceId: value.id,
         active: value.active,
         webhookConfigured: true,
+        amountMinor: offer.monthly?.amount ?? null,
+        currency: offer.monthly?.currency ?? null,
       },
     );
   } catch (err) {

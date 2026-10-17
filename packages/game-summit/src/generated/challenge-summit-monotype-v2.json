@@ -1,0 +1,41 @@
+{
+  "kind": "challenge",
+  "id": "summit-monotype",
+  "version": 2,
+  "name": "Red's Water Week",
+  "blurb": "Weekly twist: six Water types against Red.",
+  "series": "weekly-twist",
+  "tint": "#d6ecfb",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "red",
+    "version": 1
+  },
+  "location": {
+    "id": "mt-silver",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-classic",
+    "version": 2
+  },
+  "teamStrategy": {
+    "kind": "themed",
+    "n": 6,
+    "theme": {
+      "kind": "type",
+      "type": "Water"
+    }
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-01-11",
+    "days": 7,
+    "slot": 2,
+    "of": 5
+  },
+  "hash": "026bc387eca66f"
+}

@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-flannery",
+  "version": 1,
+  "name": "Flannery's Kiln",
+  "blurb": "A Gen 3 fire exhibition against Flannery: abilities, items, and split special stats.",
+  "series": "throwback",
+  "tint": "#f8e0d0",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "flannery",
+    "version": 1
+  },
+  "location": {
+    "id": "lavaridge-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-expanded",
+    "version": 4
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-05-17",
+    "days": 1,
+    "slot": 3,
+    "of": 8
+  },
+  "hash": "1fc16032a44f62"
+}

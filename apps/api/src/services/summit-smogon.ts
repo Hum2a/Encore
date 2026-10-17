@@ -18,7 +18,10 @@ export class SmogonLookupError extends Error {
   }
 }
 
-export async function loadSmogonDump(format: string, fetchImpl: typeof fetch = fetch): Promise<unknown> {
+export async function loadSmogonDump(
+  format: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<unknown> {
   const now = Date.now();
   const hit = dumps.get(format);
   if (hit && hit.expires > now) return hit.data;

@@ -1,0 +1,53 @@
+Ribombee @ Life Orb
+Ability: Honey Gather
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Bug Buzz
+- Pollen Puff
+- Dazzling Gleam
+- Quiver Dance
+
+Comfey @ Life Orb
+Ability: Triage
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Draining Kiss
+- Energy Ball
+- Giga Drain
+- Calm Mind
+
+Tapu Fini @ Life Orb
+Ability: Misty Surge
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Moonblast
+- Surf
+- Dazzling Gleam
+- Calm Mind
+
+Tapu Lele @ Life Orb
+Ability: Psychic Surge
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psychic
+- Dazzling Gleam
+- Extrasensory
+- Calm Mind
+
+Magearna @ Life Orb
+Ability: Soul-Heart
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Dazzling Gleam
+- Flash Cannon
+- Energy Ball
+- Calm Mind
+
+Ninetales-Alola @ Life Orb
+Ability: Snow Warning
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Ice Beam
+- Dazzling Gleam
+- Freeze-Dry
+- Nasty Plot

@@ -1,0 +1,53 @@
+Lycanroc @ Life Orb
+Ability: Keen Eye
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Rock Slide
+- Accelerock
+- Rock Tomb
+- Swords Dance
+
+Golem-Alola @ Leftovers
+Ability: Galvanize
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Stone Edge
+- Wild Charge
+- Superpower
+- Double-Edge
+
+Minior @ Life Orb
+Ability: Shields Down
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Ancient Power
+- Psychic
+- Dazzling Gleam
+- Calm Mind
+
+Nihilego @ Choice Specs
+Ability: Beast Boost
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Sludge Wave
+- Sludge Bomb
+- Power Gem
+- Venoshock
+
+Stakataka @ Leftovers
+Ability: Beast Boost
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Stone Edge
+- Iron Head
+- Superpower
+- Double-Edge
+
+Palossand @ Leftovers
+Ability: Water Compaction
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Earth Power
+- Shadow Ball
+- Energy Ball
+- Psychic

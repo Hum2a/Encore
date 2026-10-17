@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-maylene",
+  "version": 1,
+  "name": "Maylene's Form",
+  "blurb": "A Gen 4 fighting exhibition against Maylene: each move is physical or special on its own.",
+  "series": "throwback",
+  "tint": "#f4d8c8",
+  "ruleset": "gen4",
+  "trainer": {
+    "id": "maylene",
+    "version": 1
+  },
+  "location": {
+    "id": "veilstone-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen4-sinnoh",
+    "version": 4
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-06-14",
+    "days": 1,
+    "slot": 2,
+    "of": 8
+  },
+  "hash": "0b4a939b10df4a"
+}

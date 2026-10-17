@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-viola",
+  "version": 1,
+  "name": "Viola's Pattern",
+  "blurb": "A Gen 6 bug exhibition against Viola: Fairy is a type, and each move is physical or special on its own.",
+  "series": "throwback",
+  "tint": "#e4f0c8",
+  "ruleset": "gen6",
+  "trainer": {
+    "id": "viola",
+    "version": 1
+  },
+  "location": {
+    "id": "santalune-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen6-kalos",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-08-09",
+    "days": 1,
+    "slot": 0,
+    "of": 8
+  },
+  "hash": "0f6f01ffa2e9fe"
+}

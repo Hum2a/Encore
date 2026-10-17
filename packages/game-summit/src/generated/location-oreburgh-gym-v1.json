@@ -1,0 +1,17 @@
+{
+  "kind": "location",
+  "id": "oreburgh-gym",
+  "version": 1,
+  "name": "Oreburgh Gym",
+  "blurb": "A cut-stone mine hall, still the first Sinnoh gym under Gen 4 rules.",
+  "stage": "cave",
+  "palette": {
+    "sky": "#c8b8a4",
+    "horizon": "#6a5848",
+    "ground": "#e4d6c4",
+    "accent": "#a08868",
+    "ink": "#24180e"
+  },
+  "overlays": [],
+  "hash": "10bb78816c7118"
+}

@@ -1,0 +1,53 @@
+Jolteon @ Magnet
+Ability: Volt Absorb
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Thunder Wave
+- Shadow Ball
+- Substitute
+
+Manectric @ Magnet
+Ability: Static
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Thunder Wave
+- Substitute
+- Protect
+
+Ampharos @ Leftovers
+Ability: Static
+EVs: 252 HP / 252 SpA / 4 SpD
+Modest Nature
+- Thunderbolt
+- Fire Punch
+- Thunder Wave
+- Light Screen
+
+Magneton @ Magnet
+Ability: Sturdy
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Thunderbolt
+- Thunder Wave
+- Toxic
+- Protect
+
+Raichu @ Leftovers
+Ability: Static
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Thunder Wave
+- Quick Attack
+- Protect
+
+Electrode @ Leftovers
+Ability: Static
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Thunder Wave
+- Explosion
+- Toxic

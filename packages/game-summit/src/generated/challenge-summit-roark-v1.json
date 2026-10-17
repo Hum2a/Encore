@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-roark",
+  "version": 1,
+  "name": "Roark's Ore",
+  "blurb": "A Gen 4 rock exhibition against Roark: each move is physical or special on its own.",
+  "series": "throwback",
+  "tint": "#e6e0d4",
+  "ruleset": "gen4",
+  "trainer": {
+    "id": "roark",
+    "version": 1
+  },
+  "location": {
+    "id": "oreburgh-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen4-sinnoh",
+    "version": 4
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-06-14",
+    "days": 1,
+    "slot": 0,
+    "of": 8
+  },
+  "hash": "0382f3277fde34"
+}

@@ -1,0 +1,53 @@
+Snorlax @ Leftovers
+Ability: Immunity
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Body Slam
+- Earthquake
+- Shadow Ball
+- Curse
+
+Tauros @ Choice Band
+Ability: Intimidate
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Double-Edge
+- Earthquake
+- Pursuit
+- Iron Tail
+
+Ursaring @ Choice Band
+Ability: Guts
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Body Slam
+- Earthquake
+- Crunch
+- Aerial Ace
+
+Granbull @ Leftovers
+Ability: Intimidate
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Body Slam
+- Earthquake
+- Shadow Ball
+- Crunch
+
+Pidgeot @ Leftovers
+Ability: Keen Eye
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Aerial Ace
+- Double-Edge
+- Quick Attack
+- Steel Wing
+
+Stantler @ Leftovers
+Ability: Intimidate
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Body Slam
+- Earthquake
+- Double-Edge
+- Hypnosis

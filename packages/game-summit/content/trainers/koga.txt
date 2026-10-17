@@ -1,0 +1,35 @@
+Gengar
+- Hypnosis
+- Thunderbolt
+- Night Shade
+- Explosion
+
+Nidoking
+- Earthquake
+- Blizzard
+- Thunderbolt
+- Rock Slide
+
+Nidoqueen
+- Earthquake
+- Body Slam
+- Ice Beam
+- Thunderbolt
+
+Tentacruel
+- Surf
+- Blizzard
+- Swords Dance
+- Rest
+
+Muk
+- Body Slam
+- Explosion
+- Thunderbolt
+- Hyper Beam
+
+Weezing
+- Explosion
+- Fire Blast
+- Thunderbolt
+- Hyper Beam

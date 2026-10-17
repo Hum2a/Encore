@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-juan",
+  "version": 1,
+  "name": "Juan's Depth",
+  "blurb": "A Gen 3 water exhibition against Juan: abilities, items, and split special stats.",
+  "series": "throwback",
+  "tint": "#d4eaf4",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "juan",
+    "version": 1
+  },
+  "location": {
+    "id": "sootopolis",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-expanded",
+    "version": 4
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-05-17",
+    "days": 1,
+    "slot": 7,
+    "of": 8
+  },
+  "hash": "1552f1df145d65"
+}

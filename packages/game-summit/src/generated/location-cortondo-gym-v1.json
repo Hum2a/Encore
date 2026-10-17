@@ -1,0 +1,17 @@
+{
+  "kind": "location",
+  "id": "cortondo-gym",
+  "version": 1,
+  "name": "Cortondo Gym",
+  "blurb": "A low hall of olive trees and shells, still the bug gym under Gen 9 rules.",
+  "stage": "meadow",
+  "palette": {
+    "sky": "#c5d6a8",
+    "horizon": "#5d7344",
+    "ground": "#e7efd4",
+    "accent": "#8aaa55",
+    "ink": "#1a2410"
+  },
+  "overlays": [],
+  "hash": "0ac906b5c40b32"
+}

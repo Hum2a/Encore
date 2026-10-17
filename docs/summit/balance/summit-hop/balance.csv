@@ -1,0 +1,7 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-07-03,greedy,40,38,2,0,0.950,9.4,falinks cramorant rapidash-galar indeedee weezing-galar zacian
+2028-07-03,heuristic,40,21,19,0,0.525,14.5,falinks cramorant rapidash-galar indeedee weezing-galar zacian
+2028-07-08,greedy,40,37,3,0,0.925,11.5,cinderace duraludon dracovish cursola greedent dubwool
+2028-07-08,heuristic,40,40,0,0,1.000,11.4,cinderace duraludon dracovish cursola greedent dubwool
+2028-07-13,greedy,40,40,0,0,1.000,8.2,zamazenta toxtricity dracovish regidrago eiscue polteageist
+2028-07-13,heuristic,40,40,0,0,1.000,9.2,zamazenta toxtricity dracovish regidrago eiscue polteageist

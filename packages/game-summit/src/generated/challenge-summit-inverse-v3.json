@@ -1,0 +1,41 @@
+{
+  "kind": "challenge",
+  "id": "summit-inverse",
+  "version": 3,
+  "name": "Red's Inverse",
+  "blurb": "Weekly twist: the type chart is upside down. Super effective becomes not very effective.",
+  "series": "weekly-twist",
+  "tint": "#e6f6dd",
+  "ruleset": "gen3",
+  "trainer": {
+    "id": "red",
+    "version": 1
+  },
+  "location": {
+    "id": "mt-silver",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen3-classic",
+    "version": 3
+  },
+  "teamStrategy": {
+    "kind": "random-n",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [
+    {
+      "kind": "inverse"
+    }
+  ],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-02-15",
+    "days": 7,
+    "slot": 0,
+    "of": 5
+  },
+  "hash": "107e3102753c1c"
+}

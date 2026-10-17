@@ -1,0 +1,23 @@
+{
+  "kind": "location",
+  "id": "montenevera-gym",
+  "version": 1,
+  "name": "Montenevera Gym",
+  "blurb": "A cold hall above the snow line, still the ghost gym under Gen 9 rules.",
+  "stage": "snow-peak",
+  "palette": {
+    "sky": "#d8d4ea",
+    "horizon": "#6a6488",
+    "ground": "#eeeaf4",
+    "accent": "#a89ad0",
+    "ink": "#16141e"
+  },
+  "overlays": [
+    {
+      "kind": "snowfall",
+      "intensity": "light",
+      "reducedMotion": "hide"
+    }
+  ],
+  "hash": "16c18cc54363ab"
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "location",
+  "id": "vaniville-town",
+  "version": 1,
+  "name": "Vaniville Town",
+  "blurb": "A meadow path out of a small town, where friends meet before the road.",
+  "stage": "meadow",
+  "palette": {
+    "sky": "#b7d4f0",
+    "horizon": "#7aaa62",
+    "ground": "#e7d7a8",
+    "accent": "#d07a8a",
+    "ink": "#2a2418"
+  },
+  "overlays": [],
+  "hash": "10fb7a3f0580a4"
+}

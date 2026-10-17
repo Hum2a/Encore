@@ -251,12 +251,20 @@ function periodEndUnix(sub: LooseSubscription): number | null {
   return typeof itemEnd === 'number' ? itemEnd : null;
 }
 
-export async function upsertSubscriptionFromStripe(
+export async function refreshStripeSubscription(
   pool: Pool,
   userId: string,
-  sub: LooseSubscription,
+  subscriptionId: string,
+  load: () => Promise<LooseSubscription>,
 ): Promise<void> {
-  await withAdminDb(pool, (q) => writeStripeSubscription(q, userId, sub));
+  await withAdminDb(pool, async (q) => {
+    await q('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))', [
+      `billing-subscription:${subscriptionId}`,
+    ]);
+    const sub = await load();
+    if (sub.id !== subscriptionId) throw new Error('Subscription mismatch');
+    await writeStripeSubscription(q, userId, sub);
+  });
 }
 
 export async function writeStripeSubscription(
@@ -265,6 +273,15 @@ export async function writeStripeSubscription(
   sub: LooseSubscription,
 ): Promise<void> {
   const priceId = sub.items?.data?.[0]?.price?.id ?? '';
+  const periodEnd = periodEndUnix(sub);
+  const cancelling = Boolean(
+    sub.cancel_at_period_end ||
+    (sub.cancel_at != null && (periodEnd == null || sub.cancel_at <= periodEnd)),
+  );
+  const end =
+    cancelling && sub.cancel_at != null
+      ? Math.min(sub.cancel_at, periodEnd ?? sub.cancel_at)
+      : periodEnd;
   await q(
     `INSERT INTO subscriptions (
          user_id, stripe_subscription_id, stripe_price_id, status,
@@ -283,9 +300,9 @@ export async function writeStripeSubscription(
       sub.id,
       priceId,
       sub.status,
-      unixToIso(sub.cancel_at ?? periodEndUnix(sub)),
+      unixToIso(end),
       unixToIso(sub.trial_end ?? null),
-      Boolean(sub.cancel_at_period_end || sub.cancel_at),
+      cancelling,
     ],
   );
 }

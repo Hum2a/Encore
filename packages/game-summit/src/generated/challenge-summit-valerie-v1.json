@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-valerie",
+  "version": 1,
+  "name": "Valerie's Mist",
+  "blurb": "A Gen 6 fairy exhibition against Valerie: Fairy is a type, and each move is physical or special on its own.",
+  "series": "throwback",
+  "tint": "#f6dce8",
+  "ruleset": "gen6",
+  "trainer": {
+    "id": "valerie",
+    "version": 1
+  },
+  "location": {
+    "id": "laverre-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen6-kalos",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-08-09",
+    "days": 1,
+    "slot": 5,
+    "of": 8
+  },
+  "hash": "0fc3fa8870df6f"
+}

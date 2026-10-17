@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-chili",
+  "version": 1,
+  "name": "Chili's Sear",
+  "blurb": "A Gen 5 fire exhibition against Chili: abilities, items, and hidden abilities where the pool uses them.",
+  "series": "throwback",
+  "tint": "#f8e0d0",
+  "ruleset": "gen5",
+  "trainer": {
+    "id": "chili",
+    "version": 1
+  },
+  "location": {
+    "id": "striaton-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen5-unova",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-07-12",
+    "days": 1,
+    "slot": 1,
+    "of": 10
+  },
+  "hash": "05b78d117f0c96"
+}

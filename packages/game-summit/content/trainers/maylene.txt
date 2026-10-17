@@ -1,0 +1,53 @@
+Lucario @ Life Orb
+Ability: Inner Focus
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Swords Dance
+- Close Combat
+- Extreme Speed
+- Crunch
+
+Infernape @ Life Orb
+Ability: Blaze
+EVs: 252 Atk / 4 SpA / 252 Spe
+Naive Nature
+- Close Combat
+- Flare Blitz
+- Mach Punch
+- Thunder Punch
+
+Blaziken @ Life Orb
+Ability: Blaze
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Swords Dance
+- Flare Blitz
+- Superpower
+- Thunder Punch
+
+Breloom @ Toxic Orb
+Ability: Poison Heal
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Spore
+- Seed Bomb
+- Mach Punch
+- Stone Edge
+
+Staraptor @ Choice Band
+Ability: Intimidate
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Brave Bird
+- Close Combat
+- Roost
+- Toxic
+
+Scizor @ Choice Band
+Ability: Technician
+EVs: 248 HP / 252 Atk / 8 Spe
+Adamant Nature
+- Bullet Punch
+- X-Scissor
+- Superpower
+- Night Slash

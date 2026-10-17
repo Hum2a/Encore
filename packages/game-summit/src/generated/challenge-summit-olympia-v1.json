@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-olympia",
+  "version": 1,
+  "name": "Olympia's Gaze",
+  "blurb": "A Gen 6 psychic exhibition against Olympia: Fairy is a type, and each move is physical or special on its own.",
+  "series": "throwback",
+  "tint": "#e4d8f4",
+  "ruleset": "gen6",
+  "trainer": {
+    "id": "olympia",
+    "version": 1
+  },
+  "location": {
+    "id": "anistar-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen6-kalos",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-08-09",
+    "days": 1,
+    "slot": 6,
+    "of": 8
+  },
+  "hash": "152f0fd7a2996d"
+}

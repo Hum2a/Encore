@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-alola",
+  "version": 1,
+  "name": "Alola League",
+  "blurb": "Gen 7 rules against Professor Kukui: every fully evolved Alola Pokémon can appear.",
+  "series": "throwback",
+  "tint": "#cfe8f2",
+  "ruleset": "gen7",
+  "trainer": {
+    "id": "kukui-alola",
+    "version": 1
+  },
+  "location": {
+    "id": "alola-league",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen7-alola",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "weekly",
+    "from": "2027-06-01",
+    "weekdays": [
+      2
+    ]
+  },
+  "hash": "0627a5026345f5"
+}

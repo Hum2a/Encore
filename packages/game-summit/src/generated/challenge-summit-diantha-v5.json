@@ -1,0 +1,34 @@
+{
+  "kind": "challenge",
+  "id": "summit-diantha",
+  "version": 5,
+  "name": "A Kalos encore",
+  "blurb": "Face Diantha with a roster spanning all nine generations. Gen 9 singles, with Encore exhibition teams.",
+  "series": "trainer-of-the-week",
+  "tint": "#dcece7",
+  "ruleset": "gen9",
+  "trainer": {
+    "id": "diantha",
+    "version": 1
+  },
+  "location": {
+    "id": "kalos-league",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen9-world-tour",
+    "version": 5
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "daily",
+    "from": "2027-03-01"
+  },
+  "hash": "06ff29ce0b528e"
+}

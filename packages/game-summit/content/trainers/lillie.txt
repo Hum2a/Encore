@@ -1,0 +1,53 @@
+Lunala @ Life Orb
+Ability: Shadow Shield
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Moongeist Beam
+- Psychic
+- Psyshock
+- Calm Mind
+
+Comfey @ Life Orb
+Ability: Triage
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Draining Kiss
+- Energy Ball
+- Giga Drain
+- Calm Mind
+
+Oranguru @ Leftovers
+Ability: Inner Focus
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Dream Eater
+- Psychic
+- Extrasensory
+- Nasty Plot
+
+Drampa @ Leftovers
+Ability: Sap Sipper
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Hyper Voice
+- Uproar
+- Dragon Pulse
+- Calm Mind
+
+Shiinotic @ Leftovers
+Ability: Illuminate
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Energy Ball
+- Dazzling Gleam
+- Giga Drain
+- Growth
+
+Oricorio @ Life Orb
+Ability: Dancer
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Air Slash
+- Revelation Dance
+- Air Cutter
+- Calm Mind

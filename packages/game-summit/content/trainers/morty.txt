@@ -1,0 +1,35 @@
+Gengar
+- Shadow Ball
+- Thunderbolt
+- Hypnosis
+- Giga Drain
+
+Misdreavus
+- Shadow Ball
+- Psychic
+- Hypnosis
+- Rest
+
+Umbreon
+- Return
+- Shadow Ball
+- Psychic
+- Rest
+
+Crobat
+- Wing Attack
+- Giga Drain
+- Return
+- Steel Wing
+
+Houndoom
+- Flamethrower
+- Crunch
+- Shadow Ball
+- Return
+
+Alakazam
+- Psychic
+- Recover
+- Shadow Ball
+- Return

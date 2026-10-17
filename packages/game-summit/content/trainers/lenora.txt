@@ -1,0 +1,53 @@
+Watchog @ Life Orb
+Ability: Illuminate
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Facade
+- Retaliate
+- Hyper Fang
+- Swords Dance
+
+Stoutland @ Choice Band
+Ability: Intimidate
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Strength
+- Superpower
+- Facade
+- Retaliate
+
+Audino @ Leftovers
+Ability: Regenerator
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Uproar
+- Fire Blast
+- Round
+- Calm Mind
+
+Bouffalant @ Leftovers
+Ability: Sap Sipper
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Strength
+- Superpower
+- Rock Climb
+- Swords Dance
+
+Cinccino @ Choice Scarf
+Ability: Technician
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Facade
+- Retaliate
+- Covet
+- Seed Bomb
+
+Braviary @ Life Orb
+Ability: Sheer Force
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Strength
+- Superpower
+- Facade
+- Bulk Up

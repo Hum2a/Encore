@@ -1,0 +1,35 @@
+Jolteon
+- Thunderbolt
+- Thunder Wave
+- Agility
+- Double Kick
+
+Zapdos
+- Thunderbolt
+- Drill Peck
+- Thunder Wave
+- Agility
+
+Electabuzz
+- Thunderbolt
+- Psychic
+- Seismic Toss
+- Thunder Wave
+
+Raichu
+- Thunderbolt
+- Thunder Wave
+- Surf
+- Body Slam
+
+Electrode
+- Thunderbolt
+- Explosion
+- Thunder Wave
+- Hyper Beam
+
+Magneton
+- Thunderbolt
+- Thunder Wave
+- Hyper Beam
+- Rest

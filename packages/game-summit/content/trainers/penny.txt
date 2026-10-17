@@ -1,0 +1,53 @@
+Gholdengo @ Life Orb
+Ability: Good as Gold
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Make It Rain
+- Flash Cannon
+- Shadow Ball
+- Nasty Plot
+
+Armarouge @ Life Orb
+Ability: Flash Fire
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Overheat
+- Fire Blast
+- Flamethrower
+- Calm Mind
+
+Espathra @ Life Orb
+Ability: Opportunist
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Expanding Force
+- Lumina Crash
+- Psyshock
+- Calm Mind
+
+Iron Crown @ Life Orb
+Ability: Quark Drive
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Future Sight
+- Psychic
+- Expanding Force
+- Calm Mind
+
+Scovillain @ Life Orb
+Ability: Chlorophyll
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Overheat
+- Fire Blast
+- Energy Ball
+- Growth
+
+Dudunsparce @ Leftovers
+Ability: Serene Grace
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Hyper Drill
+- Body Slam
+- Strength
+- Coil

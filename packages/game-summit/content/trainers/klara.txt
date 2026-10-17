@@ -1,0 +1,53 @@
+Slowbro-Galar @ Black Sludge
+Ability: Regenerator
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Sludge Wave
+- Psychic
+- Shell Side Arm
+- Nasty Plot
+
+Weezing-Galar @ Black Sludge
+Ability: Neutralizing Gas
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Play Rough
+- Facade
+- Headbutt
+- Assurance
+
+Toxtricity @ Choice Specs
+Ability: Punk Rock
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Boomburst
+- Sludge Wave
+- Sludge Bomb
+- Thunderbolt
+
+Grapploct @ Leftovers
+Ability: Technician
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Superpower
+- Brick Break
+- Drain Punch
+- Bulk Up
+
+Centiskorch @ Life Orb
+Ability: Flash Fire
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Fire Lash
+- Leech Life
+- Lunge
+- Coil
+
+Runerigus @ Leftovers
+Ability: Wandering Spirit
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Earthquake
+- Poltergeist
+- Shadow Claw
+- Bulldoze

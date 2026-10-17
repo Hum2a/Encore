@@ -1,0 +1,37 @@
+{
+  "kind": "challenge",
+  "id": "summit-cress",
+  "version": 1,
+  "name": "Cress's Tide",
+  "blurb": "A Gen 5 water exhibition against Cress: abilities, items, and hidden abilities where the pool uses them.",
+  "series": "throwback",
+  "tint": "#d4e6f6",
+  "ruleset": "gen5",
+  "trainer": {
+    "id": "cress",
+    "version": 1
+  },
+  "location": {
+    "id": "striaton-gym",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen5-unova",
+    "version": 1
+  },
+  "teamStrategy": {
+    "kind": "role-balanced",
+    "n": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "rotation",
+    "from": "2027-07-12",
+    "days": 1,
+    "slot": 2,
+    "of": 10
+  },
+  "hash": "0e9edadaa2d9b8"
+}

@@ -1,0 +1,53 @@
+Kyurem @ Choice Specs
+Ability: Pressure
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Draco Meteor
+- Ice Beam
+- Dragon Pulse
+- Blizzard
+
+Genesect @ Choice Specs
+Ability: Download
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Bug Buzz
+- Flash Cannon
+- Signal Beam
+- Flamethrower
+
+Beheeyem @ Leftovers
+Ability: Telepathy
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Psyshock
+- Psybeam
+- Thunderbolt
+- Nasty Plot
+
+Swoobat @ Life Orb
+Ability: Unaware
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psychic
+- Psyshock
+- Air Slash
+- Calm Mind
+
+Sigilyph @ Life Orb
+Ability: Magic Guard
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psyshock
+- Psybeam
+- Air Slash
+- Calm Mind
+
+Landorus @ Life Orb
+Ability: Sheer Force
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Superpower
+- Bulldoze
+- Hammer Arm
+- Swords Dance

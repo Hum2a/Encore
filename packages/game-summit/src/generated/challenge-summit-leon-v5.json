@@ -1,0 +1,35 @@
+{
+  "kind": "challenge",
+  "id": "summit-leon",
+  "version": 5,
+  "name": "Stadium draft",
+  "blurb": "Face Leon with a roster spanning all nine generations. Gen 9 singles, with Encore exhibition teams.",
+  "series": "draft",
+  "tint": "#dcece7",
+  "ruleset": "gen9",
+  "trainer": {
+    "id": "leon",
+    "version": 1
+  },
+  "location": {
+    "id": "wyndon-stadium",
+    "version": 1
+  },
+  "pool": {
+    "id": "gen9-world-tour",
+    "version": 5
+  },
+  "teamStrategy": {
+    "kind": "draft",
+    "offer": 9,
+    "pick": 6
+  },
+  "level": 100,
+  "teamSize": 6,
+  "modifiers": [],
+  "schedule": {
+    "kind": "daily",
+    "from": "2027-03-01"
+  },
+  "hash": "15981032a964cc"
+}

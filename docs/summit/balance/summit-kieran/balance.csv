@@ -1,0 +1,7 @@
+date,bot,battles,won,lost,draw,win_rate,avg_turns,team
+2028-08-10,greedy,40,40,0,0,1.000,14.7,squawkabilly tatsugiri tauros-paldea-combat walking-wake terapagos fezandipiti
+2028-08-10,heuristic,40,21,19,0,0.525,17.2,squawkabilly tatsugiri tauros-paldea-combat walking-wake terapagos fezandipiti
+2028-08-14,greedy,40,16,24,0,0.400,15.7,tinkaton scovillain oinkologne walking-wake iron-hands houndstone
+2028-08-14,heuristic,40,25,15,0,0.625,15.9,tinkaton scovillain oinkologne walking-wake iron-hands houndstone
+2028-08-18,greedy,40,37,3,0,0.925,13.4,iron-thorns sinistcha veluza walking-wake kingambit orthworm
+2028-08-18,heuristic,40,31,9,0,0.775,13.6,iron-thorns sinistcha veluza walking-wake kingambit orthworm

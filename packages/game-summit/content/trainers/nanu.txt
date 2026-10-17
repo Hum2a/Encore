@@ -1,0 +1,53 @@
+Muk-Alola @ Black Sludge
+Ability: Poison Touch
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Gunk Shot
+- Crunch
+- Poison Jab
+- Knock Off
+
+Guzzlord @ Leftovers
+Ability: Beast Boost
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Crunch
+- Dragon Claw
+- Knock Off
+- Bite
+
+Raticate-Alola @ Life Orb
+Ability: Thick Fat
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Sucker Punch
+- Crunch
+- Throat Chop
+- Swords Dance
+
+Persian-Alola @ Life Orb
+Ability: Technician
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Dream Eater
+- Hyper Voice
+- Thunderbolt
+- Nasty Plot
+
+Incineroar @ Leftovers
+Ability: Intimidate
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Darkest Lariat
+- Superpower
+- Throat Chop
+- Swords Dance
+
+Dhelmise @ Leftovers
+Ability: Steelworker
+EVs: 252 HP / 252 Atk / 4 Def
+Impish Nature
+- Shadow Claw
+- Earthquake
+- Anchor Shot
+- Swords Dance

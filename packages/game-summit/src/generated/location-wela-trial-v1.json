@@ -1,0 +1,23 @@
+{
+  "kind": "location",
+  "id": "wela-trial",
+  "version": 1,
+  "name": "Wela Volcano",
+  "blurb": "A hot cave in the volcano, the fire trial under Gen 7 rules.",
+  "stage": "cave",
+  "palette": {
+    "sky": "#f0c0a0",
+    "horizon": "#8a3828",
+    "ground": "#e8d0bc",
+    "accent": "#e06030",
+    "ink": "#2a140c"
+  },
+  "overlays": [
+    {
+      "kind": "sunlight",
+      "intensity": "medium",
+      "reducedMotion": "static"
+    }
+  ],
+  "hash": "105cfb50f37913"
+}

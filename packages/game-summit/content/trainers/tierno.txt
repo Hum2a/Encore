@@ -1,0 +1,53 @@
+Hawlucha @ Life Orb
+Ability: Unburden
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- High Jump Kick
+- Brick Break
+- Drain Punch
+- Swords Dance
+
+Pyroar @ Choice Scarf
+Ability: Moxie
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Overheat
+- Fire Blast
+- Flamethrower
+- Hyper Voice
+
+Pangoro @ Life Orb
+Ability: Iron Fist
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Foul Play
+- Hammer Arm
+- Crunch
+- Swords Dance
+
+Heliolisk @ Choice Scarf
+Ability: Dry Skin
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hyper Voice
+- Thunderbolt
+- Volt Switch
+- Thunder
+
+Zygarde @ Life Orb
+Ability: Aura Break
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Land's Wrath
+- Superpower
+- Bulldoze
+- Dragon Dance
+
+Diggersby @ Life Orb
+Ability: Pickup
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Strength
+- Superpower
+- Facade
+- Swords Dance

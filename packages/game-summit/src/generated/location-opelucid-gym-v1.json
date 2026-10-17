@@ -1,0 +1,17 @@
+{
+  "kind": "location",
+  "id": "opelucid-gym",
+  "version": 1,
+  "name": "Opelucid Gym",
+  "blurb": "A stone hall of old columns, still the dragon gym under Gen 5 rules.",
+  "stage": "cave",
+  "palette": {
+    "sky": "#c9d2dc",
+    "horizon": "#556575",
+    "ground": "#e4e8ec",
+    "accent": "#6d8ea6",
+    "ink": "#14181e"
+  },
+  "overlays": [],
+  "hash": "0653908dff109e"
+}

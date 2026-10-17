@@ -1,0 +1,17 @@
+{
+  "kind": "location",
+  "id": "postwick",
+  "version": 1,
+  "name": "Postwick",
+  "blurb": "A green hometown meadow, the first field under Gen 8 rules.",
+  "stage": "meadow",
+  "palette": {
+    "sky": "#b7d4ef",
+    "horizon": "#7eae6a",
+    "ground": "#d5e7b4",
+    "accent": "#c4a36a",
+    "ink": "#1c2e18"
+  },
+  "overlays": [],
+  "hash": "1192cbbe02450e"
+}
