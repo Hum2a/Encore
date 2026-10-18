@@ -177,7 +177,12 @@ export function GridBoard({
 
     const measure = () => {
       const parent = wrap.parentElement;
-      const parentWidth = parent?.clientWidth || wrap.clientWidth || 320;
+      const parentStyle = parent ? getComputedStyle(parent) : null;
+      const parentWidth = parent
+        ? parent.clientWidth -
+          (parseFloat(parentStyle?.paddingLeft ?? '0') || 0) -
+          (parseFloat(parentStyle?.paddingRight ?? '0') || 0)
+        : wrap.clientWidth || 320;
       const maxByViewport = Math.min(window.innerWidth - 32, window.innerHeight - 220);
       const size = Math.max(200, Math.floor(Math.min(parentWidth, maxByViewport, 420)));
       sizeRef.current = size;
@@ -382,21 +387,24 @@ export function GridBoard({
     ? { ...boardStyle, zIndex: 2, background: 'transparent' }
     : boardStyle;
 
-  const cells = Array.from({ length: rows }, (_, row) =>
-    Array.from({ length: cols }, (_, col) => (
-      <div
-        key={`${row}-${col}`}
-        data-cell
-        data-row={row}
-        data-col={col}
-        role="gridcell"
-        className="encore-board-cell"
-        style={cellStyle}
-      >
-        {renderCell(row, col)}
-      </div>
-    )),
-  );
+  const cells = Array.from({ length: rows }, (_, row) => (
+    <div key={row} role="row" aria-rowindex={row + 1} style={{ display: 'contents' }}>
+      {Array.from({ length: cols }, (_, col) => (
+        <div
+          key={`${row}-${col}`}
+          data-cell
+          data-row={row}
+          data-col={col}
+          role="gridcell"
+          aria-colindex={col + 1}
+          className="encore-board-cell"
+          style={cellStyle}
+        >
+          {renderCell(row, col)}
+        </div>
+      ))}
+    </div>
+  ));
 
   return (
     <div
@@ -430,6 +438,8 @@ export function GridBoard({
         className="encore-board"
         style={contentBoardStyle}
         role="grid"
+        aria-rowcount={rows}
+        aria-colcount={cols}
         aria-label={ariaLabel}
         {...pointerHandlers}
       >

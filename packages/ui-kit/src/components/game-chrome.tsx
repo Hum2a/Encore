@@ -163,10 +163,10 @@ export function DifficultyPicker({
   onChange: (value: string) => void;
 }) {
   return (
-    <label className="flex items-center gap-2 text-sm">
-      <span className="text-[var(--encore-muted)]">Difficulty</span>
+    <label className="encore-difficulty">
+      <span>Difficulty</span>
       <select
-        className="encore-focus-ring rounded-[var(--encore-radius)] border border-[var(--encore-border)] px-2 py-2 min-h-[44px] bg-[var(--encore-surface)]"
+        className="encore-difficulty__select encore-focus-ring"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-label="Difficulty"
@@ -198,6 +198,8 @@ export interface VictorySheetProps {
   maxStreak: number;
   wins: number;
   bestTimeMs: number | null;
+  summaryStats?: readonly { label: string; value: string | number }[];
+  resultTitle?: string;
   outcome?: 'won' | 'lost';
   failureLabel?: string;
   guessesUsed?: number;
@@ -240,6 +242,8 @@ export function VictorySheet({
   maxStreak,
   wins,
   bestTimeMs,
+  summaryStats,
+  resultTitle,
   outcome = 'won',
   failureLabel = 'Out of rows',
   guessesUsed,
@@ -326,7 +330,9 @@ export function VictorySheet({
       <div className="encore-sheet encore-sheet--victory">
         <header className="encore-sheet__header">
           <p className="encore-sheet__eyebrow">{outcome === 'lost' ? failureLabel : 'Solved'}</p>
-          <h2 className="encore-sheet__title">{outcome === 'lost' ? 'Next time' : 'Nice work'}</h2>
+          <h2 className="encore-sheet__title">
+            {resultTitle ?? (outcome === 'lost' ? 'Next time' : 'Nice work')}
+          </h2>
           <p className="encore-sheet__lede">
             {guessesUsed != null && maxGuesses != null
               ? `${outcome === 'lost' ? 'X' : guessesUsed}/${maxGuesses} · ${formatMs(elapsedMs)}`
@@ -370,26 +376,37 @@ export function VictorySheet({
           </details>
         ) : null}
 
-        <dl className="encore-sheet__stats">
-          <div className="encore-sheet__stat">
-            <dt className="encore-sheet__stat-label">Daily streak</dt>
-            <dd className="encore-sheet__stat-value">{currentStreak}</dd>
-          </div>
-          <div className="encore-sheet__stat">
-            <dt className="encore-sheet__stat-label">Best daily</dt>
-            <dd className="encore-sheet__stat-value">{maxStreak}</dd>
-          </div>
-          <div className="encore-sheet__stat">
-            <dt className="encore-sheet__stat-label">Wins</dt>
-            <dd className="encore-sheet__stat-value">{wins}</dd>
-          </div>
-          <div className="encore-sheet__stat">
-            <dt className="encore-sheet__stat-label">Best time</dt>
-            <dd className="encore-sheet__stat-value">
-              {bestTimeMs === null ? '-' : formatMs(bestTimeMs)}
-            </dd>
-          </div>
-        </dl>
+        {summaryStats ? (
+          <dl className="encore-sheet__stats">
+            {summaryStats.map((stat) => (
+              <div key={stat.label} className="encore-sheet__stat">
+                <dt className="encore-sheet__stat-label">{stat.label}</dt>
+                <dd className="encore-sheet__stat-value">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <dl className="encore-sheet__stats">
+            <div className="encore-sheet__stat">
+              <dt className="encore-sheet__stat-label">Daily streak</dt>
+              <dd className="encore-sheet__stat-value">{currentStreak}</dd>
+            </div>
+            <div className="encore-sheet__stat">
+              <dt className="encore-sheet__stat-label">Best daily</dt>
+              <dd className="encore-sheet__stat-value">{maxStreak}</dd>
+            </div>
+            <div className="encore-sheet__stat">
+              <dt className="encore-sheet__stat-label">Wins</dt>
+              <dd className="encore-sheet__stat-value">{wins}</dd>
+            </div>
+            <div className="encore-sheet__stat">
+              <dt className="encore-sheet__stat-label">Best time</dt>
+              <dd className="encore-sheet__stat-value">
+                {bestTimeMs === null ? '-' : formatMs(bestTimeMs)}
+              </dd>
+            </div>
+          </dl>
+        )}
 
         {efficiencyCaption || (guessHistogram && guessHistogram.length > 0) ? (
           <div className="encore-sheet__guess-block">

@@ -17,7 +17,9 @@ export interface RungBoardProps {
   onMove: (move: RungMove) => boolean | void;
   onUndo: () => void;
   solved: boolean;
+  onHelpVisibilityChange?: (open: boolean) => void;
   assistive?: boolean;
+  compact?: boolean;
 }
 
 const CHROME = 'beta-grid-chrome__btn encore-focus-ring';
@@ -28,12 +30,18 @@ export function RungBoard({
   onMove,
   onUndo,
   solved,
+  onHelpVisibilityChange,
   assistive,
+  compact,
 }: RungBoardProps) {
   const [drafts, setDrafts] = useState<Record<number, string>>({});
   const [notice, setNotice] = useState('');
   const signature = playState.words.join('|');
-  const rules = useBetaRules(BETA_RULES_KEYS.rung, playState.history.length > 0 || solved);
+  const rules = useBetaRules(
+    BETA_RULES_KEYS.rung,
+    playState.history.length > 0 || solved,
+    onHelpVisibilityChange,
+  );
 
   useEffect(() => {
     setDrafts({});
@@ -118,6 +126,7 @@ export function RungBoard({
         {notice}
       </p>
       <BetaGridChrome
+        hosted={Boolean(compact)}
         buttonClass={CHROME}
         canUndo={playState.history.length > 0}
         solved={solved}

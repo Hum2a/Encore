@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { BetaLockedNotice } from '../components/beta-locked.js';
 import { BrandHomeLink } from '../components/brand-home-link.js';
 import { StitchSettingsPanel } from '../games/stitch-settings.js';
@@ -21,6 +21,15 @@ import { useCatalogAccess } from '../lib/beta-access.js';
 
 export function GameSettingsPage() {
   const { game = '' } = useParams();
+  const [params] = useSearchParams();
+  const requestedReturn = params.get('returnTo');
+  const returnTo =
+    requestedReturn &&
+    (requestedReturn === `/${game}` ||
+      requestedReturn.startsWith(`/${game}/`) ||
+      requestedReturn.startsWith(`/${game}?`))
+      ? requestedReturn
+      : `/${game}`;
   const entry = listPlayerGames().find((g) => g.id === game);
   const title = entry?.displayName ?? game;
   const catalogAccess = useCatalogAccess(game);
@@ -48,7 +57,7 @@ export function GameSettingsPage() {
     <div className="stitch-settings-page">
       <header className="stitch-settings-page__header">
         <Link
-          to={`/${game}`}
+          to={returnTo}
           className="stitch-settings-page__back encore-focus-ring encore-enter--soft"
           aria-label={`Back to ${title}`}
         >

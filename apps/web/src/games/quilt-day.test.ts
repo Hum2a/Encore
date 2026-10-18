@@ -128,7 +128,7 @@ describe('QuiltBoard day chrome', () => {
     document.body.appendChild(container);
   });
 
-  async function render(state: QuiltPlayState, solved = false) {
+  async function render(state: QuiltPlayState, solved = false, hosted = false) {
     const onMove = vi.fn(() => true);
     const onUndo = vi.fn();
     const root = createRoot(container);
@@ -140,7 +140,7 @@ describe('QuiltBoard day chrome', () => {
           onMove,
           onUndo,
           solved,
-          compact: true,
+          compact: hosted,
         }),
       );
     });
@@ -205,5 +205,23 @@ describe('QuiltBoard day chrome', () => {
     await act(async () => {
       root.unmount();
     });
+  });
+  it('leaves hosted Undo to the shell while keeping shade controls', async () => {
+    const { root } = await render(play([null, null, null]), false, true);
+    expect(container.querySelector('.quilt-day__undo')).toBeNull();
+    expect(container.querySelector('.quilt-day__shade input')).not.toBeNull();
+    await act(async () => root.unmount());
+  });
+  it('resizes a focused tray clue with Enter, arrows, and Enter', async () => {
+    const { root, onMove } = await render(play([null, null, null]), false, true);
+    const clue = container.querySelector<HTMLButtonElement>('.quilt-day__chip')!;
+    await act(async () => clue.focus());
+    for (const key of ['Enter', 'ArrowRight', 'ArrowDown', 'Enter']) {
+      await act(async () =>
+        clue.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })),
+      );
+    }
+    expect(onMove).toHaveBeenCalledWith({ type: 'setRect', clueIndex: 0, rect: block });
+    await act(async () => root.unmount());
   });
 });

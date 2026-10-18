@@ -3,16 +3,10 @@ import {
   ZIP_PREFS_DEFAULTS,
   type StitchPathStyle,
   type ZipPresetId,
-  type ZipTone,
   useGamePrefs,
   weaveShellCssVars,
 } from '../lib/game-prefs.js';
-import {
-  playGameSfx,
-  SOUND_PACK_TONE_NOTE,
-  unlockGameSfx,
-  type SfxEvent,
-} from '../lib/game-sfx.js';
+import { playGameSfx, unlockGameSfx, type SfxEvent } from '../lib/game-sfx.js';
 
 const PRESETS: { id: ZipPresetId; label: string }[] = [
   { id: 'default', label: 'Default' },
@@ -35,12 +29,6 @@ const PATH_STYLES: { id: StitchPathStyle; label: string }[] = [
   { id: 'solid', label: 'Solid' },
   { id: 'dashed', label: 'Dashed' },
   { id: 'glow', label: 'Glow' },
-];
-
-const TONES: { id: ZipTone; label: string }[] = [
-  { id: 'soft', label: 'Soft' },
-  { id: 'bright', label: 'Bright' },
-  { id: 'arcade', label: 'Arcade' },
 ];
 
 const TEST_SOUNDS: { event: SfxEvent; label: string }[] = [
@@ -73,16 +61,18 @@ function PreviewBoard({
     // Static 5×5 preview with a short L-shaped path.
     const path = new Set([0, 1, 2, 7, 12]);
     const head = 12;
-    const labels = new Map<number, number>([
-      [0, 1],
-      [12, 2],
-      [24, 3],
+    const letters = new Map<number, string>([
+      [0, 'C'],
+      [1, 'A'],
+      [2, 'T'],
+      [7, 'E'],
+      [12, 'R'],
     ]);
     return Array.from({ length: 25 }, (_, i) => ({
       i,
       onPath: path.has(i),
       isHead: i === head,
-      label: labels.get(i),
+      label: letters.get(i) ?? 'STONE'[i % 5],
       wallR: i % 5 !== 4 && (i === 1 || i === 7),
       wallB: i < 20 && i === 2,
     }));
@@ -125,7 +115,7 @@ function PreviewBoard({
             }}
           >
             {c.label !== undefined ? (
-              <span style={{ background: waypointFill }}>{c.label}</span>
+              <span style={{ color: waypointFill, background: 'transparent' }}>{c.label}</span>
             ) : null}
           </div>
         ))}
@@ -278,19 +268,7 @@ export function WeaveSettingsPanel() {
             onChange={(e) => updatePrefs({ volume: Number(e.target.value) })}
           />
         </label>
-        <p>{SOUND_PACK_TONE_NOTE}</p>
-        <div className="weave-settings__presets" role="group" aria-label="Tone">
-          {TONES.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              className={`weave-settings__chip encore-focus-ring${prefs.tone === t.id ? ' weave-settings__chip--active' : ''}`}
-              onClick={() => updatePrefs({ tone: t.id })}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
+
         <div className="weave-settings__presets">
           {TEST_SOUNDS.map(({ event, label }) => (
             <button

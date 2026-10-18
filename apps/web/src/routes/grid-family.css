@@ -1,0 +1,148 @@
+/* Grid-game navigation has its own row so actions cannot cover mode links. */
+.grid-family-shell > header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 0.5rem;
+  padding: 0.5rem 0.75rem;
+  max-width: 100%;
+}
+
+.grid-family-shell > header > .play-nav__modes {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  min-width: 0;
+  max-width: 100%;
+  gap: 0.25rem;
+}
+
+.grid-family-shell .play-nav__mode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0.35rem 0.6rem;
+}
+
+.grid-family-shell :is(.encore-shell__left, .weave-shell__left) {
+  min-width: 0;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+}
+
+.grid-family-shell :is(.encore-shell__right, .weave-shell__right) {
+  min-width: 0;
+  flex-wrap: nowrap;
+  gap: 0.25rem;
+}
+
+.grid-family-tools {
+  position: relative;
+}
+
+.grid-family-tools summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.grid-family-tools__menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 30;
+  padding: 0.5rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+  min-width: 9rem;
+}
+
+.grid-family-utilities {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 0 0.75rem;
+}
+
+.grid-family-utilities > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--encore-muted);
+  font-size: 0.85rem;
+}
+
+.grid-family-difficulty-note {
+  text-align: center;
+  color: var(--encore-muted);
+  font-size: 0.8rem;
+  margin: 0.25rem 0;
+}
+
+.grid-family-shell :is(.encore-shell__main, .weave-shell__main) {
+  padding: 0.5rem 0.75rem 1rem;
+}
+
+.grid-family-shell :is(.encore-shell__panel, .weave-shell__panel) {
+  min-width: 0;
+  width: 100%;
+  max-width: 40rem;
+}
+
+.grid-family-shell .shell-day-practice-token {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.grid-family-shell .shell-day-practice-token code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 480px) {
+  .grid-family-shell
+    :is(.encore-shell__right, .weave-shell__right)
+    > [aria-label^='Current streak'] {
+    display: none;
+  }
+
+  .grid-family-shell :is(.encore-shell__title, .weave-shell__title) {
+    font-size: 1.1rem;
+  }
+
+  .grid-family-shell :is(.encore-shell__panel, .weave-shell__panel) {
+    padding: 0.65rem;
+  }
+
+  .grid-family-shell .shell-day-guest {
+    margin: 0;
+    padding: 0 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .grid-family-shell :is(.quilt-day__coach, .weave-coach) {
+    padding: 0.4rem;
+    margin: 0.25rem 0;
+  }
+
+  .grid-family-shell .weave-tray__hint {
+    display: none;
+  }
+}
+
+.home-game-row__status p,
+.home-game-row__status a {
+  letter-spacing: normal;
+  text-transform: none;
+  font-weight: 400;
+}
+.home-game-row__status a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+}

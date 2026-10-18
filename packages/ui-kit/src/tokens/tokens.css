@@ -192,6 +192,7 @@
 }
 
 .encore-sheet--victory {
+  width: min(100%, 30rem);
   background:
     linear-gradient(
       160deg,
@@ -500,4 +501,21 @@
   .encore-sheet {
     animation: none;
   }
+}
+
+.encore-difficulty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--encore-muted);
+  font-size: 0.875rem;
+}
+.encore-difficulty__select {
+  min-height: 44px;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  padding: 0.4rem 0.6rem;
+  background: var(--encore-surface);
+  color: var(--encore-ink);
+  font: inherit;
 }

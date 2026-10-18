@@ -6,7 +6,8 @@ import type { PolarPlayState, PolarPuzzle } from '@encore/game-polar';
 import type { CrestPlayState, CrestPuzzle } from '@encore/game-crest';
 import type { RungPlayState, RungPuzzle } from '@encore/game-rung';
 import type { NeedlePlayState, NeedlePuzzle } from '@encore/game-needle';
-import { utcTodayIso } from '../../lib/play-state-db.js';
+import { isCuratedCatalogueToken } from '../../lib/catalogue.js';
+import { playStateKey, utcTodayIso } from '../../lib/play-state-db.js';
 import type { GameHostAdapter, PersistedState, ShareInput } from './types.js';
 
 function isValidZipSaved(saved: PersistedState): boolean {
@@ -140,9 +141,40 @@ function gridAdapter(
   extra: Partial<GameHostAdapter> = {},
 ): GameHostAdapter {
   return {
-    defaultDifficulty: (fromQuery) => fromQuery || 'easy',
+    defaultDifficulty: (fromQuery) =>
+      ['easy', 'medium', 'hard'].includes(fromQuery ?? '') ? fromQuery! : 'easy',
+    storageKey: (ctx) => {
+      if (ctx.mode === 'practice') {
+        if (ctx.practiceToken && isCuratedCatalogueToken(ctx.practiceToken))
+          return playStateKey(ctx.gameId, `practice:${ctx.practiceToken}`);
+        return playStateKey(
+          ctx.gameId,
+          `practice:${ctx.practiceToken ? `${ctx.practiceToken}:` : ''}${ctx.difficulty}`,
+        );
+      }
+      return ctx.mode === 'archive' && ctx.date
+        ? playStateKey(ctx.gameId, `archive:${ctx.date}:${ctx.difficulty}`)
+        : null;
+    },
+    fallbackKeys: (ctx) =>
+      ctx.mode === 'practice' && (!ctx.practiceToken || !isCuratedCatalogueToken(ctx.practiceToken))
+        ? [playStateKey(ctx.gameId, `practice${ctx.practiceToken ? `:${ctx.practiceToken}` : ''}`)]
+        : ctx.mode === 'archive' && ctx.date
+          ? [playStateKey(ctx.gameId, `archive:${ctx.date}`)]
+          : [],
+    nextIsRandomPractice: (ctx) =>
+      ctx.mode === 'practice' &&
+      (!ctx.practiceToken || !isCuratedCatalogueToken(ctx.practiceToken)),
     validateSaved,
     catalogue: true,
+    shareText: ({ gameId, mode, date, difficulty, elapsedMs, hintsUsed, solved }) => {
+      if (!solved) return undefined;
+      const name = gameId.charAt(0).toUpperCase() + gameId.slice(1);
+      const seconds = Math.floor(elapsedMs / 1000);
+      const time = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+      const context = mode === 'practice' ? 'Practice' : (date ?? utcTodayIso());
+      return `Encore ${name} · ${context}\n${difficulty} · ${time} · ${hintsUsed} hint${hintsUsed === 1 ? '' : 's'}`;
+    },
     ...extra,
   };
 }
@@ -155,7 +187,12 @@ export const GRID_ADAPTERS: Record<string, GameHostAdapter> = {
   polar: gridAdapter(isValidPolarSaved),
   crest: gridAdapter(isValidCrestSaved),
   rung: gridAdapter(isValidRungSaved),
-  needle: gridAdapter(isValidNeedleSaved),
+  needle: gridAdapter(isValidNeedleSaved, {
+    rejectReason: (reason) =>
+      reason === 'decoy'
+        ? 'That category does not fit all the clues. Try another.'
+        : 'Choose an available category.',
+  }),
 };
 
 /** The engine demo (dev only) and any game without its own adapter. */

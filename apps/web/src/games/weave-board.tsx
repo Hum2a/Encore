@@ -340,7 +340,6 @@ export function WeaveBoard({
   puzzle,
   playState,
   onMove,
-  onUndo,
   solved,
   compact = false,
   shakeToken = 0,
@@ -595,7 +594,14 @@ export function WeaveBoard({
     if (solved) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (
+        e.defaultPrevented ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.altKey ||
+        document.querySelector('[aria-modal="true"]')
+      )
+        return;
       const target = e.target as HTMLElement | null;
       if (
         target &&
@@ -901,10 +907,6 @@ export function WeaveBoard({
                     const kind = classifyWeaveInvalid(puzzle, playStateRef.current, cell);
                     if (kind) showInvalid(kind);
                   }
-                }
-                if (e.key === 'z' || e.key === 'Z' || e.key === 'Backspace') {
-                  e.preventDefault();
-                  onUndo();
                 }
               }}
               className={[

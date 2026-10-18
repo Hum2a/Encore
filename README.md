@@ -162,3 +162,5 @@ npm run secrets:check:prod     # verify required secrets before prod sync
 Summit World Tour adds a 33-Pokémon rotation spanning all nine introduction generations and exhibitions against Iris, Diantha, Professor Kukui, Leon and Nemona. Browse trainer regions, battle rules and challenge types at `/summit/battles`. Staff can save shared pool drafts and submit sources for review at `/admin/summit`. Publication retains the offline content validation and balance gates. See [battle improvements](docs/summit/battle-improvements.md).
 
 Feedback: home and game header Feedback buttons submit bug reports and feature requests to `/admin/contact`. Apply migration `0021_feedback` before deploying. See [ADR 0025](docs/decisions/0025-feedback-tickets.md).
+
+Grid-game navigation, keyboard controls, timer policy and progress compatibility are documented in [the grid experience quality pass](docs/quality/grid-experience.md).

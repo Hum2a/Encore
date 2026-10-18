@@ -20,6 +20,7 @@ import {
   useBetaRules,
 } from './beta-grids-day.js';
 import { BetaGridChrome, BetaRulesCard } from './beta-grids-chrome.js';
+import { useGridKeyboard } from './use-grid-keyboard.js';
 import './beta-grids-day.css';
 
 export interface LatticeBoardProps {
@@ -28,6 +29,7 @@ export interface LatticeBoardProps {
   onMove: (move: LatticeMove) => boolean | void;
   onUndo: () => void;
   solved: boolean;
+  onHelpVisibilityChange?: (open: boolean) => void;
   compact?: boolean;
   solution?: unknown;
   revealSolution?: boolean;
@@ -46,15 +48,23 @@ export function LatticeBoard({
   onMove,
   onUndo,
   solved,
+  onHelpVisibilityChange,
   compact,
   revealSolution,
   solution,
   assistive,
 }: LatticeBoardProps) {
+  const keyboard = useGridKeyboard(SIZE, SIZE, (cell) => {
+    if (!solved) onMove({ type: 'select', cell });
+  });
   const rectsRef = useRef<readonly CellRect[]>([]);
   const [, setRectsVersion] = useState(0);
   const conflicts = useMemo(() => allConflicts(playState.board), [playState.board]);
-  const rules = useBetaRules(BETA_RULES_KEYS.lattice, playState.history.length > 0 || solved);
+  const rules = useBetaRules(
+    BETA_RULES_KEYS.lattice,
+    playState.history.length > 0 || solved,
+    onHelpVisibilityChange,
+  );
 
   const solutionGrid =
     revealSolution && solution && typeof solution === 'object' && 'grid' in solution
@@ -100,7 +110,36 @@ export function LatticeBoard({
     const peek = solutionGrid?.[cell];
 
     return (
-      <div
+      <button
+        type="button"
+        data-grid-cell={cell}
+        tabIndex={(selected ?? 0) === cell ? 0 : -1}
+        aria-label={`Row ${row + 1}, column ${col + 1}, ${value || 'empty'}${given ? ', given' : ', editable'}${inConflict ? ', conflict' : ''}${notes ? `, notes ${[1, 2, 3, 4, 5, 6].filter((d) => hasNote(notes, d)).join(', ')}` : ''}`}
+        aria-pressed={isSelected}
+        aria-disabled={solved || given}
+        onFocus={() => {
+          if (!solved && selected !== cell) onMove({ type: 'select', cell });
+        }}
+        onKeyDown={(event) => {
+          if (event.altKey || event.ctrlKey || event.metaKey) return;
+          if (keyboard.navigate(event, cell) || solved) return;
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            onMove({ type: 'select', cell });
+          } else if (/^[1-6]$/.test(event.key)) {
+            event.preventDefault();
+            onMove({
+              type: playState.notesMode ? 'toggleNote' : 'setDigit',
+              digit: Number(event.key) as 1 | 2 | 3 | 4 | 5 | 6,
+            });
+          } else if (event.key === 'Backspace' || event.key === 'Delete') {
+            event.preventDefault();
+            onMove({ type: 'erase' });
+          } else if (event.key.toLowerCase() === 'n') {
+            event.preventDefault();
+            onMove({ type: 'setNotesMode', on: !playState.notesMode });
+          }
+        }}
         className={[
           'lattice-cell',
           given ? 'lattice-cell--given' : '',
@@ -131,7 +170,7 @@ export function LatticeBoard({
         ) : peek && revealSolution ? (
           <span className="lattice-cell__peek">{peek}</span>
         ) : null}
-      </div>
+      </button>
     );
   };
 
@@ -143,6 +182,7 @@ export function LatticeBoard({
 
   return (
     <div
+      ref={keyboard.ref}
       className={`lattice-board${compact ? ' lattice-board--compact' : ''}${assistive ? ' lattice-board--assistive' : ''}`}
     >
       <GridBoard
@@ -197,6 +237,7 @@ export function LatticeBoard({
       </div>
 
       <BetaGridChrome
+        hosted={Boolean(compact)}
         buttonClass={CHROME}
         canUndo={playState.history.length > 0}
         solved={solved}

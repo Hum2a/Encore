@@ -9,7 +9,9 @@ export interface NeedleBoardProps {
   onMove: (move: NeedleMove) => boolean | void;
   onUndo: () => void;
   solved: boolean;
+  onHelpVisibilityChange?: (open: boolean) => void;
   assistive?: boolean;
+  compact?: boolean;
 }
 
 const CHROME = 'beta-grid-chrome__btn needle-choice encore-focus-ring';
@@ -20,9 +22,15 @@ export function NeedleBoard({
   onMove,
   onUndo,
   solved,
+  onHelpVisibilityChange,
   assistive,
+  compact,
 }: NeedleBoardProps) {
-  const rules = useBetaRules(BETA_RULES_KEYS.needle, playState.history.length > 0 || solved);
+  const rules = useBetaRules(
+    BETA_RULES_KEYS.needle,
+    playState.history.length > 0 || solved,
+    onHelpVisibilityChange,
+  );
 
   return (
     <div className={`needle-board${assistive ? ' needle-board--assistive' : ''}`}>
@@ -51,6 +59,7 @@ export function NeedleBoard({
         })}
       </div>
       <BetaGridChrome
+        hosted={Boolean(compact)}
         buttonClass={CHROME}
         canUndo={playState.history.length > 0}
         solved={solved}

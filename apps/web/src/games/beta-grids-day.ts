@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 /** Helpers for Lattice, Polar, Crest, Rung, and Needle day QoL. */
 
@@ -35,7 +35,7 @@ export const BETA_RULES: Record<keyof typeof BETA_RULES_KEYS, readonly string[]>
   needle: [
     'The clue words share one category.',
     'Pick that category from the list.',
-    'Choices you have ruled out stay struck through.',
+    'An incorrect choice shows a message. Hints strike out a choice for you.',
   ],
 };
 
@@ -62,7 +62,11 @@ export function dismissRules(storage: RulesStorage | null, key: string): void {
   }
 }
 
-export function useBetaRules(key: string, started: boolean) {
+export function useBetaRules(
+  key: string,
+  started: boolean,
+  onVisibilityChange?: (open: boolean) => void,
+) {
   const [dismissed, setDismissed] = useState(() =>
     rulesDismissed(typeof localStorage === 'undefined' ? null : localStorage, key),
   );
@@ -73,7 +77,12 @@ export function useBetaRules(key: string, started: boolean) {
     setHelpOpen(false);
   }, [key]);
   const openHelp = useCallback(() => setHelpOpen(true), []);
-  return { show: helpOpen || (!dismissed && !started), dismiss, openHelp };
+  const show = helpOpen || (!dismissed && !started);
+  useEffect(() => {
+    onVisibilityChange?.(show);
+    return () => onVisibilityChange?.(false);
+  }, [show, onVisibilityChange]);
+  return { show, dismiss, openHelp };
 }
 
 export function digitRemaining(board: readonly number[], digit: number, size = 6): number {

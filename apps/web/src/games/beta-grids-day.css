@@ -206,3 +206,23 @@
     flex: 1 1 calc(50% - 0.4rem);
   }
 }
+
+/* Preserve cell borders while replacing generic divs with keyboard-focusable buttons. */
+button.lattice-cell,
+button.polar-cell,
+button.crest-cell {
+  appearance: none;
+  border-top: 0;
+  border-left: 0;
+  border-radius: 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--encore-ink);
+}
+
+button[data-grid-cell]:focus-visible {
+  outline: 3px solid var(--encore-focus);
+  outline-offset: -3px;
+}

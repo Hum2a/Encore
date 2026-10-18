@@ -583,7 +583,7 @@ export function QuiltBoard({
     (e: ReactKeyboardEvent) => {
       if (solved) return;
       const target = e.target as HTMLElement | null;
-      if (target?.closest('.quilt-day__tray, .quilt-day__tools, .quilt-day__coach')) return;
+      if (target?.closest('.quilt-day__tools, .quilt-day__coach')) return;
       const n = puzzle.clues.length;
       if (n === 0) return;
 
@@ -635,14 +635,15 @@ export function QuiltBoard({
       }
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        const clue = puzzle.clues[focusSeed];
+        const clueIndex = focusSeed;
+        const clue = puzzle.clues[clueIndex];
         if (!clue) return;
-        onMove({ type: 'select', clueIndex: focusSeed });
-        const existing = playStateRef.current.regions[focusSeed];
+        onMove({ type: 'select', clueIndex });
+        const existing = playStateRef.current.regions[clueIndex];
         const seed = fromCell(clue.cell, cols);
         const anchor = existing ? { row: existing.r1, col: existing.c1 } : seed;
         anchorRef.current = anchor;
-        dragClueRef.current = focusSeed;
+        dragClueRef.current = clueIndex;
         draftRef.current = existing ?? {
           r0: seed.row,
           c0: seed.col,
@@ -816,7 +817,7 @@ export function QuiltBoard({
       <p className="quilt-day__keys">
         {kbAnchor
           ? 'Arrow the anchor, Enter to stamp'
-          : 'Pick a clue, then arrow the anchor, Enter to stamp'}
+          : 'Focus a clue and press Enter to resize. Use arrows, then Enter to place. Escape cancels.'}
       </p>
 
       <div className="quilt-day__tray" role="listbox" aria-label="Clues">
@@ -828,6 +829,7 @@ export function QuiltBoard({
               type="button"
               role="option"
               aria-selected={playState.selected === i}
+              onFocus={() => setFocusSeed(i)}
               className={[
                 'quilt-day__chip',
                 'encore-focus-ring',
@@ -853,14 +855,16 @@ export function QuiltBoard({
       </div>
 
       <div className="quilt-day__tools">
-        <button
-          type="button"
-          className="quilt-day__undo encore-focus-ring"
-          onClick={() => onUndo()}
-          disabled={solved || playState.history.length === 0}
-        >
-          Undo
-        </button>
+        {!compact && (
+          <button
+            type="button"
+            className="quilt-day__undo encore-focus-ring"
+            onClick={() => onUndo()}
+            disabled={solved || playState.history.length === 0}
+          >
+            Undo
+          </button>
+        )}
         <label className="quilt-day__shade">
           <input
             type="checkbox"

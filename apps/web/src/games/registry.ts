@@ -399,6 +399,7 @@ export interface GameBoardProps {
   onUndo: () => void;
   solved: boolean;
   compact?: boolean;
+  onHelpVisibilityChange?: (open: boolean) => void;
   /** Developer peek - game-specific solution payload. */
   solution?: unknown;
   revealSolution?: boolean;

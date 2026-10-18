@@ -58,9 +58,11 @@ function useReducedData(): [boolean, (next: boolean) => void] {
 
 export function ShellChrome({
   showSearch = false,
+  compact = false,
   onSearch,
 }: {
   showSearch?: boolean;
+  compact?: boolean;
   onSearch?: (query: string) => void;
 }) {
   const [left, setLeft] = useState(() => formatCountdown(msUntilUtcMidnight(Date.now())));
@@ -173,6 +175,8 @@ export function ShellChrome({
     opener.current?.focus();
   };
 
+  const Utilities = compact ? 'details' : 'div';
+
   return (
     <>
       {offline ? (
@@ -180,67 +184,70 @@ export function ShellChrome({
           You are offline. Saved boards on this browser can still be played.
         </p>
       ) : null}
-      <div className="shell-day-countdown">
-        <button
-          type="button"
-          className="encore-focus-ring"
-          aria-expanded={!collapsed}
-          onClick={() => setCollapsed((v) => !v)}
-        >
-          {collapsed ? 'Show time left today' : `Today left ${left} UTC`}
-        </button>
-      </div>
-      <div className="shell-day-bar">
-        {showSearch ? (
-          <label className="shell-day-search" htmlFor={searchId}>
-            <span className="sr-only">Search games</span>
-            <input
-              id={searchId}
-              className="encore-focus-ring"
-              type="search"
-              placeholder="Search games"
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                onSearch?.(event.target.value);
-              }}
-            />
-          </label>
-        ) : null}
-        <div className="shell-day-menu">
+      <Utilities className={compact ? 'grid-family-utilities' : 'shell-utilities'}>
+        {compact ? <summary className="encore-focus-ring">Day and recent games</summary> : null}
+        <div className="shell-day-countdown">
           <button
             type="button"
             className="encore-focus-ring"
-            aria-expanded={recentOpen}
-            onClick={() => {
-              setRecent(readRecent());
-              setRecentOpen((v) => !v);
-            }}
+            aria-expanded={!collapsed}
+            onClick={() => setCollapsed((v) => !v)}
           >
-            Recent
+            {collapsed ? 'Show time left today' : `Today left ${left} UTC`}
           </button>
-          {recentOpen ? (
-            <ul className="shell-day-menu__list">
-              {recent.length === 0 ? <li>No recent games yet.</li> : null}
-              {recent.map((play) => (
-                <li key={play.href}>
-                  <Link to={play.href} onClick={() => setRecentOpen(false)}>
-                    {play.name} · {play.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : null}
         </div>
-        <label className="shell-day-chip">
-          <input
-            type="checkbox"
-            checked={reduced}
-            onChange={(event) => setReduced(event.target.checked)}
-          />{' '}
-          Reduced data
-        </label>
-      </div>
+        <div className="shell-day-bar">
+          {showSearch ? (
+            <label className="shell-day-search" htmlFor={searchId}>
+              <span className="sr-only">Search games</span>
+              <input
+                id={searchId}
+                className="encore-focus-ring"
+                type="search"
+                placeholder="Search games"
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  onSearch?.(event.target.value);
+                }}
+              />
+            </label>
+          ) : null}
+          <div className="shell-day-menu">
+            <button
+              type="button"
+              className="encore-focus-ring"
+              aria-expanded={recentOpen}
+              onClick={() => {
+                setRecent(readRecent());
+                setRecentOpen((v) => !v);
+              }}
+            >
+              Recent
+            </button>
+            {recentOpen ? (
+              <ul className="shell-day-menu__list">
+                {recent.length === 0 ? <li>No recent games yet.</li> : null}
+                {recent.map((play) => (
+                  <li key={play.href}>
+                    <Link to={play.href} onClick={() => setRecentOpen(false)}>
+                      {play.name} · {play.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+          <label className="shell-day-chip">
+            <input
+              type="checkbox"
+              checked={reduced}
+              onChange={(event) => setReduced(event.target.checked)}
+            />{' '}
+            Reduced data
+          </label>
+        </div>
+      </Utilities>
       {palette ? (
         <div className="shell-day-palette" role="presentation" onClick={closePalette}>
           <div

@@ -15,6 +15,7 @@ import {
   useBetaRules,
 } from './beta-grids-day.js';
 import { BetaGridChrome, BetaRulesCard } from './beta-grids-chrome.js';
+import { useGridKeyboard } from './use-grid-keyboard.js';
 import './beta-grids-day.css';
 
 export interface PolarBoardProps {
@@ -23,6 +24,7 @@ export interface PolarBoardProps {
   onMove: (move: PolarMove) => boolean | void;
   onUndo: () => void;
   solved: boolean;
+  onHelpVisibilityChange?: (open: boolean) => void;
   compact?: boolean;
   solution?: unknown;
   revealSolution?: boolean;
@@ -37,11 +39,15 @@ export function PolarBoard({
   onMove,
   onUndo,
   solved,
+  onHelpVisibilityChange,
   compact,
   revealSolution,
   solution,
   assistive,
 }: PolarBoardProps) {
+  const keyboard = useGridKeyboard(puzzle.size, puzzle.size, (cell) => {
+    if (!solved) onMove({ type: 'select', cell });
+  });
   const rectsRef = useRef<readonly CellRect[]>([]);
   const [, setRectsVersion] = useState(0);
   const [ruledOut, setRuledOut] = useState<Readonly<Record<number, boolean>>>({});
@@ -53,7 +59,11 @@ export function PolarBoard({
     () => new Set(threeInARowCells(playState.board, puzzle.size)),
     [playState.board, puzzle.size],
   );
-  const rules = useBetaRules(BETA_RULES_KEYS.polar, playState.history.length > 0 || solved);
+  const rules = useBetaRules(
+    BETA_RULES_KEYS.polar,
+    playState.history.length > 0 || solved,
+    onHelpVisibilityChange,
+  );
   const solutionGrid =
     revealSolution && solution && typeof solution === 'object' && 'grid' in solution
       ? (solution as { grid: number[] }).grid
@@ -103,6 +113,7 @@ export function PolarBoard({
 
   return (
     <div
+      ref={keyboard.ref}
       className={`polar-board${compact ? ' polar-board--compact' : ''}${assistive ? ' polar-board--assistive' : ''}`}
       style={{ ['--polar-n' as string]: String(size) }}
     >
@@ -119,7 +130,37 @@ export function PolarBoard({
               const peek = solutionGrid?.[cell];
               const flagged = value === 0 && ruledOut[cell] === true;
               return (
-                <div
+                <button
+                  type="button"
+                  data-grid-cell={cell}
+                  tabIndex={(playState.selected ?? 0) === cell ? 0 : -1}
+                  aria-label={`Row ${row + 1}, column ${col + 1}, ${value === 1 ? 'ink' : value === 2 ? 'open' : 'empty'}${given ? ', given' : ', editable'}${conflicts.has(cell) ? ', conflict' : ''}${flagged ? ', flagged' : ''}`}
+                  aria-pressed={playState.selected === cell}
+                  aria-disabled={solved || given}
+                  onFocus={() => {
+                    if (!solved && playState.selected !== cell) onMove({ type: 'select', cell });
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.altKey || event.ctrlKey || event.metaKey) return;
+                    if (keyboard.navigate(event, cell) || solved) return;
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      onMove({ type: 'select', cell });
+                    } else if (event.key === '1' || event.key === '2') {
+                      event.preventDefault();
+                      onMove({ type: 'place', cell, value: Number(event.key) as 1 | 2 });
+                    } else if (
+                      event.key === 'Backspace' ||
+                      event.key === 'Delete' ||
+                      event.key === '0'
+                    ) {
+                      event.preventDefault();
+                      onMove({ type: 'place', cell, value: 0 });
+                    } else if (event.key.toLowerCase() === 'x') {
+                      event.preventDefault();
+                      toggleCannot();
+                    }
+                  }}
                   className={[
                     'polar-cell',
                     given ? 'polar-cell--given' : '',
@@ -145,7 +186,7 @@ export function PolarBoard({
                   {value === 0 && peek === 2 ? (
                     <span className="polar-tile polar-tile--peek-open" />
                   ) : null}
-                </div>
+                </button>
               );
             }}
             onRectsChange={onRectsChange}
@@ -217,6 +258,7 @@ export function PolarBoard({
         </button>
       </div>
       <BetaGridChrome
+        hosted={Boolean(compact)}
         buttonClass={CHROME}
         canUndo={playState.history.length > 0}
         solved={solved}

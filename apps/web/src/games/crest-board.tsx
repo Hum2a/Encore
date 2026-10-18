@@ -8,6 +8,7 @@ import { GridBoard, usePointerInput, type CellRect } from '@encore/ui-kit';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { BETA_RULES, BETA_RULES_KEYS, crestGhostCells, useBetaRules } from './beta-grids-day.js';
 import { BetaGridChrome, BetaRulesCard } from './beta-grids-chrome.js';
+import { useGridKeyboard } from './use-grid-keyboard.js';
 import './beta-grids-day.css';
 
 export interface CrestBoardProps {
@@ -16,6 +17,7 @@ export interface CrestBoardProps {
   onMove: (move: CrestMove) => boolean | void;
   onUndo: () => void;
   solved: boolean;
+  onHelpVisibilityChange?: (open: boolean) => void;
   compact?: boolean;
   solution?: unknown;
   revealSolution?: boolean;
@@ -30,11 +32,15 @@ export function CrestBoard({
   onMove,
   onUndo,
   solved,
+  onHelpVisibilityChange,
   compact,
   revealSolution,
   solution,
   assistive,
 }: CrestBoardProps) {
+  const keyboard = useGridKeyboard(puzzle.size, puzzle.size, (cell) => {
+    if (!solved) onMove({ type: 'select', cell });
+  });
   const rectsRef = useRef<readonly CellRect[]>([]);
   const [, setRectsVersion] = useState(0);
   const conflicts = useMemo(
@@ -45,7 +51,11 @@ export function CrestBoard({
     () => crestGhostCells(playState.board, puzzle.size),
     [playState.board, puzzle.size],
   );
-  const rules = useBetaRules(BETA_RULES_KEYS.crest, playState.history.length > 0 || solved);
+  const rules = useBetaRules(
+    BETA_RULES_KEYS.crest,
+    playState.history.length > 0 || solved,
+    onHelpVisibilityChange,
+  );
   const solutionGrid =
     revealSolution && solution && typeof solution === 'object' && 'grid' in solution
       ? (solution as { grid: number[] }).grid
@@ -73,6 +83,7 @@ export function CrestBoard({
 
   return (
     <div
+      ref={keyboard.ref}
       className={`crest-board${compact ? ' crest-board--compact' : ''}${assistive ? ' crest-board--assistive' : ''}`}
     >
       <GridBoard
@@ -85,7 +96,27 @@ export function CrestBoard({
           const marked = (playState.board[cell] ?? 0) === 1;
           const peek = solutionGrid?.[cell] === 1;
           return (
-            <div
+            <button
+              type="button"
+              data-grid-cell={cell}
+              tabIndex={(playState.selected ?? 0) === cell ? 0 : -1}
+              aria-label={`Row ${row + 1}, column ${col + 1}, ${marked ? 'mark' : 'empty'}${given ? ', given' : ', editable'}${conflicts.has(cell) ? ', conflict' : ''}${ghosts.has(cell) ? ', attacked' : ''}`}
+              aria-pressed={marked}
+              aria-disabled={solved || given}
+              onFocus={() => {
+                if (!solved && playState.selected !== cell) onMove({ type: 'select', cell });
+              }}
+              onKeyDown={(event) => {
+                if (event.altKey || event.ctrlKey || event.metaKey) return;
+                if (keyboard.navigate(event, cell) || solved) return;
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  if (!given) onMove({ type: 'place', cell, value: marked ? 0 : 1 });
+                } else if (event.key === 'Backspace' || event.key === 'Delete') {
+                  event.preventDefault();
+                  if (!given) onMove({ type: 'place', cell, value: 0 });
+                }
+              }}
               className={[
                 'crest-cell',
                 given ? 'crest-cell--given' : '',
@@ -102,7 +133,7 @@ export function CrestBoard({
                 <span className={`crest-mark${given ? ' crest-mark--given' : ''}`} />
               ) : null}
               {!marked && peek ? <span className="crest-mark crest-mark--peek" /> : null}
-            </div>
+            </button>
           );
         }}
         onRectsChange={onRectsChange}
@@ -111,6 +142,7 @@ export function CrestBoard({
         aria-label="Crest puzzle board"
       />
       <BetaGridChrome
+        hosted={Boolean(compact)}
         buttonClass={CHROME}
         canUndo={playState.history.length > 0}
         solved={solved}

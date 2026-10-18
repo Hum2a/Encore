@@ -1,3 +1,4 @@
+import './grid-family.css';
 import { FeedbackButton } from '../components/feedback-button.js';
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
@@ -258,10 +259,10 @@ function GameRow({
     <li
       className={`home-game-row encore-enter--fast${unlocked ? '' : ' home-game-row--soon'}`}
       style={enterDelay(index)}
-      aria-disabled={unlocked ? undefined : true}
+      aria-disabled={unlocked || entry.status === 'beta' ? undefined : true}
       aria-label={unlocked ? undefined : `${entry.displayName}, ${soonAnnounce}`}
     >
-      {!unlocked ? <KeepOutTape label={soonLabel} /> : null}
+      {!unlocked && entry.status !== 'beta' ? <KeepOutTape label={soonLabel} /> : null}
       <div className="home-game-row__copy">
         <div className="home-game-row__titles">
           <h3 className="home-game-row__name">
@@ -279,7 +280,17 @@ function GameRow({
       {unlocked ? (
         <ModeRail gameId={entry.id} />
       ) : (
-        <span className="home-game-row__status home-game-row__status--sr">{soonAnnounce}</span>
+        <div className="home-game-row__status">
+          <span>{soonAnnounce}</span>
+          {entry.status === 'beta' ? (
+            <>
+              <p>Available to invited beta testers.</p>
+              <Link className="encore-focus-ring" to="/account">
+                Check account access
+              </Link>
+            </>
+          ) : null}
+        </div>
       )}
     </li>
   );

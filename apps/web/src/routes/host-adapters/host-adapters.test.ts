@@ -386,3 +386,46 @@ describe('Summit adapter', () => {
     });
   });
 });
+
+describe('grid quality policies', () => {
+  it('reports rejected Needle choices without changing puzzle generation', () => {
+    const adapter = getHostAdapter('needle');
+    expect(adapter.rejectReason?.('decoy')).toContain('does not fit all the clues');
+    expect(adapter.defaultDifficulty('invalid')).toBe('easy');
+  });
+
+  it('only offers legacy saves for non-curated practice and archive', () => {
+    const adapter = getHostAdapter('quilt');
+    expect(adapter.fallbackKeys?.(ctx({ gameId: 'quilt', mode: 'practice' }))).toHaveLength(1);
+    expect(adapter.fallbackKeys?.(ctx({ gameId: 'quilt', mode: 'archive' }))).toHaveLength(1);
+    expect(
+      adapter.fallbackKeys?.(
+        ctx({ gameId: 'quilt', mode: 'practice', practiceToken: 'quilt-cat-v1-hard-0000' }),
+      ),
+    ).toEqual([]);
+    expect(adapter.fallbackKeys?.(ctx({ gameId: 'quilt', mode: 'daily' }))).toEqual([]);
+  });
+});
+
+it('separates random practice and archive difficulties without changing curated keys', () => {
+  const adapter = getHostAdapter('quilt');
+  const practice = ctx({ gameId: 'quilt', mode: 'practice', practiceToken: 'random-token' });
+  expect(adapter.storageKey?.(practice)).toBe('quilt:practice:random-token:easy');
+  expect(adapter.storageKey?.({ ...practice, difficulty: 'hard' })).toBe(
+    'quilt:practice:random-token:hard',
+  );
+  expect(
+    adapter.storageKey?.({
+      ...practice,
+      practiceToken: 'quilt-cat-v1-hard-0000',
+      difficulty: 'hard',
+    }),
+  ).toBe('quilt:practice:quilt-cat-v1-hard-0000');
+  expect(adapter.storageKey?.({ ...practice, mode: 'archive', date: '2026-10-17' })).toBe(
+    'quilt:archive:2026-10-17:easy',
+  );
+  expect(adapter.nextIsRandomPractice?.(practice)).toBe(true);
+  expect(
+    adapter.nextIsRandomPractice?.({ ...practice, practiceToken: 'quilt-cat-v1-hard-0000' }),
+  ).toBe(false);
+});

@@ -694,7 +694,7 @@ const INTROS: Record<string, GameIntro> = {
   'glyph-sept': glyphMultiIntro(7),
   'glyph-octo': glyphMultiIntro(8),
   stitch: {
-    familiar: 'Same idea as the numbered path-fill dailies you’ve seen elsewhere.',
+    familiar: 'Join the numbers in order and fill every cell with one line.',
     steps: [
       'Start at 1 and draw one continuous line through the grid.',
       'Visit numbered waypoints in order - you cannot skip ahead.',
@@ -704,7 +704,7 @@ const INTROS: Record<string, GameIntro> = {
     Diagram: StitchDiagram,
   },
   quilt: {
-    familiar: 'Same idea as the rectangle-tiling clue grids you’ve seen elsewhere.',
+    familiar: 'Grow each clue into a rectangle until the grid is covered.',
     steps: [
       'Each coloured seed grows into a rectangle.',
       'Drag from a seed to size its region; release to lock it.',
@@ -714,7 +714,7 @@ const INTROS: Record<string, GameIntro> = {
     Diagram: QuiltDiagram,
   },
   weave: {
-    familiar: 'Same idea as the letter-path word grids you’ve seen elsewhere.',
+    familiar: 'Find words in neighboring letters and use every cell once.',
     steps: [
       'Trace an orthogonal path that spells each word in the bank.',
       'Every letter cell is used exactly once.',
@@ -724,7 +724,7 @@ const INTROS: Record<string, GameIntro> = {
     Diagram: WeaveDiagram,
   },
   lattice: {
-    familiar: 'Same idea as the small digit grids you’ve seen elsewhere.',
+    familiar: 'Place digits 1-6 once in every row, column and box.',
     steps: [
       'Fill the 6×6 board with digits 1-6.',
       'Each row, column, and 2×3 box must contain each digit once.',
@@ -734,7 +734,7 @@ const INTROS: Record<string, GameIntro> = {
     Diagram: LatticeDiagram,
   },
   polar: {
-    familiar: 'Same idea as binary paint grids with run limits you’ve seen elsewhere.',
+    familiar: 'Balance ink and open tiles without making a run of three.',
     steps: [
       'Paint each cell with one of two values.',
       'Balance rows and columns as the rules require.',
@@ -744,7 +744,7 @@ const INTROS: Record<string, GameIntro> = {
     Diagram: PolarDiagram,
   },
   crest: {
-    familiar: 'Same idea as placement puzzles where marks never attack each other.',
+    familiar: 'Place one mark in each row without sharing a column or diagonal.',
     steps: [
       'Place the required marks on the board.',
       'No two may share a row, column, or diagonal.',
@@ -754,7 +754,7 @@ const INTROS: Record<string, GameIntro> = {
     Diagram: CrestDiagram,
   },
   rung: {
-    familiar: 'Same idea as classic word ladders you’ve seen elsewhere.',
+    familiar: 'Change one letter per step to connect the two end words.',
     steps: [
       'Start from the bottom word.',
       'Change one letter at a time to climb each rung.',
@@ -764,7 +764,7 @@ const INTROS: Record<string, GameIntro> = {
     Diagram: RungDiagram,
   },
   needle: {
-    familiar: 'Same idea as category-guess word games you’ve seen elsewhere.',
+    familiar: 'Find the one category shared by all the clue words.',
     steps: [
       'Read the clue words on the board.',
       'Infer the shared category that ties them together.',

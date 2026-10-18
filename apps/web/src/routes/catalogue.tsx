@@ -435,8 +435,8 @@ export function CataloguePage() {
               <div className="catalogue__row-main">
                 <Link
                   className="catalogue__id catalogue__id--link encore-focus-ring"
-                  to={ranksHref}
-                  title={`Ranks for puzzle #${puzzle.id}`}
+                  to={playHref(puzzle.token, puzzle.difficulty)}
+                  title={`Play puzzle #${puzzle.id}`}
                 >
                   #{puzzle.id}
                 </Link>

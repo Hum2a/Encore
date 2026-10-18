@@ -13,12 +13,20 @@ export function BetaRulesCard({
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     closeRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onDismiss();
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        closeRef.current?.focus();
+      }
     };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      previous?.focus();
+    };
   }, [onDismiss]);
 
   return (
@@ -60,6 +68,7 @@ export function BetaRulesCard({
 
 export function BetaGridChrome({
   buttonClass,
+  hosted = false,
   canUndo,
   solved,
   onUndo,
@@ -67,6 +76,7 @@ export function BetaGridChrome({
   onHelp,
 }: {
   buttonClass: string;
+  hosted?: boolean;
   canUndo: boolean;
   solved: boolean;
   onUndo: () => void;
@@ -74,13 +84,26 @@ export function BetaGridChrome({
   onHelp: () => void;
 }) {
   return (
-    <div className="beta-grid-chrome" role="toolbar" aria-label="Undo, reset, and help">
-      <button type="button" className={buttonClass} onClick={onUndo} disabled={solved || !canUndo}>
-        Undo
-      </button>
-      <button type="button" className={buttonClass} onClick={onReset} disabled={solved}>
-        Reset
-      </button>
+    <div
+      className="beta-grid-chrome"
+      role="toolbar"
+      aria-label={hosted ? 'Puzzle help' : 'Undo, reset, and help'}
+    >
+      {!hosted && (
+        <button
+          type="button"
+          className={buttonClass}
+          onClick={onUndo}
+          disabled={solved || !canUndo}
+        >
+          Undo
+        </button>
+      )}
+      {!hosted && (
+        <button type="button" className={buttonClass} onClick={onReset} disabled={solved}>
+          Reset
+        </button>
+      )}
       <button type="button" className={buttonClass} onClick={onHelp}>
         Help
       </button>

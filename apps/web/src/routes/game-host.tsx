@@ -80,6 +80,7 @@ import { playGameSfx, unlockGameSfx } from '../lib/game-sfx.js';
 import { SummitTierPicker } from './summit-tier-picker.js';
 import { HostSheet, ShellChrome, SheetBridge, UnknownGame } from './shell-chrome.js';
 import './shell-day.css';
+import './grid-family.css';
 import {
   emptyBests,
   foldPersonalBest,
@@ -229,8 +230,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const [howtoOpen, setHowtoOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [hintAsk, setHintAsk] = useState(false);
-  const [hintRemember, setHintRemember] = useState(true);
-  const [mistap, setMistap] = useState(false);
+  const [hintRemember, setHintRemember] = useState(false);
+  const [boardHelpOpen, setBoardHelpOpen] = useState(false);
   const [showTimer, setShowTimer] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
   const [shownMs, setShownMs] = useState(0);
@@ -270,6 +271,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const isCrest = game === 'crest';
   const isRung = game === 'rung';
   const isNeedle = game === 'needle';
+  const isGridFamily =
+    isStitch || isQuilt || isWeave || isLattice || isPolar || isCrest || isRung || isNeedle;
   const isStack = game === 'stack';
   const isKinship = game === 'kinship';
   const isGrove = game === 'grove';
@@ -500,7 +503,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
       if (!saved && !cancelled) {
         for (const key of host.fallbackKeys?.(ctx) ?? []) {
           const candidate = await loadPlayState<PersistedState>(key);
-          if (candidate && (host.adoptFallback?.(candidate) ?? true)) {
+          if (
+            candidate &&
+            (!isGridFamily || candidate.difficulty === difficulty) &&
+            (host.adoptFallback?.(candidate) ?? true)
+          ) {
             saved = candidate;
             adoptedFrom = key;
             break;
@@ -511,6 +518,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
         const ok = host.validateSaved(saved);
         if (
           ok &&
+          (!isGridFamily || saved.difficulty === difficulty) &&
           isCurrentDatedSave(saved, date, saved.difficulty || difficulty, {
             requireDate: mode === 'daily',
           })
@@ -678,6 +686,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
     catalogLocked,
     blockedReason,
     adapterReady,
+    isGridFamily,
   ]);
 
   useEffect(() => {
@@ -740,7 +749,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
     (move: unknown): boolean => {
       const mod = gameModuleRef.current;
       const current = playStateRef.current;
-      if (!current || !mod) return false;
+      if (!current || !mod || (isGridFamily && mod.isSolved(current))) return false;
       const host = adapterRef.current;
       const result = mod.applyMove(current, move);
       const m = move as { type?: string };
@@ -756,6 +765,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
         if (reason) setRejectReason(reason);
         return false;
       }
+      if (result.state === current) return true;
       playStateRef.current = result.state;
       setPlayState(result.state);
       const counts = host.counters?.(result.state);
@@ -775,22 +785,6 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
       if (m.type === 'extend' || m.type === 'setRect' || m.type === 'submit') {
         moveCountRef.current += 1;
-      }
-      const gridCommit =
-        game === 'stitch' ||
-        game === 'weave' ||
-        game === 'quilt' ||
-        game === 'lattice' ||
-        isBetaGrid(game);
-      const quietMove =
-        m.type === 'undo' ||
-        m.type === 'reset' ||
-        m.type === 'backtrack' ||
-        m.type === 'hint' ||
-        m.type === 'backspace';
-      if (gridCommit && !quietMove && !result.solved) {
-        setMistap(true);
-        window.setTimeout(() => setMistap(false), 2000);
       }
       // Attempts that start after load (Summit's Start battle) are recorded now.
       if (host.playStarted && !host.playStarted(current) && host.playStarted(result.state)) {
@@ -989,13 +983,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
       return true;
     },
-    [game, mode, gamePrefs, accountsEnabled, difficulty, date],
+    [game, mode, gamePrefs, accountsEnabled, difficulty, date, isGridFamily],
   );
 
   const onUndo = useCallback(() => {
     const mod = gameModuleRef.current;
     const current = playStateRef.current;
-    if (!current || !mod) return;
+    if (!current || !mod || (isGridFamily && mod.isSolved(current))) return;
     if (game === 'stub') {
       const stub = current as StubPlayState;
       if (stub.guesses.length === 0) return;
@@ -1045,7 +1039,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
         });
       }
     }
-  }, [game, gamePrefs.soundsEnabled, gamePrefs.tone, gamePrefs.volume]);
+  }, [game, gamePrefs.soundsEnabled, gamePrefs.tone, gamePrefs.volume, isGridFamily]);
 
   const onReset = useCallback(() => {
     if (!puzzle || !gameModule) return;
@@ -1210,13 +1204,20 @@ export function GameHost({ mode }: { mode: GameMode }) {
         return;
       }
       setDifficulty(next);
+      if (isGridFamily) {
+        setSearchParams((previous) => {
+          const updated = new URLSearchParams(previous);
+          updated.set('difficulty', next);
+          return updated;
+        });
+      }
       try {
         localStorage.setItem(`encore:last-difficulty:${game}`, next);
       } catch {
         /* ignore */
       }
     },
-    [adapter, hostContext, difficulty, game, navigate, setSearchParams],
+    [adapter, hostContext, difficulty, game, navigate, setSearchParams, isGridFamily],
   );
 
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
@@ -1237,16 +1238,24 @@ export function GameHost({ mode }: { mode: GameMode }) {
   useEffect(() => {
     if (!isPathShell || isGlyph || isTaxonomy || isAtlas || solved) return;
     const onKey = (e: KeyboardEvent) => {
+      if (
+        e.defaultPrevented ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey ||
+        document.querySelector('[aria-modal="true"]')
+      )
+        return;
       const t = e.target as HTMLElement | null;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
       if (e.key === '?') {
         e.preventDefault();
         setHelpOpen(true);
         playUiClick(gamePrefs.soundsEnabled);
-      } else if (e.key === 'h' || e.key === 'H') {
+      } else if (!isWeave && (e.key === 'h' || e.key === 'H')) {
         e.preventDefault();
         requestHint();
-      } else if (e.key === 'u' || e.key === 'U') {
+      } else if (!isWeave && (e.key === 'u' || e.key === 'U')) {
         e.preventDefault();
         onUndo();
       }
@@ -1255,6 +1264,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [
     isPathShell,
+    isWeave,
     isGlyph,
     isTaxonomy,
     isAtlas,
@@ -1440,7 +1450,10 @@ export function GameHost({ mode }: { mode: GameMode }) {
           Board
         </Link>
       )}
-      <Link to={`/${game}/settings`} className="play-nav__mode encore-focus-ring">
+      <Link
+        to={`/${game}/settings?returnTo=${encodeURIComponent(window.location.pathname + window.location.search)}`}
+        className="play-nav__mode encore-focus-ring"
+      >
         Settings
       </Link>
     </div>
@@ -1668,6 +1681,20 @@ export function GameHost({ mode }: { mode: GameMode }) {
       maxStreak={stats?.maxStreak ?? 0}
       wins={stats?.wins ?? 0}
       bestTimeMs={stats?.bestTimeMs ?? null}
+      {...(isGridFamily
+        ? {
+            summaryStats: [
+              { label: 'Hints used', value: hintsUsed },
+              { label: 'Daily streak', value: stats?.currentStreak ?? 0 },
+            ],
+            resultTitle:
+              mode === 'daily'
+                ? 'Daily clear'
+                : mode === 'archive'
+                  ? 'Archive clear'
+                  : 'Practice clear',
+          }
+        : {})}
       {...(adapter.resultProps
         ? adapter.resultProps(playState, stats, { mode, gameId: game, date })
         : {})}
@@ -1705,11 +1732,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
         return {};
       })()}
       onClose={() => setVictoryOpen(false)}
-      onPlayAgain={() => void onPlayAgain()}
+      {...(!isGridFamily || !showNext ? { onPlayAgain: () => void onPlayAgain() } : {})}
       {...(showNext
         ? {
             onNext: () => void onNext(),
-            nextLabel: nextBusy ? 'Loading…' : 'Next',
+            nextLabel: nextBusy ? 'Loading…' : 'Next puzzle',
             nextDisabled: nextBusy,
           }
         : {})}
@@ -1730,21 +1757,6 @@ export function GameHost({ mode }: { mode: GameMode }) {
     : '';
   const hostExtras = (
     <>
-      {mistap ? (
-        <p className="shell-day-toast" role="status">
-          Undo that?
-          <button
-            type="button"
-            className="encore-focus-ring"
-            onClick={() => {
-              onUndo();
-              setMistap(false);
-            }}
-          >
-            Undo
-          </button>
-        </p>
-      ) : null}
       {tomorrowNote ? (
         <p className="shell-day-toast" role="status">
           Coming back tomorrow keeps the streak going.
@@ -1801,7 +1813,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
         label="Keyboard help"
         onClose={() => setHelpOpen(false)}
       >
-        <p>U undo, H hint, question mark opens this list. Arrows and Enter move on path boards.</p>
+        <p>
+          {isWeave
+            ? 'Type adjacent letters. Backspace removes a letter, Escape clears the active path. Use the Hint button for help.'
+            : 'U undo, H hint, question mark opens this list. Arrows and Enter move on path boards.'}
+        </p>
         <button type="button" className="encore-focus-ring" onClick={() => setHelpOpen(false)}>
           Close
         </button>
@@ -1817,161 +1833,236 @@ export function GameHost({ mode }: { mode: GameMode }) {
           Close
         </button>
       </HostSheet>
-      <SheetBridge open={victoryOpen}>
-        <dl className="encore-sheet__stats">
-          <div className="encore-sheet__stat">
-            <dt className="encore-sheet__stat-label">Best guesses</dt>
-            <dd className="encore-sheet__stat-value">{bests.fewestGuesses ?? '-'}</dd>
+      {!isGridFamily && (
+        <SheetBridge open={victoryOpen}>
+          <dl className="encore-sheet__stats">
+            <div className="encore-sheet__stat">
+              <dt className="encore-sheet__stat-label">Best guesses</dt>
+              <dd className="encore-sheet__stat-value">{bests.fewestGuesses ?? '-'}</dd>
+            </div>
+            <div className="encore-sheet__stat">
+              <dt className="encore-sheet__stat-label">Best time</dt>
+              <dd className="encore-sheet__stat-value">{formatMsShort(bests.bestTimeMs)}</dd>
+            </div>
+            <div className="encore-sheet__stat">
+              <dt className="encore-sheet__stat-label">Fewest hints</dt>
+              <dd className="encore-sheet__stat-value">{bests.fewestHints ?? '-'}</dd>
+            </div>
+            <div className="encore-sheet__stat">
+              <dt className="encore-sheet__stat-label">This hints</dt>
+              <dd className="encore-sheet__stat-value">{hintsUsed}</dd>
+            </div>
+          </dl>
+          <div className="shell-day-sheet__actions">
+            <button
+              type="button"
+              className="encore-sheet__btn encore-focus-ring"
+              onClick={() => {
+                void navigator.clipboard
+                  .writeText(spoilerFreeShare(notedShare))
+                  .catch(() => undefined);
+              }}
+            >
+              Copy spoiler-free
+            </button>
+            <button
+              type="button"
+              className="encore-sheet__btn encore-focus-ring"
+              onClick={() => {
+                void navigator.clipboard.writeText(notedShare).catch(() => undefined);
+              }}
+            >
+              Copy with path
+            </button>
+            {failed ? (
+              <>
+                <Link className="encore-sheet__btn encore-focus-ring" to={`/${game}/practice`}>
+                  Practice
+                </Link>
+                <Link className="encore-sheet__btn encore-focus-ring" to={`/${game}/archive`}>
+                  Archive
+                </Link>
+              </>
+            ) : null}
           </div>
-          <div className="encore-sheet__stat">
-            <dt className="encore-sheet__stat-label">Best time</dt>
-            <dd className="encore-sheet__stat-value">{formatMsShort(bests.bestTimeMs)}</dd>
-          </div>
-          <div className="encore-sheet__stat">
-            <dt className="encore-sheet__stat-label">Fewest hints</dt>
-            <dd className="encore-sheet__stat-value">{bests.fewestHints ?? '-'}</dd>
-          </div>
-          <div className="encore-sheet__stat">
-            <dt className="encore-sheet__stat-label">This hints</dt>
-            <dd className="encore-sheet__stat-value">{hintsUsed}</dd>
-          </div>
-        </dl>
-        <div className="shell-day-sheet__actions">
-          <button
-            type="button"
-            className="encore-sheet__btn encore-focus-ring"
-            onClick={() => {
-              void navigator.clipboard
-                .writeText(spoilerFreeShare(notedShare))
-                .catch(() => undefined);
-            }}
-          >
-            Copy spoiler-free
-          </button>
-          <button
-            type="button"
-            className="encore-sheet__btn encore-focus-ring"
-            onClick={() => {
-              void navigator.clipboard.writeText(notedShare).catch(() => undefined);
-            }}
-          >
-            Copy with path
-          </button>
-          {failed ? (
-            <>
-              <Link className="encore-sheet__btn encore-focus-ring" to={`/${game}/practice`}>
-                Practice
-              </Link>
-              <Link className="encore-sheet__btn encore-focus-ring" to={`/${game}/archive`}>
-                Archive
-              </Link>
-            </>
-          ) : null}
-        </div>
-        <label>
-          <input
-            type="checkbox"
-            checked={shareLocal}
-            onChange={(event) => setShareLocal(event.target.checked)}
-          />{' '}
-          Add a local time note
-        </label>
-      </SheetBridge>
+          <label>
+            <input
+              type="checkbox"
+              checked={shareLocal}
+              onChange={(event) => setShareLocal(event.target.checked)}
+            />{' '}
+            Add a local time note
+          </label>
+        </SheetBridge>
+      )}
     </>
   );
 
   if (isPathShell) {
     return (
       <div
-        className={`${shellPrefix}-shell${celebrating && gamePrefs.celebration ? ` ${shellPrefix}-shell--celebrating` : ''}`}
+        className={`${shellPrefix}-shell${isGridFamily ? ' grid-family-shell' : ''}${celebrating && gamePrefs.celebration ? ` ${shellPrefix}-shell--celebrating` : ''}`}
         style={shellCss}
         {...shellData}
       >
         <a className="shell-day-skip encore-focus-ring" href="#play-board">
           Skip to board
         </a>
-        <header className={`${shellPrefix}-shell__header`}>
-          <div className={`${shellPrefix}-shell__left`}>
-            <BrandHomeLink
-              back
-              className={`${shellPrefix}-shell__back encore-focus-ring encore-enter--soft`}
-            />
-            <h1 className={`${shellPrefix}-shell__title encore-enter--brand`}>{shellName}</h1>
-            {modeNav}
-          </div>
-          <div className={`${shellPrefix}-shell__right encore-enter encore-enter-delay-2`}>
-            <FeedbackButton
-              gameId={game}
-              puzzle={{ difficulty, mode, generatorVersion: gameModule.generatorVersion, date }}
-            />
-            <span className="shell-day-score-timer">
-              <Timer
-                running={running}
-                initialMs={elapsedMs}
-                onTick={(ms) => {
-                  elapsedRef.current = ms;
-                  setElapsedMs(ms);
-                }}
-              />
-            </span>
-            {showTimer ? (
-              <span className="tabular-nums text-lg font-semibold" aria-label="Timer">
-                {formatMsShort(tabHidden ? shownMs : elapsedMs)}
+        {isGridFamily ? (
+          <header className={`${shellPrefix}-shell__header`}>
+            <div className={`${shellPrefix}-shell__left`}>
+              <BrandHomeLink back className={`${shellPrefix}-shell__back encore-focus-ring`} />
+              <h1 className={`${shellPrefix}-shell__title`}>{shellName}</h1>
+            </div>
+            <div className={`${shellPrefix}-shell__right`}>
+              <span className="shell-day-score-timer" aria-hidden="true">
+                <Timer
+                  running={running && !boardHelpOpen}
+                  initialMs={elapsedMs}
+                  onTick={(ms) => {
+                    elapsedRef.current = ms;
+                    setElapsedMs(ms);
+                  }}
+                />
               </span>
-            ) : null}
-            <button
-              type="button"
-              className="shell-day-chip encore-focus-ring"
-              onClick={() => {
-                setShowTimer((value) => {
-                  const next = !value;
-                  try {
-                    localStorage.setItem(TIMER_KEY, next ? '1' : '0');
-                  } catch {
-                    /* ignore */
-                  }
-                  return next;
-                });
-              }}
-            >
-              {showTimer ? 'Hide timer' : 'Timer'}
-            </button>
-            <StreakBadge count={stats?.currentStreak ?? 0} />
-            <FeedbackButton
-              gameId={game}
-              puzzle={{ difficulty, mode, generatorVersion: gameModule.generatorVersion, date }}
-            />
-            <Link
-              to={`/${game}/settings`}
-              className={`${shellPrefix}-shell__settings encore-focus-ring`}
-              aria-label={`${shellName} settings`}
-            >
-              Settings
-            </Link>
-            <button
-              type="button"
-              className={`${shellPrefix}-shell__reset encore-focus-ring`}
-              onClick={onReset}
-            >
-              Reset
-            </button>
-          </div>
-        </header>
-        <ShellChrome />
-        {accountsEnabled && !authUser ? (
-          <p className="shell-day-guest">Progress stays on this browser until you sign in.</p>
-        ) : null}
-
-        <main className={`${shellPrefix}-shell__main`}>
+              <button
+                type="button"
+                className="shell-day-chip encore-focus-ring"
+                aria-pressed={showTimer}
+                onClick={() => {
+                  setShowTimer((value) => {
+                    const next = !value;
+                    try {
+                      localStorage.setItem(TIMER_KEY, next ? '1' : '0');
+                    } catch {
+                      /* private mode */
+                    }
+                    return next;
+                  });
+                }}
+              >
+                {showTimer ? formatMsShort(tabHidden ? shownMs : elapsedMs) : 'Timer'}
+              </button>
+              <StreakBadge count={stats?.currentStreak ?? 0} />
+              <details className="grid-family-tools">
+                <summary className="shell-day-chip encore-focus-ring">More</summary>
+                <div className="grid-family-tools__menu">
+                  <FeedbackButton
+                    gameId={game}
+                    puzzle={{
+                      difficulty,
+                      mode,
+                      generatorVersion: gameModule.generatorVersion,
+                      date,
+                    }}
+                  />
+                  {!isGridFamily && (
+                    <button
+                      type="button"
+                      className="shell-day-chip encore-focus-ring"
+                      onClick={onReset}
+                    >
+                      Reset
+                    </button>
+                  )}
+                </div>
+              </details>
+            </div>
+            {modeNav}
+          </header>
+        ) : (
+          <header className={`${shellPrefix}-shell__header`}>
+            <div className={`${shellPrefix}-shell__left`}>
+              <BrandHomeLink
+                back
+                className={`${shellPrefix}-shell__back encore-focus-ring encore-enter--soft`}
+              />
+              <h1 className={`${shellPrefix}-shell__title encore-enter--brand`}>{shellName}</h1>
+              {modeNav}
+            </div>
+            <div className={`${shellPrefix}-shell__right encore-enter encore-enter-delay-2`}>
+              <FeedbackButton
+                gameId={game}
+                puzzle={{ difficulty, mode, generatorVersion: gameModule.generatorVersion, date }}
+              />
+              <span className="shell-day-score-timer">
+                <Timer
+                  running={running}
+                  initialMs={elapsedMs}
+                  onTick={(ms) => {
+                    elapsedRef.current = ms;
+                    setElapsedMs(ms);
+                  }}
+                />
+              </span>
+              {showTimer ? (
+                <span className="tabular-nums text-lg font-semibold" aria-label="Timer">
+                  {formatMsShort(tabHidden ? shownMs : elapsedMs)}
+                </span>
+              ) : null}
+              <button
+                type="button"
+                className="shell-day-chip encore-focus-ring"
+                onClick={() => {
+                  setShowTimer((value) => {
+                    const next = !value;
+                    try {
+                      localStorage.setItem(TIMER_KEY, next ? '1' : '0');
+                    } catch {
+                      /* ignore */
+                    }
+                    return next;
+                  });
+                }}
+              >
+                {showTimer ? 'Hide timer' : 'Timer'}
+              </button>
+              <StreakBadge count={stats?.currentStreak ?? 0} />
+              <FeedbackButton
+                gameId={game}
+                puzzle={{ difficulty, mode, generatorVersion: gameModule.generatorVersion, date }}
+              />
+              <Link
+                to={`/${game}/settings`}
+                className={`${shellPrefix}-shell__settings encore-focus-ring`}
+                aria-label={`${shellName} settings`}
+              >
+                Settings
+              </Link>
+              <button
+                type="button"
+                className={`${shellPrefix}-shell__reset encore-focus-ring`}
+                onClick={onReset}
+              >
+                Reset
+              </button>
+            </div>
+          </header>
+        )}
+        <ShellChrome compact={isGridFamily} />
+        <main
+          id={isGridFamily ? 'main' : undefined}
+          tabIndex={-1}
+          className={`${shellPrefix}-shell__main`}
+        >
           <div
             id="play-board"
+            tabIndex={-1}
             className={`${shellPrefix}-shell__panel${isGlyph ? ` ${shellPrefix}-shell__panel--glyph` : ''}${isTaxonomy ? ` ${shellPrefix}-shell__panel--kinship` : ''}${isAtlas ? ` ${shellPrefix}-shell__panel--atlas` : ''} encore-enter encore-enter-delay-3`}
           >
+            {accountsEnabled && !authUser ? (
+              <p className="shell-day-guest">Progress stays on this browser until you sign in.</p>
+            ) : null}
             {isGlyph && themeNote ? <p className="glyph-theme-eyebrow">{themeNote}</p> : null}
             <div className={`${shellPrefix}-shell__meta`} role="status" aria-label="Puzzle details">
               <span className="play-meta-tag play-meta-tag--mode">{playModeLabel}</span>
               {cataloguePuzzleId != null ? (
                 <span className="play-meta-tag play-meta-tag--id">#{cataloguePuzzleId}</span>
+              ) : null}
+              {mode === 'archive' && date ? (
+                <time className="play-meta-tag" dateTime={date}>
+                  {date}
+                </time>
               ) : null}
               <span className={`play-meta-tag play-meta-tag--${playDiffLabel}`}>
                 {playDiffLabel}
@@ -1998,7 +2089,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
                   </button>
                 </span>
               ) : null}
-              {isTaxonomy && (
+              {(isTaxonomy || (isGridFamily && !curatedPlay)) && (
                 <DifficultyPicker
                   value={difficulty}
                   options={[...gameModule.difficulties]}
@@ -2012,6 +2103,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 playState={playState}
                 onMove={applyMove}
                 onUndo={onUndo}
+                onHelpVisibilityChange={setBoardHelpOpen}
                 solved={solved}
                 compact
                 solution={solution}
@@ -2032,6 +2124,14 @@ export function GameHost({ mode }: { mode: GameMode }) {
               />
             </Suspense>
 
+            {isGridFamily && rejectReason ? (
+              <p className="beta-grid-alert" role="status">
+                {rejectReason}
+              </p>
+            ) : null}
+            {isGridFamily && !curatedPlay ? (
+              <p className="grid-family-difficulty-note">Each difficulty saves its own progress.</p>
+            ) : null}
             {deadEndMsg ? (
               <p className={`${shellPrefix}-shell__coach`} role="status">
                 {deadEndMsg}
@@ -2039,15 +2139,24 @@ export function GameHost({ mode }: { mode: GameMode }) {
             ) : null}
 
             <div className={`${shellPrefix}-shell__actions`}>
+              {isGridFamily && (
+                <button
+                  type="button"
+                  className={`${shellPrefix}-action encore-focus-ring`}
+                  onClick={onReset}
+                  disabled={solved}
+                >
+                  Reset
+                </button>
+              )}
               <button
                 type="button"
                 className={`${shellPrefix}-action encore-focus-ring`}
                 onClick={() => {
                   unlockGameSfx();
                   onUndo();
-                  setMistap(false);
                 }}
-                disabled={!canUndoGame(game, playState)}
+                disabled={solved || !canUndoGame(game, playState)}
                 hidden={isTaxonomy || isAtlas}
               >
                 Undo{undoDepth(game, playState) > 0 ? ` (${undoDepth(game, playState)})` : ''}
@@ -2136,15 +2245,17 @@ export function GameHost({ mode }: { mode: GameMode }) {
               ) : isWeave ? (
                 <p>
                   Trace orthogonal paths that spell each word in the bank. Every letter cell is used
-                  exactly once. Walls block edges. Complete words in any order. Keyboard:{' '}
-                  <kbd>U</kbd> undo, <kbd>H</kbd> hint.
+                  exactly once. Walls block edges. Complete words in any order. Type adjacent
+                  letters, use Backspace to remove a letter, or Escape to clear your active path.
+                  Use the Hint button for help.
                 </p>
               ) : isQuilt ? (
                 <p>
                   Drag from a coloured seed to grow its rectangle - it stays when you release, and
                   you can drag again to resize. Chip shape shows square / tall / wide / any; a
                   number is the required size (dashed border = not matching yet). Long-press a seed
-                  to clear. Keyboard: <kbd>U</kbd> undo, <kbd>H</kbd> hint.
+                  to clear. Keyboard: focus a clue, Enter to resize, arrows to size, Enter to place,
+                  Escape to cancel. U undoes; H requests a hint.
                 </p>
               ) : isLattice ? (
                 <p>
