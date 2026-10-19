@@ -11,6 +11,7 @@ import {
   LuGlobe,
   LuGrid3X3,
   LuLeaf,
+  LuLanguages,
   LuPawPrint,
   LuSpellCheck,
   LuSwords,
@@ -31,6 +32,7 @@ const ICONS: Record<CatalogFamily, ReactNode> = {
   trees: <LuTreeDeciduous aria-hidden="true" />,
   'grid-logic': <LuGrid3X3 aria-hidden="true" />,
   'letter-guess': <LuSpellCheck aria-hidden="true" />,
+  'language-guess': <LuLanguages aria-hidden="true" />,
   'technology-guess': <LuCode aria-hidden="true" />,
   'animal-guess': <LuPawPrint aria-hidden="true" />,
   'plant-guess': <LuLeaf aria-hidden="true" />,
@@ -44,7 +46,8 @@ function readTab(ids: readonly string[]): string {
   try {
     const previous = localStorage.getItem(TAB_KEY);
     const saved =
-      previous && ['animal-guess', 'plant-guess', 'technology-guess'].includes(previous)
+      previous &&
+      ['animal-guess', 'plant-guess', 'technology-guess', 'language-guess'].includes(previous)
         ? 'trees'
         : previous;
     if (saved && ids.includes(saved)) return saved;

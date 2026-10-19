@@ -1963,6 +1963,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .encore-enter,
   .encore-enter--brand,
   .encore-enter--fast,

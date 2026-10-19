@@ -4,6 +4,7 @@ import { isSummitGameId } from '../../games/registry.js';
 import { ATLAS_ADAPTER } from './atlas.js';
 import { glyphFamilyAdapter } from './glyph.js';
 import { DEFAULT_ADAPTER, GRID_ADAPTERS } from './grid.js';
+import { PARLANCE_ADAPTER } from './parlance.js';
 import { STACK_ADAPTER } from './stack.js';
 import { KINSHIP_ADAPTER } from './kinship.js';
 import { GROVE_ADAPTER } from './grove.js';
@@ -17,6 +18,7 @@ export { summitPracticeDay } from './summit.js';
 /** The host adapter for a game id (sync; see `GameHostAdapter.load` for lazy hooks). */
 export function getHostAdapter(gameId: string): GameHostAdapter {
   if (isAtlasGameId(gameId)) return ATLAS_ADAPTER;
+  if (gameId === 'parlance') return PARLANCE_ADAPTER;
   if (gameId === 'stack') return STACK_ADAPTER;
   if (gameId === 'kinship') return KINSHIP_ADAPTER;
   if (gameId === 'grove') return GROVE_ADAPTER;

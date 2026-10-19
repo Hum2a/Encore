@@ -1,5 +1,5 @@
-/* Grid-game navigation has its own row so actions cannot cover mode links. */
-.grid-family-shell > header {
+/* Compact game navigation has its own row so actions cannot cover mode links. */
+.compact-game-shell > header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.35rem 0.5rem;
@@ -7,7 +7,7 @@
   max-width: 100%;
 }
 
-.grid-family-shell > header > .play-nav__modes {
+.compact-game-shell > header > .play-nav__modes {
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: nowrap;
@@ -17,7 +17,7 @@
   gap: 0.25rem;
 }
 
-.grid-family-shell .play-nav__mode {
+.compact-game-shell .play-nav__mode {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -26,13 +26,13 @@
   padding: 0.35rem 0.6rem;
 }
 
-.grid-family-shell :is(.encore-shell__left, .weave-shell__left) {
+.compact-game-shell :is(.encore-shell__left, .weave-shell__left) {
   min-width: 0;
   flex-wrap: nowrap;
   gap: 0.4rem;
 }
 
-.grid-family-shell :is(.encore-shell__right, .weave-shell__right) {
+.compact-game-shell :is(.encore-shell__right, .weave-shell__right) {
   min-width: 0;
   flex-wrap: nowrap;
   gap: 0.25rem;
@@ -104,13 +104,13 @@
 }
 
 @media (max-width: 480px) {
-  .grid-family-shell
+  .compact-game-shell
     :is(.encore-shell__right, .weave-shell__right)
     > [aria-label^='Current streak'] {
     display: none;
   }
 
-  .grid-family-shell :is(.encore-shell__title, .weave-shell__title) {
+  .compact-game-shell :is(.encore-shell__title, .weave-shell__title) {
     font-size: 1.1rem;
   }
 

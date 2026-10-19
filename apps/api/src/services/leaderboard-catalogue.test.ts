@@ -16,6 +16,15 @@ describe('curated catalogue seed parsing', () => {
     });
     expect(catalogVersionForToken('grove-cat-v1-medium-0003')).toBe('grove-v1');
   });
+  it('recognizes versioned Parlance catalogue replays', () => {
+    expect(parseCuratedCatalogueSeed('parlance:practice:parlance-cat-v1-easy-0000')).toEqual({
+      catalogVersion: 'parlance-v1',
+      token: 'parlance-cat-v1-easy-0000',
+    });
+    expect(catalogVersionForToken('parlance-cat-v1-hard-0003')).toBe('parlance-v1');
+    expect(parseCuratedCatalogueSeed('parlance:practice:random')).toBeNull();
+    expect(parseCuratedCatalogueSeed('parlance:practice:parlance-cat-v2-easy-0000')).toBeNull();
+  });
   it('parses stitch / weave / quilt practice seeds', () => {
     expect(parseCuratedCatalogueSeed('stitch:practice:stitch-cat-v2-easy-0000')).toEqual({
       catalogVersion: 'stitch-v2',

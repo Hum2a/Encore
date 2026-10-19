@@ -1,0 +1,10 @@
+{
+  "dataset": "Glottolog 5.2",
+  "citation": "Hammarström, Harald & Forkel, Robert & Haspelmath, Martin & Bank, Sebastian. 2025. Glottolog 5.2. Leipzig: Max Planck Institute for Evolutionary Anthropology.",
+  "license": "CC BY 4.0",
+  "url": "https://github.com/glottolog/glottolog-cldf/tree/v5.2",
+  "sha256": {
+    "languages": "c3007b0650e3fdb792d2f0ac5c3ac6f5e8d807a3608096f07ae34cfb0c4c9664",
+    "values": "a7fbfbada2dfc53bec34e4250300d9d4eac4b5836f0871e9213f6bec4445a964"
+  }
+}

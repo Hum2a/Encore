@@ -632,6 +632,16 @@ function continentIntro(continent: string): GameIntro {
 }
 
 const INTROS: Record<string, GameIntro> = {
+  parlance: {
+    familiar: 'One hidden language. A world of family connections.',
+    steps: [
+      'Search for a language by English name, native name or ISO code.',
+      'Each guess reveals its branches and the closest documented shared family.',
+      'World languages is a navigation root. Isolates have no known shared family.',
+      'Find the exact language in 20 guesses. Hints reveal a branch or isolate status.',
+    ],
+    Diagram: KinshipDiagram,
+  },
   stack: {
     familiar: 'A mystery technology and a software tree to explore.',
     steps: [

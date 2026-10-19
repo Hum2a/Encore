@@ -1,0 +1,1203 @@
+[
+  {
+    "iso": "eng",
+    "difficulty": "easy",
+    "aliases": ["English", "English language"]
+  },
+  {
+    "iso": "spa",
+    "difficulty": "easy",
+    "aliases": ["Español", "Castellano"]
+  },
+  {
+    "iso": "fra",
+    "difficulty": "easy",
+    "aliases": ["Français"]
+  },
+  {
+    "iso": "deu",
+    "difficulty": "easy",
+    "aliases": ["Deutsch"]
+  },
+  {
+    "iso": "ita",
+    "difficulty": "easy",
+    "aliases": ["Italiano"]
+  },
+  {
+    "iso": "por",
+    "difficulty": "easy",
+    "aliases": ["Português"]
+  },
+  {
+    "iso": "rus",
+    "difficulty": "easy",
+    "aliases": ["Русский"]
+  },
+  {
+    "iso": "hin",
+    "difficulty": "easy",
+    "aliases": ["हिन्दी", "हिंदी"]
+  },
+  {
+    "iso": "urd",
+    "difficulty": "easy",
+    "aliases": ["اردو"]
+  },
+  {
+    "iso": "ben",
+    "difficulty": "easy",
+    "aliases": ["Bangla", "বাংলা"]
+  },
+  {
+    "iso": "pan",
+    "difficulty": "easy",
+    "name": "Eastern Punjabi",
+    "aliases": ["Punjabi", "ਪੰਜਾਬੀ"]
+  },
+  {
+    "iso": "tam",
+    "difficulty": "easy",
+    "aliases": ["தமிழ்"]
+  },
+  {
+    "iso": "tel",
+    "difficulty": "easy",
+    "aliases": ["తెలుగు"]
+  },
+  {
+    "iso": "cmn",
+    "difficulty": "easy",
+    "aliases": ["Mandarin", "普通话", "普通話", "Putonghua"]
+  },
+  {
+    "iso": "yue",
+    "difficulty": "easy",
+    "name": "Cantonese",
+    "aliases": ["Cantonese", "廣東話", "粤语"]
+  },
+  {
+    "iso": "jpn",
+    "difficulty": "easy",
+    "aliases": ["日本語", "Nihongo"]
+  },
+  {
+    "iso": "kor",
+    "difficulty": "easy",
+    "aliases": ["한국어", "조선말"]
+  },
+  {
+    "iso": "tur",
+    "difficulty": "easy",
+    "aliases": ["Türkçe"]
+  },
+  {
+    "iso": "vie",
+    "difficulty": "easy",
+    "aliases": ["Tiếng Việt"]
+  },
+  {
+    "iso": "tha",
+    "difficulty": "easy",
+    "aliases": ["ไทย"]
+  },
+  {
+    "iso": "ind",
+    "difficulty": "easy",
+    "name": "Indonesian",
+    "aliases": ["Indonesian", "Bahasa Indonesia"]
+  },
+  {
+    "iso": "jav",
+    "difficulty": "easy",
+    "aliases": []
+  },
+  {
+    "iso": "swh",
+    "difficulty": "easy",
+    "aliases": ["Kiswahili"]
+  },
+  {
+    "iso": "zul",
+    "difficulty": "easy",
+    "aliases": []
+  },
+  {
+    "iso": "hau",
+    "difficulty": "easy",
+    "aliases": []
+  },
+  {
+    "iso": "amh",
+    "difficulty": "easy",
+    "aliases": []
+  },
+  {
+    "iso": "heb",
+    "difficulty": "easy",
+    "name": "Modern Hebrew",
+    "aliases": ["Hebrew", "עברית"]
+  },
+  {
+    "iso": "arb",
+    "difficulty": "easy",
+    "aliases": ["Arabic", "Modern Standard Arabic", "العربية"]
+  },
+  {
+    "iso": "pes",
+    "difficulty": "easy",
+    "name": "Iranian Persian",
+    "aliases": ["Iranian Persian", "Farsi", "فارسی"]
+  },
+  {
+    "iso": "pol",
+    "difficulty": "easy",
+    "aliases": []
+  },
+  {
+    "iso": "ukr",
+    "difficulty": "easy",
+    "aliases": []
+  },
+  {
+    "iso": "nld",
+    "difficulty": "easy",
+    "aliases": ["Nederlands"]
+  },
+  {
+    "iso": "swe",
+    "difficulty": "easy",
+    "aliases": []
+  },
+  {
+    "iso": "nor",
+    "difficulty": "easy",
+    "aliases": []
+  },
+  {
+    "iso": "dan",
+    "difficulty": "easy",
+    "aliases": []
+  },
+  {
+    "iso": "fin",
+    "difficulty": "easy",
+    "aliases": ["Suomi"]
+  },
+  {
+    "iso": "hun",
+    "difficulty": "easy",
+    "aliases": ["Magyar"]
+  },
+  {
+    "iso": "ell",
+    "difficulty": "easy",
+    "aliases": ["Greek", "Ελληνικά"]
+  },
+  {
+    "iso": "ron",
+    "difficulty": "easy",
+    "aliases": []
+  },
+  {
+    "iso": "ces",
+    "difficulty": "easy",
+    "aliases": []
+  },
+  {
+    "iso": "eus",
+    "difficulty": "easy",
+    "aliases": ["Euskara"]
+  },
+  {
+    "iso": "gle",
+    "difficulty": "easy",
+    "aliases": ["Gaeilge"]
+  },
+  {
+    "iso": "cym",
+    "difficulty": "easy",
+    "aliases": ["Cymraeg"]
+  },
+  {
+    "iso": "tgl",
+    "difficulty": "easy",
+    "aliases": []
+  },
+  {
+    "iso": "cat",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "glg",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "oci",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "ast",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "isl",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "fao",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "afr",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "fry",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "sco",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "slk",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "slv",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "bul",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "mkd",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "lit",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "lav",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "hye",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "kat",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "kaz",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "uzn",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "tuk",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "kir",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "tat",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "bak",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "bel",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "sin",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "mar",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "guj",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "ory",
+    "difficulty": "medium",
+    "aliases": ["Oriya"]
+  },
+  {
+    "iso": "asm",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "mal",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "kan",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "snd",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "pbu",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "tgk",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "khm",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "lao",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "mya",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "bod",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "khk",
+    "difficulty": "medium",
+    "name": "Khalkha Mongolian",
+    "aliases": ["Mongolian", "Khalkha"]
+  },
+  {
+    "iso": "uig",
+    "difficulty": "medium",
+    "name": "Uyghur",
+    "aliases": ["Uyghur"]
+  },
+  {
+    "iso": "som",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "gaz",
+    "difficulty": "medium",
+    "aliases": ["Oromo", "Afaan Oromo"]
+  },
+  {
+    "iso": "tir",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "mlt",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "kab",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "yor",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "ibo",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "wol",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "lin",
+    "difficulty": "medium",
+    "name": "Lingala (Kinshasa)",
+    "aliases": []
+  },
+  {
+    "iso": "lug",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "kin",
+    "difficulty": "medium",
+    "aliases": ["Kinyarwanda"]
+  },
+  {
+    "iso": "run",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "sna",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "xho",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "sot",
+    "difficulty": "medium",
+    "aliases": ["Sesotho"]
+  },
+  {
+    "iso": "tsn",
+    "difficulty": "medium",
+    "aliases": ["Setswana"]
+  },
+  {
+    "iso": "tso",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "nya",
+    "difficulty": "medium",
+    "aliases": ["Chichewa"]
+  },
+  {
+    "iso": "luo",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "aka",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "bre",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "cor",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "glv",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "ltz",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "roh",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "scn",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "lij",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "nap",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "fur",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "vec",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "lim",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "dsb",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "hsb",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "sme",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "smj",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "smn",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "sjd",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "vro",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "liv",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "kpv",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "udm",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "mhr",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "chv",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "sah",
+    "difficulty": "hard",
+    "aliases": ["Yakut"]
+  },
+  {
+    "iso": "kaa",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "oss",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "che",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "ava",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "lez",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "abk",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "ady",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "dar",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "bho",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "mai",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "sat",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "tcy",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "brx",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "mni",
+    "difficulty": "hard",
+    "aliases": ["Meitei"]
+  },
+  {
+    "iso": "new",
+    "difficulty": "hard",
+    "aliases": ["Nepal Bhasa"]
+  },
+  {
+    "iso": "dzo",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "hak",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "nan",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "wuu",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "gan",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "hsn",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "cjy",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "bam",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "ewe",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "fon",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "mos",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "sag",
+    "difficulty": "hard",
+    "aliases": ["Sängö"]
+  },
+  {
+    "iso": "ssw",
+    "difficulty": "hard",
+    "aliases": ["siSwati"]
+  },
+  {
+    "iso": "ven",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "nso",
+    "difficulty": "hard",
+    "aliases": ["Northern Sotho", "Sepedi"]
+  },
+  {
+    "iso": "bem",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "ibb",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "ceb",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "ilo",
+    "difficulty": "hard",
+    "aliases": ["Ilocano"]
+  },
+  {
+    "iso": "war",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "hil",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "ace",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "min",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "sun",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "bug",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "ban",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "fij",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "smo",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "ton",
+    "difficulty": "hard",
+    "aliases": ["Tongan"]
+  },
+  {
+    "iso": "tah",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "mri",
+    "difficulty": "medium",
+    "name": "Māori",
+    "aliases": ["Māori", "Te reo Māori"]
+  },
+  {
+    "iso": "haw",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "rar",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "quz",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "gug",
+    "difficulty": "medium",
+    "aliases": ["Guarani", "Guaraní"]
+  },
+  {
+    "iso": "nav",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "chr",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "dak",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "kal",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "ojg",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "crk",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "mic",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "moh",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "yua",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "quc",
+    "difficulty": "hard",
+    "aliases": ["Kiche", "K’iche’"]
+  },
+  {
+    "iso": "arn",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "rap",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "ain",
+    "difficulty": "hard",
+    "aliases": ["Ainu"]
+  },
+  {
+    "iso": "bsk",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "ket",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "niv",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "kck",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "tiv",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "dyu",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "lua",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "kmb",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "umb",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "tet",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "gil",
+    "difficulty": "hard",
+    "name": "Kiribati",
+    "aliases": ["Kiribati"]
+  },
+  {
+    "iso": "chk",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "pon",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "yap",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "pau",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "mah",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "nau",
+    "difficulty": "hard",
+    "name": "Nauruan",
+    "aliases": ["Nauruan"]
+  },
+  {
+    "iso": "ydd",
+    "difficulty": "medium",
+    "aliases": ["Yiddish"]
+  },
+  {
+    "iso": "als",
+    "difficulty": "medium",
+    "aliases": ["Tosk Albanian"]
+  },
+  {
+    "iso": "aln",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "azj",
+    "difficulty": "medium",
+    "aliases": ["Azerbaijani", "Azeri"]
+  },
+  {
+    "iso": "npi",
+    "difficulty": "medium",
+    "aliases": ["नेपाली"]
+  },
+  {
+    "iso": "kmr",
+    "difficulty": "medium",
+    "aliases": ["Kurmanji"]
+  },
+  {
+    "iso": "ckb",
+    "difficulty": "hard",
+    "aliases": ["Sorani"]
+  },
+  {
+    "iso": "fuv",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "sro",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "ekk",
+    "difficulty": "medium",
+    "aliases": []
+  },
+  {
+    "iso": "bcc",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "gom",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "zsm",
+    "difficulty": "easy",
+    "aliases": ["Malay", "Bahasa Melayu"]
+  },
+  {
+    "iso": "plt",
+    "difficulty": "medium",
+    "aliases": ["Malagasy"]
+  },
+  {
+    "iso": "zpu",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "ayr",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "ike",
+    "difficulty": "hard",
+    "aliases": ["Inuktitut"]
+  },
+  {
+    "iso": "bjn",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "hoc",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "kha",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "lus",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "grt",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "wbp",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "djr",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "pjt",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "pit",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "gup",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "gvn",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "enb",
+    "difficulty": "hard",
+    "aliases": []
+  },
+  {
+    "iso": "uli",
+    "difficulty": "hard",
+    "aliases": []
+  }
+]

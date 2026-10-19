@@ -157,6 +157,8 @@
     "glyph:words": "node scripts/glyph-words.mjs",
     "glyph:catalogue": "npm run build -w @encore/engine-core -w @encore/game-glyph && node scripts/glyph-catalogue.mjs --all",
     "kinship:catalogue": "npm run build -w @encore/engine-core -w @encore/game-kinship && node scripts/kinship-catalogue.mjs",
+    "parlance:source:check": "npm run build -w @encore/engine-core -w @encore/game-parlance && node scripts/parlance-source-check.mjs",
+    "parlance:catalogue": "npm run build -w @encore/engine-core -w @encore/game-parlance && node scripts/parlance-catalogue.mjs",
     "stack:catalogue": "npm run build -w @encore/engine-core -w @encore/game-stack && node scripts/stack-catalogue.mjs",
     "grove:catalogue": "npm run build -w @encore/engine-core -w @encore/game-grove && node scripts/grove-catalogue.mjs",
     "atlas:catalogue": "npm run build -w @encore/engine-core -w @encore/game-atlas && node scripts/atlas-catalogue.mjs",

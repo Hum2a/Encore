@@ -44,6 +44,7 @@ export type ProgressSnapshot = {
 };
 
 const GAMES = [
+  { gameId: 'parlance', catalogVersion: 'parlance-v1' },
   { gameId: 'stack', catalogVersion: 'stack-v1' },
   { gameId: 'kinship', catalogVersion: 'kinship-v1' },
   { gameId: 'grove', catalogVersion: 'grove-v1' },

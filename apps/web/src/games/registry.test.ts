@@ -69,11 +69,11 @@ describe('PLAYER_CATALOG coming soon scaffolding', () => {
     expect(CATALOG_FAMILIES[0]?.analog).toBe('Like LinkedIn puzzles');
     expect(CATALOG_FAMILIES[1]?.analog).toBe('Like Wordle');
     expect(listPlayerGamesByFamily('trees').map((game) => game.id)).toEqual(
-      expect.arrayContaining(['kinship', 'grove', 'stack']),
+      expect.arrayContaining(['kinship', 'grove', 'stack', 'parlance']),
     );
     expect(
       listPlayerGamesByFamily('trees').every((game) =>
-        ['animal-guess', 'plant-guess', 'technology-guess'].includes(game.family),
+        ['animal-guess', 'plant-guess', 'technology-guess', 'language-guess'].includes(game.family),
       ),
     ).toBe(true);
     expect(CATALOG_FAMILIES[3]?.analog).toBe('Like geography globes');

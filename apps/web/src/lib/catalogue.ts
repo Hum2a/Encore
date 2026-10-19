@@ -10,6 +10,7 @@ import {
   glyphCatalogueVersion,
   parseGlyphCatalogueToken,
 } from '@encore/game-glyph';
+import { parseParlanceCatalogueToken } from '@encore/game-parlance';
 import { parseStackCatalogueToken } from '@encore/game-stack';
 import { KINSHIP_BAND_COUNTS } from '@encore/game-kinship';
 import { GROVE_BAND_COUNTS } from '@encore/game-grove';
@@ -51,6 +52,7 @@ const CATALOGUE_PATH: Record<string, string> = {
   crest: '/catalogues/crest-v1.json',
   rung: '/catalogues/rung-v1.json',
   needle: '/catalogues/needle-v1.json',
+  parlance: '/catalogues/parlance-v1.json',
   stack: '/catalogues/stack-v1.json',
   kinship: '/catalogues/kinship-v1.json',
   grove: '/catalogues/grove-v1.json',
@@ -184,6 +186,7 @@ export async function findNextCataloguePlay(
 
 export function isCuratedCatalogueToken(token: string): boolean {
   return (
+    Boolean(parseParlanceCatalogueToken(token)) ||
     Boolean(parseStackCatalogueToken(token)) ||
     token.startsWith('stitch-cat-v2-') ||
     token.startsWith('weave-cat-v1-') ||
@@ -245,6 +248,8 @@ const CATALOGUE_BAND_MEDIUM: Record<string, number> = {
  * Returns null for non-curated / unparseable tokens.
  */
 export function curatedCataloguePuzzleId(token: string): number | null {
+  if (token.startsWith('parlance-cat-'))
+    return parseParlanceCatalogueToken(token)?.puzzleId ?? null;
   if (token.startsWith('stack-cat-')) return parseStackCatalogueToken(token)?.puzzleId ?? null;
   const atlas =
     /^atlas-cat-v1-medium-(\d{4})$/.exec(token) ??

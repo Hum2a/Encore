@@ -18,6 +18,7 @@ export const NEEDLE_CATALOGUE_VERSION = 'needle-v1';
 export const SUMMIT_CATALOGUE_VERSION = 'summit-v1';
 
 export function catalogueVersionForGame(gameId: string): string {
+  if (gameId === 'parlance') return 'parlance-v1';
   if (gameId === 'stack') return 'stack-v1';
   if (gameId === 'kinship') return 'kinship-v1';
   if (gameId === 'grove') return 'grove-v1';

@@ -7,6 +7,7 @@ import { QuiltSettingsPanel } from '../games/quilt-settings.js';
 import { GlyphSettingsPanel } from '../games/glyph-settings.js';
 import { AtlasSettingsPanel } from '../games/atlas-settings.js';
 import { KinshipSettingsPanel } from '../games/kinship-settings.js';
+import { ParlanceSettingsPanel } from '../games/parlance-settings.js';
 import { StackSettingsPanel } from '../games/stack-settings.js';
 import { GroveSettingsPanel } from '../games/grove-settings.js';
 import { SummitSettingsPanel } from '../games/summit-settings.js';
@@ -69,6 +70,8 @@ export function GameSettingsPage() {
       <main className="stitch-settings-page__main encore-enter encore-enter-delay-2">
         {isSummitGameId(game) ? (
           <SummitSettingsPanel />
+        ) : game === 'parlance' ? (
+          <ParlanceSettingsPanel />
         ) : game === 'stack' ? (
           <StackSettingsPanel />
         ) : game === 'kinship' ? (

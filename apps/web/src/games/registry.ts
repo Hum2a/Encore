@@ -10,6 +10,7 @@ import { rungGameModule } from '@encore/game-rung';
 import { needleGameModule } from '@encore/game-needle';
 import { GLYPH_MODULES, isGlyphGameId } from '@encore/game-glyph';
 import { kinshipGameModule } from '@encore/game-kinship';
+import { parlanceGameModule } from '@encore/game-parlance';
 import { stackGameModule } from '@encore/game-stack';
 import { groveGameModule } from '@encore/game-grove';
 import { ATLAS_CONTINENT_GAMES, ATLAS_MODULES, isAtlasGameId } from '@encore/game-atlas';
@@ -28,6 +29,7 @@ const modules: Record<string, AnyGameModule> = {
   crest: crestGameModule as AnyGameModule,
   rung: rungGameModule as AnyGameModule,
   needle: needleGameModule as AnyGameModule,
+  parlance: parlanceGameModule as AnyGameModule,
   stack: stackGameModule as AnyGameModule,
   kinship: kinshipGameModule as AnyGameModule,
   grove: groveGameModule as AnyGameModule,
@@ -70,6 +72,7 @@ export type CatalogFamily =
   | 'letter-guess'
   | 'grid-logic'
   | 'animal-guess'
+  | 'language-guess'
   | 'technology-guess'
   | 'plant-guess'
   | 'geography'
@@ -92,6 +95,7 @@ export function isGridLogicGame(gameId: string): boolean {
   return (
     !isGlyphGameId(gameId) &&
     gameId !== 'kinship' &&
+    gameId !== 'parlance' &&
     gameId !== 'stack' &&
     gameId !== 'grove' &&
     !isAtlasGameId(gameId) &&
@@ -145,6 +149,14 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     blurb: `Find the mystery country in ${game.continent}. Each guess lights up hotter the closer you are.`,
     status: 'live' as const,
   })),
+  {
+    id: 'parlance',
+    displayName: 'Parlance',
+    family: 'language-guess',
+    genre: 'Language families',
+    blurb: 'Find the mystery world language. Follow each guess through its family tree.',
+    status: 'live',
+  },
   {
     id: 'stack',
     displayName: 'Stack',
@@ -340,7 +352,7 @@ export const CATALOG_FAMILIES: readonly {
     id: 'trees',
     tab: 'Trees',
     title: 'Trees',
-    analog: 'Explore the branches of animals, plants and technology',
+    analog: 'Explore the branches of animals, plants, languages and technology',
   },
   { id: 'geography', tab: 'Geography', title: 'Geography', analog: 'Like geography globes' },
   { id: 'pokemon-battle', tab: 'Pokémon', title: 'Pokémon battle', analog: 'Daily battles' },
@@ -349,7 +361,7 @@ export const CATALOG_FAMILIES: readonly {
 export function listPlayerGamesByFamily(family: CatalogFamily): readonly PlayerCatalogEntry[] {
   if (family === 'trees') {
     return PLAYER_CATALOG.filter((g) =>
-      ['animal-guess', 'plant-guess', 'technology-guess'].includes(g.family),
+      ['animal-guess', 'plant-guess', 'technology-guess', 'language-guess'].includes(g.family),
     );
   }
   return PLAYER_CATALOG.filter((g) => g.family === family);
@@ -434,6 +446,7 @@ export function ensureGamesRegistered(): void {
   registerGame(rungGameModule as AnyGameModule);
   registerGame(needleGameModule as AnyGameModule);
   registerGame(kinshipGameModule as AnyGameModule);
+  registerGame(parlanceGameModule as AnyGameModule);
   registerGame(stackGameModule as AnyGameModule);
   registerGame(groveGameModule as AnyGameModule);
   for (const mod of Object.values(ATLAS_MODULES)) {
@@ -540,6 +553,10 @@ export async function loadGameBoard(gameId: string): Promise<ComponentType<GameB
   if (isSummitGameId(gameId)) {
     const mod = await importBoard(() => import('./summit/summit-board.js'));
     return mod.SummitBoard as ComponentType<GameBoardProps>;
+  }
+  if (gameId === 'parlance') {
+    const mod = await importBoard(() => import('./parlance-board.js'));
+    return mod.ParlanceBoard as ComponentType<GameBoardProps>;
   }
   if (gameId === 'stack') {
     const mod = await importBoard(() => import('./stack-board.js'));

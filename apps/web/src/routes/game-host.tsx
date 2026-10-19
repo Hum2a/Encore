@@ -273,10 +273,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const isNeedle = game === 'needle';
   const isGridFamily =
     isStitch || isQuilt || isWeave || isLattice || isPolar || isCrest || isRung || isNeedle;
+  const isParlance = game === 'parlance';
   const isStack = game === 'stack';
   const isKinship = game === 'kinship';
   const isGrove = game === 'grove';
-  const isTaxonomy = isKinship || isGrove || isStack;
+  const isTaxonomy = isKinship || isGrove || isStack || isParlance;
   const isAtlas = isAtlasGameId(game);
   const isGlyph = isGlyphGameId(game);
   const isPathShell =
@@ -1615,31 +1616,33 @@ export function GameHost({ mode }: { mode: GameMode }) {
   }
 
   const showNext = adapter.catalogue;
-  const shellName = isStack
-    ? 'Stack'
-    : isAtlas
-      ? atlasDisplayName(game)
-      : isGrove
-        ? 'Grove'
-        : isKinship
-          ? 'Kinship'
-          : isWeave
-            ? 'Weave'
-            : isQuilt
-              ? 'Quilt'
-              : isLattice
-                ? 'Lattice'
-                : isPolar
-                  ? 'Polar'
-                  : isCrest
-                    ? 'Crest'
-                    : isRung
-                      ? 'Rung'
-                      : isNeedle
-                        ? 'Needle'
-                        : isGlyph
-                          ? glyphGameName(game)
-                          : 'Stitch';
+  const shellName = isParlance
+    ? 'Parlance'
+    : isStack
+      ? 'Stack'
+      : isAtlas
+        ? atlasDisplayName(game)
+        : isGrove
+          ? 'Grove'
+          : isKinship
+            ? 'Kinship'
+            : isWeave
+              ? 'Weave'
+              : isQuilt
+                ? 'Quilt'
+                : isLattice
+                  ? 'Lattice'
+                  : isPolar
+                    ? 'Polar'
+                    : isCrest
+                      ? 'Crest'
+                      : isRung
+                        ? 'Rung'
+                        : isNeedle
+                          ? 'Needle'
+                          : isGlyph
+                            ? glyphGameName(game)
+                            : 'Stitch';
   /** Stitch/Quilt share encore-shell chrome; Weave has weave-shell. */
   const shellPrefix = isWeave ? 'weave' : 'encore';
   const shellCss = isWeave
@@ -1901,14 +1904,14 @@ export function GameHost({ mode }: { mode: GameMode }) {
   if (isPathShell) {
     return (
       <div
-        className={`${shellPrefix}-shell${isGridFamily ? ' grid-family-shell' : ''}${celebrating && gamePrefs.celebration ? ` ${shellPrefix}-shell--celebrating` : ''}`}
+        className={`${shellPrefix}-shell${isGridFamily ? ' grid-family-shell' : ''}${isGridFamily || isParlance ? ' compact-game-shell' : ''}${celebrating && gamePrefs.celebration ? ` ${shellPrefix}-shell--celebrating` : ''}`}
         style={shellCss}
         {...shellData}
       >
         <a className="shell-day-skip encore-focus-ring" href="#play-board">
           Skip to board
         </a>
-        {isGridFamily ? (
+        {isGridFamily || isParlance ? (
           <header className={`${shellPrefix}-shell__header`}>
             <div className={`${shellPrefix}-shell__left`}>
               <BrandHomeLink back className={`${shellPrefix}-shell__back encore-focus-ring`} />
@@ -2213,6 +2216,14 @@ export function GameHost({ mode }: { mode: GameMode }) {
                   {game === 'atlas'
                     ? 'Hints reveal the continent.'
                     : 'Guesses stay inside this continent.'}{' '}
+                  Submitted guesses cannot be undone.
+                </p>
+              ) : isParlance ? (
+                <p>
+                  Search for a language by name, native name or ISO code. Each guess reveals the
+                  closest documented family or subgroup. Find the exact language in 20 guesses.
+                  Hints reveal a branch or isolate status and count in your result. World languages
+                  is a navigation root, not a proven common ancestor. Isolates stand independently.
                   Submitted guesses cannot be undone.
                 </p>
               ) : isStack ? (

@@ -23,6 +23,7 @@ export default defineConfig({
       'packages/game-glyph',
       'packages/game-kinship',
       'packages/game-stack',
+      'packages/game-parlance',
       'packages/game-grove',
       'packages/game-atlas',
       'packages/ui-kit',

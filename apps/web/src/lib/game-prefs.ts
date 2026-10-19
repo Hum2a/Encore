@@ -6,7 +6,7 @@ import { track } from './analytics.js';
 export const ZIP_PREFS_EVENT = 'encore:game-prefs';
 export const GAME_PREFS_EVENT = ZIP_PREFS_EVENT;
 
-const PREFS_GAMES = new Set(['stitch', 'weave', 'quilt', 'stack']);
+const PREFS_GAMES = new Set(['stitch', 'weave', 'quilt', 'stack', 'parlance']);
 
 function supportsGamePrefs(gameId: string): boolean {
   return PREFS_GAMES.has(gameId) || isGlyphGameId(gameId);

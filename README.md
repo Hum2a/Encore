@@ -164,3 +164,7 @@ Summit World Tour adds a 33-Pokémon rotation spanning all nine introduction gen
 Feedback: home and game header Feedback buttons submit bug reports and feature requests to `/admin/contact`. Apply migration `0021_feedback` before deploying. See [ADR 0025](docs/decisions/0025-feedback-tickets.md).
 
 Grid-game navigation, keyboard controls, timer policy and progress compatibility are documented in [the grid experience quality pass](docs/quality/grid-experience.md).
+
+### Parlance - language family tree
+
+Parlance joins Kinship, Grove and Stack in Trees at `/parlance`. Find a world language in 20 guesses, with documented family branches, native-name and ISO-code search, hints, daily and archive play, practice and a 238-target catalogue. The frozen Glottolog 5.2 adaptation distinguishes genealogical relationships from the World languages navigation root. See [content and classification notes](packages/game-parlance/README.md). Rebuild its catalogue with `npm run parlance:catalogue`.
