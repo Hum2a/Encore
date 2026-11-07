@@ -167,11 +167,51 @@ User reported: "Pokémon battle layout" issue (specifics to be determined throug
 
 ## Specific Bugs Found
 
-### 🐛 VERIFIED BUGS
-_(To be populated as issues are confirmed)_
+### 🐛 VERIFIED BUGS (FIXED)
 
-### 💡 SUGGESTIONS
-_(To be populated with non-critical improvements)_
+1. **Responsive Breakpoint Issue** ✅ FIXED
+   - **Location:** `summit.css` line 3414
+   - **Issue:** Odd breakpoint `63.99rem` instead of clean `64rem`
+   - **Impact:** Could cause layout shifts at exactly 1024px
+   - **Fix:** Changed to `64rem` for consistency
+
+2. **Short-Height Media Query Overlap** ✅ FIXED
+   - **Location:** `summit.css` line 3434
+   - **Issue:** `max-height: 48rem` affected desktop browsers with short windows
+   - **Impact:** Sticky controls appeared unnecessarily on desktop
+   - **Fix:** Added `and (max-width: 64rem)` constraint to limit to mobile
+
+3. **Horizontal Overflow on Mobile** ✅ FIXED
+   - **Location:** Multiple battle components
+   - **Issue:** Missing max-width constraints on stage, HP boxes, text box
+   - **Impact:** Horizontal scrolling on small devices
+   - **Fix:** Added `max-width: 100%` and `box-sizing: border-box`
+
+4. **Safe Area Insets Missing** ✅ FIXED
+   - **Location:** Touch controls and action bars
+   - **Issue:** Inconsistent use of `env(safe-area-inset-bottom)`
+   - **Impact:** Controls hidden by phone notches/home indicators
+   - **Fix:** Added proper safe area handling to all sticky elements
+
+5. **Loading State Visibility** ✅ FIXED
+   - **Location:** Home page daily tiles
+   - **Issue:** No visual feedback during loading
+   - **Impact:** Users unsure if app is working
+   - **Fix:** Added loading state with pulse animation and aria-busy
+
+### 💡 SUGGESTIONS (Implemented)
+
+1. **Animation Accessibility** ✅ IMPLEMENTED
+   - All animations now respect `prefers-reduced-motion`
+   - Loading pulse animation stops for users with motion sensitivity
+
+2. **Text Overflow Protection** ✅ IMPLEMENTED
+   - HP box names use `min(9rem, 100%)` for better responsiveness
+   - Text truncation works correctly on all screen sizes
+
+3. **Box Model Consistency** ✅ IMPLEMENTED
+   - Added `box-sizing: border-box` to text box
+   - Prevents width calculations from including padding
 
 ---
 
