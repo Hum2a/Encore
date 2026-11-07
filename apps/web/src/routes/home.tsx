@@ -325,7 +325,6 @@ export function Home() {
   const [catalogQuery, setCatalogQuery] = useState('');
   const [startCue, setStartCue] = useState<string | null>(null);
   const [marks, setMarks] = useState<Record<string, 'clear' | 'loss' | 'open' | 'progress'>>({});
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [gPressed, setGPressed] = useState(false);
   const progressEpoch = useProgressEpoch();
   const greeting = timeOfDayGreeting(new Date().getHours());
@@ -356,7 +355,6 @@ export function Home() {
         setGPressed(false);
         if (gTimeout) window.clearTimeout(gTimeout);
         const categoryId = CATEGORY_KEYS[event.key]!;
-        setActiveCategory(categoryId);
         const tab = document.querySelector<HTMLButtonElement>(`#home-tab-${categoryId}`);
         if (tab) tab.click();
       }
