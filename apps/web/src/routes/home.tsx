@@ -107,15 +107,17 @@ function TodayTile({ gameId }: { gameId: string }) {
   }, [gameId, iso, progressEpoch]);
 
   const cleared = status === 'cleared' || status === 'played';
-  const label = status === null ? { badge: '…', word: 'loading' } : DAILY_STATUS_LABEL[status];
+  const loading = status === null;
+  const label = loading ? { badge: '…', word: 'loading' } : DAILY_STATUS_LABEL[status];
 
   return (
     <Link
       className={`home-mode-tile home-mode-tile--today encore-focus-ring${
         cleared ? ' home-mode-tile--today-cleared' : ''
-      }`}
+      }${loading ? ' home-mode-tile--loading' : ''}`}
       to={`/${gameId}`}
       aria-label={`Today, ${labels.long}, ${label.word}`}
+      aria-busy={loading}
     >
       <span className="home-mode-tile__kicker">Today</span>
       <span className="home-mode-tile__date">{labels.short}</span>
@@ -323,8 +325,47 @@ export function Home() {
   const [catalogQuery, setCatalogQuery] = useState('');
   const [startCue, setStartCue] = useState<string | null>(null);
   const [marks, setMarks] = useState<Record<string, 'clear' | 'loss' | 'open' | 'progress'>>({});
+  const [gPressed, setGPressed] = useState(false);
   const progressEpoch = useProgressEpoch();
   const greeting = timeOfDayGreeting(new Date().getHours());
+
+  useEffect(() => {
+    const CATEGORY_KEYS: Record<string, string> = {
+      l: 'grid-logic',
+      w: 'letter-guess',
+      t: 'trees',
+      g: 'geography',
+      p: 'pokemon-battle',
+    };
+
+    let gTimeout: number | undefined;
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const typing =
+        target &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+      if (typing || event.metaKey || event.ctrlKey || event.altKey) return;
+
+      if (event.key === 'g') {
+        setGPressed(true);
+        if (gTimeout) window.clearTimeout(gTimeout);
+        gTimeout = window.setTimeout(() => setGPressed(false), 1500);
+      } else if (gPressed && CATEGORY_KEYS[event.key]) {
+        event.preventDefault();
+        setGPressed(false);
+        if (gTimeout) window.clearTimeout(gTimeout);
+        const categoryId = CATEGORY_KEYS[event.key]!;
+        const tab = document.querySelector<HTMLButtonElement>(`#home-tab-${categoryId}`);
+        if (tab) tab.click();
+      }
+    };
+
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      if (gTimeout) window.clearTimeout(gTimeout);
+    };
+  }, [gPressed]);
 
   useEffect(() => {
     void fetchAuthMeta()
@@ -610,7 +651,7 @@ export function Home() {
           </Link>
           <ThemePaperButton />
         </nav>
-        <p className="home-footer__hint">Press g, then l, w, m, g, or p to switch category.</p>
+        <p className="home-footer__hint">Press g, then l, w, t, g, or p to switch category.</p>
         <FooterTip />
         <DailyChecklist
           items={CATALOG_FAMILIES.flatMap((family) =>

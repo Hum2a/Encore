@@ -109,7 +109,12 @@ export const summitHostHooks: Partial<GameHostAdapter> = {
     }
     if ((mode === 'daily' || mode === 'archive') && date) {
       const override = await fetchDailyOverride(gameId, mode, date, 'medium');
-      return override ? fromEncoded(mod, override.encoded, difficulty) : null;
+      if (override) return fromEncoded(mod, override.encoded, difficulty);
+      const generated = await generate({ seed: token, difficulty, mode, date });
+      const puzzle = isSummitTier(difficulty)
+        ? withTier(generated.puzzle as SummitPuzzle, difficulty)
+        : generated.puzzle;
+      return { puzzle, solution: generated.solution };
     }
     return null;
   },

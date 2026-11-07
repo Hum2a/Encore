@@ -104,6 +104,9 @@
   overflow: hidden;
   background: var(--summit-stage-sky);
   isolation: isolate;
+  width: 100%;
+  max-width: 100%;
+  max-height: min(50vh, 32rem);
 }
 .summit-stage__art {
   position: absolute;
@@ -201,6 +204,7 @@
 /* HP boxes */
 .summit-hpbox {
   min-width: 9.5rem;
+  max-width: 100%;
   padding: 0.35rem 0.55rem;
   font-size: 0.88rem;
   border-radius: calc(var(--summit-radius) - 0.2rem);
@@ -218,7 +222,7 @@
 }
 .summit-hpbox__name {
   font-weight: 700;
-  max-width: 9rem;
+  max-width: min(9rem, 100%);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -307,11 +311,13 @@
 .summit-textbox {
   position: relative;
   min-height: 4.6rem;
+  width: 100%;
   padding: 0.8rem 3.2rem 0.8rem 1rem;
   border-radius: var(--summit-radius);
   border: 2px solid var(--summit-text-border);
   background: var(--summit-text-bg);
   color: var(--summit-text-ink);
+  box-sizing: border-box;
 }
 .summit-textbox__text {
   margin: 0;
@@ -335,6 +341,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
+  width: 100%;
 }
 .summit-move {
   position: relative;
@@ -560,7 +567,7 @@
   margin: 0;
 }
 .summit-teamcard__traits dt {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--summit-muted);
 }
 .summit-teamcard__traits dd {
@@ -569,12 +576,12 @@
 }
 .summit-teamcard__traits dd span {
   color: var(--summit-muted);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
 }
 .summit-teamcard__stats {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
@@ -600,7 +607,7 @@
 }
 .summit-teamcard__move-stats,
 .summit-teamcard__move-desc {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: var(--summit-muted);
 }
 .summit-teamcard__move-desc {
@@ -868,7 +875,7 @@
 }
 .summit-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 0.75rem;
 }
 .summit-speed__list {
@@ -3411,7 +3418,7 @@
 }
 
 /* Phone: stacked battle, moves stay on screen while the log scrolls. */
-@media (max-width: 63.99rem) {
+@media (max-width: 64rem) {
   .summit-shell .summit-log__turns {
     max-height: 8.5rem;
   }
@@ -3430,13 +3437,13 @@
   }
 }
 
-/* M02: larger move targets + sticky action row on short phones */
-@media (max-height: 48rem) {
+/* M02: larger move targets + sticky action row on short screens */
+@media (max-height: 48rem) and (max-width: 64rem) {
   .summit-touch-actions {
     position: sticky;
     bottom: 0;
     z-index: 3;
-    padding: 0.45rem 0 0.15rem;
+    padding: 0.45rem 0 calc(0.15rem + env(safe-area-inset-bottom, 0px));
     margin: 0 -0.15rem;
     background: color-mix(in srgb, var(--encore-surface, #fff) 94%, transparent);
     backdrop-filter: blur(6px);
@@ -3451,6 +3458,7 @@
     bottom: 0;
     z-index: 4;
     padding-top: 0.35rem;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
     background: color-mix(in srgb, var(--encore-surface, #fff) 94%, transparent);
   }
 }
