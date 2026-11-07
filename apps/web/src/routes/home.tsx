@@ -325,8 +325,49 @@ export function Home() {
   const [catalogQuery, setCatalogQuery] = useState('');
   const [startCue, setStartCue] = useState<string | null>(null);
   const [marks, setMarks] = useState<Record<string, 'clear' | 'loss' | 'open' | 'progress'>>({});
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const [gPressed, setGPressed] = useState(false);
   const progressEpoch = useProgressEpoch();
   const greeting = timeOfDayGreeting(new Date().getHours());
+
+  useEffect(() => {
+    const CATEGORY_KEYS: Record<string, string> = {
+      l: 'grid-logic',
+      w: 'letter-guess',
+      t: 'trees',
+      g: 'geography',
+      p: 'pokemon-battle',
+    };
+
+    let gTimeout: number | undefined;
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const typing =
+        target &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+      if (typing || event.metaKey || event.ctrlKey || event.altKey) return;
+
+      if (event.key === 'g') {
+        setGPressed(true);
+        if (gTimeout) window.clearTimeout(gTimeout);
+        gTimeout = window.setTimeout(() => setGPressed(false), 1500);
+      } else if (gPressed && CATEGORY_KEYS[event.key]) {
+        event.preventDefault();
+        setGPressed(false);
+        if (gTimeout) window.clearTimeout(gTimeout);
+        const categoryId = CATEGORY_KEYS[event.key];
+        setActiveCategory(categoryId);
+        const tab = document.querySelector<HTMLButtonElement>(`#home-tab-${categoryId}`);
+        if (tab) tab.click();
+      }
+    };
+
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      if (gTimeout) window.clearTimeout(gTimeout);
+    };
+  }, [gPressed]);
 
   useEffect(() => {
     void fetchAuthMeta()
@@ -612,7 +653,7 @@ export function Home() {
           </Link>
           <ThemePaperButton />
         </nav>
-        <p className="home-footer__hint">Press g, then l, w, m, g, or p to switch category.</p>
+        <p className="home-footer__hint">Press g, then l, w, t, g, or p to switch category.</p>
         <FooterTip />
         <DailyChecklist
           items={CATALOG_FAMILIES.flatMap((family) =>

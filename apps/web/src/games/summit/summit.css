@@ -106,6 +106,7 @@
   isolation: isolate;
   width: 100%;
   max-width: 100%;
+  max-height: min(50vh, 32rem);
 }
 .summit-stage__art {
   position: absolute;
@@ -566,7 +567,7 @@
   margin: 0;
 }
 .summit-teamcard__traits dt {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--summit-muted);
 }
 .summit-teamcard__traits dd {
@@ -575,12 +576,12 @@
 }
 .summit-teamcard__traits dd span {
   color: var(--summit-muted);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
 }
 .summit-teamcard__stats {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
@@ -606,7 +607,7 @@
 }
 .summit-teamcard__move-stats,
 .summit-teamcard__move-desc {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: var(--summit-muted);
 }
 .summit-teamcard__move-desc {
@@ -874,7 +875,7 @@
 }
 .summit-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 0.75rem;
 }
 .summit-speed__list {

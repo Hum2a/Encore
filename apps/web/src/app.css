@@ -983,9 +983,9 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  min-height: 100dvh;
+  min-height: max(70dvh, 32rem);
   padding: calc(2.5rem + var(--encore-safe-top)) clamp(1.25rem, 4vw, 3rem)
-    calc(2.5rem + var(--encore-safe-bottom));
+    calc(1.5rem + var(--encore-safe-bottom));
 }
 
 .home-hero__eyebrow {
@@ -1630,7 +1630,8 @@ body {
 }
 
 @keyframes home-loading-pulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.5;
   }
   50% {
@@ -4989,7 +4990,7 @@ button.admin-feed__item {
   position: fixed;
   left: 1rem;
   right: 1rem;
-  bottom: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
   z-index: 40;
   display: flex;
   flex-wrap: wrap;
@@ -7534,7 +7535,11 @@ button.admin-feed__item {
   border: 1px solid color-mix(in srgb, var(--encore-accent) 35%, var(--encore-border));
   border-radius: 1.25rem;
   background:
-    radial-gradient(circle at 100% 0, color-mix(in srgb, var(--encore-accent) 18%, transparent) 0 6rem, transparent 6.1rem),
+    radial-gradient(
+      circle at 100% 0,
+      color-mix(in srgb, var(--encore-accent) 18%, transparent) 0 6rem,
+      transparent 6.1rem
+    ),
     var(--encore-surface);
 }
 
@@ -7611,16 +7616,27 @@ button.admin-feed__item {
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--home-geo-tint) 55%, var(--encore-border));
   border-radius: 1.15rem;
-  background:
-    linear-gradient(165deg, var(--home-geo-tint), var(--encore-surface));
+  background: linear-gradient(165deg, var(--home-geo-tint), var(--encore-surface));
 }
 
-.home-geo-card--europe { --home-geo-tint: color-mix(in srgb, var(--encore-accent) 22%, var(--encore-surface)); }
-.home-geo-card--africa { --home-geo-tint: color-mix(in srgb, var(--encore-ink) 8%, var(--encore-surface)); }
-.home-geo-card--asia { --home-geo-tint: color-mix(in srgb, var(--encore-accent) 12%, var(--encore-surface)); }
-.home-geo-card--north-america { --home-geo-tint: color-mix(in srgb, var(--encore-accent) 28%, var(--encore-bg)); }
-.home-geo-card--south-america { --home-geo-tint: color-mix(in srgb, var(--encore-ink) 5%, var(--encore-surface)); }
-.home-geo-card--oceania { --home-geo-tint: color-mix(in srgb, var(--encore-accent) 18%, var(--encore-bg)); }
+.home-geo-card--europe {
+  --home-geo-tint: color-mix(in srgb, var(--encore-accent) 22%, var(--encore-surface));
+}
+.home-geo-card--africa {
+  --home-geo-tint: color-mix(in srgb, var(--encore-ink) 8%, var(--encore-surface));
+}
+.home-geo-card--asia {
+  --home-geo-tint: color-mix(in srgb, var(--encore-accent) 12%, var(--encore-surface));
+}
+.home-geo-card--north-america {
+  --home-geo-tint: color-mix(in srgb, var(--encore-accent) 28%, var(--encore-bg));
+}
+.home-geo-card--south-america {
+  --home-geo-tint: color-mix(in srgb, var(--encore-ink) 5%, var(--encore-surface));
+}
+.home-geo-card--oceania {
+  --home-geo-tint: color-mix(in srgb, var(--encore-accent) 18%, var(--encore-bg));
+}
 
 .home-geo-card__top {
   display: flex;
