@@ -11,6 +11,7 @@ This audit examines Encore's readiness for public launch, with specific focus on
 ## Audit Status: IN PROGRESS
 
 ### Current State
+
 - ✅ Build system: Clean (no TypeScript errors)
 - ✅ Dev servers running (web + API)
 - 🔄 Comprehensive UX review in progress
@@ -21,11 +22,13 @@ This audit examines Encore's readiness for public launch, with specific focus on
 ## Priority 1: Pokémon Battle Layout & Responsiveness
 
 ### Known Pain Point
+
 User reported: "Pokémon battle layout" issue (specifics to be determined through investigation)
 
 ### Initial Findings
 
 #### Responsive Breakpoints Analysis
+
 - **104 responsive media queries** detected in `summit.css`
 - Key breakpoints identified:
   - `40rem` (640px) - Tablet transition
@@ -34,6 +37,7 @@ User reported: "Pokémon battle layout" issue (specifics to be determined throug
   - Various `max-width` and `max-height` constraints
 
 #### Potential Issues to Investigate:
+
 1. **Battle Screen Layout** (`summit-battle`)
    - Stacked vs. side-by-side controls
    - Move buttons grid responsiveness
@@ -56,6 +60,7 @@ User reported: "Pokémon battle layout" issue (specifics to be determined throug
    - Log drawer vs. side panel
 
 #### CSS Architecture Notes:
+
 - ✅ Uses CSS custom properties for theming
 - ✅ `prefers-reduced-motion` support present
 - ✅ Proper focus ring implementation
@@ -67,11 +72,13 @@ User reported: "Pokémon battle layout" issue (specifics to be determined throug
 ## Priority 2: Navigation & Onboarding
 
 ### Home Page
+
 - Multi-category game selection
 - Family-based organization (Grid logic, Word, Pokémon, etc.)
 - Status indicators per game (open, cleared, progress)
 
 ### Potential Issues to Check:
+
 - [ ] First-time user guidance
 - [ ] Game mode explanations (Daily vs. Practice vs. Archive)
 - [ ] Navigation flow between games
@@ -82,6 +89,7 @@ User reported: "Pokémon battle layout" issue (specifics to be determined throug
 ## Priority 3: Loading & Error States
 
 ### Loading States to Audit:
+
 - [ ] Initial page load
 - [ ] Game module lazy loading
 - [ ] Battle engine worker initialization
@@ -89,6 +97,7 @@ User reported: "Pokémon battle layout" issue (specifics to be determined throug
 - [ ] API request states
 
 ### Error States to Audit:
+
 - [ ] Network failures
 - [ ] Invalid puzzle states
 - [ ] Battle worker errors
@@ -99,12 +108,14 @@ User reported: "Pokémon battle layout" issue (specifics to be determined throug
 ## Priority 4: Game States & Progression
 
 ### Daily Game Flow:
+
 - [ ] Start new daily
 - [ ] Mid-game state preservation
 - [ ] Completion and sharing
 - [ ] Streak tracking visibility
 
 ### Summit-Specific:
+
 - [ ] Draft day flow
 - [ ] Gauntlet multi-battle progression
 - [ ] Coach advice UX
@@ -115,6 +126,7 @@ User reported: "Pokémon battle layout" issue (specifics to be determined throug
 ## Priority 5: Accessibility
 
 ### To Verify:
+
 - [ ] Keyboard navigation completeness
 - [ ] Screen reader announcements
 - [ ] ARIA labels on interactive elements
@@ -123,6 +135,7 @@ User reported: "Pokémon battle layout" issue (specifics to be determined throug
 - [ ] Touch target sizes (44px minimum)
 
 ### Observed Positives:
+
 - ✅ `encore-focus-ring` class used consistently
 - ✅ `aria-label`, `role`, `aria-live` attributes present
 - ✅ Visually hidden status updates for SR
@@ -133,6 +146,7 @@ User reported: "Pokémon battle layout" issue (specifics to be determined throug
 ## Priority 6: Performance
 
 ### Metrics to Measure:
+
 - [ ] Time to interactive
 - [ ] Largest contentful paint
 - [ ] Cumulative layout shift
@@ -140,6 +154,7 @@ User reported: "Pokémon battle layout" issue (specifics to be determined throug
 - [ ] Sprite rendering performance
 
 ### Code Observations:
+
 - ✅ Lazy loading of game modules
 - ✅ Service worker for offline capability (likely)
 - ✅ Integer sprite scaling (prevents sub-pixel blur)
@@ -150,6 +165,7 @@ User reported: "Pokémon battle layout" issue (specifics to be determined throug
 ## Priority 7: Visual Polish
 
 ### To Review:
+
 - [ ] Animation timing and easing
 - [ ] Transition smoothness
 - [ ] Empty states design
@@ -158,6 +174,7 @@ User reported: "Pokémon battle layout" issue (specifics to be determined throug
 - [ ] Spacing consistency
 
 ### Design System Notes:
+
 - ✅ Token-based design (`--encore-*`, `--summit-*`)
 - ✅ Fraunces display font + Source Sans 3 UI
 - ✅ Light and dark paper themes
@@ -218,18 +235,21 @@ User reported: "Pokémon battle layout" issue (specifics to be determined throug
 ## Implementation Plan
 
 ### Phase 1: Critical Fixes
+
 1. ⏳ Investigate and fix Pokémon battle layout issue
 2. ⏳ Fix any broken responsive breakpoints
 3. ⏳ Ensure loading states are visible
 4. ⏳ Fix critical accessibility issues
 
 ### Phase 2: Polish Pass
+
 1. ⏳ Improve error messaging
 2. ⏳ Enhance empty states
 3. ⏳ Smooth animation transitions
 4. ⏳ Add missing loading indicators
 
 ### Phase 3: Testing
+
 1. ⏳ Cross-browser testing
 2. ⏳ Mobile device testing
 3. ⏳ Accessibility audit with tools
@@ -240,14 +260,17 @@ User reported: "Pokémon battle layout" issue (specifics to be determined throug
 ## Questions for Owner
 
 ### IP & Legal:
+
 - ❓ Pokémon content rights: The codebase includes "Summit-only product-owner exception" allowing official Pokémon names, art, and data for encore.casa with a "not affiliated" notice. This appears to be documented in ADR 0003 (addendum 2026-10-13). **Question: Is this cleared for public launch, or are there any remaining licensing concerns?**
 
 ### Feature Completeness:
+
 - ❓ Which games are ready for launch vs. beta?
 - ❓ Are accounts required for launch or optional?
 - ❓ Is Premium billing enabled for launch?
 
 ### Technical:
+
 - ❓ What are the production deployment constraints?
 - ❓ Are there any known data migration issues?
 
@@ -256,6 +279,7 @@ User reported: "Pokémon battle layout" issue (specifics to be determined throug
 ## Testing Checklist
 
 ### Devices to Test:
+
 - [ ] iPhone SE (small screen)
 - [ ] iPhone 14 Pro
 - [ ] iPad
@@ -266,6 +290,7 @@ User reported: "Pokémon battle layout" issue (specifics to be determined throug
 - [ ] Desktop Edge
 
 ### Battle Layout Scenarios:
+
 - [ ] Start daily battle
 - [ ] Mid-battle state
 - [ ] Switch Pokémon
