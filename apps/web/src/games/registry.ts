@@ -15,6 +15,7 @@ import { stackGameModule } from '@encore/game-stack';
 import { groveGameModule } from '@encore/game-grove';
 import { ATLAS_CONTINENT_GAMES, ATLAS_MODULES, isAtlasGameId } from '@encore/game-atlas';
 import { latestChallenge, summitChallengeIds } from '@encore/game-summit/challenges';
+import { pokeguessGameModule } from '@encore/game-pokeguess';
 import type { ComponentType } from 'react';
 
 let initialized = false;
@@ -33,6 +34,7 @@ const modules: Record<string, AnyGameModule> = {
   stack: stackGameModule as AnyGameModule,
   kinship: kinshipGameModule as AnyGameModule,
   grove: groveGameModule as AnyGameModule,
+  pokeguess: pokeguessGameModule as AnyGameModule,
   ...(Object.fromEntries(
     Object.entries(ATLAS_MODULES).map(([id, mod]) => [id, mod as AnyGameModule]),
   ) as Record<string, AnyGameModule>),
@@ -179,6 +181,14 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     family: 'plant-guess',
     genre: 'Plant taxonomy',
     blurb: 'Find the mystery plant. Every guess reveals a shared branch of its family tree.',
+    status: 'live',
+  },
+  {
+    id: 'pokeguess',
+    displayName: 'Guess that Pokémon',
+    family: 'pokemon-battle',
+    genre: 'Daily guess',
+    blurb: 'Identify the mystery Pokémon. Match generation, type, color, and evolution clues.',
     status: 'live',
   },
   // Letter-guess family: density ladder Glyph → Duo → … → Octo (home M03).
@@ -355,7 +365,7 @@ export const CATALOG_FAMILIES: readonly {
     analog: 'Explore the branches of animals, plants, languages and technology',
   },
   { id: 'geography', tab: 'Geography', title: 'Geography', analog: 'Like geography globes' },
-  { id: 'pokemon-battle', tab: 'Pokémon', title: 'Pokémon battle', analog: 'Daily battles' },
+  { id: 'pokemon-battle', tab: 'Pokémon', title: 'Pokémon', analog: 'Daily battles and guesses' },
 ];
 
 export function listPlayerGamesByFamily(family: CatalogFamily): readonly PlayerCatalogEntry[] {
@@ -449,6 +459,7 @@ export function ensureGamesRegistered(): void {
   registerGame(parlanceGameModule as AnyGameModule);
   registerGame(stackGameModule as AnyGameModule);
   registerGame(groveGameModule as AnyGameModule);
+  registerGame(pokeguessGameModule as AnyGameModule);
   for (const mod of Object.values(ATLAS_MODULES)) {
     registerGame(mod as AnyGameModule);
   }
@@ -553,6 +564,10 @@ export async function loadGameBoard(gameId: string): Promise<ComponentType<GameB
   if (isSummitGameId(gameId)) {
     const mod = await importBoard(() => import('./summit/summit-board.js'));
     return mod.SummitBoard as ComponentType<GameBoardProps>;
+  }
+  if (gameId === 'pokeguess') {
+    const mod = await importBoard(() => import('./pokeguess-board.js'));
+    return mod.PokeGuessBoard as ComponentType<GameBoardProps>;
   }
   if (gameId === 'parlance') {
     const mod = await importBoard(() => import('./parlance-board.js'));

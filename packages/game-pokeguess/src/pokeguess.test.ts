@@ -144,7 +144,7 @@ describe('PokéGuess game module', () => {
     
     // Assume target might be Pikachu
     if (puzzle.targetSpeciesId === 'pikachu') {
-      let state = pokeguessGameModule.init(puzzle);
+      const state = pokeguessGameModule.init(puzzle);
       
       // Guess a Pikachu form instead of base Pikachu
       const move: PokeGuessMove = { type: 'guess', speciesId: 'pikachuoriginal' };

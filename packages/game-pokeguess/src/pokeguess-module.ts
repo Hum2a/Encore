@@ -27,7 +27,7 @@ export const pokeguessGameModule: GameModule<
   
   init(puzzle) {
     setPuzzle(puzzle);
-    return init(puzzle);
+    return init();
   },
   
   applyMove(state, move) {

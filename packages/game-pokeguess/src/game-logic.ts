@@ -10,7 +10,7 @@ import { getSpeciesById, normalizeToBase, getEvolutionStage } from './data.js';
 /**
  * Initialize a new play state for a puzzle
  */
-export function init(puzzle: PokeGuessPuzzle): PokeGuessPlayState {
+export function init(): PokeGuessPlayState {
   return {
     guesses: [],
     won: false,

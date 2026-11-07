@@ -1,0 +1,247 @@
+.pokeguess-board {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.pokeguess-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.pokeguess-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--encore-font-display);
+  font-size: 1.75rem;
+  color: var(--encore-ink);
+}
+
+.pokeguess-subtitle {
+  margin: 0;
+  color: var(--encore-muted);
+  font-size: 0.95rem;
+}
+
+.pokeguess-help-button {
+  margin-top: 0.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+  color: var(--encore-ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.pokeguess-help-button:hover {
+  background: var(--encore-surface-raised);
+}
+
+.pokeguess-help {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface-raised);
+  border: 1px solid var(--encore-border);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.pokeguess-help ul {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.pokeguess-input-section {
+  margin-bottom: 1.5rem;
+}
+
+.pokeguess-search {
+  position: relative;
+}
+
+.pokeguess-search-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+  color: var(--encore-ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.pokeguess-search-input:focus {
+  outline: none;
+  border-color: var(--encore-accent);
+}
+
+.pokeguess-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  background: var(--encore-surface);
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+  max-height: 16rem;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.pokeguess-suggestion {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border: none;
+  background: transparent;
+  color: var(--encore-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pokeguess-suggestion:hover,
+.pokeguess-suggestion.active {
+  background: var(--encore-surface-raised);
+}
+
+.pokeguess-suggestion-num {
+  font-size: 0.8rem;
+  color: var(--encore-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pokeguess-suggestion-name {
+  font-weight: 500;
+}
+
+.pokeguess-feedback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pokeguess-empty {
+  text-align: center;
+  color: var(--encore-muted);
+  padding: 2rem 1rem;
+}
+
+.pokeguess-guess {
+  padding: 1rem;
+  border: 1px solid var(--encore-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+}
+
+.pokeguess-guess.correct {
+  border-color: var(--encore-success);
+  background: color-mix(in srgb, var(--encore-success) 5%, var(--encore-surface));
+}
+
+.pokeguess-guess-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.pokeguess-guess-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--encore-ink);
+}
+
+.pokeguess-correct-badge {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--encore-success);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.pokeguess-attributes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.pokeguess-attr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem;
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface-raised);
+  border: 2px solid transparent;
+}
+
+.pokeguess-attr.match {
+  border-color: var(--encore-success);
+  background: color-mix(in srgb, var(--encore-success) 10%, var(--encore-surface));
+}
+
+.pokeguess-attr.no-match {
+  border-color: var(--encore-danger);
+  background: color-mix(in srgb, var(--encore-danger) 10%, var(--encore-surface));
+}
+
+.pokeguess-attr-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--encore-muted);
+  margin-bottom: 0.25rem;
+}
+
+.pokeguess-attr-value {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--encore-ink);
+}
+
+.pokeguess-win {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface-raised);
+  text-align: center;
+}
+
+.pokeguess-win p {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--encore-ink);
+}
+
+.pokeguess-share-button {
+  padding: 0.65rem 1.5rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--encore-accent);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pokeguess-share-button:hover {
+  background: color-mix(in srgb, var(--encore-accent) 85%, black);
+}
+
+@media (max-width: 40rem) {
+  .pokeguess-attributes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
