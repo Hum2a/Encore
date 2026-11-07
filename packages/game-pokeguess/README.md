@@ -13,9 +13,9 @@ Daily Pokémon guessing game using the full Pokédex from `@pkmn/sim`.
 ## Data Source
 
 Uses `@pkmn/sim` 0.10.11 (Pokémon Showdown fork) for:
-- Species list (733 base forms, filtered from 1517 total including forms/megas)
-- Types, generation, stats, evolution data
-- Proper name handling and aliases
+- Species list (1025 base forms = complete National Dex #1-1025)
+- Types, generation, color, evolution data from Showdown data
+- Proper name handling and form aliases
 
 ## Forms Handling
 

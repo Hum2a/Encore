@@ -5,18 +5,16 @@ export const GENERATOR_VERSION = 1;
 
 /**
  * Get all base-form species suitable for daily puzzles.
- * Filters out forms, megas, gmaxes, and non-standard entries.
+ * Includes ALL canonical Pokémon from National Dex #1-1025.
+ * Excludes only: CAP (fan-made) and alternate forms (kept for guess aliases).
  */
 export function getBaseSpecies(): Species[] {
   const dex = Dex.forGen(9);
   return dex.species.all().filter(
     (s) =>
-      s.num > 0 && // Real Pokémon (not CAP or glitches)
-      !s.forme && // Base form only
-      s.isNonstandard !== 'Past' && // Not past-gen only
-      s.isNonstandard !== 'Future' && // Not future-gen
-      s.isNonstandard !== 'CAP' && // Not Create-A-Pokémon
-      s.isNonstandard !== 'LGPE', // Not Let's Go exclusive
+      s.num > 0 && // Real Pokémon (National Dex numbers)
+      !s.forme && // Base form only (forms valid as guess aliases)
+      s.isNonstandard !== 'CAP', // Exclude Create-A-Pokémon (fan-made)
   );
 }
 
@@ -59,16 +57,14 @@ export function getEvolutionStage(species: Species): number {
 }
 
 /**
- * Get all searchable species (base + common forms for autocomplete)
+ * Get all searchable species (base + forms for autocomplete/aliases)
  */
 export function getSearchableSpecies(): Array<{ id: string; name: string; num: number }> {
   const dex = Dex.forGen(9);
   const species = dex.species.all().filter(
     (s) =>
-      s.num > 0 &&
-      s.isNonstandard !== 'CAP' &&
-      s.isNonstandard !== 'Past' &&
-      s.isNonstandard !== 'Future',
+      s.num > 0 && // Real Pokémon only
+      s.isNonstandard !== 'CAP', // Exclude fan-made only
   );
   
   return species.map((s) => ({
