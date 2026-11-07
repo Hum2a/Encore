@@ -104,6 +104,8 @@
   overflow: hidden;
   background: var(--summit-stage-sky);
   isolation: isolate;
+  width: 100%;
+  max-width: 100%;
 }
 .summit-stage__art {
   position: absolute;
@@ -201,6 +203,7 @@
 /* HP boxes */
 .summit-hpbox {
   min-width: 9.5rem;
+  max-width: 100%;
   padding: 0.35rem 0.55rem;
   font-size: 0.88rem;
   border-radius: calc(var(--summit-radius) - 0.2rem);
@@ -218,7 +221,7 @@
 }
 .summit-hpbox__name {
   font-weight: 700;
-  max-width: 9rem;
+  max-width: min(9rem, 100%);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -307,11 +310,13 @@
 .summit-textbox {
   position: relative;
   min-height: 4.6rem;
+  width: 100%;
   padding: 0.8rem 3.2rem 0.8rem 1rem;
   border-radius: var(--summit-radius);
   border: 2px solid var(--summit-text-border);
   background: var(--summit-text-bg);
   color: var(--summit-text-ink);
+  box-sizing: border-box;
 }
 .summit-textbox__text {
   margin: 0;
@@ -335,6 +340,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
+  width: 100%;
 }
 .summit-move {
   position: relative;
