@@ -3411,7 +3411,7 @@
 }
 
 /* Phone: stacked battle, moves stay on screen while the log scrolls. */
-@media (max-width: 63.99rem) {
+@media (max-width: 64rem) {
   .summit-shell .summit-log__turns {
     max-height: 8.5rem;
   }
@@ -3430,13 +3430,13 @@
   }
 }
 
-/* M02: larger move targets + sticky action row on short phones */
-@media (max-height: 48rem) {
+/* M02: larger move targets + sticky action row on short screens */
+@media (max-height: 48rem) and (max-width: 64rem) {
   .summit-touch-actions {
     position: sticky;
     bottom: 0;
     z-index: 3;
-    padding: 0.45rem 0 0.15rem;
+    padding: 0.45rem 0 calc(0.15rem + env(safe-area-inset-bottom, 0px));
     margin: 0 -0.15rem;
     background: color-mix(in srgb, var(--encore-surface, #fff) 94%, transparent);
     backdrop-filter: blur(6px);
@@ -3451,6 +3451,7 @@
     bottom: 0;
     z-index: 4;
     padding-top: 0.35rem;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
     background: color-mix(in srgb, var(--encore-surface, #fff) 94%, transparent);
   }
 }

@@ -1620,6 +1620,31 @@ body {
   color: var(--encore-ink);
 }
 
+.home-mode-tile--loading {
+  opacity: 0.75;
+  cursor: wait;
+}
+
+.home-mode-tile--loading .home-mode-tile__badge {
+  animation: home-loading-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes home-loading-pulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-mode-tile--loading .home-mode-tile__badge {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
 .home-mode-tile--catalogue {
   --home-catalogue-progress: 0;
   background: color-mix(

@@ -107,15 +107,17 @@ function TodayTile({ gameId }: { gameId: string }) {
   }, [gameId, iso, progressEpoch]);
 
   const cleared = status === 'cleared' || status === 'played';
-  const label = status === null ? { badge: '…', word: 'loading' } : DAILY_STATUS_LABEL[status];
+  const loading = status === null;
+  const label = loading ? { badge: '…', word: 'loading' } : DAILY_STATUS_LABEL[status];
 
   return (
     <Link
       className={`home-mode-tile home-mode-tile--today encore-focus-ring${
         cleared ? ' home-mode-tile--today-cleared' : ''
-      }`}
+      }${loading ? ' home-mode-tile--loading' : ''}`}
       to={`/${gameId}`}
       aria-label={`Today, ${labels.long}, ${label.word}`}
+      aria-busy={loading}
     >
       <span className="home-mode-tile__kicker">Today</span>
       <span className="home-mode-tile__date">{labels.short}</span>
