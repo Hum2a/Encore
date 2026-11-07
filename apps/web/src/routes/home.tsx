@@ -355,7 +355,7 @@ export function Home() {
         event.preventDefault();
         setGPressed(false);
         if (gTimeout) window.clearTimeout(gTimeout);
-        const categoryId = CATEGORY_KEYS[event.key];
+        const categoryId = CATEGORY_KEYS[event.key]!;
         setActiveCategory(categoryId);
         const tab = document.querySelector<HTMLButtonElement>(`#home-tab-${categoryId}`);
         if (tab) tab.click();
