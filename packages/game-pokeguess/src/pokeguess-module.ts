@@ -6,7 +6,7 @@ import type {
   PokeGuessSolution,
 } from './types.js';
 import { generate } from './generate.js';
-import { init, applyMove as applyMoveImpl, isSolved, solve, setPuzzle } from './game-logic.js';
+import { init, applyMove, isSolved, solve } from './game-logic.js';
 import { GENERATOR_VERSION } from './data.js';
 
 /**
@@ -21,26 +21,19 @@ export const pokeguessGameModule: GameModule<
   id: 'pokeguess',
   displayName: 'Guess that Pokémon',
   generatorVersion: GENERATOR_VERSION,
-  difficulties: ['medium'], // Only one difficulty for now
-  
+  difficulties: ['medium'],
+
   generate,
-  
-  init(puzzle) {
-    setPuzzle(puzzle);
-    return init();
-  },
-  
-  applyMove(state, move) {
-    return applyMoveImpl(state, move);
-  },
-  
+
+  init,
+
+  applyMove,
+
   isSolved,
   solve,
-  
-  // Uniqueness check (always true for daily puzzle - deterministic target)
+
   isUnique: () => true,
-  
-  // Difficulty grading (not applicable for this game type)
+
   gradeDifficulty: () => ({
     score: 50,
     band: 'medium' as const,
@@ -50,15 +43,13 @@ export const pokeguessGameModule: GameModule<
       branchingFactor: 1,
     },
   }),
-  
-  // Hint system (no hints for guessing game)
+
   hint: () => null,
-  
-  // Encoding/decoding for persistence
+
   encode: (puzzle: PokeGuessPuzzle): string => {
     return JSON.stringify(puzzle);
   },
-  
+
   decode: (encoded: string): PokeGuessPuzzle => {
     return JSON.parse(encoded) as PokeGuessPuzzle;
   },

@@ -77,6 +77,7 @@ describe('PLAYER_CATALOG coming soon scaffolding', () => {
       ),
     ).toBe(true);
     expect(CATALOG_FAMILIES[3]?.analog).toBe('Like geography globes');
+    expect(CATALOG_FAMILIES[4]?.analog).toBe('Daily battles and guesses');
   });
 
   it('lists Atlas under geography', () => {
@@ -140,6 +141,7 @@ describe('isCatalogEntryUnlocked', () => {
   it('makes every Summit challenge publicly accessible', () => {
     const battles = listPlayerGamesByFamily('pokemon-battle');
     expect(battles.length).toBeGreaterThan(0);
+    expect(battles.some((entry) => entry.id === 'pokeguess')).toBe(true);
     for (const entry of battles) {
       expect(entry.status).toBe('live');
       expect(entry.betaFlag).toBeUndefined();

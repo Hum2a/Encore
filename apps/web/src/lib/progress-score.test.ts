@@ -18,6 +18,8 @@ describe('computePlayProgressScore', () => {
     expect(computePlayProgressScore('kinship', { guesses: [], hints: [], status: 'lost' })).toBe(
       1000,
     );
+    expect(computePlayProgressScore('pokeguess', { guesses: ['a', 'b'], won: false })).toBe(20);
+    expect(computePlayProgressScore('pokeguess', { guesses: ['a'], won: true })).toBe(1010);
   });
   it('scores stitch by path length', () => {
     expect(computePlayProgressScore('stitch', { path: [0, 1, 2] })).toBe(3);

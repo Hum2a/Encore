@@ -5,13 +5,14 @@ const isSummit = (gameId: string) => gameId === 'summit' || gameId.startsWith('s
 
 /**
  * The difficulty whose daily save the home tile reads: Summit uses the
- * player's remembered tier (`medium` unless they picked another), the rest
- * `easy`.
+ * player's remembered tier (`medium` unless they picked another), PokéGuess
+ * `medium`, the rest `easy`.
  */
 export function dailyDifficulty(
   gameId: string,
   summitTier: 'easy' | 'medium' | 'hard' = 'medium',
 ): 'easy' | 'medium' | 'hard' {
+  if (gameId === 'pokeguess') return 'medium';
   return isSummit(gameId) ? summitTier : 'easy';
 }
 
@@ -31,6 +32,12 @@ export function dailyStatus(
     if (outcome === 'won') return 'cleared';
     if (phase === 'over') return 'played';
     if (phase === 'battle') return 'in-progress';
+    return 'open';
+  }
+  if (gameId === 'pokeguess') {
+    const s = playState as { guesses?: unknown; won?: boolean };
+    if (s.won === true) return 'cleared';
+    if (Array.isArray(s.guesses) && s.guesses.length > 0) return 'in-progress';
     return 'open';
   }
   if (mod?.isSolved(playState)) return 'cleared';

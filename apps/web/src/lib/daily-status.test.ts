@@ -5,10 +5,11 @@ const summitMod = { isSolved: (s: unknown) => (s as { outcome?: string }).outcom
 const gridMod = { isSolved: (s: unknown) => Boolean((s as { solved?: boolean }).solved) };
 
 describe('home daily status', () => {
-  it('reads Summit dailies at medium and everything else at easy', () => {
+  it('reads Summit and PokéGuess dailies at medium and other games at easy', () => {
     expect(dailyDifficulty('summit')).toBe('medium');
     expect(dailyDifficulty('summit-lance')).toBe('medium');
     expect(dailyDifficulty('stitch')).toBe('easy');
+    expect(dailyDifficulty('pokeguess')).toBe('medium');
     // Summit reads the remembered difficulty tier (v2).
     expect(dailyDifficulty('summit', 'hard')).toBe('hard');
     expect(dailyDifficulty('stitch', 'hard')).toBe('easy');
@@ -28,6 +29,12 @@ describe('home daily status', () => {
     expect(dailyStatus('stitch', { solved: true }, gridMod)).toBe('cleared');
     expect(dailyStatus('stitch', { solved: false }, gridMod)).toBe('open');
     expect(dailyStatus('stitch', null, gridMod)).toBe('open');
+  });
+
+  it('tracks PokéGuess guesses as in-progress until the daily is found', () => {
+    expect(dailyStatus('pokeguess', { guesses: [], won: false })).toBe('open');
+    expect(dailyStatus('pokeguess', { guesses: ['caterpie'], won: false })).toBe('in-progress');
+    expect(dailyStatus('pokeguess', { guesses: ['tinkaton'], won: true })).toBe('cleared');
   });
 
   it('reads Summit status without downloading its game module or content', () => {
