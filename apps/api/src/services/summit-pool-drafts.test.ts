@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import type { Pool } from '@neondatabase/serverless';
 import { bootTestDatabase, asEncoreApp } from '@encore/db/testing';
+import { inspectPoolDraft } from '@encore/game-summit/pool-draft';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   checkPoolDraft,
@@ -15,7 +16,11 @@ const source = readFileSync(
   new URL('../../../../packages/game-summit/content/pools/gen3-classic.txt', import.meta.url),
   'utf8',
 );
-const nextSource = source.replace('version: 1', 'version: 2');
+const published = inspectPoolDraft(source);
+const nextSource = source.replace(
+  /(\bversion:\s*)\d+/,
+  `$1${published.version + 1}`,
+);
 
 describe('shared Summit pool drafts', () => {
   let db: Awaited<ReturnType<typeof bootTestDatabase>>;
@@ -38,10 +43,18 @@ describe('shared Summit pool drafts', () => {
   });
 
   it('rejects a frozen version, malformed sets and oversized sources before saving', () => {
+    expect(nextSource).not.toBe(source);
     expect(() => checkPoolDraft({ source })).toThrow('frozen');
+    expect(() =>
+      checkPoolDraft({
+        source: source.replace(/(\bversion:\s*)\d+/, `$1${published.version}`),
+      }),
+    ).toThrow('frozen');
     expect(() => checkPoolDraft({ source: 'not a pool' })).toThrow();
     expect(() => checkPoolDraft({ source: 'x'.repeat(200_001) })).toThrow();
-    expect(checkPoolDraft({ source: nextSource }).count).toBe(36);
+    const checked = checkPoolDraft({ source: nextSource });
+    expect(checked.count).toBe(published.count);
+    expect(checked.version).toBe(published.version + 1);
   });
 
   it('shares immutable sources and submits once with an audit trail', async () => {
@@ -50,6 +63,7 @@ describe('shared Summit pool drafts', () => {
       note: 'Try a larger rotation',
     });
     expect(saved.status).toBe('draft');
+    expect(saved.poolVersion).toBe(published.version + 1);
     expect((await getPoolDraft(pool, saved.id))?.source).toBe(nextSource);
     expect((await listPoolDrafts(pool))[0]).not.toHaveProperty('source');
     const submitted = await submitPoolDraft(pool, actor, saved.id);
