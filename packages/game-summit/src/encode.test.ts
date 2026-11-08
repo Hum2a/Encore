@@ -12,9 +12,12 @@ const withPart = (index: number, value: string) =>
 describe('encode/decode', () => {
   it('round-trips and uses the documented layout', () => {
     expect(encoded).toMatch(
-      /^S1\|summit\|1\|[a-z-]+(,[a-z-]+){5}\|0\|\d+,\d+,\d+,\d+\|\d+:\d+:\d+:\d+$/,
+      /^S1\|summit\|[1-9]\d{0,5}\|[a-z-]+(,[a-z-]+){5}\|0\|\d+,\d+,\d+,\d+\|\d+:\d+:\d+:\d+$/,
     );
     expect(decodeSummit(summitContent, encoded)).toEqual(puzzle);
+    const v1 =
+      'S1|summit|1|gengar,umbreon,blaziken,arcanine,machamp,kingdra|0|41315,4264,10294,51860|668:46737:32636:23535';
+    expect(encodeSummit(decodeSummit(summitContent, v1))).toBe(v1);
     expect(encodeSummit(decodeSummit(summitContent, encoded))).toBe(encoded);
   });
 

@@ -7,7 +7,17 @@ import { expect, it } from 'vitest';
 import { ARTIFACT_LOADERS, TEXT_LOADERS } from './generated/lazy-index.js';
 
 const poolCount = Object.keys(ARTIFACT_LOADERS).filter((name) => name.startsWith('pool-')).length;
-const snapshotCount = Object.keys(ARTIFACT_LOADERS).length + Object.keys(TEXT_LOADERS).length;
+
+function payloadFile(load: () => unknown): string {
+  const match = load.toString().match(/\.\/([\w.-]+\.json)/);
+  if (!match) throw new Error(`cannot parse snapshot url from ${load.toString()}`);
+  return match[1];
+}
+
+const uniquePayloads = new Set([
+  ...Object.values(ARTIFACT_LOADERS).map(payloadFile),
+  ...Object.values(TEXT_LOADERS).map(payloadFile),
+]);
 
 interface Chunk {
   fileName: string;
@@ -93,12 +103,12 @@ it('uses per-snapshot browser chunks in the page and generate worker with the re
     }
     // Identical JSON filenames deduplicate across the page and generate-worker build.
     expect([...snapshots].filter((name) => name.includes('pool-'))).toHaveLength(poolCount);
-    expect(snapshots.size).toBe(snapshotCount);
+    expect(snapshots.size).toBe(uniquePayloads.size);
     if (!('output' in result)) throw new Error('Expected a single Vite build output');
     const assets = result.output.filter(
       (asset) => asset.type === 'asset' && /summit-data-.*\.json$/.test(asset.fileName),
     );
-    expect(assets).toHaveLength(snapshotCount);
+    expect(assets).toHaveLength(uniquePayloads.size);
     let raw = 0;
     for (const asset of assets) {
       if (asset.type !== 'asset') continue;

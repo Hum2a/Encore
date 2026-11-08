@@ -43,7 +43,8 @@ describe('type charts', () => {
     expect(defensiveMultiplier(3, jolteon!, 'Electric')).toBe(0);
     expect(defensiveMultiplier(3, lapras!, 'Water')).toBe(0);
     expect(defensiveMultiplier(3, houndoom!, 'Fire')).toBe(0);
-    expect(() => typeEffectiveness(6, 'Fairy', ['Dragon'])).toThrow(/gen6/);
+    expect(typeEffectiveness(6, 'Fairy', ['Dragon'])).toBe(2);
+    expect(() => typeEffectiveness(10, 'Fairy', ['Dragon'])).toThrow(/gen10/);
   });
 });
 
