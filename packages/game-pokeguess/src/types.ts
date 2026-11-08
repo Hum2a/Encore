@@ -8,6 +8,8 @@ export interface PokeGuessPuzzle {
 }
 
 export interface PokeGuessPlayState {
+  /** Puzzle snapshot so applyMove/restore do not depend on module globals. */
+  puzzle: PokeGuessPuzzle;
   /** List of guessed species IDs in order */
   guesses: string[];
   /** Whether the player won (guessed correctly) */

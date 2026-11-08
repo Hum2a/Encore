@@ -28,6 +28,7 @@
     { "path": "../../packages/game-stack" },
     { "path": "../../packages/game-parlance" },
     { "path": "../../packages/game-grove" },
+    { "path": "../../packages/game-pokeguess" },
     { "path": "../../packages/game-atlas" },
     { "path": "../../packages/game-summit" },
     { "path": "../../packages/ui-kit" }

@@ -277,6 +277,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const isStack = game === 'stack';
   const isKinship = game === 'kinship';
   const isGrove = game === 'grove';
+  const isPokeguess = game === 'pokeguess';
   const isTaxonomy = isKinship || isGrove || isStack || isParlance;
   const isAtlas = isAtlasGameId(game);
   const isGlyph = isGlyphGameId(game);
@@ -291,7 +292,8 @@ export function GameHost({ mode }: { mode: GameMode }) {
     isNeedle ||
     isGlyph ||
     isTaxonomy ||
-    isAtlas;
+    isAtlas ||
+    isPokeguess;
   const practiceToken = mode === 'practice' ? searchParams.get('token') : null;
   const practiceTokenRef = useRef<string | null>(practiceToken);
   practiceTokenRef.current = practiceToken;
@@ -1237,7 +1239,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
   }, [adapter, hostContext, playState, solved, elapsedMs, stats?.currentStreak, hintsUsed]);
 
   useEffect(() => {
-    if (!isPathShell || isGlyph || isTaxonomy || isAtlas || solved) return;
+    if (!isPathShell || isGlyph || isTaxonomy || isAtlas || isPokeguess || solved) return;
     const onKey = (e: KeyboardEvent) => {
       if (
         e.defaultPrevented ||
@@ -1269,6 +1271,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
     isGlyph,
     isTaxonomy,
     isAtlas,
+    isPokeguess,
     solved,
     requestHint,
     onUndo,
@@ -1642,7 +1645,9 @@ export function GameHost({ mode }: { mode: GameMode }) {
                           ? 'Needle'
                           : isGlyph
                             ? glyphGameName(game)
-                            : 'Stitch';
+                            : isPokeguess
+                              ? 'Guess that Pokémon'
+                              : 'Stitch';
   /** Stitch/Quilt share encore-shell chrome; Weave has weave-shell. */
   const shellPrefix = isWeave ? 'weave' : 'encore';
   const shellCss = isWeave
@@ -1862,7 +1867,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
               className="encore-sheet__btn encore-focus-ring"
               onClick={() => {
                 void navigator.clipboard
-                  .writeText(spoilerFreeShare(notedShare))
+                  .writeText(isPokeguess ? notedShare : spoilerFreeShare(notedShare))
                   .catch(() => undefined);
               }}
             >
@@ -2119,7 +2124,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 pathWidth={gamePrefs.pathWidth}
                 pathStyle={gamePrefs.pathStyle}
                 sfx={sfxOptions}
-                rejectReason={isGlyph ? rejectReason : null}
+                rejectReason={isGlyph || isPokeguess ? rejectReason : null}
                 tileFlip={gamePrefs.pathPulse}
                 gameId={game}
                 mode={mode}
@@ -2160,11 +2165,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
                   onUndo();
                 }}
                 disabled={solved || !canUndoGame(game, playState)}
-                hidden={isTaxonomy || isAtlas}
+                hidden={isTaxonomy || isAtlas || isPokeguess}
               >
                 Undo{undoDepth(game, playState) > 0 ? ` (${undoDepth(game, playState)})` : ''}
               </button>
-              {isGlyph || (isAtlas && !gameModule.hint(playState)) ? null : (
+              {isGlyph || isPokeguess || (isAtlas && !gameModule.hint(playState)) ? null : (
                 <button
                   type="button"
                   className={`${shellPrefix}-action ${shellPrefix}-action--primary encore-focus-ring`}
@@ -2246,6 +2251,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
                   closest shared classification. Follow the highlighted branch to find the plant in
                   20 guesses. Hints reveal the next group and are recorded in your result. Submitted
                   guesses cannot be undone.
+                </p>
+              ) : isPokeguess ? (
+                <p>
+                  Search the National Dex (#1-1025) by name or number and submit a guess. Each miss
+                  shows whether generation, types, color, and evolution stage match the daily
+                  Pokémon. Green matches; red does not. Regional forms count as their base species.
+                  Submitted guesses cannot be undone.
                 </p>
               ) : isGlyph ? (
                 <p>

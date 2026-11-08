@@ -12,6 +12,7 @@ import { kinshipGameModule } from '@encore/game-kinship';
 import { parlanceGameModule } from '@encore/game-parlance';
 import { stackGameModule } from '@encore/game-stack';
 import { groveGameModule } from '@encore/game-grove';
+import { pokeguessGameModule } from '@encore/game-pokeguess';
 import { ATLAS_MODULES } from '@encore/game-atlas';
 import { SUMMIT_GENERATORS } from './summit-generators.js';
 
@@ -29,6 +30,7 @@ const modules = {
   stack: stackGameModule,
   kinship: kinshipGameModule,
   grove: groveGameModule,
+  pokeguess: pokeguessGameModule,
   ...ATLAS_MODULES,
   ...GLYPH_MODULES,
 } as const;

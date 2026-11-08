@@ -599,18 +599,39 @@ export function Home() {
                 />
               );
             } else if (family.id === 'pokemon-battle') {
+              const guessEntries = entries.filter((entry) => entry.id === 'pokeguess');
+              const battleEntries = entries.filter((entry) => entry.id !== 'pokeguess');
               content = (
-                <SummitBattleCards
-                  entries={entries}
-                  today={todayIso()}
-                  unlocked={unlocked}
-                  actions={(entry) => <ModeRail gameId={entry.id} />}
-                  locked={(entry) => (
-                    <span className="home-battle-card__ribbon">
-                      {entry.status === 'beta' ? 'Beta' : 'Soon'}
-                    </span>
-                  )}
-                />
+                <>
+                  {guessEntries.length > 0 ? (
+                    <>
+                      <h3 className="home-games__family-title">Daily guesses</h3>
+                      <ul className="home-games__list">
+                        {guessEntries.map((entry, index) => (
+                          <GameRow
+                            key={entry.id}
+                            entry={entry}
+                            index={index}
+                            unlocked={unlocked(entry)}
+                            mark={marks[entry.id] ?? 'open'}
+                          />
+                        ))}
+                      </ul>
+                    </>
+                  ) : null}
+                  <h3 className="home-games__family-title">Daily battles</h3>
+                  <SummitBattleCards
+                    entries={battleEntries}
+                    today={todayIso()}
+                    unlocked={unlocked}
+                    actions={(entry) => <ModeRail gameId={entry.id} />}
+                    locked={(entry) => (
+                      <span className="home-battle-card__ribbon">
+                        {entry.status === 'beta' ? 'Beta' : 'Soon'}
+                      </span>
+                    )}
+                  />
+                </>
               );
             } else {
               content = (

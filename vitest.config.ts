@@ -25,6 +25,7 @@ export default defineConfig({
       'packages/game-stack',
       'packages/game-parlance',
       'packages/game-grove',
+      'packages/game-pokeguess',
       'packages/game-atlas',
       'packages/ui-kit',
       'tooling/pool-generator',

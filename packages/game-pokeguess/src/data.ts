@@ -1,32 +1,51 @@
-import { Dex, type Species } from '@pkmn/sim';
+import snapshot from './species-v1.json' with { type: 'json' };
 
 /** Version identifier for puzzle compatibility */
 export const GENERATOR_VERSION = 1;
 
 /**
+ * Canonical National Dex size for Gen 1-9 base species (Bulbasaur #1 through
+ * Pecharunt #1025). Forms are not extra dex numbers.
+ */
+export const CANONICAL_DEX_COUNT = 1025;
+export const CANONICAL_DEX_FIRST = 1;
+export const CANONICAL_DEX_LAST = 1025;
+
+export interface PokeGuessSpecies {
+  readonly id: string;
+  readonly name: string;
+  readonly num: number;
+  readonly types: readonly string[];
+  readonly color: string;
+  readonly gen: number;
+  readonly prevo: string;
+  readonly forme: string;
+  readonly baseSpecies: string;
+}
+
+const ALL: readonly PokeGuessSpecies[] = snapshot.species as PokeGuessSpecies[];
+const BY_ID = new Map(ALL.map((s) => [s.id, s]));
+
+function isCanonicalBase(species: PokeGuessSpecies): boolean {
+  return species.num >= CANONICAL_DEX_FIRST && species.num <= CANONICAL_DEX_LAST && !species.forme;
+}
+
+/**
  * Get all base-form species suitable for daily puzzles.
  * Includes ALL canonical Pokémon from National Dex #1-1025.
- * Excludes only: CAP (fan-made) and alternate forms (kept for guess aliases).
+ * Alternate forms stay in the searchable list as aliases.
  */
-export function getBaseSpecies(): Species[] {
-  const dex = Dex.forGen(9);
-  return dex.species.all().filter(
-    (s) =>
-      s.num > 0 && // Real Pokémon (National Dex numbers)
-      !s.forme && // Base form only (forms valid as guess aliases)
-      s.isNonstandard !== 'CAP', // Exclude Create-A-Pokémon (fan-made)
-  );
+export function getBaseSpecies(): PokeGuessSpecies[] {
+  return ALL.filter(isCanonicalBase);
 }
 
 /**
  * Get species by ID, supporting both base forms and alternate forms.
  * Alternate form guesses map to their base species.
  */
-export function getSpeciesById(id: string): Species | null {
-  const dex = Dex.forGen(9);
-  const species = dex.species.get(id);
-  if (!species.exists) return null;
-  return species;
+export function getSpeciesById(id: string): PokeGuessSpecies | null {
+  const key = id.toLowerCase().replace(/[^a-z0-9]/g, '');
+  return BY_ID.get(key) ?? null;
 }
 
 /**
@@ -42,34 +61,26 @@ export function normalizeToBase(speciesId: string): string {
 /**
  * Get evolution stage: 0 = base, 1 = stage 1, 2 = stage 2+
  */
-export function getEvolutionStage(species: Species): number {
+export function getEvolutionStage(species: PokeGuessSpecies): number {
   let stage = 0;
-  let current = species;
-  const dex = Dex.forGen(9);
-  
-  while (current.prevo) {
+  let current: PokeGuessSpecies | null = species;
+
+  while (current?.prevo) {
     stage++;
-    current = dex.species.get(current.prevo);
-    if (!current.exists) break;
+    current = getSpeciesById(current.prevo);
+    if (!current) break;
   }
-  
-  return Math.min(stage, 2); // Cap at 2 for display simplicity
+
+  return Math.min(stage, 2);
 }
 
 /**
  * Get all searchable species (base + forms for autocomplete/aliases)
  */
 export function getSearchableSpecies(): Array<{ id: string; name: string; num: number }> {
-  const dex = Dex.forGen(9);
-  const species = dex.species.all().filter(
-    (s) =>
-      s.num > 0 && // Real Pokémon only
-      s.isNonstandard !== 'CAP', // Exclude fan-made only
-  );
-  
-  return species.map((s) => ({
+  return ALL.map((s) => ({
     id: s.id,
     name: s.name,
     num: s.num,
-  })).sort((a, b) => a.num - b.num);
+  })).sort((a, b) => a.num - b.num || a.name.localeCompare(b.name));
 }

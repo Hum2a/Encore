@@ -1,26 +1,25 @@
 # @encore/game-pokeguess
 
-Daily Pokémon guessing game using the full Pokédex from `@pkmn/sim`.
+Daily Pokémon guessing game using the full National Dex from `@pkmn/sim`.
 
 ## Mechanics
 
 - **Daily puzzle:** One base-form Pokémon per day (deterministic seed)
-- **Progressive hints:** Generation, Type(s), Color, Evolution stage revealed after guesses
-- **Searchable guess:** Autocomplete from 733 base species
+- **Progressive hints:** Generation, Type(s), Color, Evolution stage after each guess
+- **Searchable guess:** Autocomplete from canonical species plus form aliases
 - **Win state:** Find the correct Pokémon
-- **Share:** Result card without spoiling the answer
+- **Share:** Match marks without naming the answer
 
 ## Data Source
 
-Uses `@pkmn/sim` 0.10.11 (Pokémon Showdown fork) for:
-- Species list (1025 base forms = complete National Dex #1-1025)
-- Types, generation, color, evolution data from Showdown data
-- Proper name handling and form aliases
+Uses a frozen National Dex snapshot built from `@pkmn/sim` 0.10.11:
 
-## Forms Handling
+- Species list: 1025 canonical base forms, National Dex #1 Bulbasaur through #1025 Pecharunt
+- Types, generation, color, evolution data
+- Form aliases (Alolan, Galarian, and other battle forms map to the base species)
 
-Daily targets use **base forms only**:
-- ✅ Bulbasaur, Charizard, Pikachu
-- ❌ Venusaur-Mega, Pikachu-Cosplay, Charizard-Gmax
+Competitive format flags such as `Past` and `LGPE` are **not** used to exclude species. Only CAP (fan-made) entries are excluded. Coverage tests compare the snapshot to Dex so missing numbers fail CI.
 
-Players can still guess alternate forms as aliases to base species.
+## Forms
+
+Daily targets are **base forms only**. Players may guess regional or battle forms; those count as the base species.

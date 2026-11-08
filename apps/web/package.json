@@ -19,6 +19,7 @@
     "@encore/game-glyph": "*",
     "@encore/game-kinship": "*",
     "@encore/game-grove": "*",
+    "@encore/game-pokeguess": "*",
     "@encore/game-lattice": "*",
     "@encore/game-needle": "*",
     "@encore/game-polar": "*",

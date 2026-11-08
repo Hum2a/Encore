@@ -8,6 +8,7 @@ import { PARLANCE_ADAPTER } from './parlance.js';
 import { STACK_ADAPTER } from './stack.js';
 import { KINSHIP_ADAPTER } from './kinship.js';
 import { GROVE_ADAPTER } from './grove.js';
+import { POKEGUESS_ADAPTER } from './pokeguess.js';
 import { SUMMIT_ADAPTER } from './summit.js';
 import type { GameHostAdapter } from './types.js';
 
@@ -22,6 +23,7 @@ export function getHostAdapter(gameId: string): GameHostAdapter {
   if (gameId === 'stack') return STACK_ADAPTER;
   if (gameId === 'kinship') return KINSHIP_ADAPTER;
   if (gameId === 'grove') return GROVE_ADAPTER;
+  if (gameId === 'pokeguess') return POKEGUESS_ADAPTER;
   if (isGlyphGameId(gameId)) return glyphFamilyAdapter(gameId);
   if (isSummitGameId(gameId)) return SUMMIT_ADAPTER;
   return GRID_ADAPTERS[gameId] ?? DEFAULT_ADAPTER;

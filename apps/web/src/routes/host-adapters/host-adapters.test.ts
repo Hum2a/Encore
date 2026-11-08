@@ -35,6 +35,8 @@ afterEach(() => {
 describe('getHostAdapter', () => {
   it('maps every game family to its adapter', () => {
     expect(getHostAdapter('kinship').counters).toBeTypeOf('function');
+    expect(getHostAdapter('pokeguess').defaultDifficulty(null)).toBe('medium');
+    expect(getHostAdapter('pokeguess').load).toBeTypeOf('function');
     expect(getHostAdapter('atlas').counters).toBeTypeOf('function');
     expect(getHostAdapter('atlas').catalogue).toBe(true);
     expect(getHostAdapter('atlas-europe')).toBe(getHostAdapter('atlas'));

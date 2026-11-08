@@ -15,7 +15,6 @@ import { stackGameModule } from '@encore/game-stack';
 import { groveGameModule } from '@encore/game-grove';
 import { ATLAS_CONTINENT_GAMES, ATLAS_MODULES, isAtlasGameId } from '@encore/game-atlas';
 import { latestChallenge, summitChallengeIds } from '@encore/game-summit/challenges';
-import { pokeguessGameModule } from '@encore/game-pokeguess';
 import type { ComponentType } from 'react';
 
 let initialized = false;
@@ -34,7 +33,6 @@ const modules: Record<string, AnyGameModule> = {
   stack: stackGameModule as AnyGameModule,
   kinship: kinshipGameModule as AnyGameModule,
   grove: groveGameModule as AnyGameModule,
-  pokeguess: pokeguessGameModule as AnyGameModule,
   ...(Object.fromEntries(
     Object.entries(ATLAS_MODULES).map(([id, mod]) => [id, mod as AnyGameModule]),
   ) as Record<string, AnyGameModule>),
@@ -63,9 +61,11 @@ const summitLoader = (id: string) => () =>
       throw err;
     });
 
-const LAZY_MODULES: Record<string, () => Promise<AnyGameModule>> = Object.fromEntries(
-  SUMMIT_IDS.map((id) => [id, summitLoader(id)]),
-);
+const LAZY_MODULES: Record<string, () => Promise<AnyGameModule>> = {
+  ...Object.fromEntries(SUMMIT_IDS.map((id) => [id, summitLoader(id)])),
+  pokeguess: () =>
+    import('@encore/game-pokeguess').then((m) => m.pokeguessGameModule as AnyGameModule),
+};
 const lazyLoaded: Record<string, Promise<AnyGameModule>> = {};
 
 export type CatalogStatus = 'live' | 'coming_soon' | 'beta';
@@ -100,6 +100,7 @@ export function isGridLogicGame(gameId: string): boolean {
     gameId !== 'parlance' &&
     gameId !== 'stack' &&
     gameId !== 'grove' &&
+    gameId !== 'pokeguess' &&
     !isAtlasGameId(gameId) &&
     !isSummitGameId(gameId)
   );
@@ -459,7 +460,6 @@ export function ensureGamesRegistered(): void {
   registerGame(parlanceGameModule as AnyGameModule);
   registerGame(stackGameModule as AnyGameModule);
   registerGame(groveGameModule as AnyGameModule);
-  registerGame(pokeguessGameModule as AnyGameModule);
   for (const mod of Object.values(ATLAS_MODULES)) {
     registerGame(mod as AnyGameModule);
   }

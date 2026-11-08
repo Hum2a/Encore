@@ -41,6 +41,9 @@ export function computePlayProgressScore(gameId: string, playState: unknown): nu
       (s.status === 'won' || s.status === 'lost' ? 1000 : 0)
     );
   }
+  if (gameId === 'pokeguess') {
+    return (Array.isArray(s.guesses) ? s.guesses.length : 0) * 10 + (s.won === true ? 1000 : 0);
+  }
 
   if (gameId === 'stitch') {
     const path = s.path;
