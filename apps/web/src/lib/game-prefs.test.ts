@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   ZIP_PREFS_DEFAULTS,
   dismissGlyphDuoTutorial,
@@ -14,12 +14,19 @@ import {
 } from './game-prefs.js';
 
 describe('game-prefs', () => {
+  const memory = new Map<string, string>();
+
+  beforeEach(() => {
+    memory.clear();
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => memory.get(k) ?? null,
+      setItem: (k: string, v: string) => void memory.set(k, String(v)),
+      removeItem: (k: string) => void memory.delete(k),
+      clear: () => memory.clear(),
+    });
+  });
+
   afterEach(() => {
-    try {
-      localStorage.clear();
-    } catch {
-      /* Node without usable localStorage */
-    }
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
@@ -139,14 +146,6 @@ describe('game-prefs', () => {
         guessCount: 0,
       }),
     ).toBe(false);
-
-    const memory = new Map<string, string>();
-    vi.stubGlobal('localStorage', {
-      getItem: (k: string) => memory.get(k) ?? null,
-      setItem: (k: string, v: string) => void memory.set(k, String(v)),
-      removeItem: (k: string) => void memory.delete(k),
-      clear: () => memory.clear(),
-    });
 
     expect(isGlyphDuoTutorialDismissed()).toBe(false);
     dismissGlyphDuoTutorial();

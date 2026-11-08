@@ -26,7 +26,7 @@ export function GlyphPassportStrip() {
       .then((rows) => {
         if (cancelled) return;
         const stamps = passportStampsFromPlayStates(rows, today);
-        mergePassportClears(stamps);
+        mergePassportClears(stamps, today);
         const next = passportSnapshot(today);
         setSnap(next);
         if (next.complete) {

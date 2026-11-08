@@ -55,6 +55,7 @@ export function holdBattleLock(
     release();
   };
   channel?.addEventListener('message', onTakeover);
+  if (channel) channel.onmessage = onTakeover;
   const waiting = new AbortController();
   const hold = async () => {
     if (released) return;
@@ -82,6 +83,7 @@ export function holdBattleLock(
   return () => {
     released = true;
     channel?.removeEventListener('message', onTakeover);
+    if (channel) channel.onmessage = null;
     channel?.close();
     waiting.abort();
     release();

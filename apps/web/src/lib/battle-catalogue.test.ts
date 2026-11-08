@@ -21,13 +21,13 @@ describe('battle catalogue filters', () => {
         region,
       ).toBeGreaterThan(0);
     }
-    expect(
-      filterBattleChallenges(SUMMIT_CHALLENGES, {
-        ...all,
-        region: 'Galar',
-        generation: 'gen9',
-      }).map((c) => c.trainer.id),
-    ).toEqual(['leon']);
+    const galarGen9 = filterBattleChallenges(SUMMIT_CHALLENGES, {
+      ...all,
+      region: 'Galar',
+      generation: 'gen9',
+    });
+    expect(galarGen9.every((c) => c.trainer.id === 'leon' && c.ruleset === 'gen9')).toBe(true);
+    expect(galarGen9.map((c) => c.id).sort()).toEqual(['summit-leon', 'summit-mythical']);
   });
   it('finds trainers regardless of case or whitespace', () => {
     const results = filterBattleChallenges(SUMMIT_CHALLENGES, { ...all, query: '  CYNTHIA ' });
@@ -72,5 +72,6 @@ describe('battle catalogue filters', () => {
       playRows: rows,
     });
     expect(unfinished.map((c) => c.id)).toEqual(['summit-lance']);
+    expect(new Set(unfinished.map((c) => c.id)).size).toBe(unfinished.length);
   });
 });

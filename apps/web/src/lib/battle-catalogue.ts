@@ -49,7 +49,7 @@ export function filterBattleChallenges(
   },
 ): ChallengeInfo[] {
   const query = filters.query.trim().toLowerCase();
-  return challenges.filter((c) => {
+  const matched = challenges.filter((c) => {
     if (filters.generation !== 'all' && c.ruleset !== filters.generation) return false;
     if (filters.series !== 'all' && c.series !== filters.series) return false;
     if (filters.region && filters.region !== 'all' && battleRegion(c) !== filters.region) {
@@ -74,6 +74,13 @@ export function filterBattleChallenges(
     }
     return true;
   });
+  // Frozen content keeps every challenge version; the catalogue shows the latest only.
+  const latest = new Map<string, ChallengeInfo>();
+  for (const challenge of matched) {
+    const prev = latest.get(challenge.id);
+    if (!prev || challenge.version > prev.version) latest.set(challenge.id, challenge);
+  }
+  return [...latest.values()];
 }
 
 const CATALOGUE_FILTERS_KEY = 'encore:summit-battle-catalogue-filters';
