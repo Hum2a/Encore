@@ -38,8 +38,8 @@ describe('Showdown export parser', () => {
 
   it('reads the pool header and every set', () => {
     const parsed = parseShowdownText(read('content/pools/gen3-classic.txt'));
-    expect(headerObject(parsed)).toEqual({ id: 'gen3-classic', ruleset: 'gen3', version: '1' });
-    expect(parsed.sets).toHaveLength(36);
+    expect(headerObject(parsed)).toEqual({ id: 'gen3-classic', ruleset: 'gen3', version: '3' });
+    expect(parsed.sets).toHaveLength(49);
     expect(parsed.sets[0]).toMatchObject({
       line: 3,
       species: 'Gyarados',

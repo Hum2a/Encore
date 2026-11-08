@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { SUMMIT_CREDITS, SUMMIT_CREDITS_TEXT, SUMMIT_NOT_AFFILIATED } from './credits.js';
 import { summitContent } from './registry/content.js';
@@ -92,9 +93,9 @@ describe('mirrored sprites', () => {
     const manifest = spriteManifestSchema.parse(JSON.parse(publicManifest.toString('utf8')));
     for (const styles of Object.values(manifest)) {
       for (const entry of Object.values(styles)) {
-        const url = new URL(`apps/web/public${entry.path}`, repo);
-        expect(existsSync(url), entry.path).toBe(true);
-        expect(createHash('sha256').update(readFileSync(url)).digest('hex'), entry.path).toBe(
+        const path = fileURLToPath(new URL(`apps/web/public${entry.path}`, repo));
+        expect(existsSync(path), entry.path).toBe(true);
+        expect(createHash('sha256').update(readFileSync(path)).digest('hex'), entry.path).toBe(
           entry.sha256,
         );
       }

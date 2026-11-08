@@ -38,7 +38,11 @@ describe('frozen v1 content', () => {
     ]);
     expect(red.lead).toEqual({ policy: 'fixed', slot: 0 });
     expect(summitContent.get('location', 'mt-silver@1').stage).toBe('snow-peak');
-    expect(summitContent.latest('challenge', 'summit')?.version).toBe(1);
+    expect(summitContent.get('challenge', 'summit@1').pool).toEqual({
+      id: 'gen3-classic',
+      version: 1,
+    });
+    expect(summitContent.latest('challenge', 'summit')!.version).toBeGreaterThanOrEqual(3);
   });
 
   it.each(allSets)('%s has 4 moves and description text for everything it uses', (_, set) => {
@@ -78,7 +82,7 @@ describe('frozen v1 content', () => {
   });
 
   it('throws for versions that are not frozen and rejects corrupt snapshots', () => {
-    expect(() => summitContent.get('pool', 'gen3-classic@2')).toThrow(/not frozen/);
+    expect(() => summitContent.get('pool', 'gen3-classic@99')).toThrow(/not frozen/);
     const broken = createContentRegistry([{ kind: 'pool', id: 'x', version: 1 }]);
     expect(() => broken.list('pool')).toThrow();
   });

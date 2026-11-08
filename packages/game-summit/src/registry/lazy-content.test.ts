@@ -38,7 +38,13 @@ describe('lazy frozen content', () => {
     expect(store.registry.list('pool')).toEqual([]);
     expect(text.text('gen3')).toBeNull();
     await store.challenge('summit');
-    expect(store.registry.list('pool').map((p) => p.id)).toEqual(['gen3-classic']);
+    expect([...new Set(store.registry.list('pool').map((p) => p.id))]).toEqual(['gen3-classic']);
+    expect(
+      store.registry
+        .list('pool')
+        .map((p) => p.version)
+        .sort((a, b) => a - b),
+    ).toEqual([1, 2, 3]);
     expect(store.registry.list('trainer').map((t) => t.id)).toEqual(['red']);
     expect(store.registry.list('location').map((l) => l.id)).toEqual(['mt-silver']);
     expect(text.text('gen3')).toEqual(createTextRegistry(TEXT_SNAPSHOTS).text('gen3'));

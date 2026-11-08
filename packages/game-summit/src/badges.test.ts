@@ -7,6 +7,7 @@ import {
   streakBadges,
   summitTrainerIds,
 } from './badges.js';
+import { summitContent } from './registry/content.js';
 
 const win = {
   outcome: 'won' as const,
@@ -62,24 +63,7 @@ describe('badges', () => {
       ]),
     );
     expect(beatEveryTrainer(['summit', 'summit-lance'])).toBe(false);
-    expect(
-      beatEveryTrainer([
-        'summit',
-        'summit-lance',
-        'summit-steven',
-        'summit-wallace',
-        'summit-blue',
-        'summit-little-cup',
-        'summit-kanto',
-        'summit-sinnoh',
-        'summit-karen',
-        'summit-iris',
-        'summit-diantha',
-        'summit-kukui',
-        'summit-leon',
-        'summit-nemona',
-      ]),
-    ).toBe(true);
+    expect(beatEveryTrainer(new Set(summitContent.list('challenge').map((c) => c.id)))).toBe(true);
   });
 
   it('knows its ids', () => {

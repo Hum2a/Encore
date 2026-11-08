@@ -60,7 +60,7 @@ describe('generateSummit', () => {
     );
     expect(first.map((g) => encodeSummit(g.puzzle))).toEqual(second);
 
-    const pool = summitContent.get('pool', 'gen3-classic@1');
+    const pool = summitContent.get('pool', resolveChallengeVersion(summitContent, 'summit').pool);
     const counts = new Map(pool.sets.map((set) => [set.id, 0]));
     const battleSeeds = new Set<string>();
     for (const { puzzle, balance } of first) {
@@ -69,10 +69,10 @@ describe('generateSummit', () => {
       for (const id of puzzle.teamSetIds) counts.set(id, counts.get(id)! + 1);
       battleSeeds.add(puzzle.battleSeed.join(','));
     }
-    // Every set is used; none dominates (uniform would be 5000 * 6 / 36 = 833).
+    const uniform = (5000 * 6) / pool.sets.length;
     for (const [id, count] of counts) {
-      expect(count, id).toBeGreaterThan(833 * 0.4);
-      expect(count, id).toBeLessThan(833 * 1.7);
+      expect(count, id).toBeGreaterThan(uniform * 0.4);
+      expect(count, id).toBeLessThan(uniform * 1.7);
     }
     expect(battleSeeds.size).toBeGreaterThan(4990);
     const retried = first.filter((g) => g.attempt > 0).length;
@@ -115,7 +115,10 @@ describe('generateSummit', () => {
 describe('challenge versions', () => {
   const v1 = summitContent.get('challenge', 'summit@1');
   const content = createContentRegistry([
-    ...FROZEN_CONTENT,
+    ...FROZEN_CONTENT.filter((value) => {
+      const artifact = value as { kind: string; id: string; version: number };
+      return !(artifact.kind === 'challenge' && artifact.id === 'summit' && artifact.version !== 1);
+    }),
     { ...v1, version: 2, schedule: { kind: 'daily', from: '2027-01-01' } },
   ]);
 
