@@ -46,6 +46,8 @@ export const GITIGNORE = [
   'playwright-report/',
   'blob-report/',
   'playwright/.cache/',
+  '# Summit lazy-build test temp (mkdtemp under apps/web)',
+  'apps/web/.summit-lazy-build-*/',
   '',
   '# Release drafts',
   'docs/herald-draft.md',

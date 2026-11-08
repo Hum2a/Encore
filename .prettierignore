@@ -1,6 +1,7 @@
 node_modules
 dist
 .turbo
+apps/web/.summit-lazy-build-*/
 coverage
 reports
 .wrangler
