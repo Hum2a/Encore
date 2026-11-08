@@ -11,3 +11,8 @@ test-results/
 package-lock.json
 **/*.tsbuildinfo
 docs/generated/
+# Large runtime data and fixtures (readable, not indexed)
+apps/web/public/catalogues/
+apps/web/public/summit/sprites/
+e2e/**/*-snapshots/
+packages/battle-engine/src/__fixtures__/mechanics/goldens.json

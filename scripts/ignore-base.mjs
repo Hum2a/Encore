@@ -46,6 +46,8 @@ export const GITIGNORE = [
   'playwright-report/',
   'blob-report/',
   'playwright/.cache/',
+  '# Summit lazy-build test temp (mkdtemp under apps/web)',
+  'apps/web/.summit-lazy-build-*/',
   '',
   '# Release drafts',
   'docs/herald-draft.md',
@@ -70,6 +72,7 @@ export const CURSORIGNORE_EXTRA = [
   '# Large media',
   '*.mp4',
   '*.mov',
+  '*.ogg',
   '*.zip',
   '*.tar.gz',
   '*.wasm',
@@ -88,6 +91,11 @@ export const CURSORINDEXINGIGNORE = [
   'package-lock.json',
   '**/*.tsbuildinfo',
   'docs/generated/',
+  '# Large runtime data and fixtures (readable, not indexed)',
+  'apps/web/public/catalogues/',
+  'apps/web/public/summit/sprites/',
+  'e2e/**/*-snapshots/',
+  'packages/battle-engine/src/__fixtures__/mechanics/goldens.json',
 ];
 
 /** Aider ignore — same as gitignore core + cursor hard excludes */

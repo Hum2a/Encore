@@ -1,6 +1,7 @@
 node_modules
 dist
 .turbo
+apps/web/.summit-lazy-build-*/
 coverage
 reports
 .wrangler
@@ -11,8 +12,8 @@ CLAUDE.md
 .windsurfrules
 .cursor/
 
-encore-build-prompts (1).md
-encore-specification (1).md
+encore-build-prompts.md
+encore-specification.md
 docs/generated/
 apps/web/public/catalogues/
 packages/game-summit/src/generated/
