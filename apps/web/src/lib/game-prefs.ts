@@ -196,8 +196,12 @@ export function saveGamePrefs(gameId: string, prefs: ZipPrefs): void {
   } catch {
     // ignore quota / private mode
   }
-  if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent(GAME_PREFS_EVENT, { detail: { gameId, prefs } }));
+  try {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent(GAME_PREFS_EVENT, { detail: { gameId, prefs } }));
+    }
+  } catch {
+    // jsdom / private mode can lack CustomEvent
   }
 }
 

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   BATTLE_LOCK_CHANNEL,
   holdBattleLock,
@@ -58,10 +58,10 @@ describe('battle lock takeover (S05)', () => {
 
     const channel = new BroadcastChannel(BATTLE_LOCK_CHANNEL);
     channel.postMessage({ type: 'takeover', key: 'encore:summit:test', from: 'other-tab' });
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    await vi.waitFor(() => {
+      expect(statesB).toContain('held');
+    });
     channel.close();
-
-    expect(statesB).toContain('held');
     releaseA();
     releaseB();
   });
@@ -86,7 +86,7 @@ describe('battle lock takeover (S05)', () => {
     const release = holdBattleLock('encore:summit:mine', (s) => states.push(s), manager);
     await Promise.resolve();
     channel.postMessage({ type: 'takeover', key: 'encore:summit:other', from: 'x' });
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    await new Promise((resolve) => setTimeout(resolve, 20));
     expect(states).toEqual(['held']);
     release();
     channel.close();

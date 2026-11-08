@@ -57,6 +57,11 @@ describe('syncProgressWithServer', () => {
     getCatalogueProgress.mockResolvedValue({ completed: {}, bonus: [] });
     loadCatalogueProgressFromAccount.mockReturnValue(null);
     listAllPlayStates.mockResolvedValue([]);
+    vi.stubGlobal('localStorage', {
+      getItem: () => null,
+      setItem: () => undefined,
+      removeItem: () => undefined,
+    });
     vi.resetModules();
   });
 
@@ -301,6 +306,11 @@ describe('Summit journal merge on sync', () => {
     vi.clearAllMocks();
     getCatalogueProgress.mockResolvedValue({ completed: {}, bonus: [] });
     loadCatalogueProgressFromAccount.mockReturnValue(null);
+    vi.stubGlobal('localStorage', {
+      getItem: () => null,
+      setItem: () => undefined,
+      removeItem: () => undefined,
+    });
     vi.resetModules();
   });
 

@@ -142,19 +142,20 @@ export function recordPassportClear(gameId: string, isoDate: string): void {
  * Merge clear stamps (e.g. from IndexedDB daily saves) into localStorage.
  * Returns the updated store.
  */
-export function mergePassportClears(stamps: readonly PassportClearStamp[]): PassportStore {
+export function mergePassportClears(
+  stamps: readonly PassportClearStamp[],
+  weekIso = utcTodayIso(),
+): PassportStore {
   const store = loadPassportStore();
-  let today = utcTodayIso();
   for (const stamp of stamps) {
     if (!isPassportGameId(stamp.gameId)) continue;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(stamp.date)) continue;
-    today = stamp.date > today ? stamp.date : today;
     const list = store.clears[stamp.gameId] ?? [];
     if (!list.includes(stamp.date)) {
       store.clears[stamp.gameId] = [...list, stamp.date].sort();
     }
   }
-  savePassportStore(store, today);
+  savePassportStore(store, weekIso);
   return store;
 }
 

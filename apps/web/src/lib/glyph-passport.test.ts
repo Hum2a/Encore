@@ -83,10 +83,13 @@ describe('localStorage passport', () => {
 
   it('merges IDB stamps and prunes outside the week', () => {
     recordPassportClear('glyph-duo', '2026-10-01'); // prior week
-    mergePassportClears([
-      { gameId: 'glyph-quad', date: '2026-10-14' },
-      { gameId: 'glyph-duo', date: '2026-10-15' },
-    ]);
+    mergePassportClears(
+      [
+        { gameId: 'glyph-quad', date: '2026-10-14' },
+        { gameId: 'glyph-duo', date: '2026-10-15' },
+      ],
+      '2026-10-16',
+    );
     const loaded = loadPassportStore();
     expect(loaded.clears['glyph-duo']).toEqual(['2026-10-15']);
     expect(loaded.clears['glyph-quad']).toEqual(['2026-10-14']);
