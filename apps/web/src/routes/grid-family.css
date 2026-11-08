@@ -1,4 +1,16 @@
 /* Compact game navigation has its own row so actions cannot cover mode links. */
+.pokeguess-shell {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.pokeguess-shell > header,
+.pokeguess-shell .encore-shell__main,
+.pokeguess-shell .encore-shell__panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .compact-game-shell > header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

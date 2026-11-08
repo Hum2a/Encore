@@ -1909,14 +1909,14 @@ export function GameHost({ mode }: { mode: GameMode }) {
   if (isPathShell) {
     return (
       <div
-        className={`${shellPrefix}-shell${isGridFamily ? ' grid-family-shell' : ''}${isGridFamily || isParlance ? ' compact-game-shell' : ''}${celebrating && gamePrefs.celebration ? ` ${shellPrefix}-shell--celebrating` : ''}`}
+        className={`${shellPrefix}-shell${isGridFamily ? ' grid-family-shell' : ''}${isGridFamily || isParlance || isPokeguess ? ' compact-game-shell' : ''}${isPokeguess ? ' pokeguess-shell' : ''}${celebrating && gamePrefs.celebration ? ` ${shellPrefix}-shell--celebrating` : ''}`}
         style={shellCss}
         {...shellData}
       >
         <a className="shell-day-skip encore-focus-ring" href="#play-board">
           Skip to board
         </a>
-        {isGridFamily || isParlance ? (
+        {isGridFamily || isParlance || isPokeguess ? (
           <header className={`${shellPrefix}-shell__header`}>
             <div className={`${shellPrefix}-shell__left`}>
               <BrandHomeLink back className={`${shellPrefix}-shell__back encore-focus-ring`} />
@@ -2047,7 +2047,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
             </div>
           </header>
         )}
-        <ShellChrome compact={isGridFamily} />
+        <ShellChrome compact={isGridFamily || isPokeguess} />
         <main
           id={isGridFamily ? 'main' : undefined}
           tabIndex={-1}
