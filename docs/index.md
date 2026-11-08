@@ -20,18 +20,18 @@
 
 ## Start here
 
-| Doc                                                 | Description                                     |
-| --------------------------------------------------- | ----------------------------------------------- |
-| [README](../README.md)                              | Quick start (`setup` → `dev`)                   |
-| [ENV.md](../ENV.md)                                 | Environment variables + go-live secrets         |
-| [AGENTS.md](../AGENTS.md)                           | AI agent instructions (single source)           |
-| [CONTRIBUTING.md](../CONTRIBUTING.md)               | PR / release workflow                           |
-| [SECURITY.md](../SECURITY.md)                       | Vulnerability reporting                         |
-| [Launch checklist](launch-checklist.md)             | Staging/prod smoke + ops                        |
-| [Staging Access](staging-access.md)                 | Lock staging with Cloudflare Access (no VPN)    |
-| [Cloudflare rate limits](cloudflare-rate-limits.md) | Edge auth rate-limit guide                      |
-| [Specification](<../encore-specification%20(1).md>) | Product and technical spec (filename legacy)    |
-| [Build prompts](<../encore-build-prompts%20(1).md>) | Phased implementation prompts (filename legacy) |
+| Doc                                                 | Description                                  |
+| --------------------------------------------------- | -------------------------------------------- |
+| [README](../README.md)                              | Quick start (`setup` → `dev`)                |
+| [ENV.md](../ENV.md)                                 | Environment variables + go-live secrets      |
+| [AGENTS.md](../AGENTS.md)                           | AI agent instructions (single source)        |
+| [CONTRIBUTING.md](../CONTRIBUTING.md)               | PR / release workflow                        |
+| [SECURITY.md](../SECURITY.md)                       | Vulnerability reporting                      |
+| [Launch checklist](launch-checklist.md)             | Staging/prod smoke + ops                     |
+| [Staging Access](staging-access.md)                 | Lock staging with Cloudflare Access (no VPN) |
+| [Cloudflare rate limits](cloudflare-rate-limits.md) | Edge auth rate-limit guide                   |
+| [Specification](../encore-specification.md)         | Product and technical spec                   |
+| [Build prompts](../encore-build-prompts.md)         | Phased implementation prompts                |
 
 Whole-product idea board (not a ship list): [day backlog](day-backlog.md).
 

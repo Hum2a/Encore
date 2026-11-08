@@ -62,6 +62,7 @@ docs/herald-draft.md
 # Large media
 *.mp4
 *.mov
+*.ogg
 *.zip
 *.tar.gz
 *.wasm
