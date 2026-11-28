@@ -21,6 +21,7 @@
     "@encore/game-grove": "*",
     "@encore/game-pokeguess": "*",
     "@encore/game-lattice": "*",
+    "@encore/game-meld": "*",
     "@encore/game-needle": "*",
     "@encore/game-polar": "*",
     "@encore/game-quilt": "*",

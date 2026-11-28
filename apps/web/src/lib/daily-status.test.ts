@@ -31,6 +31,12 @@ describe('home daily status', () => {
     expect(dailyStatus('stitch', null, gridMod)).toBe('open');
   });
 
+  it('marks a Meld daily in progress after the first merge and cleared when one tile remains', () => {
+    expect(dailyStatus('meld', { merges: 0, cells: [{}, {}, null] })).toBe('open');
+    expect(dailyStatus('meld', { merges: 2, cells: [{}, {}, null] })).toBe('in-progress');
+    expect(dailyStatus('meld', { merges: 7, cells: [{}] })).toBe('cleared');
+  });
+
   it('tracks PokéGuess guesses as in-progress until the daily is found', () => {
     expect(dailyStatus('pokeguess', { guesses: [], won: false })).toBe('open');
     expect(dailyStatus('pokeguess', { guesses: ['caterpie'], won: false })).toBe('in-progress');

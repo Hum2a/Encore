@@ -52,6 +52,7 @@ const CATALOGUE_PATH: Record<string, string> = {
   crest: '/catalogues/crest-v1.json',
   rung: '/catalogues/rung-v1.json',
   needle: '/catalogues/needle-v1.json',
+  meld: '/catalogues/meld-v1.json',
   parlance: '/catalogues/parlance-v1.json',
   stack: '/catalogues/stack-v1.json',
   kinship: '/catalogues/kinship-v1.json',
@@ -196,6 +197,7 @@ export function isCuratedCatalogueToken(token: string): boolean {
     token.startsWith('crest-cat-v1-') ||
     token.startsWith('rung-cat-v1-') ||
     token.startsWith('needle-cat-v1-') ||
+    token.startsWith('meld-cat-v1-') ||
     /^kinship-cat-v1-(easy|medium|hard)-\d{4}$/.test(token) ||
     /^grove-cat-v1-(easy|medium|hard)-\d{4}$/.test(token) ||
     /^atlas-cat-v1-medium-\d{4}$/.test(token) ||
@@ -215,6 +217,7 @@ const CATALOGUE_BAND_EASY: Record<string, number> = {
   crest: 40,
   rung: 40,
   needle: 40,
+  meld: 40,
   glyph: 80,
   'glyph-duo': 80,
   'glyph-trio': 80,
@@ -233,6 +236,7 @@ const CATALOGUE_BAND_MEDIUM: Record<string, number> = {
   crest: 40,
   rung: 40,
   needle: 40,
+  meld: 40,
   glyph: 80,
   'glyph-duo': 80,
   'glyph-trio': 80,
@@ -292,7 +296,7 @@ export function curatedCataloguePuzzleId(token: string): number | null {
     return easyN + mediumN + glyph.index + 1;
   }
   const m =
-    /^(stitch-cat-v2|weave-cat-v1|quilt-cat-v1|lattice-cat-v1|polar-cat-v1|crest-cat-v1|rung-cat-v1|needle-cat-v1)-(easy|medium|hard)-(\d{4})$/.exec(
+    /^(stitch-cat-v2|weave-cat-v1|quilt-cat-v1|lattice-cat-v1|polar-cat-v1|crest-cat-v1|rung-cat-v1|needle-cat-v1|meld-cat-v1)-(easy|medium|hard)-(\d{4})$/.exec(
       token,
     );
   if (!m) return null;
@@ -314,7 +318,9 @@ export function curatedCataloguePuzzleId(token: string): number | null {
               ? 'rung'
               : prefix.startsWith('needle')
                 ? 'needle'
-                : 'lattice';
+                : prefix.startsWith('meld')
+                  ? 'meld'
+                  : 'lattice';
   const easyN = CATALOGUE_BAND_EASY[gameId] ?? 400;
   const mediumN = CATALOGUE_BAND_MEDIUM[gameId] ?? 400;
   if (difficulty === 'easy') return index + 1;

@@ -137,5 +137,9 @@ export function computePlayProgressScore(gameId: string, playState: unknown): nu
     );
   }
 
+  if (gameId === 'meld') {
+    return typeof s.merges === 'number' ? s.merges : 0;
+  }
+
   return 0;
 }

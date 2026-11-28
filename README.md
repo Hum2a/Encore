@@ -120,6 +120,7 @@ encore/
 │   ├── game-crest     Crest placement grid
 │   ├── game-rung      Rung word ladder
 │   ├── game-needle    Needle category guess
+│   ├── game-meld      Meld number merge
 │   ├── game-glyph     Glyph letter-mark (classic / Duo / Trio)
 │   ├── game-kinship   Kinship taxonomy guess
 │   ├── game-atlas     Atlas geography

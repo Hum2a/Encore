@@ -396,6 +396,30 @@ describe('grid quality policies', () => {
     expect(adapter.defaultDifficulty('invalid')).toBe('easy');
   });
 
+  it('keeps a Meld save only when the board shape matches and names illegal merges', () => {
+    const adapter = getHostAdapter('meld');
+    expect(adapter.catalogue).toBe(true);
+    expect(adapter.rejectReason?.('mismatch')).toBe('Those numbers do not match.');
+    expect(adapter.rejectReason?.('wildcard-pair')).toBe('Two wildcards cannot merge.');
+    const cells = Array.from({ length: 9 }, () => null);
+    expect(
+      adapter.validateSaved?.({
+        puzzle: { version: 1, size: 3, cells },
+        playState: { cells, history: [], selected: null, merges: 0 },
+        difficulty: 'easy',
+        elapsedMs: 0,
+      }),
+    ).toBe(true);
+    expect(
+      adapter.validateSaved?.({
+        puzzle: { version: 1, size: 6, cells: [] },
+        playState: { cells: [], history: [] },
+        difficulty: 'easy',
+        elapsedMs: 0,
+      }),
+    ).toBe(false);
+  });
+
   it('only offers legacy saves for non-curated practice and archive', () => {
     const adapter = getHostAdapter('quilt');
     expect(adapter.fallbackKeys?.(ctx({ gameId: 'quilt', mode: 'practice' }))).toHaveLength(1);

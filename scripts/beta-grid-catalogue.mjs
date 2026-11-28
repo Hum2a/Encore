@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Batch-generate a closed-beta grid catalogue (Polar, Crest, Rung, Needle).
+ * Batch-generate a closed-beta grid catalogue (Polar, Crest, Rung, Needle, Meld).
  *
  * Usage:
  *   node scripts/beta-grid-catalogue.mjs polar
@@ -10,6 +10,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { crestGameModule } from '@encore/game-crest';
+import { meldGameModule } from '@encore/game-meld';
 import { needleGameModule } from '@encore/game-needle';
 import { polarGameModule } from '@encore/game-polar';
 import { rungGameModule } from '@encore/game-rung';
@@ -21,6 +22,7 @@ const MODULES = {
   crest: crestGameModule,
   rung: rungGameModule,
   needle: needleGameModule,
+  meld: meldGameModule,
 };
 
 function parseArgs(argv) {
@@ -56,7 +58,7 @@ async function main() {
   const mod = MODULES[opts.game];
   if (!mod) {
     console.error(
-      `[beta-grid:catalogue] unknown game "${opts.game}". Use polar, crest, rung, or needle.`,
+      `[beta-grid:catalogue] unknown game "${opts.game}". Use polar, crest, rung, needle, or meld.`,
     );
     process.exit(1);
   }

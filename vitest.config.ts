@@ -20,6 +20,7 @@ export default defineConfig({
       'packages/game-crest',
       'packages/game-rung',
       'packages/game-needle',
+      'packages/game-meld',
       'packages/game-glyph',
       'packages/game-kinship',
       'packages/game-stack',

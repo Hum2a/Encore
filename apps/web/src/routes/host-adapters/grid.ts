@@ -6,6 +6,7 @@ import type { PolarPlayState, PolarPuzzle } from '@encore/game-polar';
 import type { CrestPlayState, CrestPuzzle } from '@encore/game-crest';
 import type { RungPlayState, RungPuzzle } from '@encore/game-rung';
 import type { NeedlePlayState, NeedlePuzzle } from '@encore/game-needle';
+import { MELD_REJECT_COPY, type MeldPlayState, type MeldPuzzle } from '@encore/game-meld';
 import { isCuratedCatalogueToken } from '../../lib/catalogue.js';
 import { playStateKey, utcTodayIso } from '../../lib/play-state-db.js';
 import type { GameHostAdapter, PersistedState, ShareInput } from './types.js';
@@ -92,6 +93,19 @@ function isValidNeedleSaved(saved: PersistedState): boolean {
   if (!Array.isArray(s.eliminated)) return false;
   if (typeof s.solutionIndex !== 'number') return false;
   if (!Array.isArray(s.history)) return false;
+  return true;
+}
+
+function isValidMeldSaved(saved: PersistedState): boolean {
+  const p = saved.puzzle as MeldPuzzle | null;
+  const s = saved.playState as MeldPlayState | null;
+  if (!p || !s) return false;
+  if (p.size !== 3 && p.size !== 4 && p.size !== 5) return false;
+  const n = p.size * p.size;
+  if (!Array.isArray(p.cells) || p.cells.length !== n) return false;
+  if (!Array.isArray(s.cells) || s.cells.length !== n) return false;
+  if (!Array.isArray(s.history)) return false;
+  if (typeof p.version === 'number' && p.version < 1) return false;
   return true;
 }
 
@@ -192,6 +206,9 @@ export const GRID_ADAPTERS: Record<string, GameHostAdapter> = {
       reason === 'decoy'
         ? 'That category does not fit all the clues. Try another.'
         : 'Choose an available category.',
+  }),
+  meld: gridAdapter(isValidMeldSaved, {
+    rejectReason: (reason) => (reason && MELD_REJECT_COPY[reason]) || 'Those tiles cannot merge.',
   }),
 };
 

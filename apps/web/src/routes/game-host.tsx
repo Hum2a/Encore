@@ -139,7 +139,13 @@ function todayIso(): string {
 }
 
 function isBetaGrid(gameId: string): boolean {
-  return gameId === 'polar' || gameId === 'crest' || gameId === 'rung' || gameId === 'needle';
+  return (
+    gameId === 'polar' ||
+    gameId === 'crest' ||
+    gameId === 'rung' ||
+    gameId === 'needle' ||
+    gameId === 'meld'
+  );
 }
 
 function canUndoGame(gameId: string, playState: unknown): boolean {
@@ -160,7 +166,8 @@ function canUndoGame(gameId: string, playState: unknown): boolean {
     gameId === 'polar' ||
     gameId === 'crest' ||
     gameId === 'rung' ||
-    gameId === 'needle'
+    gameId === 'needle' ||
+    gameId === 'meld'
   ) {
     return ((playState as { history?: unknown[] }).history?.length ?? 0) > 0;
   }
@@ -271,8 +278,17 @@ export function GameHost({ mode }: { mode: GameMode }) {
   const isCrest = game === 'crest';
   const isRung = game === 'rung';
   const isNeedle = game === 'needle';
+  const isMeld = game === 'meld';
   const isGridFamily =
-    isStitch || isQuilt || isWeave || isLattice || isPolar || isCrest || isRung || isNeedle;
+    isStitch ||
+    isQuilt ||
+    isWeave ||
+    isLattice ||
+    isPolar ||
+    isCrest ||
+    isRung ||
+    isNeedle ||
+    isMeld;
   const isParlance = game === 'parlance';
   const isStack = game === 'stack';
   const isKinship = game === 'kinship';
@@ -290,6 +306,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
     isCrest ||
     isRung ||
     isNeedle ||
+    isMeld ||
     isGlyph ||
     isTaxonomy ||
     isAtlas ||
@@ -1545,9 +1562,11 @@ export function GameHost({ mode }: { mode: GameMode }) {
                         ? 'Generating Rung…'
                         : isNeedle
                           ? 'Generating Needle…'
-                          : isGlyph
-                            ? 'Generating Glyph…'
-                            : 'Loading puzzle…'}
+                          : isMeld
+                            ? 'Generating Meld…'
+                            : isGlyph
+                              ? 'Generating Glyph…'
+                              : 'Loading puzzle…'}
         </p>
       </div>
     );
@@ -1643,11 +1662,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
                         ? 'Rung'
                         : isNeedle
                           ? 'Needle'
-                          : isGlyph
-                            ? glyphGameName(game)
-                            : isPokeguess
-                              ? 'Guess that Pokémon'
-                              : 'Stitch';
+                          : isMeld
+                            ? 'Meld'
+                            : isGlyph
+                              ? glyphGameName(game)
+                              : isPokeguess
+                                ? 'Guess that Pokémon'
+                                : 'Stitch';
   /** Stitch/Quilt share encore-shell chrome; Weave has weave-shell. */
   const shellPrefix = isWeave ? 'weave' : 'encore';
   const shellCss = isWeave
@@ -2307,6 +2328,13 @@ export function GameHost({ mode }: { mode: GameMode }) {
                 <p>
                   Read the clue words and choose the one category they share. A wrong choice can be
                   tried again. Keyboard: <kbd>U</kbd> undo, <kbd>H</kbd> hint.
+                </p>
+              ) : isMeld ? (
+                <p>
+                  Drag a number onto an equal neighbour. The sum stays on the destination. Wildcards
+                  marked +2, +4, or x2 merge with any number, never with each other. Clear the board
+                  down to one tile. Keyboard: arrows and Enter, <kbd>U</kbd> undo, <kbd>H</kbd>{' '}
+                  hint.
                 </p>
               ) : (
                 <p>

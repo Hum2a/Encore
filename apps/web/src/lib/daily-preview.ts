@@ -29,5 +29,9 @@ export function summarizeDailyPuzzle(gameId: string, puzzle: unknown): string {
   if (gameId === 'needle' && Array.isArray(p.members)) {
     return (p.members as string[]).join(', ');
   }
+  if (gameId === 'meld' && Array.isArray(p.cells)) {
+    const tiles = (p.cells as unknown[]).filter((cell) => cell != null).length;
+    return `${Number(p.size)}x${Number(p.size)}, ${tiles} tiles`;
+  }
   return 'Generated';
 }

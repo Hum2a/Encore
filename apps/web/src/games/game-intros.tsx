@@ -631,6 +631,55 @@ function continentIntro(continent: string): GameIntro {
   };
 }
 
+function MeldDiagram({ size = 64 }: { size?: number }) {
+  const c = size / 3;
+  const labels = ['2', '2', '', '4', '+2', '', '', '8', ''];
+  return (
+    <svg
+      viewBox={`0 0 ${size} ${size}`}
+      width={size}
+      height={size}
+      aria-hidden
+      className="game-intro-diagram"
+    >
+      {labels.map((label, i) => {
+        const col = i % 3;
+        const row = Math.floor(i / 3);
+        const wildcard = label.startsWith('+');
+        return (
+          <g key={i} transform={`translate(${col * c},${row * c})`}>
+            <rect
+              width={c - 1}
+              height={c - 1}
+              rx={2}
+              fill={
+                wildcard
+                  ? 'color-mix(in srgb, var(--encore-accent) 16%, var(--encore-surface))'
+                  : 'var(--encore-surface)'
+              }
+              stroke="var(--encore-border)"
+            />
+            {label ? (
+              <text
+                x={c / 2}
+                y={c / 2 + 1}
+                textAnchor="middle"
+                dominantBaseline="middle"
+                fill={wildcard ? 'var(--encore-accent)' : 'var(--encore-ink)'}
+                fontSize={c * 0.42}
+                fontFamily="var(--encore-font-display, Georgia, serif)"
+                fontWeight={650}
+              >
+                {label}
+              </text>
+            ) : null}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 const INTROS: Record<string, GameIntro> = {
   parlance: {
     familiar: 'One hidden language. A world of family connections.',
@@ -782,6 +831,16 @@ const INTROS: Record<string, GameIntro> = {
       'Lock in the category to clear the puzzle.',
     ],
     Diagram: NeedleDiagram,
+  },
+  meld: {
+    familiar: 'Combine equal neighbours until a single tile remains.',
+    steps: [
+      'Drag a number onto an equal neighbour. The sum stays put.',
+      'Wildcards marked +2, +4, or x2 merge with any number.',
+      'Two wildcards cannot merge.',
+      'Keep merging until one tile remains.',
+    ],
+    Diagram: MeldDiagram,
   },
 };
 

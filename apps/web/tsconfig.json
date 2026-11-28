@@ -23,6 +23,7 @@
     { "path": "../../packages/game-crest" },
     { "path": "../../packages/game-rung" },
     { "path": "../../packages/game-needle" },
+    { "path": "../../packages/game-meld" },
     { "path": "../../packages/game-glyph" },
     { "path": "../../packages/game-kinship" },
     { "path": "../../packages/game-stack" },

@@ -8,6 +8,7 @@ import {
   getCatalogueProgress,
   CREST_CATALOGUE_VERSION,
   LATTICE_CATALOGUE_VERSION,
+  MELD_CATALOGUE_VERSION,
   NEEDLE_CATALOGUE_VERSION,
   SUMMIT_CATALOGUE_VERSION,
   POLAR_CATALOGUE_VERSION,
@@ -56,6 +57,7 @@ const GAMES = [
   { gameId: 'crest', catalogVersion: CREST_CATALOGUE_VERSION },
   { gameId: 'rung', catalogVersion: RUNG_CATALOGUE_VERSION },
   { gameId: 'needle', catalogVersion: NEEDLE_CATALOGUE_VERSION },
+  { gameId: 'meld', catalogVersion: MELD_CATALOGUE_VERSION },
   { gameId: 'summit', catalogVersion: SUMMIT_CATALOGUE_VERSION },
   ...GLYPH_GAME_IDS.map((gameId) => ({ gameId, catalogVersion: glyphCatalogueVersion(gameId) })),
 ] as const;

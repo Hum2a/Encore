@@ -8,6 +8,7 @@ import { polarGameModule } from '@encore/game-polar';
 import { crestGameModule } from '@encore/game-crest';
 import { rungGameModule } from '@encore/game-rung';
 import { needleGameModule } from '@encore/game-needle';
+import { meldGameModule } from '@encore/game-meld';
 import { GLYPH_MODULES, isGlyphGameId } from '@encore/game-glyph';
 import { kinshipGameModule } from '@encore/game-kinship';
 import { parlanceGameModule } from '@encore/game-parlance';
@@ -29,6 +30,7 @@ const modules: Record<string, AnyGameModule> = {
   crest: crestGameModule as AnyGameModule,
   rung: rungGameModule as AnyGameModule,
   needle: needleGameModule as AnyGameModule,
+  meld: meldGameModule as AnyGameModule,
   parlance: parlanceGameModule as AnyGameModule,
   stack: stackGameModule as AnyGameModule,
   kinship: kinshipGameModule as AnyGameModule,
@@ -345,6 +347,14 @@ export const PLAYER_CATALOG: readonly PlayerCatalogEntry[] = [
     status: 'beta',
     betaFlag: 'catalog.needle',
   },
+  {
+    id: 'meld',
+    displayName: 'Meld',
+    family: 'grid-logic',
+    genre: 'Number merge',
+    blurb: 'Drag a number onto an equal neighbour and merge until one tile remains.',
+    status: 'live',
+  },
 ];
 
 /**
@@ -456,6 +466,7 @@ export function ensureGamesRegistered(): void {
   registerGame(crestGameModule as AnyGameModule);
   registerGame(rungGameModule as AnyGameModule);
   registerGame(needleGameModule as AnyGameModule);
+  registerGame(meldGameModule as AnyGameModule);
   registerGame(kinshipGameModule as AnyGameModule);
   registerGame(parlanceGameModule as AnyGameModule);
   registerGame(stackGameModule as AnyGameModule);
@@ -627,6 +638,10 @@ export async function loadGameBoard(gameId: string): Promise<ComponentType<GameB
   if (gameId === 'needle') {
     const mod = await importBoard(() => import('./needle-board.js'));
     return mod.NeedleBoard as ComponentType<GameBoardProps>;
+  }
+  if (gameId === 'meld') {
+    const mod = await importBoard(() => import('./meld-board.js'));
+    return mod.MeldBoard as ComponentType<GameBoardProps>;
   }
   if (isGlyphGameId(gameId)) {
     const mod = await importBoard(() => import('./glyph-board.js'));

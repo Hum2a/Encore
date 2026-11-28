@@ -76,7 +76,8 @@ export default defineConfig({
   webServer: [
     {
       command: 'npm run dev -w @encore/api',
-      url: `http://localhost:${API_PORT}/v1/healthz`,
+      // Wrangler binds 127.0.0.1 only. `localhost` often resolves to ::1 on Windows.
+      url: `http://127.0.0.1:${API_PORT}/v1/healthz`,
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
       env: apiEnv,

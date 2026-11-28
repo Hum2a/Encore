@@ -40,6 +40,16 @@ export function dailyStatus(
     if (Array.isArray(s.guesses) && s.guesses.length > 0) return 'in-progress';
     return 'open';
   }
+  if (gameId === 'meld') {
+    if (mod?.isSolved(playState)) return 'cleared';
+    const cells = (playState as { cells?: unknown }).cells;
+    if (Array.isArray(cells) && cells.filter((cell) => cell != null).length === 1) {
+      return 'cleared';
+    }
+    const merges = (playState as { merges?: unknown }).merges;
+    if (typeof merges === 'number' && merges > 0) return 'in-progress';
+    return 'open';
+  }
   if (mod?.isSolved(playState)) return 'cleared';
   return 'open';
 }

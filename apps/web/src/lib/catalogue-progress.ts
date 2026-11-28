@@ -15,6 +15,7 @@ export const POLAR_CATALOGUE_VERSION = 'polar-v1';
 export const CREST_CATALOGUE_VERSION = 'crest-v1';
 export const RUNG_CATALOGUE_VERSION = 'rung-v1';
 export const NEEDLE_CATALOGUE_VERSION = 'needle-v1';
+export const MELD_CATALOGUE_VERSION = 'meld-v1';
 export const SUMMIT_CATALOGUE_VERSION = 'summit-v1';
 
 export function catalogueVersionForGame(gameId: string): string {
@@ -30,6 +31,7 @@ export function catalogueVersionForGame(gameId: string): string {
   if (gameId === 'crest') return CREST_CATALOGUE_VERSION;
   if (gameId === 'rung') return RUNG_CATALOGUE_VERSION;
   if (gameId === 'needle') return NEEDLE_CATALOGUE_VERSION;
+  if (gameId === 'meld') return MELD_CATALOGUE_VERSION;
   if (gameId === 'summit') return SUMMIT_CATALOGUE_VERSION;
   if (isGlyphGameId(gameId)) return glyphCatalogueVersion(gameId);
   return STITCH_CATALOGUE_VERSION;

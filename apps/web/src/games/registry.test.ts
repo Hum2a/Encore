@@ -50,6 +50,14 @@ describe('PLAYER_CATALOG coming soon scaffolding', () => {
     }
   });
 
+  it('exposes Meld as a live game for everyone', () => {
+    const meld = listPlayerGames().find((g) => g.id === 'meld');
+    expect(meld).toBeDefined();
+    expect(meld!.status).toBe('live');
+    expect(meld!.betaFlag).toBeUndefined();
+    expect(isCatalogEntryUnlocked(meld!, false)).toBe(true);
+  });
+
   it('exposes Lattice as beta with catalog.lattice', () => {
     const lattice = listPlayerGames().find((g) => g.id === 'lattice');
     expect(lattice).toBeDefined();

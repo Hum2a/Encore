@@ -7,6 +7,7 @@ import { polarGameModule } from '@encore/game-polar';
 import { crestGameModule } from '@encore/game-crest';
 import { rungGameModule } from '@encore/game-rung';
 import { needleGameModule } from '@encore/game-needle';
+import { meldGameModule } from '@encore/game-meld';
 import { GLYPH_MODULES } from '@encore/game-glyph';
 import { kinshipGameModule } from '@encore/game-kinship';
 import { parlanceGameModule } from '@encore/game-parlance';
@@ -26,6 +27,7 @@ const modules = {
   crest: crestGameModule,
   rung: rungGameModule,
   needle: needleGameModule,
+  meld: meldGameModule,
   parlance: parlanceGameModule,
   stack: stackGameModule,
   kinship: kinshipGameModule,

@@ -63,6 +63,11 @@ for (const game of GAMES) {
       await expect(page.getByRole(game.role, { name: game.board })).toBeVisible({
         timeout: 60_000,
       });
+      for (let i = 0; i < 3; i++) {
+        const gotIt = page.getByRole('button', { name: 'Got it' });
+        if ((await gotIt.count()) === 0) break;
+        await gotIt.first().click();
+      }
     });
 
     test('hint survives a reload and a reject does not solve', async ({ page }) => {
@@ -91,3 +96,42 @@ for (const game of GAMES) {
     });
   });
 }
+
+test.describe('meld public shell', () => {
+  test('opens for a non-tester and a hint survives reload', async ({ page }) => {
+    await page.route('**/v1/auth/me', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          accountsEnabled: false,
+          isBetaTester: false,
+          betaFlags: [],
+        }),
+      });
+    });
+    await page.goto('/meld');
+    await expect(page.getByRole('heading', { name: 'Meld', level: 1 })).toBeVisible();
+    await expect(page.getByRole('grid', { name: 'Meld puzzle board' })).toBeVisible({
+      timeout: 60_000,
+    });
+    await expect(page.getByText('This game is in closed beta.')).toHaveCount(0);
+    for (let i = 0; i < 3; i++) {
+      const gotIt = page.getByRole('button', { name: 'Got it' });
+      if ((await gotIt.count()) === 0) break;
+      await gotIt.first().click();
+    }
+
+    const status = page.locator('.sr-only[aria-live="polite"]').last();
+    await expect(status).not.toContainText('Solved');
+    await page.getByRole('button', { name: 'Hint' }).first().click();
+    await expect(status).not.toContainText('Solved');
+    const afterHint = ((await status.textContent()) ?? '').trim();
+    expect(afterHint.length).toBeGreaterThan(0);
+    await page.reload();
+    await expect(page.getByRole('grid', { name: 'Meld puzzle board' })).toBeVisible({
+      timeout: 60_000,
+    });
+    await expect(status).toContainText(afterHint);
+  });
+});

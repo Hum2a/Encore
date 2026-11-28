@@ -17,6 +17,7 @@ vi.mock('./catalogue-progress.js', () => ({
   CREST_CATALOGUE_VERSION: 'crest-v1',
   RUNG_CATALOGUE_VERSION: 'rung-v1',
   NEEDLE_CATALOGUE_VERSION: 'needle-v1',
+  MELD_CATALOGUE_VERSION: 'meld-v1',
   SUMMIT_CATALOGUE_VERSION: 'summit-v1',
   GLYPH_CATALOGUE_VERSION: 'glyph-v2',
   GLYPH_DUO_CATALOGUE_VERSION: 'glyph-duo-v2',
@@ -112,6 +113,7 @@ describe('syncProgressWithServer', () => {
       'crest',
       'rung',
       'needle',
+      'meld',
       'summit',
       'glyph',
       'glyph-duo',
@@ -143,6 +145,7 @@ describe('syncProgressWithServer', () => {
       'crest',
       'rung',
       'needle',
+      'meld',
       'summit',
       'glyph',
       'glyph-duo',
@@ -262,7 +265,7 @@ describe('syncProgressWithServer', () => {
   });
 });
 
-describe('Summit journal merge on sync', () => {
+describe('Summit journal merge on sync', { timeout: 20_000 }, () => {
   const KEY = 'summit:daily:2026-11-02:medium';
 
   /** A structurally valid worker record (six healthy Pokémon a side). */

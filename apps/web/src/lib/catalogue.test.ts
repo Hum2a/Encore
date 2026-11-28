@@ -44,6 +44,7 @@ describe('catalogue helpers', () => {
     expect(hasGameCatalogue('crest')).toBe(true);
     expect(hasGameCatalogue('rung')).toBe(true);
     expect(hasGameCatalogue('needle')).toBe(true);
+    expect(hasGameCatalogue('meld')).toBe(true);
     expect(hasGameCatalogue('glyph')).toBe(true);
     expect(hasGameCatalogue('glyph-duo')).toBe(true);
     expect(hasGameCatalogue('glyph-trio')).toBe(true);

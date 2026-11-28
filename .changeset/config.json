@@ -18,6 +18,7 @@
       "@encore/game-crest",
       "@encore/game-rung",
       "@encore/game-needle",
+      "@encore/game-meld",
       "@encore/game-glyph",
       "@encore/web",
       "@encore/api",

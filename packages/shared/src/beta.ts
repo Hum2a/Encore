@@ -50,6 +50,11 @@ export const BETA_FLAGS: readonly BetaFlagDef[] = [
     status: 'beta',
   },
   {
+    id: 'catalog.meld',
+    description: 'Meld number merge',
+    status: 'public',
+  },
+  {
     id: 'catalog.summit',
     description: 'Summit Pokémon battle daily',
     status: 'public',

@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.3.6",
+    "date": "2026-11-28",
+    "added": [
+      "Meld is public - drag a number onto an equal neighbour and merge until one tile remains"
+    ]
+  },
+  {
     "version": "0.3.5",
     "date": "2026-10-17",
     "added": [

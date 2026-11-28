@@ -17,7 +17,7 @@ Encore needs a way to let a small cohort try unfinished product surfaces before 
 - **Explicit grant only:** admin `PATCH /v1/admin/users/:id/beta` (audit `user.beta.set`), ops scripts `auth:grant-beta` / `auth:revoke-beta` (and env-scoped variants), and upgrade-only `BETA_TESTER_EMAILS` bootstrap on session resolve.
 - **DB guard:** trigger requires `app.allow_beta_change=on` so self-`UPDATE` under RLS cannot self-elevate (same posture as `users.role`).
 - **Product gates:** catalog entries may use `status: 'beta'` + `betaFlag`; helpers `hasBetaFlag` / `isCatalogEntryUnlocked` / `isCatalogGameAccessible` keep home and deep links consistent.
-- **Active flags:** `catalog.lattice` (Lattice 6x6 digit grid) and `catalog.polar` / `catalog.crest` / `catalog.rung` / `catalog.needle` (closed-beta grid logic). `catalog.glyph` and `catalog.summit` are `public`. Grant via `auth:grant-beta`, admin beta toggle, or `BETA_TESTER_EMAILS`. Catalogues: `npm run lattice:catalogue`, `npm run glyph:catalogue`, `npm run polar:catalogue`, and the crest, rung, and needle twins.
+- **Active flags:** `catalog.lattice` (Lattice 6x6 digit grid) and `catalog.polar` / `catalog.crest` / `catalog.rung` / `catalog.needle` (closed-beta grid logic). `catalog.glyph`, `catalog.summit`, and `catalog.meld` are `public`. Grant via `auth:grant-beta`, admin beta toggle, or `BETA_TESTER_EMAILS`. Catalogues: `npm run lattice:catalogue`, `npm run glyph:catalogue`, `npm run polar:catalogue`, and the crest, rung, needle, and meld twins.
 
 ## Consequences
 

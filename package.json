@@ -157,6 +157,7 @@
     "crest:catalogue": "npm run build -w @encore/engine-core -w @encore/game-crest && node scripts/beta-grid-catalogue.mjs crest",
     "rung:catalogue": "npm run build -w @encore/engine-core -w @encore/game-rung && node scripts/beta-grid-catalogue.mjs rung",
     "needle:catalogue": "npm run build -w @encore/engine-core -w @encore/game-needle && node scripts/beta-grid-catalogue.mjs needle",
+    "meld:catalogue": "npm run build -w @encore/engine-core -w @encore/game-meld && node scripts/beta-grid-catalogue.mjs meld",
     "glyph:words": "node scripts/glyph-words.mjs",
     "glyph:catalogue": "npm run build -w @encore/engine-core -w @encore/game-glyph && node scripts/glyph-catalogue.mjs --all",
     "kinship:catalogue": "npm run build -w @encore/engine-core -w @encore/game-kinship && node scripts/kinship-catalogue.mjs",
