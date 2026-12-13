@@ -7,7 +7,16 @@ import { moveCategory, RULESETS } from './registry/ruleset.js';
 import type { CompiledMove, CompiledSet } from './registry/schemas.js';
 import { toId } from './ids.js';
 import { exportSet, parseShowdownText, type ParsedSet } from './compiler/showdown-text.js';
-import { baseStatTotal, calcStats, isNature, STAT_IDS, type StatTable } from './stat-calc.js';
+import {
+  baseStatTotal,
+  calcStats,
+  fillStats,
+  GB_DEFAULT_EV,
+  GB_DEFAULT_IV,
+  isNature,
+  STAT_IDS,
+  type StatTable,
+} from './stat-calc.js';
 
 /** `[id, name, type, category, power, accuracy (0 = never misses), max PP, priority]` */
 export type MoveRow = [
@@ -83,6 +92,7 @@ export interface CustomSetInput {
   ability: string;
   item: string | null;
   nature: string;
+  level?: number;
   evs: StatTable;
   ivs: StatTable;
   moves: string[];
@@ -118,18 +128,26 @@ export function customSetProblems(input: CustomSetInput, data: LegalityData): st
   } else if (!isNature(input.nature)) {
     problems.push('Pick a nature.');
   }
+  if (
+    input.level !== undefined &&
+    (!Number.isInteger(input.level) || input.level < 1 || input.level > 100)
+  ) {
+    problems.push('Level must be 1-100.');
+  }
+  const maxEv = generation <= 5 ? 255 : 252;
   let total = 0;
   for (const stat of STAT_IDS) {
     const ev = input.evs[stat];
     const iv = input.ivs[stat];
-    if (!Number.isInteger(ev) || ev < 0 || ev > 252) problems.push(`${stat} EVs must be 0-252.`);
+    if (!Number.isInteger(ev) || ev < 0 || ev > maxEv)
+      problems.push(`${stat} EVs must be 0-${maxEv}.`);
     if (!Number.isInteger(iv) || iv < 0 || iv > 31) problems.push(`${stat} IVs must be 0-31.`);
     if (gb && Number.isInteger(iv) && iv % 2 !== 0) {
       problems.push(`${stat} IVs must be even in ${genLabel(generation)}.`);
     }
     total += Number.isFinite(ev) ? ev : 0;
   }
-  if (total > EV_TOTAL_LIMIT)
+  if (!gb && total > EV_TOTAL_LIMIT)
     problems.push(`EVs add up to ${total}; the most is ${EV_TOTAL_LIMIT}.`);
   if (input.moves.length < 1 || input.moves.length > 4) problems.push('Pick 1 to 4 moves.');
   if (new Set(input.moves).size !== input.moves.length)
@@ -159,6 +177,7 @@ export function buildCustomSet(input: CustomSetInput, id: string, data: Legality
   const ability = gb ? NO_ABILITY : { id: foundAbility![0], name: foundAbility![1] };
   const item = input.item === null ? null : data.items.find(([iid]) => iid === input.item)!;
   const baseStats = stats(species[3]);
+  const level = input.level ?? 100;
   const nature = gb
     ? 'Serious'
     : input.nature[0]!.toUpperCase() + input.nature.slice(1).toLowerCase();
@@ -185,7 +204,7 @@ export function buildCustomSet(input: CustomSetInput, id: string, data: Legality
     item: item ? { id: item[0], name: item[1] } : null,
     ability,
     nature,
-    level: 100,
+    level,
     evs: { ...input.evs },
     ivs: { ...input.ivs },
     baseStats,
@@ -194,8 +213,9 @@ export function buildCustomSet(input: CustomSetInput, id: string, data: Legality
       base: baseStats,
       ivs: input.ivs,
       evs: input.evs,
-      level: 100,
+      level,
       nature,
+      ...(species[0] === 'shedinja' ? { fixedHp: 1 } : {}),
     }),
     moves,
     tags: ['custom'],
@@ -226,9 +246,11 @@ export function customSetShowdown(
     ? undefined
     : input.nature[0]!.toUpperCase() + input.nature.slice(1).toLowerCase();
   const evs: Partial<StatTable> = {};
-  for (const stat of STAT_IDS) if (input.evs[stat]) evs[stat] = input.evs[stat];
+  for (const stat of STAT_IDS)
+    if (input.evs[stat] !== (gb ? GB_DEFAULT_EV : 0)) evs[stat] = input.evs[stat];
   const ivs: Partial<StatTable> = {};
-  for (const stat of STAT_IDS) if (input.ivs[stat] !== (gb ? 30 : 31)) ivs[stat] = input.ivs[stat];
+  for (const stat of STAT_IDS)
+    if (input.ivs[stat] !== (gb ? GB_DEFAULT_IV : 31)) ivs[stat] = input.ivs[stat];
   const moves = input.moves.map((mid) => data.moves.find((m) => m[0] === mid)![1]);
   const parsed: ParsedSet = {
     line: 1,
@@ -242,6 +264,7 @@ export function customSetShowdown(
   if (meta.id?.trim()) parsed.id = meta.id.trim();
   if (item !== undefined) parsed.item = item;
   if (ability !== undefined) parsed.ability = ability;
+  if (input.level !== undefined && input.level !== 100) parsed.level = input.level;
   if (nature !== undefined) parsed.nature = nature;
   return exportSet(parsed);
 }
@@ -285,10 +308,16 @@ export function reviewImportedSets(text: string, data: LegalityData): ImportedSe
       { species: 'Import', showdown: trimmed, problems: ['Paste at least one Showdown set.'] },
     ];
   }
-  return parsed.sets.map((set) => reviewOneImportedSet(set, data));
+  return parsed.sets.map((set) => {
+    const { species, showdown, problems } = resolveImportedSet(set, data);
+    return { species, showdown, problems };
+  });
 }
 
-function reviewOneImportedSet(set: ParsedSet, data: LegalityData): ImportedSetReview {
+export function resolveImportedSet(
+  set: ParsedSet,
+  data: LegalityData,
+): ImportedSetReview & { input?: CustomSetInput } {
   const generation = legalityGeneration(data);
   const gb = generation <= 2;
   const label = genLabel(generation);
@@ -320,7 +349,9 @@ function reviewOneImportedSet(set: ParsedSet, data: LegalityData): ImportedSetRe
     else problems.push(`Choose an ability for ${species[1]}.`);
   } else {
     ability = namedId(data.abilities, set.ability) ?? '';
-    if (!ability) problems.push(`${species[1]} cannot have that ability.`);
+    if (!ability || !species[4].some((index) => data.abilities[index]![0] === ability)) {
+      problems.push(`${species[1]} cannot have that ability.`);
+    }
   }
 
   const moveIds: string[] = [];
@@ -346,16 +377,32 @@ function reviewOneImportedSet(set: ParsedSet, data: LegalityData): ImportedSetRe
   for (const move of set.moves) {
     const typedPower = /^hiddenpower([a-z]+)$/.exec(toId(move));
     const type = typedPower ? hiddenPowerTypes.indexOf(typedPower[1]!) : -1;
-    const typed = generation >= 3 && generation <= 7 && type >= 0;
+    const typed = generation >= 2 && generation <= 7 && type >= 0;
     const id = namedId(data.moves, typed ? 'Hidden Power' : move);
     if (typed) hiddenPowerType = type;
-    if (!id) problems.push(`${species[1]} cannot learn ${move} in ${label}.`);
-    else moveIds.push(id);
+    if (!id || !species[5].some((index) => data.moves[index]![0] === id)) {
+      problems.push(`${species[1]} cannot learn ${move} in ${label}.`);
+    }
+    if (id) moveIds.push(id);
   }
 
-  const ivDefault = gb ? 30 : 31;
+  const ivDefault = gb ? GB_DEFAULT_IV : 31;
   const ivs = { ...set.ivs };
-  if (hiddenPowerType !== undefined) {
+  if (hiddenPowerType !== undefined && generation === 2) {
+    // Gen 2 uses the low two bits of the Attack and Defence DVs (even IVs divided by two).
+    for (const [stat, lowBits] of [
+      ['atk', Math.floor(hiddenPowerType / 4)],
+      ['def', hiddenPowerType % 4],
+    ] as const) {
+      if (ivs[stat] === undefined) ivs[stat] = (12 + lowBits) * 2;
+      else if (
+        (ivs[stat] / 2) % 4 !== lowBits &&
+        !problems.includes('The IV spread does not match the Hidden Power type.')
+      ) {
+        problems.push('The IV spread does not match the Hidden Power type.');
+      }
+    }
+  } else if (hiddenPowerType !== undefined) {
     // Hidden Power's type uses IV parity in HP/Atk/Def/Spe/SpA/SpD order.
     // Fill omitted IVs only; never silently replace an explicit spread.
     const order = ['hp', 'atk', 'def', 'spe', 'spa', 'spd'] as const;
@@ -384,22 +431,9 @@ function reviewOneImportedSet(set: ParsedSet, data: LegalityData): ImportedSetRe
       ability: gb ? '' : ability,
       item,
       nature: gb ? '' : (set.nature ?? 'Serious'),
-      evs: {
-        hp: set.evs.hp ?? 0,
-        atk: set.evs.atk ?? 0,
-        def: set.evs.def ?? 0,
-        spa: set.evs.spa ?? 0,
-        spd: set.evs.spd ?? 0,
-        spe: set.evs.spe ?? 0,
-      },
-      ivs: {
-        hp: ivs.hp ?? ivDefault,
-        atk: ivs.atk ?? ivDefault,
-        def: ivs.def ?? ivDefault,
-        spa: ivs.spa ?? ivDefault,
-        spd: ivs.spd ?? ivDefault,
-        spe: ivs.spe ?? ivDefault,
-      },
+      level: set.level ?? 100,
+      evs: fillStats(set.evs, gb ? GB_DEFAULT_EV : 0),
+      ivs: fillStats(ivs, ivDefault),
       moves: moveIds,
     };
     for (const problem of customSetProblems(input, data)) {
@@ -411,7 +445,7 @@ function reviewOneImportedSet(set: ParsedSet, data: LegalityData): ImportedSetRe
         normalized.ability = data.abilities.find(([id]) => id === ability)![1];
         normalized.nature = input.nature;
       }
-      return { species: species[1], showdown: exportSet(normalized), problems };
+      return { species: species[1], showdown: exportSet(normalized), problems, input };
     }
   }
 

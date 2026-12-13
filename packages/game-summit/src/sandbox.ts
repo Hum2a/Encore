@@ -29,14 +29,14 @@ export interface SandboxConfig {
   /** Battle and AI randomness (a fresh token per battle). */
   seed: string;
   /**
-   * Hand-built Gen 3 sets (v2 set builder, `buildCustomSet`), ids `custom-*`.
+   * Hand-built or imported sets for this pool's generation, ids `custom-*`.
    * They join the chosen pool for this battle only and are picked through
    * `setIds` like any pool set.
    */
   custom?: CompiledSet[];
 }
 
-/** Custom sets are Gen 3 only (the builder's legality data). */
+/** The manual set builder uses the sprite-limited Gen 3 data. */
 export const CUSTOM_SET_RULESET = 'gen3';
 
 /** Toggleable modifiers offered in the builder (weather and levels stay with challenges). */
@@ -82,11 +82,14 @@ export function sandboxProblem(
   if (ids.length < 1 || ids.length > 6) return 'pick 1 to 6 Pokémon';
   if (new Set(ids).size !== ids.length) return 'each Pokémon can be picked once';
   const custom = config.custom ?? [];
-  if (custom.length && pool.ruleset !== CUSTOM_SET_RULESET) {
-    return 'custom sets are for Gen 3 pools';
-  }
   if (custom.some((set) => !set.id.startsWith('custom-'))) return 'bad custom set id';
-  if (new Set(custom.map((s) => s.id)).size !== custom.length) return 'duplicate custom set';
+  const poolIds = new Set(pool.sets.map((s) => s.id));
+  if (
+    new Set(custom.map((s) => s.id)).size !== custom.length ||
+    custom.some((s) => poolIds.has(s.id))
+  ) {
+    return 'duplicate custom set';
+  }
   const known = new Set([...pool.sets, ...custom].map((s) => s.id));
   if (!ids.every((id) => known.has(id))) return 'a pick is not in this pool';
   if (!Number.isInteger(config.lead) || config.lead < 0 || config.lead >= ids.length) {

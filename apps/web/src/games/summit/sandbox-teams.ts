@@ -7,7 +7,7 @@ export interface SavedSandboxTeam {
   name: string;
   poolRef: string;
   setIds: string[];
-  /** Gen 3 custom sets referenced by setIds (local only, never synced). */
+  /** Built or pasted sets for the saved pool, referenced by setIds (local only, never synced). */
   custom: CompiledSet[];
   savedAt: string;
 }

@@ -1,0 +1,9 @@
+# Summit Sandbox Showdown pastes (X05)
+
+Select a pool in Free battle, then open **Import or export Showdown paste**. Import replaces the current team only after all one to six sets pass validation for that pool's generation. Export puts your picks in selection order into the same text field, where you can copy them. The opponent, modifiers and lead are set separately and are not part of a Showdown team paste.
+
+- Every generation with a published Sandbox pool is supported (Gen 1 through Gen 9). The pool's matching trainer remains selected or falls back to the first compatible trainer when changing generations.
+- Paste legality uses the existing per-generation set-builder snapshots: species, abilities, held items, moves and stat limits. It checks each move independently, not event-exclusive move combinations. An exact exported set already validated by the full offline engine and present in the selected pool may use a transfer move or form absent from the smaller snapshot. Changing that set returns it to normal validation.
+- Export preserves the playable set fields, including order, levels, natures, stat spreads, nicknames, gender and shininess where applicable. Gen 1 and 2 omit abilities and natures and preserve their early-generation stat defaults. Typed Hidden Power sets preserve their inferred IVs (DVs in Gen 2).
+- This is standard team text, not a backup of Summit data. IDs, tags, rarity, battle state and competition settings are not transferred. Non-default happiness and a custom Tera type are not supported by this sandbox and give a clear error rather than being silently discarded.
+- Imports and exports stay on your device. Only opening the pane loads its controls, and an import loads only the selected generation's legality snapshot. It does not load the battle simulator, affect official attempts, or change any pinned pool.

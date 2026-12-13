@@ -45,6 +45,7 @@ type Pip = 'standing' | 'down' | 'unknown';
 
 // The custom set builder and its Gen 3 legality data are their own lazy chunk.
 const SetBuilder = lazy(() => import('./set-builder.js'));
+const SandboxPaste = lazy(() => import('./sandbox-paste.js'));
 
 const ref = (a: { id: string; version: number }) => `${a.id}@${a.version}`;
 
@@ -213,25 +214,32 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
   const pool = catalog.pools.find((p) => ref(p) === poolRef) ?? catalog.pools[0]!;
   const trainers = catalog.trainers.filter((t) => t.ruleset === pool.ruleset);
   // Red (the flagship) first when the pool's ruleset has him.
-  const [trainerRef, setTrainerRef] = useState(() => {
+  const [preferredTrainerRef, setTrainerRef] = useState(() => {
     const first = trainers.find((t) => t.id === 'red') ?? trainers[0];
     return first ? ref(first) : '';
   });
+  const trainer =
+    trainers.find((candidate) => ref(candidate) === preferredTrainerRef) ?? trainers[0];
+  const trainerRef = trainer ? ref(trainer) : '';
   const [picks, setPicks] = useState<string[]>([]);
   const [modifiers, setModifiers] = useState<Set<string>>(new Set());
-  // v2: hand-built Gen 3 sets join the pool for this battle.
+  // Locally built and pasted sets join only this sandbox battle.
   const [custom, setCustom] = useState<CompiledSet[]>([]);
   const [building, setBuilding] = useState(false);
+  const [pasteOpen, setPasteOpen] = useState(false);
   const [savedTeams, setSavedTeams] = useState<SavedSandboxTeam[]>(() => listSandboxTeams());
   const [teamName, setTeamName] = useState('');
   const [vsTodayHint, setVsTodayHint] = useState<string | null>(null);
   const canBuild = pool.ruleset === CUSTOM_SET_RULESET;
+  const available = [...custom, ...pool.sets];
+  const selected = picks.flatMap((id) => available.find((set) => set.id === id) ?? []);
 
   const loadSaved = (team: SavedSandboxTeam) => {
     setPoolRef(team.poolRef);
     setPicks([...team.setIds]);
     setCustom([...team.custom]);
     setBuilding(false);
+    setPasteOpen(false);
     setModifiers(new Set());
   };
 
@@ -243,7 +251,7 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
     setTeamName('');
   };
 
-  const config = (): SandboxConfig => ({
+  const config = (seed: string): SandboxConfig => ({
     pool: poolRef,
     setIds: picks,
     trainer: trainerRef,
@@ -251,10 +259,10 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
       (m) => ({ kind: m.kind }) as SandboxConfig['modifiers'][number],
     ),
     lead: 0,
-    seed: crypto.randomUUID(),
+    seed,
     ...(custom.length ? { custom } : {}),
   });
-  const problem = sandboxProblem({ ...config(), seed: 'check' });
+  const problem = sandboxProblem(config('check'));
   const legality = rulesetLegalityHint(pool.ruleset, [
     ...(modifiers.has('inverse') ? ['inverse type chart'] : []),
   ]);
@@ -281,6 +289,7 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
               setPicks([]);
               setCustom([]);
               setBuilding(false);
+              setPasteOpen(false);
             }}
           >
             {catalog.pools.map((p) => (
@@ -325,11 +334,35 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
           ))}
         </fieldset>
       </div>
+      <div className="summit-sandbox__actions">
+        <button
+          type="button"
+          className="summit-button summit-button--quiet encore-focus-ring"
+          aria-expanded={pasteOpen}
+          onClick={() => setPasteOpen((open) => !open)}
+        >
+          {pasteOpen ? 'Close Showdown paste' : 'Import or export Showdown paste'}
+        </button>
+      </div>
+      {pasteOpen ? (
+        <Suspense fallback={<p role="status">Loading team import and export.</p>}>
+          <SandboxPaste
+            key={poolRef}
+            pool={pool}
+            selected={selected}
+            onImport={(sets) => {
+              setBuilding(false);
+              setCustom(sets);
+              setPicks(sets.map((set) => set.id));
+            }}
+          />
+        </Suspense>
+      ) : null}
       <h2 className="summit-section-title" id="summit-sandbox-picks">
         Your team ({picks.length} of 6)
       </h2>
       <ul className="summit-sandbox__pool" aria-labelledby="summit-sandbox-picks">
-        {[...pool.sets, ...custom].map((set) => {
+        {available.map((set) => {
           const picked = picks.includes(set.id);
           return (
             <li key={set.id}>
@@ -373,6 +406,7 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
               setCustom((list) => [...list, set]);
               setPicks((list) => (list.length < 6 ? [...list, set.id] : list));
               setBuilding(false);
+              setPasteOpen(false);
             }}
           />
         </Suspense>
@@ -415,7 +449,8 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
           </h2>
           <ul className="summit-sandbox__saved-list">
             {savedTeams.map((team) => {
-              const sets = [...pool.sets, ...team.custom].filter((set) =>
+              const savedPool = catalog.pools.find((candidate) => ref(candidate) === team.poolRef);
+              const sets = [...(savedPool?.sets ?? []), ...team.custom].filter((set) =>
                 team.setIds.includes(set.id),
               );
               const totals = sandboxTeamTotals(sets);
@@ -463,7 +498,7 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
           type="button"
           className="summit-button encore-focus-ring"
           disabled={problem !== null}
-          onClick={() => onStart(config())}
+          onClick={() => onStart(config(crypto.randomUUID()))}
         >
           Choose your lead
         </button>
@@ -472,7 +507,7 @@ function SandboxBuilder({ onStart }: { onStart: (config: SandboxConfig) => void 
           className="summit-button summit-button--quiet encore-focus-ring"
           disabled={picks.length === 0}
           onClick={() => {
-            const base = config();
+            const base = config('check');
             const vs = sandboxVsTodayConfig(
               {
                 pool: base.pool,
