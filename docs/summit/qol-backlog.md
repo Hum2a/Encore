@@ -116,7 +116,7 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 | D02 | Dex sync clarity (guest vs account, last synced)                     | S    | DONE   | wave2-meta                                 |
 | D03 | Badge case: next-badge progress copy                                 | S    | DONE   | wave2-meta                                 |
 | D04 | HoF: share trophy card; filter by tier / flawless                    | M    | DONE   | wave2-meta                                 |
-| D05 | Monthly Summit wrap (shareable)                                      | L    | TODO   |                                            |
+| D05 | Monthly Summit wrap (shareable)                                      | L    | IN PROGRESS (Turtwig, 2026-12-13) | Hub wrap card from local play rows; PR open, not merged |
 | D06 | Void / forfeit: clear streak explanation                             | S    | DONE   | wave2-meta                                 |
 
 ### Practice / archive / sandbox
