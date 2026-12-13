@@ -1,4 +1,4 @@
-﻿/* Summit battle UI. Every colour, size and timing comes from --summit-* tokens (skins). */
+/* Summit battle UI. Every colour, size and timing comes from --summit-* tokens (skins). */
 
 .summit-root {
   font-family: var(--summit-font-ui);
@@ -2149,6 +2149,31 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
+}
+.summit-sandbox__paste {
+  min-width: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.summit-sandbox__paste label {
+  font-weight: 600;
+}
+.summit-sandbox__paste p,
+.summit-sandbox__paste ul {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.summit-sandbox__paste textarea {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid var(--summit-border);
+  border-radius: var(--encore-radius);
+  background: var(--encore-surface);
+  color: var(--summit-ink);
+  font: inherit;
+  resize: vertical;
 }
 .summit-sandbox__hint {
   margin: 0;

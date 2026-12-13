@@ -34,6 +34,10 @@
       "types": "./dist/src/legality.d.ts",
       "import": "./dist/src/legality.js"
     },
+    "./sandbox-paste": {
+      "types": "./dist/src/sandbox-paste.d.ts",
+      "import": "./dist/src/sandbox-paste.js"
+    },
     "./admin-legality": {
       "types": "./dist/src/admin-legality.d.ts",
       "import": "./dist/src/admin-legality.js"

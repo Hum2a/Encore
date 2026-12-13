@@ -99,4 +99,53 @@ describe('sandbox builder', () => {
     expect(text).toMatch(/practice|Cannot fight today|No live Summit challenge/i);
     expect(text).not.toMatch(/official attempt|daily streak/i);
   });
+
+  it('exports and re-imports a team from a non-Gen-3 pool, retaining picks after an invalid paste', async () => {
+    await render();
+    const pool = container.querySelector<HTMLSelectElement>('select')!;
+    const selected = [...pool.options].find((option) => option.value.startsWith('gen9-paldea@'))!;
+    await act(async () => {
+      pool.value = selected.value;
+      pool.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    expect(button('Build a custom set')).toBeUndefined();
+    const sets = [...container.querySelectorAll<HTMLButtonElement>('.summit-sandbox__set')];
+    await act(async () => sets[0]!.click());
+    // Resolve both lazy modules inside act so the assertions cover settled UI, not timers.
+    await act(async () => {
+      await import('./sandbox-paste.js');
+      const { loadRulesetLegality } = await import('@encore/game-summit/sandbox-paste');
+      await loadRulesetLegality('gen9');
+      button('Import or export Showdown paste')!.click();
+    });
+    expect(button('Export team')).toBeTruthy();
+    await act(async () => button('Export team')!.click());
+    const paste = container.querySelector<HTMLTextAreaElement>('textarea')!;
+    expect(paste.value).toContain('Ability:');
+    const exported = paste.value;
+    const change = async (value: string) =>
+      act(async () => {
+        Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!.call(
+          paste,
+          value,
+        );
+        paste.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    await change('Pikachu\n- definitely not a move');
+    await act(async () => button('Import team')!.click());
+    await vi.waitFor(() =>
+      expect(container.querySelector('[role="alert"]')?.textContent).toContain('cannot learn'),
+    );
+    expect(sets[0]!.getAttribute('aria-pressed')).toBe('true');
+    await change(exported);
+    await act(async () => button('Import team')!.click());
+    await vi.waitFor(() => expect(container.textContent).toContain('Imported 1 set.'));
+    expect(container.querySelectorAll('.summit-sandbox__set[aria-pressed="true"]')).toHaveLength(1);
+    expect(
+      container.querySelector('.summit-sandbox__set[aria-pressed="true"]')?.textContent,
+    ).toContain('Custom');
+    expect(button('Choose your lead')?.disabled).toBe(false);
+    await act(async () => button('Choose your lead')!.click());
+    expect(container.textContent).toContain('Your practice six');
+  });
 });
