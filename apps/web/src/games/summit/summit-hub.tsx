@@ -11,6 +11,8 @@ import { useSkin } from './slots/registry.js';
 import { SummitCredits } from './summit-credits.js';
 import { loadPinnedChallenge, savePinnedChallenge, useSummitQolPrefs } from './qol-local.js';
 import { monthlyWrapFromKeys, seasonalHubClass } from './qol-wave.js';
+import { monthlyWrap } from './monthly-wrap.js';
+import { MonthlyWrapCard } from './monthly-wrap-card.js';
 import { formatCountdown, nextUtcMidnight } from './summit-helpers.js';
 import { useSummitPrefs } from '../../lib/game-prefs.js';
 import { getProgressEpoch, subscribeProgressEpoch } from '../../lib/progress-sync.js';
@@ -295,6 +297,7 @@ export function SummitHub(props: SummitHubProps) {
         </p>
       </section>
       {liveTodayPanel}
+      <MonthlyWrapCard wrap={monthlyWrap(playRows, monthPrefix)} />
       <nav className="summit-hub__links" aria-label="Summit">
         <Link className="summit-button summit-button--quiet encore-focus-ring" to="/summit/battles">
           Battle catalogue

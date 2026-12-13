@@ -4021,3 +4021,43 @@ button.summit-archive__day {
   font: inherit;
   cursor: pointer;
 }
+
+/* Monthly Summit wrap (D05) */
+.summit-wrap {
+  margin: 0.85rem 0 0;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--summit-border);
+  border-radius: var(--encore-radius);
+  background: var(--summit-surface);
+}
+.summit-wrap__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.summit-wrap__title {
+  margin: 0;
+  font-family: var(--encore-font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.summit-wrap__tiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 0.65rem;
+}
+@media (max-width: 480px) {
+  .summit-wrap__tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.summit-wrap__empty,
+.summit-wrap__status {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--summit-muted);
+}
+.summit-wrap__status:empty {
+  margin: 0;
+}
