@@ -3910,33 +3910,129 @@
   background: var(--summit-surface);
   font-size: 0.85rem;
 }
+/* Z05 seasonal / shiny-week home treatment. CSS only: the season and
+   shiny-week classes never feed seeds, schedules or scoring. Decorative
+   washes sit behind the card; text keeps its usual surface and colours. */
 .summit-hub--season-spring {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, #d9ead3 55%, transparent),
-    transparent 8rem
-  );
+  --summit-season-wash: #d9ead3;
+  --summit-season-accent: #3f7a3a;
 }
 .summit-hub--season-summer {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, #ffe8a3 45%, transparent),
-    transparent 8rem
-  );
+  --summit-season-wash: #ffe8a3;
+  --summit-season-accent: #9a6a00;
 }
 .summit-hub--season-autumn {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, #f3d2b3 50%, transparent),
-    transparent 8rem
-  );
+  --summit-season-wash: #f3d2b3;
+  --summit-season-accent: #9c4a12;
 }
 .summit-hub--season-winter {
+  --summit-season-wash: #d5e4f2;
+  --summit-season-accent: #2f5d8a;
+}
+.summit-hub[class*='summit-hub--season-'] {
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, #d5e4f2 55%, transparent),
+    color-mix(in srgb, var(--summit-season-wash) 55%, transparent),
     transparent 8rem
   );
+  border-radius: var(--summit-radius);
+}
+.summit-hub[class*='summit-hub--season-'] .summit-hub__card {
+  border-top: 3px solid var(--summit-season-accent);
+}
+.summit-hub__shiny-chip {
+  display: inline-block;
+  margin-inline-start: 0.55rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--summit-season-accent, var(--summit-accent));
+  border-radius: 999px;
+  color: var(--summit-season-accent, var(--summit-accent));
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+/* Static sparkles over the card wash; no layout shift, pointer-transparent
+   because they are background layers only. */
+.summit-hub--shiny-week .summit-hub__card {
+  background-image:
+    radial-gradient(circle, rgb(255 214 64 / 55%) 0 2px, transparent 3px),
+    radial-gradient(circle, rgb(255 214 64 / 40%) 0 1.5px, transparent 2.5px),
+    linear-gradient(
+      165deg,
+      var(--summit-hub-tint, var(--summit-surface)),
+      var(--summit-surface) 75%
+    );
+  background-size:
+    7.5rem 5.5rem,
+    5rem 4rem,
+    auto;
+  background-position:
+    0.5rem 0.25rem,
+    2.25rem 1.5rem,
+    0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .summit-hub--shiny-week .summit-hub__card {
+    animation: summit-shiny-drift 14s ease-in-out infinite alternate;
+  }
+  @keyframes summit-shiny-drift {
+    from {
+      background-position:
+        0.5rem 0.25rem,
+        2.25rem 1.5rem,
+        0 0;
+    }
+    to {
+      background-position:
+        1.25rem 0.75rem,
+        1.5rem 1rem,
+        0 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .summit-hub--shiny-week .summit-hub__card {
+    animation: none;
+  }
+}
+/* Contrast first: drop decorative washes/sparkles, keep a plain chip. */
+@media (prefers-contrast: more) {
+  .summit-hub[class*='summit-hub--season-'] {
+    background: none;
+  }
+  .summit-hub--shiny-week .summit-hub__card {
+    background-image: none;
+  }
+  .summit-hub__shiny-chip {
+    border-width: 2px;
+    color: inherit;
+  }
+}
+@media (forced-colors: active) {
+  .summit-hub[class*='summit-hub--season-'] {
+    background: none;
+  }
+  .summit-hub[class*='summit-hub--season-'] .summit-hub__card {
+    border-top-color: CanvasText;
+  }
+  .summit-hub--shiny-week .summit-hub__card {
+    background-image: none;
+  }
+  .summit-hub__shiny-chip {
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+}
+@media (max-width: 480px) {
+  .summit-hub--shiny-week .summit-hub__card {
+    background-size:
+      5rem 4rem,
+      3.5rem 3rem,
+      auto;
+  }
+  .summit-hub__shiny-chip {
+    margin-inline-start: 0.4rem;
+    padding: 0.05rem 0.4rem;
+  }
 }
 .summit-month-wrap {
   margin: 0 0 0.75rem;

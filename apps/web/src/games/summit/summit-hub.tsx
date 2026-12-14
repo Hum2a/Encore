@@ -10,7 +10,7 @@ import { prefetchSummitEngineWhenIdle } from './prefetch-engine.js';
 import { useSkin } from './slots/registry.js';
 import { SummitCredits } from './summit-credits.js';
 import { loadPinnedChallenge, savePinnedChallenge, useSummitQolPrefs } from './qol-local.js';
-import { monthlyWrapFromKeys, seasonalHubClass } from './qol-wave.js';
+import { isShinyWeek, monthlyWrapFromKeys, seasonalHubClasses } from './qol-wave.js';
 import { monthlyWrap } from './monthly-wrap.js';
 import { MonthlyWrapCard } from './monthly-wrap-card.js';
 import { formatCountdown, nextUtcMidnight } from './summit-helpers.js';
@@ -222,13 +222,20 @@ export function SummitHub(props: SummitHubProps) {
     ) : null;
 
   return (
-    <div className={`summit-hub ${seasonalHubClass(now.getUTCMonth() + 1)}`}>
+    <div className={`summit-hub ${seasonalHubClasses(now.getUTCMonth() + 1, now.getUTCDate())}`}>
       <section
         className="summit-hub__card"
         aria-labelledby="summit-hub-title"
         style={{ '--summit-hub-tint': latestChallenge(gameId)?.tint ?? undefined } as CSSProperties}
       >
-        <p className="summit-hub__eyebrow">Today{props.date ? `, ${props.date}` : ''}</p>
+        <p className="summit-hub__eyebrow">
+          Today{props.date ? `, ${props.date}` : ''}
+          {isShinyWeek(now.getUTCMonth() + 1, now.getUTCDate()) ? (
+            <span className="summit-hub__shiny-chip">
+              <span aria-hidden="true">✦ </span>Shiny week
+            </span>
+          ) : null}
+        </p>
         <h2 className="summit-hub__title" id="summit-hub-title">
           {trainer.name} at {location.name}
         </h2>
