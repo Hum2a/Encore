@@ -166,6 +166,20 @@ export function seasonalHubClass(utcMonth: number): string {
   return 'summit-hub--season-winter';
 }
 
+/**
+ * Z05 shiny week: the first seven UTC days of each season's opening month
+ * (Mar/Jun/Sep/Dec). Cosmetic only — never feeds seeds, schedules or scoring.
+ */
+export function isShinyWeek(utcMonth: number, utcDay: number): boolean {
+  return utcDay >= 1 && utcDay <= 7 && utcMonth % 3 === 0;
+}
+
+/** Z05: season class plus the shiny-week modifier, for the hub root. */
+export function seasonalHubClasses(utcMonth: number, utcDay: number): string {
+  const season = seasonalHubClass(utcMonth);
+  return isShinyWeek(utcMonth, utcDay) ? `${season} summit-hub--shiny-week` : season;
+}
+
 /** Delay so the result sting starts after the sheet's spoken title. */
 export function outcomeStingDelayMs(voiceLine: string): number {
   const words = voiceLine.trim().split(/\s+/).filter(Boolean).length;
