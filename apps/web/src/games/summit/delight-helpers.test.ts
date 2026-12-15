@@ -101,12 +101,13 @@ describe('verified signal (S07)', () => {
 
 describe('sandbox vs today (X06)', () => {
   it('stays practice-only and never points at an official challenge id', () => {
-    expect(isSandboxPracticePath({ seed: 'practice-vs-today:x', challengeId: 'summit-sandbox' })).toBe(
-      true,
-    );
+    expect(
+      isSandboxPracticePath({ seed: 'practice-vs-today:x', challengeId: 'summit-sandbox' }),
+    ).toBe(true);
     expect(isSandboxPracticePath({ seed: 'x', challengeId: 'summit' })).toBe(false);
 
-    const pool = sandboxCatalog().pools.find((p) => p.id === 'gen3-classic') ?? sandboxCatalog().pools[0]!;
+    const pool =
+      sandboxCatalog().pools.find((p) => p.id === 'gen3-classic') ?? sandboxCatalog().pools[0]!;
     const setIds = pool.sets.slice(0, 6).map((s) => s.id);
     const result = sandboxVsTodayConfig(
       {

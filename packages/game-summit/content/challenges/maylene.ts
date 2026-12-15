@@ -5,7 +5,8 @@ export default {
   id: 'summit-maylene',
   version: 1,
   name: "Maylene's Form",
-  blurb: 'A Gen 4 fighting exhibition against Maylene: each move is physical or special on its own.',
+  blurb:
+    'A Gen 4 fighting exhibition against Maylene: each move is physical or special on its own.',
   series: 'throwback',
   tint: '#f4d8c8',
   ruleset: 'gen4',

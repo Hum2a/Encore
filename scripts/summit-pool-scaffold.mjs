@@ -17,10 +17,10 @@ if (!file) {
 const source = await readFile(resolve(file), 'utf8');
 const gaps = reportPoolDraftGaps(source);
 
-console.log(`Pool ${gaps.poolId} draft v${gaps.draftVersion} (${gaps.ruleset}, ${gaps.setCount} sets)`);
 console.log(
-  `Frozen: ${gaps.frozenVersion == null ? 'none' : `v${gaps.frozenVersion}`}`,
+  `Pool ${gaps.poolId} draft v${gaps.draftVersion} (${gaps.ruleset}, ${gaps.setCount} sets)`,
 );
+console.log(`Frozen: ${gaps.frozenVersion == null ? 'none' : `v${gaps.frozenVersion}`}`);
 console.log(`Added: ${gaps.addedSetIds.join(', ') || '(none)'}`);
 console.log(`Removed: ${gaps.removedSetIds.join(', ') || '(none)'}`);
 console.log(`Missing species text: ${gaps.missingText.species.join(', ') || '(none)'}`);

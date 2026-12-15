@@ -57,9 +57,13 @@ export function filterBattleChallenges(
     }
     if (
       query &&
-      ![c.name, c.blurb, c.trainer.name, c.location.name, ...(c.gauntlet?.map((t) => t.name) ?? [])].some(
-        (text) => text.toLowerCase().includes(query),
-      )
+      ![
+        c.name,
+        c.blurb,
+        c.trainer.name,
+        c.location.name,
+        ...(c.gauntlet?.map((t) => t.name) ?? []),
+      ].some((text) => text.toLowerCase().includes(query))
     ) {
       return false;
     }
@@ -107,7 +111,8 @@ export function loadBattleCatalogueFilters(): BattleCatalogueSavedFilters {
     if (!raw) return { ...BATTLE_CATALOGUE_FILTER_DEFAULTS };
     const parsed = JSON.parse(raw) as Partial<BattleCatalogueSavedFilters>;
     return {
-      query: typeof parsed.query === 'string' ? parsed.query : BATTLE_CATALOGUE_FILTER_DEFAULTS.query,
+      query:
+        typeof parsed.query === 'string' ? parsed.query : BATTLE_CATALOGUE_FILTER_DEFAULTS.query,
       generation:
         typeof parsed.generation === 'string'
           ? parsed.generation

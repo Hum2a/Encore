@@ -35,7 +35,9 @@ export function legalSpecies(data: LegalityData = LEGALITY_GEN3): LegalSpecies[]
 }
 
 /** Held items the builder offers. */
-export function legalItems(data: LegalityData = LEGALITY_GEN3): Array<{ id: string; name: string }> {
+export function legalItems(
+  data: LegalityData = LEGALITY_GEN3,
+): Array<{ id: string; name: string }> {
   return legalItemsWith(data);
 }
 

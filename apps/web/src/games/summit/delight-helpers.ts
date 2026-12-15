@@ -33,9 +33,7 @@ export function denseTurnLine(
   events: ReadonlyArray<Pick<MessageEvent, 'kind' | 'text'>>,
   minVisible = 3,
 ): string | null {
-  const visible = events.filter(
-    (e) => VISIBLE_KINDS.has(e.kind) && e.text.trim().length > 0,
-  );
+  const visible = events.filter((e) => VISIBLE_KINDS.has(e.kind) && e.text.trim().length > 0);
   if (visible.length < minVisible) return null;
   const bits = visible.map((e) => {
     const t = e.text.replace(/\s+/g, ' ').trim();
@@ -82,7 +80,9 @@ export const SHARE_BG_DEFAULTS: ShareExportOptions = {
 };
 
 /** R03: canvas fill colours for share export backgrounds. */
-export function shareBackgroundFill(options: Pick<ShareExportOptions, 'background' | 'skin'>): string {
+export function shareBackgroundFill(
+  options: Pick<ShareExportOptions, 'background' | 'skin'>,
+): string {
   if (options.background === 'ink') return '#0f1219';
   if (options.background === 'stage') {
     if (options.skin === 'gba-classic') return '#c6e0a8';
@@ -159,10 +159,11 @@ export function sandboxVsTodayConfig(
   },
   today: string,
   content: ContentRegistry = summitContent,
-): { ok: true; config: SandboxConfig; trainerName: string; practiceOnly: true } | { ok: false; error: string } {
+):
+  | { ok: true; config: SandboxConfig; trainerName: string; practiceOnly: true }
+  | { ok: false; error: string } {
   const live = content.challengesOn(today);
-  const challenge =
-    live.find((c) => c.id === FLAGSHIP_CHALLENGE_ID) ?? live[0] ?? null;
+  const challenge = live.find((c) => c.id === FLAGSHIP_CHALLENGE_ID) ?? live[0] ?? null;
   if (!challenge) return { ok: false, error: 'No live Summit challenge today.' };
   const trainer = challengeTrainerRef(challenge);
   const config: SandboxConfig = {
@@ -185,12 +186,14 @@ export function sandboxVsTodayConfig(
     const t = content.get('trainer', trainer);
     return { ok: true, config, trainerName: t.name, practiceOnly: true };
   } catch {
-    return { ok: false, error: 'Today\'s trainer is not available in the sandbox catalog.' };
+    return { ok: false, error: "Today's trainer is not available in the sandbox catalog." };
   }
 }
 
 /** Guard: sandbox vs-today path must stay practice-only (X06). */
-export function isSandboxPracticePath(config: Pick<SandboxConfig, 'seed'> & { challengeId?: string }): boolean {
+export function isSandboxPracticePath(
+  config: Pick<SandboxConfig, 'seed'> & { challengeId?: string },
+): boolean {
   if (config.challengeId && config.challengeId !== 'summit-sandbox') return false;
   return true;
 }

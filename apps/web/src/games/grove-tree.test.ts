@@ -187,11 +187,7 @@ describe('grove-tree layout and construction', () => {
     expect(family.name).toBe('Solanaceae');
 
     expect(family.children).toHaveLength(3);
-    expect(family.children.map((c) => c.name)).toEqual([
-      'Bell pepper',
-      'Tobacco',
-      'Mystery plant',
-    ]);
+    expect(family.children.map((c) => c.name)).toEqual(['Bell pepper', 'Tobacco', 'Mystery plant']);
   });
 
   it('reveals target node when puzzle is won or ended', () => {
@@ -291,9 +287,9 @@ describe('GroveSvgTree component and modal interaction', () => {
     expect(accentBars.length).toBeGreaterThan(0);
 
     // 3. Click on a species node to open the detail popup modal
-    const tigerNode = Array.from(
-      container.querySelectorAll<SVGGElement>('.grove-tree-node'),
-    ).find((n) => n.textContent?.includes('Potato'));
+    const tigerNode = Array.from(container.querySelectorAll<SVGGElement>('.grove-tree-node')).find(
+      (n) => n.textContent?.includes('Potato'),
+    );
     expect(tigerNode).toBeDefined();
 
     await (

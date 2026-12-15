@@ -41,10 +41,7 @@ export const GLYPH_GAME_IDS = Object.values(GLYPH_PRESETS).map((p) => p.gameId);
 /** Beta siblings (Scaffold, Constraint) - not on the Duo…Octo ladder. */
 export const GLYPH_SCAFFOLD_GAME_ID = 'glyph-scaffold';
 export const GLYPH_CONSTRAINT_GAME_ID = 'glyph-constraint';
-export const GLYPH_SIBLING_GAME_IDS = [
-  GLYPH_SCAFFOLD_GAME_ID,
-  GLYPH_CONSTRAINT_GAME_ID,
-] as const;
+export const GLYPH_SIBLING_GAME_IDS = [GLYPH_SCAFFOLD_GAME_ID, GLYPH_CONSTRAINT_GAME_ID] as const;
 
 /** Ladder presets (classic…Octo) only - excludes Scaffold / Constraint siblings. */
 export function isGlyphPresetGameId(gameId: string): boolean {
@@ -54,8 +51,7 @@ export function isGlyphPresetGameId(gameId: string): boolean {
 /** Any letter-guess Glyph family id, including beta siblings. */
 export function isGlyphGameId(gameId: string): boolean {
   return (
-    isGlyphPresetGameId(gameId) ||
-    (GLYPH_SIBLING_GAME_IDS as readonly string[]).includes(gameId)
+    isGlyphPresetGameId(gameId) || (GLYPH_SIBLING_GAME_IDS as readonly string[]).includes(gameId)
   );
 }
 

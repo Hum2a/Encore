@@ -77,9 +77,9 @@ describe('expanded battle rotation', () => {
     expect(poolV1.sets).toHaveLength(33);
     expect(poolV2.sets.length).toBeGreaterThan(poolV1.sets.length);
     expect(poolV2.sets.slice(0, poolV1.sets.length)).toEqual(poolV1.sets);
-    expect([...new Set(poolV2.sets.map((set) => Dex.species.get(set.species).gen))].sort()).toEqual([
-      1, 2, 3, 4, 5, 6, 7, 8, 9,
-    ]);
+    expect([...new Set(poolV2.sets.map((set) => Dex.species.get(set.species).gen))].sort()).toEqual(
+      [1, 2, 3, 4, 5, 6, 7, 8, 9],
+    );
   });
   for (const trainer of ['iris', 'diantha', 'kukui', 'leon', 'nemona']) {
     it(`generates deterministic, statically fair world-tour teams against ${trainer}`, () => {

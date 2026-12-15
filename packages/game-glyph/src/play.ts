@@ -44,8 +44,7 @@ export function applyMove(state: GlyphPlayState, move: GlyphMove): MoveResult<Gl
   switch (move.type) {
     case 'configure': {
       if (state.guesses.length > 0) return reject(state, 'locked');
-      const drill =
-        move.drill !== undefined ? normalizeDrill(move.drill) : (state.drill ?? null);
+      const drill = move.drill !== undefined ? normalizeDrill(move.drill) : (state.drill ?? null);
       const hardMode = Boolean(move.hardMode) || glyphDrillForcesHardMode(drill);
       return {
         state: { ...state, hardMode, drill },
@@ -106,10 +105,7 @@ export function applyMove(state: GlyphPlayState, move: GlyphMove): MoveResult<Gl
       // Constraint sibling: one unused true fact per miss (including the losing guess).
       let revealedConstraintCount = state.revealedConstraintCount ?? 0;
       if (!won && puzzle.constraints && puzzle.constraints.length > 0) {
-        revealedConstraintCount = Math.min(
-          revealedConstraintCount + 1,
-          puzzle.constraints.length,
-        );
+        revealedConstraintCount = Math.min(revealedConstraintCount + 1, puzzle.constraints.length);
       }
       const next: GlyphPlayState = {
         ...state,

@@ -88,7 +88,9 @@ export function engineRecoveryCopy(
  * One-line screen-reader summary of the latest log group (M07).
  * Empty when there is nothing to announce yet.
  */
-export function turnSummaryText(groups: ReadonlyArray<readonly [number, readonly string[]]>): string {
+export function turnSummaryText(
+  groups: ReadonlyArray<readonly [number, readonly string[]]>,
+): string {
   const last = groups[groups.length - 1];
   if (!last || last[1].length === 0) return '';
   const [turn, lines] = last;

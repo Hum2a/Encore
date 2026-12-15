@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { glyphDrillFromSearchParams, glyphDrillPracticeUrl, parseGlyphDrill } from './glyph-drills.js';
+import {
+  glyphDrillFromSearchParams,
+  glyphDrillPracticeUrl,
+  parseGlyphDrill,
+} from './glyph-drills.js';
 
 describe('glyph drills (P02)', () => {
   it('parses drill query params', () => {

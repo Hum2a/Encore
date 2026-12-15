@@ -68,9 +68,7 @@ describe('Plantae guess library', () => {
     expect(result.valid).toBe(true);
     expect(result.solved).toBe(false);
     expect(result.state.guesses[0]?.correct).toBe(false);
-    expect(getGuessedPlant(result.state, String(speciesId)).scientificName).toBe(
-      witness.record[1],
-    );
+    expect(getGuessedPlant(result.state, String(speciesId)).scientificName).toBe(witness.record[1]);
     expect(applyMove(initPlay(puzzle), { type: 'guess', plantId: String(speciesId) }).valid).toBe(
       false,
     );

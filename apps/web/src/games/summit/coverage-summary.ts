@@ -1,8 +1,4 @@
-import {
-  attackingTypes,
-  defensiveMultiplier,
-  type CompiledSet,
-} from '@encore/game-summit';
+import { attackingTypes, defensiveMultiplier, type CompiledSet } from '@encore/game-summit';
 
 export interface CoverageSummary {
   /** Types where half or more of the six take 2x or worse. */
@@ -16,11 +12,7 @@ export interface CoverageSummary {
 const damaging = (set: CompiledSet) =>
   set.moves.filter((m) => m.category !== 'Status' && m.power > 0);
 
-function canHitTypeSe(
-  team: readonly CompiledSet[],
-  generation: number,
-  defType: string,
-): boolean {
+function canHitTypeSe(team: readonly CompiledSet[], generation: number, defType: string): boolean {
   const stubAbility = { id: 'noability', name: 'None' };
   return team.some((mon) =>
     damaging(mon).some((move) => {
@@ -49,7 +41,8 @@ export function draftCoverageSummary(
   const types = attackingTypes(generation).filter((t) => t !== '???');
   const threshold = Math.ceil(team.length / 2);
   const defensiveHoles = types.filter(
-    (type) => team.filter((mon) => defensiveMultiplier(generation, mon, type) >= 2).length >= threshold,
+    (type) =>
+      team.filter((mon) => defensiveMultiplier(generation, mon, type) >= 2).length >= threshold,
   );
 
   const coverageGaps = types.filter(

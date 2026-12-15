@@ -213,26 +213,26 @@ The previous Glyph board is done. These are the next layer.
 
 ## Kinship (`kin`)
 
-| Id   | Item                                                                     | Size | Risk |
-| ---- | ------------------------------------------------------------------------ | ---- | ---- |
-| KN01 | Search the species list by common name with a typeahead                  | S    | ui   |
-| KN02 | Recent guesses pinned above the search field                             | S    | ui   |
-| KN03 | Tree: zoom to the shared branch after each guess                         | S    | ui   |
-| KN04 | Tree: collapse distant clades so the shared path stays on screen         | M    | ui   |
-| KN05 | Distance copy: "same order" / "same class" in the existing rank language | S    | ui   |
-| KN06 | Wrong-branch shake on the guessed node only                              | S    | ui   |
-| KN07 | Give up reveals the species and the shortest missed branch               | S    | ui   |
-| KN08 | Share: rank ladder of guesses, no species name on a win spoiler toggle   | S    | ui   |
-| KN09 | Practice: filter by class (mammal, bird, ...)                            | M    | ui   |
-| KN10 | Daily: "played this group recently" softness, display only               | S    | ui   |
-| KN11 | First-run: one guess, then explain the revealed rank                     | S    | ui   |
-| KN12 | Mobile: tree and list as tabs instead of a crushed split                 | M    | ui   |
-| KN13 | High contrast: rank colours plus a letter badge (K, P, C, O, F, G, S)    | S    | ui   |
-| KN14 | Result: guesses used vs a local par for that difficulty                  | S    | ui   |
-| KN15 | Wiki panel: open the guessed species blurb without leaving the board     | S    | ui   |
-| KN16 | Settings: common names vs scientific names                               | S    | ui   |
+| Id   | Item                                                                              | Size | Risk |
+| ---- | --------------------------------------------------------------------------------- | ---- | ---- |
+| KN01 | Search the species list by common name with a typeahead                           | S    | ui   |
+| KN02 | Recent guesses pinned above the search field                                      | S    | ui   |
+| KN03 | Tree: zoom to the shared branch after each guess                                  | S    | ui   |
+| KN04 | Tree: collapse distant clades so the shared path stays on screen                  | M    | ui   |
+| KN05 | Distance copy: "same order" / "same class" in the existing rank language          | S    | ui   |
+| KN06 | Wrong-branch shake on the guessed node only                                       | S    | ui   |
+| KN07 | Give up reveals the species and the shortest missed branch                        | S    | ui   |
+| KN08 | Share: rank ladder of guesses, no species name on a win spoiler toggle            | S    | ui   |
+| KN09 | Practice: filter by class (mammal, bird, ...)                                     | M    | ui   |
+| KN10 | Daily: "played this group recently" softness, display only                        | S    | ui   |
+| KN11 | First-run: one guess, then explain the revealed rank                              | S    | ui   |
+| KN12 | Mobile: tree and list as tabs instead of a crushed split                          | M    | ui   |
+| KN13 | High contrast: rank colours plus a letter badge (K, P, C, O, F, G, S)             | S    | ui   |
+| KN14 | Result: guesses used vs a local par for that difficulty                           | S    | ui   |
+| KN15 | Wiki panel: open the guessed species blurb without leaving the board              | S    | ui   |
+| KN16 | Settings: common names vs scientific names                                        | S    | ui   |
 | KN17 | Grove: plant sibling, own tree and own name, curated answers plus Plantae library | S    | done |
-| KN18 | Spec: "closest living relative" post-loss card                           | S    | spec |
+| KN18 | Spec: "closest living relative" post-loss card                                    | S    | spec |
 
 ## Atlas (`atlas`)
 
@@ -467,15 +467,15 @@ until you say so.
 
 Independent lanes so subagents do not edit the same files:
 
-| Wave | Lane            | Ids                                                                                | Touch                        |
-| ---- | --------------- | ---------------------------------------------------------------------------------- | ---------------------------- |
-| A    | web             | SH01-SH06, SH10-SH12, PL01-PL05, PL23-PL24, DL04-DL05, DL11-DL12                   | home, shell, archive, sheets |
-| B    | grid            | ST01-ST03, QU01-QU03, WE01-WE03, GP06-GP10                                         | board components             |
-| C    | letter          | GL02-GL05, GL09-GL10, GL14                                                         | letter-guess chrome          |
-| D    | kin + atlas     | KN01-KN03, KN13, AT01-AT04, AT12                                                   | kinship and atlas boards     |
-| E    | summit          | SU01-SU05, SU15-SU18, SU27, SU32                                                   | summit slots and hub         |
-| F    | account + admin | AC01-AC09, AD01-AD03, AD13-AD15                                                    | account and admin pages      |
-| G    | style + a11y    | SY02, SY07-SY08, SY11-SY12, AX03, AX08-AX10                                        | tokens and shared chrome     |
+| Wave | Lane            | Ids                                                                           | Touch                        |
+| ---- | --------------- | ----------------------------------------------------------------------------- | ---------------------------- |
+| A    | web             | SH01-SH06, SH10-SH12, PL01-PL05, PL23-PL24, DL04-DL05, DL11-DL12              | home, shell, archive, sheets |
+| B    | grid            | ST01-ST03, QU01-QU03, WE01-WE03, GP06-GP10                                    | board components             |
+| C    | letter          | GL02-GL05, GL09-GL10, GL14                                                    | letter-guess chrome          |
+| D    | kin + atlas     | KN01-KN03, KN13, AT01-AT04, AT12                                              | kinship and atlas boards     |
+| E    | summit          | SU01-SU05, SU15-SU18, SU27, SU32                                              | summit slots and hub         |
+| F    | account + admin | AC01-AC09, AD01-AD03, AD13-AD15                                               | account and admin pages      |
+| G    | style + a11y    | SY02, SY07-SY08, SY11-SY12, AX03, AX08-AX10                                   | tokens and shared chrome     |
 | H    | spec only       | ST16, QU12, GP19-GP20, GL17-GL18, KN18, AT15-AT16, SU35-SU38, NG01-NG10, DL10 | docs, no runtime             |
 
 Leave NG11-NG16, ST08, WE06, AT05, GL15, AC20, and anything that bumps a

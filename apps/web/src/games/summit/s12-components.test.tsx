@@ -93,13 +93,21 @@ describe('DraftPicker', () => {
       sets[2]!.click();
     });
     expect(container.textContent).toContain('(#1)');
-    await act(async () => buttons().find((b) => b.textContent === 'Undo last pick')!.click());
+    await act(async () =>
+      buttons()
+        .find((b) => b.textContent === 'Undo last pick')!
+        .click(),
+    );
     expect(container.textContent).not.toContain('(#2)');
     await act(async () => {
       sets[2]!.click();
       sets[4]!.click();
     });
-    await act(async () => buttons().find((b) => b.textContent === 'Clear all')!.click());
+    await act(async () =>
+      buttons()
+        .find((b) => b.textContent === 'Clear all')!
+        .click(),
+    );
     expect(buttons().find((b) => b.textContent === 'Keep these 3')!.disabled).toBe(true);
   });
 });
@@ -120,7 +128,9 @@ describe('CoachPanel', () => {
     );
     expect(container.textContent).toContain('25 Battle Score');
     await act(async () => {
-      buttons().find((b) => b.textContent?.includes('Ask the coach'))!.click();
+      buttons()
+        .find((b) => b.textContent?.includes('Ask the coach'))!
+        .click();
     });
     expect(onAsk).toHaveBeenCalled();
 

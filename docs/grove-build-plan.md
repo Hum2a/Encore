@@ -12,11 +12,11 @@ Grove is the plant sibling of Kinship. The public name is Grove. Metaflora is on
 
 ## Bands
 
-| Band | Species | Daily |
-| --- | ---: | --- |
-| easy | 60 | `dailySeed('grove', date, 'easy')` |
-| medium | 56 | same six rules, own band |
-| hard | 35 | same |
+| Band   | Species | Daily                              |
+| ------ | ------: | ---------------------------------- |
+| easy   |      60 | `dailySeed('grove', date, 'easy')` |
+| medium |      56 | same six rules, own band           |
+| hard   |      35 | same                               |
 
 Catalogue tokens walk the band in list order.
 

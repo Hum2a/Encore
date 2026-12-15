@@ -1,10 +1,5 @@
 import { addTile, multiplyTile, numberTile, tileKey } from './tiles.js';
-import {
-  GENERATOR_VERSION,
-  MIN_DECODE_VERSION,
-  type MeldCell,
-  type MeldPuzzle,
-} from './types.js';
+import { GENERATOR_VERSION, MIN_DECODE_VERSION, type MeldCell, type MeldPuzzle } from './types.js';
 
 /** `M1|3|1 1 8 . 2 4 4 2 2` - version, size, row-major cells. */
 export function encode(puzzle: MeldPuzzle): string {

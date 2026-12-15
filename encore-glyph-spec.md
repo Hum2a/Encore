@@ -168,10 +168,10 @@ Hard mode applies on a fresh puzzle or Reset, not mid-game remount. The play she
 
 Practice-only `configure.drill` values (no new `gameId`, no streaks):
 
-| Id | Effect |
-| ---- | ------ |
-| `greens-in-3` | Caps guess budget at 3 |
-| `hard-only` | Forces hard mode |
+| Id              | Effect                                 |
+| --------------- | -------------------------------------- |
+| `greens-in-3`   | Caps guess budget at 3                 |
+| `hard-only`     | Forces hard mode                       |
 | `keyboard-only` | Hides board mark colours while playing |
 
 Entry from Glyph settings and catalogue practice URLs (`?drill=`). Cleared or locked after the first guess per play rules.
@@ -182,10 +182,10 @@ Entry from Glyph settings and catalogue practice URLs (`?drill=`). Cleared or lo
 
 Letter-guess siblings share Glyph chrome (`apps/web/src/games/letter-guess/*`) and own catalog `gameId`s when live:
 
-| Working name | Intent | Status |
-| ---- | ---- | ---- |
-| **Scaffold** | Seeded revealed letter(s), tighter guess budget | Beta until product-owner live |
-| **Constraint** | Misses also reveal a true constraint | Beta until product-owner live |
+| Working name   | Intent                                          | Status                        |
+| -------------- | ----------------------------------------------- | ----------------------------- |
+| **Scaffold**   | Seeded revealed letter(s), tighter guess budget | Beta until product-owner live |
+| **Constraint** | Misses also reveal a true constraint            | Beta until product-owner live |
 
 Titles, seeds, streaks, and catalogues stay separate from Glyph Duo…Octo. See [ADR 0020](docs/decisions/0020-letter-guess-family.md) addendum and [QoL backlog](docs/glyph/qol-backlog.md) G01/G02.
 

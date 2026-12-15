@@ -56,7 +56,10 @@ try {
     assert(deleted === 0, 'report must not delete');
     assert(existsSync(join(dir, 'apps/web/dist/app.js')), 'dist remains');
     assert(existsSync(join(dir, 'node_modules/.vite/deps/x.js')), 'vite cache remains');
-    assert(lines.some((line) => line.startsWith('Report only')), 'report notice');
+    assert(
+      lines.some((line) => line.startsWith('Report only')),
+      'report notice',
+    );
   });
 
   test('caches flag removes tool caches only', () => {
@@ -76,9 +79,15 @@ try {
     assert(!existsSync(join(dir, 'apps/web/dist')), 'dist removed');
     assert(!existsSync(join(dir, 'apps/web/tsconfig.tsbuildinfo')), 'tsbuildinfo removed');
     assert(!existsSync(join(dir, 'apps/api/.wrangler')), 'wrangler state removed');
-    assert(!existsSync(join(dir, 'apps/api/src/summit-verify-engine.mjs')), 'verify engine removed');
+    assert(
+      !existsSync(join(dir, 'apps/api/src/summit-verify-engine.mjs')),
+      'verify engine removed',
+    );
     assert(existsSync(join(dir, 'coverage/lcov.info')), 'coverage kept');
-    assert(existsSync(join(dir, 'packages/game-summit/src/generated/pool.json')), 'generated source kept');
+    assert(
+      existsSync(join(dir, 'packages/game-summit/src/generated/pool.json')),
+      'generated source kept',
+    );
     assert(existsSync(join(dir, '.env')), 'env kept');
   });
 

@@ -5,13 +5,13 @@ Claim details live in [qol-backlog.md](qol-backlog.md).
 
 ## Parked (still owner)
 
-| Id  | Reason                                              |
-| --- | --------------------------------------------------- |
-| S01 | Volume/mute hook only; no bundled track asset       |
-| M08 | Automated notes only; real-device pass is owner      |
-| Z05 | Needs seasonal design                               |
-| D05 | Stretch                                             |
-| X05 | Stretch                                             |
+| Id  | Reason                                          |
+| --- | ----------------------------------------------- |
+| S01 | Volume/mute hook only; no bundled track asset   |
+| M08 | Automated notes only; real-device pass is owner |
+| Z05 | Needs seasonal design                           |
+| D05 | Stretch                                         |
+| X05 | Stretch                                         |
 
 ## Waves
 

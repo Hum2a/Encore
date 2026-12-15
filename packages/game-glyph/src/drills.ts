@@ -20,15 +20,12 @@ export const GLYPH_DRILL_META: Record<
   'keyboard-only': {
     title: 'Keyboard only',
     shortLabel: 'Keyboard only',
-    detail:
-      'Board tiles hide mark colours while you play - read the keyboard after each submit.',
+    detail: 'Board tiles hide mark colours while you play - read the keyboard after each submit.',
   },
 };
 
 export function isGlyphDrillId(value: unknown): value is GlyphDrillId {
-  return (
-    typeof value === 'string' && (GLYPH_DRILL_IDS as readonly string[]).includes(value)
-  );
+  return typeof value === 'string' && (GLYPH_DRILL_IDS as readonly string[]).includes(value);
 }
 
 export function parseGlyphDrill(raw: string | null | undefined): GlyphDrillId | null {
