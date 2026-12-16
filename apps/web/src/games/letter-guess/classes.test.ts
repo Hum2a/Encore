@@ -10,15 +10,11 @@ import { buildLetterGuessRowCells } from './tile-row.js';
 
 describe('letter-guess chrome classes', () => {
   it('keeps glyph-* class names for shared CSS', () => {
-    expect(letterGuessTileClass('correct', false, false)).toBe(
-      'glyph-tile glyph-tile--correct',
-    );
+    expect(letterGuessTileClass('correct', false, false)).toBe('glyph-tile glyph-tile--correct');
     expect(letterGuessTileClass('draft', true, true)).toBe(
       'glyph-tile glyph-tile--draft glyph-tile--assistive glyph-tile--flip',
     );
-    expect(letterGuessKeyClass('conflict')).toBe(
-      'glyph-key encore-focus-ring glyph-key--conflict',
-    );
+    expect(letterGuessKeyClass('conflict')).toBe('glyph-key encore-focus-ring glyph-key--conflict');
     expect(letterGuessKeyClass(undefined)).toBe('glyph-key encore-focus-ring');
     expect(letterGuessBoardClass({ assistive: true, shaking: true })).toBe(
       'glyph-board glyph-board--assistive glyph-board--shake',
@@ -26,9 +22,9 @@ describe('letter-guess chrome classes', () => {
     expect(letterGuessBoardsClass(6, true)).toBe(
       'glyph-boards glyph-boards--6 glyph-boards--has-pin',
     );
-    expect(
-      letterGuessGridClass({ solved: false, cold: true, pinned: true, pinable: true }),
-    ).toBe('glyph-grid glyph-grid--cold glyph-grid--pinned glyph-grid--pinable');
+    expect(letterGuessGridClass({ solved: false, cold: true, pinned: true, pinable: true })).toBe(
+      'glyph-grid glyph-grid--cold glyph-grid--pinned glyph-grid--pinable',
+    );
   });
 
   it('builds hard-mode ghost cells on empty draft slots', () => {

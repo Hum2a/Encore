@@ -113,13 +113,7 @@ export function ReplayViewer({
           ...playState,
           cleared: prior,
         };
-        const { frames: out } = await resimBattle(
-          factory,
-          current,
-          content,
-          playState.turns,
-          text,
-        );
+        const { frames: out } = await resimBattle(factory, current, content, playState.turns, text);
         if (!cancelled) setFrames(out);
       } catch (error) {
         if (cancelled) return;
@@ -130,14 +124,7 @@ export function ReplayViewer({
     return () => {
       cancelled = true;
     };
-  }, [
-    playState,
-    context.trainer.name,
-    context.challenge.ruleset,
-    factory,
-    onRejected,
-    content,
-  ]);
+  }, [playState, context.trainer.name, context.challenge.ruleset, factory, onRejected, content]);
 
   useEffect(() => {
     dialog.current?.focus();

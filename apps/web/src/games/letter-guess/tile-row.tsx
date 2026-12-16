@@ -32,9 +32,7 @@ export function LetterGuessTileRow({
           key={col}
           className={letterGuessTileClass(cell.mark, assistive, flip)}
           style={
-            flip
-              ? { ['--glyph-flip-delay' as string]: `${col * flipStaggerMs}ms` }
-              : undefined
+            flip ? { ['--glyph-flip-delay' as string]: `${col * flipStaggerMs}ms` } : undefined
           }
           aria-label={
             cell.display
@@ -65,14 +63,7 @@ export function buildLetterGuessRowCells(opts: {
   hideBoardMarks: boolean;
   requiredCorrect?: readonly string[] | null | undefined;
 }): LetterGuessCell[] {
-  const {
-    wordLength,
-    letters,
-    submittedMarks,
-    isDraft,
-    hideBoardMarks,
-    requiredCorrect,
-  } = opts;
+  const { wordLength, letters, submittedMarks, isDraft, hideBoardMarks, requiredCorrect } = opts;
 
   return Array.from({ length: wordLength }, (_, col) => {
     const ch = letters[col] ?? '';
@@ -90,10 +81,7 @@ export function buildLetterGuessRowCells(opts: {
       mark = 'ghost';
       display = requiredCorrect[col]!;
     }
-    const ariaMark =
-      mark === 'draft' && hideBoardMarks && submittedMarks
-        ? 'guessed'
-        : undefined;
+    const ariaMark = mark === 'draft' && hideBoardMarks && submittedMarks ? 'guessed' : undefined;
     return { display, mark, ariaMark };
   });
 }

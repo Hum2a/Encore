@@ -77,11 +77,14 @@ export function AdminSummitDex() {
     <AdminPage title="Pokémon">
       <p className="admin-shell__muted">
         Every set in frozen Summit pools. Browse here, or{' '}
-        <Link to="/admin/pokemon/builder">build sets</Link> from the full dex. Publication still runs offline via{' '}
-        <code>summit:content</code>.
+        <Link to="/admin/pokemon/builder">build sets</Link> from the full dex. Publication still
+        runs offline via <code>summit:content</code>.
       </p>
       <p>
-        <Link to="/admin/pokemon/builder" className="admin-btn admin-btn--primary encore-focus-ring">
+        <Link
+          to="/admin/pokemon/builder"
+          className="admin-btn admin-btn--primary encore-focus-ring"
+        >
           Build sets
         </Link>
       </p>
@@ -240,53 +243,55 @@ export function AdminSummitDex() {
                 if (e.key === 'Escape') setSelected(null);
               }}
             >
-          <div
-            className="encore-sheet admin-glyph__sheet"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="admin-dex-sheet-title"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h2 id="admin-dex-sheet-title" className="encore-sheet__title">
-              {selected.species}
-            </h2>
-            <p className="admin-shell__muted">
-              {selected.poolRef} · set <code>{selected.setId}</code>
-            </p>
-            <dl className="admin-dl admin-dl--compact">
-              <dt>Types</dt>
-              <dd>{selected.types.join(' / ')}</dd>
-              <dt>Ability</dt>
-              <dd>{selected.ability}</dd>
-              <dt>Item</dt>
-              <dd>{selected.item ?? '-'}</dd>
-              <dt>Nature / Lv</dt>
-              <dd>
-                {selected.nature} / {selected.level}
-              </dd>
-              <dt>BST</dt>
-              <dd>{selected.bst}</dd>
-              <dt>Moves</dt>
-              <dd>{selected.moves.join(', ')}</dd>
-              <dt>Tags</dt>
-              <dd>{selected.tags.length ? selected.tags.join(', ') : '-'}</dd>
-              <dt>Weight</dt>
-              <dd>{selected.weight}</dd>
-              <dt>Challenges</dt>
-              <dd>
-                {selected.challenges.length ? selected.challenges.join(', ') : 'None pin this pool'}
-              </dd>
-            </dl>
-            <div className="admin-toolbar">
-              <button
-                type="button"
-                className="admin-btn encore-focus-ring"
-                onClick={() => setSelected(null)}
+              <div
+                className="encore-sheet admin-glyph__sheet"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="admin-dex-sheet-title"
+                onClick={(e) => e.stopPropagation()}
               >
-                Close
-              </button>
-            </div>
-          </div>
+                <h2 id="admin-dex-sheet-title" className="encore-sheet__title">
+                  {selected.species}
+                </h2>
+                <p className="admin-shell__muted">
+                  {selected.poolRef} · set <code>{selected.setId}</code>
+                </p>
+                <dl className="admin-dl admin-dl--compact">
+                  <dt>Types</dt>
+                  <dd>{selected.types.join(' / ')}</dd>
+                  <dt>Ability</dt>
+                  <dd>{selected.ability}</dd>
+                  <dt>Item</dt>
+                  <dd>{selected.item ?? '-'}</dd>
+                  <dt>Nature / Lv</dt>
+                  <dd>
+                    {selected.nature} / {selected.level}
+                  </dd>
+                  <dt>BST</dt>
+                  <dd>{selected.bst}</dd>
+                  <dt>Moves</dt>
+                  <dd>{selected.moves.join(', ')}</dd>
+                  <dt>Tags</dt>
+                  <dd>{selected.tags.length ? selected.tags.join(', ') : '-'}</dd>
+                  <dt>Weight</dt>
+                  <dd>{selected.weight}</dd>
+                  <dt>Challenges</dt>
+                  <dd>
+                    {selected.challenges.length
+                      ? selected.challenges.join(', ')
+                      : 'None pin this pool'}
+                  </dd>
+                </dl>
+                <div className="admin-toolbar">
+                  <button
+                    type="button"
+                    className="admin-btn encore-focus-ring"
+                    onClick={() => setSelected(null)}
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
             </div>,
             document.body,
           )

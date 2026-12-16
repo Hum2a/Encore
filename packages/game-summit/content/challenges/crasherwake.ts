@@ -5,7 +5,8 @@ export default {
   id: 'summit-crasherwake',
   version: 1,
   name: "Wake's Flood",
-  blurb: 'A Gen 4 water exhibition against Crasher Wake: each move is physical or special on its own.',
+  blurb:
+    'A Gen 4 water exhibition against Crasher Wake: each move is physical or special on its own.',
   series: 'throwback',
   tint: '#d4eaf4',
   ruleset: 'gen4',

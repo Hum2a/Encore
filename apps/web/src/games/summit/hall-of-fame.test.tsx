@@ -139,7 +139,11 @@ describe('Hall of Fame page', () => {
 
   it('filters by tier and shares trophy text', async () => {
     store.recordHallOfFame(entry('a', '2026-11-01', '2026-11-01T09:00:00Z'));
-    store.recordHallOfFame({ ...entry('b', '2026-11-02', '2026-11-02T09:00:00Z'), score: 910, left: 6 });
+    store.recordHallOfFame({
+      ...entry('b', '2026-11-02', '2026-11-02T09:00:00Z'),
+      score: 910,
+      left: 6,
+    });
     await render();
     const goldBtn = [...container.querySelectorAll('.summit-hof__filter')].find((b) =>
       b.textContent?.includes('Gold'),

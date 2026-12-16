@@ -6,12 +6,12 @@ This package is pure. The web renderer lives in `apps/web`.
 
 ## Play
 
-| | |
-| --- | --- |
-| Guesses | 20 |
-| Hints | Next rank, through genus. Free. |
-| Bands | `easy` (60), `medium` (56), `hard` (35) |
-| Answers | One curated species per puzzle |
+|               |                                                                             |
+| ------------- | --------------------------------------------------------------------------- |
+| Guesses       | 20                                                                          |
+| Hints         | Next rank, through genus. Free.                                             |
+| Bands         | `easy` (60), `medium` (56), `hard` (35)                                     |
+| Answers       | One curated species per puzzle                                              |
 | Other guesses | Any accepted Plantae species in the pinned GBIF dump, with a Merkle witness |
 
 `dailySeed('grove', isoDate, difficulty)` picks the species. Catalogue practice enumerates each band so every curated plant appears once (`grove-cat-v1-<band>-NNNN`). `generatorVersion` is 1.

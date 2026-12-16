@@ -11,16 +11,12 @@ import {
 describe('rulesetGlanceTags', () => {
   it('tags inverse, gen and twist markers', () => {
     const inverse = latestChallenge('summit-inverse')!;
-    expect(rulesetGlanceTags(inverse)).toEqual(
-      expect.arrayContaining(['Gen 3', 'Inverse']),
-    );
+    expect(rulesetGlanceTags(inverse)).toEqual(expect.arrayContaining(['Gen 3', 'Inverse']));
   });
 
   it('tags World Tour gen9 and hail', () => {
     const leon = latestChallenge('summit-leon')!;
-    expect(rulesetGlanceTags(leon)).toEqual(
-      expect.arrayContaining(['Gen 9', 'World Tour']),
-    );
+    expect(rulesetGlanceTags(leon)).toEqual(expect.arrayContaining(['Gen 9', 'World Tour']));
     const hail = latestChallenge('summit-hail')!;
     expect(rulesetGlanceTags(hail)).toContain('Hail');
   });
@@ -52,9 +48,9 @@ describe('ruleCardsForChallenge', () => {
     expect(
       ruleCardsForChallenge(latestChallenge('summit-wallace-rain')!).some((c) => c.id === 'rain'),
     ).toBe(true);
-    expect(ruleCardsForChallenge(latestChallenge('summit-hail')!).some((c) => c.id === 'hail')).toBe(
-      true,
-    );
+    expect(
+      ruleCardsForChallenge(latestChallenge('summit-hail')!).some((c) => c.id === 'hail'),
+    ).toBe(true);
   });
 
   it('adds Gen 1 quirks for Kanto', () => {

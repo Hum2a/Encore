@@ -125,7 +125,17 @@ describe('Meld merge rules', () => {
   });
 
   it('rejects two wildcards', () => {
-    const cells: MeldCell[] = [addTile(2), multiplyTile(2), null, null, null, null, null, null, null];
+    const cells: MeldCell[] = [
+      addTile(2),
+      multiplyTile(2),
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+    ];
     const state = initPlay(board(3, cells));
     expect(applyMove(state, { type: 'merge', from: 0, to: 1 }).reason).toBe('wildcard-pair');
   });
@@ -162,7 +172,17 @@ describe('Meld play', () => {
   });
 
   it('flags a dead end without failing the attempt', () => {
-    const cells: MeldCell[] = [numberTile(2), numberTile(4), null, null, null, null, null, null, null];
+    const cells: MeldCell[] = [
+      numberTile(2),
+      numberTile(4),
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+    ];
     const state = initPlay(board(3, cells));
     expect(isStuck(state)).toBe(true);
     expect(isSolved(state)).toBe(false);

@@ -28,13 +28,13 @@ export function SummitOffDay({ gameId, date, today, reason }: SummitOffDayProps)
         fresh seeds.
       </p>
       <p className="flex flex-wrap gap-3">
-        <Link
-          to={practiceToday}
-          className="summit-button encore-focus-ring"
-        >
+        <Link to={practiceToday} className="summit-button encore-focus-ring">
           Practice now
         </Link>
-        <Link to={`/${gameId}/archive`} className="summit-button summit-button--quiet encore-focus-ring">
+        <Link
+          to={`/${gameId}/archive`}
+          className="summit-button summit-button--quiet encore-focus-ring"
+        >
           Archive
         </Link>
         <Link to="/" className="summit-button summit-button--quiet encore-focus-ring">

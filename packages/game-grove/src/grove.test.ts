@@ -322,7 +322,16 @@ describe('play', () => {
       plantId: '999',
       witness: {
         version: 'gbif-2023-08-28-v1',
-        record: [999, 'Ficus carica', 'Fig', [], [[6, 0, 'Plantae'], [999, 6, 'Ficus carica']]],
+        record: [
+          999,
+          'Ficus carica',
+          'Fig',
+          [],
+          [
+            [6, 0, 'Plantae'],
+            [999, 6, 'Ficus carica'],
+          ],
+        ],
         index: 0,
         siblings: [],
         count: 1,

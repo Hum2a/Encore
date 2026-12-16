@@ -32,9 +32,7 @@ export function lastWinForChallenge(
   entries: readonly HallOfFameEntry[],
   challengeId: string,
 ): HallOfFameEntry | null {
-  const preferred = entries.find(
-    (e) => e.challengeId === challengeId && e.mode !== 'practice',
-  );
+  const preferred = entries.find((e) => e.challengeId === challengeId && e.mode !== 'practice');
   if (preferred) return preferred;
   return entries.find((e) => e.challengeId === challengeId) ?? null;
 }

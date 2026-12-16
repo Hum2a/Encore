@@ -143,19 +143,14 @@ export function TaxonDetailModal({ node, onClose }: TaxonDetailModalProps) {
           <h3 id={`${idPrefix}-detail-title`} className="grove-detail-title">
             {node.commonName || node.name}
           </h3>
-          {node.scientificName && (
-            <p className="grove-detail-scientific">{node.scientificName}</p>
-          )}
+          {node.scientificName && <p className="grove-detail-scientific">{node.scientificName}</p>}
           {summary?.description && <p className="grove-detail-subtitle">{summary.description}</p>}
         </div>
 
         {/* Media / Image Container */}
         <div className="grove-detail-media">
           {isLoadingSummary ? (
-            <div
-              className="grove-detail-skeleton"
-              aria-label="Loading plant image and details..."
-            >
+            <div className="grove-detail-skeleton" aria-label="Loading plant image and details...">
               <div className="grove-skeleton-shimmer" />
             </div>
           ) : summary?.imageUrl ? (
@@ -510,10 +505,7 @@ export function GroveSvgTree({ state }: GroveSvgTreeProps) {
         {RANK_ORDER.map((rank, index) => (
           <React.Fragment key={rank}>
             <div className={`grove-legend-item grove-legend-item--${rank}`} role="listitem">
-              <span
-                className={`grove-legend-dot grove-legend-dot--${rank}`}
-                aria-hidden="true"
-              />
+              <span className={`grove-legend-dot grove-legend-dot--${rank}`} aria-hidden="true" />
               <span className="grove-legend-name">
                 {rank.charAt(0).toUpperCase() + rank.slice(1)}
               </span>
@@ -748,11 +740,7 @@ export function GroveSvgTree({ state }: GroveSvgTreeProps) {
                     {/* Node Typography */}
                     {isSpecies ? (
                       <>
-                        <text
-                          x="12"
-                          y="37"
-                          className="grove-node-title grove-node-title--species"
-                        >
+                        <text x="12" y="37" className="grove-node-title grove-node-title--species">
                           {node.commonName || node.name}
                         </text>
                         {node.scientificName && (

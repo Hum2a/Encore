@@ -93,11 +93,7 @@ export {
   improveAnswerChemistry,
   vowelSignature,
 } from './answer-chemistry.js';
-export {
-  answersShareLetter,
-  pickLinkedAnswers,
-  sharedLetters,
-} from './linked-answers.js';
+export { answersShareLetter, pickLinkedAnswers, sharedLetters } from './linked-answers.js';
 export { encode, decode } from './encode.js';
 export {
   ANSWER_WORDS,

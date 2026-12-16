@@ -19,7 +19,9 @@ export function glyphRejectCopy(
     case 'unknown':
       return 'Not in word list';
     case 'hard':
-      return hardViolation ? glyphHardModeCoach(hardViolation) : 'Hard mode: reuse revealed letters';
+      return hardViolation
+        ? glyphHardModeCoach(hardViolation)
+        : 'Hard mode: reuse revealed letters';
     default:
       return 'That guess was not accepted.';
   }

@@ -21,11 +21,7 @@ import {
   wrongBranchId,
   type KeyValueStore,
 } from './grove-day.js';
-import {
-  formatSpeciesLabel,
-  readGroveNameStyle,
-  writeGroveNameStyle,
-} from './grove-name-pref.js';
+import { formatSpeciesLabel, readGroveNameStyle, writeGroveNameStyle } from './grove-name-pref.js';
 import {
   buildGroveTree,
   cameraForFrame,

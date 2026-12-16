@@ -17,10 +17,7 @@ const source = readFileSync(
   'utf8',
 );
 const published = inspectPoolDraft(source);
-const nextSource = source.replace(
-  /(\bversion:\s*)\d+/,
-  `$1${published.version + 1}`,
-);
+const nextSource = source.replace(/(\bversion:\s*)\d+/, `$1${published.version + 1}`);
 
 describe('shared Summit pool drafts', () => {
   let db: Awaited<ReturnType<typeof bootTestDatabase>>;

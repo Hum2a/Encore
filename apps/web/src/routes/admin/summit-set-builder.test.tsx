@@ -37,13 +37,11 @@ vi.mock('@encore/game-summit/admin-legality', () => ({
   customSetProblems: () => [],
   customSetShowdown: () => 'Glalie\n- Ice Beam',
   reviewImportedSets: (text: string) =>
-    text
-      .split('\n\n')
-      .map((showdown) => ({
-        species: showdown.split('\n')[0],
-        showdown,
-        problems: showdown.includes('Spore') ? ['Illegal move'] : [],
-      })),
+    text.split('\n\n').map((showdown) => ({
+      species: showdown.split('\n')[0],
+      showdown,
+      problems: showdown.includes('Spore') ? ['Illegal move'] : [],
+    })),
 }));
 let root: ReturnType<typeof createRoot>;
 let container: HTMLDivElement;

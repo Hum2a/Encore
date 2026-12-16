@@ -11,20 +11,14 @@ import { bandForAnswer } from './dictionary/lists.js';
 import { decode, encode } from './encode.js';
 import { generatePuzzle, gradeBand } from './generate.js';
 import { applyMove, initPlay, isFailed, isSolved } from './play.js';
-import {
-  generateConstraintPuzzle,
-  GLYPH_CONSTRAINT_DISPLAY_NAME,
-} from './constraint.js';
+import { generateConstraintPuzzle, GLYPH_CONSTRAINT_DISPLAY_NAME } from './constraint.js';
 import {
   GLYPH_CONSTRAINT_GAME_ID,
   GLYPH_PRESETS,
   GLYPH_SCAFFOLD_GAME_ID,
   type GlyphPresetId,
 } from './presets.js';
-import {
-  generateScaffoldPuzzle,
-  GLYPH_SCAFFOLD_DISPLAY_NAME,
-} from './scaffold.js';
+import { generateScaffoldPuzzle, GLYPH_SCAFFOLD_DISPLAY_NAME } from './scaffold.js';
 import type { GlyphMove, GlyphPlayState, GlyphPuzzle, GlyphSolution } from './types.js';
 import { GENERATOR_VERSION } from './types.js';
 
@@ -94,9 +88,7 @@ export function createGlyphModule(
   presetId: GlyphPresetId,
 ): GameModule<GlyphPuzzle, GlyphSolution, GlyphMove, GlyphPlayState> {
   const preset = GLYPH_PRESETS[presetId];
-  return glyphModuleBody(preset.gameId, preset.displayName, (opts) =>
-    generatePuzzle(opts, preset),
-  );
+  return glyphModuleBody(preset.gameId, preset.displayName, (opts) => generatePuzzle(opts, preset));
 }
 
 /** Scaffold sibling - seeded revealed letters, fewer max guesses. */
@@ -106,7 +98,11 @@ export function createGlyphScaffoldModule(): GameModule<
   GlyphMove,
   GlyphPlayState
 > {
-  return glyphModuleBody(GLYPH_SCAFFOLD_GAME_ID, GLYPH_SCAFFOLD_DISPLAY_NAME, generateScaffoldPuzzle);
+  return glyphModuleBody(
+    GLYPH_SCAFFOLD_GAME_ID,
+    GLYPH_SCAFFOLD_DISPLAY_NAME,
+    generateScaffoldPuzzle,
+  );
 }
 
 /** Constraint sibling - classic board; misses unlock a true answer fact. */

@@ -44,7 +44,12 @@ const set = (over: Partial<CompiledSet> & Pick<CompiledSet, 'id' | 'species'>): 
 
 describe('draftDisplayOrder', () => {
   const offer = [
-    set({ id: 'a', species: 'Slow', stats: { hp: 150, atk: 100, def: 100, spa: 100, spd: 100, spe: 40 }, bst: 400 }),
+    set({
+      id: 'a',
+      species: 'Slow',
+      stats: { hp: 150, atk: 100, def: 100, spa: 100, spd: 100, spe: 40 },
+      bst: 400,
+    }),
     set({
       id: 'b',
       species: 'Fast',

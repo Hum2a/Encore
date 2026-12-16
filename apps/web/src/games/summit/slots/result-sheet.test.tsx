@@ -63,7 +63,9 @@ describe('ResultSheet', () => {
 
   it('shows challenge best comparison on wins', () => {
     render({ priorChallengeBest: 760 });
-    expect(container.textContent).toContain('New best on this challenge: 820 (+60 vs your previous 760)');
+    expect(container.textContent).toContain(
+      'New best on this challenge: 820 (+60 vs your previous 760)',
+    );
   });
 
   it('shows first-win copy when there is no prior best', () => {

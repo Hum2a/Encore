@@ -19,9 +19,7 @@ export function validatePuzzle(value: unknown): value is GrovePuzzle {
     puzzle.taxonomyVersion === TAXONOMY_VERSION &&
     puzzle.maxGuesses === MAX_GUESSES &&
     ['easy', 'medium', 'hard'].includes(puzzle.difficulty) &&
-    PLANTS.some(
-      (plant) => plant.id === puzzle.targetId && plant.difficulty === puzzle.difficulty,
-    )
+    PLANTS.some((plant) => plant.id === puzzle.targetId && plant.difficulty === puzzle.difficulty)
   );
 }
 export function initPlay(puzzle: GrovePuzzle): GrovePlayState {
@@ -34,10 +32,7 @@ export function nextHint(state: GrovePlayState): string | null {
   const known = revealedLineage(state);
   return target.lineage.slice(0, -1)[known.length] ?? null;
 }
-export function applyMove(
-  state: GrovePlayState,
-  move: GroveMove,
-): MoveResult<GrovePlayState> {
+export function applyMove(state: GrovePlayState, move: GroveMove): MoveResult<GrovePlayState> {
   const reject = (reason: string): MoveResult<GrovePlayState> => ({
     state,
     valid: false,
@@ -168,21 +163,14 @@ export function validateSavedPlay(puzzle: unknown, value: unknown): value is Gro
     return false;
   }
 }
-export const groveGameModule: GameModule<
-  GrovePuzzle,
-  GroveSolution,
-  GroveMove,
-  GrovePlayState
-> = {
+export const groveGameModule: GameModule<GrovePuzzle, GroveSolution, GroveMove, GrovePlayState> = {
   id: 'grove',
   displayName: 'Grove',
   generatorVersion: GENERATOR_VERSION,
   difficulties: ['easy', 'medium', 'hard'],
   generate(opts) {
     const pool = PLANTS.filter((plant) => plant.difficulty === opts.difficulty);
-    const catalogue = /^grove:practice:grove-cat-v1-(easy|medium|hard)-(\d{4})$/.exec(
-      opts.seed,
-    );
+    const catalogue = /^grove:practice:grove-cat-v1-(easy|medium|hard)-(\d{4})$/.exec(opts.seed);
     if (catalogue && (catalogue[1] !== opts.difficulty || !pool[Number(catalogue[2])]))
       throw new Error('Invalid Grove catalogue token');
     const target = catalogue ? pool[Number(catalogue[2])]! : makeRng(opts.seed).pick(pool);

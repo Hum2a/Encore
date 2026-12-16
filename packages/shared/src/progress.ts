@@ -46,10 +46,7 @@ export function mergeCatalogueProgress(
         bestTimeMs: Math.min(prev.bestTimeMs, entry.bestTimeMs),
         ...(prev.bestBattleScore !== undefined || entry.bestBattleScore !== undefined
           ? {
-              bestBattleScore: Math.max(
-                prev.bestBattleScore ?? 0,
-                entry.bestBattleScore ?? 0,
-              ),
+              bestBattleScore: Math.max(prev.bestBattleScore ?? 0, entry.bestBattleScore ?? 0),
             }
           : {}),
       };

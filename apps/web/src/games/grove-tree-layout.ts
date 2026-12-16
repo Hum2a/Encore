@@ -310,11 +310,7 @@ export function layoutGroveTree(
   const connectors: TreeConnector[] = [];
 
   // Pass 2: assign positions (pre-order)
-  function assignCoordinates(
-    node: GroveTreeNode,
-    startBreadth: number,
-    allocatedBreadth: number,
-  ) {
+  function assignCoordinates(node: GroveTreeNode, startBreadth: number, allocatedBreadth: number) {
     const levelCoord = CANVAS_PADDING + node.depth * levelPitch;
     const centerBreadth = startBreadth + allocatedBreadth / 2;
 

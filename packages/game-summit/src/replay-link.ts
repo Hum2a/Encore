@@ -4,12 +4,7 @@ import { gauntletShape } from './gauntlet.js';
 import { toJournal, validateJournalShape, type SummitJournal } from './journal.js';
 import type { ContentRegistry } from './registry/content.js';
 import { summitContent } from './registry/content.js';
-import type {
-  ClearedBattle,
-  SummitOutcome,
-  SummitPlayState,
-  SummitPuzzle,
-} from './types.js';
+import type { ClearedBattle, SummitOutcome, SummitPlayState, SummitPuzzle } from './types.js';
 
 /**
  * Shareable replay links (section 9, #4): `/summit/replay/<token>` with no
@@ -150,9 +145,7 @@ export function encodeReplayPayload(state: SummitPlayState): string | null {
   return encodeReplayJournalPayload(state);
 }
 
-export type ReplaySharePiece =
-  | { kind: 'link'; token: string }
-  | { kind: 'payload'; token: string };
+export type ReplaySharePiece = { kind: 'link'; token: string } | { kind: 'payload'; token: string };
 
 export type ReplaySharePlan =
   | ReplaySharePiece
@@ -219,9 +212,7 @@ export function planReplayShare(state: SummitPlayState): ReplaySharePlan | null 
 
 export type ReplayLinkResult = { ok: true; link: ReplayLink } | { ok: false; error: string };
 
-function clearedFromJournal(
-  journal: SummitJournal,
-): ClearedBattle[] | undefined {
+function clearedFromJournal(journal: SummitJournal): ClearedBattle[] | undefined {
   if (!journal.cleared?.length) return undefined;
   return journal.cleared.map((battle) => ({
     lead: battle.lead,
@@ -271,8 +262,7 @@ function decodeJournalPayload(
     return fail('bad puzzle');
   }
   const lastHash =
-    journal.hashes[journal.hashes.length - 1] ??
-    journal.cleared?.at(-1)?.hashes.at(-1);
+    journal.hashes[journal.hashes.length - 1] ?? journal.cleared?.at(-1)?.hashes.at(-1);
   if (lastHash === undefined) return fail('bad hash');
   const shape = gauntletShape(content, puzzle);
   const cleared = clearedFromJournal(journal);
@@ -292,11 +282,7 @@ function decodeJournalPayload(
   };
 }
 
-function decodeR1(
-  parts: string[],
-  gameId: string,
-  content: ContentRegistry,
-): ReplayLinkResult {
+function decodeR1(parts: string[], gameId: string, content: ContentRegistry): ReplayLinkResult {
   const fail = (error: string): ReplayLinkResult => ({ ok: false, error });
   if ((parts.length !== 5 && parts.length !== 6) || parts[0] !== REPLAY_LINK_VERSION) {
     return fail('unsupported link');
@@ -357,7 +343,11 @@ export function decodeReplayLink(
     return decodeJournalPayload(body, gameId, content);
   }
 
-  if (allowPayload && token.startsWith(`${REPLAY_LINK_VERSION}.`) && token.length > MAX_REPLAY_TOKEN_LENGTH) {
+  if (
+    allowPayload &&
+    token.startsWith(`${REPLAY_LINK_VERSION}.`) &&
+    token.length > MAX_REPLAY_TOKEN_LENGTH
+  ) {
     return decodeR1(token.split('.'), gameId, content);
   }
 
@@ -365,11 +355,7 @@ export function decodeReplayLink(
   return decodeR1(token.split('.'), gameId, content);
 }
 
-function stubTurn(
-  action: Action,
-  logHash: number,
-  turn: number,
-): ClearedBattle['turns'][number] {
+function stubTurn(action: Action, logHash: number, turn: number): ClearedBattle['turns'][number] {
   return {
     action,
     logHash,

@@ -13,7 +13,13 @@ export const GROUPS = ['builds', 'caches', 'tests'];
 
 const BUILD_DIRS = new Set(['dist', '.wrangler', '.output']);
 const CACHE_DIRS = new Set(['.turbo']);
-const TEST_DIRS = new Set(['coverage', 'reports', 'test-results', 'playwright-report', 'blob-report']);
+const TEST_DIRS = new Set([
+  'coverage',
+  'reports',
+  'test-results',
+  'playwright-report',
+  'blob-report',
+]);
 const NODE_MODULE_CACHES = ['.vite', '.vitest', '.cache'];
 
 function toPosix(path) {

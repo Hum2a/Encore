@@ -195,8 +195,7 @@ const GroveFocusTree = forwardRef<
     observer.observe(view);
     return () => observer.disconnect();
   }, [applyFrame, state.guesses.length]);
-  if (!model)
-    return <p className="grove-tree__help">The tree will appear with the first clue.</p>;
+  if (!model) return <p className="grove-tree__help">The tree will appear with the first clue.</p>;
   return (
     <div className="grove-tree" role="region" aria-label="Revealed classification tree">
       <div
@@ -488,9 +487,7 @@ export function GroveBoard({
     );
     const plant = selected ?? resolvePlantName(query) ?? (exact.length === 1 ? exact[0] : null);
     if (!plant) {
-      setMessage(
-        'Choose a species from the suggestions. Some names refer to more than one plant.',
-      );
+      setMessage('Choose a species from the suggestions. Some names refer to more than one plant.');
       return;
     }
     if (playState.guesses.some((guess) => guess.plantId === plant.id)) {
@@ -501,9 +498,7 @@ export function GroveBoard({
     try {
       const witness = curatedIds.has(plant.id) ? undefined : await library.witness(plant.id);
       if (round.current !== puzzle || currentState.current !== playState) return;
-      if (
-        onMove({ type: 'guess', plantId: plant.id, ...(witness ? { witness } : {}) }) === false
-      ) {
+      if (onMove({ type: 'guess', plantId: plant.id, ...(witness ? { witness } : {}) }) === false) {
         setMessage('That guess was not accepted.');
         return;
       }
