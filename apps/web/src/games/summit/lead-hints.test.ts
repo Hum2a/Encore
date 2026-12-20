@@ -72,16 +72,13 @@ describe('same lead as last win', () => {
   });
 
   it('matches a lead species still on the six', () => {
-    const team = [
-      { species: 'Venusaur' },
-      { species: 'Charizard' },
-      { species: 'Blastoise' },
-    ];
+    const team = [{ species: 'Venusaur' }, { species: 'Charizard' }, { species: 'Blastoise' }];
     expect(matchLeadSpeciesOnTeam(team, 'Charizard')).toBe(1);
     expect(matchLeadSpeciesOnTeam(team, 'Mewtwo')).toBeNull();
-    expect(
-      sameLeadAsLastWin([entry()], 'summit-inverse', team, 'Charizard'),
-    ).toEqual({ slot: 1, species: 'Charizard' });
+    expect(sameLeadAsLastWin([entry()], 'summit-inverse', team, 'Charizard')).toEqual({
+      slot: 1,
+      species: 'Charizard',
+    });
     expect(sameLeadAsLastWin([entry()], 'summit-inverse', team, 'Mewtwo')).toBeNull();
   });
 });

@@ -32,16 +32,12 @@
   {
     "version": "0.3.2",
     "date": "2026-10-15",
-    "added": [
-      "Atlas - guess the mystery country on a heat-coloured globe (Geography category)"
-    ]
+    "added": ["Atlas - guess the mystery country on a heat-coloured globe (Geography category)"]
   },
   {
     "version": "0.3.1",
     "date": "2026-10-15",
-    "changed": [
-      "Summit Pokémon battles are public for everyone - no beta account required"
-    ]
+    "changed": ["Summit Pokémon battles are public for everyone - no beta account required"]
   },
   {
     "version": "0.3.0",

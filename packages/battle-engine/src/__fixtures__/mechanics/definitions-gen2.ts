@@ -43,10 +43,22 @@ function hit(
 }
 
 export const GEN2_MECHANICS: MechanicsDefinition[] = [
-  hit('return', 'Return', 'Snorlax', 'Blissey', 'Return hits at full power when happiness is left at its default.'),
+  hit(
+    'return',
+    'Return',
+    'Snorlax',
+    'Blissey',
+    'Return hits at full power when happiness is left at its default.',
+  ),
   hit('earthquake', 'Earthquake', 'Steelix', 'Blissey', 'Earthquake is a strong Ground hit.'),
   hit('irontail', 'Iron Tail', 'Steelix', 'Blissey', 'Iron Tail is a Steel hit. 75% accurate.'),
-  hit('shadowball', 'Shadow Ball', 'Gengar', 'Machamp', 'Shadow Ball is physical in Gen 2, because Ghost is a physical type. Normal types are immune.'),
+  hit(
+    'shadowball',
+    'Shadow Ball',
+    'Gengar',
+    'Machamp',
+    'Shadow Ball is physical in Gen 2, because Ghost is a physical type. Normal types are immune.',
+  ),
   hit('psychic', 'Psychic', 'Alakazam', 'Blissey', 'Psychic is a special hit.'),
   hit('icebeam', 'Ice Beam', 'Lapras', 'Blissey', 'Ice Beam is a special hit.'),
   hit('thunderbolt', 'Thunderbolt', 'Ampharos', 'Blissey', 'Thunderbolt is a special hit.'),
@@ -59,7 +71,13 @@ export const GEN2_MECHANICS: MechanicsDefinition[] = [
   hit('dragonbreath', 'Dragon Breath', 'Kingdra', 'Blissey', 'Dragon Breath is a Dragon hit.'),
   hit('crunch', 'Crunch', 'Tyranitar', 'Blissey', 'Crunch is a Dark hit.'),
   hit('crosschop', 'Cross Chop', 'Machamp', 'Blissey', 'Cross Chop is a Fighting hit.'),
-  hit('extremespeed', 'Extreme Speed', 'Dragonite', 'Blissey', 'Extreme Speed is a fast Normal hit.'),
+  hit(
+    'extremespeed',
+    'Extreme Speed',
+    'Dragonite',
+    'Blissey',
+    'Extreme Speed is a fast Normal hit.',
+  ),
   hit('megahorn', 'Megahorn', 'Heracross', 'Blissey', 'Megahorn is a Bug hit.'),
 
   gen2({

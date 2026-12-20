@@ -27,8 +27,7 @@ export function orderEasyBandOpeners(words: readonly string[]): string[] {
     rank.set(band[i]!, i);
   }
   return [...words].sort(
-    (a, b) =>
-      (rank.get(a) ?? Number.POSITIVE_INFINITY) - (rank.get(b) ?? Number.POSITIVE_INFINITY),
+    (a, b) => (rank.get(a) ?? Number.POSITIVE_INFINITY) - (rank.get(b) ?? Number.POSITIVE_INFINITY),
   );
 }
 

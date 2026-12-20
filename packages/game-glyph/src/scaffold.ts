@@ -2,10 +2,7 @@ import type { Difficulty, GenerateOptions, Generated, Rng } from '@encore/engine
 import { makeRng } from '@encore/engine-core';
 import { pickAnswers } from './generate.js';
 import type { HardModeViolation } from './hard-mode.js';
-import {
-  GLYPH_SCAFFOLD_GAME_ID,
-  GLYPH_SIBLING_GAME_IDS,
-} from './presets.js';
+import { GLYPH_SCAFFOLD_GAME_ID, GLYPH_SIBLING_GAME_IDS } from './presets.js';
 import {
   GENERATOR_VERSION,
   GUESS_LIST_VERSION,

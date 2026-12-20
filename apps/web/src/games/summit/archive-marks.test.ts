@@ -103,12 +103,12 @@ describe('today dashboard helpers', () => {
         lead: 0,
       }),
     ).toBe(true);
-    expect(
-      summitLeadHasProgress({ phase: 'lead', puzzle: { defaultLead: 0 }, lead: 2 }),
-    ).toBe(true);
-    expect(
-      summitLeadHasProgress({ phase: 'lead', puzzle: { defaultLead: 0 }, lead: 0 }),
-    ).toBe(false);
+    expect(summitLeadHasProgress({ phase: 'lead', puzzle: { defaultLead: 0 }, lead: 2 })).toBe(
+      true,
+    );
+    expect(summitLeadHasProgress({ phase: 'lead', puzzle: { defaultLead: 0 }, lead: 0 })).toBe(
+      false,
+    );
   });
 
   it('sorts not-yet-played before in progress and done', () => {

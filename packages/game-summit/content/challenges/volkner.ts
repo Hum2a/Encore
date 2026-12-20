@@ -5,7 +5,8 @@ export default {
   id: 'summit-volkner',
   version: 1,
   name: "Volkner's Spark",
-  blurb: 'A Gen 4 electric exhibition against Volkner: each move is physical or special on its own.',
+  blurb:
+    'A Gen 4 electric exhibition against Volkner: each move is physical or special on its own.',
   series: 'throwback',
   tint: '#f6efc4',
   ruleset: 'gen4',

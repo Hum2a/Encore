@@ -50,10 +50,26 @@ describe('draftCoverageSummary', () => {
 
   it('reports a calm line when coverage is even', () => {
     const team = [
-      mon('Swampert', ['Water', 'Ground'], [{ type: 'Water' }, { type: 'Ground' }, { type: 'Ice' }]),
-      mon('Salamence', ['Dragon', 'Flying'], [{ type: 'Dragon' }, { type: 'Flying' }, { type: 'Fire' }]),
-      mon('Metagross', ['Steel', 'Psychic'], [{ type: 'Steel' }, { type: 'Psychic' }, { type: 'Ground' }]),
-      mon('Gengar', ['Ghost', 'Poison'], [{ type: 'Ghost' }, { type: 'Poison' }, { type: 'Electric' }]),
+      mon(
+        'Swampert',
+        ['Water', 'Ground'],
+        [{ type: 'Water' }, { type: 'Ground' }, { type: 'Ice' }],
+      ),
+      mon(
+        'Salamence',
+        ['Dragon', 'Flying'],
+        [{ type: 'Dragon' }, { type: 'Flying' }, { type: 'Fire' }],
+      ),
+      mon(
+        'Metagross',
+        ['Steel', 'Psychic'],
+        [{ type: 'Steel' }, { type: 'Psychic' }, { type: 'Ground' }],
+      ),
+      mon(
+        'Gengar',
+        ['Ghost', 'Poison'],
+        [{ type: 'Ghost' }, { type: 'Poison' }, { type: 'Electric' }],
+      ),
       mon('Tyranitar', ['Rock', 'Dark'], [{ type: 'Rock' }, { type: 'Dark' }, { type: 'Fire' }]),
       mon('Milotic', ['Water'], [{ type: 'Water' }, { type: 'Ice' }, { type: 'Electric' }]),
     ];

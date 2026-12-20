@@ -17,9 +17,9 @@ npm run setup
 npm run dev
 ```
 
-| | |
-| --- | --- |
-| Web | http://localhost:5173 |
+|     |                                  |
+| --- | -------------------------------- |
+| Web | http://localhost:5173            |
 | API | http://localhost:8787/v1/healthz |
 
 ## Before you push
@@ -33,12 +33,12 @@ npm run check && npm run test:ci && npm run build
 
 ## Conventions
 
-| | |
-| --- | --- |
+|            |                                                                                                                               |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Invariants | [AGENTS.md](AGENTS.md): deterministic generators, uniqueness, game-agnostic `GameModule`, pointer input via `usePointerInput` |
-| Scripts | `<domain>:<action>` (see root `package.json`) |
-| Imports | Path aliases `@encore/…`; no deep relative imports across packages |
-| Tests | New logic needs Vitest tests; schema changes need migrations |
+| Scripts    | `<domain>:<action>` (see root `package.json`)                                                                                 |
+| Imports    | Path aliases `@encore/…`; no deep relative imports across packages                                                            |
+| Tests      | New logic needs Vitest tests; schema changes need migrations                                                                  |
 
 ## Changesets and releases
 

@@ -4,7 +4,10 @@ export const PAPER_THEME_KEY = 'encore:theme-dark';
 const DARK_CLASS = 'encore-theme-dark';
 
 /** Animated sheet swap only when motion is allowed and the View Transitions API exists. */
-export function shouldAnimatePaperTheme(reducedMotion: boolean, hasViewTransition: boolean): boolean {
+export function shouldAnimatePaperTheme(
+  reducedMotion: boolean,
+  hasViewTransition: boolean,
+): boolean {
   return !reducedMotion && hasViewTransition;
 }
 

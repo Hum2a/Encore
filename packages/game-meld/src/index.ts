@@ -10,12 +10,7 @@ export type {
   MeldTile,
   MeldTileKind,
 } from './types.js';
-export {
-  GENERATOR_VERSION,
-  MELD_SHAPES,
-  MIN_DECODE_VERSION,
-  shapeForDifficulty,
-} from './types.js';
+export { GENERATOR_VERSION, MELD_SHAPES, MIN_DECODE_VERSION, shapeForDifficulty } from './types.js';
 export {
   addTile,
   applyMergeCells,

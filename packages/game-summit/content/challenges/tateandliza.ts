@@ -4,8 +4,9 @@ import type { ChallengeSource } from '../../src/registry/schemas.js';
 export default {
   id: 'summit-tateandliza',
   version: 1,
-  name: "Twin Calm",
-  blurb: 'A Gen 3 psychic exhibition against Tate and Liza: abilities, items, and split special stats.',
+  name: 'Twin Calm',
+  blurb:
+    'A Gen 3 psychic exhibition against Tate and Liza: abilities, items, and split special stats.',
   series: 'throwback',
   tint: '#e6d8f0',
   ruleset: 'gen3',

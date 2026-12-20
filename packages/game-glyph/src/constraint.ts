@@ -1,10 +1,7 @@
 import type { GenerateOptions, Generated, Rng } from '@encore/engine-core';
 import { makeRng } from '@encore/engine-core';
 import { pickAnswers } from './generate.js';
-import {
-  GLYPH_CONSTRAINT_GAME_ID,
-  GLYPH_SIBLING_GAME_IDS,
-} from './presets.js';
+import { GLYPH_CONSTRAINT_GAME_ID, GLYPH_SIBLING_GAME_IDS } from './presets.js';
 import {
   GENERATOR_VERSION,
   GUESS_LIST_VERSION,
@@ -95,7 +92,10 @@ export function trueConstraintsForAnswer(answer: string): GlyphConstraint[] {
 }
 
 /** Seeded Fisher-Yates order of constraints (fair-day deterministic). */
-export function orderConstraints(rng: Rng, constraints: readonly GlyphConstraint[]): GlyphConstraint[] {
+export function orderConstraints(
+  rng: Rng,
+  constraints: readonly GlyphConstraint[],
+): GlyphConstraint[] {
   return rng.shuffle([...constraints]);
 }
 
@@ -142,10 +142,7 @@ export function constraintCodes(constraints: readonly GlyphConstraint[]): string
   return constraints.map((c) => c.id).join('+');
 }
 
-export function parseConstraintCodes(
-  codes: string,
-  answer: string,
-): GlyphConstraint[] | null {
+export function parseConstraintCodes(codes: string, answer: string): GlyphConstraint[] | null {
   if (!codes) return [];
   const byId = new Map(trueConstraintsForAnswer(answer).map((c) => [c.id, c]));
   const out: GlyphConstraint[] = [];

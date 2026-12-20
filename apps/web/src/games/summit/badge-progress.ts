@@ -1,8 +1,4 @@
-import {
-  SUMMIT_BADGES,
-  summitTrainerIds,
-  type BadgeId,
-} from '@encore/game-summit';
+import { SUMMIT_BADGES, summitTrainerIds, type BadgeId } from '@encore/game-summit';
 
 /** First badge in catalogue order that is not earned yet. */
 export function nextUnearnedBadge(earned: ReadonlySet<BadgeId>) {

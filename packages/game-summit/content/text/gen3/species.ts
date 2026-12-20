@@ -122,5 +122,6 @@ export default {
   girafarig: 'Normal/Psychic. Inner Focus Calm Mind attacker with Thunderbolt.',
   stantler: 'Normal. Intimidates and Hypnosis opens a physical path.',
   sudowoodo: 'Rock. Sturdy wall that Explodes on the way out.',
-  ninetales: 'Fire. Flash Fire turns a Fire hit into a boost, then it strikes back with Flamethrower.',
+  ninetales:
+    'Fire. Flash Fire turns a Fire hit into a boost, then it strikes back with Flamethrower.',
 } satisfies TextTable;

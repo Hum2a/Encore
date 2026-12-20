@@ -29,24 +29,24 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 
 ## Suggested waves
 
-| Wave | Item ids | Why |
-| ---- | -------- | --- |
-| 1 Quick wins | U04, U05, U01, U06, U09, S01 | High feel, low risk |
-| 2 Multi-board | U02, U03, U08, D03 | Density, keyboard, chemistry |
-| 3 Learning + dailies | P01, U07, D01, D02 | Post-mortem, tutorial, themes |
-| 4 Meta + drills | M03, M02, M01, P02 | Home ladder, stats, passport |
-| 5 Shell + siblings | M04, G01, G02 (+ D04 close-out) | Scaffold, Constraint |
+| Wave                 | Item ids                        | Why                           |
+| -------------------- | ------------------------------- | ----------------------------- |
+| 1 Quick wins         | U04, U05, U01, U06, U09, S01    | High feel, low risk           |
+| 2 Multi-board        | U02, U03, U08, D03              | Density, keyboard, chemistry  |
+| 3 Learning + dailies | P01, U07, D01, D02              | Post-mortem, tutorial, themes |
+| 4 Meta + drills      | M03, M02, M01, P02              | Home ladder, stats, passport  |
+| 5 Shell + siblings   | M04, G01, G02 (+ D04 close-out) | Scaffold, Constraint          |
 
 ## Non-goals (do not file as QoL)
 
-| Idea | Why not |
-| ---- | ------- |
-| 9+ board presets | Octo is already a density cliff |
-| Cloning viral `*dle` mechanics under Glyph | Own genre; ADR 0003 / 0020 |
-| Mid-run hard-mode toggle | Prefs apply on fresh puzzle / Reset only |
-| Undo of submitted rows | Finite lose + streak story |
-| Server-secret answers | Same accepted inspectability as Kinship/Summit |
-| Trademark greens/yellows / emoji-heavy chrome | Encore tokens + assistive patterns |
+| Idea                                          | Why not                                        |
+| --------------------------------------------- | ---------------------------------------------- |
+| 9+ board presets                              | Octo is already a density cliff                |
+| Cloning viral `*dle` mechanics under Glyph    | Own genre; ADR 0003 / 0020                     |
+| Mid-run hard-mode toggle                      | Prefs apply on fresh puzzle / Reset only       |
+| Undo of submitted rows                        | Finite lose + streak story                     |
+| Server-secret answers                         | Same accepted inspectability as Kinship/Summit |
+| Trademark greens/yellows / emoji-heavy chrome | Encore tokens + assistive patterns             |
 
 ---
 
@@ -54,56 +54,56 @@ Size: `S` (hours), `M` (about a day), `L` (multi-day / design needed).
 
 ### Board UX
 
-| Id | Item | Size | Status | Notes |
-| ---- | ---- | ---- | ------ | ----- |
-| U01 | Cold-board cue (fewest greens / most unknown) | S | DONE | Multi-board only; `glyph-grid--cold` |
-| U02 | Keyboard conflict states when marks disagree across boards | M | DONE | `keyboardKeyStates` + `.glyph-key--conflict` |
-| U03 | Compact Hex/Octo layout (2xN / scroll-snap, density fix) | M | DONE | `.glyph-boards--6/7/8` 2xN + scroll-snap |
-| U04 | Hard-mode draft ghost (required letters as faint slots) | S | DONE | Faint correct-slot ghosts + unmet present cue |
-| U05 | Hard-mode reject coaching with specific letter/slot copy | S | DONE | `glyph-copy.ts` + `findHardModeViolation` |
-| U06 | Live-region: board N solved / K remain | S | DONE | Existing `.glyph-live` polite region |
-| U07 | First-run Duo tutorial (one teach moment) | M | DONE | Pref dismiss `encore:glyph-duo-tutorial` |
-| U08 | Pin/focus one unsolved board on Hex+ | M | DONE | Click/tap pin; prefs via `encore:glyph-pin-board` |
-| U09 | Result narrative: which board was the killer | S | DONE | `glyphKillerNarrative` via `resultProps.narrative` |
+| Id  | Item                                                       | Size | Status | Notes                                              |
+| --- | ---------------------------------------------------------- | ---- | ------ | -------------------------------------------------- |
+| U01 | Cold-board cue (fewest greens / most unknown)              | S    | DONE   | Multi-board only; `glyph-grid--cold`               |
+| U02 | Keyboard conflict states when marks disagree across boards | M    | DONE   | `keyboardKeyStates` + `.glyph-key--conflict`       |
+| U03 | Compact Hex/Octo layout (2xN / scroll-snap, density fix)   | M    | DONE   | `.glyph-boards--6/7/8` 2xN + scroll-snap           |
+| U04 | Hard-mode draft ghost (required letters as faint slots)    | S    | DONE   | Faint correct-slot ghosts + unmet present cue      |
+| U05 | Hard-mode reject coaching with specific letter/slot copy   | S    | DONE   | `glyph-copy.ts` + `findHardModeViolation`          |
+| U06 | Live-region: board N solved / K remain                     | S    | DONE   | Existing `.glyph-live` polite region               |
+| U07 | First-run Duo tutorial (one teach moment)                  | M    | DONE   | Pref dismiss `encore:glyph-duo-tutorial`           |
+| U08 | Pin/focus one unsolved board on Hex+                       | M    | DONE   | Click/tap pin; prefs via `encore:glyph-pin-board`  |
+| U09 | Result narrative: which board was the killer               | S    | DONE   | `glyphKillerNarrative` via `resultProps.narrative` |
 
 ### Share
 
-| Id | Item | Size | Status | Notes |
-| ---- | ---- | ---- | ------ | ----- |
-| S01 | Solve-order line in share text | S | DONE | `share.ts` + adapter; loss lists solved boards only |
+| Id  | Item                           | Size | Status | Notes                                               |
+| --- | ------------------------------ | ---- | ------ | --------------------------------------------------- |
+| S01 | Solve-order line in share text | S    | DONE   | `share.ts` + adapter; loss lists solved boards only |
 
 ### Dailies / generation
 
-| Id | Item | Size | Status | Notes |
-| ---- | ---- | ---- | ------ | ----- |
-| D01 | Linked-answer daily mode (shared letter or staff-linked set) | M | DONE | Overrides + optional helper |
-| D02 | Surface override `note` / light theme label in admin + optional player eyebrow | S | DONE | Piggyback `note` first |
-| D03 | Multi-board answer chemistry (prefer complementary letter coverage) | M | DONE | `answer-chemistry.ts`; GENERATOR_VERSION 4 |
-| D04 | Easy-band opener friendliness pass | S | DONE | `orderEasyBandOpeners` after pick; GENERATOR_VERSION 5 |
+| Id  | Item                                                                           | Size | Status | Notes                                                  |
+| --- | ------------------------------------------------------------------------------ | ---- | ------ | ------------------------------------------------------ |
+| D01 | Linked-answer daily mode (shared letter or staff-linked set)                   | M    | DONE   | Overrides + optional helper                            |
+| D02 | Surface override `note` / light theme label in admin + optional player eyebrow | S    | DONE   | Piggyback `note` first                                 |
+| D03 | Multi-board answer chemistry (prefer complementary letter coverage)            | M    | DONE   | `answer-chemistry.ts`; GENERATOR_VERSION 4             |
+| D04 | Easy-band opener friendliness pass                                             | S    | DONE   | `orderEasyBandOpeners` after pick; GENERATOR_VERSION 5 |
 
 ### Practice / learning
 
-| Id | Item | Size | Status | Notes |
-| ---- | ---- | ---- | ------ | ----- |
-| P01 | Post-mortem: remaining candidates after loss (and optional practice) | M | DONE | `remainingCandidates` + VictorySheet details; no mid-run spoilers |
-| P02 | Practice drills (greens-in-3, hard-only, keyboard-only) | M | DONE | `drills.ts` + picker; practice `?drill=`; no streaks |
+| Id  | Item                                                                 | Size | Status | Notes                                                             |
+| --- | -------------------------------------------------------------------- | ---- | ------ | ----------------------------------------------------------------- |
+| P01 | Post-mortem: remaining candidates after loss (and optional practice) | M    | DONE   | `remainingCandidates` + VictorySheet details; no mid-run spoilers |
+| P02 | Practice drills (greens-in-3, hard-only, keyboard-only)              | M    | DONE   | `drills.ts` + picker; practice `?drill=`; no streaks              |
 
 ### Meta / home
 
-| Id | Item | Size | Status | Notes |
-| ---- | ---- | ---- | ------ | ----- |
-| M01 | Letter-guess family passport (Duo…Octo clears in a window) | M | DONE | Client LS `encore:glyph-passport` + IDB reconcile; `home-glyph-passport.tsx` |
-| M02 | Guess-efficiency stats (guesses vs par per preset) | M | DONE | `guess-efficiency.ts` par=`boardCount+3`; VictorySheet `efficiencyCaption` |
-| M03 | Home Wordle-tab ladder + today's recommended | S | DONE | Ladder strip + cue; next uncleared or Duo |
-| M04 | Shared letter-guess chrome extraction for siblings | L | DONE | `games/letter-guess/*`; GlyphBoard thin wrapper; `glyph-*` CSS |
+| Id  | Item                                                       | Size | Status | Notes                                                                        |
+| --- | ---------------------------------------------------------- | ---- | ------ | ---------------------------------------------------------------------------- |
+| M01 | Letter-guess family passport (Duo…Octo clears in a window) | M    | DONE   | Client LS `encore:glyph-passport` + IDB reconcile; `home-glyph-passport.tsx` |
+| M02 | Guess-efficiency stats (guesses vs par per preset)         | M    | DONE   | `guess-efficiency.ts` par=`boardCount+3`; VictorySheet `efficiencyCaption`   |
+| M03 | Home Wordle-tab ladder + today's recommended               | S    | DONE   | Ladder strip + cue; next uncleared or Duo                                    |
+| M04 | Shared letter-guess chrome extraction for siblings         | L    | DONE   | `games/letter-guess/*`; GlyphBoard thin wrapper; `glyph-*` CSS               |
 
 ### Sibling games
 
-| Id | Item | Size | Status | Notes |
-| ---- | ---- | ---- | ------ | ----- |
-| G01 | Scaffold - seeded revealed letter(s), tighter guess budget | L | DONE | `glyph-scaffold`; beta + `catalog.glyph`; maxGuesses 5 |
-| G02 | Constraint - misses also reveal a true constraint | L | DONE | Own `gameId` `glyph-constraint`; beta (`catalog.glyph`) until owner live |
-| D04 | Easy-band opener friendliness pass | S | DONE | `orderEasyBandOpeners` after pick; GENERATOR_VERSION 5 |
+| Id  | Item                                                       | Size | Status | Notes                                                                    |
+| --- | ---------------------------------------------------------- | ---- | ------ | ------------------------------------------------------------------------ |
+| G01 | Scaffold - seeded revealed letter(s), tighter guess budget | L    | DONE   | `glyph-scaffold`; beta + `catalog.glyph`; maxGuesses 5                   |
+| G02 | Constraint - misses also reveal a true constraint          | L    | DONE   | Own `gameId` `glyph-constraint`; beta (`catalog.glyph`) until owner live |
+| D04 | Easy-band opener friendliness pass                         | S    | DONE   | `orderEasyBandOpeners` after pick; GENERATOR_VERSION 5                   |
 
 ---
 

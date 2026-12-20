@@ -91,20 +91,20 @@ Pins are exact: `karen@1`, `indigo-plateau@1`, `gen3-expanded@3`. The trainer, p
 
 `teamSize` must equal the strategy size.
 
-| Strategy | Shape |
-| --- | --- |
-| `random-n` | `{ kind: 'random-n', n: 6 }` |
-| `role-balanced` | `{ kind: 'role-balanced', n: 6 }` |
-| `themed` | `{ kind: 'themed', n: 6, theme: { kind: 'type', type: 'Water' } }` or `generation` / `tag` |
-| `draft` | `{ kind: 'draft', offer: 12, pick: 6 }` and `teamSize: 6` |
-| `fixed` | `{ kind: 'fixed', setIds: ['gyarados', ...] }` ids that exist in that pool version |
+| Strategy        | Shape                                                                                      |
+| --------------- | ------------------------------------------------------------------------------------------ |
+| `random-n`      | `{ kind: 'random-n', n: 6 }`                                                               |
+| `role-balanced` | `{ kind: 'role-balanced', n: 6 }`                                                          |
+| `themed`        | `{ kind: 'themed', n: 6, theme: { kind: 'type', type: 'Water' } }` or `generation` / `tag` |
+| `draft`         | `{ kind: 'draft', offer: 12, pick: 6 }` and `teamSize: 6`                                  |
+| `fixed`         | `{ kind: 'fixed', setIds: ['gyarados', ...] }` ids that exist in that pool version         |
 
-| Schedule | Shape |
-| --- | --- |
-| Every UTC day from a date | `{ kind: 'daily', from: 'YYYY-MM-DD' }` |
-| Some weekdays (0 is Sunday) | `{ kind: 'weekly', from, weekdays: [6, 0] }` |
-| A block in a rotation | `{ kind: 'rotation', from, days: 7, slot: 0, of: 4 }` with `slot < of` |
-| Only listed dates | `{ kind: 'dates', dates: ['YYYY-MM-DD'] }` |
+| Schedule                    | Shape                                                                  |
+| --------------------------- | ---------------------------------------------------------------------- |
+| Every UTC day from a date   | `{ kind: 'daily', from: 'YYYY-MM-DD' }`                                |
+| Some weekdays (0 is Sunday) | `{ kind: 'weekly', from, weekdays: [6, 0] }`                           |
+| A block in a rotation       | `{ kind: 'rotation', from, days: 7, slot: 0, of: 4 }` with `slot < of` |
+| Only listed dates           | `{ kind: 'dates', dates: ['YYYY-MM-DD'] }`                             |
 
 `from` is the first UTC day this version is live. A later version of the same id needs a later `from`. Old archive dates keep the older file. Do not edit a challenge file whose version is already frozen. Add `content/challenges/<name>-v<N>.ts` with the same `id` and the next `version`.
 

@@ -15,12 +15,10 @@ describe('glyphRejectCopy', () => {
       'Hard mode: keep C in slot 1',
     );
     expect(glyphHardModeCoach({ kind: 'present', letter: 'A' })).toBe('Hard mode: reuse A');
-    expect(
-      glyphRejectCopy('hard', 5, { kind: 'correct', letter: 'C', slot: 1 }),
-    ).toBe('Hard mode: keep C in slot 1');
-    expect(glyphRejectCopy('hard', 5, { kind: 'present', letter: 'A' })).toBe(
-      'Hard mode: reuse A',
+    expect(glyphRejectCopy('hard', 5, { kind: 'correct', letter: 'C', slot: 1 })).toBe(
+      'Hard mode: keep C in slot 1',
     );
+    expect(glyphRejectCopy('hard', 5, { kind: 'present', letter: 'A' })).toBe('Hard mode: reuse A');
   });
 });
 

@@ -41,8 +41,7 @@ export function guessEfficiency(input: {
   const maxGuesses = Math.max(guessesUsed, Math.floor(input.maxGuesses));
   const par = parGuesses(boardCount);
   const delta = guessesUsed - par;
-  const label: GuessEfficiencyLabel =
-    delta < 0 ? 'Under par' : delta === 0 ? 'At par' : 'Over par';
+  const label: GuessEfficiencyLabel = delta < 0 ? 'Under par' : delta === 0 ? 'At par' : 'Over par';
   return {
     guessesUsed,
     par,

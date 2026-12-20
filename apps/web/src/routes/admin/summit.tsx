@@ -410,49 +410,49 @@ export function AdminSummit() {
         ) : (
           <>
             <p className="admin-count">{issues.length} issues</p>
-          <ul className="admin-feed">
-            {issues.map((issue) => (
-              <li key={issue.playId}>
-                <div className="admin-feed__item">
-                  <div className="admin-feed__main">
-                    <p className="admin-feed__title">
-                      {issue.userId ? (
-                        <Link className="encore-focus-ring" to={`/admin/users/${issue.userId}`}>
-                          {issue.displayName || issue.userId}
-                        </Link>
-                      ) : (
-                        'Guest'
-                      )}
-                    </p>
-                    <p className="admin-feed__meta">
-                      <span>{issue.date}</span>
-                      <span className="admin-feed__meta-sep" aria-hidden>
-                        ·
-                      </span>
-                      <span>
-                        {issue.gameId} ({issue.difficulty})
-                      </span>
-                      <span className="admin-feed__meta-sep" aria-hidden>
-                        ·
-                      </span>
-                      <span>{issue.score} pts</span>
-                      <span className="admin-feed__meta-sep" aria-hidden>
-                        ·
-                      </span>
-                      <span title={issue.note ?? undefined}>
-                        {issue.status}
-                        {issue.note ? `: ${issue.note}` : ''}
-                      </span>
-                      <span className="admin-feed__meta-sep" aria-hidden>
-                        ·
-                      </span>
-                      <span>{issue.hidden ? 'Hidden' : 'Shown'}</span>
-                    </p>
+            <ul className="admin-feed">
+              {issues.map((issue) => (
+                <li key={issue.playId}>
+                  <div className="admin-feed__item">
+                    <div className="admin-feed__main">
+                      <p className="admin-feed__title">
+                        {issue.userId ? (
+                          <Link className="encore-focus-ring" to={`/admin/users/${issue.userId}`}>
+                            {issue.displayName || issue.userId}
+                          </Link>
+                        ) : (
+                          'Guest'
+                        )}
+                      </p>
+                      <p className="admin-feed__meta">
+                        <span>{issue.date}</span>
+                        <span className="admin-feed__meta-sep" aria-hidden>
+                          ·
+                        </span>
+                        <span>
+                          {issue.gameId} ({issue.difficulty})
+                        </span>
+                        <span className="admin-feed__meta-sep" aria-hidden>
+                          ·
+                        </span>
+                        <span>{issue.score} pts</span>
+                        <span className="admin-feed__meta-sep" aria-hidden>
+                          ·
+                        </span>
+                        <span title={issue.note ?? undefined}>
+                          {issue.status}
+                          {issue.note ? `: ${issue.note}` : ''}
+                        </span>
+                        <span className="admin-feed__meta-sep" aria-hidden>
+                          ·
+                        </span>
+                        <span>{issue.hidden ? 'Hidden' : 'Shown'}</span>
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </li>
-            ))}
-          </ul>
+                </li>
+              ))}
+            </ul>
           </>
         )
       ) : null}
@@ -460,95 +460,95 @@ export function AdminSummit() {
       {editing
         ? createPortal(
             <div className="encore-sheet-backdrop" role="presentation">
-          <div
-            className="encore-sheet admin-glyph__sheet"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="summit-override-title"
-          >
-            <h2 id="summit-override-title">Override Summit {editing.date}</h2>
-            <p className="admin-shell__muted">
-              Generated (#{editing.attempt}): {editing.team.join(', ')}
-            </p>
-            <fieldset className="admin-summit__source">
-              <legend>Replacement</legend>
-              <label className="admin-glyph__check">
-                <input
-                  type="radio"
-                  name="summit-source"
-                  checked={source === 'attempt'}
-                  onChange={() => setSource('attempt')}
-                />
-                Another fair-day candidate
-              </label>
-              <label className="admin-glyph__check">
-                <input
-                  type="radio"
-                  name="summit-source"
-                  checked={source === 'encoded'}
-                  onChange={() => setSource('encoded')}
-                />
-                Paste an encoded puzzle
-              </label>
-            </fieldset>
-            {source === 'attempt' ? (
-              <label className="admin-glyph__field">
-                Candidate (0-31)
-                <input
-                  type="number"
-                  min={0}
-                  max={31}
-                  value={attempt}
-                  onChange={(e) => setAttempt(e.target.value)}
-                />
-              </label>
-            ) : (
-              <label className="admin-glyph__field">
-                Encoded puzzle
-                <textarea
-                  value={encoded}
-                  onChange={(e) => setEncoded(e.target.value)}
-                  rows={3}
-                  spellCheck={false}
-                />
-              </label>
-            )}
-            <label className="admin-glyph__field">
-              Note
-              <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} />
-            </label>
-            <p className="admin-shell__muted">
-              The server rejects puzzles for another content version or that fail the fair-day
-              checks.
-            </p>
-            <div className="encore-sheet__actions">
-              <button
-                type="button"
-                className="encore-sheet__btn encore-focus-ring"
-                disabled={busy}
-                onClick={save}
+              <div
+                className="encore-sheet admin-glyph__sheet"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="summit-override-title"
               >
-                Save override
-              </button>
-              {editing.override ? (
-                <button
-                  type="button"
-                  className="encore-sheet__btn encore-focus-ring"
-                  disabled={busy}
-                  onClick={clear}
-                >
-                  Clear override
-                </button>
-              ) : null}
-              <button
-                type="button"
-                className="encore-sheet__btn encore-focus-ring"
-                onClick={() => setEditing(null)}
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
+                <h2 id="summit-override-title">Override Summit {editing.date}</h2>
+                <p className="admin-shell__muted">
+                  Generated (#{editing.attempt}): {editing.team.join(', ')}
+                </p>
+                <fieldset className="admin-summit__source">
+                  <legend>Replacement</legend>
+                  <label className="admin-glyph__check">
+                    <input
+                      type="radio"
+                      name="summit-source"
+                      checked={source === 'attempt'}
+                      onChange={() => setSource('attempt')}
+                    />
+                    Another fair-day candidate
+                  </label>
+                  <label className="admin-glyph__check">
+                    <input
+                      type="radio"
+                      name="summit-source"
+                      checked={source === 'encoded'}
+                      onChange={() => setSource('encoded')}
+                    />
+                    Paste an encoded puzzle
+                  </label>
+                </fieldset>
+                {source === 'attempt' ? (
+                  <label className="admin-glyph__field">
+                    Candidate (0-31)
+                    <input
+                      type="number"
+                      min={0}
+                      max={31}
+                      value={attempt}
+                      onChange={(e) => setAttempt(e.target.value)}
+                    />
+                  </label>
+                ) : (
+                  <label className="admin-glyph__field">
+                    Encoded puzzle
+                    <textarea
+                      value={encoded}
+                      onChange={(e) => setEncoded(e.target.value)}
+                      rows={3}
+                      spellCheck={false}
+                    />
+                  </label>
+                )}
+                <label className="admin-glyph__field">
+                  Note
+                  <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} />
+                </label>
+                <p className="admin-shell__muted">
+                  The server rejects puzzles for another content version or that fail the fair-day
+                  checks.
+                </p>
+                <div className="encore-sheet__actions">
+                  <button
+                    type="button"
+                    className="encore-sheet__btn encore-focus-ring"
+                    disabled={busy}
+                    onClick={save}
+                  >
+                    Save override
+                  </button>
+                  {editing.override ? (
+                    <button
+                      type="button"
+                      className="encore-sheet__btn encore-focus-ring"
+                      disabled={busy}
+                      onClick={clear}
+                    >
+                      Clear override
+                    </button>
+                  ) : null}
+                  <button
+                    type="button"
+                    className="encore-sheet__btn encore-focus-ring"
+                    onClick={() => setEditing(null)}
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
             </div>,
             document.body,
           )

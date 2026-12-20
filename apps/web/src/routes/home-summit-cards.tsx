@@ -112,9 +112,7 @@ export function SummitBattleCards({
                     <span
                       className={`home-battle-card__today-mark home-battle-card__today-mark--${mark.status}`}
                       aria-label={
-                        mark.status === 'unfinished'
-                          ? 'In progress today'
-                          : `${mark.status} today`
+                        mark.status === 'unfinished' ? 'In progress today' : `${mark.status} today`
                       }
                     >
                       {ARCHIVE_MARK_SHORT[mark.status]}

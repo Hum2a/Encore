@@ -131,7 +131,11 @@ export function SummitReplayPage({ game, token }: { game: string; token: string 
           placeholder="R1.… or J1.…"
         />
         <div className="summit-replay-load__actions">
-          <button type="submit" className="summit-button encore-focus-ring" disabled={!paste.trim()}>
+          <button
+            type="submit"
+            className="summit-button encore-focus-ring"
+            disabled={!paste.trim()}
+          >
             Open replay
           </button>
           <label className="summit-button summit-button--quiet encore-focus-ring summit-replay-load__file">

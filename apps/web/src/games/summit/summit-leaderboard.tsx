@@ -287,7 +287,10 @@ function SummitLeaderboardInner({ game }: { game: string }) {
       {loading ? (
         <p role="status">Loading the board…</p>
       ) : entries.length === 0 && scope === 'friends' ? (
-        <section className="summit-delight-friends-empty" aria-labelledby="summit-friends-empty-title">
+        <section
+          className="summit-delight-friends-empty"
+          aria-labelledby="summit-friends-empty-title"
+        >
           <h2 id="summit-friends-empty-title" className="summit-delight-friends-empty__title">
             No friends on this board yet
           </h2>

@@ -163,11 +163,7 @@ export function rulesetLegalityHint(ruleset: string, extra: readonly string[] = 
 }
 
 /** Next official days on or after `from` (skips `from` itself when it is official). */
-export function upcomingChallengeDays(
-  challengeId: string,
-  from: string,
-  count = 3,
-): string[] {
+export function upcomingChallengeDays(challengeId: string, from: string, count = 3): string[] {
   const out: string[] = [];
   let cursor = from;
   while (out.length < count) {

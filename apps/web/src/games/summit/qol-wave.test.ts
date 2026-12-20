@@ -13,7 +13,9 @@ import {
   quadWeaknessWarning,
   resistSummary,
   sandboxTeamTotals,
+  isShinyWeek,
   seasonalHubClass,
+  seasonalHubClasses,
   sharedQuadWeaknesses,
   sortSwitchParty,
   speedCalloutCopy,
@@ -157,5 +159,19 @@ describe('wrap, sting, lock, totals', () => {
       lastFoeMoveName(['You used Tackle!', "Red's Snorlax used Body Slam!"], ['Snorlax']),
     ).toBe('Body Slam');
     expect(seasonalHubClass(10)).toBe('summit-hub--season-autumn');
+  });
+
+  it('marks shiny week as the first seven UTC days of Mar/Jun/Sep/Dec', () => {
+    for (const month of [3, 6, 9, 12]) {
+      expect(isShinyWeek(month, 1)).toBe(true);
+      expect(isShinyWeek(month, 7)).toBe(true);
+      expect(isShinyWeek(month, 8)).toBe(false);
+    }
+    for (const month of [1, 2, 4, 5, 7, 8, 10, 11]) {
+      expect(isShinyWeek(month, 1)).toBe(false);
+    }
+    expect(seasonalHubClasses(12, 3)).toBe('summit-hub--season-winter summit-hub--shiny-week');
+    expect(seasonalHubClasses(12, 14)).toBe('summit-hub--season-winter');
+    expect(seasonalHubClasses(4, 3)).toBe('summit-hub--season-spring');
   });
 });

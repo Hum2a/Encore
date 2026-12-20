@@ -22,3 +22,12 @@ apps/web/public/summit/
 apps/web/src/games/summit/dev/ui-fixtures.json
 packages/game-summit/content/trainers/_drafts/
 docs/summit/balance/
+
+# Generated data, written by scripts. Formatting would bloat it or be undone on regeneration.
+# Atlas: build-atlas-data.mjs writes these minified on purpose (the topology is served to browsers),
+# and _countries-*.json are its vendored Natural Earth inputs.
+apps/web/public/atlas/
+packages/game-atlas/src/data/*-v*.json
+packages/game-atlas/scripts/_countries-*.json
+# Grove: versioned taxonomy snapshots from scripts/grove-taxonomy.mjs.
+packages/game-grove/src/taxonomy-v*.json

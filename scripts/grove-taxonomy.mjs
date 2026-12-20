@@ -19,7 +19,11 @@ for (let start = 0; start < rows.length; start += 5) {
         const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
         if (!response.ok) throw new Error(`GBIF ${response.status} for ${scientificName}`);
         let match = await response.json();
-        if (match.matchType !== 'EXACT' || match.rank !== 'SPECIES' || match.kingdom !== 'Plantae') {
+        if (
+          match.matchType !== 'EXACT' ||
+          match.rank !== 'SPECIES' ||
+          match.kingdom !== 'Plantae'
+        ) {
           throw new Error(`Review ${scientificName}: ${JSON.stringify(match)}`);
         }
         if (match.acceptedUsageKey) {
