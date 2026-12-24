@@ -21,7 +21,9 @@ try {
 
 let log;
 try {
-  log = execSync(`git log ${range} --pretty=format:%s`, {
+  // Skip merge commits: pull_request checkouts include GitHub's synthetic
+  // "Merge <sha> into <sha>" commit, which is not a Conventional Commit.
+  log = execSync(`git log ${range} --no-merges --pretty=format:%s`, {
     encoding: 'utf8',
     cwd: fromRoot(),
   }).trim();

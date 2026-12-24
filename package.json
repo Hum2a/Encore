@@ -131,7 +131,7 @@
     "release:board": "node scripts/release-board.mjs",
     "release:board:approve": "node scripts/release-board.mjs --approve",
     "docs:api": "typedoc",
-    "test:scripts": "node scripts/env-merge.test.mjs && node scripts/keys-rotate.test.mjs && node scripts/housekeep.test.mjs",
+    "test:scripts": "node scripts/env-merge.test.mjs && node scripts/keys-rotate.test.mjs && node scripts/housekeep.test.mjs && node scripts/conventional-commits-check.test.mjs",
     "smoke:auth:email": "node scripts/smoke-auth-email.mjs",
     "auth:grant-role": "node scripts/auth-grant-role.mjs",
     "auth:grant-beta": "node scripts/auth-beta-env.mjs grant local",
