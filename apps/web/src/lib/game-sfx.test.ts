@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   playBattleSfx,
   playGameSfx,
+  releaseBattleMusic,
   resetGameSfxForTests,
   syncBattleMusic,
   unlockGameSfx,
@@ -143,5 +144,49 @@ describe('game-sfx', () => {
     syncBattleMusic({ enabled: false, volume: 1, active: true });
     await flush();
     expect(sources[1]!.stop).toHaveBeenCalled();
+  });
+
+  it('clamps music volume, mutes silently at 0, and resets the loop offset on release', async () => {
+    const { ctx, sources, gains } = installAudio();
+    unlockGameSfx();
+    syncBattleMusic({ enabled: true, volume: 2, active: true });
+    await flush();
+    expect(sources).toHaveLength(1);
+    expect(gains[0]!.gain.value).toBeCloseTo(0.15);
+
+    syncBattleMusic({ enabled: true, volume: 0, active: true });
+    await flush();
+    expect(gains[0]!.gain.value).toBe(0);
+    expect(sources[0]!.stop).not.toHaveBeenCalled();
+
+    ctx.currentTime = 25;
+    releaseBattleMusic();
+    expect(sources[0]!.stop).toHaveBeenCalled();
+    syncBattleMusic({ enabled: true, volume: 0.5, active: true });
+    await flush();
+    expect(sources[1]!.start).toHaveBeenCalledWith(0, 0);
+    expect(gains[1]!.gain.value).toBeCloseTo(0.075);
+  });
+
+  it('stays silent when the bundled track is missing, then retries when available', async () => {
+    const { sources } = installAudio();
+    const fetchMock = vi.mocked(fetch);
+    fetchMock.mockResolvedValue({
+      ok: false,
+      arrayBuffer: async () => new ArrayBuffer(0),
+    } as Response);
+    unlockGameSfx();
+    syncBattleMusic({ enabled: true, volume: 1, active: true });
+    await flush();
+    expect(sources).toHaveLength(0);
+
+    fetchMock.mockResolvedValue({
+      ok: true,
+      arrayBuffer: async () => new ArrayBuffer(8),
+    } as Response);
+    syncBattleMusic({ enabled: true, volume: 1, active: true });
+    await flush();
+    expect(sources).toHaveLength(1);
+    expect(sources[0]!.start).toHaveBeenCalledWith(0, 0);
   });
 });
