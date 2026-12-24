@@ -4,7 +4,7 @@ Phase P6 of the [build plan](../summit-build-plan.md#17-phases-and-checklist). S
 
 ## 1. Before deploying
 
-- [ ] `npm run db:migrate:staging` (adds `0016_summit_battle.sql` and re-applies `policies.sql`), then `npm run test:rls`.
+- [ ] Confirm the staging migration journal first. The forum note records migrations through 0019 applied on 2026-10-15; this repo also contains `0020_summit_pool_drafts.sql` and `0021_feedback.sql`. When Humza says go, run `npm run db:migrate:staging` (applies pending migrations and re-applies `policies.sql`), then `npm run test:rls`.
 - [ ] Release gates green: `npm run check`, `npm run test:ci`, `npm run build`, `rules:check`, `ignore:check`, `version:sync --check` (pre-existing failures are listed in the build plan's S7-S10 notes).
 - [ ] `npm run summit:balance -- --start <today> --days 90 --battles 40 --check` passes, and the daily index covers at least the next 90 days (`docs/summit/balance/daily-index.md`).
 - [ ] `npx playwright test e2e/summit-determinism.spec.ts` passes in Chromium, Firefox and WebKit.
