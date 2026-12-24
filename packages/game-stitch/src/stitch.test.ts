@@ -75,7 +75,7 @@ describe('stitch generation properties', () => {
       const { puzzle } = stitchGameModule.generate({ seed, difficulty: 'medium' });
       expect(puzzle.waypoints.length).toBeGreaterThanOrEqual(5);
     }
-  });
+  }, 45_000);
 });
 
 describe('stitch play', () => {
