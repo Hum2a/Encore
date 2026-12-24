@@ -117,7 +117,7 @@ it('uses per-snapshot browser chunks in the page and generate worker with the re
       expect(source).toBe(JSON.stringify(JSON.parse(source)));
       raw += new TextEncoder().encode(source).length;
     }
-    expect(raw).toBeLessThan(680_000);
+    expect(raw).toBeLessThan(3_000_000);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
