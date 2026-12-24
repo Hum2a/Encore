@@ -268,7 +268,7 @@ function checkCommitMessages() {
       stdio: ['ignore', 'pipe', 'ignore'],
     }).trim();
     if (upstream) {
-      const out = execSync(`git rev-list ${upstream}..HEAD`, {
+      const out = execSync(`git rev-list --no-merges ${upstream}..HEAD`, {
         encoding: 'utf8',
         cwd: root,
         stdio: ['ignore', 'pipe', 'ignore'],
@@ -286,7 +286,7 @@ function checkCommitMessages() {
   if (commits.length === 0) {
     for (const baseBranch of ['origin/master', 'origin/main']) {
       try {
-        const out = execSync(`git rev-list ${baseBranch}..HEAD`, {
+        const out = execSync(`git rev-list --no-merges ${baseBranch}..HEAD`, {
           encoding: 'utf8',
           cwd: root,
           stdio: ['ignore', 'pipe', 'ignore'],
@@ -429,6 +429,12 @@ async function main() {
       label: 'env-merge:test',
       cmd: 'node',
       args: ['scripts/env-merge.test.mjs'],
+    },
+    {
+      section: 'ci.yml: conventional-commits',
+      label: 'conventional-commits:test',
+      cmd: 'node',
+      args: ['scripts/conventional-commits-check.test.mjs'],
     },
     { section: 'ci.yml: check', label: 'typecheck', cmd: 'npm', args: ['run', 'typecheck'] },
     { section: 'ci.yml: check', label: 'lint', cmd: 'npm', args: ['run', 'lint'] },
