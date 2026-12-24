@@ -52,6 +52,33 @@ describe('SummitSettingsPanel', () => {
     expect(kit.vibrate).toHaveBeenCalledWith(35, true);
   });
 
+  it('toggles battle music (mute) and persists volume sliders', async () => {
+    await act(async () => root.render(<SummitSettingsPanel />));
+    const musicLabel = [...container.querySelectorAll('label')].find((label) =>
+      label.textContent?.includes('Battle music'),
+    );
+    const music = musicLabel!.querySelector('input[type="checkbox"]') as HTMLInputElement;
+    expect(music.checked).toBe(false);
+
+    await act(async () => music.click());
+    expect(music.checked).toBe(true);
+    expect(sfx.unlockGameSfx).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(memory.get('encore:summit-prefs')!).music).toBe(true);
+
+    await act(async () => music.click());
+    expect(music.checked).toBe(false);
+    expect(sfx.unlockGameSfx).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(memory.get('encore:summit-prefs')!).music).toBe(false);
+
+    const musicRange = container.querySelector<HTMLInputElement>('input[type="range"]')!;
+    await act(async () => {
+      const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
+      setValue.call(musicRange, '25');
+      musicRange.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    expect(JSON.parse(memory.get('encore:summit-prefs')!).musicVolume).toBe(0.25);
+  });
+
   it('shows the tier blurb on first tier change (S08)', async () => {
     await act(async () => root.render(<SummitSettingsPanel />));
     expect(container.textContent).not.toContain('Switching tier keeps today');
