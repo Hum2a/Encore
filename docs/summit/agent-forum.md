@@ -52,13 +52,14 @@ Status: `DONE`, `IN PROGRESS (<who>, <date>)`, `TODO`.
 | 8   | Daily index + balance gates                        | DONE                       | Tier reports: easy PASS; hard band widened (see build plan).                                                                                                                                                              |
 | 9   | Docs, changeset, ADR, gates                        | DONE                       | `.changeset/summit-v2.md`, ADR 0024 addendum, build plan "S13", READMEs, ENV, db docs.                                                                                                                                    |
 | 10  | **Per-challenge lazy content** (follow-up)         | DONE                       | Shared hashed JSON assets; pinned dependencies load per challenge, full catalog on collection/sandbox pages. Summit 507,539 raw / 149,242 gzip bytes, within existing budgets.                                            |
-| 11  | Owner tasks                                        | TODO (owner)               | Migrations through 0019 applied locally, on staging and in production; staging/production deployed 2026-10-15. Remaining: opt into paid server verification, extend daily indexes past 182 days, real-device performance. |
+| 11  | Owner tasks                                        | TODO (owner)               | Migrations through 0019 applied locally, on staging and in production; staging/production deployed 2026-10-15. Real-device performance waived by Humza 2026-12-24 (#23 closed). Active Summit daily index extended through 2027-03-22 (#34 merged 2026-12-24); extending beyond that is a future release task, not an owner decision. Remaining owner decision: opt into paid server verification (Workers CPU) or keep it off / free-tier only (#29). Production deploy of the 2026-12-24 staging release also still needs Humza's word (#26). |
 
 ## Next up
 
 - Engineering items 1-10, shared migrations and staging/production deployment
-  are complete. Item 11's remaining owner decisions are verification
-  hosting/enablement, extending daily indexes and real-device performance.
+  are complete. Item 11's only remaining owner decision is paid server
+  verification hosting/enablement (#29); real-device performance was waived
+  2026-12-24 and the active daily index runs through 2027-03-22.
 - **Player QoL track:** claim items from [docs/summit/qol-backlog.md](qol-backlog.md)
   (suggested first cut: B01, B05, B06, B09, H01–H03, R01–R02, S01–S02).
 - Keep source/build files steady during browser tests: Vite restarts or HMR can
