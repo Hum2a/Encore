@@ -74,6 +74,12 @@ if (env !== 'preview') {
 }
 
 buildWebSameOrigin();
+if (env === 'production') {
+  // SUMMIT_SERVER_VERIFY is on in production (issue #29): build the separate
+  // verify engine module the Worker loads via find_additional_modules.
+  console.log('deploy — building Summit verify engine (production)…');
+  execSync('npm run summit:verify:engine', { stdio: 'inherit', cwd: fromRoot() });
+}
 deployWorker(wranglerEnv);
 
 const u = urls[env];

@@ -50,4 +50,10 @@ routes = [
   { pattern = "www.encore.casa", custom_domain = true },
 ]
 triggers = { crons = ["0 * * * *"] }
-vars = { VERSION = "0.1.0", ENVIRONMENT = "production", WEB_ORIGIN = "https://encore.casa", ENABLE_ACCOUNTS = "true", ENABLE_BILLING = "false", EMAIL_FROM = "Encore <hello@encore.casa>", ACCOUNT_DELETE_GRACE_DAYS = "14" }
+vars = { VERSION = "0.1.0", ENVIRONMENT = "production", WEB_ORIGIN = "https://encore.casa", ENABLE_ACCOUNTS = "true", ENABLE_BILLING = "false", EMAIL_FROM = "Encore <hello@encore.casa>", ACCOUNT_DELETE_GRACE_DAYS = "14", SUMMIT_SERVER_VERIFY = "true" }
+# Paid server verification (Humza approved 2026-12-27, issue #29): ship the
+# separately built engine module (npm run summit:verify:engine, git-ignored);
+# the hourly cron re-simulates ranked Summit battles when the flag above is on.
+find_additional_modules = true
+base_dir = "src"
+rules = [{ type = "ESModule", globs = ["summit-verify-engine.mjs"], fallthrough = false }]
