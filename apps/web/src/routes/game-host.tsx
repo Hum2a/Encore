@@ -576,29 +576,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
           if (adoptedFrom) void clearPlayStateSynced(adoptedFrom);
           if (host.wallClock && started) wallStartRef.current = Date.now() - saved.elapsedMs;
           setLoading(false);
-          if (!alreadySolved && started && sessionReadyRef.current) {
-            try {
-              const play = await startPlay({
-                gameId: game,
-                mode,
-                difficulty: (saved.difficulty || difficulty) as 'easy' | 'medium' | 'hard',
-                ...(date ? { date } : {}),
-                seed: practiceToken ?? crypto.randomUUID(),
-              });
-              if (!cancelled) {
-                playIdRef.current = play.id;
-                track('play.start', {
-                  playId: play.id,
-                  gameId: game,
-                  mode,
-                  difficulty: saved.difficulty || difficulty,
-                  resumed: true,
-                });
-              }
-            } catch {
-              // Play recording requires DATABASE_URL - local puzzle still works
-            }
-          }
+          // Play recording waits for the next move (see applyMove), not page load.
           return;
         }
         if (!adoptedFrom) await clearPlayStateSynced(storageKey);
@@ -659,26 +637,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
           url.searchParams.set('difficulty', difficulty);
           window.history.replaceState({}, '', url.toString());
         }
-        if (sessionReadyRef.current && (host.playStarted?.(state) ?? true)) {
-          try {
-            const play = await startPlay({
-              gameId: game,
-              mode,
-              difficulty: difficulty as 'easy' | 'medium' | 'hard',
-              ...(date ? { date } : {}),
-              seed: token,
-            });
-            playIdRef.current = play.id;
-            track('play.start', {
-              playId: play.id,
-              gameId: game,
-              mode,
-              difficulty,
-            });
-          } catch {
-            // Play recording requires DATABASE_URL - local puzzle still works
-          }
-        }
+        // Do not POST /v1/plays on page load. The play is recorded on the first move.
       } catch (err) {
         if (!cancelled) setError(err instanceof Error ? err.message : 'Load failed');
       } finally {
@@ -806,25 +765,38 @@ export function GameHost({ mode }: { mode: GameMode }) {
       if (m.type === 'extend' || m.type === 'setRect' || m.type === 'submit') {
         moveCountRef.current += 1;
       }
-      // Attempts that start after load (Summit's Start battle) are recorded now.
-      if (host.playStarted && !host.playStarted(current) && host.playStarted(result.state)) {
-        if (host.wallClock) wallStartRef.current = Date.now();
-        if (sessionReadyRef.current && !playIdRef.current) {
-          const seed = practiceTokenRef.current ?? crypto.randomUUID();
-          playStartRef.current = startPlay({
-            gameId: game,
-            mode,
-            difficulty: difficulty as 'easy' | 'medium' | 'hard',
-            ...(date ? { date } : {}),
-            seed,
+      // Record the play on the player's first move, not when the page loads.
+      // Crawlers that render practice pages do not move, so they no longer insert plays.
+      // Summit still waits until the battle starts (playStarted).
+      if (
+        host.playStarted &&
+        !host.playStarted(current) &&
+        host.playStarted(result.state) &&
+        host.wallClock
+      ) {
+        wallStartRef.current = Date.now();
+      }
+      const attemptStarted = host.playStarted?.(result.state) ?? true;
+      if (
+        attemptStarted &&
+        sessionReadyRef.current &&
+        !playIdRef.current &&
+        !playStartRef.current
+      ) {
+        const seed = practiceTokenRef.current ?? practiceSeedParam ?? crypto.randomUUID();
+        playStartRef.current = startPlay({
+          gameId: game,
+          mode,
+          difficulty: difficulty as 'easy' | 'medium' | 'hard',
+          ...(date ? { date } : {}),
+          seed,
+        })
+          .then((play) => {
+            playIdRef.current = play.id;
+            track('play.start', { playId: play.id, gameId: game, mode, difficulty });
+            return play.id;
           })
-            .then((play) => {
-              playIdRef.current = play.id;
-              track('play.start', { playId: play.id, gameId: game, mode, difficulty });
-              return play.id;
-            })
-            .catch(() => null);
-        }
+          .catch(() => null);
       }
       if (host.wallClock && wallStartRef.current !== null) {
         elapsedRef.current = Math.max(0, Date.now() - wallStartRef.current);
@@ -1003,7 +975,7 @@ export function GameHost({ mode }: { mode: GameMode }) {
       }
       return true;
     },
-    [game, mode, gamePrefs, accountsEnabled, difficulty, date, isGridFamily],
+    [game, mode, gamePrefs, accountsEnabled, difficulty, date, isGridFamily, practiceSeedParam],
   );
 
   const onUndo = useCallback(() => {

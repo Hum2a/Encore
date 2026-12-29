@@ -59,7 +59,8 @@ export async function insertSession(pool: Pool, sessionId: string): Promise<void
     await client.query(`SELECT set_config('app.current_session', $1, true)`, [sessionId]);
     await client.query(
       `INSERT INTO sessions (id, last_seen_at) VALUES ($1, now())
-       ON CONFLICT (id) DO UPDATE SET last_seen_at = now()`,
+       ON CONFLICT (id) DO UPDATE SET last_seen_at = now()
+       WHERE sessions.last_seen_at < now() - interval '15 minutes'`,
       [sessionId],
     );
     await client.query('COMMIT');
@@ -93,6 +94,10 @@ export async function withAdminDb<T>(pool: Pool, fn: (query: QueryFn) => Promise
 
 export async function touchSession(pool: Pool, sessionId: string): Promise<void> {
   await withRls(pool, sessionId, null, async (q) => {
-    await q(`UPDATE sessions SET last_seen_at = now() WHERE id = $1`, [sessionId]);
+    await q(
+      `UPDATE sessions SET last_seen_at = now()
+       WHERE id = $1 AND last_seen_at < now() - interval '15 minutes'`,
+      [sessionId],
+    );
   });
 }

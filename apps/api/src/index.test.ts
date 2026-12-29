@@ -40,7 +40,16 @@ describe('@encore/api', () => {
   });
 
   it('POST /v1/session returns 503 without DATABASE_URL', async () => {
-    const res = await app.request('/v1/session', { method: 'POST' }, {});
+    const res = await app.request(
+      '/v1/session',
+      {
+        method: 'POST',
+        headers: {
+          'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36',
+        },
+      },
+      {},
+    );
     expect(res.status).toBe(503);
   });
 

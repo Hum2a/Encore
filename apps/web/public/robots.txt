@@ -1,0 +1,7 @@
+# Encore robots.txt. Practice boards and the API are not useful search results
+# and crawlers that render them were waking the database.
+User-agent: *
+Allow: /
+Disallow: /*/practice
+Disallow: /v1/
+Disallow: /api/
