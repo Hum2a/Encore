@@ -2,7 +2,7 @@ import { classifyBot, parseUserAgent, PATH_CODEC_VERSION } from '@encore/analyti
 import type { AnalyticsIngestRequest } from '@encore/shared';
 import { canAccessAdminPanel, parseRole } from '@encore/shared';
 import type { Pool } from '@neondatabase/serverless';
-import { withAdminDb, type QueryFn } from '../db/client.js';
+import { withAdminDb } from '../db/client.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -13,10 +13,6 @@ async function sha256Hex(input: string): Promise<string> {
   const data = new TextEncoder().encode(input);
   const digest = await crypto.subtle.digest('SHA-256', data);
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
-function todayUtc(): string {
-  return new Date().toISOString().slice(0, 10);
 }
 
 function b64ToBytes(b64: string): Uint8Array {
@@ -37,15 +33,6 @@ function resolveVisitorId(
   if (isUuid(bodyVisitorId)) return bodyVisitorId;
   if (isUuid(cookieVisitorId)) return cookieVisitorId;
   return undefined;
-}
-
-async function bumpBotReject(q: QueryFn, reason: string): Promise<void> {
-  await q(
-    `INSERT INTO analytics_bot_rejects (day, reason, count)
-     VALUES ($1::date, $2, 1)
-     ON CONFLICT (day, reason) DO UPDATE SET count = analytics_bot_rejects.count + 1`,
-    [todayUtc(), reason],
-  );
 }
 
 function visibleMsFromProps(props: Record<string, unknown> | undefined): number {
@@ -84,20 +71,20 @@ export async function ingestAnalytics(
     eventRatePerMinute: body.events.length * 6,
   });
 
-  return withAdminDb(pool, async (q) => {
-    if (verdict.bot) {
-      await bumpBotReject(q, verdict.reason ?? 'bot');
-      const visitorId =
-        resolveVisitorId(body.visitorId, ctx.cookieVisitorId) ?? crypto.randomUUID();
-      return {
-        visitorId,
-        accepted: 0,
-        duplicates: 0,
-        rejected: body.events.length,
-        isNewVisitor: false,
-      };
-    }
+  if (verdict.bot) {
+    // Do not write analytics_bot_rejects: crawler rejects were waking Neon.
+    console.log('[analytics:bot] rejected', verdict.reason ?? 'bot');
+    const visitorId = resolveVisitorId(body.visitorId, ctx.cookieVisitorId) ?? crypto.randomUUID();
+    return {
+      visitorId,
+      accepted: 0,
+      duplicates: 0,
+      rejected: body.events.length,
+      isNewVisitor: false,
+    };
+  }
 
+  return withAdminDb(pool, async (q) => {
     const isStaff = canAccessAdminPanel(parseRole(ctx.role));
     let visitorId = resolveVisitorId(body.visitorId, ctx.cookieVisitorId);
     let isNewVisitor = false;

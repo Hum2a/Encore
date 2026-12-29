@@ -26,6 +26,7 @@ import { serveSummit } from './lib/summit-meta.js';
 import { createDbPool, insertSession } from './db/client.js';
 import type { Pool } from '@neondatabase/serverless';
 import { requireDb, requireSession } from './middleware/session.js';
+import { rejectBotsEarly } from './middleware/bot-guard.js';
 import { rateLimitAuth, rateLimitPlays } from './middleware/rate-limit.js';
 import { securityHeaders } from './middleware/security-headers.js';
 import { startPlay, completePlay, failPlay, getPlayById } from './services/plays.js';
@@ -179,7 +180,7 @@ app.post('/v1/auth/login-result', requireDb, rateLimitAuth, async (c) => {
   return c.json({ ok: true });
 });
 
-app.post('/v1/session', requireDb, async (c) => {
+app.post('/v1/session', rejectBotsEarly, requireDb, async (c) => {
   const secret = sessionSecret(c.env);
   const db = c.get('db');
   const existingId = await verifySignedValue(getCookie(c, 'encore_session'), secret);
@@ -207,7 +208,7 @@ app.post('/v1/session', requireDb, async (c) => {
   return c.json(body);
 });
 
-app.use('/v1/analytics/*', requireDb, requireSession);
+app.use('/v1/analytics/*', rejectBotsEarly, requireDb, requireSession);
 app.post('/v1/analytics/ingest', async (c) => {
   const parsed = analyticsIngestRequestSchema.safeParse(await c.req.json().catch(() => null));
   if (!parsed.success) {
@@ -257,7 +258,7 @@ app.post('/v1/analytics/ingest', async (c) => {
   return c.json(body);
 });
 
-app.use('/v1/plays', requireDb, requireSession, rateLimitPlays);
+app.use('/v1/plays', rejectBotsEarly, requireDb, requireSession, rateLimitPlays);
 app.post('/v1/plays', async (c) => {
   const parsed = playRequestSchema.safeParse(await c.req.json());
   if (!parsed.success)

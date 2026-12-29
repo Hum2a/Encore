@@ -147,9 +147,9 @@ export async function runAnalyticsJobs(env: ApiEnv): Promise<void> {
       console.log('[analytics:jobs] sent new-visitor traffic alert');
     }
 
-    // Weekly digest around Monday 00:xx UTC cron ticks.
+    // Weekly digest on the Monday 03:00 UTC cron tick (production cron is daily at 03:00).
     const now = new Date();
-    if (now.getUTCDay() === 1 && now.getUTCHours() === 0) {
+    if (now.getUTCDay() === 1 && now.getUTCHours() === 3) {
       const digest = await buildAnalyticsDigest(pool, 7);
       await sendAlertEmail(
         env,
